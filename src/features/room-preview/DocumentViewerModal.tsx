@@ -1,0 +1,217 @@
+import { useEffect, useState } from 'react';
+import {
+  Camera,
+  CheckCircle2,
+  Minus,
+  Pin,
+  PinOff,
+  Plus,
+  RotateCcw,
+  X,
+} from 'lucide-react';
+import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
+
+interface DocumentViewerModalProps {
+  item: UnlockedPlayerEvidenceDTO;
+  isPinned: boolean;
+  onTogglePin: (id: string) => void;
+  onClose: () => void;
+}
+
+export function DocumentViewerModal({
+  item,
+  isPinned,
+  onTogglePin,
+  onClose,
+}: DocumentViewerModalProps) {
+  const [docZoom, setDocZoom] = useState(1);
+  const primaryAsset = item.assets[0] ?? null;
+  const primaryAssetUrl = primaryAsset
+    ? getValidatedAssetDeliveryUrl(primaryAsset)
+    : null;
+  const paragraphs = item.contentMarkdown
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Trình xem tài liệu — ${item.code}`}
+      onClick={onClose}
+    >
+      <div
+        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-hairline-strong bg-charcoal shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top Viewer Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-obsidian/90 px-4 py-3 sm:px-6">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-brass uppercase">
+                {item.code}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-status-open/40 bg-status-open/10 px-2 py-0.5 font-mono text-[10px] font-medium text-status-open uppercase">
+                <CheckCircle2 className="h-3 w-3" />
+                {isPinned ? 'ĐÃ GHIM · ĐÃ XEM' : 'ĐÃ XEM'}
+              </span>
+              <span className="font-mono text-[11px] text-ink-muted">
+                {item.documentTypeLabel}
+              </span>
+            </div>
+            <h2 className="mt-1 truncate font-serif text-lg font-semibold text-ink-primary sm:text-xl">
+              {item.title}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {/* Zoom Controls */}
+            <div className="flex items-center gap-1 rounded border border-hairline bg-charcoal px-1.5 py-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setDocZoom((prev) => Math.max(0.75, Number((prev - 0.15).toFixed(2))))
+                }
+                className="rounded p-1 text-ink-secondary hover:bg-slate-panel hover:text-ink-primary"
+                aria-label="Thu nhỏ tài liệu"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <span className="min-w-11 text-center font-mono text-[11px] text-ink-primary">
+                {Math.round(docZoom * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setDocZoom((prev) => Math.min(1.75, Number((prev + 0.15).toFixed(2))))
+                }
+                className="rounded p-1 text-ink-secondary hover:bg-slate-panel hover:text-ink-primary"
+                aria-label="Phóng to tài liệu"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setDocZoom(1)}
+                className="rounded p-1 text-ink-muted hover:bg-slate-panel hover:text-ink-primary"
+                aria-label="Đặt lại tỷ lệ tài liệu"
+                title="Đặt lại 100%"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onTogglePin(item.id)}
+              className={[
+                'inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors',
+                isPinned
+                  ? 'border-brass bg-brass/15 text-brass-soft hover:bg-brass/25'
+                  : 'border-brass bg-brass text-obsidian hover:bg-brass-soft',
+              ].join(' ')}
+            >
+              {isPinned ? (
+                <>
+                  <PinOff className="h-3.5 w-3.5" />
+                  Gỡ khỏi bảng
+                </>
+              ) : (
+                <>
+                  <Pin className="h-3.5 w-3.5" />
+                  Ghim lên bảng
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded border border-hairline-strong bg-charcoal p-1.5 text-ink-secondary transition-colors hover:text-ink-primary"
+              aria-label="Đóng trình xem tài liệu"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Zoomable Document Reading Surface */}
+        <div className="flex-1 overflow-auto bg-[#0D1015] p-5 sm:p-8">
+          <div
+            style={{
+              transform: `scale(${docZoom})`,
+              transformOrigin: 'top center',
+            }}
+            className="mx-auto max-w-2xl space-y-6 transition-transform"
+          >
+            {/* Documentary Visual Plate */}
+            <div className="relative flex aspect-[16/9] flex-col justify-between rounded border border-hairline-strong bg-gradient-to-br from-[#1A1E26] via-[#12161D] to-[#0B0D10] p-5">
+              <div className="flex items-center justify-between font-mono text-[11px] text-brass">
+                <span>{item.code}</span>
+                <span className="text-ink-muted">{item.timestampLabel}</span>
+              </div>
+
+              <div className="my-auto flex flex-col items-center text-center">
+                {primaryAssetUrl ? (
+                  <img
+                    src={primaryAssetUrl}
+                    alt={item.title}
+                    className="max-h-64 w-full rounded object-contain"
+                  />
+                ) : (
+                  <>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-brass/80">
+                      <Camera className="h-5 w-5" />
+                    </div>
+                    <p className="mt-3 max-w-md font-mono text-xs tracking-wide text-ink-secondary">
+                      {item.documentTypeLabel}
+                    </p>
+                  </>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                <span>Phòng Điều Tra · Trình xem tài liệu</span>
+                <span>Tư liệu mẫu xem trước</span>
+              </div>
+            </div>
+
+            {/* Archival Transcript / Notes Sheet */}
+            <div className="rounded border border-hairline bg-charcoal p-6 sm:p-7">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-brass uppercase">
+                Nội dung tài liệu (Dữ liệu xem trước)
+              </p>
+              <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                {paragraphs.map((line, index) => (
+                  <p
+                    key={index}
+                    className={
+                      index === 0
+                        ? 'rounded border border-brass/25 bg-obsidian/80 px-3 py-2 font-mono text-xs text-brass-soft'
+                        : ''
+                    }
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

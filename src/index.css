@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #0B0D10;
+  --color-charcoal: #12151B;
+  --color-slate-panel: #181C24;
+  --color-slate-hover: #1E232D;
+  --color-hairline: #272D38;
+  --color-hairline-strong: #363E4D;
+
+  --color-ink-primary: #F0ECE4;
+  --color-ink-secondary: #B8BEC8;
+  --color-ink-muted: #868D9C;
+
+  --color-brass: #C69C6D;
+  --color-brass-soft: #D6B48B;
+  --color-brass-muted: #8C6E4B;
+
+  --color-status-open: #6FA68A;
+  --color-status-pending: #8E95A5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: var(--color-ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-obsidian);
+    color: var(--color-ink-primary);
+  }
+}
+
+.archival-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.studio-board-texture {
+  background-color: #0e1116;
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(198, 156, 109, 0.045), transparent 62%),
+    radial-gradient(rgba(234, 230, 223, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+}
+
+.studio-board-plain {
+  background-color: #0e1116;
+  background-image: radial-gradient(
+    circle at 50% 40%,
+    rgba(198, 156, 109, 0.04),
+    transparent 62%
+  );
+}

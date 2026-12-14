@@ -1,0 +1,11 @@
+import { Route, Routes } from 'react-router-dom';
+import { SiteLayout } from '@/layouts/SiteLayout';
+import { CaseDetailPage } from '@/pages/CaseDetailPage';
+import { CataloguePage } from '@/pages/CataloguePage';
+import { HomePage } from '@/pages/HomePage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+import { RoomPreviewPage } from '@/pages/RoomPreviewPage';
+
+export function AppRouter() {
+  return <Routes><Route path="/room-preview" element={<RoomPreviewPage />} /><Route element={<SiteLayout />}><Route path="/" element={<HomePage />} /><Route path="/cases" element={<CataloguePage />} /><Route path="/cases/:slug" element={<CaseDetailPage />} /><Route path="*" element={<NotFoundPage />} /></Route></Routes>;
+}
