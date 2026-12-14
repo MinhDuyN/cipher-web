@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu camera · khung hình và nhật ký sự kiện</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:#dfe5ea}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.win{max-width:780px;margin:22px auto;width:calc(100% - 24px);background:#15191d;border:1px solid #2c343b;box-shadow:0 18px 40px #000a}
+.title{display:flex;justify-content:space-between;padding:8px 12px;background:#0f1215;font-size:13px;color:#9aa6b0}
+.body{padding:12px}
+.cctv{position:relative;aspect-ratio:16/9;background:#2b3136;overflow:hidden;margin-bottom:12px}
+.cctv img,.cctv .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.1) brightness(.9)}
+.cctv .ph{display:grid;place-content:center;color:#7d8993;font-size:13px;text-align:center}
+.cctv::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000001f 2px 3px),radial-gradient(#0000 55%,#000a)}
+.osd{position:absolute;z-index:2;font:600 clamp(10px,2.2cqw,15px) ui-monospace,Consolas,monospace;color:#f3f3f3;text-shadow:0 0 3px #000,1px 1px 0 #000}
+.cctv{container-type:inline-size}
+.osd.tl{top:2.5cqw;left:2.5cqw}.osd.tr{top:2.5cqw;right:2.5cqw;text-align:right}.osd.bl{bottom:2.5cqw;left:2.5cqw}.osd.br{bottom:2.5cqw;right:2.5cqw}
+.rec{color:#ff4b3e}
+h3{margin:14px 0 6px;font-size:14px;color:#c8d1d8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#0f1215;color:#8f9ba5;text-align:left;font-weight:600}
+td,th{padding:6px 8px;border-bottom:1px solid #262e35;vertical-align:top}
+td.t{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.gap td{background:#3a2a14;color:#ffd9a0}
+.chip{display:inline-block;padding:1px 7px;border-radius:9px;background:#26333f;font-size:12px}
+.chip.p{background:#1e4231}.chip.m{background:#3c3a1c}.chip.e{background:#4a2224}
+.note{font-size:12px;color:#8f9ba5;margin-top:8px}
+</style>
+</head>
+<body>
+<header><span>Mẫu · Camera giám sát: khung hình và nhật ký (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+// Chữ trên khung hình (giờ, tên camera) do HTML chèn, KHÔNG nằm trong ảnh AI.
+// Ảnh khung hình tạo bằng AI: góc nhìn camera trần, thấp sáng, "no text".
+const cam = {
+ app:"Hệ thống giám sát tòa nhà · Vân Tịch (hư cấu)",
+ blocks:[
+  {t:"frame",src:"images/case-xxx_EV011_01.png",cam:"CAM 03 · HÀNH LANG T12",time:"21/11/2026 22:41:07",corner:"Kênh 3 · 25 fps"},
+  {t:"log",title:"Nhật ký sự kiện · CAM 03 · 21/11/2026",rows:[
+   ["21:58:12","Chuyển động","m","Một người đi từ thang máy về phía cuối hành lang"],
+   ["22:41:07","Phát hiện người","p","Một người, mặc áo khoác tối, đội mũ, đứng trước cửa P.1204"],
+   ["22:41:49","Phát hiện người","p","Một người rời về phía cầu thang bộ"],
+   ["GAP","22:42:30","23:18:55","Mất tín hiệu · 36 phút 25 giây (nguồn điện camera)"],
+   ["23:20:03","Chuyển động","m","Không xác định đối tượng"],
+   ["23:47:21","Phát hiện người","p","Một người đi từ cầu thang bộ ra thang máy"]
+  ],note:"Giờ hệ thống lấy theo máy chủ; sai lệch đồng hồ so với giờ chuẩn: +00:02:00 (ghi theo đợt kiểm tra ngày 15/11)."}
+ ]
+};
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const draw={
+ frame:b=>`<div class="cctv"><img src="${b.src}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'[ảnh: ${b.src}]'}))"><span class="osd tl"><span class="rec">●</span> REC</span><span class="osd tr">${e(b.time)}</span><span class="osd bl">${e(b.cam)}</span><span class="osd br">${e(b.corner||"")}</span></div>`,
+ log:b=>`<h3>${e(b.title)}</h3><table><tr><th>Giờ</th><th>Sự kiện</th><th>Chi tiết</th></tr>${b.rows.map(r=>r[0]==="GAP"?`<tr class="gap"><td class="t">${r[1]}–${r[2]}</td><td colspan="2">${e(r[3])}</td></tr>`:`<tr><td class="t">${r[0]}</td><td><span class="chip ${r[2]}">${e(r[1])}</span></td><td>${e(r[3])}</td></tr>`).join("")}</table>${b.note?`<div class="note">${e(b.note)}</div>`:""}`
+};
+document.getElementById("doc").innerHTML=`<div class="win"><div class="title"><span>${e(cam.app)}</span><span>Chế độ xem lại</span></div><div class="body">${cam.blocks.map(b=>draw[b.t](b)).join("")}</div></div>`;
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

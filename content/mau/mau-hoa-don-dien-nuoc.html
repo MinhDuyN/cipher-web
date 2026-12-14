@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu hóa đơn điện nước</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.page{container-type:inline-size;max-width:760px;margin:22px auto;width:calc(100% - 24px)}
+.sheet{position:relative;aspect-ratio:210/297;background:#fbfbf9;color:#1b1f24;padding:6cqw 7cqw;font:1.85cqw/1.5 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 2px 3px #0008,0 18px 40px #0008;overflow:hidden}
+.co{display:flex;justify-content:space-between;border-bottom:.5cqw solid #a8641a;padding-bottom:1.4cqw}.co b{font-size:1.5em;color:#a8641a}
+h1{text-align:center;font-size:1.4em;margin:1.2em 0 .2em}.sub{text-align:center;color:#555;margin-bottom:1em}
+table{width:100%;border-collapse:collapse;margin:.5em 0}td,th{border:1px solid #1b1f24;padding:.25em .55em;vertical-align:top}th{background:#efe9df;text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ch{margin-top:.8em}.ch svg{width:100%;height:auto;display:block}
+footer{position:absolute;left:7cqw;right:7cqw;bottom:3cqw;display:flex;justify-content:space-between;font-size:.85em;color:#555}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Hóa đơn điện, nước, viễn thông (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+// Chỉ số cuối - đầu = số tiêu thụ; tiền theo bậc thang do code tự tính → luôn khớp.
+const b={co:"CÔNG TY ĐIỆN LỰC SÔNG LAM (HƯ CẤU)",no:"ĐL-1124-8801",title:"HÓA ĐƠN TIỀN ĐIỆN",sub:"Kỳ: 21/10/2026 – 20/11/2026",
+ cust:[["Khách hàng","ĐỖ KHÁNH LINH"],["Địa chỉ","P.1204, chung cư Vân Tịch"],["Mã khách hàng","PE0412345678"]],
+ meter:{dau:5120,cuoi:5388},unit:"kWh",
+ tiers:[[50,1900],[100,2400],[200,2900],[Infinity,3400]],vat:0.08,
+ chartTitle:"Điện năng tiêu thụ theo ngày (kWh), 10 ngày cuối kỳ",
+ days:[["11/11",8.1],["12/11",7.9],["13/11",8.4],["14/11",8.0],["15/11",9.2],["16/11",8.6],["17/11",7.7],["18/11",8.3],["19/11",8.8],["20/11",8.1]]};
+const f=n=>Math.round(n).toLocaleString("vi-VN"),use=b.meter.cuoi-b.meter.dau;
+let rem=use,prev=0,lines=[],sub=0;
+for(const [cap,pr] of b.tiers){const q=Math.min(rem,cap-prev);if(q>0){lines.push([`Bậc ${lines.length+1}`,q,pr,q*pr]);sub+=q*pr}rem-=q;prev=cap;if(rem<=0)break}
+const vat=Math.round(sub*b.vat),total=sub+vat,mx=Math.max(...b.days.map(d=>d[1]));
+const chart=`<svg viewBox="0 0 300 90">${b.days.map((d,i)=>`<rect x="${10+i*28}" y="${70-d[1]/mx*60}" width="18" height="${d[1]/mx*60}" fill="#a8641a"/><text x="${19+i*28}" y="${66-d[1]/mx*60}" font-size="6" text-anchor="middle">${d[1]}</text><text x="${19+i*28}" y="82" font-size="6" text-anchor="middle">${d[0]}</text>`).join("")}</svg>`;
+document.getElementById("doc").innerHTML=`<div class="page"><article class="sheet"><div class="co"><b>${e(b.co)}</b><span>Số HĐ: ${b.no}</span></div><h1>${b.title}</h1><div class="sub">${b.sub}</div><table>${b.cust.map(c=>`<tr><td style="width:30%;font-weight:700">${c[0]}</td><td>${e(c[1])}</td></tr>`).join("")}</table><table><tr><th>Chỉ số đầu</th><th>Chỉ số cuối</th><th>Tiêu thụ (${b.unit})</th></tr><tr><td class="n">${f(b.meter.dau)}</td><td class="n">${f(b.meter.cuoi)}</td><td class="n">${f(use)}</td></tr></table><table><tr><th>Bậc</th><th class="n">${b.unit}</th><th class="n">Đơn giá</th><th class="n">Thành tiền (đ)</th></tr>${lines.map(l=>`<tr><td>${l[0]}</td><td class="n">${f(l[1])}</td><td class="n">${f(l[2])}</td><td class="n">${f(l[3])}</td></tr>`).join("")}<tr><td colspan="3">Cộng tiền điện</td><td class="n">${f(sub)}</td></tr><tr><td colspan="3">Thuế GTGT ${b.vat*100}%</td><td class="n">${f(vat)}</td></tr><tr><td colspan="3"><b>TỔNG CỘNG</b></td><td class="n"><b>${f(total)}</b></td></tr></table><div class="ch"><b>${e(b.chartTitle)}</b>${chart}</div><footer><span>Số: ${b.no}</span><span>Trang 1/1</span></footer></article></div>`;
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

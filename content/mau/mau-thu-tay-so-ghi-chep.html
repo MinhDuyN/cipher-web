@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu thư tay và sổ ghi chép</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.pg{position:relative;width:min(520px,calc(100% - 24px));margin:26px auto;font:27px/38px Caveat,"Segoe Script",cursive;box-shadow:0 2px 3px #0008,0 18px 40px #0008}
+.ruled{background-color:#fdfcf6;background-image:repeating-linear-gradient(#0000 0 37px,#9bb8d8 37px 38px);background-position:0 36px;padding:34px 26px 24px 64px;transform:rotate(-.5deg)}
+.ruled::before{content:"";position:absolute;left:50px;top:0;bottom:0;width:2px;background:#e07a7a}
+.plain{background:#faf8f2;padding:38px 36px;transform:rotate(.4deg)}
+.sticky{width:min(300px,calc(100% - 24px));background:#ffe97a;padding:24px 22px;transform:rotate(-2.5deg);font-size:28px;line-height:34px}
+.sticky::after{content:"";position:absolute;top:-8px;left:35%;width:30%;height:16px;background:#fff6;transform:rotate(2deg)}
+.l{min-height:38px;overflow-wrap:anywhere}
+.s{text-decoration:line-through;text-decoration-thickness:2px}
+.i{font-size:20px;line-height:14px;position:relative;top:-14px;color:#8b1c1c}
+.sg{text-align:right;font-size:32px}
+.dt{text-align:right;font-size:22px;color:#555}
+.bl{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(#7a4a1e55,#7a4a1e22 60%,#0000 70%);mix-blend-mode:multiply;pointer-events:none}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Thư tay, sổ ghi chép, giấy nhắn (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+// paper: ruled (vở kẻ ngang), plain (giấy trắng), sticky (giấy nhớ). ink: màu bút. Chữ viết tay do font, KHÔNG nhờ AI vẽ chữ.
+// l = dòng, s = chữ bị gạch, i = chữ chèn thêm nhỏ phía trên, dt = ngày, sg = chữ ký, blot = vết ố (x,y theo %).
+const pages=[
+ {paper:"plain",ink:"#1a2a6c",blocks:[{t:"dt",text:"Thứ Sáu, 20/11"},{t:"l",text:"Hạnh,"},{t:"l",text:"Tối mai chị đừng làm lớn chuyện. Chị sẽ hoàn lại số tiền trước thứ Hai,"},{t:"s",text:"đừng nói với ban kiểm soát"},{t:"l",text:"chỉ cần chị cho em thêm vài ngày."},{t:"sg",text:"Linh"},{t:"blot",x:62,y:70}]},
+ {paper:"ruled",ink:"#333",blocks:[{t:"l",text:"21/11"},{t:"l",text:"- 20h30 Quân ghé lấy hồ sơ"},{t:"l",text:"- Nhắc Hạnh thẻ dự phòng"},{t:"l",text:"- Gọi bác sĩ hỏi liều thuốc ngủ"}]},
+ {paper:"sticky",ink:"#1a1a1a",blocks:[{t:"l",text:"Mật mã khách:"},{t:"l",text:"4 7 1 9"},{t:"l",text:"(đổi sau thứ Hai)"}]}
+];
+const draw={l:b=>`<div class="l">${e(b.text)}</div>`,s:b=>`<div class="l s">${e(b.text)}</div>`,i:b=>`<div class="i">${e(b.text)}</div>`,dt:b=>`<div class="dt">${e(b.text)}</div>`,sg:b=>`<div class="sg">${e(b.text)}</div>`,blot:b=>`<span class="bl" style="left:${b.x}%;top:${b.y}%"></span>`};
+document.getElementById("doc").innerHTML=pages.map(p=>`<div class="pg ${p.paper}" style="color:${p.ink}">${p.blocks.map(b=>draw[b.t](b)).join("")}</div>`).join("");
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

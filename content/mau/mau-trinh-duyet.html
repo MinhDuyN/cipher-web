@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu lịch sử trình duyệt</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.win{max-width:760px;margin:22px auto;width:calc(100% - 24px);background:#fff;color:#1c2430;box-shadow:0 18px 40px #000a}
+.tabs{display:flex;gap:4px;background:#d9dde3;padding:8px 8px 0}.tabs span{background:#fff;padding:6px 14px;font-size:12px;border-radius:7px 7px 0 0}
+.url{padding:8px 12px;background:#f1f3f6;font-size:12px;color:#5a6575;border-bottom:1px solid #d9dde3}
+h3{margin:0;padding:12px 14px 4px;font-size:13px;color:#5a6575}
+.it{display:flex;gap:12px;padding:7px 14px;border-bottom:1px solid #eef0f3;font-size:13px}
+.it .t{width:62px;color:#6b7686;font-family:ui-monospace,Consolas,monospace;flex:none}.it small{display:block;color:#7a8594}
+.q{color:#1a4fa0}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Lịch sử trình duyệt và tìm kiếm (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+// Dùng tên miền giả (.example). Mỗi dòng: [giờ, loại, tiêu đề/từ khóa, url]. loại: search, visit, download
+const h={app:"Trình duyệt Lục Bình (hư cấu) · Lịch sử",days:[
+ {day:"Thứ Sáu, 20/11/2026",rows:[
+  ["21:14","search","khoản tiền bị thất thoát quỹ chung cư có phải báo công an không",""],
+  ["21:16","visit","Quy chế quỹ bảo trì chung cư · Cổng thông tin giả","quyche.example/quy-bao-tri"],
+  ["23:02","search","tác dụng phụ clonazepam liều cao",""]
+ ]},
+ {day:"Thứ Bảy, 21/11/2026",rows:[
+  ["18:50","visit","Hóa đơn điện tử Tạp hóa Ngọc Lan","hoadon.example/ngoclan/000457"],
+  ["19:15","visit","Ngân hàng Bình An · Đăng nhập","binhan.example/login"],
+  ["19:21","download","giao_dich_21112026.pdf · 212 KB","binhan.example/dl/9981"]
+ ]}
+]};
+const ic={search:"🔍 ",visit:"",download:"⬇ "};
+document.getElementById("doc").innerHTML=`<div class="win"><div class="tabs"><span>${e(h.app)}</span></div><div class="url">chrome://history</div>${h.days.map(d=>`<h3>${d.day}</h3>${d.rows.map(r=>`<div class="it"><span class="t">${r[0]}</span><div>${ic[r[1]]}${r[1]==="search"?`<span class="q">${e(r[2])}</span>`:e(r[2])}${r[3]?`<small>${e(r[3])}</small>`:""}</div></div>`).join("")}`).join("")}</div>`;
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu biên nhận · hóa đơn bán lẻ</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk)}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.rc{width:min(330px,calc(100% - 24px));margin:24px auto;background:#fbfaf6;color:#222;padding:18px 16px 26px;font:13px/1.45 "Courier New",ui-monospace,monospace;box-shadow:0 2px 3px #0008,0 18px 40px #0008;transform:rotate(.4deg);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 100% repeat-x}
+.c{text-align:center}.b{font-weight:700}
+hr{border:0;border-top:1px dashed #555;margin:8px 0}
+.r{display:flex;justify-content:space-between;gap:8px}
+.r span:first-child{overflow-wrap:anywhere}
+.bar{height:44px;margin:10px auto 2px;width:80%;background:repeating-linear-gradient(90deg,#111 0 2px,#0000 2px 4px,#111 4px 5px,#0000 5px 8px,#111 8px 11px,#0000 11px 12px)}
+.stamp{display:inline-block;border:2px solid #b3261e;color:#b3261e;padding:2px 8px;transform:rotate(-8deg);opacity:.75;margin-top:6px}
+small{font-size:11px;color:#555}
+</style>
+</head>
+<body>
+<header><span>Mẫu · Hóa đơn, biên nhận bán lẻ (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+// Tổng tiền, VAT, tiền thừa do code tự tính từ items → không bao giờ lệch số.
+// Muốn cố tình tạo hóa đơn "sai số" làm manh mối thì ghi override rõ trong script.md.
+const rc = {
+ shop:["TẠP HÓA & DƯỢC PHẨM NGỌC LAN","(HƯ CẤU)","12 đường Trần Quý, P. Vân Tịch","MST: 0312345678 · ĐT: 0283 000 0000"],
+ meta:[["Số HĐ","000457"],["Ngày","21/11/2026 18:36"],["Thu ngân","Quầy 02 · NV Hạnh"]],
+ items:[["Trà hoa cúc hộp 20 gói",1,38000],["Nước suối 500ml",2,6000],["Khẩu trang y tế",1,22000]],
+ vat:0.08, pay:{method:"Tiền mặt",given:100000},
+ foot:["Cảm ơn quý khách!","Hàng đã mua miễn đổi trả sau 3 ngày"], stamp:"ĐÃ THANH TOÁN"
+};
+const f=n=>n.toLocaleString("vi-VN");
+const sub=rc.items.reduce((s,i)=>s+i[1]*i[2],0), vat=Math.round(sub*rc.vat/ (1+rc.vat)), total=sub;
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const row=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`;
+document.getElementById("doc").innerHTML=`<div class="rc"><div class="c b">${e(rc.shop[0])}</div>${rc.shop.slice(1).map(s=>`<div class="c">${e(s)}</div>`).join("")}<hr><div class="c b">HÓA ĐƠN BÁN LẺ</div>${rc.meta.map(m=>row(m[0],m[1])).join("")}<hr>${rc.items.map(i=>`<div>${e(i[0])}</div>${row(`${i[1]} x ${f(i[2])}`,f(i[1]*i[2]))}`).join("")}<hr>${row("Tổng cộng",`<b>${f(total)}</b>`)}${row(`(đã gồm VAT ${rc.vat*100}%)`,f(vat))}${row(rc.pay.method,f(rc.pay.given))}${rc.pay.given>=total?row("Tiền thừa",f(rc.pay.given-total)):""}<hr><div class="bar"></div><div class="c"><small>0 0 0 4 5 7 2 1 1 2 0 2 6</small></div><div class="c">${rc.foot.map(s=>`<div>${e(s)}</div>`).join("")}<span class="stamp">${e(rc.stamp)}</span></div></div>`;
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

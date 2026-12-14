@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu nhật ký khóa cửa thông minh</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.app{max-width:820px;margin:22px auto;width:calc(100% - 24px);background:#f4f6f8;color:#1c232b;box-shadow:0 18px 40px #000a}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#17324d;color:#fff}
+.top b{font-size:15px}.top span{font-size:12px;opacity:.8}
+.cards{display:flex;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.card{flex:1 1 150px;background:#fff;border:1px solid #d8dee4;padding:8px 10px}
+.card small{display:block;color:#66717d;font-size:11px}.card b{font-size:15px}
+.filter{display:flex;gap:8px;padding:0 16px 10px;font-size:12px;flex-wrap:wrap}
+.filter span{background:#fff;border:1px solid #cfd6dd;padding:4px 9px}
+.wrap{padding:0 16px 8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th{background:#e6ebf0;text-align:left;font-weight:600;color:#44505c}
+td,th{padding:6px 9px;border-bottom:1px solid #e2e7ec;white-space:nowrap}
+td.t{font-family:ui-monospace,Consolas,monospace}
+.b{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px}
+.ok{background:#d9f2e3;color:#14633a}.no{background:#fbdcdc;color:#932020}.wn{background:#fdecc8;color:#7a5200}.in{background:#e0e8f5;color:#27456e}
+.foot{padding:8px 16px 14px;font-size:12px;color:#66717d}
+</style>
+</head>
+<body>
+<header><span>Mẫu · Nhật ký hệ thống: khóa cửa, thẻ ra vào, chấm công (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+// Phần mềm giả "An Tâm Lock" (hư cấu). Mỗi dòng: [giờ, sự kiện, người/phương thức, kết quả, ghi chú]
+// kết quả: ok / no / wn / in. Không tô sáng dòng nào, người chơi tự tìm dòng quan trọng.
+const log = {
+ app:"An Tâm Lock · Bảng quản trị", device:"Khóa P.1204 · FW 2.3.1", range:"21/11/2026 18:00 – 22/11/2026 08:00",
+ cards:[["Pin","38%"],["Trạng thái","Đã khóa"],["Đồng hồ khóa","Lệch +00:00:00 (đã đồng bộ 20/11)"],["Số bản ghi","9"]],
+ filter:["Tất cả sự kiện","Mọi người dùng","Xuất CSV"],
+ rows:[
+  ["21/11 19:42:10","Mở cửa","Thẻ T-014 · Đỗ Khánh Linh","Thành công","ok",""],
+  ["21/11 20:03:55","Mở cửa","Mật mã · người dùng khách","Thành công","ok","Mã khách #2"],
+  ["21/11 20:31:02","Khóa cửa","Tự động (sau 30 giây)","Đã khóa","in",""],
+  ["21/11 22:18:40","Mở cửa","Thẻ T-009","Sai thẻ","no","Thẻ không đăng ký"],
+  ["21/11 22:19:12","Mở cửa","Mật mã · 3 lần sai liên tiếp","Từ chối","no","Khóa tạm 60 giây"],
+  ["21/11 22:27:30","Mở cửa","Chìa cơ dự phòng","Thành công","wn","Không xác định người dùng"],
+  ["21/11 22:29:05","Khóa cửa","Khóa tay từ trong","Đã khóa","in",""],
+  ["21/11 23:51:44","Cảnh báo","Pin yếu dưới 40%","Thông báo","wn",""],
+  ["22/11 07:44:20","Mở cửa","Thẻ T-001 · Quản lý tòa nhà","Thành công","ok",""]
+ ]
+};
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("doc").innerHTML=`<div class="app"><div class="top"><b>${e(log.app)}</b><span>${e(log.device)}</span></div><div class="cards">${log.cards.map(c=>`<div class="card"><small>${e(c[0])}</small><b>${e(c[1])}</b></div>`).join("")}</div><div class="filter"><span>${e(log.range)}</span>${log.filter.map(f=>`<span>${e(f)}</span>`).join("")}</div><div class="wrap"><table><tr><th>Thời gian</th><th>Sự kiện</th><th>Người dùng / phương thức</th><th>Kết quả</th><th>Ghi chú</th></tr>${log.rows.map(r=>`<tr><td class="t">${r[0]}</td><td>${e(r[1])}</td><td>${e(r[2])}</td><td><span class="b ${r[4]}">${e(r[3])}</span></td><td>${e(r[5])}</td></tr>`).join("")}</table></div><div class="foot">Hiển thị ${log.rows.length} bản ghi · Xuất lúc 22/11/2026 09:05 bởi Tổ điều tra</div></div>`;
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

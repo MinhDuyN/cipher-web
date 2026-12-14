@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu lịch và ghi chú</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.phone{width:min(390px,calc(100% - 24px));margin:22px auto;background:#dfe6ef;border-radius:38px;border:10px solid #0b0b0c;overflow:hidden;box-shadow:0 18px 40px #000a;color:#14181f}
+.status{display:flex;justify-content:space-between;padding:8px 22px 4px;font-size:12px;font-weight:600;background:#0a5cd6;color:#fff}
+.bar{background:#0a5cd6;color:#fff;padding:8px 14px 12px;font-size:16px;font-weight:700}
+.sec{padding:10px 14px 4px;font-size:12px;color:#5a6575;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;background:#fff;border-bottom:1px solid #e3e8ee;font-size:14px}
+.row small{display:block;color:#6b7482;font-size:12px;margin-top:1px}
+.row .r{text-align:right;white-space:nowrap;color:#4a5563;font-size:12px}
+.red{color:#c0261d!important}
+.body{min-height:56vh;padding-bottom:14px}
+
+.note{background:#fff7c8;margin:8px 12px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 1px 2px #0003}
+.note b{display:block;margin-bottom:3px}.note small{display:block;color:#6b7482;margin-top:6px;font-size:11px}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Lịch hẹn và ghi chú điện thoại (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+const phone=(title,inner,clock,bat)=>`<div class="phone"><div class="status"><span>${clock||"09:12"}</span><span>4G ▮▮▮ ${bat||"61%"}</span></div><div class="bar">${title}</div><div class="body">${inner}</div></div>`;
+
+// deleted: sự kiện nằm trong "Đã xóa gần đây" (khôi phục từ thùng rác). edited: có ghi giờ sửa.
+const d={title:"Lịch & Ghi chú · Đỗ Khánh Linh",blocks:[
+ {t:"sec",text:"Thứ Bảy, 21/11/2026"},
+ {t:"ev",time:"09:00 – 10:00",title:"Họp Ban Kiểm soát",place:"Phòng sinh hoạt cộng đồng"},
+ {t:"ev",time:"20:30 – 21:00",title:"Anh Quân ghé lấy hồ sơ",place:"P.1204",edited:"Sửa lúc 18:12 (từ 19:30)"},
+ {t:"ev",time:"22:00 – 22:30",title:"Gặp Hạnh",place:"Sảnh tầng 12",deleted:"Đã xóa lúc 22:02"},
+ {t:"sec",text:"Ghi chú"},
+ {t:"note",title:"Việc cần làm",text:"- Photo biên nhận sửa thang máy\n- Đưa Hạnh thẻ dự phòng\n- Hỏi Hải về khoản tiền nhà",edited:"Sửa lần cuối 21/11 17:55"}
+]};
+const draw={
+ sec:b=>`<div class="sec">${e(b.text)}</div>`,
+ ev:b=>`<div class="row"><div><b${b.deleted?' class="red"':""}>${e(b.title)}</b><small>${e(b.place)}</small>${b.edited?`<small>${e(b.edited)}</small>`:""}${b.deleted?`<small class="red">${e(b.deleted)}</small>`:""}</div><div class="r">${b.time}</div></div>`,
+ note:b=>`<div class="note"><b>${e(b.title)}</b>${e(b.text).replace(/\n/g,"<br>")}<small>${e(b.edited)}</small></div>`
+};
+document.getElementById("doc").innerHTML=phone(e(d.title),d.blocks.map(b=>draw[b.t](b)).join(""));
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

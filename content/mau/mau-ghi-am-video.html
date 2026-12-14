@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu ghi âm và video</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.win{max-width:700px;margin:22px auto;width:calc(100% - 24px);background:#171b20;color:#dfe5ea;box-shadow:0 18px 40px #000a}
+.top{padding:9px 14px;background:#0f1215;font-size:13px;color:#9aa6b0;display:flex;justify-content:space-between}
+.pl{padding:14px}.pl audio,.pl video{width:100%;display:block}.pl .ph{aspect-ratio:16/6}
+.wave{height:34px;margin:8px 0;background:repeating-linear-gradient(90deg,#4aa3ff 0 2px,#0000 2px 5px);-webkit-mask:linear-gradient(90deg,#000 50%,#0006 50%);opacity:.7}
+.meta{font-size:12px;color:#8f9ba5;display:flex;gap:14px;flex-wrap:wrap}
+.tr{padding:4px 14px 14px}.ln{display:flex;gap:10px;padding:6px 8px;font-size:14px;line-height:1.45;cursor:pointer;border-bottom:1px solid #232a31}
+.ln:hover{background:#202830}.ln .t{color:#7aa7d6;font-family:ui-monospace,Consolas,monospace;flex:none;width:44px}.ln .w{color:#9bb0c3;flex:none;width:92px}
+.ln.n{color:#8f9ba5;font-style:italic}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Ghi âm, video có phụ đề (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+// kind: audio hoặc video. File thật đặt trong audio/ hoặc video/; chưa có file thì hiện ô giữ chỗ ghi tên file.
+// Phụ đề/biên bản gỡ băng chỉ chép đúng lời nói và tiếng động; "n" = ghi chú âm thanh, KHÔNG diễn giải.
+const m={kind:"audio",src:"audio/case-xxx_EV013_01.mp3",title:"Ghi âm cuộc gọi 21/11/2026 21:37",device:"Điện thoại của nạn nhân",dur:"6:12",
+ lines:[["00:02","Khánh Linh","Anh Quân hả, em nghe đây."],["00:06","Minh Quân","Em nhớ để cửa cho anh nhé, anh ghé khoảng mười giờ."],["00:11","","[tiếng chuông cửa thang máy]","n"],["00:15","Khánh Linh","Dạ, mà em chưa xong việc, anh đừng đến sớm."],["00:21","Minh Quân","Ừ. Còn khoản tiền kia, em tính sao?"],["00:27","Khánh Linh","Để thứ Hai em nói rõ. [im lặng 3 giây]"]]};
+const sec=t=>{const a=t.split(":").map(Number);return a[0]*60+a[1]};
+document.getElementById("doc").innerHTML=`<div class="win"><div class="top"><span>${e(m.title)}</span><span>${m.kind==="video"?"Video":"Âm thanh"}</span></div><div class="pl"><${m.kind} controls preload="metadata" src="${m.src}"></${m.kind}><div class="wave"></div><div class="meta"><span>Thời lượng ${m.dur}</span><span>Nguồn: ${e(m.device)}</span><span>${m.src}</span></div></div><div class="tr">${m.lines.map(l=>`<div class="ln${l[3]?" n":""}" data-t="${sec(l[0])}"><span class="t">${l[0]}</span><span class="w">${e(l[1])}</span><span>${e(l[2])}</span></div>`).join("")}</div></div>`;
+const el=document.querySelector(m.kind);
+el.addEventListener("error",()=>{const d=document.createElement("div");d.className="ph";d.textContent="[tệp: "+m.src+"]";el.replaceWith(d)},{once:true});
+document.querySelectorAll(".ln").forEach(n=>n.onclick=()=>{try{el.currentTime=+n.dataset.t;el.play()}catch(_){}});
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

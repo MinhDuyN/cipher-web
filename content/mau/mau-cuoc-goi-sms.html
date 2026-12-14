@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu cuộc gọi và SMS</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.phone{width:min(390px,calc(100% - 24px));margin:22px auto;background:#dfe6ef;border-radius:38px;border:10px solid #0b0b0c;overflow:hidden;box-shadow:0 18px 40px #000a;color:#14181f}
+.status{display:flex;justify-content:space-between;padding:8px 22px 4px;font-size:12px;font-weight:600;background:#0a5cd6;color:#fff}
+.bar{background:#0a5cd6;color:#fff;padding:8px 14px 12px;font-size:16px;font-weight:700}
+.sec{padding:10px 14px 4px;font-size:12px;color:#5a6575;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;background:#fff;border-bottom:1px solid #e3e8ee;font-size:14px}
+.row small{display:block;color:#6b7482;font-size:12px;margin-top:1px}
+.row .r{text-align:right;white-space:nowrap;color:#4a5563;font-size:12px}
+.red{color:#c0261d!important}
+.body{min-height:56vh;padding-bottom:14px}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Nhật ký cuộc gọi và tin nhắn SMS (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+const phone=(title,inner,clock,bat)=>`<div class="phone"><div class="status"><span>${clock||"09:12"}</span><span>4G ▮▮▮ ${bat||"61%"}</span></div><div class="bar">${title}</div><div class="body">${inner}</div></div>`;
+
+// Dữ liệu ví dụ. dir: out (gọi đi), in (gọi đến), missed (nhỡ). Số dư SMS phải khớp sao kê.
+const d={title:"Điện thoại · Đỗ Khánh Linh",blocks:[
+ {t:"sec",text:"Nhật ký cuộc gọi · 21/11/2026"},
+ {t:"call",name:"Minh Quân",num:"0901 000 111",dir:"out",time:"21:37",dur:"6 phút 12 giây"},
+ {t:"call",name:"Số lạ",num:"0287 000 5555",dir:"missed",time:"22:05",dur:""},
+ {t:"call",name:"Chị Hạnh",num:"0902 000 222",dir:"in",time:"22:40",dur:"48 giây"},
+ {t:"call",name:"Minh Quân",num:"0901 000 111",dir:"missed",time:"22:52",dur:""},
+ {t:"sec",text:"Tin nhắn SMS · 21/11/2026"},
+ {t:"sms",from:"BINHAN-BANK",text:"Ma OTP: 482913. Het han sau 5 phut. Khong cung cap ma cho bat ky ai.",time:"19:18"},
+ {t:"sms",from:"BINHAN-BANK",text:"TK 0071***4521 -20,000,000VND luc 19:20 21/11. SD: 3,319,000VND.",time:"19:20"},
+ {t:"sms",from:"0901 000 111",text:"Nho de cua cho anh",time:"20:40"}
+]};
+const draw={
+ sec:b=>`<div class="sec">${e(b.text)}</div>`,
+ call:b=>`<div class="row"><div><b class="${b.dir==="missed"?"red":""}">${e(b.name)}</b><small>${b.dir==="out"?"↗ Gọi đi":b.dir==="in"?"↙ Gọi đến":"↙ Cuộc gọi nhỡ"} · ${e(b.num)}</small></div><div class="r">${b.time}<br>${e(b.dur)}</div></div>`,
+ sms:b=>`<div class="row"><div><b>${e(b.from)}</b><small style="color:#14181f;font-size:13px">${e(b.text)}</small></div><div class="r">${b.time}</div></div>`
+};
+document.getElementById("doc").innerHTML=phone(e(d.title),d.blocks.map(b=>draw[b.t](b)).join(""));
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

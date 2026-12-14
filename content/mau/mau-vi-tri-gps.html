@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu lịch sử vị trí</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.win{max-width:760px;margin:22px auto;width:calc(100% - 24px);background:#f3f5f8;color:#1c2430;box-shadow:0 18px 40px #000a}
+.top{display:flex;justify-content:space-between;padding:9px 14px;background:#1f5b45;color:#fff;font-size:13px}
+.map{display:block;width:100%;background:#e7ebe3}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th{background:#e4e9ee;text-align:left;font-weight:600;color:#44505c}
+td,th{padding:6px 10px;border-bottom:1px solid #e2e7ec;vertical-align:top}
+td.t{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+tr.gap td{background:#fdf0d6;color:#6b4b00}
+.note{padding:8px 12px;font-size:12px;color:#5a6575}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Lịch sử vị trí GPS (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+// Bản đồ sơ đồ giả (hư cấu), tọa độ x 0–100, y 0–60. KHÔNG dùng bản đồ thật.
+const g={app:"Lịch sử vị trí · thiết bị của Đỗ Khánh Linh",day:"21/11/2026",
+ roads:[[0,30,100,30],[48,0,48,60]],
+ places:[{x:6,y:6,w:30,h:18,n:"Chung cư Vân Tịch"},{x:56,y:6,w:20,h:14,n:"Tạp hóa Ngọc Lan"},{x:56,y:36,w:30,h:16,n:"Ngân hàng Bình An"}],
+ pts:[
+  {x:20,y:15,time:"18:05",label:"Chung cư Vân Tịch",acc:"±12 m",stay:"31 phút"},
+  {x:66,y:13,time:"18:36",label:"Tạp hóa Ngọc Lan",acc:"±20 m",stay:"6 phút"},
+  {x:70,y:44,time:"19:10",label:"Ngân hàng Bình An (ATM)",acc:"±25 m",stay:"12 phút"},
+  {x:20,y:15,time:"19:50",label:"Chung cư Vân Tịch",acc:"±15 m",stay:"đến 22:41"},
+  {gap:true,from:"22:41",to:"07:45",text:"Không có dữ liệu vị trí (tắt dịch vụ vị trí hoặc hết pin)"}
+ ]};
+const P=g.pts.filter(p=>!p.gap);
+const svg=`<svg class="map" viewBox="0 0 100 60">${g.roads.map(r=>`<line x1="${r[0]}" y1="${r[1]}" x2="${r[2]}" y2="${r[3]}" stroke="#fff" stroke-width="3"/>`).join("")}${g.places.map(p=>`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="#cfd8c8" stroke="#aab7a3" stroke-width=".4"/><text x="${p.x+1.5}" y="${p.y+4}" font-size="2.6" fill="#51604a">${e(p.n)}</text>`).join("")}<polyline points="${P.map(p=>p.x+","+p.y).join(" ")}" fill="none" stroke="#1b6ec2" stroke-width=".7" stroke-dasharray="1.6 1.2"/>${P.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="${parseInt(p.acc.replace(/\D/g,""))/10}" fill="#1b6ec222"/><circle cx="${p.x}" cy="${p.y}" r="1.7" fill="#1b6ec2"/><text x="${p.x}" y="${p.y+.9}" font-size="2.2" fill="#fff" text-anchor="middle">${i+1}</text>`).join("")}</svg>`;
+let n=0;
+document.getElementById("doc").innerHTML=`<div class="win"><div class="top"><span>${e(g.app)}</span><span>${g.day}</span></div>${svg}<table><tr><th>#</th><th>Giờ</th><th>Địa điểm</th><th>Độ chính xác</th><th>Thời gian ở lại</th></tr>${g.pts.map(p=>p.gap?`<tr class="gap"><td></td><td class="t">${p.from}–${p.to}</td><td colspan="3">${e(p.text)}</td></tr>`:`<tr><td>${++n}</td><td class="t">${p.time}</td><td>${e(p.label)}</td><td>${p.acc}</td><td>${p.stay}</td></tr>`).join("")}</table><div class="note">Độ chính xác là bán kính sai số ước tính của định vị. Vòng tròn mờ trên bản đồ thể hiện sai số này.</div></div>`;
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

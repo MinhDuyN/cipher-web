@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV001 · Biên bản khám nghiệm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#23170f;--paper:#f7f6f2;--ink:#1b1b1d;--blue:#22398f;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:Tinos,"Times New Roman",serif}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.page{container-type:inline-size;max-width:760px;margin:22px auto;width:calc(100% - 24px)}
+.sheet{position:relative;aspect-ratio:210/297;background:var(--paper);padding:8cqw 9cqw;font-size:2.05cqw;line-height:1.5;box-shadow:0 2px 3px #0008,0 18px 40px #0008;transform:rotate(-.25deg)}
+.page:nth-child(2) .sheet{transform:rotate(.3deg)}
+.clip{position:absolute;top:2.5cqw;left:3cqw;width:5cqw;height:1cqw;border-radius:1cqw;background:#8c8f92;transform:rotate(-32deg)}
+.top{display:flex;justify-content:space-between;text-align:center;font-weight:700;font-size:.92em}
+.top u{text-underline-offset:.4em}
+h1{text-align:center;font-size:1.35em;margin:1.4em 0 .1em}
+.sub{text-align:center;font-style:italic;margin:0 0 1.2em}
+h2{font-size:1em;margin:1.1em 0 .4em}
+p{margin:.4em 0;text-align:justify;text-indent:2.5em}
+table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.93em}
+td,th{border:1px solid var(--ink);padding:.3em .6em;vertical-align:top}
+.sign{display:flex;justify-content:space-around;text-align:center;margin-top:2em;font-weight:700;position:relative}
+.sign svg{display:block;width:14cqw;margin:.3em auto;fill:none;stroke:var(--blue);stroke-width:2}
+.stamp{position:absolute;right:6%;top:.6em;width:15cqw;aspect-ratio:1;border:.45cqw double var(--red);border-radius:50%;display:grid;place-content:center;color:var(--red);font-size:.85em;transform:rotate(-12deg);opacity:.75;mix-blend-mode:multiply}
+footer{position:absolute;left:9cqw;right:9cqw;bottom:4cqw;display:flex;justify-content:space-between;font-size:.85em}
+</style>
+</head>
+<body>
+<header><span>Mẫu · Giấy tờ cơ quan: biên bản, pháp y, xét nghiệm (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+// Dữ liệu tách khỏi cách vẽ: trong game, mảng này đến từ server (evidence.pages).
+const pages = [
+ [
+  {t:"letterhead",left:["TỔ ĐIỀU TRA KHU VỰC VÂN TỊCH","(HƯ CẤU)","Số: 001/BB-KNHT"],date:"Vân Tịch, ngày 22 tháng 11 năm 2026"},
+  {t:"title",text:"BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG",sub:"(Kèm trích kết luận giám định pháp y)"},
+  {t:"p",text:"Ngày 22/11/2026, tổ điều tra tiến hành khám nghiệm căn hộ P.1204, chung cư Vân Tịch, sau khi thi thể được phát hiện lúc 07 giờ 45 cùng ngày."},
+  {t:"h",text:"I. THÔNG TIN NẠN NHÂN"},
+  {t:"table",rows:[["Họ tên","Đỗ Khánh Linh, 29 tuổi"],["Nơi ở","Căn hộ P.1204, chung cư Vân Tịch"],["Nghề nghiệp, chức vụ","Thành viên Ban Kiểm soát cư dân"],["Vị trí phát hiện","Tại bàn làm việc trong căn hộ"]]},
+  {t:"h",text:"II. TÌNH TRẠNG HIỆN TRƯỜNG"},
+  {t:"p",text:"Không ghi nhận dấu vết xô xát hay ngoại lực trên thi thể. Không phát hiện dấu hiệu cạy phá, đột nhập tại cửa căn hộ."},
+  {t:"p",text:"Trên bàn làm việc có một ly trà hoa cúc. Ly được niêm phong, chuyển giám định."}
+ ],
+ [
+  {t:"h",text:"III. TRÍCH KẾT LUẬN GIÁM ĐỊNH PHÁP Y"},
+  {t:"table",rows:[["Thời gian tử vong ước tính","Từ 22 giờ 30 đến 23 giờ 30 ngày 21/11/2026"],["Cơ chế tử vong","Suy hô hấp cấp do ngộ độc Clonazepam"],["Ly trà hoa cúc","Phát hiện Clonazepam (dạng dung dịch, không màu, không mùi)"],["Tổn thương ngoại lực","Không ghi nhận"]]},
+  {t:"p",text:"Biên bản được lập để phục vụ công tác điều tra. Nguồn gốc của chất độc và người đưa chất này vào ly trà chưa được kết luận."},
+  {t:"sign",who:["ĐIỀU TRA VIÊN","GIÁM ĐỊNH VIÊN"]}
+ ]
+];
+const scribble = '<svg viewBox="0 0 120 40"><path d="M5 30C25 0 30 2 28 22S50 8 58 18s8 16 20 2 14-8 16 2 12 4 22-8"/></svg>';
+const draw = {
+ letterhead:b=>`<div class="top"><div>${b.left[0]}<br>${b.left[1]}<br><span style="font-weight:400">${b.left[2]}</span></div><div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><u>Độc lập - Tự do - Hạnh phúc</u><br><i style="font-weight:400">${b.date}</i></div></div>`,
+ title:b=>`<h1>${b.text}</h1><div class="sub">${b.sub}</div>`,
+ h:b=>`<h2>${b.text}</h2>`,
+ p:b=>`<p>${b.text}</p>`,
+ table:b=>`<table>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?"":' style="width:32%;font-weight:700"'}>${c}</td>`).join("")}</tr>`).join("")}</table>`,
+ sign:b=>`<div class="sign">${b.who.map(w=>`<div>${w}<br><span style="font-weight:400;font-style:italic">(đã ký)</span>${scribble}</div>`).join("")}<div class="stamp">HỒ SƠ<br>HƯ CẤU</div></div>`
+};
+document.getElementById("doc").innerHTML = pages.map((blocks,i)=>
+ `<div class="page"><article class="sheet"><span class="clip"></span>${blocks.map(b=>draw[b.t](b)).join("")}<footer><span>Số: 001/BB-KNHT</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
+addEventListener("keydown",e=>{if(e.key==="Escape")history.back()});
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu email</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.win{max-width:760px;margin:22px auto;width:calc(100% - 24px);background:#f3f5f8;color:#1c2430;box-shadow:0 18px 40px #000a}
+.top{display:flex;justify-content:space-between;padding:9px 14px;background:#2b3a55;color:#fff;font-size:13px}
+.mail{background:#fff;margin:12px;border:1px solid #d5dbe3}
+.hd{padding:10px 14px;border-bottom:1px solid #e3e8ee;font-size:13px}
+.hd h2{margin:0 0 6px;font-size:17px}
+.hd div{display:flex;gap:8px;padding:1px 0}.hd span:first-child{width:52px;color:#6b7686;flex:none}
+.tx{padding:12px 16px;font-size:14px;line-height:1.55}.tx p{margin:.5em 0}
+.q{margin:10px 16px 12px;padding-left:10px;border-left:3px solid #c5cdd8;color:#5b6676;font-size:13px}
+.att{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}.att span{border:1px solid #cfd6df;background:#f3f5f8;padding:4px 9px;font-size:12px}
+.fl{display:inline-block;margin-left:8px;padding:0 7px;border-radius:9px;background:#fde9c8;color:#7a5200;font-size:11px;font-weight:600}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Email (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+// bcc chỉ hiện ở thư ĐÃ GỬI (thư nhận không thấy bcc). flag: "Đã gửi", "Thư nháp", "Thùng rác"...
+const m={app:"Hộp thư · Lan Anh Mail (hư cấu)",mails:[
+ {from:"Đỗ Khánh Linh <linh.do@vantich.example>",to:"Ban Kiểm soát <bks@vantich.example>",cc:"",bcc:"Lê Văn Hải <hai.le@mail.example>",date:"Thứ Sáu, 20/11/2026 16:48",subject:"Báo cáo thu chi Q4: số liệu chưa khớp",flag:"Đã gửi",
+  body:["Kính gửi Ban,","Sau khi đối chiếu sổ quỹ, tôi thấy khoản chi sửa thang máy tháng 9 chưa có biên nhận. Tôi sẽ trình bày trong cuộc họp thứ Hai.","Trân trọng,","Khánh Linh"],att:[["so_quy_Q4.xlsx","84 KB"],["scan_bien_nhan.pdf","1,2 MB"]],quote:""},
+ {from:"Trần Thị Hạnh <hanh.tran@vantich.example>",to:"Đỗ Khánh Linh <linh.do@vantich.example>",cc:"Quản lý tòa nhà <ql@vantich.example>",date:"Thứ Sáu, 20/11/2026 17:30",subject:"Re: Báo cáo thu chi Q4: số liệu chưa khớp",flag:"",
+  body:["Chị Linh,","Chị gửi file cho ban rồi thì thôi nhé, để tôi xử lý nội bộ trước."],att:[],quote:"Sau khi đối chiếu sổ quỹ, tôi thấy khoản chi sửa thang máy tháng 9 chưa có biên nhận…"}
+]};
+const row=(k,v)=>v?`<div><span>${k}</span><span>${e(v)}</span></div>`:"";
+document.getElementById("doc").innerHTML=`<div class="win"><div class="top"><span>${e(m.app)}</span><span>Chế độ xem hồ sơ</span></div>${m.mails.map(x=>`<div class="mail"><div class="hd"><h2>${e(x.subject)}${x.flag?`<span class="fl">${e(x.flag)}</span>`:""}</h2>${row("Từ",x.from)}${row("Đến",x.to)}${row("Cc",x.cc)}${row("Bcc",x.bcc)}${row("Ngày",x.date)}</div><div class="tx">${x.body.map(p=>`<p>${e(p)}</p>`).join("")}</div>${x.quote?`<div class="q">${e(x.quote)}</div>`:""}${x.att.length?`<div class="att">${x.att.map(a=>`<span>📎 ${e(a[0])} · ${a[1]}</span>`).join("")}</div>`:""}</div>`).join("")}</div>`;
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu thuộc tính tệp</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
+
+.dlg{width:min(520px,calc(100% - 24px));margin:24px auto;background:#f0f0f0;color:#111;box-shadow:0 18px 40px #000a;font-size:13px}
+.tt{background:#fff;padding:8px 12px;border-bottom:1px solid #ccc;font-weight:600}
+.tb{display:flex;gap:2px;padding:8px 10px 0;background:#f0f0f0}.tb span{padding:5px 12px;border:1px solid #bbb;border-bottom:0;background:#e5e5e5}.tb span.on{background:#fff}
+.bd{background:#fff;margin:0 10px 10px;border:1px solid #bbb;padding:8px 12px}
+h4{margin:10px 0 4px;font-size:12px;color:#444;border-bottom:1px solid #ddd}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:3px 8px;font-size:12.5px}.kv span{color:#555}.kv b{font-weight:400;overflow-wrap:anywhere}
+.ft{padding:0 10px 10px;text-align:right}.ft span{display:inline-block;border:1px solid #999;background:#e6e6e6;padding:4px 18px;margin-left:6px}
+
+</style>
+</head>
+<body>
+<header><span>Mẫu · Thuộc tính tệp, siêu dữ liệu ảnh (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
+const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
+
+// Thuộc tính tệp là bằng chứng chống làm giả: ngày tạo SAU ngày sửa = đã sao chép; thiết bị, phần mềm, GPS có thể mâu thuẫn lời khai.
+const f={title:"Thuộc tính: IMG_20261121_2241.jpg",tabs:["Chung","Chi tiết","Bảo mật"],on:1,groups:[
+ {h:"Tệp",rows:[["Loại tệp","Ảnh JPEG (.jpg)"],["Kích thước","2,41 MB (2.527.104 byte)"],["Ngày tạo","22/11/2026 10:14:22"],["Ngày sửa","21/11/2026 22:41:09"],["Ngày truy cập","22/11/2026 10:20:05"]]},
+ {h:"Máy ảnh",rows:[["Thiết bị chụp","Điện thoại Hoa Mai X5 (hư cấu)"],["Ngày chụp","21/11/2026 22:41:09"],["Phần mềm","Hoa Mai Camera 4.2"],["Chỉnh sửa bằng","(không có)"]]},
+ {h:"Vị trí",rows:[["Vĩ độ / kinh độ","(không có dữ liệu GPS)"]]},
+ {h:"Toàn vẹn",rows:[["SHA-256 (rút gọn)","a41f…9c07"],["Trạng thái chữ ký số","Không có"]]}
+]};
+document.getElementById("doc").innerHTML=`<div class="dlg"><div class="tt">${e(f.title)}</div><div class="tb">${f.tabs.map((t,i)=>`<span class="${i===f.on?"on":""}">${t}</span>`).join("")}</div><div class="bd">${f.groups.map(g=>`<h4>${e(g.h)}</h4><div class="kv">${g.rows.map(r=>`<span>${e(r[0])}</span><b>${e(r[1])}</b>`).join("")}</div>`).join("")}</div><div class="ft"><span>OK</span><span>Hủy</span></div></div>`;
+
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>
