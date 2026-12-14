@@ -3,7 +3,7 @@ export class GameError extends Error {}
 const must = (ok, msg) => { if (!ok) throw new GameError(msg); };
 
 export const newState = (c) => ({ stage: 0, task: 0, statement: 0, score: c.startScore ?? 1000,
-  revealed: [], viewed: [], hints: {}, board: {}, done: false });
+  revealed: [], viewed: [], hints: {}, board: {}, passwords: {}, submissions: {}, done: false });
 
 const task = (c, s) => c.stages[s.stage].tasks[s.task];
 const key = (c, s) => `${task(c, s).id}:${s.statement}`;
@@ -41,6 +41,13 @@ export function view(c, s) {
 }
 
 export const actions = {
+  unlock(c, s, { password }) {
+    const t = task(c, s);
+    must(t.password, 'Nhiệm vụ này không yêu cầu mật khẩu');
+    must(typeof password === 'string' && password === t.password, 'Mật khẩu không đúng');
+    s.passwords[t.id] = true;
+    return { unlocked: true };
+  },
   open(c, s, { folderId }) {
     for (const e of available(c, s))
       if (e.folder === folderId && !s.revealed.includes(e.id)) s.revealed.push(e.id);
@@ -82,6 +89,23 @@ export const actions = {
     const stageCleared = s.stage;
     if (stageCleared === c.stages.length - 1) s.done = true; else s.stage++;
     return { correct, stageCleared };
+  },
+  submit(c, s, { taskId, evidenceIds }) {
+    must(!s.done, 'Vụ án đã kết thúc');
+    const t = task(c, s);
+    must(t.id === taskId && t.submitEvidence, 'Câu hỏi này không yêu cầu nộp chứng cứ');
+    must(Array.isArray(evidenceIds) && evidenceIds.length <= 2, 'Chỉ được nộp tối đa 2 chứng cứ');
+    for (const id of evidenceIds) must(s.revealed.includes(id), 'Tài liệu chưa được mở');
+    must(evidenceIds.length >= (t.submitEvidence.min ?? 1), 'Chưa đủ chứng cứ');
+    const correct = (t.submitEvidence.ids ?? []).every(id => evidenceIds.includes(id)) && evidenceIds.length === (t.submitEvidence.ids ?? []).length;
+    if (!correct) { s.score = Math.max(0, s.score - (c.penalty?.wrongEvidence ?? 50)); return { correct }; }
+    s.submissions[t.id] = evidenceIds;
+    s.statement = 0;
+    if (++s.task < c.stages[s.stage].tasks.length) return { correct, submitted: true };
+    s.task = 0;
+    const stageCleared = s.stage;
+    if (stageCleared === c.stages.length - 1) s.done = true; else s.stage++;
+    return { correct, submitted: true, stageCleared };
   },
   board(c, s, { board }) {
     must(board && typeof board === 'object' && JSON.stringify(board).length < 20000, 'Bàn không hợp lệ');

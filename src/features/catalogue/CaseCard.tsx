@@ -25,6 +25,7 @@ export function CaseCard({ caseItem }: CaseCardProps) {
         sublabel={caseItem.coverCaption}
         variant="cover"
         sealed={!isOpenable}
+        assetUrl={caseItem.coverAssetUrl}
       />
 
       <div className="flex flex-1 flex-col justify-between p-6">

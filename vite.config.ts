@@ -6,6 +6,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': '/src' } },
   server: {
+    proxy: {
+      '/api': 'http://localhost:3001',
+      '/files': 'http://localhost:3001',
+    },
     headers: {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
+import { EvidenceTemplateDocument } from './EvidenceTemplateDocument';
 
 interface DocumentViewerModalProps {
   item: UnlockedPlayerEvidenceDTO;
@@ -157,6 +158,7 @@ export function DocumentViewerModal({
             }}
             className="mx-auto max-w-2xl space-y-6 transition-transform"
           >
+            {!item.templateData && <>
             {/* Documentary Visual Plate */}
             <div className="relative flex aspect-[16/9] flex-col justify-between rounded border border-hairline-strong bg-gradient-to-br from-[#1A1E26] via-[#12161D] to-[#0B0D10] p-5">
               <div className="flex items-center justify-between font-mono text-[11px] text-brass">
@@ -185,14 +187,14 @@ export function DocumentViewerModal({
 
               <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                 <span>Phòng Điều Tra · Trình xem tài liệu</span>
-                <span>Tư liệu mẫu xem trước</span>
+                <span>Tư liệu hồ sơ</span>
               </div>
             </div>
+            </>}
 
-            {/* Archival Transcript / Notes Sheet */}
-            <div className="rounded border border-hairline bg-charcoal p-6 sm:p-7">
+            {item.templateData ? <EvidenceTemplateDocument item={item} assetUrl={primaryAssetUrl} /> : <div className="rounded border border-hairline bg-charcoal p-6 sm:p-7">
               <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-brass uppercase">
-                Nội dung tài liệu (Dữ liệu xem trước)
+                Nội dung tài liệu
               </p>
               <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
                 {paragraphs.map((line, index) => (
@@ -208,7 +210,7 @@ export function DocumentViewerModal({
                   </p>
                 ))}
               </div>
-            </div>
+            </div>}
           </div>
         </div>
       </div>

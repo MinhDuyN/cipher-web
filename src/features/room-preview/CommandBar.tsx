@@ -74,7 +74,7 @@ export function CommandBar({
             <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-ink-muted">
               <span>{caseHeader.caseCode}</span>
               <span>·</span>
-              <span>PHÒNG XEM TRƯỚC</span>
+              <span>PHÒNG ĐIỀU TRA</span>
             </div>
           </div>
         </div>

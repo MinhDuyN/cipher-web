@@ -97,6 +97,7 @@ export function CaseDetailHero({ caseDetail }: CaseDetailHeroProps) {
                 sublabel={caseDetail.coverCaption}
                 variant="cover"
                 sealed={caseDetail.status === 'coming_soon'}
+                assetUrl={caseDetail.coverAssetUrl}
               />
             </div>
           </div>

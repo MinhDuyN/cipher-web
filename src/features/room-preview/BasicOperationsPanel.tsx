@@ -41,7 +41,7 @@ export function BasicOperationsPanel({ onClose }: BasicOperationsPanelProps) {
       <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
         <div>
           <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-brass uppercase">
-            Hướng dẫn phòng chơi · Xem trước
+            Hướng dẫn phòng chơi
           </p>
           <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
             Thao tác cơ bản

@@ -33,7 +33,7 @@ export function RoomPreviewPage() {
     [],
     {
       errorMessage:
-        'Không thể khởi tạo phòng điều tra xem trước lúc này. Vui lòng thử lại.',
+        'Không thể khởi tạo phòng điều tra lúc này. Vui lòng thử lại.',
     },
   );
 
@@ -72,7 +72,7 @@ export function RoomPreviewPage() {
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-obsidian px-4 text-center text-ink-primary">
         <p className="text-sm text-ink-secondary">
-          Chưa có dữ liệu cho phòng điều tra xem trước.
+          Chưa có dữ liệu cho phòng điều tra.
         </p>
       </div>
     );

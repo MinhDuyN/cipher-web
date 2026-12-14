@@ -19,5 +19,6 @@ export interface PublicCharacterProfile {
   publicNote: string;
   assetNote: string;
   portraitAssetId?: string | null;
+  portraitAssetUrl?: string | null;
   isCanonPendingSync: boolean;
 }

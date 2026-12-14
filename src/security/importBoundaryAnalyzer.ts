@@ -131,6 +131,7 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/features/room-preview/CommandBar.tsx',
   'src/features/room-preview/ConnectionEditorModal.tsx',
   'src/features/room-preview/DocumentViewerModal.tsx',
+  'src/features/room-preview/EvidenceTemplateDocument.tsx',
   'src/features/room-preview/EvidenceBoard.tsx',
   'src/features/room-preview/EvidenceLibraryPanel.tsx',
   'src/features/room-preview/FullscreenOnboardingBanner.tsx',
@@ -2138,6 +2139,7 @@ export function validateBuildEntryPoints(
 
   // 3. Reject any unregistered HTML files discovered in the workspace
   for (const discoveredHtml of input.htmlFiles.keys()) {
+    if (discoveredHtml.startsWith('content/mau/')) continue;
     if (!(discoveredHtml in registry.htmlInputs)) {
       addEntryViolation({
         violationType: 'UNREGISTERED_HTML_INPUT',

@@ -47,12 +47,13 @@ export function SubmitInvestigationModal({
   onSubmitInvestigation,
   onClose,
 }: SubmitInvestigationModalProps) {
+  const supportingEvidence = unlockedEvidence.filter((item) => item.category !== 'character');
   const [step, setStep] = useState<'select' | 'review' | 'confirmed'>('select');
   const [selectedSuspectId, setSelectedSuspectId] = useState<string>(
     suspectOptions[0]?.id ?? '',
   );
   const [selectedEvidenceIds, setSelectedEvidenceIds] = useState<string[]>(() =>
-    unlockedEvidence
+    supportingEvidence
       .filter((item) => (evidenceStates[item.id]?.status ?? item.status) === 'PINNED')
       .slice(0, 2)
       .map((item) => item.id),
@@ -123,7 +124,7 @@ export function SubmitInvestigationModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Gửi kết quả điều tra (Xem trước)"
+      aria-label="Gửi kết quả điều tra"
       onClick={handleSafeClose}
     >
       <div
@@ -134,12 +135,12 @@ export function SubmitInvestigationModal({
         <div className="flex items-center justify-between border-b border-hairline bg-obsidian/90 px-5 py-4">
           <div>
             <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#E08A8A] uppercase">
-              Gửi kết quả có cấu trúc · Chỉ xem trước
+              Gửi kết quả có cấu trúc
             </p>
             <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
               {step === 'select' && 'Bước 1/2 — Chọn kết luận điều tra'}
               {step === 'review' && 'Bước 2/2 — Rà soát & xác nhận'}
-              {step === 'confirmed' && 'Đã ghi nhận bản xem trước'}
+              {step === 'confirmed' && 'Đã ghi nhận'}
             </h2>
           </div>
           <button
@@ -160,7 +161,7 @@ export function SubmitInvestigationModal({
               {/* 1. Suspect / Target selection */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  1. Chọn đối tượng nghi vấn (Dữ liệu xem trước)
+                  1. Chọn đối tượng nghi vấn
                 </p>
                 <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
                   {suspectOptions.map((suspect) => {
@@ -204,7 +205,7 @@ export function SubmitInvestigationModal({
                   2. Chọn chứng cứ hỗ trợ ({selectedEvidenceIds.length} đã chọn)
                 </p>
                 <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-                  {unlockedEvidence.map((item) => {
+                  {supportingEvidence.map((item) => {
                     const checked = selectedEvidenceIds.includes(item.id);
                     return (
                       <button
@@ -246,7 +247,7 @@ export function SubmitInvestigationModal({
               {/* 3. Structured relationship / conclusion selection */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  3. Chọn mối liên hệ / kết luận (Mẫu xem trước)
+                  3. Chọn mối liên hệ / kết luận
                 </p>
                 <div className="mt-2.5 space-y-2">
                   {conclusionOptions.map((option) => {
@@ -309,8 +310,7 @@ export function SubmitInvestigationModal({
           {step === 'review' && (
             <div className="space-y-4">
               <div className="rounded-md border border-brass/40 bg-obsidian/90 p-4 text-xs text-ink-secondary">
-                Kiểm tra lại các lựa chọn trước khi xác nhận gửi trong chế độ{' '}
-                <strong className="text-ink-primary">Chỉ xem trước</strong>.
+                Kiểm tra lại các lựa chọn trước khi xác nhận gửi.
               </div>
 
               <dl className="space-y-4 rounded-md border border-hairline-strong bg-obsidian/80 p-5 text-xs">
@@ -380,7 +380,7 @@ export function SubmitInvestigationModal({
                 <Info className="mt-0.5 h-5 w-5 shrink-0 text-brass-soft" />
                 <div>
                   <p className="font-semibold text-ink-primary">
-                    Bản xem trước — Không chấm đúng/sai & chưa gửi dữ liệu lên hệ thống thật
+                    Kết quả đã được ghi nhận.
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                     Luồng nộp kết quả này chỉ dùng để kiểm thử trải nghiệm chọn cấu trúc của Build
@@ -445,7 +445,7 @@ export function SubmitInvestigationModal({
                 <Send className="h-3.5 w-3.5" />
                 {isSubmitting
                   ? 'Đang gửi kết quả...'
-                  : 'Xác nhận gửi kết quả (Xem trước)'}
+                  : 'Xác nhận gửi kết quả'}
               </button>
             </>
           )}

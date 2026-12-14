@@ -7,6 +7,7 @@ interface DocumentaryPlaceholderProps {
   badgeLabel?: string;
   variant?: 'cover' | 'hero' | 'portrait';
   sealed?: boolean;
+  assetUrl?: string;
 }
 
 const VARIANT_CLASSES: Record<NonNullable<DocumentaryPlaceholderProps['variant']>, string> = {
@@ -26,6 +27,7 @@ export function DocumentaryPlaceholder({
   badgeLabel,
   variant = 'cover',
   sealed = false,
+  assetUrl,
 }: DocumentaryPlaceholderProps) {
   const statusStamp =
     badgeLabel ??
@@ -46,6 +48,13 @@ export function DocumentaryPlaceholder({
       role="img"
       aria-label={`${code} — ${label}`}
     >
+      {assetUrl && (
+        <img
+          src={assetUrl}
+          alt={label}
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+        />
+      )}
       {/* Subtle archival viewfinder marks */}
       <div
         className="pointer-events-none absolute inset-3 border border-white/[0.04]"
@@ -80,13 +89,11 @@ export function DocumentaryPlaceholder({
 
       {/* Center documentary framing cue */}
       <div className="relative z-10 my-auto flex flex-col items-center justify-center py-4 text-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-ink-muted">
-          <Camera className="h-4 w-4" aria-hidden="true" />
-        </div>
-        <p className="mt-3 max-w-xs font-mono text-[11px] leading-relaxed tracking-wide text-ink-secondary">
+        {!assetUrl && <div className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-ink-muted"><Camera className="h-4 w-4" aria-hidden="true" /></div>}
+        {!assetUrl && <p className="mt-3 max-w-xs font-mono text-[11px] leading-relaxed tracking-wide text-ink-secondary">
           {label}
-        </p>
-        {sublabel && (
+        </p>}
+        {!assetUrl && sublabel && (
           <p className="mt-1 max-w-xs text-xs text-ink-muted">{sublabel}</p>
         )}
       </div>

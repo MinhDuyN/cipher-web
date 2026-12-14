@@ -17,6 +17,28 @@ const released = c => !c.releaseAt || Date.parse(c.releaseAt) <= Date.now();
 const files = join(dir, 'files');
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4' };
 const send = (res, code, data) => res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(data));
+const publicCase = c => ({
+  id: c.id, slug: c.id, code: c.public?.code ?? c.code, title: c.public?.title ?? c.title,
+  subtitle: c.public?.subtitle ?? '', version: c.public?.version ?? '1.0', status: c.public?.status ?? 'available',
+  difficulty: c.public?.difficulty ?? 'standard', locationLabel: c.public?.locationLabel ?? c.place,
+  eraLabel: c.public?.eraLabel ?? 'Điều tra tài liệu thực tế', teaser: c.public?.teaser ?? '',
+  coverCaption: c.public?.coverCaption ?? '', coverAssetHint: c.public?.coverAssetHint ?? '', coverAssetUrl: c.cover,
+  featured: Boolean(c.public?.featured), tags: c.public?.tags ?? [], metrics: {
+    characterCount: c.people?.length ?? 0, missionCount: c.stages?.length ?? 0,
+    evidenceCount: c.evidence?.length ?? 0, estimatedDuration: c.public?.estimatedDuration ?? '30–45 phút',
+  }, publicBriefing: c.public?.publicBriefing ?? [], investigationScope: c.public?.investigationScope ?? [],
+  publicCharacters: c.public?.publicCharacters ?? [], playModesNotice: c.public?.playModesNotice ?? {
+    supportedNow: 'Chơi ngay', guestNote: 'Không cần đăng ký.', accountNote: 'Tiến trình theo phiên chơi.',
+  }, canonNotice: c.public?.canonNotice,
+});
+const hydrateEvidence = e => {
+  const source = e.data?.source;
+  if (!source) return e;
+  try {
+    const file = resolve(dir, '..', source);
+    return { ...e, templateData: JSON.parse(readFileSync(file, 'utf8')) };
+  } catch { return e; }
+};
 
 async function body(req) {
   let raw = '';
@@ -35,9 +57,12 @@ createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
       return createReadStream(file).pipe(res);
     }
-    if (root === 'api' && a === 'cases' && req.method === 'GET')
-      return send(res, 200, [...cases.values()].map(c => ({ id: c.id, code: c.code, title: c.title, place: c.place,
-        cover: c.cover, releaseAt: c.releaseAt ?? null, open: released(c) })));
+    if (root === 'api' && a === 'cases' && !id && req.method === 'GET')
+      return send(res, 200, [...cases.values()].filter(released).map(publicCase));
+    if (root === 'api' && a === 'cases' && id && req.method === 'GET') {
+      const c = cases.get(id);
+      return c && released(c) ? send(res, 200, publicCase(c)) : send(res, 404, { error: 'Hồ sơ chưa mở' });
+    }
 
     if (root === 'api' && a === 'sessions') {
       const input = req.method === 'POST' ? await body(req) : {};
@@ -58,7 +83,9 @@ createServer(async (req, res) => {
         result = actions[action](c, state, input);
         put.run(id, c.id, JSON.stringify(state));
       }
-      return send(res, 200, { sessionId: id, ...view(c, state), result });
+      const playerView = view(c, state);
+      playerView.evidence = playerView.evidence.map(hydrateEvidence);
+      return send(res, 200, { sessionId: id, ...playerView, result });
     }
     send(res, 404, { error: 'Sai đường dẫn' });
   } catch (e) {

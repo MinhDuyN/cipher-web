@@ -85,4 +85,31 @@ export const mockCaseRepository: CaseRepository = {
   },
 };
 
-export const caseRepository: CaseRepository = mockCaseRepository;
+const apiCase = async (url: string, signal?: AbortSignal): Promise<CaseDetail[]> => {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error('Không thể tải hồ sơ vụ án.');
+  return await response.json() as CaseDetail[];
+};
+
+export const caseRepository: CaseRepository = {
+  async listCases(filter = 'all', options) {
+    assertNotAborted(options?.signal);
+    const items = await apiCase('/api/cases', options?.signal);
+    return filter === 'all' ? items : items.filter(item => item.status === filter);
+  },
+  async getFeaturedCase(options) {
+    const items = await apiCase('/api/cases', options?.signal);
+    return items.find(item => item.featured) ?? items[0] ?? null;
+  },
+  async getCaseBySlug(slug, options) {
+    if (!slug?.trim()) return null;
+    const response = await fetch(`/api/cases/${encodeURIComponent(slug.trim().toLowerCase())}`, { signal: options?.signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error('Không thể tải hồ sơ vụ án.');
+    return await response.json() as CaseDetail;
+  },
+  async getHowToPlaySteps(options) {
+    assertNotAborted(options?.signal);
+    return HOW_TO_PLAY_STEPS.map(step => ({ ...step }));
+  },
+};

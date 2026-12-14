@@ -31,6 +31,7 @@ export function PublicCharactersSection({ characters }: PublicCharactersSectionP
               label={character.assetNote}
               badgeLabel="Chân dung sẽ được cập nhật"
               variant="portrait"
+              assetUrl={character.portraitAssetUrl ?? undefined}
             />
             <div className="flex flex-1 flex-col p-5">
               <div className="flex items-center justify-between gap-2">

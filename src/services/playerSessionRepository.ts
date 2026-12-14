@@ -513,5 +513,56 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
   },
 };
 
+type ServerView = {
+  sessionId: string; stage: number; score: number; done: boolean; board: Record<string, unknown>;
+  case: { id: string; code: string; title: string; stageCount: number; intro: { speaker: string; text: string }[] };
+  people: { id: string; name: string; role: string; victim?: boolean }[];
+  evidence: { id: string; code: string; folder: string; stage: number; type: string; title: string; template?: string; templateData?: unknown; summary: string; documentTypeLabel: string; timestampLabel: string; contentMarkdown: string; assets: { category: string; deliveryUrl: string; altText: string }[] }[];
+  task: { id: string; type: 'choice' | 'person' | 'confront'; question: string; options?: { id: string; label: string }[]; hints: string[]; hintsLeft: number } | null;
+};
+
+const serverBoardStates = new Map<string, SessionBoardState>();
+const toAsset = (caseId: string, item: ServerView['evidence'][number], asset: ServerView['evidence'][number]['assets'][number]) => ({
+  assetId: `${caseId}-${item.id}`,
+  category: asset.category === 'evidence' ? 'evidence' : 'scene',
+  deliveryType: 'private_signed',
+  deliveryUrl: asset.deliveryUrl,
+  expiresAt: new Date(Date.now() + 86400000).toISOString(),
+  altText: asset.altText,
+} as const);
+
+function serverBundle(v: ServerView): PlayerSessionBundle {
+  const sessionId = v.sessionId;
+  const now = new Date().toISOString();
+  const evidenceItems: PlayerEvidenceDTO[] = v.evidence.map((item, index) => ({
+    id: item.id, code: item.code, title: item.title, category: item.type === 'character' ? 'character' : item.type === 'photo' ? 'scene_photos' : item.type === 'chat' ? 'documents_records' : 'forensic_exam', status: 'NEW', summary: item.summary, documentTypeLabel: item.documentTypeLabel, timestampLabel: item.timestampLabel, contentMarkdown: item.contentMarkdown, template: item.template, templateData: item.templateData, assets: item.assets.map(a => toAsset(v.case.id, item, a)), boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 },
+  }));
+  const evidenceStates: Record<string, SessionEvidenceState> = Object.fromEntries(evidenceItems.map((item, index) => [item.id, { sessionId, evidenceId: item.id, status: 'NEW', boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 }, unlockedAt: now, viewedAt: null, pinnedAt: null }]));
+  const boardState: SessionBoardState = { sessionId, evidenceStates, connections: [], updatedAt: now };
+  serverBoardStates.set(sessionId, boardState);
+  const missions: PlayerMissionDTO[] = Array.from({ length: v.case.stageCount }, (_, i) => i < v.stage ? { id: `stage-${i + 1}`, stageNumber: i + 1, stageLabel: `Mission ${i + 1}`, status: 'completed', title: `Mission ${i + 1}`, objective: '', completedNote: '', checklist: [] } : i === v.stage ? { id: v.task?.id ?? `stage-${i + 1}`, stageNumber: i + 1, stageLabel: `Mission ${i + 1}`, status: 'current', title: i === 0 ? 'Bà Mai chết như thế nào?' : `Mission ${i + 1}`, objective: v.task?.question ?? '', checklist: [] } : { id: `stage-${i + 1}`, stageNumber: i + 1, status: 'locked', genericNotice: 'Nhiệm vụ chưa được mở khóa.' });
+  const suspectOptions = v.people.filter(person => !person.victim).map(person => ({ id: person.id, code: person.id.toUpperCase(), label: person.name, roleNote: person.role }));
+  const conclusionOptions = (v.task?.options ?? []).map(option => ({ id: option.id, code: option.id, label: option.label, description: 'Lựa chọn kết luận điều tra' }));
+  return { session: { id: sessionId, caseId: v.case.id, caseSlug: v.case.id, caseVersionId: `${v.case.id}-server`, versionLabel: '1.0', mode: 'guest_solo', guestSessionRef: sessionId, status: 'active', currentMissionId: v.task?.id ?? null, startedAt: now, updatedAt: now }, caseHeader: { caseCode: v.case.code, caseTitle: v.case.title, badge: 'HỒ SƠ MỞ', currentStageLabel: `Mission ${v.stage + 1}`, currentMissionTitle: v.task?.question ?? '' }, missions, evidenceItems, boardState, connectionLabelPresets: [], suspectOptions, conclusionOptions };
+}
+
+const serverPlayerSessionRepository: PlayerSessionRepository = {
+  async startOrLoadPreviewSession(caseSlug, options) {
+    assertNotAborted(options?.signal);
+    const res = await fetch('/api/sessions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ caseId: caseSlug }), signal: options?.signal });
+    if (!res.ok) throw new RepositoryError('system', 'START_FAILED', 'Không thể mở hồ sơ vụ án.');
+    const started = await res.json() as ServerView;
+    const open = await fetch(`/api/sessions/${started.sessionId}/open`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folderId: 'm1' }), signal: options?.signal });
+    if (!open.ok) throw new RepositoryError('system', 'OPEN_FAILED', 'Không thể mở hồ sơ Mission 1.');
+    await open.json();
+    const chars = await fetch(`/api/sessions/${started.sessionId}/open`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folderId: 'chars' }), signal: options?.signal });
+    if (!chars.ok) throw new RepositoryError('system', 'OPEN_FAILED', 'Không thể mở hồ sơ nhân vật.');
+    return serverBundle(await chars.json() as ServerView);
+  },
+  async updateSessionBoardState(sessionId, nextState) { const valid = cloneBoardState(nextState); serverBoardStates.set(sessionId, valid); return valid; },
+  async resetPreviewSessionBoard(sessionId) { const current = serverBoardStates.get(sessionId); if (!current) throw new RepositoryError('business', 'INVALID_SESSION_ID', 'Phiên không tồn tại.'); const next: SessionBoardState = { ...current, evidenceStates: Object.fromEntries(Object.entries(current.evidenceStates).map(([id, s]) => [id, { ...s, status: 'NEW' as const, pinnedAt: null, viewedAt: null }])) }; serverBoardStates.set(sessionId, next); return cloneBoardState(next); },
+  async submitMissionAttempt(request, options) { assertNotAborted(options?.signal); const res = await fetch(`/api/sessions/${request.sessionId}/submit`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ taskId: request.missionId, evidenceIds: request.evidenceIds }), signal: options?.signal }); if (!res.ok) throw new RepositoryError('business', 'SUBMIT_FAILED', 'Không thể nộp kết quả.'); const data = await res.json(); return { submissionId: `server-${Date.now()}`, sessionId: request.sessionId, missionId: request.missionId, outcome: data.result?.correct ? 'accepted' : 'needs_revision', recordedAt: new Date().toISOString(), message: data.result?.correct ? 'Đã ghi nhận.' : 'Chưa đúng.' }; },
+};
+
 export const playerSessionRepository: PlayerSessionRepository =
-  mockPlayerSessionRepository;
+  typeof window === 'undefined' ? mockPlayerSessionRepository : serverPlayerSessionRepository;

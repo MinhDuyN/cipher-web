@@ -80,7 +80,7 @@ export function EvidenceLibraryPanel({
       <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
         <div>
           <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-brass uppercase">
-            Danh mục chứng cứ · Xem trước
+            Danh mục chứng cứ
           </p>
           <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
             Thư viện chứng cứ ({unlockedCount}/{evidenceItems.length} đã mở)
