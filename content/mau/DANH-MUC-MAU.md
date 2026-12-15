@@ -2,7 +2,7 @@
 
 Tài liệu này đọc cùng script.md và assets.md. Nó cho biết mỗi loại bằng chứng trong kịch bản phải dựng bằng mẫu nào, dữ liệu viết thế nào, và những chi tiết nào không được bỏ để bằng chứng trông như thật.
 
-Thư mục: `content/mau/` (18 file `mau-*.html` + file này). Mở từng file bằng trình duyệt là thấy kết quả mong muốn.
+Thư mục: `content/mau/` (20 file `mau-*.html` + file này). Mở từng file bằng trình duyệt là thấy kết quả mong muốn.
 
 ## Cách agent dùng
 
@@ -10,7 +10,7 @@ Thư mục: `content/mau/` (18 file `mau-*.html` + file này). Mở từng file 
 2. Mở file mẫu, đọc phần `<script>`: biến dữ liệu ở đầu (tên biến ghi ở cột *Block dữ liệu*) chính là cấu trúc `docs/EVxxx.json` phải có. Dữ liệu trong mẫu chỉ là ví dụ của vụ khác, không lấy làm tình tiết.
 3. Ghi vào đầu mỗi `docs/EVxxx.json`: `{"id":"EV004","mau":"mau-nhat-ky-he-thong","data":{...}}`.
 4. Khi dựng game, cách vẽ (CSS và hàm `draw`) lấy nguyên từ mẫu. Không rút gọn, không bỏ cột, không bỏ chi tiết ở cột *Chi tiết làm cho thật*. Chỉ thêm vụ mới = thêm dữ liệu.
-5. Loại bằng chứng không có trong bảng: dừng và báo tôi, đề xuất mẫu mới (một file `mau-*.html` cùng kiểu), chờ duyệt rồi mới dùng.
+5. Loại bằng chứng không có trong bảng: dừng và báo tôi, nêu mẫu gần nhất có thể dùng lại và còn thiếu gì. Không tự tạo file mẫu; chỉ đề xuất mẫu mới khi không mẫu nào dùng được, và chờ tôi duyệt.
 6. Thư mục `content/mau/` chỉ để đọc. Khi làm một vụ, không tạo, sửa, xóa hay đổi tên file nào trong đó. Mẫu mới chỉ được thêm sau khi tôi duyệt, và không bao giờ chứa tình tiết của một vụ cụ thể.
 7. Vật chứng có nhiều nguồn khác dạng: xem mục 0, dùng `parts`, không gộp thành mẫu mới.
 8. Ảnh, ghi âm, video dùng đường dẫn `images/`, `audio/`, `video/` đúng tên trong assets.md. Chưa có file thì mẫu tự hiện ô giữ chỗ ghi tên file.
@@ -46,7 +46,8 @@ Quy tắc:
 
 | Loại | Mẫu | Block dữ liệu | Chi tiết làm cho thật (không được bỏ) | Gợi ý giao diện |
 |---|---|---|---|---|
-| Biên bản khám nghiệm, pháp y, xét nghiệm, hợp đồng, di chúc, giấy ủy quyền, đơn từ, hồ sơ nhân sự, bảng lương | `mau-giay-to-co-quan.html` | Biến `pages` (mảng trang). Block: `letterhead`, `title`, `h`, `p`, `table`, `sign` | Quốc hiệu và tiêu ngữ, số hiệu văn bản, ngày tháng, "Trang x/y", chữ ký tay có "(đã ký)", dấu tròn ghi "hư cấu", giấy hơi nghiêng | Tờ A4 trên nền bàn gỗ, kẹp giấy, bóng đổ, nhiều trang xếp dọc |
+| Biên bản khám nghiệm, pháp y, xét nghiệm, hợp đồng, di chúc, giấy ủy quyền, đơn từ, hồ sơ nhân sự, bảng lương (lời khai dùng mẫu riêng bên dưới) | `mau-giay-to-co-quan.html` | Biến `pages` (mảng trang). Block: `letterhead`, `title`, `h`, `p`, `table`, `sign` | Quốc hiệu và tiêu ngữ, số hiệu văn bản, ngày tháng, "Trang x/y", chữ ký tay có "(đã ký)", dấu tròn ghi "hư cấu", giấy hơi nghiêng | Tờ A4 trên nền bàn gỗ, kẹp giấy, bóng đổ, nhiều trang xếp dọc |
+| Biên bản ghi lời khai, biên bản đối chất, bản tường trình | `mau-bien-ban-loi-khai.html` | Biến `rec`: `agency`, `no`, `title`, `sub`, `start`, `end`, `place`, `officer`, `person` (có `code`), `opening`, `pages` = mảng trang gồm `{q,a}`, `closing`, `initials` | Mã câu trả lời tự đánh (`N1.3`) để đối chất trích đúng câu; chỗ sửa viết `[[cũ\|mới]]` hiện gạch và ký nháy; ký nháy từng trang, giờ bắt đầu và kết thúc, chữ ký hai bên. Khai lại là một biên bản riêng, không tô chỗ đổi lời | Giấy A4 nhiều trang, cặp Hỏi / Đáp |
 | Đơn thuốc, bệnh án, phiếu khám | `mau-don-thuoc-benh-an.html` | Biến `pages`. Block như trên, thêm `rx` (bảng thuốc: tên, hàm lượng, cách dùng, số lượng) | Tên thuốc, hàm lượng, liều khớp pháp y và xét nghiệm, mã bệnh nhân, số toa, dấu bệnh viện, lời dặn bác sĩ | Giấy A4 như trên, ký hiệu "Rx" đầu bảng thuốc |
 | Hóa đơn tiền điện, nước, internet, điện thoại | `mau-hoa-don-dien-nuoc.html` | Biến `b`: `cust`, `meter`, `tiers`, `vat`, `days` (tiêu thụ theo ngày) | Tiền theo bậc thang và VAT do code tự tính từ chỉ số đầu cuối, biểu đồ tiêu thụ theo ngày (để lộ ai có mặt trong nhà), kỳ hóa đơn, mã khách hàng | Giấy A4 có logo chữ của công ty hư cấu, bảng và biểu đồ cột |
 | Hóa đơn bán lẻ, biên nhận, phiếu thu, phiếu gửi đồ | `mau-hoa-don-bien-nhan.html` | Biến `rc`: `shop`, `meta`, `items`, `vat`, `pay`, `stamp` | Tổng, VAT, tiền thừa tự tính; số hóa đơn, giờ phút, thu ngân, mã vạch, dấu "ĐÃ THANH TOÁN"; mép rách | Giấy nhiệt hẹp, chữ máy in, hơi nghiêng |
@@ -72,6 +73,17 @@ Quy tắc:
 | Lịch sử vị trí, GPS, hành trình | `mau-vi-tri-gps.html` | Biến `g`: `places`, `roads`, `pts` (x, y, giờ, nhãn, sai số, thời gian ở lại, dòng `gap`) | Bản đồ sơ đồ giả (không dùng bản đồ thật), vòng sai số theo độ chính xác, thời gian ở lại, khoảng không có dữ liệu | Bản đồ sơ đồ phía trên, bảng điểm dừng phía dưới |
 | Lịch sử trình duyệt, tìm kiếm, tải xuống | `mau-trinh-duyet.html` | Biến `h`: `days` → `rows` = [giờ, `search` / `visit` / `download`, tiêu đề, url] | Từ khóa tìm kiếm viết như người thật (không dấu, sai chính tả nhẹ), tên miền giả `.example`, tệp tải xuống có dung lượng | Cửa sổ trình duyệt, danh sách theo ngày |
 | Thuộc tính tệp, siêu dữ liệu ảnh, dấu vết chỉnh sửa | `mau-thuoc-tinh-tep.html` | Biến `f`: `groups` (Tệp, Máy ảnh, Vị trí, Toàn vẹn) | Ngày tạo, ngày sửa, ngày chụp phải khớp timeline (ngày tạo sau ngày sửa = bản sao), thiết bị, phần mềm, GPS, mã băm rút gọn | Hộp thoại "Properties" của hệ điều hành, các tab |
+| Sơ đồ mặt bằng căn hộ, tầng, hiện trường | `mau-so-do-mat-bang.html` | Biến `plan`: `size`, `rooms`, `walls`, `doors`, `windows`, `furniture`, `cameras`, `sensors`, `paths`, `measures`, `annotations`, `notes`, `blind` | Kích thước, độ dài lối đi, vùng camera do code tự tính; số bản vẽ, người lập, ngày; thước tỉ lệ; chú thích chỉ mô tả, không kết luận | Bản vẽ trên giấy, bật tắt từng lớp, công cụ đo hai điểm |
+
+### Quy tắc dữ liệu sơ đồ (`plan`)
+
+1. Đơn vị mét, gốc (0,0) góc trên trái. Góc camera: 0 = sang phải, 90 = xuống. Vẽ theo đúng tỉ lệ.
+2. `walls` ghi liền cả đoạn (`from`, `to`, `type`: tường hoặc `partition`). Cửa đi và cửa sổ nằm trên đoạn tường thì code tự khoét.
+3. `doors`: `id`, `from`, `to`, `kind` (`main`, `side`), `state` (`open`, `closed`, `locked`), `swing` (1 hoặc -1). Trạng thái là tại một thời điểm, ghi thời điểm đó trong `notes`.
+4. `cameras`: `id`, `at`, `angle`, `fov`, `range`. Tường, cửa sổ, cửa đóng và đồ có `tall:true` chắn tầm nhìn. `id` phải trùng với mẫu camera và nhật ký.
+5. `blind` mặc định `false` để không chỉ sẵn manh mối; người chơi tự suy ra vùng mù. Chỉ đặt `true` khi script.md nói tài liệu có thể hiện vùng mù.
+6. Vị trí cửa, thiết bị, đồ đạc và thời gian di chuyển phải khớp script.md, ảnh hiện trường và nhật ký. Không đủ số đo trong script.md thì hỏi, không tự đặt.
+7. Mỗi tầng hoặc mỗi thời điểm là một sơ đồ riêng (dùng `parts`).
 
 ## 4. Hình ảnh và âm thanh
 
@@ -82,11 +94,11 @@ Quy tắc:
 
 ## 5. Loại chưa có mẫu
 
-Sơ đồ mặt bằng căn hộ, sơ đồ quan hệ, phong bì và bưu phẩm, tem niêm phong, ảnh X-quang, bảng điểm hay học bạ, báo giấy cắt dán, tin nhắn mạng xã hội công khai (bài đăng, bình luận), và mọi loại chưa liệt kê: agent dừng lại, đề xuất mẫu mới theo mục "Cách agent dùng" số 5.
+Sơ đồ quan hệ, phong bì và bưu phẩm, tem niêm phong, ảnh X-quang, bảng điểm hay học bạ, báo giấy cắt dán, tin nhắn mạng xã hội công khai (bài đăng, bình luận), và mọi loại chưa liệt kê: agent dừng lại, đề xuất mẫu mới theo mục "Cách agent dùng" số 5.
 
 ## 6. Quy tắc chung cho mọi mẫu
 
-1. Mỗi bằng chứng mang một manh mối chính và có ít nhất một chi tiết nhiễu hợp lý (thẻ không đăng ký, giao dịch nhỏ, tin nhắn không liên quan). Không để tài liệu chỉ có đúng một dòng quan trọng.
+1. Mỗi bằng chứng mang một manh mối chính và có ít nhất một chi tiết nhiễu hợp lý (thẻ không đăng ký, giao dịch nhỏ, tin nhắn không liên quan). Không để tài liệu chỉ có đúng một dòng quan trọng. Chi tiết nhiễu chỉ là thông tin nền trung tính, không liên quan tới nhân vật, timeline hay đáp án; nhiễu có thể làm người chơi nghi ai đó thì phải có sẵn trong script.md.
 2. Số liệu tự tính bằng code (tổng, số dư, tiền thừa, thời lượng, bậc điện). Muốn cố tình sai số làm manh mối thì phải có ghi chú trong script.md.
 3. Không tô sáng, gạch chân hay khoanh dòng quan trọng. Người chơi tự tìm.
 4. Giờ giấc, ngày, thứ, đồng hồ thiết bị, số tiền, mã vé, mật khẩu khớp timeline và khớp giữa các tài liệu. Nếu đồng hồ thiết bị lệch thì ghi độ lệch trong chính tài liệu.

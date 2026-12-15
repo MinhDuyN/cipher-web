@@ -1,14 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPanel';
 import { CommandBar } from '@/features/room-preview/CommandBar';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
 import { DocumentViewerModal } from '@/features/room-preview/DocumentViewerModal';
+import { ExitSessionDialog } from '@/features/room-preview/ExitSessionDialog';
 import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
+import {
+  BOARD_CARD_HEIGHT,
+  BOARD_CARD_WIDTH,
+} from '@/features/room-preview/BoardEvidenceCard';
 import { EvidenceLibraryPanel } from '@/features/room-preview/EvidenceLibraryPanel';
 import { FullscreenOnboardingBanner } from '@/features/room-preview/FullscreenOnboardingBanner';
+import { MissionAnswerModal } from '@/features/room-preview/MissionAnswerModal';
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
-import { SubmitInvestigationModal } from '@/features/room-preview/SubmitInvestigationModal';
+import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
+import { caseRepository } from '@/services/caseRepository';
+import { rememberLastPlayedCaseSlug } from '@/services/lastPlayedCase';
 import {
   type PlayerSessionBundle,
 } from '@/services/playerSessionRepository';
@@ -26,16 +35,156 @@ function isUnlockedEvidence(
   return item.status !== 'LOCKED';
 }
 
+type BoardDisplayEvidence = UnlockedPlayerEvidenceDTO & {
+  parentEvidenceId?: string;
+};
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : null;
+}
+
+function createConversationEvidence(
+  item: UnlockedPlayerEvidenceDTO,
+): BoardDisplayEvidence[] {
+  const templateData = asRecord(item.templateData);
+  if (!Array.isArray(templateData?.parts)) return [];
+
+  let photoAssetIndex = 0;
+  return templateData.parts.flatMap((rawPart, index) => {
+    const part = asRecord(rawPart);
+    if (!part) return [];
+    const partData = asRecord(part.data);
+    const chat = asRecord(partData?.chat);
+    const phone = asRecord(partData?.d);
+    const label = typeof part.label === 'string' ? part.label : '';
+    const title =
+      (typeof chat?.title === 'string' && chat.title) ||
+      (typeof phone?.title === 'string' && phone.title) ||
+      label ||
+      item.title;
+    const template = typeof part.mau === 'string' ? part.mau : item.template;
+    const partAssets =
+      template === 'mau-anh-hien-truong'
+        ? item.assets[photoAssetIndex]
+          ? [item.assets[photoAssetIndex++]]
+          : []
+        : item.assets;
+    const codePart = /(?:phần|part)\s+([A-Z0-9]+)/i.exec(label)?.[1] ?? String(index + 1);
+    const blocks = Array.isArray(chat?.blocks) ? chat.blocks : [];
+    const content = blocks.flatMap((rawBlock) => {
+      const block = asRecord(rawBlock);
+      if (!block) return [];
+      const text = typeof block.text === 'string' ? block.text : '';
+      const time = typeof block.time === 'string' ? block.time : '';
+      return [time ? `${time} ${text}` : text].filter(Boolean);
+    });
+
+    return [{
+      ...item,
+      id: `${item.id}::part-${index}`,
+      parentEvidenceId: item.id,
+      code: `${item.code}-${codePart}`,
+      title,
+      summary:
+        (typeof chat?.sub === 'string' && chat.sub) ||
+        (typeof phone?.sec === 'string' && phone.sec) ||
+        label ||
+        item.summary,
+      documentTypeLabel: label || item.documentTypeLabel,
+      contentMarkdown: content.join('\n'),
+      template,
+      templateData: partData ?? undefined,
+      assets: partAssets,
+      boardPosition: {
+        ...item.boardPosition,
+        x: item.boardPosition.x + index * (BOARD_CARD_WIDTH + 24),
+      },
+    }];
+  });
+}
+
+function initializeStartingBoardCards(
+  bundle: PlayerSessionBundle,
+  boardState: SessionBoardState,
+): SessionBoardState {
+  const now = new Date().toISOString();
+  const evidenceStates = { ...boardState.evidenceStates };
+  const unlocked = bundle.evidenceItems.filter(isUnlockedEvidence);
+  const characters = unlocked.filter((item) => item.category === 'character');
+  characters.forEach((item, index) => {
+    const current = evidenceStates[item.id];
+    if (!current || current.status !== 'NEW') return;
+    evidenceStates[item.id] = {
+      ...current,
+      status: 'PINNED',
+      boardPosition: {
+        x: 120 + index * (BOARD_CARD_WIDTH + 24),
+        y: 120,
+        rotation: 0,
+      },
+      pinnedAt: current.pinnedAt ?? now,
+    };
+  });
+
+  unlocked.forEach((item) => {
+    const parentState = evidenceStates[item.id];
+    if (parentState?.status !== 'PINNED') return;
+    createConversationEvidence(item).forEach((part, index) => {
+      if (evidenceStates[part.id]) return;
+      evidenceStates[part.id] = {
+        sessionId: parentState.sessionId,
+        evidenceId: part.id,
+        status: 'PINNED',
+        boardPosition: {
+          x: parentState.boardPosition.x + index * (BOARD_CARD_WIDTH + 24),
+          y: parentState.boardPosition.y,
+          rotation: 0,
+        },
+        unlockedAt: parentState.unlockedAt,
+        viewedAt: parentState.viewedAt ?? now,
+        pinnedAt: parentState.pinnedAt ?? now,
+      };
+    });
+  });
+
+  return { ...boardState, evidenceStates, updatedAt: now };
+}
+
 export function RoomPreviewPage() {
+  const { caseSlug } = useParams<{ caseSlug: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (caseSlug) rememberLastPlayedCaseSlug(caseSlug);
+  }, [caseSlug]);
+  const forceNewRef = useRef(new URLSearchParams(location.search).get('new') === '1');
   const { state: roomState, retry } = useAsyncQuery(
-    (signal) =>
-      playerSessionRepository.startOrLoadPreviewSession('case-001', { signal }),
-    [],
+    async (signal) => {
+      let requestedCaseSlug = caseSlug;
+      if (!requestedCaseSlug) {
+        const featuredCase = await caseRepository.getFeaturedCase({ signal });
+        if (!featuredCase) throw new Error('Không có hồ sơ nào sẵn sàng để điều tra.');
+        requestedCaseSlug = featuredCase.slug;
+      }
+      return playerSessionRepository.startOrLoadPreviewSession(requestedCaseSlug, {
+        signal,
+        forceNew: forceNewRef.current,
+      });
+    },
+    [caseSlug],
     {
       errorMessage:
         'Không thể khởi tạo phòng điều tra lúc này. Vui lòng thử lại.',
     },
   );
+
+  useEffect(() => {
+    if (roomState.status !== 'success' || !forceNewRef.current) return;
+    forceNewRef.current = false;
+    navigate(location.pathname, { replace: true });
+  }, [roomState.status, navigate, location.pathname]);
 
   if (roomState.status === 'loading') {
     return (
@@ -81,26 +230,51 @@ export function RoomPreviewPage() {
   return <RoomPreviewWorkspace initialBundle={roomState.data} />;
 }
 
+type ActiveStory =
+  | { kind: 'intro' }
+  | { kind: 'transition'; stage: number }
+  | { kind: 'ending' }
+  | null;
+
+function getInitialStory(bundle: PlayerSessionBundle): ActiveStory {
+  const flow = bundle.gameFlow;
+  if (!flow) return null;
+  if (flow.done || flow.resume.pendingTransitionStage === 'ending') return { kind: 'ending' };
+  if (!flow.resume.introSeen) return { kind: 'intro' };
+  if (typeof flow.resume.pendingTransitionStage === 'number') {
+    return { kind: 'transition', stage: flow.resume.pendingTransitionStage };
+  }
+  return null;
+}
+
 function RoomPreviewWorkspace({
   initialBundle,
 }: {
   initialBundle: PlayerSessionBundle;
 }) {
-  const { session, caseHeader, missions, evidenceItems } = initialBundle;
+  const [bundle, setBundle] = useState(initialBundle);
+  const { session, caseHeader, missions, evidenceItems } = bundle;
+  const navigate = useNavigate();
 
-  // Session runtime state kept strictly in memory (no localStorage persistence).
   const [boardState, setBoardState] = useState<SessionBoardState>(
-    () => initialBundle.boardState,
+    () => initializeStartingBoardCards(initialBundle, initialBundle.boardState),
   );
   const [selectedEvidenceId, setSelectedEvidenceId] = useState<string | null>(
-    () => evidenceItems.find(isUnlockedEvidence)?.id ?? null,
+    () =>
+      evidenceItems.find(
+        (item) => isUnlockedEvidence(item) && item.category === 'character',
+      )?.id ??
+      evidenceItems.find(isUnlockedEvidence)?.id ??
+      null,
   );
   const [activePanel, setActivePanel] = useState<ActiveRoomPanel>(null);
   const [viewerEvidenceId, setViewerEvidenceId] = useState<string | null>(null);
   const [editingConnectionId, setEditingConnectionId] = useState<string | null>(
     null,
   );
-  const [submitModalOpen, setSubmitModalOpen] = useState(false);
+  const [taskModalOpen, setTaskModalOpen] = useState(false);
+  const [exitDialogOpen, setExitDialogOpen] = useState(false);
+  const [activeStory, setActiveStory] = useState<ActiveStory>(() => getInitialStory(initialBundle));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [resetViewSignal, setResetViewSignal] = useState(0);
   const [showFullscreenGuide, setShowFullscreenGuide] = useState<boolean>(true);
@@ -122,10 +296,36 @@ function RoomPreviewWorkspace({
   }, []);
 
   useEffect(() => {
-    setBoardState(initialBundle.boardState);
+    setBundle(initialBundle);
+    const initializedBoard = initializeStartingBoardCards(initialBundle, initialBundle.boardState);
+    setBoardState(initializedBoard);
     setSelectedEvidenceId(
-      initialBundle.evidenceItems.find(isUnlockedEvidence)?.id ?? null,
+      initialBundle.evidenceItems.find(
+        (item) => isUnlockedEvidence(item) && item.category === 'character',
+      )?.id ??
+        initialBundle.evidenceItems.find(isUnlockedEvidence)?.id ??
+        null,
     );
+    setActiveStory(getInitialStory(initialBundle));
+    if (initialBundle.gameFlow && !initialBundle.gameFlow.resume.boardInitialized) {
+      void playerSessionRepository
+        .updateSessionBoardState(initialBundle.session.id, initializedBoard)
+        .then(() => {
+          playerSessionRepository.saveSessionProgress?.(
+            initialBundle.session.caseId,
+            initialBundle.session.id,
+            { boardInitialized: true },
+          );
+        })
+        .catch((error: unknown) => {
+          if (!isMountedRef.current) return;
+          setBoardSyncWarning(
+            error instanceof Error
+              ? error.message
+              : 'Không thể lưu trạng thái ban đầu của bảng chứng cứ.',
+          );
+        });
+    }
   }, [initialBundle]);
 
   useEffect(() => {
@@ -165,19 +365,185 @@ function RoomPreviewWorkspace({
     });
   };
 
+  const applyUpdatedBundle = (updatedBundle: PlayerSessionBundle) => {
+    const initializedBoard = initializeStartingBoardCards(
+      updatedBundle,
+      updatedBundle.boardState,
+    );
+    setBundle(updatedBundle);
+    setBoardState(initializedBoard);
+    setSelectedEvidenceId((current) =>
+      updatedBundle.evidenceItems.some((item) => item.id === current && isUnlockedEvidence(item))
+        ? current
+        : updatedBundle.evidenceItems.find(
+              (item) => isUnlockedEvidence(item) && item.category === 'character',
+            )?.id ??
+            updatedBundle.evidenceItems.find(isUnlockedEvidence)?.id ??
+            null,
+    );
+    void playerSessionRepository
+      .updateSessionBoardState(updatedBundle.session.id, initializedBoard)
+      .then(() => {
+        playerSessionRepository.saveSessionProgress?.(
+          updatedBundle.session.caseId,
+          updatedBundle.session.id,
+          { boardInitialized: true },
+        );
+      })
+      .catch((error: unknown) => {
+        if (!isMountedRef.current) return;
+        setBoardSyncWarning(
+          error instanceof Error
+            ? error.message
+            : 'Không thể lưu bảng chứng cứ của phiên hiện tại.',
+        );
+      });
+  };
+
+  const handleTaskSubmit = async (
+    choice: string,
+    evidenceIds: readonly string[],
+  ): Promise<boolean> => {
+    const task = bundle.gameFlow?.task;
+    if (!task || !playerSessionRepository.answerCurrentTask) {
+      throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
+    }
+    const updatedBundle = await playerSessionRepository.answerCurrentTask(
+      session.id,
+      task.id,
+      choice,
+      task.requiresEvidence ? evidenceIds : undefined,
+    );
+    applyUpdatedBundle(updatedBundle);
+    const result = updatedBundle.gameFlow?.result;
+    if (!result?.correct) return false;
+    setTaskModalOpen(false);
+    if (updatedBundle.gameFlow?.done) {
+      setActiveStory({ kind: 'ending' });
+    } else if (result.stageCleared !== undefined) {
+      setActiveStory({ kind: 'transition', stage: result.stageCleared + 1 });
+    }
+    return true;
+  };
+
+  const handleStartNew = async () => {
+    setExitDialogOpen(false);
+    try {
+      const freshBundle = await playerSessionRepository.startOrLoadPreviewSession(
+        session.caseSlug,
+        { forceNew: true },
+      );
+      applyUpdatedBundle(freshBundle);
+      setActiveStory({ kind: 'intro' });
+      setTaskModalOpen(false);
+      setViewerEvidenceId(null);
+      setActivePanel(null);
+      setShowFullscreenGuide(true);
+    } catch (error) {
+      setBoardSyncWarning(
+        error instanceof Error ? error.message : 'Không thể tạo phiên điều tra mới.',
+      );
+    }
+  };
+
+  const handleRequestHint = async () => {
+    if (!playerSessionRepository.requestTaskHint) {
+      throw new Error('Gợi ý không khả dụng trong phiên xem trước.');
+    }
+    const updatedBundle = await playerSessionRepository.requestTaskHint(session.id);
+    applyUpdatedBundle(updatedBundle);
+  };
+
+  const handleContinueStory = () => {
+    try {
+      if (activeStory?.kind === 'intro') {
+        const hasOpeningTransition = Boolean(
+          bundle.gameFlow?.uiAssets.transitions[0],
+        );
+        playerSessionRepository.saveSessionProgress?.(
+          session.caseId,
+          session.id,
+          {
+            introSeen: true,
+            pendingTransitionStage: hasOpeningTransition ? 0 : null,
+          },
+        );
+        if (hasOpeningTransition) {
+          setActiveStory({ kind: 'transition', stage: 0 });
+          return;
+        }
+      } else if (activeStory?.kind === 'transition') {
+        playerSessionRepository.saveSessionProgress?.(
+          session.caseId,
+          session.id,
+          { pendingTransitionStage: null },
+        );
+      }
+      setActiveStory(null);
+    } catch (error) {
+      setBoardSyncWarning(
+        error instanceof Error ? error.message : 'Không thể lưu trạng thái câu chuyện.',
+      );
+      setActiveStory(null);
+    }
+  };
+
+  const handleOpenExit = () => {
+    try {
+      playerSessionRepository.saveSessionProgress?.(session.caseId, session.id, {});
+    } catch (error) {
+      setBoardSyncWarning(
+        error instanceof Error ? error.message : 'Không thể cập nhật thời gian lưu phiên.',
+      );
+    }
+    setExitDialogOpen(true);
+  };
+
   const unlockedEvidence = useMemo(
     () => evidenceItems.filter(isUnlockedEvidence),
     [evidenceItems],
   );
 
-  const pinnedItems = useMemo(
+  const conversationEvidenceByParent = useMemo(
     () =>
-      unlockedEvidence.filter(
-        (item) =>
-          (boardState.evidenceStates[item.id]?.status ?? item.status) ===
-          'PINNED',
+      new Map(
+        unlockedEvidence
+          .map((item) => [item.id, createConversationEvidence(item)] as const)
+          .filter(([, parts]) => parts.length > 0),
       ),
-    [unlockedEvidence, boardState.evidenceStates],
+    [unlockedEvidence],
+  );
+  const conversationEvidenceById = useMemo(
+    () =>
+      new Map(
+        [...conversationEvidenceByParent.values()]
+          .flat()
+          .map((item) => [item.id, item] as const),
+      ),
+    [conversationEvidenceByParent],
+  );
+  const displayEvidenceItems = useMemo(
+    () => [...unlockedEvidence, ...conversationEvidenceById.values()],
+    [unlockedEvidence, conversationEvidenceById],
+  );
+
+  const pinnedItems = useMemo(
+    () => unlockedEvidence.flatMap((item) => {
+      const state = boardState.evidenceStates[item.id];
+      if ((state?.status ?? item.status) !== 'PINNED') return [];
+      const parts = conversationEvidenceByParent.get(item.id);
+      if (!parts) return [item];
+      return parts.flatMap((part) => {
+        const partState = boardState.evidenceStates[part.id];
+        if (partState && partState.status !== 'PINNED') return [];
+        return [{
+          ...part,
+          status: 'PINNED' as const,
+          boardPosition: partState?.boardPosition ?? part.boardPosition,
+        }];
+      });
+    }),
+    [unlockedEvidence, boardState.evidenceStates, conversationEvidenceByParent],
   );
 
   const newEvidenceCount = useMemo(
@@ -195,8 +561,8 @@ function RoomPreviewWorkspace({
   );
 
   const viewerItem = useMemo(
-    () => unlockedEvidence.find((item) => item.id === viewerEvidenceId) ?? null,
-    [unlockedEvidence, viewerEvidenceId],
+    () => displayEvidenceItems.find((item) => item.id === viewerEvidenceId) ?? null,
+    [displayEvidenceItems, viewerEvidenceId],
   );
 
   const editingConnection = useMemo(
@@ -228,27 +594,137 @@ function RoomPreviewWorkspace({
     });
   };
 
-  const handleOpenViewer = (id: string) => {
-    const target = unlockedEvidence.find((item) => item.id === id);
-    if (!target) return;
+  const countVisiblePinnedCards = (state: SessionBoardState) =>
+    unlockedEvidence.reduce((count, item) => {
+      if (state.evidenceStates[item.id]?.status !== 'PINNED') return count;
+      const parts = conversationEvidenceByParent.get(item.id);
+      if (!parts) return count + 1;
+      return count + parts.filter(
+        (part) => state.evidenceStates[part.id]?.status !== 'VIEWED',
+      ).length;
+    }, 0);
 
-    commitBoardState((prev) => {
-      const current = prev.evidenceStates[id];
-      if (!current || current.status !== 'NEW') return prev;
-      const now = new Date().toISOString();
+  const getPinPositions = (
+    state: SessionBoardState,
+    itemCount: number,
+  ) => {
+    const pinnedCharacterCount = unlockedEvidence.filter(
+      (item) =>
+        item.category === 'character' &&
+        state.evidenceStates[item.id]?.status === 'PINNED',
+    ).length;
+    let start = Math.max(
+      0,
+      countVisiblePinnedCards(state) - pinnedCharacterCount,
+    );
+    if (itemCount > 1 && (start % 6) + itemCount > 6) {
+      start += 6 - (start % 6);
+    }
+
+    return Array.from({ length: itemCount }, (_, index) => {
+      const slot = start + index;
       return {
-        ...prev,
-        updatedAt: now,
-        evidenceStates: {
-          ...prev.evidenceStates,
-          [id]: {
-            ...current,
-            status: 'VIEWED',
-            viewedAt: now,
-          },
-        },
+        x: 120 + (slot % 6) * (BOARD_CARD_WIDTH + 24),
+        y: 440 + Math.floor(slot / 6) * (BOARD_CARD_HEIGHT + 24),
+        rotation: 0,
       };
     });
+  };
+
+  const updateBoardEvidenceStatus = (
+    state: SessionBoardState,
+    id: string,
+    status: 'VIEWED' | 'PINNED',
+    now: string,
+  ): SessionBoardState => {
+    const child = conversationEvidenceById.get(id);
+    const evidenceStates = { ...state.evidenceStates };
+
+    if (child?.parentEvidenceId) {
+      const parentId = child.parentEvidenceId;
+      const parent = evidenceStates[parentId];
+      const current = evidenceStates[id];
+      if (!parent || !current || current.status === 'LOCKED') return state;
+
+      evidenceStates[id] = {
+        ...current,
+        status,
+        viewedAt: current.viewedAt ?? now,
+        pinnedAt: status === 'PINNED' ? current.pinnedAt ?? now : null,
+      };
+
+      const siblings = conversationEvidenceByParent.get(parentId) ?? [];
+      const anyPinned = siblings.some((part) => {
+        const partState = evidenceStates[part.id];
+        return part.id === id
+          ? status === 'PINNED'
+          : partState
+            ? partState.status === 'PINNED'
+            : parent.status === 'PINNED';
+      });
+      evidenceStates[parentId] = {
+        ...parent,
+        status: anyPinned ? 'PINNED' : 'VIEWED',
+        viewedAt: parent.viewedAt ?? now,
+        pinnedAt: anyPinned ? parent.pinnedAt ?? now : null,
+      };
+      return { ...state, updatedAt: now, evidenceStates };
+    }
+
+    const item = unlockedEvidence.find((entry) => entry.id === id);
+    const current = evidenceStates[id];
+    if (!item || !current || current.status === 'LOCKED') return state;
+    const parts = conversationEvidenceByParent.get(id);
+
+    if (parts && parts.length > 0) {
+      const positions = status === 'PINNED' && current.status !== 'PINNED'
+        ? getPinPositions(state, parts.length)
+        : [];
+      evidenceStates[id] = {
+        ...current,
+        status,
+        viewedAt: current.viewedAt ?? now,
+        pinnedAt: status === 'PINNED' ? current.pinnedAt ?? now : null,
+      };
+      parts.forEach((part, index) => {
+        const partState = evidenceStates[part.id];
+        evidenceStates[part.id] = {
+          sessionId: session.id,
+          evidenceId: part.id,
+          status,
+          boardPosition:
+            status === 'PINNED'
+              ? positions[index] ?? partState?.boardPosition ?? part.boardPosition
+              : partState?.boardPosition ?? part.boardPosition,
+          unlockedAt: current.unlockedAt,
+          viewedAt: partState?.viewedAt ?? now,
+          pinnedAt: status === 'PINNED' ? partState?.pinnedAt ?? now : null,
+        };
+      });
+    } else {
+      const position =
+        status === 'PINNED' && current.status !== 'PINNED'
+          ? getPinPositions(state, 1)[0]
+          : current.boardPosition;
+      evidenceStates[id] = {
+        ...current,
+        status,
+        boardPosition: position,
+        viewedAt: current.viewedAt ?? now,
+        pinnedAt: status === 'PINNED' ? current.pinnedAt ?? now : null,
+      };
+    }
+
+    return { ...state, updatedAt: now, evidenceStates };
+  };
+
+  const handleOpenViewer = (id: string) => {
+    const target = displayEvidenceItems.find((item) => item.id === id);
+    if (!target) return;
+
+    commitBoardState((prev) =>
+      updateBoardEvidenceStatus(prev, id, 'PINNED', new Date().toISOString()),
+    );
     setSelectedEvidenceId(id);
     setViewerEvidenceId(id);
   };
@@ -257,45 +733,14 @@ function RoomPreviewWorkspace({
     commitBoardState((prev) => {
       const current = prev.evidenceStates[id];
       if (!current || current.status === 'LOCKED') return prev;
-      const now = new Date().toISOString();
-      const nextStatus = current.status === 'PINNED' ? 'VIEWED' : 'PINNED';
-      return {
-        ...prev,
-        updatedAt: now,
-        evidenceStates: {
-          ...prev.evidenceStates,
-          [id]: {
-            ...current,
-            status: nextStatus,
-            viewedAt: current.viewedAt ?? now,
-            pinnedAt: nextStatus === 'PINNED' ? now : null,
-          },
-        },
-      };
+      const targetStatus = current.status === 'PINNED' ? 'VIEWED' : 'PINNED';
+      return updateBoardEvidenceStatus(
+        prev,
+        id,
+        targetStatus,
+        new Date().toISOString(),
+      );
     });
-  };
-
-  const handleUnpin = (id: string) => {
-    commitBoardState((prev) => {
-      const current = prev.evidenceStates[id];
-      if (!current || current.status !== 'PINNED') return prev;
-      const now = new Date().toISOString();
-      return {
-        ...prev,
-        updatedAt: now,
-        evidenceStates: {
-          ...prev.evidenceStates,
-          [id]: {
-            ...current,
-            status: 'VIEWED',
-            pinnedAt: null,
-          },
-        },
-      };
-    });
-    if (selectedEvidenceId === id) {
-      setSelectedEvidenceId(null);
-    }
   };
 
   const handleAddConnection = (
@@ -311,8 +756,10 @@ function RoomPreviewWorkspace({
     );
     if (exists) return 'duplicate';
 
-    const fromCode = evidenceItems.find((i) => i.id === fromId)?.code ?? 'EV';
-    const toCode = evidenceItems.find((i) => i.id === toId)?.code ?? 'EV';
+    const fromCode =
+      displayEvidenceItems.find((i) => i.id === fromId)?.code ?? 'EV';
+    const toCode =
+      displayEvidenceItems.find((i) => i.id === toId)?.code ?? 'EV';
 
     commitBoardState((prev) => ({
       ...prev,
@@ -357,8 +804,20 @@ function RoomPreviewWorkspace({
           return;
         }
         setBoardSyncWarning(null);
-        setBoardState(freshState);
-        setSelectedEvidenceId(unlockedEvidence[0]?.id ?? null);
+        const initializedState = initializeStartingBoardCards(bundle, freshState);
+        setBoardState(initializedState);
+        void playerSessionRepository
+          .updateSessionBoardState(session.id, initializedState)
+          .catch(() => {
+            if (isMountedRef.current) {
+              setBoardSyncWarning('Không thể lưu trạng thái bảng sau khi đặt lại.');
+            }
+          });
+        setSelectedEvidenceId(
+          unlockedEvidence.find((item) => item.category === 'character')?.id ??
+            unlockedEvidence[0]?.id ??
+            null,
+        );
         setResetViewSignal((prev) => prev + 1);
       })
       .catch(() => {
@@ -389,8 +848,10 @@ function RoomPreviewWorkspace({
         onReopenFullscreenGuide={() => setShowFullscreenGuide(true)}
         onOpenSubmit={() => {
           setSettingsOpen(false);
-          setSubmitModalOpen(true);
+          setTaskModalOpen(true);
         }}
+        onOpenExit={handleOpenExit}
+        taskAvailable={Boolean(bundle.gameFlow?.task)}
       />
 
       <main className="relative flex flex-1 overflow-hidden">
@@ -412,7 +873,6 @@ function RoomPreviewWorkspace({
           onSelectEvidence={setSelectedEvidenceId}
           onMoveEvidence={handleMoveEvidence}
           onOpenViewer={handleOpenViewer}
-          onUnpinEvidence={handleUnpin}
           onAddConnection={handleAddConnection}
           onEditConnection={setEditingConnectionId}
         />
@@ -468,26 +928,75 @@ function RoomPreviewWorkspace({
             evidenceItems.find((i) => i.id === editingConnection.toEvidenceId)
               ?.code ?? ''
           }
-          labelPresets={initialBundle.connectionLabelPresets}
+          labelPresets={bundle.connectionLabelPresets}
           onSaveLabel={handleSaveConnectionLabel}
           onDelete={handleDeleteConnection}
           onClose={() => setEditingConnectionId(null)}
         />
       )}
 
-      {submitModalOpen && (
-        <SubmitInvestigationModal
-          sessionId={session.id}
-          caseVersionId={session.caseVersionId}
-          missionId={session.currentMissionId ?? 'm-02'}
-          unlockedEvidence={unlockedEvidence}
-          evidenceStates={boardState.evidenceStates}
-          suspectOptions={initialBundle.suspectOptions}
-          conclusionOptions={initialBundle.conclusionOptions}
-          onSubmitInvestigation={(request, signal) =>
-            playerSessionRepository.submitMissionAttempt(request, { signal })
+      {taskModalOpen && bundle.gameFlow?.task && (
+        <MissionAnswerModal
+          task={bundle.gameFlow.task}
+          evidenceItems={evidenceItems}
+          onSubmit={handleTaskSubmit}
+          onRequestHint={handleRequestHint}
+          onClose={() => setTaskModalOpen(false)}
+        />
+      )}
+
+      {exitDialogOpen && (
+        <ExitSessionDialog
+          onContinue={() => setExitDialogOpen(false)}
+          onStartNew={() => void handleStartNew()}
+          onGoHome={() => navigate('/')}
+        />
+      )}
+
+      {activeStory?.kind === 'intro' && bundle.gameFlow && (
+        <NarrativeOverlay
+          eyebrow="Hồ sơ mới · Tiếp nhận vụ án"
+          title={caseHeader.caseTitle}
+          entries={bundle.gameFlow.intro}
+          asset={bundle.gameFlow.uiAssets.intro[0]}
+          onContinue={handleContinueStory}
+        />
+      )}
+
+      {activeStory?.kind === 'transition' && bundle.gameFlow && (
+        <NarrativeOverlay
+          eyebrow={activeStory.stage === 0 ? 'Bắt đầu điều tra' : 'Chuyển chặng điều tra'}
+          title={
+            bundle.gameFlow.recaps[activeStory.stage - 1]?.title ??
+            bundle.gameFlow.stageTitle
           }
-          onClose={() => setSubmitModalOpen(false)}
+          entries={[
+            ...(activeStory.stage === 0
+              ? [{ text: bundle.gameFlow.task?.question ?? '' }]
+              : [
+                  {
+                    text:
+                      bundle.gameFlow.recaps[activeStory.stage - 1]?.outro ?? '',
+                  },
+                  {
+                    text:
+                      bundle.gameFlow.recaps[activeStory.stage - 1]?.explain ?? '',
+                  },
+                ]),
+          ].filter((entry) => Boolean(entry.text))}
+          asset={bundle.gameFlow.uiAssets.transitions[activeStory.stage]}
+          onContinue={handleContinueStory}
+        />
+      )}
+
+      {activeStory?.kind === 'ending' && bundle.gameFlow && (
+        <NarrativeOverlay
+          eyebrow="Điều tra đã hoàn tất"
+          title={bundle.gameFlow.ending?.[0]?.title ?? 'Kết thúc vụ án'}
+          entries={(bundle.gameFlow.ending ?? []).map((entry) => ({ text: entry.text }))}
+          asset={bundle.gameFlow.uiAssets.ending[0]}
+          continueLabel="Nhấn bất cứ đâu để đóng phần kết"
+          onContinue={handleContinueStory}
         />
       )}
     </div>

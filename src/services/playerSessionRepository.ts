@@ -13,6 +13,7 @@ import {
   type RequestOptions,
 } from '@/services/asyncTypes';
 import type {
+  EvidenceCategory,
   MissionSubmissionRequest,
   MissionSubmissionResponse,
   PlaySession,
@@ -22,6 +23,8 @@ import type {
   SessionBoardState,
   SessionEvidenceState,
 } from '@/types/domain';
+import type { PublicPlayerAssetRef } from '@/types/domain/asset';
+import { GameApiError, gameApi, type GameView } from '@/services/gameApi';
 import type {
   PreviewConclusionOption,
   PreviewSuspectOption,
@@ -41,6 +44,42 @@ export interface PlayerRoomCaseHeader {
   readonly currentMissionTitle: string;
 }
 
+export interface PlayerTaskView {
+  readonly id: string;
+  readonly type: 'choice' | 'person' | 'confront';
+  readonly question: string;
+  readonly options?: readonly { id: string; label: string }[];
+  readonly requiresEvidence: boolean;
+  readonly minEvidence: number;
+  readonly hints: readonly string[];
+  readonly hintsLeft: number;
+}
+
+export interface SessionResumeState {
+  readonly wasResumed: boolean;
+  readonly introSeen: boolean;
+  readonly boardInitialized: boolean;
+  readonly pendingTransitionStage: number | 'ending' | null;
+}
+
+export interface SessionGameFlow {
+  readonly stage: number;
+  readonly stageTitle: string;
+  readonly score: number;
+  readonly done: boolean;
+  readonly intro: readonly { speaker: string; text: string }[];
+  readonly uiAssets: {
+    readonly intro: readonly PublicPlayerAssetRef[];
+    readonly transitions: readonly PublicPlayerAssetRef[];
+    readonly ending: readonly PublicPlayerAssetRef[];
+  };
+  readonly recaps: readonly { title: string; outro: string; explain: string }[];
+  readonly ending: readonly { title: string; text: string }[] | null;
+  readonly task: PlayerTaskView | null;
+  readonly result?: { correct: boolean; stageCleared?: number; submitted?: boolean };
+  readonly resume: SessionResumeState;
+}
+
 /**
  * Player-safe bundle returned when starting or loading an investigation room session.
  * Separates Case content (evidenceItems, missions) from per-session state (boardState).
@@ -54,6 +93,7 @@ export interface PlayerSessionBundle {
   readonly connectionLabelPresets: readonly string[];
   readonly suspectOptions: readonly PreviewSuspectOption[];
   readonly conclusionOptions: readonly PreviewConclusionOption[];
+  readonly gameFlow?: SessionGameFlow;
 }
 
 /**
@@ -71,8 +111,24 @@ export interface PlayerSessionBundle {
 export interface PlayerSessionRepository {
   startOrLoadPreviewSession(
     caseSlug: string,
+    options?: RequestOptions & { forceNew?: boolean },
+  ): Promise<PlayerSessionBundle>;
+  answerCurrentTask?(
+    sessionId: string,
+    taskId: string,
+    choice: string,
+    evidenceIds?: readonly string[],
     options?: RequestOptions,
   ): Promise<PlayerSessionBundle>;
+  requestTaskHint?(
+    sessionId: string,
+    options?: RequestOptions,
+  ): Promise<PlayerSessionBundle>;
+  saveSessionProgress?(
+    caseId: string,
+    sessionId: string,
+    progress: Partial<Pick<SessionResumeState, 'introSeen' | 'boardInitialized' | 'pendingTransitionStage'>>,
+  ): void;
   updateSessionBoardState(
     sessionId: string,
     nextState: SessionBoardState,
@@ -513,54 +569,493 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
   },
 };
 
-type ServerView = {
-  sessionId: string; stage: number; score: number; done: boolean; board: Record<string, unknown>;
-  case: { id: string; code: string; title: string; stageCount: number; intro: { speaker: string; text: string }[] };
-  people: { id: string; name: string; role: string; victim?: boolean }[];
-  evidence: { id: string; code: string; folder: string; stage: number; type: string; title: string; template?: string; templateData?: unknown; summary: string; documentTypeLabel: string; timestampLabel: string; contentMarkdown: string; assets: { category: string; deliveryUrl: string; altText: string }[] }[];
-  task: { id: string; type: 'choice' | 'person' | 'confront'; question: string; options?: { id: string; label: string }[]; hints: string[]; hintsLeft: number } | null;
-};
+export type ServerView = GameView;
 
-const serverBoardStates = new Map<string, SessionBoardState>();
-const toAsset = (caseId: string, item: ServerView['evidence'][number], asset: ServerView['evidence'][number]['assets'][number]) => ({
-  assetId: `${caseId}-${item.id}`,
-  category: asset.category === 'evidence' ? 'evidence' : 'scene',
-  deliveryType: 'private_signed',
-  deliveryUrl: asset.deliveryUrl,
-  expiresAt: new Date(Date.now() + 86400000).toISOString(),
-  altText: asset.altText,
-} as const);
+const RESUME_STORAGE_PREFIX = 'cipher:investigation:';
+const RESUME_TTL_MS = 60 * 60 * 1000;
 
-function serverBundle(v: ServerView): PlayerSessionBundle {
+interface StoredResumeRecord {
+  sessionId: string;
+  lastActivity: number;
+  introSeen: boolean;
+  boardInitialized: boolean;
+  pendingTransitionStage: number | 'ending' | null;
+}
+
+function getResumeStorageKey(caseId: string): string {
+  return `${RESUME_STORAGE_PREFIX}${caseId}`;
+}
+
+function readResumeRecord(caseId: string): StoredResumeRecord | null {
+  const raw = window.localStorage.getItem(getResumeStorageKey(caseId));
+  if (!raw) return null;
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    throw new RepositoryError(
+      'system',
+      'INVALID_SAVED_SESSION',
+      'Dữ liệu phiên lưu bị lỗi. Hãy chọn chơi mới để bắt đầu lại.',
+    );
+  }
+  if (
+    !isPlainObject(value) ||
+    typeof value.sessionId !== 'string' ||
+    typeof value.lastActivity !== 'number' ||
+    typeof value.introSeen !== 'boolean' ||
+    typeof value.boardInitialized !== 'boolean' ||
+    !(
+      value.pendingTransitionStage === null ||
+      value.pendingTransitionStage === 'ending' ||
+      (typeof value.pendingTransitionStage === 'number' &&
+        Number.isInteger(value.pendingTransitionStage) &&
+        value.pendingTransitionStage >= 0)
+    )
+  ) {
+    throw new RepositoryError(
+      'system',
+      'INVALID_SAVED_SESSION',
+      'Dữ liệu phiên lưu không hợp lệ. Hãy chọn chơi mới để bắt đầu lại.',
+    );
+  }
+  return {
+    sessionId: value.sessionId,
+    lastActivity: value.lastActivity,
+    introSeen: value.introSeen,
+    boardInitialized: value.boardInitialized,
+    pendingTransitionStage: value.pendingTransitionStage,
+  };
+}
+
+function writeResumeRecord(caseId: string, record: StoredResumeRecord): void {
+  try {
+    window.localStorage.setItem(getResumeStorageKey(caseId), JSON.stringify(record));
+  } catch {
+    throw new RepositoryError(
+      'system',
+      'SESSION_SAVE_FAILED',
+      'Không thể lưu tiến trình điều tra trên thiết bị này.',
+    );
+  }
+}
+
+function deleteResumeRecord(caseId: string): void {
+  window.localStorage.removeItem(getResumeStorageKey(caseId));
+}
+
+function touchResumeRecordForSession(sessionId: string): void {
+  for (let index = 0; index < window.localStorage.length; index += 1) {
+    const key = window.localStorage.key(index);
+    if (!key?.startsWith(RESUME_STORAGE_PREFIX)) continue;
+    const raw = window.localStorage.getItem(key);
+    if (!raw) continue;
+    let value: unknown;
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      continue;
+    }
+    if (!isPlainObject(value) || value.sessionId !== sessionId) continue;
+    writeResumeRecord(key.slice(RESUME_STORAGE_PREFIX.length), {
+      sessionId,
+      lastActivity: Date.now(),
+      introSeen: value.introSeen === true,
+      boardInitialized: value.boardInitialized === true,
+      pendingTransitionStage:
+        value.pendingTransitionStage === 'ending' ||
+        (typeof value.pendingTransitionStage === 'number' &&
+          Number.isInteger(value.pendingTransitionStage))
+          ? value.pendingTransitionStage
+          : null,
+    });
+    return;
+  }
+}
+
+function mapServerBoardState(
+  view: ServerView,
+  evidenceItems: readonly PlayerEvidenceDTO[],
+): SessionBoardState {
+  const now = new Date().toISOString();
+  const persisted = isPlainObject(view.board) ? view.board : {};
+  const persistedStates = isPlainObject(persisted.evidenceStates)
+    ? persisted.evidenceStates
+    : {};
+  const allowedIds = new Set<string>();
+  const states: Record<string, SessionEvidenceState> = {};
+
+  evidenceItems.forEach((item, index) => {
+    if (item.status === 'LOCKED') return;
+    const position = { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 };
+    const rawStored = persistedStates[item.id];
+    const stored = isPlainObject(rawStored) ? rawStored : {};
+    const storedPosition = isPlainObject(stored.boardPosition) ? stored.boardPosition : {};
+    const hasPosition =
+      typeof storedPosition.x === 'number' &&
+      Number.isFinite(storedPosition.x) &&
+      typeof storedPosition.y === 'number' &&
+      Number.isFinite(storedPosition.y) &&
+      typeof storedPosition.rotation === 'number' &&
+      Number.isFinite(storedPosition.rotation);
+    const status =
+      stored.status === 'NEW' || stored.status === 'VIEWED' || stored.status === 'PINNED'
+        ? stored.status
+        : item.status;
+    allowedIds.add(item.id);
+    states[item.id] = {
+      sessionId: view.sessionId,
+      evidenceId: item.id,
+      status,
+      boardPosition: hasPosition
+        ? {
+            x: storedPosition.x as number,
+            y: storedPosition.y as number,
+            rotation: storedPosition.rotation as number,
+          }
+        : position,
+      unlockedAt: typeof stored.unlockedAt === 'string' ? stored.unlockedAt : now,
+      viewedAt:
+        typeof stored.viewedAt === 'string'
+          ? stored.viewedAt
+          : item.status === 'VIEWED'
+            ? now
+            : null,
+      pinnedAt: typeof stored.pinnedAt === 'string' ? stored.pinnedAt : null,
+    };
+
+    const templateData = isPlainObject(item.templateData) ? item.templateData : {};
+    if (Array.isArray(templateData.parts)) {
+      templateData.parts.forEach((part, partIndex) => {
+        if (isPlainObject(part)) allowedIds.add(`${item.id}::part-${partIndex}`);
+      });
+    }
+  });
+
+  for (const id of allowedIds) {
+    if (states[id]) continue;
+    const rawStored = persistedStates[id];
+    const stored = isPlainObject(rawStored) ? rawStored : null;
+    if (!stored) continue;
+    const storedPosition = isPlainObject(stored.boardPosition) ? stored.boardPosition : {};
+    if (
+      typeof storedPosition.x !== 'number' ||
+      !Number.isFinite(storedPosition.x) ||
+      typeof storedPosition.y !== 'number' ||
+      !Number.isFinite(storedPosition.y) ||
+      typeof storedPosition.rotation !== 'number' ||
+      !Number.isFinite(storedPosition.rotation) ||
+      (stored.status !== 'NEW' && stored.status !== 'VIEWED' && stored.status !== 'PINNED')
+    ) continue;
+    states[id] = {
+      sessionId: view.sessionId,
+      evidenceId: id,
+      status: stored.status,
+      boardPosition: {
+        x: storedPosition.x,
+        y: storedPosition.y,
+        rotation: storedPosition.rotation,
+      },
+      unlockedAt: typeof stored.unlockedAt === 'string' ? stored.unlockedAt : now,
+      viewedAt: typeof stored.viewedAt === 'string' ? stored.viewedAt : null,
+      pinnedAt: typeof stored.pinnedAt === 'string' ? stored.pinnedAt : null,
+    };
+  }
+
+  const connections: SessionBoardConnection[] = Array.isArray(persisted.connections)
+    ? persisted.connections.flatMap((connection) => {
+        if (
+          !isPlainObject(connection) ||
+          typeof connection.id !== 'string' ||
+          typeof connection.fromEvidenceId !== 'string' ||
+          typeof connection.toEvidenceId !== 'string' ||
+          typeof connection.label !== 'string' ||
+          !allowedIds.has(connection.fromEvidenceId) ||
+          !allowedIds.has(connection.toEvidenceId) ||
+          connection.fromEvidenceId === connection.toEvidenceId
+        ) return [];
+        return [{
+          id: connection.id,
+          fromEvidenceId: connection.fromEvidenceId,
+          toEvidenceId: connection.toEvidenceId,
+          label: connection.label,
+        }];
+      })
+    : [];
+
+  return {
+    sessionId: view.sessionId,
+    evidenceStates: states,
+    connections,
+    updatedAt: typeof persisted.updatedAt === 'string' ? persisted.updatedAt : now,
+  };
+}
+
+function serverEvidenceCategory(type: string): EvidenceCategory {
+  if (type === 'character') return 'character';
+  if (type === 'photo' || type === 'camera') return 'scene_photos';
+  if (type === 'chat') return 'documents_records';
+  if (type === 'log') return 'logs_timeline';
+  if (type === 'document') return 'documents_records';
+  return 'forensic_exam';
+}
+
+export function mapServerViewToPlayerSessionBundle(
+  v: ServerView,
+  resume: StoredResumeRecord | null = null,
+  wasResumed = false,
+): PlayerSessionBundle {
   const sessionId = v.sessionId;
   const now = new Date().toISOString();
   const evidenceItems: PlayerEvidenceDTO[] = v.evidence.map((item, index) => ({
-    id: item.id, code: item.code, title: item.title, category: item.type === 'character' ? 'character' : item.type === 'photo' ? 'scene_photos' : item.type === 'chat' ? 'documents_records' : 'forensic_exam', status: 'NEW', summary: item.summary, documentTypeLabel: item.documentTypeLabel, timestampLabel: item.timestampLabel, contentMarkdown: item.contentMarkdown, template: item.template, templateData: item.templateData, assets: item.assets.map(a => toAsset(v.case.id, item, a)), boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 },
+    id: item.id,
+    code: item.code,
+    title: item.title,
+    category: serverEvidenceCategory(item.type),
+    status: item.isNew ? 'NEW' : 'VIEWED',
+    summary: item.summary,
+    documentTypeLabel: item.documentTypeLabel,
+    timestampLabel: item.timestampLabel,
+    contentMarkdown: item.contentMarkdown,
+    isVictim: item.isVictim,
+    template: item.template,
+    templateData: item.templateData,
+    assets: item.assets.map(asset => ({ ...asset })),
+    boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 },
   }));
-  const evidenceStates: Record<string, SessionEvidenceState> = Object.fromEntries(evidenceItems.map((item, index) => [item.id, { sessionId, evidenceId: item.id, status: 'NEW', boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 }, unlockedAt: now, viewedAt: null, pinnedAt: null }]));
-  const boardState: SessionBoardState = { sessionId, evidenceStates, connections: [], updatedAt: now };
-  serverBoardStates.set(sessionId, boardState);
-  const missions: PlayerMissionDTO[] = Array.from({ length: v.case.stageCount }, (_, i) => i < v.stage ? { id: `stage-${i + 1}`, stageNumber: i + 1, stageLabel: `Mission ${i + 1}`, status: 'completed', title: `Mission ${i + 1}`, objective: '', completedNote: '', checklist: [] } : i === v.stage ? { id: v.task?.id ?? `stage-${i + 1}`, stageNumber: i + 1, stageLabel: `Mission ${i + 1}`, status: 'current', title: i === 0 ? 'Bà Mai chết như thế nào?' : `Mission ${i + 1}`, objective: v.task?.question ?? '', checklist: [] } : { id: `stage-${i + 1}`, stageNumber: i + 1, status: 'locked', genericNotice: 'Nhiệm vụ chưa được mở khóa.' });
+  const boardState = mapServerBoardState(v, evidenceItems);
+  const missions: PlayerMissionDTO[] = Array.from({ length: v.case.stageCount }, (_, index) => {
+    const recap = v.recaps[index];
+    if (index < v.stage || v.done) {
+      return {
+        id: `stage-${index + 1}`,
+        stageNumber: index + 1,
+        stageLabel: `Mission ${index + 1}`,
+        status: 'completed',
+        title: recap?.title ?? `Mission ${index + 1}`,
+        objective: recap?.outro ?? '',
+        completedNote: recap?.explain ?? '',
+        checklist: [],
+      };
+    }
+    if (index === v.stage) {
+      return {
+        id: v.task?.id ?? `stage-${index + 1}`,
+        stageNumber: index + 1,
+        stageLabel: `Mission ${index + 1}`,
+        status: 'current',
+        title: v.stageTitle,
+        objective: v.task?.question ?? '',
+        checklist: [],
+      };
+    }
+    return {
+      id: `stage-${index + 1}`,
+      stageNumber: index + 1,
+      status: 'locked',
+      genericNotice: 'Nhiệm vụ chưa được mở khóa.',
+    };
+  });
   const suspectOptions = v.people.filter(person => !person.victim).map(person => ({ id: person.id, code: person.id.toUpperCase(), label: person.name, roleNote: person.role }));
   const conclusionOptions = (v.task?.options ?? []).map(option => ({ id: option.id, code: option.id, label: option.label, description: 'Lựa chọn kết luận điều tra' }));
-  return { session: { id: sessionId, caseId: v.case.id, caseSlug: v.case.id, caseVersionId: `${v.case.id}-server`, versionLabel: '1.0', mode: 'guest_solo', guestSessionRef: sessionId, status: 'active', currentMissionId: v.task?.id ?? null, startedAt: now, updatedAt: now }, caseHeader: { caseCode: v.case.code, caseTitle: v.case.title, badge: 'HỒ SƠ MỞ', currentStageLabel: `Mission ${v.stage + 1}`, currentMissionTitle: v.task?.question ?? '' }, missions, evidenceItems, boardState, connectionLabelPresets: [], suspectOptions, conclusionOptions };
+  return {
+    session: {
+      id: sessionId,
+      caseId: v.case.id,
+      caseSlug: v.case.id,
+      caseVersionId: `${v.case.id}-server`,
+      versionLabel: '1.0',
+      mode: 'guest_solo',
+      guestSessionRef: sessionId,
+      status: v.done ? 'completed' : 'active',
+      currentMissionId: v.task?.id ?? null,
+      startedAt: now,
+      updatedAt: now,
+    },
+    caseHeader: {
+      caseCode: v.case.code,
+      caseTitle: v.case.title,
+      badge: v.done ? 'ĐIỀU TRA HOÀN TẤT' : 'HỒ SƠ MỞ',
+      currentStageLabel: `Mission ${Math.min(v.stage + 1, v.case.stageCount)} / ${v.case.stageCount}`,
+      currentMissionTitle: v.task?.question ?? v.ending?.[0]?.title ?? 'Điều tra hoàn tất',
+    },
+    missions,
+    evidenceItems,
+    boardState,
+    connectionLabelPresets: [...CONNECTION_LABEL_PRESETS],
+    suspectOptions,
+    conclusionOptions,
+    gameFlow: {
+      stage: v.stage,
+      stageTitle: v.stageTitle,
+      score: v.score,
+      done: v.done,
+      intro: v.case.intro,
+      uiAssets: v.case.uiAssets,
+      recaps: v.recaps,
+      ending: v.ending,
+      task: v.task
+        ? {
+            id: v.task.id,
+            type: v.task.type,
+            question: v.task.question,
+            options: v.task.options,
+            requiresEvidence: v.task.requiresEvidence,
+            minEvidence: v.task.minEvidence,
+            hints: v.task.hints,
+            hintsLeft: v.task.hintsLeft,
+          }
+        : null,
+      result: v.result,
+      resume: {
+        wasResumed,
+        introSeen: resume?.introSeen ?? false,
+        boardInitialized: resume?.boardInitialized ?? false,
+        pendingTransitionStage: resume?.pendingTransitionStage ?? null,
+      },
+    },
+  };
+}
+
+async function openAvailableFolders(
+  initialView: ServerView,
+  signal?: AbortSignal,
+): Promise<ServerView> {
+  let currentView = initialView;
+  const openedFolders = new Set<string>();
+  while (true) {
+    const nextFolder = currentView.folders.find(
+      (folder) => folder.sealed > 0 && !openedFolders.has(folder.id),
+    );
+    if (!nextFolder) return currentView;
+    openedFolders.add(nextFolder.id);
+    currentView = await gameApi.open(currentView.sessionId, nextFolder.id, signal);
+  }
 }
 
 const serverPlayerSessionRepository: PlayerSessionRepository = {
   async startOrLoadPreviewSession(caseSlug, options) {
     assertNotAborted(options?.signal);
-    const res = await fetch('/api/sessions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ caseId: caseSlug }), signal: options?.signal });
-    if (!res.ok) throw new RepositoryError('system', 'START_FAILED', 'Không thể mở hồ sơ vụ án.');
-    const started = await res.json() as ServerView;
-    const open = await fetch(`/api/sessions/${started.sessionId}/open`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folderId: 'm1' }), signal: options?.signal });
-    if (!open.ok) throw new RepositoryError('system', 'OPEN_FAILED', 'Không thể mở hồ sơ Mission 1.');
-    await open.json();
-    const chars = await fetch(`/api/sessions/${started.sessionId}/open`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folderId: 'chars' }), signal: options?.signal });
-    if (!chars.ok) throw new RepositoryError('system', 'OPEN_FAILED', 'Không thể mở hồ sơ nhân vật.');
-    return serverBundle(await chars.json() as ServerView);
+    let record = options?.forceNew ? null : readResumeRecord(caseSlug);
+    let currentView: ServerView | null = null;
+    let wasResumed = false;
+    if (record && Date.now() - record.lastActivity < RESUME_TTL_MS) {
+      try {
+        currentView = await gameApi.load(record.sessionId, options?.signal);
+        wasResumed = true;
+      } catch (error) {
+        if (!(error instanceof GameApiError) || error.status !== 404) throw error;
+        deleteResumeRecord(caseSlug);
+        record = null;
+      }
+    } else if (record) {
+      deleteResumeRecord(caseSlug);
+      record = null;
+    }
+    if (!currentView) {
+      currentView = await gameApi.start(caseSlug, options?.signal);
+      record = {
+        sessionId: currentView.sessionId,
+        lastActivity: Date.now(),
+        introSeen: false,
+        boardInitialized: false,
+        pendingTransitionStage: null,
+      };
+      wasResumed = false;
+    }
+    currentView = await openAvailableFolders(currentView, options?.signal);
+    record = {
+      sessionId: currentView.sessionId,
+      lastActivity: Date.now(),
+      introSeen: wasResumed ? record?.introSeen ?? false : false,
+      boardInitialized: wasResumed ? record?.boardInitialized ?? false : false,
+      pendingTransitionStage: wasResumed ? record?.pendingTransitionStage ?? null : null,
+    };
+    writeResumeRecord(caseSlug, record);
+    return mapServerViewToPlayerSessionBundle(currentView, record, wasResumed);
   },
-  async updateSessionBoardState(sessionId, nextState) { const valid = cloneBoardState(nextState); serverBoardStates.set(sessionId, valid); return valid; },
-  async resetPreviewSessionBoard(sessionId) { const current = serverBoardStates.get(sessionId); if (!current) throw new RepositoryError('business', 'INVALID_SESSION_ID', 'Phiên không tồn tại.'); const next: SessionBoardState = { ...current, evidenceStates: Object.fromEntries(Object.entries(current.evidenceStates).map(([id, s]) => [id, { ...s, status: 'NEW' as const, pinnedAt: null, viewedAt: null }])) }; serverBoardStates.set(sessionId, next); return cloneBoardState(next); },
+  async answerCurrentTask(sessionId, taskId, choice, evidenceIds, options) {
+    assertNotAborted(options?.signal);
+    let updated = evidenceIds
+      ? await gameApi.submit(sessionId, { taskId, choice, evidenceIds }, options?.signal)
+      : await gameApi.answer(sessionId, { taskId, choice }, options?.signal);
+    const result = updated.result;
+    updated = await openAvailableFolders(updated, options?.signal);
+    updated.result = result;
+    const existing = readResumeRecord(updated.case.id);
+    const record: StoredResumeRecord = {
+      sessionId,
+      lastActivity: Date.now(),
+      introSeen: existing?.introSeen ?? true,
+      boardInitialized: existing?.boardInitialized ?? false,
+      pendingTransitionStage:
+        result?.stageCleared !== undefined
+          ? updated.done ? 'ending' : result.stageCleared + 1
+          : existing?.pendingTransitionStage ?? null,
+    };
+    writeResumeRecord(updated.case.id, record);
+    return mapServerViewToPlayerSessionBundle(updated, record, true);
+  },
+  async requestTaskHint(sessionId, options) {
+    assertNotAborted(options?.signal);
+    const updated = await gameApi.hint(sessionId, options?.signal);
+    const existing = readResumeRecord(updated.case.id);
+    const record: StoredResumeRecord = {
+      sessionId,
+      lastActivity: Date.now(),
+      introSeen: existing?.introSeen ?? true,
+      boardInitialized: existing?.boardInitialized ?? false,
+      pendingTransitionStage: existing?.pendingTransitionStage ?? null,
+    };
+    writeResumeRecord(updated.case.id, record);
+    return mapServerViewToPlayerSessionBundle(updated, record, true);
+  },
+  saveSessionProgress(caseId, sessionId, progress) {
+    const existing = readResumeRecord(caseId);
+    if (!existing || existing.sessionId !== sessionId) {
+      throw new RepositoryError('system', 'SESSION_SAVE_FAILED', 'Không tìm thấy phiên cần lưu.');
+    }
+    writeResumeRecord(caseId, {
+      ...existing,
+      ...progress,
+      sessionId,
+      lastActivity: Date.now(),
+    });
+  },
+  async updateSessionBoardState(sessionId, nextState, options) {
+    assertNotAborted(options?.signal);
+    const valid = cloneBoardState(nextState);
+    await gameApi.saveBoard(sessionId, {
+      sessionId: valid.sessionId,
+      evidenceStates: valid.evidenceStates,
+      connections: valid.connections,
+      updatedAt: valid.updatedAt,
+    }, options?.signal);
+    touchResumeRecordForSession(sessionId);
+    return valid;
+  },
+  async resetPreviewSessionBoard(sessionId, options) {
+    assertNotAborted(options?.signal);
+    const view = await gameApi.load(sessionId, options?.signal);
+    const initial = mapServerViewToPlayerSessionBundle({ ...view, board: {} }).boardState;
+    const next: SessionBoardState = {
+      ...initial,
+      evidenceStates: Object.fromEntries(
+        Object.entries(initial.evidenceStates).map(([id, state]) => [
+          id,
+          { ...state, status: 'NEW' as const, pinnedAt: null, viewedAt: null },
+        ]),
+      ),
+    };
+    await gameApi.saveBoard(sessionId, {
+      sessionId: next.sessionId,
+      evidenceStates: next.evidenceStates,
+      connections: next.connections,
+      updatedAt: next.updatedAt,
+    }, options?.signal);
+    touchResumeRecordForSession(sessionId);
+    return cloneBoardState(next);
+  },
   async submitMissionAttempt(request, options) { assertNotAborted(options?.signal); const res = await fetch(`/api/sessions/${request.sessionId}/submit`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ taskId: request.missionId, evidenceIds: request.evidenceIds }), signal: options?.signal }); if (!res.ok) throw new RepositoryError('business', 'SUBMIT_FAILED', 'Không thể nộp kết quả.'); const data = await res.json(); return { submissionId: `server-${Date.now()}`, sessionId: request.sessionId, missionId: request.missionId, outcome: data.result?.correct ? 'accepted' : 'needs_revision', recordedAt: new Date().toISOString(), message: data.result?.correct ? 'Đã ghi nhận.' : 'Chưa đúng.' }; },
 };
 

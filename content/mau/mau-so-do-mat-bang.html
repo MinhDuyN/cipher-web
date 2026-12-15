@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu sơ đồ mặt bằng</title>
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.sheet{max-width:900px;margin:22px auto;width:calc(100% - 24px);background:#f7f6f1;color:#1c2430;padding:14px;box-shadow:0 18px 40px #000a}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border:2px solid #1c2430;padding:8px 12px;font-size:13px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;font-size:13px}
+.bar label,.bar button{border:1px solid #9aa3ad;background:#fff;color:#1c2430;padding:5px 9px;cursor:pointer;font:inherit}
+.scroll{overflow:auto;border:1px solid #c9c7bd;background:#fff}
+svg{display:block;width:100%;min-width:620px;font-size:.2px;touch-action:manipulation}
+text{fill:#1c2430;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:.05px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:10px}
+.note{font-size:12px;color:#5a6575;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header><span>Mẫu · Sơ đồ mặt bằng (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+// Đơn vị: mét. Gốc (0,0) ở góc trên trái, x sang phải, y xuống dưới. Góc: 0 = sang phải, 90 = xuống.
+const plan = {
+  title:"SƠ ĐỒ MẶT BẰNG CĂN HỘ 0000", code:"SD-01", by:"Tổ điều tra (hư cấu)", date:"00/00/0000",
+  size:[10,7], blind:false,
+  rooms:[
+    {name:"Phòng khách",x:0,y:0,w:6,h:5},{name:"Phòng ngủ",x:6,y:0,w:4,h:3.5},
+    {name:"Bếp",x:6,y:3.5,w:4,h:1.5},{name:"Hành lang chung",x:0,y:5,w:10,h:2}],
+  walls:[
+    {from:[0,0],to:[10,0]},{from:[10,0],to:[10,7]},{from:[10,7],to:[0,7]},{from:[0,7],to:[0,0]},
+    {from:[0,5],to:[10,5]},{from:[6,0],to:[6,5]},{from:[6,3.5],to:[10,3.5],type:"partition"}],
+  doors:[
+    {id:"D1",from:[1.2,5],to:[2.2,5],kind:"main",state:"closed",swing:-1},
+    {id:"D2",from:[6,1.8],to:[6,2.7],kind:"side",state:"open",swing:1},
+    {id:"D3",from:[6,3.8],to:[6,4.7],kind:"side",state:"closed",swing:1}],
+  windows:[{id:"W1",from:[1.5,0],to:[3.5,0],state:"đóng, chốt trong"},{id:"W2",from:[10,1],to:[10,2.4],state:"mở hé"}],
+  furniture:[
+    {name:"Sofa",x:.3,y:1,w:.9,h:2.2},{name:"Bàn làm việc",x:4.2,y:.3,w:1.5,h:.7},
+    {name:"Giường",x:7.8,y:.2,w:2,h:1.8},{name:"Tủ cao",x:4.9,y:3,w:.6,h:1.4,tall:true},{name:"Bếp nấu",x:9.3,y:3.6,w:.6,h:1.3}],
+  cameras:[{id:"CAM 01",at:[9.8,5.2],angle:165,fov:40,range:9},{id:"CAM 02",at:[5.8,.2],angle:130,fov:70,range:5}],
+  sensors:[{id:"S1",at:[2.35,4.8],label:"Cảm biến cửa"},{id:"S2",at:[2.45,5.25],label:"Khóa thẻ"}],
+  paths:[{label:"Lối A",points:[[9.6,6.3],[1.7,6.3],[1.7,4],[4.5,1.4]]}],
+  measures:[{from:[6,.0],to:[10,0]}],
+  annotations:[{at:[3,3.2],text:"①"}],
+  notes:["① Vị trí ghi nhận theo biên bản.","Vùng quan sát tính theo góc ống kính, tường, cửa đóng và đồ cao."]
+};
+
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const m=n=>n.toFixed(2).replace(".",",")+" m";
+const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const line=(a,b,attr)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${attr}/>`;
+const txt=(p,t,attr="")=>`<text x="${p[0]}" y="${p[1]}" ${attr}>${e(t)}</text>`;
+const openings=[...plan.doors,...plan.windows];
+
+// Cắt tường ở chỗ có cửa đi và cửa sổ
+const walls=plan.walls.flatMap(w=>{
+  const L=len(w.from,w.to), u=[(w.to[0]-w.from[0])/L,(w.to[1]-w.from[1])/L];
+  const off=p=>Math.abs((p[0]-w.from[0])*u[1]-(p[1]-w.from[1])*u[0]);
+  const t=p=>((p[0]-w.from[0])*u[0]+(p[1]-w.from[1])*u[1])/L;
+  const cuts=openings.filter(o=>off(o.from)<.01&&off(o.to)<.01).map(o=>[t(o.from),t(o.to)].sort((a,b)=>a-b)).sort((a,b)=>a[0]-b[0]);
+  let s=0; const out=[];
+  for(const [a,b] of cuts){ if(b<=0||a>=1) continue; if(a>s) out.push([lerp(w.from,w.to,s),lerp(w.from,w.to,a),w.type]); s=Math.max(s,b); }
+  if(s<1) out.push([lerp(w.from,w.to,s),w.to,w.type]);
+  return out;
+});
+// Vật chắn tầm nhìn: tường, cửa sổ, cửa đang đóng, đồ cao
+const box=f=>[[[f.x,f.y],[f.x+f.w,f.y]],[[f.x+f.w,f.y],[f.x+f.w,f.y+f.h]],[[f.x+f.w,f.y+f.h],[f.x,f.y+f.h]],[[f.x,f.y+f.h],[f.x,f.y]]];
+const blockers=[...walls,...plan.windows.map(o=>[o.from,o.to]),...plan.doors.filter(d=>d.state!=="open").map(d=>[d.from,d.to]),...plan.furniture.filter(f=>f.tall).flatMap(box)];
+function view(c){
+  const pts=[c.at];
+  for(let a=c.angle-c.fov/2;a<=c.angle+c.fov/2;a+=.25){
+    const d=[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)]; let best=c.range;
+    for(const [p,q] of blockers){
+      const s=[q[0]-p[0],q[1]-p[1]], den=d[0]*s[1]-d[1]*s[0]; if(Math.abs(den)<1e-9) continue;
+      const r=[p[0]-c.at[0],p[1]-c.at[1]], t=(r[0]*s[1]-r[1]*s[0])/den, k=(r[0]*d[1]-r[1]*d[0])/den;
+      if(t>.01&&t<best&&k>=0&&k<=1) best=t;
+    }
+    pts.push([c.at[0]+d[0]*best,c.at[1]+d[1]*best]);
+  }
+  return pts.map(p=>p.map(v=>v.toFixed(3))).join(" ");
+}
+const door=d=>{
+  const L=len(d.from,d.to), u=[(d.to[0]-d.from[0])/L,(d.to[1]-d.from[1])/L], s=d.swing||1;
+  const tip=[d.from[0]-u[1]*L*s,d.from[1]+u[0]*L*s], c=d.kind==="main"?"#8a2f1d":"#5b4a3a";
+  const leaf=d.state==="open"
+    ? line(d.from,tip,`stroke="${c}" stroke-width=".07"`)+`<path d="M${d.to} A${L} ${L} 0 0 ${s>0?1:0} ${tip}" fill="none" stroke="${c}" stroke-width=".02" stroke-dasharray=".08"/>`
+    : line(d.from,d.to,`stroke="${c}" stroke-width=".09"`);
+  const mid=lerp(d.from,d.to,.5);
+  return leaf+txt([mid[0]+u[1]*.28,mid[1]-u[0]*.28+.07],d.id+(d.state==="locked"?" 🔒":""));
+};
+const [W,H]=plan.size, cams=plan.cameras.map(c=>({c,poly:view(c)}));
+const svg=`<svg viewBox="-.6 -.7 ${W+1.2} ${H+1.6}">
+<defs><pattern id="hatch" width=".2" height=".2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2=".2" stroke="#777" stroke-width=".03"/></pattern>
+<mask id="unseen"><rect width="${W}" height="${H}" fill="#fff"/>${cams.map(v=>`<polygon points="${v.poly}" fill="#000"/>`).join("")}</mask>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d5fa8"/></marker></defs>
+${plan.blind?`<rect data-layer="blind" width="${W}" height="${H}" fill="url(#hatch)" mask="url(#unseen)"/>`:""}
+<g data-layer="cam">${cams.map(v=>`<polygon points="${v.poly}" fill="#e8a317" fill-opacity=".18" stroke="#b87d00" stroke-width=".015"/>`).join("")}</g>
+<g data-layer="furn">${plan.furniture.map(f=>`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="${f.tall?"#b9b4a6":"#e2dfd5"}" fill-opacity=".85" stroke="#6b675c" stroke-width=".02"/>`+txt([f.x+f.w/2,f.y+f.h/2+.07],f.name)).join("")}</g>
+${plan.rooms.map(r=>txt([r.x+r.w/2,r.y+r.h/2],r.name,'style="font-weight:700"')+txt([r.x+r.w/2,r.y+r.h/2+.28],`${m(r.w)} × ${m(r.h)}`)).join("")}
+${walls.map(([a,b,t])=>line(a,b,`stroke="#1c2430" stroke-width="${t==="partition"?.06:.14}" stroke-linecap="square"`)).join("")}
+${plan.windows.map(o=>line(o.from,o.to,'stroke="#2b86c5" stroke-width=".14"')+line(o.from,o.to,'stroke="#fff" stroke-width=".04"')+txt(lerp(o.from,o.to,.5).map((v,i)=>v+(i?.32:0)),o.id)).join("")}
+${plan.doors.map(door).join("")}
+<g data-layer="path">${plan.paths.map(p=>`<polyline points="${p.points.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width=".04" stroke-dasharray=".16 .1" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>`+txt([p.points[0][0]-.5,p.points[0][1]+.35],`${p.label}: ${m(p.points.slice(1).reduce((s,q,i)=>s+len(p.points[i],q),0))}`)).join("")}</g>
+<g data-layer="dev">${plan.cameras.map(c=>`<circle cx="${c.at[0]}" cy="${c.at[1]}" r=".12" fill="#b87d00"/>`+txt([c.at[0]-.3,c.at[1]+.35],c.id)).join("")}
+${plan.sensors.map(s=>`<rect x="${s.at[0]-.08}" y="${s.at[1]-.08}" width=".16" height=".16" fill="#7a3fa0"><title>${e(s.label)}</title></rect>`+txt([s.at[0]+.25,s.at[1]+.06],s.id)).join("")}</g>
+<g data-layer="size">${plan.measures.map(x=>{const a=[x.from[0],x.from[1]-.4],b=[x.to[0],x.to[1]-.4];return line(a,b,'stroke="#1c2430" stroke-width=".02"')+txt([(a[0]+b[0])/2,a[1]-.06],m(len(x.from,x.to)))}).join("")}</g>
+${plan.annotations.map(a=>txt(a.at,a.text,'style="font-size:.34px"')).join("")}
+${line([0,H+.5],[1,H+.5],'stroke="#1c2430" stroke-width=".08"')}${txt([1.45,H+.57],"1 m")}
+<g id="ruler"></g></svg>`;
+const layers=[["cam","Vùng camera"],["dev","Thiết bị"],["furn","Nội thất"],["path","Lối đi"],["size","Kích thước"],...(plan.blind?[["blind","Vùng không quan sát"]]:[])];
+document.getElementById("doc").innerHTML=`<div class="sheet"><div class="head"><b>${e(plan.title)}</b><span>Bản vẽ ${e(plan.code)} · ${e(plan.by)} · ${e(plan.date)}</span></div>
+<div class="bar">${layers.map(([k,n])=>`<label><input type="checkbox" data-k="${k}" checked> ${n}</label>`).join("")}<button id="measure">📏 Đo khoảng cách</button><output id="out"></output></div>
+<div class="scroll">${svg}</div>
+<div class="legend">${["▬ Tường","— Vách ngăn","<span style='color:#8a2f1d'>▬ Cửa chính</span>","<span style='color:#5b4a3a'>▬ Cửa phụ</span>","<span style='color:#2b86c5'>▬ Cửa sổ</span>","<span style='color:#b87d00'>● Camera</span>","<span style='color:#7a3fa0'>■ Cảm biến, khóa</span>"].map(x=>`<span>${x}</span>`).join("")}</div>
+<p class="note">${plan.sensors.map(s=>`${e(s.id)}: ${e(s.label)}`).join(" · ")}<br>${plan.windows.map(o=>`${e(o.id)}: ${e(o.state)}`).join(" · ")}<br>${plan.notes.map(e).join(" ")}</p></div>`;
+
+document.querySelectorAll("[data-k]").forEach(i=>i.onchange=()=>document.querySelector(`[data-layer="${i.dataset.k}"]`).style.display=i.checked?"":"none");
+// Đo: bấm nút rồi chạm hai điểm trên sơ đồ
+let pts=null; const el=document.querySelector("svg"), out=document.getElementById("out"), ruler=document.getElementById("ruler");
+document.getElementById("measure").onclick=()=>{pts=[];ruler.innerHTML="";out.textContent="Chạm 2 điểm trên sơ đồ"};
+el.onclick=ev=>{
+  if(!pts) return;
+  const q=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(el.getScreenCTM().inverse());
+  pts.push([q.x,q.y]); ruler.innerHTML+=`<circle cx="${q.x}" cy="${q.y}" r=".07" fill="#c0261c"/>`;
+  if(pts.length===2){ruler.innerHTML+=line(pts[0],pts[1],'stroke="#c0261c" stroke-width=".03"');out.textContent=m(len(...pts));pts=null}
+};
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

@@ -39,8 +39,8 @@ const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)
 // paper: ruled (vở kẻ ngang), plain (giấy trắng), sticky (giấy nhớ). ink: màu bút. Chữ viết tay do font, KHÔNG nhờ AI vẽ chữ.
 // l = dòng, s = chữ bị gạch, i = chữ chèn thêm nhỏ phía trên, dt = ngày, sg = chữ ký, blot = vết ố (x,y theo %).
 const pages=[
- {paper:"plain",ink:"#1a2a6c",blocks:[{t:"dt",text:"Thứ Sáu, 20/11"},{t:"l",text:"Hạnh,"},{t:"l",text:"Tối mai chị đừng làm lớn chuyện. Chị sẽ hoàn lại số tiền trước thứ Hai,"},{t:"s",text:"đừng nói với ban kiểm soát"},{t:"l",text:"chỉ cần chị cho em thêm vài ngày."},{t:"sg",text:"Linh"},{t:"blot",x:62,y:70}]},
- {paper:"ruled",ink:"#333",blocks:[{t:"l",text:"21/11"},{t:"l",text:"- 20h30 Quân ghé lấy hồ sơ"},{t:"l",text:"- Nhắc Hạnh thẻ dự phòng"},{t:"l",text:"- Gọi bác sĩ hỏi liều thuốc ngủ"}]},
+ {paper:"plain",ink:"#1a2a6c",blocks:[{t:"dt",text:"Thứ Sáu, 20/11"},{t:"l",text:"C,"},{t:"l",text:"Tối mai chị đừng làm lớn chuyện. Chị sẽ hoàn lại số tiền trước thứ Hai,"},{t:"s",text:"đừng nói với ban kiểm soát"},{t:"l",text:"chỉ cần chị cho em thêm vài ngày."},{t:"sg",text:"A"},{t:"blot",x:62,y:70}]},
+ {paper:"ruled",ink:"#333",blocks:[{t:"l",text:"21/11"},{t:"l",text:"- 20h30 B ghé lấy hồ sơ"},{t:"l",text:"- Nhắc C thẻ dự phòng"},{t:"l",text:"- Gọi bác sĩ hỏi liều thuốc ngủ"}]},
  {paper:"sticky",ink:"#1a1a1a",blocks:[{t:"l",text:"Mật mã khách:"},{t:"l",text:"4 7 1 9"},{t:"l",text:"(đổi sau thứ Hai)"}]}
 ];
 const draw={l:b=>`<div class="l">${e(b.text)}</div>`,s:b=>`<div class="l s">${e(b.text)}</div>`,i:b=>`<div class="i">${e(b.text)}</div>`,dt:b=>`<div class="dt">${e(b.text)}</div>`,sg:b=>`<div class="sg">${e(b.text)}</div>`,blot:b=>`<span class="bl" style="left:${b.x}%;top:${b.y}%"></span>`};

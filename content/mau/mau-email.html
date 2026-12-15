@@ -34,11 +34,11 @@ function ph(i){const d=document.createElement("div");d.className="ph "+(i.datase
 const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
 
 // bcc chỉ hiện ở thư ĐÃ GỬI (thư nhận không thấy bcc). flag: "Đã gửi", "Thư nháp", "Thùng rác"...
-const m={app:"Hộp thư · Lan Anh Mail (hư cấu)",mails:[
- {from:"Đỗ Khánh Linh <linh.do@vantich.example>",to:"Ban Kiểm soát <bks@vantich.example>",cc:"",bcc:"Lê Văn Hải <hai.le@mail.example>",date:"Thứ Sáu, 20/11/2026 16:48",subject:"Báo cáo thu chi Q4: số liệu chưa khớp",flag:"Đã gửi",
-  body:["Kính gửi Ban,","Sau khi đối chiếu sổ quỹ, tôi thấy khoản chi sửa thang máy tháng 9 chưa có biên nhận. Tôi sẽ trình bày trong cuộc họp thứ Hai.","Trân trọng,","Khánh Linh"],att:[["so_quy_Q4.xlsx","84 KB"],["scan_bien_nhan.pdf","1,2 MB"]],quote:""},
- {from:"Trần Thị Hạnh <hanh.tran@vantich.example>",to:"Đỗ Khánh Linh <linh.do@vantich.example>",cc:"Quản lý tòa nhà <ql@vantich.example>",date:"Thứ Sáu, 20/11/2026 17:30",subject:"Re: Báo cáo thu chi Q4: số liệu chưa khớp",flag:"",
-  body:["Chị Linh,","Chị gửi file cho ban rồi thì thôi nhé, để tôi xử lý nội bộ trước."],att:[],quote:"Sau khi đối chiếu sổ quỹ, tôi thấy khoản chi sửa thang máy tháng 9 chưa có biên nhận…"}
+const m={app:"Hộp thư · Hộp Thư Mẫu (hư cấu)",mails:[
+ {from:"Nguyễn Văn A <a.nguyen@khumau.example>",to:"Ban Kiểm soát <bks@khumau.example>",cc:"",bcc:"Phạm Văn D <d.pham@mail.example>",date:"Thứ Sáu, 20/11/2026 16:48",subject:"Báo cáo thu chi Q4: số liệu chưa khớp",flag:"Đã gửi",
+  body:["Kính gửi Ban,","Sau khi đối chiếu sổ quỹ, tôi thấy khoản chi sửa thang máy tháng 9 chưa có biên nhận. Tôi sẽ trình bày trong cuộc họp thứ Hai.","Trân trọng,","Văn A"],att:[["so_quy_Q4.xlsx","84 KB"],["scan_bien_nhan.pdf","1,2 MB"]],quote:""},
+ {from:"Lê Thị C <c.le@khumau.example>",to:"Nguyễn Văn A <a.nguyen@khumau.example>",cc:"Quản lý tòa nhà <ql@khumau.example>",date:"Thứ Sáu, 20/11/2026 17:30",subject:"Re: Báo cáo thu chi Q4: số liệu chưa khớp",flag:"",
+  body:["Anh A,","Chị gửi file cho ban rồi thì thôi nhé, để tôi xử lý nội bộ trước."],att:[],quote:"Sau khi đối chiếu sổ quỹ, tôi thấy khoản chi sửa thang máy tháng 9 chưa có biên nhận…"}
 ]};
 const row=(k,v)=>v?`<div><span>${k}</span><span>${e(v)}</span></div>`:"";
 document.getElementById("doc").innerHTML=`<div class="win"><div class="top"><span>${e(m.app)}</span><span>Chế độ xem hồ sơ</span></div>${m.mails.map(x=>`<div class="mail"><div class="hd"><h2>${e(x.subject)}${x.flag?`<span class="fl">${e(x.flag)}</span>`:""}</h2>${row("Từ",x.from)}${row("Đến",x.to)}${row("Cc",x.cc)}${row("Bcc",x.bcc)}${row("Ngày",x.date)}</div><div class="tx">${x.body.map(p=>`<p>${e(p)}</p>`).join("")}</div>${x.quote?`<div class="q">${e(x.quote)}</div>`:""}${x.att.length?`<div class="att">${x.att.map(a=>`<span>📎 ${e(a[0])} · ${a[1]}</span>`).join("")}</div>`:""}</div>`).join("")}</div>`;

@@ -1,3 +1,5 @@
+import type { PublicPlayerAssetRef } from '@/types/domain/asset';
+
 /**
  * Character Player-Safe Domain Contracts (Task A1 / Isolated in A6.1 Remediation).
  *
@@ -20,5 +22,6 @@ export interface PublicCharacterProfile {
   assetNote: string;
   portraitAssetId?: string | null;
   portraitAssetUrl?: string | null;
+  portraitAsset?: PublicPlayerAssetRef | null;
   isCanonPendingSync: boolean;
 }

@@ -36,18 +36,18 @@ footer{position:absolute;left:9cqw;right:9cqw;bottom:4cqw;display:flex;justify-c
 // Dữ liệu tách khỏi cách vẽ: trong game, mảng này đến từ server (evidence.pages).
 const pages = [
  [
-  {t:"letterhead",left:["TỔ ĐIỀU TRA KHU VỰC VÂN TỊCH","(HƯ CẤU)","Số: 001/BB-KNHT"],date:"Vân Tịch, ngày 22 tháng 11 năm 2026"},
+  {t:"letterhead",left:["TỔ ĐIỀU TRA KHU VỰC KHU MẪU","(HƯ CẤU)","Số: 001/BB-KNHT"],date:"Khu Mẫu, ngày 22 tháng 11 năm 2026"},
   {t:"title",text:"BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG",sub:"(Kèm trích kết luận giám định pháp y)"},
-  {t:"p",text:"Ngày 22/11/2026, tổ điều tra tiến hành khám nghiệm căn hộ P.1204, chung cư Vân Tịch, sau khi thi thể được phát hiện lúc 07 giờ 45 cùng ngày."},
+  {t:"p",text:"Ngày 22/11/2026, tổ điều tra tiến hành khám nghiệm căn hộ P.0000, chung cư Khu Mẫu, sau khi thi thể được phát hiện lúc 07 giờ 45 cùng ngày."},
   {t:"h",text:"I. THÔNG TIN NẠN NHÂN"},
-  {t:"table",rows:[["Họ tên","Đỗ Khánh Linh, 29 tuổi"],["Nơi ở","Căn hộ P.1204, chung cư Vân Tịch"],["Nghề nghiệp, chức vụ","Thành viên Ban Kiểm soát cư dân"],["Vị trí phát hiện","Tại bàn làm việc trong căn hộ"]]},
+  {t:"table",rows:[["Họ tên","Nguyễn Văn A, 29 tuổi"],["Nơi ở","Căn hộ P.0000, chung cư Khu Mẫu"],["Nghề nghiệp, chức vụ","Thành viên Ban Kiểm soát cư dân"],["Vị trí phát hiện","Tại bàn làm việc trong căn hộ"]]},
   {t:"h",text:"II. TÌNH TRẠNG HIỆN TRƯỜNG"},
   {t:"p",text:"Không ghi nhận dấu vết xô xát hay ngoại lực trên thi thể. Không phát hiện dấu hiệu cạy phá, đột nhập tại cửa căn hộ."},
   {t:"p",text:"Trên bàn làm việc có một ly trà hoa cúc. Ly được niêm phong, chuyển giám định."}
  ],
  [
   {t:"h",text:"III. TRÍCH KẾT LUẬN GIÁM ĐỊNH PHÁP Y"},
-  {t:"table",rows:[["Thời gian tử vong ước tính","Từ 22 giờ 30 đến 23 giờ 30 ngày 21/11/2026"],["Cơ chế tử vong","Suy hô hấp cấp do ngộ độc Clonazepam"],["Ly trà hoa cúc","Phát hiện Clonazepam (dạng dung dịch, không màu, không mùi)"],["Tổn thương ngoại lực","Không ghi nhận"]]},
+  {t:"table",rows:[["Thời gian tử vong ước tính","Từ 22 giờ 30 đến 23 giờ 30 ngày 21/11/2026"],["Cơ chế tử vong","Suy hô hấp cấp do ngộ độc Thuốc A"],["Ly trà hoa cúc","Phát hiện Thuốc A (dạng dung dịch, không màu, không mùi)"],["Tổn thương ngoại lực","Không ghi nhận"]]},
   {t:"p",text:"Biên bản được lập để phục vụ công tác điều tra. Nguồn gốc của chất độc và người đưa chất này vào ly trà chưa được kết luận."},
   {t:"sign",who:["ĐIỀU TRA VIÊN","GIÁM ĐỊNH VIÊN"]}
  ]
@@ -62,7 +62,7 @@ const draw = {
  sign:b=>`<div class="sign">${b.who.map(w=>`<div>${w}<br><span style="font-weight:400;font-style:italic">(đã ký)</span>${scribble}</div>`).join("")}<div class="stamp">HỒ SƠ<br>HƯ CẤU</div></div>`
 };
 document.getElementById("doc").innerHTML = pages.map((blocks,i)=>
- `<div class="page"><article class="sheet"><span class="clip"></span>${blocks.map(b=>draw[b.t](b)).join("")}<footer><span>Số: 001/BB-KNHT</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
+ `<div class="page"><article class="sheet"><span class="clip"></span>${blocks.map(b=>draw[b.t](b)).join("")}<footer><span>${(pages.flat().find(b=>b.t==="letterhead")||{left:[]}).left[2]||""}</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
 addEventListener("keydown",e=>{if(e.key==="Escape")history.back()});
 </script>
 </body>

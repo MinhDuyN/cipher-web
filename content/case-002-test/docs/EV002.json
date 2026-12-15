@@ -1,0 +1,49 @@
+{
+  "id": "EV002",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": ["CƠ QUAN ĐIỀU TRA KHU VỰC VÂN KHÊ", "(HƯ CẤU)"],
+    "no": "LK-2311-02",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "(Lần 1)",
+    "start": "09 giờ 05, ngày 23/11/2026",
+    "end": "09 giờ 38 cùng ngày",
+    "place": "Phòng làm việc 1, Trạm Quan trắc Sương Lam, xã Vân Khê, tỉnh An Lưu",
+    "officer": "Điều tra viên Lâm Gia Hân",
+    "person": {
+      "code": "NV03",
+      "name": "Lê Quốc Vinh",
+      "born": "1980",
+      "job": "Kỹ thuật viên hợp đồng, Công ty Thiết bị Lam Hà",
+      "address": "Đường Mây Thấp, tỉnh An Lưu (địa chỉ hư cấu)",
+      "role": "Người làm chứng; kỹ thuật viên hợp đồng"
+    },
+    "opening": "Người khai được giải thích quyền, nghĩa vụ và cam đoan khai theo điều mình trực tiếp biết.",
+    "pages": [
+      [
+        {
+          "q": "Ông làm công việc gì tại trạm ngày 22/11?",
+          "a": "Tôi kiểm tra cảm biến đo mưa và dây cấp nguồn theo phiếu công việc. Tôi tới lúc 17 giờ 32, hoàn tất kiểm tra chính lúc 19 giờ 06."
+        },
+        {
+          "q": "Ông rời khuôn viên khi nào?",
+          "a": "Khoảng 20 giờ 18, sau khi chờ chị Mai xác nhận phiếu thanh toán. Tôi quẹt thẻ rồi về thẳng."
+        },
+        {
+          "q": "Ông có quay lại trong đêm không?",
+          "a": "Không. Tôi không có thẻ vào lại sau khi ra."
+        },
+        {
+          "q": "Ông và chị Mai có tranh chấp gì?",
+          "a": "Công ty tôi chưa nhận đủ tiền công. Tôi có nói chuyện với chị ấy, nhưng không cãi nhau với anh Tùng."
+        },
+        {
+          "q": "Vì sao ông không ghi bộ dụng cụ riêng trong phiếu?",
+          "a": "Tôi có mang túi dụng cụ của mình vào và mang ra. Tôi nghĩ phiếu chỉ ghi thiết bị của trạm. Tôi thừa nhận đáng lẽ nên ghi rõ."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 09 giờ 38 ngày 23/11/2026. Người khai đã đọc lại, xác nhận nội dung đúng với lời khai của mình và ký tên; không có sửa chữa.",
+    "initials": "Vinh"
+  }
+}

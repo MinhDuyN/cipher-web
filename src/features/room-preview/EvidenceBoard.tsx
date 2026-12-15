@@ -26,7 +26,6 @@ interface EvidenceBoardProps {
   onSelectEvidence: (id: string | null) => void;
   onMoveEvidence: (id: string, x: number, y: number) => void;
   onOpenViewer: (id: string) => void;
-  onUnpinEvidence: (id: string) => void;
   onAddConnection: (fromId: string, toId: string) => 'created' | 'duplicate' | 'self';
   onEditConnection: (connectionId: string) => void;
 }
@@ -45,7 +44,6 @@ export function EvidenceBoard({
   onSelectEvidence,
   onMoveEvidence,
   onOpenViewer,
-  onUnpinEvidence,
   onAddConnection,
   onEditConnection,
 }: EvidenceBoardProps) {
@@ -419,15 +417,13 @@ export function EvidenceBoard({
               key={item.id}
               item={item}
               sessionState={sessionState}
-            isSelected={selectedEvidenceId === item.id}
-            isLinkSource={linkSourceId === item.id}
-            hasLinkSource={Boolean(linkSourceId)}
-            showPinRotation={settings.showPinRotation}
-            onPointerDownDrag={handleCardPointerDown}
-            onCardClick={handleCardClick}
-            onOpenViewer={onOpenViewer}
-            onStartQuickLink={completeOrStartLink}
-              onUnpin={onUnpinEvidence}
+              isSelected={selectedEvidenceId === item.id}
+              isLinkSource={linkSourceId === item.id}
+              hasLinkSource={Boolean(linkSourceId)}
+              showPinRotation={settings.showPinRotation}
+              onPointerDownDrag={handleCardPointerDown}
+              onCardClick={handleCardClick}
+              onOpenViewer={onOpenViewer}
             />
           );
         })}

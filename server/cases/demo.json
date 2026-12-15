@@ -1,5 +1,5 @@
 {
-  "id": "demo", "code": "00", "title": "Chiếc đồng hồ mất lúc 9 giờ", "place": "Xóm Bến", "cover": "/files/demo/cover.jpg",
+  "id": "demo", "code": "00", "title": "Chiếc đồng hồ mất lúc 9 giờ", "place": "Xóm Bến", "cover": "/files/demo/cover.jpg", "hidden": true,
   "startScore": 1000, "penalty": { "wrong": 250, "wrongEvidence": 50, "hint": 100 },
   "intro": [{ "speaker": "Trực ban", "text": "Tiệm đồng hồ ông Tám mất chiếc đồng hồ cổ. Anh chị xem hồ sơ giúp." }],
   "people": [

@@ -32,6 +32,7 @@ export function CataloguePage() {
     const allCases = allCasesState.status === 'success' ? allCasesState.data : [];
     return {
       all: allCases.length,
+      available: allCases.filter((item) => item.status === 'available').length,
       preview: allCases.filter((item) => item.status === 'preview').length,
       coming_soon: allCases.filter((item) => item.status === 'coming_soon').length,
     };

@@ -1,0 +1,99 @@
+{
+  "id": "EV008",
+  "parts": [
+    {
+      "label": "Bản trích xuất trên máy Đào Minh Tùng",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "title": "Đào Minh Tùng",
+        "sub": "Trích xuất ngày 23/11/2026 · trạng thái máy không ghi nhận",
+        "clock": "--:--",
+        "battery": "--",
+        "me": "Đào Minh Tùng",
+        "blocks": [
+          {
+            "t": "day",
+            "text": "Chủ Nhật, 22/11/2026"
+          },
+          {
+            "t": "msg",
+            "from": "me",
+            "text": "Phiếu kiểm kê cuối ca chưa có S-14. Anh có thấy nó không?",
+            "time": "21:58"
+          },
+          {
+            "t": "msg",
+            "from": "them",
+            "text": "Em đang rà lại. Mai mình nói chuyện.",
+            "time": "22:04"
+          },
+          {
+            "t": "msg",
+            "from": "me",
+            "text": "Tôi đã kiểm tủ hai lần. Sáng mai tôi gửi đối chiếu cho chị Mai.",
+            "time": "22:31"
+          },
+          {
+            "t": "msg",
+            "from": "them",
+            "text": "Đừng gửi trước khi nghe em giải thích. Em qua lấy phiếu cũ rồi nói trực tiếp.",
+            "time": "22:33"
+          },
+          {
+            "t": "msg",
+            "from": "me",
+            "text": "Đến thì vào cửa dịch vụ. Đừng đụng vào tủ thiết bị khi chưa có tôi.",
+            "time": "22:34"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Bản trích xuất trên máy Phạm Quốc Khải",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "title": "Phạm Quốc Khải",
+        "sub": "Trích xuất ngày 23/11/2026 · trạng thái máy không ghi nhận",
+        "clock": "--:--",
+        "battery": "--",
+        "me": "Phạm Quốc Khải",
+        "blocks": [
+          {
+            "t": "day",
+            "text": "Chủ Nhật, 22/11/2026"
+          },
+          {
+            "t": "msg",
+            "from": "them",
+            "text": "Phiếu kiểm kê cuối ca chưa có S-14. Anh có thấy nó không?",
+            "time": "21:58"
+          },
+          {
+            "t": "msg",
+            "from": "me",
+            "text": "Em đang rà lại. Mai mình nói chuyện.",
+            "time": "22:04"
+          },
+          {
+            "t": "msg",
+            "from": "them",
+            "text": "Tôi đã kiểm tủ hai lần. Sáng mai tôi gửi đối chiếu cho chị Mai.",
+            "time": "22:31"
+          },
+          {
+            "t": "msg",
+            "from": "me",
+            "text": "Đừng gửi trước khi nghe em giải thích. Em qua lấy phiếu cũ rồi nói trực tiếp.",
+            "time": "22:33"
+          },
+          {
+            "t": "msg",
+            "from": "them",
+            "text": "Đến thì vào cửa dịch vụ. Đừng đụng vào tủ thiết bị khi chưa có tôi.",
+            "time": "22:34"
+          }
+        ]
+      }
+    }
+  ]
+}

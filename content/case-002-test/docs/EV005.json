@@ -1,0 +1,170 @@
+{
+  "id": "EV005",
+  "parts": [
+    {
+      "label": "Báo cáo hiện trường và khám nghiệm ban đầu",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "letterhead",
+              "left": [
+                "TỔ KHÁM NGHIỆM KHU VỰC VÂN KHÊ",
+                "(HƯ CẤU)",
+                "Số: HT-2311-05"
+              ],
+              "date": "An Lưu, ngày 23 tháng 11 năm 2026"
+            },
+            {
+              "t": "title",
+              "text": "BÁO CÁO HIỆN TRƯỜNG VÀ KHÁM NGHIỆM BAN ĐẦU",
+              "sub": "Trạm Quan trắc Sương Lam"
+            },
+            {
+              "t": "p",
+              "text": "Hồi 06 giờ 31 ngày 23/11/2026, tại Trạm Quan trắc Sương Lam, xã Vân Khê, tỉnh An Lưu, tổ công tác cô lập cửa D02, sàn P03 và cầu thang phía Nam. Phan Ngọc Mai báo phát hiện Đào Minh Tùng lúc 06 giờ 24 tại chân cầu thang. Nhân viên y tế trực Lương Minh Thảo đến lúc 06 giờ 28 và xác nhận tử vong lúc 06 giờ 29. Nguyễn Diệu An lập biên bản; Bùi Gia Hưng phụ trách ghi nhận hiện trường."
+            },
+            {
+              "t": "h",
+              "text": "I. THÔNG TIN TIẾP NHẬN"
+            },
+            {
+              "t": "table",
+              "rows": [
+                ["Nạn nhân", "Đào Minh Tùng, 38 tuổi, kỹ thuật viên đo đạc"],
+                ["Người phát hiện", "Phan Ngọc Mai, quản lý trạm"],
+                ["Thời điểm phát hiện", "06:24, ngày 23/11/2026"],
+                ["Xác nhận tử vong", "Lương Minh Thảo, nhân viên y tế trực; 06:29 ngày 23/11/2026"],
+                ["Vị trí", "Chân cầu thang thép phía Nam của sàn bảo trì P03"],
+                ["Thời tiết", "Mưa phùn nhẹ; bề mặt sàn ngoài ẩm, không ngập"],
+                ["Thời điểm cô lập", "06:31; trước khi di chuyển thi thể, lan can hoặc dụng cụ"]
+              ]
+            },
+            {
+              "t": "h",
+              "text": "II. MÔ TẢ HIỆN TRƯỜNG"
+            },
+            {
+              "t": "p",
+              "text": "Tùng được ghi nhận nằm nghiêng bên phải tại chân cầu thang. Bùi Gia Hưng ghi tư thế, khoảng cách và vị trí bằng mô tả và sơ đồ hiện trường từ 06:40 đến 06:55; không chụp ảnh thi thể. Thi thể được chuyển sau khi hoàn tất ghi nhận để phục vụ khám nghiệm. Không ghi nhận xáo trộn đáng kể trong phòng điều hành. Nạn nhân mặc áo khoác gió xanh rêu, quần tối màu và giày bảo hộ; đồng hồ dây nâu ở cổ tay phải."
+            },
+            {
+              "t": "p",
+              "text": "Ghi nhận chấn thương vùng đầu phù hợp với cú ngã từ sàn cao 1,4 m. Không ghi nhận vết thương do vật sắc. Báo cáo ban đầu không xác định chính xác hướng ngã hoặc người có mặt lúc ngã."
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Điều tra viên Nguyễn Diệu An",
+                "Kỹ thuật viên hiện trường Bùi Gia Hưng"
+              ]
+            }
+          ],
+          [
+            {
+              "t": "h",
+              "text": "III. GHI NHẬN TẠI GIÁ ĐỠ R-02"
+            },
+            {
+              "t": "p",
+              "text": "Một điểm bắt của giá đỡ lan can phía Bắc R-02 có vết kim loại mới lộ màu sáng và vết cọ. Bề rộng vùng tiếp xúc đo khoảng 4 mm; kích thước này tương thích với một số đầu vặn phổ biến, không phải dấu nhận dạng cá thể của một dụng cụ. Một chi tiết ốc nằm trên nền gần chân cầu thang. Không thấy gỉ ăn sâu tại bề mặt gãy/tiếp xúc. Tình trạng cho thấy giá đỡ có thể đã bị tác động gần đây; riêng dấu vết này không cho biết ai tác động hoặc có chủ ý hay không."
+            },
+            {
+              "t": "h",
+              "text": "IV. DANH MỤC VẬT CHỨNG VÀ BÀN GIAO"
+            },
+            {
+              "t": "table",
+              "rows": [
+                ["Mã", "Mô tả, tình trạng, vị trí"],
+                ["EV005-A", "Một ốc kim loại, ẩm nhẹ; thu ở nền gần chân cầu thang; đóng gói riêng, niêm phong hư cấu SL-2311-01"],
+                ["EV005-B", "Hai ảnh hiện trường toàn cảnh/cận cảnh; chụp 07:12–07:36; tệp gốc giữ nguyên; mã lưu trữ SL-2311-02"],
+                ["Bàn giao EV005-A", "Bùi Gia Hưng giao cho Nguyễn Diệu An lúc 08:02 ngày 23/11/2026; niêm phong SL-2311-01"],
+                ["Bàn giao thi thể", "Lương Minh Thảo chuyển theo phiếu HTBG-2311-01 từ 07:02 đến 07:08; Bùi Gia Hưng chứng kiến; Nguyễn Hồng Quân tiếp nhận tại Trung tâm Khám nghiệm An Lưu lúc 07:22"]
+              ]
+            },
+            {
+              "t": "h",
+              "text": "V. NHẬN ĐỊNH BAN ĐẦU VÀ GIỚI HẠN"
+            },
+            {
+              "t": "p",
+              "text": "Khoảng tử vong ước tính 22:45–23:05 ngày 22/11/2026; đây là khoảng thời gian có sai số, không phải một thời điểm chính xác. Chấn thương tương thích với ngã từ sàn bảo trì. Tình trạng R-02 cần được đối chiếu lịch sử dụng dụng cụ, lượt ra vào và lời khai. Chỉ từ hiện trường chưa đủ cơ sở kết luận tai nạn, tự ngã hay có tác động của người khác."
+            },
+            {
+              "t": "p",
+              "text": "Công việc tại hiện trường kết thúc lúc 09:10. Phan Ngọc Mai ký xác nhận đã chứng kiến việc lập biên bản, không xác nhận nội dung suy luận. Việc chuyển thi thể được ghi theo phiếu HTBG-2311-01; EV005-B là ảnh khu vực sau khi thi thể đã được chuyển."
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Điều tra viên Nguyễn Diệu An",
+                "Kỹ thuật viên hiện trường Bùi Gia Hưng",
+                "Đại diện khu vực Phan Ngọc Mai",
+                "Nhân viên y tế Lương Minh Thảo (bàn giao)",
+                "Nhân viên tiếp nhận Nguyễn Hồng Quân"
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Ảnh hiện trường toàn cảnh EV005-B, ảnh 1",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "title": "Ảnh hiện trường 1/2 · Sàn bảo trì P03",
+        "src": "images/case-002-test_EV005_01.png",
+        "time": "23/11/2026 07:12",
+        "device": "Thiết bị ghi ảnh hiện trường; model không ghi nhận",
+        "scale": "Không ghi nhận",
+        "tags": [
+          {
+            "n": 1,
+            "x": 49,
+            "y": 53,
+            "label": "Cầu thang thép phía Nam"
+          },
+          {
+            "n": 2,
+            "x": 70,
+            "y": 30,
+            "label": "Sàn bảo trì P03"
+          },
+          {
+            "n": 3,
+            "x": 59,
+            "y": 42,
+            "label": "Giá đỡ lan can R-02"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Ảnh cận giá đỡ EV005-B, ảnh 2",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "title": "Ảnh hiện trường 2/2 · Giá đỡ R-02",
+        "src": "images/case-002-test_EV005_02.png",
+        "time": "23/11/2026 07:36",
+        "device": "Thiết bị ghi ảnh hiện trường; model không ghi nhận",
+        "scale": "Không ghi nhận",
+        "tags": [
+          {
+            "n": 1,
+            "x": 51,
+            "y": 46,
+            "label": "Điểm bắt của giá đỡ lan can R-02"
+          },
+          {
+            "n": 2,
+            "x": 63,
+            "y": 68,
+            "label": "Vị trí chi tiết ốc được ghi nhận ở nền gần cầu thang"
+          }
+        ]
+      }
+    }
+  ]
+}

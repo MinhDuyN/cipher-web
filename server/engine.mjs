@@ -27,11 +27,14 @@ export function view(c, s) {
     evidence: available(c, s).filter(e => s.revealed.includes(e.id))
       .map(e => ({ ...e, isNew: !s.viewed.includes(e.id) })),
     progress: { viewed: s.viewed.length, total: available(c, s).length },
+    stageTitle: c.stages[s.stage]?.title ?? '',
     task: t && {
       id: t.id, type: t.type, question: t.question, index: s.task + 1, count: c.stages[s.stage].tasks.length,
       options: t.type === 'choice' ? t.options
         : t.type === 'person' ? people(c, s).filter(p => !p.victim).map(p => ({ id: p.id, label: p.name })) : undefined,
       statement: st && { index: s.statement + 1, count: t.statements.length, personId: t.person, text: st.text, source: st.source },
+      requiresEvidence: Boolean(t.submitEvidence),
+      minEvidence: t.submitEvidence?.min ?? 0,
       hints: hints.slice(0, used), hintsLeft: hints.length - used,
     },
     recaps: c.stages.slice(0, s.done ? c.stages.length : s.stage)
@@ -70,6 +73,7 @@ export const actions = {
     const t = task(c, s);
     // chặn bấm đúp / tab cũ trả lời nhầm câu
     must(t.id === taskId && (t.type !== 'confront' || statement === s.statement + 1), 'Câu hỏi đã thay đổi, hãy tải lại');
+    must(!t.submitEvidence, 'Nhiệm vụ này yêu cầu nộp đáp án và chứng cứ');
     let correct;
     if (t.type === 'confront') {
       must(s.revealed.includes(evidenceId), 'Tài liệu chưa được mở');
@@ -90,14 +94,18 @@ export const actions = {
     if (stageCleared === c.stages.length - 1) s.done = true; else s.stage++;
     return { correct, stageCleared };
   },
-  submit(c, s, { taskId, evidenceIds }) {
+  submit(c, s, { taskId, choice, evidenceIds }) {
     must(!s.done, 'Vụ án đã kết thúc');
     const t = task(c, s);
     must(t.id === taskId && t.submitEvidence, 'Câu hỏi này không yêu cầu nộp chứng cứ');
+    if (t.answer !== undefined) must(typeof choice === 'string', 'Thiếu đáp án');
     must(Array.isArray(evidenceIds) && evidenceIds.length <= 2, 'Chỉ được nộp tối đa 2 chứng cứ');
     for (const id of evidenceIds) must(s.revealed.includes(id), 'Tài liệu chưa được mở');
     must(evidenceIds.length >= (t.submitEvidence.min ?? 1), 'Chưa đủ chứng cứ');
-    const correct = (t.submitEvidence.ids ?? []).every(id => evidenceIds.includes(id)) && evidenceIds.length === (t.submitEvidence.ids ?? []).length;
+    const choiceCorrect = t.answer === undefined || t.answer === choice;
+    const evidenceCorrect = (t.submitEvidence.ids ?? []).every(id => evidenceIds.includes(id)) &&
+      evidenceIds.length === (t.submitEvidence.ids ?? []).length;
+    const correct = choiceCorrect && evidenceCorrect;
     if (!correct) { s.score = Math.max(0, s.score - (c.penalty?.wrongEvidence ?? 50)); return { correct }; }
     s.submissions[t.id] = evidenceIds;
     s.statement = 0;

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { DocumentaryPlaceholder } from '@/components/ui/DocumentaryPlaceholder';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { CaseSummary } from '@/types/case';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface CaseCardProps {
   caseItem: CaseSummary;
@@ -25,7 +26,11 @@ export function CaseCard({ caseItem }: CaseCardProps) {
         sublabel={caseItem.coverCaption}
         variant="cover"
         sealed={!isOpenable}
-        assetUrl={caseItem.coverAssetUrl}
+        assetUrl={
+          (caseItem.coverAsset
+            ? getValidatedAssetDeliveryUrl(caseItem.coverAsset)
+            : null) ?? caseItem.coverAssetUrl
+        }
       />
 
       <div className="flex flex-1 flex-col justify-between p-6">

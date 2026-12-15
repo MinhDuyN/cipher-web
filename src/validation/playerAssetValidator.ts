@@ -45,6 +45,10 @@ const LOCAL_PATH_PATTERNS: readonly RegExp[] = [
 
 const RAW_STORAGE_KEY_PATTERN =
   /^(private|owner-only|case-authoring-private|assets|cases|buckets?)\//i;
+const INTERNAL_PUBLIC_ASSET_URL_PATTERN =
+  /^\/api\/assets\/public\/[A-Za-z0-9_-]+\/[a-z0-9-]+$/;
+const INTERNAL_PRIVATE_ASSET_URL_PATTERN =
+  /^\/api\/sessions\/[A-Za-z0-9_-]+\/assets\/[a-z0-9-]+\?expires=\d{13}&token=[a-f0-9]{64}$/;
 
 function joinPath(base: string, segment: string): string {
   return base ? `${base}.${segment}` : segment;
@@ -207,7 +211,32 @@ export function validatePlayerAssetRef(
           'deliveryUrl must not expose a raw storageKey.',
         ),
       );
-    } else {
+    } else if (rawUrl.startsWith('/')) {
+      const isPublicInternal = INTERNAL_PUBLIC_ASSET_URL_PATTERN.test(rawUrl);
+      const isPrivateInternal = INTERNAL_PRIVATE_ASSET_URL_PATTERN.test(rawUrl);
+      if (!isPublicInternal && !isPrivateInternal) {
+        issues.push(
+          createIssue(
+            'UNSAFE_INTERNAL_ASSET_URL',
+            'error',
+            joinPath(path, 'deliveryUrl'),
+            'Relative deliveryUrl must point to a recognized same-origin asset endpoint.',
+          ),
+        );
+      } else if (
+        (rawDeliveryType === 'public_static' && !isPublicInternal) ||
+        (rawDeliveryType === 'private_signed' && !isPrivateInternal)
+      ) {
+        issues.push(
+          createIssue(
+            'ASSET_DELIVERY_URL_MISMATCH',
+            'error',
+            joinPath(path, 'deliveryUrl'),
+            'Relative delivery endpoint must match its asset deliveryType.',
+          ),
+        );
+      }
+    } else if (!rawUrl.startsWith('/')) {
       const urlCheck = validateSafeHttpsUrl(rawUrl, joinPath(path, 'deliveryUrl'));
       if (!urlCheck.valid) issues.push(...urlCheck.issues);
     }

@@ -1,10 +1,13 @@
-export type CaseFilterValue = 'all' | 'preview' | 'coming_soon';
+import type { CaseStatus } from '@/types/case';
+
+export type CaseFilterValue = 'all' | CaseStatus;
 
 interface CaseFilterBarProps {
   activeFilter: CaseFilterValue;
   onChange: (value: CaseFilterValue) => void;
   counts: {
     all: number;
+    available: number;
     preview: number;
     coming_soon: number;
   };
@@ -12,6 +15,7 @@ interface CaseFilterBarProps {
 
 const FILTER_OPTIONS: { value: CaseFilterValue; label: string }[] = [
   { value: 'all', label: 'Tất cả hồ sơ' },
+  { value: 'available', label: 'Đang mở' },
   { value: 'preview', label: 'Xem trước' },
   { value: 'coming_soon', label: 'Sắp ra mắt' },
 ];

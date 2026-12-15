@@ -1,0 +1,60 @@
+{
+  "id": "EV007",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "app": "Hệ thống quan trắc hình ảnh C01/C02 · Trạm Sương Lam (hư cấu)",
+    "blocks": [
+      {
+        "t": "frame",
+        "src": "images/case-002-test_EV007_01.png",
+        "cam": "C01 · Cửa chính D01",
+        "time": "22/11/2026 22:09",
+        "corner": "Khung trích xuất 1"
+      },
+      {
+        "t": "frame",
+        "src": "images/case-002-test_EV007_02.png",
+        "cam": "C02 · Cửa dịch vụ D02",
+        "time": "22/11/2026 22:36",
+        "corner": "Khung trích xuất 2"
+      },
+      {
+        "t": "frame",
+        "src": "images/case-002-test_EV007_03.png",
+        "cam": "C02 · Cửa dịch vụ và lối vào sàn P03",
+        "time": "22/11/2026 22:43",
+        "corner": "Khung trích xuất 3"
+      },
+      {
+        "t": "frame",
+        "src": "images/case-002-test_EV007_04.png",
+        "cam": "C02 · Cửa dịch vụ và lối vào sàn P03",
+        "time": "22/11/2026 23:02",
+        "corner": "Khung trích xuất 4"
+      },
+      {
+        "t": "frame",
+        "src": "images/case-002-test_EV007_05.png",
+        "cam": "C01 · Cửa chính D01",
+        "time": "22/11/2026 23:04",
+        "corner": "Khung trích xuất 5"
+      },
+      {
+        "t": "log",
+        "title": "Nhật ký sự kiện · C01/C02 · 22/11/2026",
+        "rows": [
+          ["20:18", "Người rời", "p", "C01 · Một người đi ra D01, mang túi dụng cụ"],
+          ["21:12", "Người rời", "p", "C01 · Một người đi ra D01, đeo dây thẻ màu tím"],
+          ["21:24", "Người xuất hiện", "p", "C01 · Một người vào D01"],
+          ["21:31", "Người rời", "p", "C01 · Người vào lúc 21:24 đi ra D01, cầm sổ bìa đỏ"],
+          ["22:09", "Người rời", "p", "C01 · Người mặc áo khoác vàng đất đi ra D01; không nhận dạng được mặt"],
+          ["22:36", "Người xuất hiện", "p", "C02 · Người mặc áo khoác vàng đất, mang túi chéo xám, đi vào D02"],
+          ["22:43", "Chuyển động", "m", "C02 · Bóng người di chuyển về phía P03; khu vực R-02 nằm ngoài khung"],
+          ["23:02", "Chuyển động", "m", "C02 · Người di chuyển từ phía P03 về D02; không xác định đã qua cửa"],
+          ["23:04", "Người rời", "p", "C01 · Người mặc áo khoác vàng đất đi ra D01; không nhận dạng được mặt"]
+        ],
+        "note": "Không có âm thanh. Giờ camera đã đối chiếu với giờ chuẩn, sai lệch 0 phút. Khung hình ban đêm không đủ rõ để nhận dạng khuôn mặt; C02 không nhìn thấy bên trong xưởng hoặc hành động tại R-02."
+      }
+    ]
+  }
+}

@@ -35,7 +35,7 @@ const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)
 
 // Ảnh tạo bằng AI ("no text"). Số thẻ vật chứng, giờ chụp, thước đo do HTML chèn → đúng vị trí, không lệch chữ.
 // tags: x,y theo % khung ảnh. Chú thích (legend) chỉ mô tả vật nhìn thấy, KHÔNG diễn giải kết luận.
-const p={title:"Ảnh số 03/14 · Hiện trường P.1204",src:"images/case-xxx_EV012_03.png",time:"22/11/2026 07:58",device:"Máy KN-02",scale:"10 cm",
+const p={title:"Ảnh số 03/14 · Hiện trường P.0000",src:"images/case-xxx_EV012_03.png",time:"22/11/2026 07:58",device:"Máy KN-02",scale:"10 cm",
  tags:[{n:1,x:34,y:56,label:"Ly thủy tinh, còn khoảng 1/3 chất lỏng"},{n:2,x:58,y:48,label:"Điện thoại, màn hình tắt"},{n:3,x:76,y:70,label:"Vỏ vỉ thuốc, rỗng"},{n:4,x:20,y:30,label:"Ghế xoay, đẩy lùi khỏi bàn"}]};
 document.getElementById("doc").innerHTML=`<div class="card"><div class="cap"><span>${e(p.title)}</span><span>${e(p.device)}</span></div><div class="ph0">${img(p.src)}${p.tags.map(t=>`<span class="tag" style="left:${t.x}%;top:${t.y}%">${t.n}</span>`).join("")}<span class="exif">${p.time}</span>${p.scale?`<small>${p.scale}</small><span class="rule"></span>`:""}</div><ul class="leg">${p.tags.map(t=>`<li><b>${t.n}</b>${e(t.label)}</li>`).join("")}</ul></div>`;
 

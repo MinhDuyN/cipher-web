@@ -1,17 +1,81 @@
+import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
+
+export class GameApiError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message);
+    this.name = 'GameApiError';
+  }
+}
+
 // Mọi hàm trả về toàn bộ trạng thái mới: FE chỉ cần setState rồi render lại.
-async function call<T = GameView>(url: string, body?: unknown): Promise<T> {
-  const res = await fetch(url, body === undefined ? undefined
-    : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error);
-  return data;
+async function call<T = GameView>(
+  url: string,
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  const res = await fetch(url, {
+    ...(body === undefined
+      ? {}
+      : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+    signal,
+  });
+  const data = await res.json() as { error?: unknown };
+  if (!res.ok) {
+    throw new GameApiError(
+      res.status,
+      typeof data.error === 'string' ? data.error : 'Yêu cầu không thành công.',
+    );
+  }
+  return data as T;
 }
 
 export interface Page { text?: string; src?: string; messages?: { from: string; time: string; text: string }[] }
-export interface Evidence { id: string; code: string; folder: string; type: string; title: string; pages: Page[]; isNew: boolean }
+export interface Evidence {
+  id: string;
+  code: string;
+  folder: string;
+  stage: number;
+  type: string;
+  title: string;
+  summary: string;
+  documentTypeLabel: string;
+  timestampLabel: string;
+  contentMarkdown: string;
+  pages?: Page[];
+  template?: string;
+  templateData?: unknown;
+  assets: readonly PlayerAssetRef[];
+  isNew: boolean;
+  isVictim?: boolean;
+}
+export interface PublicCaseDTO {
+  id: string;
+  slug: string;
+  code: string;
+  title: string;
+  coverAssetId: string | null;
+  coverAsset?: PublicPlayerAssetRef;
+  coverAssetUrl?: string;
+  publicCharacters: {
+    id: string;
+    code: string;
+    portraitAssetId: string | null;
+    portraitAsset?: PublicPlayerAssetRef | null;
+    portraitAssetUrl: string | null;
+  }[];
+}
 export interface GameView {
   sessionId: string; stage: number; score: number; done: boolean; board: Record<string, unknown>;
-  case: { id: string; code: string; title: string; stageCount: number; intro: { speaker: string; text: string }[] };
+  stageTitle: string;
+  case: {
+    id: string; code: string; title: string; stageCount: number;
+    intro: { speaker: string; text: string }[];
+    uiAssets: {
+      intro: readonly PublicPlayerAssetRef[];
+      transitions: readonly PublicPlayerAssetRef[];
+      ending: readonly PublicPlayerAssetRef[];
+    };
+  };
   people: { id: string; name: string; role: string; victim?: boolean }[];
   folders: { id: string; code: string; title: string; sealed: number; supplement: boolean }[];
   evidence: Evidence[];
@@ -20,21 +84,46 @@ export interface GameView {
     id: string; type: 'choice' | 'person' | 'confront'; question: string; index: number; count: number;
     options?: { id: string; label: string }[];
     statement: null | { index: number; count: number; personId: string; text: string; source: string };
+    requiresEvidence: boolean;
+    minEvidence: number;
     hints: string[]; hintsLeft: number;
   };
   recaps: { title: string; outro: string; explain: string }[];
   ending: null | { title: string; text: string }[];
-  result?: { correct: boolean; stageCleared?: number };
+  result?: { correct: boolean; stageCleared?: number; submitted?: boolean };
 }
 
 const s = (id: string) => `/api/sessions/${id}`;
 export const gameApi = {
-  cases: () => call<{ id: string; code: string; title: string; place: string; cover: string; releaseAt: string | null; open: boolean }[]>('/api/cases'),
-  start: (caseId: string) => call('/api/sessions', { caseId }),
-  load: (id: string) => call(s(id)),
-  open: (id: string, folderId: string) => call(`${s(id)}/open`, { folderId }),
-  view: (id: string, evidenceId: string) => call(`${s(id)}/view`, { evidenceId }),
-  hint: (id: string) => call(`${s(id)}/hint`, {}),
-  answer: (id: string, a: { taskId: string; choice?: string; statement?: number; evidenceId?: string }) => call(`${s(id)}/answer`, a),
-  saveBoard: (id: string, board: Record<string, unknown>) => call(`${s(id)}/board`, { board }),
+  cases: (signal?: AbortSignal) => call<PublicCaseDTO[]>('/api/cases', undefined, signal),
+  start: (caseId: string, signal?: AbortSignal) =>
+    call<GameView>('/api/sessions', { caseId }, signal),
+  load: (id: string, signal?: AbortSignal) =>
+    call<GameView>(s(id), undefined, signal),
+  open: (id: string, folderId: string, signal?: AbortSignal) =>
+    call<GameView>(`${s(id)}/open`, { folderId }, signal),
+  view: (id: string, evidenceId: string, signal?: AbortSignal) =>
+    call<GameView>(`${s(id)}/view`, { evidenceId }, signal),
+  hint: (id: string, signal?: AbortSignal) =>
+    call<GameView>(`${s(id)}/hint`, {}, signal),
+  answer: (
+    id: string,
+    a: { taskId: string; choice?: string; statement?: number; evidenceId?: string },
+    signal?: AbortSignal,
+  ) => call<GameView & { result?: { correct: boolean; stageCleared?: number } }>(
+    `${s(id)}/answer`,
+    a,
+    signal,
+  ),
+  submit: (
+    id: string,
+    a: { taskId: string; choice: string; evidenceIds: readonly string[] },
+    signal?: AbortSignal,
+  ) => call<GameView & { result?: { correct: boolean; stageCleared?: number; submitted?: boolean } }>(
+    `${s(id)}/submit`,
+    a,
+    signal,
+  ),
+  saveBoard: (id: string, board: Record<string, unknown>, signal?: AbortSignal) =>
+    call<GameView>(`${s(id)}/board`, { board }, signal),
 };

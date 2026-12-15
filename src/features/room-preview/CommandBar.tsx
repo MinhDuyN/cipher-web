@@ -27,6 +27,8 @@ interface CommandBarProps {
   onResetBoard: () => void;
   onReopenFullscreenGuide: () => void;
   onOpenSubmit: () => void;
+  onOpenExit: () => void;
+  taskAvailable: boolean;
 }
 
 export function CommandBar({
@@ -44,6 +46,8 @@ export function CommandBar({
   onResetBoard,
   onReopenFullscreenGuide,
   onOpenSubmit,
+  onOpenExit,
+  taskAvailable,
 }: CommandBarProps) {
   const progressPercent = Math.round(
     (completedMissionsCount / Math.max(totalMissionsCount, 1)) * 100,
@@ -171,11 +175,12 @@ export function CommandBar({
           <button
             type="button"
             onClick={onOpenSubmit}
-            className="inline-flex items-center gap-1.5 rounded border border-[#C85454] bg-[#A33B3B] px-3 py-1.5 text-xs font-semibold tracking-wide text-[#FAF7F2] transition-colors hover:bg-[#B84A4A]"
+            disabled={!taskAvailable}
+            className="inline-flex items-center gap-1.5 rounded border border-[#C85454] bg-[#A33B3B] px-3 py-1.5 text-xs font-semibold tracking-wide text-[#FAF7F2] transition-colors hover:bg-[#B84A4A] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Send className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">GỬI KẾT QUẢ ĐIỀU TRA</span>
-            <span className="lg:hidden">Gửi kết quả</span>
+            <span className="hidden lg:inline">TRẢ LỜI NHIỆM VỤ</span>
+            <span className="lg:hidden">Trả lời</span>
           </button>
 
           <button
@@ -193,15 +198,16 @@ export function CommandBar({
             <Settings className="h-4 w-4" />
           </button>
 
-          <Link
-            to="/cases/case-001"
+          <button
+            type="button"
+            onClick={onOpenExit}
             className="inline-flex items-center gap-1.5 rounded border border-hairline-strong bg-charcoal px-2.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-brass/50 hover:text-ink-primary"
-            title="Thoát phòng chơi về trang chi tiết vụ án"
-            aria-label="Thoát phòng chơi"
+            title="Lưu và thoát phiên điều tra"
+            aria-label="Lưu và thoát phiên điều tra"
           >
             <LogOut className="h-3.5 w-3.5" />
             <span className="hidden 2xl:inline">Thoát</span>
-          </Link>
+          </button>
         </div>
       </div>
 

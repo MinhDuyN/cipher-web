@@ -38,13 +38,13 @@ const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)
 const phone=(title,inner,clock,bat)=>`<div class="phone"><div class="status"><span>${clock||"09:12"}</span><span>4G ▮▮▮ ${bat||"61%"}</span></div><div class="bar">${title}</div><div class="body">${inner}</div></div>`;
 
 // deleted: sự kiện nằm trong "Đã xóa gần đây" (khôi phục từ thùng rác). edited: có ghi giờ sửa.
-const d={title:"Lịch & Ghi chú · Đỗ Khánh Linh",blocks:[
+const d={title:"Lịch & Ghi chú · Nguyễn Văn A",blocks:[
  {t:"sec",text:"Thứ Bảy, 21/11/2026"},
  {t:"ev",time:"09:00 – 10:00",title:"Họp Ban Kiểm soát",place:"Phòng sinh hoạt cộng đồng"},
- {t:"ev",time:"20:30 – 21:00",title:"Anh Quân ghé lấy hồ sơ",place:"P.1204",edited:"Sửa lúc 18:12 (từ 19:30)"},
- {t:"ev",time:"22:00 – 22:30",title:"Gặp Hạnh",place:"Sảnh tầng 12",deleted:"Đã xóa lúc 22:02"},
+ {t:"ev",time:"20:30 – 21:00",title:"Anh B ghé lấy hồ sơ",place:"P.0000",edited:"Sửa lúc 18:12 (từ 19:30)"},
+ {t:"ev",time:"22:00 – 22:30",title:"Gặp C",place:"Sảnh tầng 12",deleted:"Đã xóa lúc 22:02"},
  {t:"sec",text:"Ghi chú"},
- {t:"note",title:"Việc cần làm",text:"- Photo biên nhận sửa thang máy\n- Đưa Hạnh thẻ dự phòng\n- Hỏi Hải về khoản tiền nhà",edited:"Sửa lần cuối 21/11 17:55"}
+ {t:"note",title:"Việc cần làm",text:"- Photo biên nhận sửa thang máy\n- Đưa C thẻ dự phòng\n- Hỏi D về khoản tiền nhà",edited:"Sửa lần cuối 21/11 17:55"}
 ]};
 const draw={
  sec:b=>`<div class="sec">${e(b.text)}</div>`,

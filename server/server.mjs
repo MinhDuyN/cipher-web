@@ -1,43 +1,151 @@
 import { createServer } from 'node:http';
-import { readFileSync, readdirSync, createReadStream, statSync } from 'node:fs';
+import { readFileSync, createReadStream, statSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { randomUUID } from 'node:crypto';
+import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { join, resolve, extname, sep } from 'node:path';
 import { actions, newState, view, GameError } from './engine.mjs';
+import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
+import {
+  getCaseAssetsForCode,
+  getPublicCaseAsset,
+  isEvidenceAssetUnlocked,
+  normalizeAssetCode,
+} from './assets.mjs';
 
 const dir = import.meta.dirname;
-const cases = new Map(readdirSync(join(dir, 'cases')).filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(join(dir, 'cases', f), 'utf8'))).map(c => [c.id, c]));
+const casesDirectory = join(dir, 'cases');
 const db = new DatabaseSync(process.env.DB_PATH ?? join(dir, 'game.db'));
 db.exec('CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, case_id TEXT, state TEXT, updated_at TEXT)');
 const get = db.prepare('SELECT case_id, state FROM sessions WHERE id = ?');
 const put = db.prepare("INSERT OR REPLACE INTO sessions VALUES (?, ?, ?, datetime('now'))");
 
-const released = c => !c.releaseAt || Date.parse(c.releaseAt) <= Date.now();
+const released = isCaseAvailable;
 const files = join(dir, 'files');
-const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4' };
-const send = (res, code, data) => res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(data));
-const publicCase = c => ({
-  id: c.id, slug: c.id, code: c.public?.code ?? c.code, title: c.public?.title ?? c.title,
-  subtitle: c.public?.subtitle ?? '', version: c.public?.version ?? '1.0', status: c.public?.status ?? 'available',
-  difficulty: c.public?.difficulty ?? 'standard', locationLabel: c.public?.locationLabel ?? c.place,
-  eraLabel: c.public?.eraLabel ?? 'Điều tra tài liệu thực tế', teaser: c.public?.teaser ?? '',
-  coverCaption: c.public?.coverCaption ?? '', coverAssetHint: c.public?.coverAssetHint ?? '', coverAssetUrl: c.cover,
-  featured: Boolean(c.public?.featured), tags: c.public?.tags ?? [], metrics: {
-    characterCount: c.people?.length ?? 0, missionCount: c.stages?.length ?? 0,
-    evidenceCount: c.evidence?.length ?? 0, estimatedDuration: c.public?.estimatedDuration ?? '30–45 phút',
-  }, publicBriefing: c.public?.publicBriefing ?? [], investigationScope: c.public?.investigationScope ?? [],
-  publicCharacters: c.public?.publicCharacters ?? [], playModesNotice: c.public?.playModesNotice ?? {
-    supportedNow: 'Chơi ngay', guestNote: 'Không cần đăng ký.', accountNote: 'Tiến trình theo phiên chơi.',
-  }, canonNotice: c.public?.canonNotice,
+const content = resolve(dir, '..', 'content');
+const assetSigningSecret = process.env.ASSET_SIGNING_SECRET ?? randomBytes(32).toString('hex');
+const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4' };
+const send = (res, code, data) => res.writeHead(code, {
+  'content-type': 'application/json; charset=utf-8',
+  'cache-control': 'no-store',
+}).end(JSON.stringify(data));
+const publicAssetRef = (asset, category, altText) => ({
+  assetId: asset.assetId,
+  category,
+  deliveryType: 'public_static',
+  deliveryUrl: `/api/assets/public/${asset.caseId}/${asset.assetId}`,
+  expiresAt: null,
+  altText,
 });
-const hydrateEvidence = e => {
+const privateAssetRef = (asset, sessionId, category, altText) => {
+  const expires = Date.now() + 15 * 60 * 1000;
+  const token = createHmac('sha256', assetSigningSecret)
+    .update(`${sessionId}\n${asset.assetId}\n${expires}`)
+    .digest('hex');
+  return {
+    assetId: asset.assetId,
+    category,
+    deliveryType: 'private_signed',
+    deliveryUrl: `/api/sessions/${sessionId}/assets/${asset.assetId}?expires=${expires}&token=${token}`,
+    expiresAt: new Date(expires).toISOString(),
+    altText,
+  };
+};
+const publicCase = c => {
+  const coverAsset = getCaseAssetsForCode(content, c.id, 'cover')[0];
+  const coverRef = coverAsset ? publicAssetRef(coverAsset, 'ui', c.public?.coverCaption ?? c.title) : undefined;
+  const publicCharacters = (c.public?.publicCharacters ?? []).map(character => {
+    const portrait = getCaseAssetsForCode(content, c.id, character.code)[0];
+    const portraitRef = portrait
+      ? publicAssetRef(portrait, 'character', character.assetNote ?? character.displayName)
+      : null;
+    return {
+      ...character,
+      portraitAssetId: portrait?.assetId ?? null,
+      portraitAsset: portraitRef,
+      portraitAssetUrl: portraitRef?.deliveryUrl ?? null,
+    };
+  });
+  return {
+    id: c.id, slug: c.id, code: c.public?.code ?? c.code, title: c.public?.title ?? c.title,
+    subtitle: c.public?.subtitle ?? '', version: c.public?.version ?? '1.0', status: c.public?.status ?? 'available',
+    difficulty: c.public?.difficulty ?? 'standard', locationLabel: c.public?.locationLabel ?? c.place,
+    eraLabel: c.public?.eraLabel ?? 'Điều tra tài liệu thực tế', teaser: c.public?.teaser ?? '',
+    coverCaption: c.public?.coverCaption ?? '', coverAssetHint: c.public?.coverAssetHint ?? '',
+    coverAssetId: coverAsset?.assetId ?? null,
+    coverAsset: coverRef,
+    coverAssetUrl: coverRef?.deliveryUrl,
+    featured: Boolean(c.public?.featured), tags: c.public?.tags ?? [], metrics: {
+      characterCount: c.people?.length ?? 0, missionCount: c.stages?.length ?? 0,
+      evidenceCount: c.evidence?.length ?? 0, estimatedDuration: c.public?.estimatedDuration ?? '30–45 phút',
+    }, publicBriefing: c.public?.publicBriefing ?? [], investigationScope: c.public?.investigationScope ?? [],
+    publicCharacters, playModesNotice: c.public?.playModesNotice ?? {
+      supportedNow: 'Chơi ngay', guestNote: 'Không cần đăng ký.', accountNote: 'Tiến trình theo phiên chơi.',
+    }, canonNotice: c.public?.canonNotice,
+  };
+};
+const hydrateEvidence = (e, c, sessionId) => {
   const source = e.data?.source;
-  if (!source) return e;
+  const caseAssets = getCaseAssetsForCode(content, c.id, e.code);
+  const category = e.type === 'character' ? 'character' : e.type === 'photo' || e.type === 'camera' ? 'scene' : 'evidence';
+  const person = e.type === 'character'
+    ? c.people.find(person => normalizeAssetCode(person.id) === normalizeAssetCode(e.code))
+    : null;
+  const isPublicCharacter = e.type === 'character' &&
+    c.public?.publicCharacters?.some(character =>
+      normalizeAssetCode(character.code) === normalizeAssetCode(e.code),
+    );
+  const assets = caseAssets.map((asset, index) =>
+    isPublicCharacter
+      ? publicAssetRef(asset, category, `${e.title}${assetsLabel(index, caseAssets.length)}`)
+      : privateAssetRef(asset, sessionId, category, `${e.title}${assetsLabel(index, caseAssets.length)}`),
+  );
+  if (!source) return { ...e, assets, ...(person ? { isVictim: Boolean(person.victim) } : {}) };
   try {
-    const file = resolve(dir, '..', source);
-    return { ...e, templateData: JSON.parse(readFileSync(file, 'utf8')) };
-  } catch { return e; }
+    const file = resolve(content, '..', source);
+    return {
+      ...e,
+      assets,
+      ...(person ? { isVictim: Boolean(person.victim) } : {}),
+      templateData: JSON.parse(readFileSync(file, 'utf8')),
+    };
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return { ...e, assets, ...(person ? { isVictim: Boolean(person.victim) } : {}) };
+  }
+};
+const assetsLabel = (index, count) => count > 1 ? ` · ảnh ${index + 1}` : '';
+const caseUiAssets = c => ({
+  intro: getCaseAssetsForCode(content, c.id, 'intro').map((asset, index) =>
+    publicAssetRef(asset, 'ui', `${c.title} · mở đầu ${index + 1}`),
+  ),
+  transitions: getCaseAssetsForCode(content, c.id, 'transition').map((asset, index) =>
+    publicAssetRef(asset, 'ui', `${c.title} · chuyển cảnh ${index + 1}`),
+  ),
+  ending: getCaseAssetsForCode(content, c.id, 'ending').map((asset, index) =>
+    publicAssetRef(asset, 'ui', `${c.title} · kết thúc ${index + 1}`),
+  ),
+});
+const hydratePlayerView = (c, state, sessionId) => {
+  const playerView = view(c, state);
+  playerView.evidence = playerView.evidence.map(e => hydrateEvidence(e, c, sessionId));
+  playerView.case = { ...playerView.case, uiAssets: caseUiAssets(c) };
+  return playerView;
+};
+const signAsset = (sessionId, assetId, expires) => createHmac('sha256', assetSigningSecret)
+  .update(`${sessionId}\n${assetId}\n${expires}`).digest('hex');
+const isValidAssetSignature = (sessionId, assetId, expires, token) => {
+  if (!/^\d{13}$/.test(expires) || !/^[a-f0-9]{64}$/.test(token) || Number(expires) <= Date.now()) return false;
+  const expected = Buffer.from(signAsset(sessionId, assetId, expires), 'hex');
+  const supplied = Buffer.from(token, 'hex');
+  return expected.length === supplied.length && timingSafeEqual(expected, supplied);
+};
+const deliverImage = (res, asset) => {
+  res.writeHead(200, {
+    'content-type': MIME[asset.extension] ?? 'application/octet-stream',
+    'cache-control': 'private, no-store',
+    'x-content-type-options': 'nosniff',
+  });
+  return createReadStream(asset.filePath).pipe(res);
 };
 
 async function body(req) {
@@ -48,10 +156,39 @@ async function body(req) {
 
 createServer(async (req, res) => {
   try {
-    const path = new URL(req.url, 'http://x').pathname;
-    const [root, a, id, action] = path.split('/').slice(1);
+    const cases = loadCases(casesDirectory);
+    const requestUrl = new URL(req.url, 'http://x');
+    const path = requestUrl.pathname;
+    const [root, a, id, action, assetId] = path.split('/').slice(1);
+
+    if (root === 'api' && a === 'assets' && id === 'public' && action && assetId && req.method === 'GET') {
+      const c = cases.get(action);
+      const publicCharacterCodes = c?.public?.publicCharacters?.map(character => character.code) ?? [];
+      const asset = c && released(c)
+        ? getPublicCaseAsset(content, c.id, assetId, publicCharacterCodes)
+        : null;
+      return asset ? deliverImage(res, asset) : send(res, 404, { error: 'Không có ảnh công khai' });
+    }
+
+    if (root === 'api' && a === 'sessions' && id && action === 'assets' && assetId && req.method === 'GET') {
+      const row = get.get(id);
+      const c = row && cases.get(row.case_id);
+      if (!c || !released(c)) return send(res, 404, { error: 'Không tìm thấy phiên chơi' });
+      const evidenceCode = /^([a-z]+\d+)-\d+$/.exec(assetId)?.[1];
+      const evidence = evidenceCode && c.evidence.find(item => normalizeAssetCode(item.code) === evidenceCode.toUpperCase());
+      const state = JSON.parse(row.state);
+      const expires = requestUrl.searchParams.get('expires') ?? '';
+      const token = requestUrl.searchParams.get('token') ?? '';
+      if (!evidence || !isEvidenceAssetUnlocked(state, evidence.id) || !isValidAssetSignature(id, assetId, expires, token))
+        return send(res, 404, { error: 'Không có ảnh được mở khóa' });
+      const asset = getCaseAssetsForCode(content, c.id, evidence.code)
+        .find(item => item.assetId === assetId);
+      return asset ? deliverImage(res, asset) : send(res, 404, { error: 'Không có ảnh được mở khóa' });
+    }
 
     if (root === 'files') {
+      const requestedPath = decodeURIComponent(path.slice(6)).replace(/^[/\\]+/, '');
+      if (cases.has(requestedPath.split(/[\\/]/, 1)[0])) return send(res, 404, { error: 'Không có file' });
       const file = resolve(files, '.' + decodeURIComponent(path.slice(6)));
       if (!file.startsWith(files + sep) || !statSync(file, { throwIfNoEntry: false })?.isFile()) return send(res, 404, { error: 'Không có file' });
       res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
@@ -71,11 +208,11 @@ createServer(async (req, res) => {
         if (!c || !released(c)) return send(res, 404, { error: 'Hồ sơ chưa mở' });
         const sid = randomUUID(), state = newState(c);
         put.run(sid, c.id, JSON.stringify(state));
-        return send(res, 201, { sessionId: sid, ...view(c, state) });
+        return send(res, 201, { sessionId: sid, ...hydratePlayerView(c, state, sid) });
       }
       const row = id && get.get(id);
       const c = row && cases.get(row.case_id);
-      if (!c) return send(res, 404, { error: 'Không tìm thấy phiên chơi' });
+      if (!c || !released(c)) return send(res, 404, { error: 'Không tìm thấy phiên chơi' });
       const state = JSON.parse(row.state);
       let result;
       if (req.method === 'POST') {
@@ -83,9 +220,7 @@ createServer(async (req, res) => {
         result = actions[action](c, state, input);
         put.run(id, c.id, JSON.stringify(state));
       }
-      const playerView = view(c, state);
-      playerView.evidence = playerView.evidence.map(hydrateEvidence);
-      return send(res, 200, { sessionId: id, ...playerView, result });
+      return send(res, 200, { sessionId: id, ...hydratePlayerView(c, state, id), result });
     }
     send(res, 404, { error: 'Sai đường dẫn' });
   } catch (e) {

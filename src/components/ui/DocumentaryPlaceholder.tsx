@@ -1,4 +1,5 @@
 import { Camera } from 'lucide-react';
+import { useState } from 'react';
 
 interface DocumentaryPlaceholderProps {
   code: string;
@@ -29,13 +30,18 @@ export function DocumentaryPlaceholder({
   sealed = false,
   assetUrl,
 }: DocumentaryPlaceholderProps) {
-  const statusStamp =
-    badgeLabel ??
-    (sealed
-      ? 'Đang niêm phong'
-      : variant === 'portrait'
-        ? 'Chân dung sẽ được cập nhật'
-        : 'Hình ảnh sẽ được cập nhật');
+  const [failedAssetUrl, setFailedAssetUrl] = useState<string | null>(null);
+  const hasAsset = Boolean(assetUrl && failedAssetUrl !== assetUrl);
+  const statusStamp = hasAsset
+    ? variant === 'portrait'
+      ? 'Chân dung hồ sơ'
+      : 'Ảnh hồ sơ'
+    : badgeLabel ??
+      (sealed
+        ? 'Đang niêm phong'
+        : variant === 'portrait'
+          ? 'Chân dung sẽ được cập nhật'
+          : 'Hình ảnh sẽ được cập nhật');
   return (
     <div
       className={[
@@ -48,11 +54,12 @@ export function DocumentaryPlaceholder({
       role="img"
       aria-label={`${code} — ${label}`}
     >
-      {assetUrl && (
+      {hasAsset && (
         <img
           src={assetUrl}
           alt={label}
           className="absolute inset-0 z-0 h-full w-full object-cover"
+          onError={() => setFailedAssetUrl(assetUrl ?? null)}
         />
       )}
       {/* Subtle archival viewfinder marks */}
@@ -89,11 +96,11 @@ export function DocumentaryPlaceholder({
 
       {/* Center documentary framing cue */}
       <div className="relative z-10 my-auto flex flex-col items-center justify-center py-4 text-center">
-        {!assetUrl && <div className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-ink-muted"><Camera className="h-4 w-4" aria-hidden="true" /></div>}
-        {!assetUrl && <p className="mt-3 max-w-xs font-mono text-[11px] leading-relaxed tracking-wide text-ink-secondary">
+        {!hasAsset && <div className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-ink-muted"><Camera className="h-4 w-4" aria-hidden="true" /></div>}
+        {!hasAsset && <p className="mt-3 max-w-xs font-mono text-[11px] leading-relaxed tracking-wide text-ink-secondary">
           {label}
         </p>}
-        {!assetUrl && sublabel && (
+        {!hasAsset && sublabel && (
           <p className="mt-1 max-w-xs text-xs text-ink-muted">{sublabel}</p>
         )}
       </div>

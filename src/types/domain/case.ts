@@ -1,4 +1,5 @@
 import type { PublicCharacterProfile } from '@/types/domain/character';
+import type { PublicPlayerAssetRef } from '@/types/domain/asset';
 
 /**
  * Case & CaseVersion Player-Safe Domain Contracts (Task A1 / Isolated in A6.1 Remediation).
@@ -52,6 +53,7 @@ export interface PublicCaseSummary {
   coverCaption: string;
   coverAssetHint: string;
   coverAssetUrl?: string;
+  coverAsset?: PublicPlayerAssetRef;
   featured?: boolean;
   tags: string[];
   metrics: CaseMetrics;

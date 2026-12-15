@@ -1,0 +1,49 @@
+{
+  "id": "EV003",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": ["CƠ QUAN ĐIỀU TRA KHU VỰC VÂN KHÊ", "(HƯ CẤU)"],
+    "no": "LK-2311-03",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "(Lần 1)",
+    "start": "10 giờ 00, ngày 23/11/2026",
+    "end": "10 giờ 32 cùng ngày",
+    "place": "Phòng làm việc 2, Trạm Quan trắc Sương Lam, xã Vân Khê, tỉnh An Lưu",
+    "officer": "Điều tra viên Nguyễn Diệu An",
+    "person": {
+      "code": "NV04",
+      "name": "Trần Khánh Linh",
+      "born": "1994",
+      "job": "Chuyên viên kiểm tra dữ liệu khí tượng",
+      "address": "Cụm cư trú Bờ Bắc, tỉnh An Lưu (địa chỉ hư cấu)",
+      "role": "Người làm chứng; chuyên viên dữ liệu"
+    },
+    "opening": "Người khai được giải thích quyền, nghĩa vụ; cam đoan phân biệt điều trực tiếp nhớ với điều nghe kể.",
+    "pages": [
+      [
+        {
+          "q": "Cô có mặt ở trạm ngày 22/11 trong khoảng nào?",
+          "a": "Tôi vào lúc 20 giờ 51 để kiểm tra một giá trị lượng mưa bị nhập nhầm. Tôi rời lúc 21 giờ 12."
+        },
+        {
+          "q": "Cô và anh Tùng đã nói chuyện gì?",
+          "a": "Anh ấy thấy tôi sửa số liệu nhưng chưa ghi chú ngay. Anh ấy yêu cầu tôi ghi lý do vào nhật ký trước khi dữ liệu được gửi đi. Tôi thấy bị trách móc nên đã nói hơi lớn tiếng."
+        },
+        {
+          "q": "Vì sao lúc đầu cô nói không tranh luận với anh ấy?",
+          "a": "Tôi xấu hổ vì đã sửa dữ liệu mà quên ghi lý do. Tôi sợ bị cho là làm sai có chủ ý."
+        },
+        {
+          "q": "Cô có gặp ai khác trong trạm không?",
+          "a": "Tôi thấy anh Tùng ở phòng điều hành. Tôi không gặp Khải trong lúc rời đi và không biết anh ấy ở đâu sau 21 giờ 12."
+        },
+        {
+          "q": "Sau khi rời trạm cô có quay lại hoặc liên lạc với anh Tùng không?",
+          "a": "Tôi không quay lại và không liên lạc với anh Tùng sau khi rời trạm."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 10 giờ 32 ngày 23/11/2026. Người khai đã đọc lại, xác nhận nội dung đúng với lời khai của mình và ký tên; không có sửa chữa.",
+    "initials": "Linh"
+  }
+}

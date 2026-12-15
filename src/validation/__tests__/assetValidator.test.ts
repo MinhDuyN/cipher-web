@@ -188,6 +188,62 @@ describe('validatePlayerAssetRef & getValidatedAssetDeliveryUrl — R1 unified c
     expect(getValidatedAssetDeliveryUrl(ref, { nowMs: fixedNow })).toBe(ref.deliveryUrl);
   });
 
+  it('accepts same-origin public and signed session-gated asset endpoints', () => {
+    const publicRef = {
+      assetId: 'nv1-1',
+      category: 'character',
+      deliveryType: 'public_static',
+      deliveryUrl: '/api/assets/public/case-next/nv1-1',
+      expiresAt: null,
+      altText: 'Chân dung nhân vật',
+    };
+    const privateRef = {
+      assetId: 'ev19-2',
+      category: 'scene',
+      deliveryType: 'private_signed',
+      deliveryUrl: `/api/sessions/session-01/assets/ev19-2?expires=${fixedNow + 900_000}&token=${'a'.repeat(64)}`,
+      expiresAt: new Date(fixedNow + 900_000).toISOString(),
+      altText: 'Ảnh chứng cứ',
+    };
+
+    expect(validatePlayerAssetRef(publicRef, 'portrait', {
+      expectedVisibility: 'public',
+    }).valid).toBe(true);
+    expect(validatePlayerAssetRef(privateRef, 'evidence', {
+      expectedVisibility: 'mission_gated',
+      nowMs: fixedNow,
+    }).valid).toBe(true);
+    expect(getValidatedAssetDeliveryUrl(privateRef, { nowMs: fixedNow })).toBe(privateRef.deliveryUrl);
+  });
+
+  it('rejects unrecognized relative URLs rather than treating them as asset delivery', () => {
+    const ref = {
+      assetId: 'asset-ev001',
+      category: 'evidence',
+      deliveryType: 'public_static',
+      deliveryUrl: '/files/../private/ev001.png',
+      expiresAt: null,
+      altText: 'EV001',
+    };
+
+    expect(validatePlayerAssetRef(ref, 'evidence').valid).toBe(false);
+    expect(getValidatedAssetDeliveryUrl(ref)).toBeNull();
+  });
+
+  it('requires internal asset endpoint visibility to match its delivery type', () => {
+    const ref = {
+      assetId: 'ev19-2',
+      category: 'evidence',
+      deliveryType: 'public_static',
+      deliveryUrl: '/api/sessions/session-01/assets/ev19-2?expires=1797077700000&token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+      expiresAt: null,
+      altText: 'Ảnh chứng cứ',
+    };
+
+    expect(validatePlayerAssetRef(ref, 'evidence').issues[0]?.code)
+      .toBe('ASSET_DELIVERY_URL_MISMATCH');
+  });
+
   it('rejects owner_only, mismatched deliveryType, missing/expired/too-long expiry, HTTP, storage keys, local paths, and unknown fields', () => {
     expect(
       validatePlayerAssetRef({}, 'ref', { expectedVisibility: 'owner_only' }).issues[0]

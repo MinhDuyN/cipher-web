@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu biên bản ghi lời khai</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#23170f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:#1b1b1d;font-family:Tinos,"Times New Roman",serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
+header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
+.sheet{position:relative;max-width:760px;width:calc(100% - 24px);margin:22px auto;background:#f7f6f2;padding:44px clamp(18px,7vw,66px) 64px;font-size:clamp(14px,2.4vw,16px);line-height:1.55;box-shadow:0 18px 40px #000a;transform:rotate(-.2deg)}
+.top{display:flex;justify-content:space-between;gap:12px;text-align:center;font-weight:700;font-size:.9em}
+h1{text-align:center;font-size:1.3em;margin:1.4em 0 .2em}
+.sub{text-align:center;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:1em 0}
+td{border:1px solid #1b1b1d;padding:3px 8px;vertical-align:top}
+.qa{display:grid;grid-template-columns:3.6em 1fr;gap:6px;margin:.7em 0}
+.qa small{font:11px ui-monospace,Consolas,monospace;color:#666;padding-top:4px}
+.qa p{margin:0 0 .2em;text-align:justify}
+del{color:#555}
+ins{text-decoration:none;font-style:italic;color:#22398f}
+.ini{display:inline-block;margin-left:4px;font:italic 12px cursive;color:#22398f;border-bottom:1px solid #22398f;transform:rotate(-8deg)}
+.sign{display:flex;justify-content:space-between;gap:10px;text-align:center;font-weight:700;margin-top:2em}
+.sign span{display:block;font-weight:400;font-style:italic}
+.sign b{display:block;font:italic 1.5em cursive;color:#22398f;margin:.5em 0}
+footer{position:absolute;left:24px;right:24px;bottom:16px;display:flex;justify-content:space-between;font-size:.85em}
+</style>
+</head>
+<body>
+<header><span>Mẫu · Biên bản ghi lời khai (ví dụ)</span><button onclick="history.back()">Đóng · Esc</button></header>
+<main id="doc"></main>
+<script>
+// Trong câu trả lời: [[chữ cũ|chữ mới]] = gạch sửa có ký nháy. Mỗi phần tử của pages là một trang.
+const rec = {
+  agency:["CƠ QUAN ĐIỀU TRA KHU MẪU","(HƯ CẤU)"], no:"00/BB-LK", title:"BIÊN BẢN GHI LỜI KHAI", sub:"(Lần 1)",
+  start:"00 giờ 00, ngày 00/00/0000", end:"00 giờ 45 cùng ngày", place:"Phòng làm việc số 1",
+  officer:"Điều tra viên", person:{code:"N1",name:"Nguyễn Văn A",born:"1990",job:"Nhân viên văn phòng",address:"Căn hộ 0000, Khu Mẫu",role:"Người làm chứng, hàng xóm"},
+  opening:"Người khai được giải thích quyền và nghĩa vụ, cam đoan khai đúng sự thật.",
+  pages:[
+    [{q:"Anh cho biết buổi tối hôm đó anh ở đâu?",a:"Tôi ở nhà từ khoảng [[19 giờ|19 giờ 30]] và không đi đâu nữa."},
+     {q:"Anh có nghe thấy gì bất thường không?",a:"Tôi có nghe tiếng cửa đóng, nhưng không để ý giờ."}],
+    [{q:"Anh quen người trong căn hộ bên cạnh thế nào?",a:"Chỉ chào hỏi khi gặp ở hành lang."},
+     {q:"Anh còn khai gì thêm không?",a:"Không. Tôi đã khai hết những gì tôi nhớ."}]
+  ],
+  closing:"Biên bản kết thúc, người khai đã đọc lại, công nhận đúng và ký tên dưới đây.",
+  initials:"A"
+};
+
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const fix=s=>e(s).replace(/\[\[(.*?)\|(.*?)\]\]/g,(_,a,b)=>`<del>${a}</del> <ins>${b}</ins><span class="ini">${e(rec.initials)}</span>`);
+const p=rec.person, total=rec.pages.length;
+const head=`<div class="top"><div>${rec.agency.map(e).join("<br>")}<br><span style="font-weight:400">Số: ${e(rec.no)}</span></div><div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><u>Độc lập - Tự do - Hạnh phúc</u></div></div>
+<h1>${e(rec.title)}</h1><div class="sub">${e(rec.sub)}</div>
+<p>Bắt đầu lúc ${e(rec.start)}, tại ${e(rec.place)}. Người ghi lời khai: ${e(rec.officer)}.</p>
+<table>${[["Người khai",p.name],["Năm sinh",p.born],["Nghề nghiệp",p.job],["Nơi ở",p.address],["Tư cách",p.role]].map(([k,v])=>`<tr><td style="width:28%"><b>${k}</b></td><td>${e(v)}</td></tr>`).join("")}</table>
+<p>${e(rec.opening)}</p>`;
+const foot=`<p>${e(rec.closing)} Kết thúc lúc ${e(rec.end)}.</p>
+<div class="sign"><div>NGƯỜI KHAI<span>(ký, ghi rõ họ tên)</span><b>${e(rec.initials)}</b>${e(p.name)}</div><div>NGƯỜI GHI LỜI KHAI<span>(ký, ghi rõ họ tên)</span><b>ĐTV</b>${e(rec.officer)}</div></div>`;
+let n=0;
+document.getElementById("doc").innerHTML=rec.pages.map((list,i)=>`<article class="sheet">${i?"":head}${list.map(x=>{const id=`${p.code}.${++n}`;return `<div class="qa" id="${e(id)}"><small>${e(id)}</small><div><p><b>Hỏi:</b> ${e(x.q)}</p><p><b>Đáp:</b> ${fix(x.a)}</p></div></div>`}).join("")}${i===total-1?foot:""}<footer><span>Ký nháy: <span class="ini">${e(rec.initials)}</span></span><span>Trang ${i+1}/${total}</span></footer></article>`).join("");
+addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
+</script>
+</body>
+</html>

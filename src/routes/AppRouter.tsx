@@ -5,7 +5,19 @@ import { CataloguePage } from '@/pages/CataloguePage';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { RoomPreviewPage } from '@/pages/RoomPreviewPage';
+import { RoomPreviewRedirect } from '@/pages/RoomPreviewRedirect';
 
 export function AppRouter() {
-  return <Routes><Route path="/room-preview" element={<RoomPreviewPage />} /><Route element={<SiteLayout />}><Route path="/" element={<HomePage />} /><Route path="/cases" element={<CataloguePage />} /><Route path="/cases/:slug" element={<CaseDetailPage />} /><Route path="*" element={<NotFoundPage />} /></Route></Routes>;
+  return (
+    <Routes>
+      <Route path="/room-preview" element={<RoomPreviewRedirect />} />
+      <Route path="/room-preview/:caseSlug" element={<RoomPreviewPage />} />
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/cases" element={<CataloguePage />} />
+        <Route path="/cases/:slug" element={<CaseDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
 }

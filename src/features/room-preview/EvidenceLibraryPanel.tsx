@@ -8,6 +8,7 @@ import {
   PinOff,
   X,
 } from 'lucide-react';
+import { AssetImage } from '@/components/ui/AssetImage';
 import { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
 import type {
   EvidenceCategory,
@@ -15,6 +16,7 @@ import type {
   PlayerEvidenceProgressStatus,
   SessionEvidenceState,
 } from '@/types/domain';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface EvidenceLibraryPanelProps {
   evidenceItems: readonly PlayerEvidenceDTO[];
@@ -48,13 +50,13 @@ export function EvidenceLibraryPanel({
   const [expandedCategories, setExpandedCategories] = useState<
     Record<EvidenceCategory, boolean>
   >({
-    character: true,
-    documents_records: true,
+    character: false,
+    documents_records: false,
     forensic_exam: false,
     logs_timeline: false,
     scene_photos: false,
     technical_docs: false,
-    other: true,
+    other: false,
   });
 
   const getEffectiveStatus = (
@@ -67,6 +69,10 @@ export function EvidenceLibraryPanel({
   const unlockedCount = evidenceItems.filter(
     (item) => item.status !== 'LOCKED',
   ).length;
+  const visibleEvidenceItems = evidenceItems.filter(
+    (item) =>
+      item.status === 'LOCKED' || getEffectiveStatus(item) !== 'PINNED',
+  );
 
   const toggleCategory = (key: EvidenceCategory) => {
     setExpandedCategories((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -98,7 +104,7 @@ export function EvidenceLibraryPanel({
 
       <div className="flex-1 space-y-2.5 overflow-y-auto p-4">
         {EVIDENCE_CATEGORY_META.map((category) => {
-          const groupItems = evidenceItems.filter(
+          const groupItems = visibleEvidenceItems.filter(
             (item) => item.category === category.key,
           );
           const newCount = groupItems.filter(
@@ -151,6 +157,7 @@ export function EvidenceLibraryPanel({
                       const effectiveStatus = getEffectiveStatus(item);
                       const isLocked = item.status === 'LOCKED';
                       const isPinned = effectiveStatus === 'PINNED';
+                      const assets = item.status === 'LOCKED' ? [] : item.assets;
 
                       return (
                         <article
@@ -188,14 +195,40 @@ export function EvidenceLibraryPanel({
                             </span>
                           </div>
 
-                          <p
-                            className={[
-                              'mt-1.5 text-xs leading-relaxed',
-                              isLocked ? 'text-[#7B8291]' : 'text-ink-secondary',
-                            ].join(' ')}
-                          >
-                            {isLocked ? item.genericNotice : item.summary}
-                          </p>
+                          {(isLocked || item.category !== 'character') && (
+                            <p
+                              className={[
+                                'mt-1.5 text-xs leading-relaxed',
+                                isLocked ? 'text-[#7B8291]' : 'text-ink-secondary',
+                              ].join(' ')}
+                            >
+                              {isLocked ? item.genericNotice : item.summary}
+                            </p>
+                          )}
+
+                          {!isLocked && assets.length > 0 && (
+                            <div className="mt-3 flex gap-2 overflow-x-auto">
+                              {assets.map((asset) => {
+                                const isCharacter = item.category === 'character';
+                                const imageSize = isCharacter
+                                  ? 'h-40 w-[120px]'
+                                  : 'h-20 w-28';
+                                return (
+                                  <AssetImage
+                                    key={asset.assetId}
+                                    src={getValidatedAssetDeliveryUrl(asset)}
+                                    alt={asset.altText}
+                                    className={`${imageSize} shrink-0 rounded border border-hairline-strong ${isCharacter ? 'bg-[#11151c] object-contain' : 'object-cover'}`}
+                                    fallback={
+                                      <div className={`flex ${imageSize} shrink-0 items-center justify-center rounded border border-hairline bg-charcoal font-mono text-[10px] text-ink-muted`}>
+                                        Ảnh không khả dụng
+                                      </div>
+                                    }
+                                  />
+                                );
+                              })}
+                            </div>
+                          )}
 
                           <div className="mt-3 flex items-center gap-2">
                             {isLocked ? (

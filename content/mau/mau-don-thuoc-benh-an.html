@@ -40,8 +40,8 @@ const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)
 const pages=[[
  {t:"letterhead",left:["BỆNH VIỆN ĐA KHOA SÔNG LAM","(HƯ CẤU)","Khoa Thần kinh"],date:"Ngày 03 tháng 11 năm 2026"},
  {t:"title",text:"ĐƠN THUỐC",sub:"Số toa: 11/2026/0877"},
- {t:"table",rows:[["Họ tên","Đỗ Khánh Linh, 29 tuổi"],["Mã bệnh nhân","SL-0045112"],["Chẩn đoán","Rối loạn lo âu, mất ngủ kéo dài"]]},
- {t:"rx",rows:[["Clonazepam","0,5 mg","1 viên tối trước ngủ","14 viên"],["Vitamin B6","100 mg","2 viên/ngày sau ăn","28 viên"]]},
+ {t:"table",rows:[["Họ tên","Nguyễn Văn A, 29 tuổi"],["Mã bệnh nhân","SL-0045112"],["Chẩn đoán","Rối loạn lo âu, mất ngủ kéo dài"]]},
+ {t:"rx",rows:[["Thuốc A","0,5 mg","1 viên tối trước ngủ","14 viên"],["Vitamin B6","100 mg","2 viên/ngày sau ăn","28 viên"]]},
  {t:"p",text:"Lời dặn: không dùng rượu bia. Không tự ý tăng liều. Tái khám sau 14 ngày."},
  {t:"sign",who:["BÁC SĨ KÊ ĐƠN"]}
 ]];
@@ -54,7 +54,7 @@ const draw={
  rx:b=>`<div class="rx">Rx</div><table><tr><th>Tên thuốc</th><th>Hàm lượng</th><th>Cách dùng</th><th>Số lượng</th></tr>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`,
  sign:b=>`<div class="sign"><div class="stamp"><div>BỆNH VIỆN<br>HƯ CẤU</div></div>${b.who.map(w=>`<div>${w}<br><span style="font-weight:400;font-style:italic">(đã ký)</span>${scribble}</div>`).join("")}</div>`
 };
-document.getElementById("doc").innerHTML=pages.map((bl,i)=>`<div class="page"><article class="sheet">${bl.map(b=>draw[b.t](b)).join("")}<footer><span>Số toa: 11/2026/0877</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
+document.getElementById("doc").innerHTML=pages.map((bl,i)=>`<div class="page"><article class="sheet">${bl.map(b=>draw[b.t](b)).join("")}<footer><span>${pages.flat().map(b=>b.text||"").find(t=>t.startsWith("Số toa"))||""}</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
 
 addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
 </script>

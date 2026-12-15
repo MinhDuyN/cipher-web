@@ -34,12 +34,12 @@ td.t{font-family:ui-monospace,Consolas,monospace}
 <script>
 // Phần mềm giả "An Tâm Lock" (hư cấu). Mỗi dòng: [giờ, sự kiện, người/phương thức, kết quả, ghi chú]
 // kết quả: ok / no / wn / in. Không tô sáng dòng nào, người chơi tự tìm dòng quan trọng.
-const log = {
- app:"An Tâm Lock · Bảng quản trị", device:"Khóa P.1204 · FW 2.3.1", range:"21/11/2026 18:00 – 22/11/2026 08:00",
+const log = {foot:"Xuất lúc 22/11/2026 09:05 bởi Tổ điều tra",
+ app:"An Tâm Lock · Bảng quản trị", device:"Khóa P.0000 · FW 2.3.1", range:"21/11/2026 18:00 – 22/11/2026 08:00",
  cards:[["Pin","38%"],["Trạng thái","Đã khóa"],["Đồng hồ khóa","Lệch +00:00:00 (đã đồng bộ 20/11)"],["Số bản ghi","9"]],
  filter:["Tất cả sự kiện","Mọi người dùng","Xuất CSV"],
  rows:[
-  ["21/11 19:42:10","Mở cửa","Thẻ T-014 · Đỗ Khánh Linh","Thành công","ok",""],
+  ["21/11 19:42:10","Mở cửa","Thẻ T-014 · Nguyễn Văn A","Thành công","ok",""],
   ["21/11 20:03:55","Mở cửa","Mật mã · người dùng khách","Thành công","ok","Mã khách #2"],
   ["21/11 20:31:02","Khóa cửa","Tự động (sau 30 giây)","Đã khóa","in",""],
   ["21/11 22:18:40","Mở cửa","Thẻ T-009","Sai thẻ","no","Thẻ không đăng ký"],
@@ -51,7 +51,7 @@ const log = {
  ]
 };
 const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-document.getElementById("doc").innerHTML=`<div class="app"><div class="top"><b>${e(log.app)}</b><span>${e(log.device)}</span></div><div class="cards">${log.cards.map(c=>`<div class="card"><small>${e(c[0])}</small><b>${e(c[1])}</b></div>`).join("")}</div><div class="filter"><span>${e(log.range)}</span>${log.filter.map(f=>`<span>${e(f)}</span>`).join("")}</div><div class="wrap"><table><tr><th>Thời gian</th><th>Sự kiện</th><th>Người dùng / phương thức</th><th>Kết quả</th><th>Ghi chú</th></tr>${log.rows.map(r=>`<tr><td class="t">${r[0]}</td><td>${e(r[1])}</td><td>${e(r[2])}</td><td><span class="b ${r[4]}">${e(r[3])}</span></td><td>${e(r[5])}</td></tr>`).join("")}</table></div><div class="foot">Hiển thị ${log.rows.length} bản ghi · Xuất lúc 22/11/2026 09:05 bởi Tổ điều tra</div></div>`;
+document.getElementById("doc").innerHTML=`<div class="app"><div class="top"><b>${e(log.app)}</b><span>${e(log.device)}</span></div><div class="cards">${log.cards.map(c=>`<div class="card"><small>${e(c[0])}</small><b>${e(c[1])}</b></div>`).join("")}</div><div class="filter"><span>${e(log.range)}</span>${log.filter.map(f=>`<span>${e(f)}</span>`).join("")}</div><div class="wrap"><table><tr><th>Thời gian</th><th>Sự kiện</th><th>Người dùng / phương thức</th><th>Kết quả</th><th>Ghi chú</th></tr>${log.rows.map(r=>`<tr><td class="t">${r[0]}</td><td>${e(r[1])}</td><td>${e(r[2])}</td><td><span class="b ${r[4]}">${e(r[3])}</span></td><td>${e(r[5])}</td></tr>`).join("")}</table></div><div class="foot">Hiển thị ${log.rows.length} bản ghi · ${e(log.foot||"")}</div></div>`;
 addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
 </script>
 </body>

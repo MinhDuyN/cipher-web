@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { DocumentaryPlaceholder } from '@/components/ui/DocumentaryPlaceholder';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { CaseDetail } from '@/types/case';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface CaseDetailHeroProps {
   caseDetail: CaseDetail;
@@ -97,7 +98,11 @@ export function CaseDetailHero({ caseDetail }: CaseDetailHeroProps) {
                 sublabel={caseDetail.coverCaption}
                 variant="cover"
                 sealed={caseDetail.status === 'coming_soon'}
-                assetUrl={caseDetail.coverAssetUrl}
+                assetUrl={
+                  (caseDetail.coverAsset
+                    ? getValidatedAssetDeliveryUrl(caseDetail.coverAsset)
+                    : null) ?? caseDetail.coverAssetUrl
+                }
               />
             </div>
           </div>

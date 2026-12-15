@@ -65,6 +65,7 @@ export type PlayerEvidenceDTO =
       documentTypeLabel: string;
       timestampLabel: string;
       contentMarkdown: string;
+      isVictim?: boolean;
       template?: string;
       templateData?: unknown;
       /** Unified Player-safe asset delivery references (public_static or short-lived private_signed per DEC-003). */

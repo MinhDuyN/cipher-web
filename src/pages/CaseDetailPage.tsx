@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import { CaseBriefSection } from '@/features/case-detail/CaseBriefSection';
 import { CaseDetailHero } from '@/features/case-detail/CaseDetailHero';
 import { InvestigationStartPanel } from '@/features/case-detail/InvestigationStartPanel';
-import { PublicCharactersSection } from '@/features/case-detail/PublicCharactersSection';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
 
@@ -101,7 +100,6 @@ export function CaseDetailPage() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-14 lg:col-span-8">
             <CaseBriefSection caseDetail={caseDetail} />
-            <PublicCharactersSection characters={caseDetail.publicCharacters} />
           </div>
 
           <div className="lg:col-span-4">

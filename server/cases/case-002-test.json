@@ -1,0 +1,391 @@
+{
+  "id": "case-002-test",
+  "code": "SL-002",
+  "title": "Đêm ở Trạm Sương",
+  "place": "Trạm Quan trắc Sương Lam · An Lưu (hư cấu)",
+  "public": {
+    "code": "CASE_002_TEST",
+    "title": "Đêm ở Trạm Sương",
+    "subtitle": "ĐIỀU TRA TẠI TRẠM QUAN TRẮC SƯƠNG LAM",
+    "version": "1.0 · Đã phát hành",
+    "status": "available",
+    "difficulty": "standard",
+    "locationLabel": "An Lưu · Việt Nam (hư cấu)",
+    "eraLabel": "Điều tra tài liệu hiện đại",
+    "teaser": "Một kỹ thuật viên được phát hiện tử vong tại trạm quan trắc sau ca trực đêm. Lời khai, nhật ký ra vào và hồ sơ thiết bị cần được đối chiếu.",
+    "coverCaption": "Hồ sơ vụ án tại Trạm Quan trắc Sương Lam",
+    "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
+    "featured": false,
+    "tags": ["Chơi đơn", "Suy luận chứng cứ", "Hồ sơ hư cấu"],
+    "estimatedDuration": "30–45 phút",
+    "publicBriefing": [
+      "Sáng 23/11/2026, Đào Minh Tùng, kỹ thuật viên tại Trạm Quan trắc Sương Lam, được phát hiện đã tử vong dưới chân cầu thang sàn bảo trì.",
+      "Bạn sẽ bắt đầu với lời khai ban đầu, báo cáo hiện trường và các hồ sơ được mở theo tiến trình điều tra."
+    ],
+    "investigationScope": [
+      "3 mission điều tra nối tiếp.",
+      "9 vật chứng EV001–EV009 được mở theo tiến trình.",
+      "5 nhân vật cần đối chiếu lời khai và lịch trình.",
+      "Chơi đơn, không cần đăng ký."
+    ],
+    "publicCharacters": [
+      {
+        "id": "nv01",
+        "code": "NV01",
+        "displayName": "Đào Minh Tùng",
+        "publicRole": "Nạn nhân · kỹ thuật viên đo đạc",
+        "publicNote": "38 tuổi, phụ trách ca trực đêm và kiểm kê thiết bị tại trạm.",
+        "assetNote": "Chân dung hồ sơ NV01",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Phan Ngọc Mai",
+        "publicRole": "Quản lý Trạm Quan trắc Sương Lam",
+        "publicNote": "43 tuổi, quản lý trực tiếp của Tùng và nhóm kỹ thuật.",
+        "assetNote": "Chân dung hồ sơ NV02",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv03",
+        "code": "NV03",
+        "displayName": "Lê Quốc Vinh",
+        "publicRole": "Kỹ thuật viên hợp đồng",
+        "publicNote": "46 tuổi, được gọi đến trạm để bảo trì cảm biến đo mưa.",
+        "assetNote": "Chân dung hồ sơ NV03",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv04",
+        "code": "NV04",
+        "displayName": "Trần Khánh Linh",
+        "publicRole": "Chuyên viên kiểm tra dữ liệu",
+        "publicNote": "32 tuổi, làm ca linh hoạt và thường rà dữ liệu trước khi gửi báo cáo.",
+        "assetNote": "Chân dung hồ sơ NV04",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv05",
+        "code": "NV05",
+        "displayName": "Phạm Quốc Khải",
+        "publicRole": "Kỹ thuật viên thiết bị",
+        "publicNote": "29 tuổi, phụ trách thiết bị và được cấp quyền vào phòng dụng cụ.",
+        "assetNote": "Chân dung hồ sơ NV05",
+        "isCanonPendingSync": false
+      }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Có thể chơi ngay · Chơi đơn",
+      "guestNote": "Không cần đăng ký; tiến trình gắn với phiên chơi trên thiết bị này.",
+      "accountNote": "Tài khoản sẽ được bổ sung sau."
+    },
+    "canonNotice": "Mọi nhân vật, địa điểm, tổ chức, biểu mẫu và dấu hiệu nhận diện trong hồ sơ này đều hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": {
+    "wrong": 150,
+    "wrongEvidence": 75,
+    "hint": 50
+  },
+  "intro": [
+    {
+      "speaker": "Điều phối viên",
+      "text": "Sáng 23/11/2026, Đào Minh Tùng được phát hiện tử vong dưới chân cầu thang sàn bảo trì của Trạm Quan trắc Sương Lam. Hãy đọc lời khai và hồ sơ ban đầu, rồi đối chiếu từng mốc thời gian trước khi đưa ra kết luận."
+    }
+  ],
+  "people": [
+    { "id": "nv01", "name": "Đào Minh Tùng", "role": "Nạn nhân · kỹ thuật viên đo đạc", "victim": true, "stage": 0 },
+    { "id": "nv02", "name": "Phan Ngọc Mai", "role": "Quản lý trạm", "stage": 0 },
+    { "id": "nv03", "name": "Lê Quốc Vinh", "role": "Kỹ thuật viên hợp đồng", "stage": 0 },
+    { "id": "nv04", "name": "Trần Khánh Linh", "role": "Chuyên viên kiểm tra dữ liệu", "stage": 0 },
+    { "id": "nv05", "name": "Phạm Quốc Khải", "role": "Kỹ thuật viên thiết bị", "stage": 0 }
+  ],
+  "folders": [
+    { "id": "characters", "code": "NV", "title": "Hồ sơ nhân vật" },
+    { "id": "initial", "code": "HS-01", "title": "Lời khai và hiện trường" },
+    { "id": "timeline", "code": "HS-02", "title": "Lịch trình và camera" },
+    { "id": "final", "code": "HS-03", "title": "Trao đổi và nhật ký thiết bị" }
+  ],
+  "evidence": [
+    {
+      "id": "char-nv01",
+      "code": "NV01",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Đào Minh Tùng · nạn nhân",
+      "summary": "38 tuổi, kỹ thuật viên đo đạc, trực đêm và phụ trách kiểm kê thiết bị.",
+      "documentTypeLabel": "Hồ sơ nhân vật",
+      "timestampLabel": "Hồ sơ công khai",
+      "contentMarkdown": "NV01 · Đào Minh Tùng\n\n38 tuổi\nKỹ thuật viên đo đạc\nPhụ trách ca trực đêm và kiểm kê thiết bị",
+      "assets": []
+    },
+    {
+      "id": "char-nv02",
+      "code": "NV02",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phan Ngọc Mai · quản lý trạm",
+      "summary": "43 tuổi, quản lý trực tiếp của Tùng và nhóm kỹ thuật.",
+      "documentTypeLabel": "Hồ sơ nhân vật",
+      "timestampLabel": "Hồ sơ công khai",
+      "contentMarkdown": "NV02 · Phan Ngọc Mai\n\n43 tuổi\nQuản lý Trạm Quan trắc Sương Lam\nQuản lý trực tiếp của Tùng và nhóm kỹ thuật",
+      "assets": []
+    },
+    {
+      "id": "char-nv03",
+      "code": "NV03",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Lê Quốc Vinh · kỹ thuật viên hợp đồng",
+      "summary": "46 tuổi, được gọi đến trạm để bảo trì cảm biến đo mưa.",
+      "documentTypeLabel": "Hồ sơ nhân vật",
+      "timestampLabel": "Hồ sơ công khai",
+      "contentMarkdown": "NV03 · Lê Quốc Vinh\n\n46 tuổi\nKỹ thuật viên hợp đồng\nĐược gọi đến trạm để bảo trì cảm biến đo mưa",
+      "assets": []
+    },
+    {
+      "id": "char-nv04",
+      "code": "NV04",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Khánh Linh · chuyên viên dữ liệu",
+      "summary": "32 tuổi, làm ca linh hoạt và thường rà dữ liệu trước khi gửi báo cáo.",
+      "documentTypeLabel": "Hồ sơ nhân vật",
+      "timestampLabel": "Hồ sơ công khai",
+      "contentMarkdown": "NV04 · Trần Khánh Linh\n\n32 tuổi\nChuyên viên kiểm tra dữ liệu\nLàm ca linh hoạt",
+      "assets": []
+    },
+    {
+      "id": "char-nv05",
+      "code": "NV05",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phạm Quốc Khải · kỹ thuật viên thiết bị",
+      "summary": "29 tuổi, phụ trách thiết bị và được cấp quyền vào phòng dụng cụ.",
+      "documentTypeLabel": "Hồ sơ nhân vật",
+      "timestampLabel": "Hồ sơ công khai",
+      "contentMarkdown": "NV05 · Phạm Quốc Khải\n\n29 tuổi\nKỹ thuật viên thiết bị\nĐược cấp quyền vào phòng dụng cụ",
+      "assets": []
+    },
+    {
+      "id": "ev001",
+      "code": "EV001",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai ban đầu của Phan Ngọc Mai",
+      "template": "mau-bien-ban-loi-khai",
+      "data": { "source": "content/case-002-test/docs/EV001.json" },
+      "summary": "Mai xác nhận từng rời trạm rồi quay lại lấy sổ tay; ban đầu bà bỏ sót lượt quay lại.",
+      "documentTypeLabel": "Biên bản lời khai · NV02",
+      "timestampLabel": "23/11/2026 08:20",
+      "contentMarkdown": "EV001 · Biên bản ghi lời khai Phan Ngọc Mai\n\nBản lời khai ban đầu được lập tại Trạm Quan trắc Sương Lam.",
+      "assets": []
+    },
+    {
+      "id": "ev002",
+      "code": "EV002",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai ban đầu của Lê Quốc Vinh",
+      "template": "mau-bien-ban-loi-khai",
+      "data": { "source": "content/case-002-test/docs/EV002.json" },
+      "summary": "Vinh mô tả công việc bảo trì và xác nhận rời trạm lúc 20:18.",
+      "documentTypeLabel": "Biên bản lời khai · NV03",
+      "timestampLabel": "23/11/2026 09:05",
+      "contentMarkdown": "EV002 · Biên bản ghi lời khai Lê Quốc Vinh\n\nBản lời khai ban đầu được lập tại Trạm Quan trắc Sương Lam.",
+      "assets": []
+    },
+    {
+      "id": "ev003",
+      "code": "EV003",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai ban đầu của Trần Khánh Linh",
+      "template": "mau-bien-ban-loi-khai",
+      "data": { "source": "content/case-002-test/docs/EV003.json" },
+      "summary": "Linh khai đã rà dữ liệu và rời trạm lúc 21:12.",
+      "documentTypeLabel": "Biên bản lời khai · NV04",
+      "timestampLabel": "23/11/2026",
+      "contentMarkdown": "EV003 · Biên bản ghi lời khai Trần Khánh Linh\n\nBản lời khai ban đầu được lập tại Trạm Quan trắc Sương Lam.",
+      "assets": []
+    },
+    {
+      "id": "ev004",
+      "code": "EV004",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai ban đầu của Phạm Quốc Khải",
+      "template": "mau-bien-ban-loi-khai",
+      "data": { "source": "content/case-002-test/docs/EV004.json" },
+      "summary": "Khải khai đã rời trạm lúc 22:09, không quay lại và không gặp Tùng sau 22:00.",
+      "documentTypeLabel": "Biên bản lời khai · NV05",
+      "timestampLabel": "23/11/2026",
+      "contentMarkdown": "EV004 · Biên bản ghi lời khai Phạm Quốc Khải\n\nBản lời khai ban đầu được lập tại Trạm Quan trắc Sương Lam.",
+      "assets": []
+    },
+    {
+      "id": "ev005",
+      "code": "EV005",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Báo cáo hiện trường và ảnh R-02",
+      "template": "mau-giay-to-co-quan",
+      "data": { "source": "content/case-002-test/docs/EV005.json" },
+      "summary": "Báo cáo ghi nhận hoàn cảnh phát hiện, giới hạn khám nghiệm ban đầu và dấu hiệu mới tại giá đỡ R-02.",
+      "documentTypeLabel": "Báo cáo hiện trường · 2 ảnh",
+      "timestampLabel": "23/11/2026 06:31–09:10",
+      "contentMarkdown": "EV005 · Báo cáo hiện trường\n\nTổ công tác ghi nhận hiện trường, quá trình bàn giao và hai ảnh được chụp sau khi khu vực được bảo vệ.",
+      "assets": []
+    },
+    {
+      "id": "ev006",
+      "code": "EV006",
+      "folder": "timeline",
+      "stage": 1,
+      "type": "log",
+      "title": "Nhật ký kiểm soát thẻ ra vào KX-4",
+      "template": "mau-nhat-ky-he-thong",
+      "data": { "source": "content/case-002-test/docs/EV006.json" },
+      "summary": "Bản xuất ghi các lượt vào/ra tại cửa D01 và D02, gồm lượt thẻ K-05 lúc 22:36.",
+      "documentTypeLabel": "Nhật ký hệ thống · 11 bản ghi",
+      "timestampLabel": "22/11/2026 17:00–23:10",
+      "contentMarkdown": "EV006 · Nhật ký kiểm soát ra vào\n\nĐồng hồ bộ ghi KX-4 đã đối chiếu với giờ chuẩn.",
+      "assets": []
+    },
+    {
+      "id": "ev007",
+      "code": "EV007",
+      "folder": "timeline",
+      "stage": 1,
+      "type": "camera",
+      "title": "Trích xuất camera C01/C02",
+      "template": "mau-camera-giam-sat",
+      "data": { "source": "content/case-002-test/docs/EV007.json" },
+      "summary": "Năm khung hình ghi nhận các lượt ra vào và di chuyển gần sàn P03; không khung nào nhận dạng được khuôn mặt.",
+      "documentTypeLabel": "Camera giám sát · 5 khung hình",
+      "timestampLabel": "22/11/2026 20:18–23:04",
+      "contentMarkdown": "EV007 · Trích xuất camera C01/C02\n\nCamera không thu âm và không ghi hình bên trong khu vực R-02.",
+      "assets": []
+    },
+    {
+      "id": "ev008",
+      "code": "EV008",
+      "folder": "final",
+      "stage": 2,
+      "type": "chat",
+      "template": "mau-tin-nhan-chat",
+      "data": { "source": "content/case-002-test/docs/EV008.json", "parts": 2 },
+      "title": "Tin nhắn trích xuất từ hai điện thoại",
+      "summary": "Hai bản trích xuất đối chiếu cùng cuộc trò chuyện về S-14 và lời hẹn gặp tại cửa dịch vụ.",
+      "documentTypeLabel": "Tin nhắn Zelo · 2 phần",
+      "timestampLabel": "22/11/2026 21:58–22:34",
+      "contentMarkdown": "EV008 · Tin nhắn trích xuất\n\nHai bản trích xuất được trình bày riêng theo từng thiết bị.",
+      "assets": []
+    },
+    {
+      "id": "ev009",
+      "code": "EV009",
+      "folder": "final",
+      "stage": 2,
+      "type": "log",
+      "title": "Nhật ký tủ dụng cụ và mô-đun S-14",
+      "template": "mau-nhat-ky-he-thong",
+      "data": { "source": "content/case-002-test/docs/EV009.json" },
+      "summary": "Nhật ký ghi nhận việc lấy và trả T-04, cùng việc S-14 không có phiếu mượn.",
+      "documentTypeLabel": "Nhật ký thiết bị · T-04 / S-14",
+      "timestampLabel": "22–23/11/2026",
+      "contentMarkdown": "EV009 · Nhật ký tủ dụng cụ\n\nBản ghi hệ thống KX-4 và sổ kiểm kê thiết bị."
+    }
+  ],
+  "stages": [
+    {
+      "title": "Mission 1 · Tai nạn hay dấu hiệu bất thường?",
+      "tasks": [
+        {
+          "id": "m1-cause",
+          "type": "choice",
+          "question": "Dựa trên báo cáo hiện trường, yếu tố nào cần được điều tra trước khi kết luận nguyên nhân tử vong?",
+          "options": [
+            { "id": "weather", "label": "Mưa phùn làm sàn trơn, vì vậy có thể kết luận đây là tai nạn." },
+            { "id": "support", "label": "Dấu kim loại mới tại giá đỡ R-02 cần được đối chiếu với lịch sử dụng dụng cụ và các lượt ra vào." },
+            { "id": "medical", "label": "Chấn thương phù hợp với cú ngã nên không cần kiểm tra thêm." }
+          ],
+          "answer": "support",
+          "hints": [
+            "Báo cáo hiện trường nêu rõ điều gì chưa thể kết luận chỉ từ dấu vết tại R-02?",
+            "Tìm manh mối có thể nối tình trạng giá đỡ với thời gian và người có mặt."
+          ]
+        }
+      ],
+      "outro": "Hiện trường chưa đủ để phân biệt một tai nạn với tác động của người khác. Hãy dựng lại lịch trình trong đêm.",
+      "explain": "EV005 ghi nhận dấu kim loại mới tại giá đỡ R-02 nhưng cũng nêu rõ dấu vết không xác định ai tác động hoặc có chủ ý hay không. Cần đối chiếu thêm nhật ký ra vào và camera."
+    },
+    {
+      "title": "Mission 2 · Dựng lại lịch trình",
+      "tasks": [
+        {
+          "id": "m2-timeline",
+          "type": "choice",
+          "question": "Ai có lượt vào trạm được ghi nhận sau khi đã rời đi lúc 22:09?",
+          "options": [
+            { "id": "mai", "label": "Phan Ngọc Mai" },
+            { "id": "vinh", "label": "Lê Quốc Vinh" },
+            { "id": "linh", "label": "Trần Khánh Linh" },
+            { "id": "khai", "label": "Phạm Quốc Khải" }
+          ],
+          "answer": "khai",
+          "hints": [
+            "Đối chiếu giờ khai đã rời trạm với lượt vào D02 trong nhật ký KX-4.",
+            "Camera C02 ghi gì ở cửa dịch vụ lúc 22:36?"
+          ]
+        }
+      ],
+      "outro": "Một lời khai không khớp với lượt quay lại. Hãy kiểm tra lý do cuộc hẹn và lịch sử sử dụng dụng cụ.",
+      "explain": "EV006 ghi thẻ K-05 ra lúc 22:09 rồi vào D02 lúc 22:36. EV007 cho thấy một người mặc áo khoác vàng đất quay lại nhưng không thể nhận dạng khuôn mặt."
+    },
+    {
+      "title": "Mission 3 · Đối chiếu chứng cứ",
+      "tasks": [
+        {
+          "id": "m3-evidence",
+          "type": "choice",
+          "question": "Chọn kết luận phù hợp nhất với toàn bộ hồ sơ và nộp đúng hai vật chứng hỗ trợ.",
+          "options": [
+            { "id": "accident", "label": "Không có người nào quay lại; đây chắc chắn chỉ là tai nạn do mưa." },
+            { "id": "khai", "label": "Phạm Quốc Khải là người cần chịu trách nhiệm cao nhất; lời khai về lượt rời trạm mâu thuẫn với hồ sơ ra vào và cần được đối chiếu với dụng cụ." },
+            { "id": "mai", "label": "Phan Ngọc Mai gây ra cái chết vì đã quay lại lấy sổ tay." },
+            { "id": "unknown", "label": "Không có căn cứ để xác định bất kỳ người nào cần điều tra thêm." }
+          ],
+          "answer": "khai",
+          "hints": [
+            "Xác định bản ghi nào cho thấy người khai đã quay lại và hồ sơ dụng cụ nào ghi T-04.",
+            "Chọn hai vật chứng trực tiếp ghi nhận lượt vào và việc lấy/trả dụng cụ."
+          ],
+          "submitEvidence": {
+            "ids": ["ev006", "ev009"],
+            "min": 2
+          }
+        }
+      ],
+      "outro": "Các mốc ra vào và nhật ký thiết bị đã được đối chiếu. Hồ sơ chuyển sang phần kết luận điều tra.",
+      "explain": "EV006 ghi lượt vào D02 của thẻ K-05 lúc 22:36, trái với lời khai Khải đã rời trạm lúc 22:09 và không quay lại. EV009 ghi Khải nhận T-04 lúc 21:52 và trả lúc 22:56. Hai hồ sơ hỗ trợ giả thuyết cần điều tra Khải, nhưng không tự chứng minh ý định hoặc thay thế kết luận pháp lý."
+    }
+  ],
+  "ending": [
+    {
+      "title": "Kết luận điều tra",
+      "text": "Hồ sơ cho thấy Phạm Quốc Khải đã quay lại trạm sau khi khai rằng mình rời đi, và nhật ký tủ dụng cụ ghi nhận anh nhận rồi trả T-04 trong đêm. Các mốc này, cùng việc Tùng phát hiện mô-đun S-14 thiếu và dự định báo quản lý, khiến Khải là người cần chịu trách nhiệm cao nhất trong giả thuyết vụ án. Báo cáo hiện trường chỉ xác nhận chấn thương phù hợp với cú ngã và dấu hiệu mới tại R-02; riêng các dữ kiện này không chứng minh tuyệt đối ý định hay hành vi cụ thể. Hồ sơ cần được chuyển cho điều tra pháp lý tiếp tục xác minh."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "EV006",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "foot": "Trích xuất lúc 08:40 ngày 23/11/2026 bởi Nguyễn Diệu An · Mã bản xuất KX4-2311-06",
+    "app": "KX-4 · Nhật ký kiểm soát ra vào (hư cấu)",
+    "device": "Bộ ghi thẻ · cổng D01/D02",
+    "range": "22/11/2026 17:00 – 23:10",
+    "cards": [
+      ["Số bản ghi", "11"],
+      ["Đồng hồ", "Lệch 0 phút"],
+      ["Thẻ trong phạm vi", "5"],
+      ["Bộ ghi", "KX-4"]
+    ],
+    "filter": ["Tất cả sự kiện", "Tất cả thẻ", "Bản xuất chỉ đọc"],
+    "rows": [
+      ["22/11 17:20", "Vào D01", "Thẻ M-01 · Phan Ngọc Mai", "Thành công", "ok", "Bàn giao ca"],
+      ["22/11 17:32", "Vào D01", "Thẻ V-03 · Lê Quốc Vinh", "Thành công", "ok", "Bảo trì cảm biến"],
+      ["22/11 18:05", "Ra D01", "Thẻ M-01 · Phan Ngọc Mai", "Thành công", "ok", "Rời sau bàn giao"],
+      ["22/11 20:18", "Ra D01", "Thẻ V-03 · Lê Quốc Vinh", "Thành công", "ok", "Kết thúc công việc"],
+      ["22/11 20:51", "Vào D01", "Thẻ L-04 · Trần Khánh Linh", "Thành công", "ok", "Rà dữ liệu"],
+      ["22/11 21:12", "Ra D01", "Thẻ L-04 · Trần Khánh Linh", "Thành công", "ok", "Kết thúc ca"],
+      ["22/11 21:24", "Vào D01", "Thẻ M-01 · Phan Ngọc Mai", "Thành công", "ok", "Lượt lấy sổ tay"],
+      ["22/11 21:31", "Ra D01", "Thẻ M-01 · Phan Ngọc Mai", "Thành công", "ok", "Rời trạm"],
+      ["22/11 22:09", "Ra D01", "Thẻ K-05 · Phạm Quốc Khải", "Thành công", "ok", "Lượt ra"],
+      ["22/11 22:36", "Vào D02", "Thẻ K-05 · Phạm Quốc Khải", "Thành công", "ok", "Cửa dịch vụ"],
+      ["22/11 23:04", "Ra D01", "Thẻ K-05 · Phạm Quốc Khải", "Thành công", "ok", "Lượt ra cuối trong khoảng trích xuất"]
+    ]
+  }
+}

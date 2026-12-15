@@ -35,15 +35,15 @@ const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)
 const phone=(title,inner,clock,bat)=>`<div class="phone"><div class="status"><span>${clock||"09:12"}</span><span>4G ▮▮▮ ${bat||"61%"}</span></div><div class="bar">${title}</div><div class="body">${inner}</div></div>`;
 
 // Dữ liệu ví dụ. dir: out (gọi đi), in (gọi đến), missed (nhỡ). Số dư SMS phải khớp sao kê.
-const d={title:"Điện thoại · Đỗ Khánh Linh",blocks:[
+const d={title:"Điện thoại · Nguyễn Văn A",blocks:[
  {t:"sec",text:"Nhật ký cuộc gọi · 21/11/2026"},
- {t:"call",name:"Minh Quân",num:"0901 000 111",dir:"out",time:"21:37",dur:"6 phút 12 giây"},
+ {t:"call",name:"Văn B",num:"0901 000 111",dir:"out",time:"21:37",dur:"6 phút 12 giây"},
  {t:"call",name:"Số lạ",num:"0287 000 5555",dir:"missed",time:"22:05",dur:""},
- {t:"call",name:"Chị Hạnh",num:"0902 000 222",dir:"in",time:"22:40",dur:"48 giây"},
- {t:"call",name:"Minh Quân",num:"0901 000 111",dir:"missed",time:"22:52",dur:""},
+ {t:"call",name:"Chị C",num:"0902 000 222",dir:"in",time:"22:40",dur:"48 giây"},
+ {t:"call",name:"Văn B",num:"0901 000 111",dir:"missed",time:"22:52",dur:""},
  {t:"sec",text:"Tin nhắn SMS · 21/11/2026"},
- {t:"sms",from:"BINHAN-BANK",text:"Ma OTP: 482913. Het han sau 5 phut. Khong cung cap ma cho bat ky ai.",time:"19:18"},
- {t:"sms",from:"BINHAN-BANK",text:"TK 0071***4521 -20,000,000VND luc 19:20 21/11. SD: 3,319,000VND.",time:"19:20"},
+ {t:"sms",from:"MAUBANK-BANK",text:"Ma OTP: 482913. Het han sau 5 phut. Khong cung cap ma cho bat ky ai.",time:"19:18"},
+ {t:"sms",from:"MAUBANK-BANK",text:"TK 0071***4521 -20,000,000VND luc 19:20 21/11. SD: 3,319,000VND.",time:"19:20"},
  {t:"sms",from:"0901 000 111",text:"Nho de cua cho anh",time:"20:40"}
 ]};
 const draw={

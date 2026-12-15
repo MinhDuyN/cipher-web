@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
+import { AssetImage } from '@/components/ui/AssetImage';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { EvidenceTemplateDocument } from './EvidenceTemplateDocument';
 
@@ -31,8 +32,12 @@ export function DocumentViewerModal({
   const primaryAssetUrl = primaryAsset
     ? getValidatedAssetDeliveryUrl(primaryAsset)
     : null;
+  const assetUrls = item.assets.map((asset) => ({
+    asset,
+    url: getValidatedAssetDeliveryUrl(asset),
+  }));
   const paragraphs = item.contentMarkdown
-    .split(/\n{2,}/)
+    .split(item.category === 'character' ? /\n+/ : /\n{2,}/)
     .map((block) => block.trim())
     .filter(Boolean);
 
@@ -158,7 +163,7 @@ export function DocumentViewerModal({
             }}
             className="mx-auto max-w-2xl space-y-6 transition-transform"
           >
-            {!item.templateData && <>
+            {!item.templateData && item.category !== 'character' && <>
             {/* Documentary Visual Plate */}
             <div className="relative flex aspect-[16/9] flex-col justify-between rounded border border-hairline-strong bg-gradient-to-br from-[#1A1E26] via-[#12161D] to-[#0B0D10] p-5">
               <div className="flex items-center justify-between font-mono text-[11px] text-brass">
@@ -167,22 +172,19 @@ export function DocumentViewerModal({
               </div>
 
               <div className="my-auto flex flex-col items-center text-center">
-                {primaryAssetUrl ? (
-                  <img
-                    src={primaryAssetUrl}
-                    alt={item.title}
-                    className="max-h-64 w-full rounded object-contain"
-                  />
-                ) : (
-                  <>
+                <AssetImage
+                  src={primaryAssetUrl}
+                  alt={primaryAsset?.altText ?? item.title}
+                  className="max-h-64 w-full rounded object-contain"
+                  fallback={<>
                     <div className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-brass/80">
                       <Camera className="h-5 w-5" />
                     </div>
                     <p className="mt-3 max-w-md font-mono text-xs tracking-wide text-ink-secondary">
                       {item.documentTypeLabel}
                     </p>
-                  </>
-                )}
+                  </>}
+                />
               </div>
 
               <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
@@ -192,25 +194,55 @@ export function DocumentViewerModal({
             </div>
             </>}
 
-            {item.templateData ? <EvidenceTemplateDocument item={item} assetUrl={primaryAssetUrl} /> : <div className="rounded border border-hairline bg-charcoal p-6 sm:p-7">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-brass uppercase">
-                Nội dung tài liệu
-              </p>
-              <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                {paragraphs.map((line, index) => (
-                  <p
-                    key={index}
-                    className={
-                      index === 0
-                        ? 'rounded border border-brass/25 bg-obsidian/80 px-3 py-2 font-mono text-xs text-brass-soft'
-                        : ''
+            {!item.templateData && assetUrls.length > 1 && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {assetUrls.map(({ asset, url }) => (
+                  <AssetImage
+                    key={asset.assetId}
+                    src={url}
+                    alt={asset.altText}
+                    className="max-h-72 w-full rounded border border-hairline-strong object-contain"
+                    fallback={
+                      <div className="flex aspect-[4/3] items-center justify-center rounded border border-hairline bg-charcoal font-mono text-xs text-ink-muted">
+                        Ảnh tư liệu hiện không khả dụng
+                      </div>
                     }
-                  >
-                    {line}
-                  </p>
+                  />
                 ))}
               </div>
-            </div>}
+            )}
+
+            {item.templateData ? (
+              <EvidenceTemplateDocument item={item} assetUrl={primaryAssetUrl} />
+            ) : (
+              <div className="rounded border border-hairline bg-charcoal p-6 sm:p-7">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-brass uppercase">
+                  Nội dung tài liệu
+                </p>
+                {item.category === 'character' && (
+                  <AssetImage
+                    src={primaryAssetUrl}
+                    alt={primaryAsset?.altText ?? item.title}
+                    className="mx-auto mt-5 max-h-[28rem] max-w-full rounded border border-hairline-strong object-contain"
+                    fallback={null}
+                  />
+                )}
+                <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                  {paragraphs.map((line, index) => (
+                    <p
+                      key={index}
+                      className={
+                        index === 0
+                          ? 'rounded border border-brass/25 bg-obsidian/80 px-3 py-2 font-mono text-xs text-brass-soft'
+                          : ''
+                      }
+                    >
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

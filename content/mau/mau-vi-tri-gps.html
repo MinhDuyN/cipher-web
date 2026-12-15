@@ -19,7 +19,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
 th{background:#e4e9ee;text-align:left;font-weight:600;color:#44505c}
 td,th{padding:6px 10px;border-bottom:1px solid #e2e7ec;vertical-align:top}
 td.t{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
-tr.gap td{background:#fdf0d6;color:#6b4b00}
+tr
 .note{padding:8px 12px;font-size:12px;color:#5a6575}
 
 </style>
@@ -33,14 +33,14 @@ function ph(i){const d=document.createElement("div");d.className="ph "+(i.datase
 const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
 
 // Bản đồ sơ đồ giả (hư cấu), tọa độ x 0–100, y 0–60. KHÔNG dùng bản đồ thật.
-const g={app:"Lịch sử vị trí · thiết bị của Đỗ Khánh Linh",day:"21/11/2026",
+const g={app:"Lịch sử vị trí · thiết bị của Nguyễn Văn A",day:"21/11/2026",
  roads:[[0,30,100,30],[48,0,48,60]],
- places:[{x:6,y:6,w:30,h:18,n:"Chung cư Vân Tịch"},{x:56,y:6,w:20,h:14,n:"Tạp hóa Ngọc Lan"},{x:56,y:36,w:30,h:16,n:"Ngân hàng Bình An"}],
+ places:[{x:6,y:6,w:30,h:18,n:"Chung cư Khu Mẫu"},{x:56,y:6,w:20,h:14,n:"Tạp hóa Cửa Hàng Mẫu"},{x:56,y:36,w:30,h:16,n:"Ngân hàng Mẫu"}],
  pts:[
-  {x:20,y:15,time:"18:05",label:"Chung cư Vân Tịch",acc:"±12 m",stay:"31 phút"},
-  {x:66,y:13,time:"18:36",label:"Tạp hóa Ngọc Lan",acc:"±20 m",stay:"6 phút"},
-  {x:70,y:44,time:"19:10",label:"Ngân hàng Bình An (ATM)",acc:"±25 m",stay:"12 phút"},
-  {x:20,y:15,time:"19:50",label:"Chung cư Vân Tịch",acc:"±15 m",stay:"đến 22:41"},
+  {x:20,y:15,time:"18:05",label:"Chung cư Khu Mẫu",acc:"±12 m",stay:"31 phút"},
+  {x:66,y:13,time:"18:36",label:"Tạp hóa Cửa Hàng Mẫu",acc:"±20 m",stay:"6 phút"},
+  {x:70,y:44,time:"19:10",label:"Ngân hàng Mẫu (ATM)",acc:"±25 m",stay:"12 phút"},
+  {x:20,y:15,time:"19:50",label:"Chung cư Khu Mẫu",acc:"±15 m",stay:"đến 22:41"},
   {gap:true,from:"22:41",to:"07:45",text:"Không có dữ liệu vị trí (tắt dịch vụ vị trí hoặc hết pin)"}
  ]};
 const P=g.pts.filter(p=>!p.gap);
