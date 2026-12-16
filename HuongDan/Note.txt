@@ -3,3 +3,30 @@ node server/server.mjs
 FE
 pnpm install
 pnpm dev
+
+
+
+Sau khi có script.md, bạn chưa tạo ảnh ngay. Cần làm danh sách ảnh trước, rồi mới có prompt cho từng ảnh.
+
+Bước 1: Giải thử kịch bản (Prompt 4). Làm để nếu kịch bản phải sửa thì sửa trước, khỏi tạo lại ảnh. Ưng rồi mới đi tiếp.
+
+Bước 2: Lấy danh sách ảnh (Prompt 2, dùng agent). Dán Prompt 2A (thay dòng content/[case-id]/ đã được duyệt - đầu tiên) vào agent. Nó tạo assets.md, là bảng ghi mọi thứ cần làm, rồi dừng chờ bạn. Xem xong bạn nhắn:
+
+assets.md đã duyệt, làm tiếp chặng B. - Nếu dùng Chat AI làm ảnh thì: Mở chat mới, đính kèm script.md và assets.md, dán Prompt 2B. Duyệt danh sách prompt nó viết, lưu thành media-production.md, rồi tạo từng ảnh: chân dung → phòng → đạo cụ → hiện trường → background.
+
+Trong bảng, dòng ghi AGENT là việc của agent. Dòng ghi CHAT-NGOÀI là ảnh, âm thanh, video bạn sẽ tạo.
+
+Bước 3: Lấy prompt ảnh (Prompt 2B). Mở một đoạn chat AI mới, đính kèm script.md và assets.md, rồi dán khối Prompt 2B. Nó viết media-production.md, trong đó mỗi ảnh có tên file, ảnh cần đính kèm theo và prompt tiếng Anh để bạn copy. Đọc và duyệt file này.
+
+Bước 4: Tạo ảnh. Mở chat AI tạo ảnh, mỗi lần làm một ảnh:
+
+Copy prompt của ảnh đó từ media-production.md.
+Đính kèm ảnh tham chiếu nếu mục đó có ghi.
+Gửi. Chưa đúng thì nói rõ chỗ sai, ví dụ "giữ nguyên căn phòng, chỉ chuyển cái ly sang bên trái bàn".
+Ưng thì tải về, đổi đúng tên file, bỏ vào content/[case-id]/images/.
+
+Làm theo thứ tự chân dung → phòng trống → đạo cụ → hiện trường, thi thể → bìa và các ảnh còn lại. Ảnh làm trước sẽ là tham chiếu cho ảnh sau, nhờ vậy mặt người và căn phòng không bị đổi.
+
+Ví dụ, khi làm ảnh thi thể, bạn đính kèm ảnh căn phòng đã duyệt rồi dán prompt của đúng ảnh đó.
+
+Bước 5: Đủ ảnh thì chạy Prompt 3 bằng agent để đưa lên web.
