@@ -1,0 +1,5 @@
+BE
+node server/server.mjs
+FE
+pnpm install
+pnpm dev
