@@ -15,6 +15,7 @@ import { FullscreenOnboardingBanner } from '@/features/room-preview/FullscreenOn
 import { MissionAnswerModal } from '@/features/room-preview/MissionAnswerModal';
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
+import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
 import { rememberLastPlayedCaseSlug } from '@/services/lastPlayedCase';
@@ -239,6 +240,7 @@ type ActiveStory =
 function getInitialStory(bundle: PlayerSessionBundle): ActiveStory {
   const flow = bundle.gameFlow;
   if (!flow) return null;
+  if (flow.lost) return null;
   if (flow.done || flow.resume.pendingTransitionStage === 'ending') return { kind: 'ending' };
   if (!flow.resume.introSeen) return { kind: 'intro' };
   if (typeof flow.resume.pendingTransitionStage === 'number') {
@@ -279,6 +281,8 @@ function RoomPreviewWorkspace({
   const [resetViewSignal, setResetViewSignal] = useState(0);
   const [showFullscreenGuide, setShowFullscreenGuide] = useState<boolean>(true);
   const [boardSyncWarning, setBoardSyncWarning] = useState<string | null>(null);
+  const [showGameStartMenu, setShowGameStartMenu] = useState(true);
+  const [gameLost, setGameLost] = useState(Boolean(initialBundle.gameFlow?.lost));
   const [settings, setSettings] = useState<RoomSettings>({
     showGrid: true,
     showConnections: true,
@@ -287,6 +291,7 @@ function RoomPreviewWorkspace({
 
   const isMountedRef = useRef(true);
   const boardOpSeqRef = useRef(0);
+  const pendingCorrectRef = useRef<{ done: boolean; stageCleared?: number } | null>(null);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -371,6 +376,12 @@ function RoomPreviewWorkspace({
       updatedBundle.boardState,
     );
     setBundle(updatedBundle);
+    if (updatedBundle.gameFlow?.lost) {
+      setGameLost(true);
+      setShowGameStartMenu(true);
+      setTaskModalOpen(false);
+      setActiveStory(null);
+    }
     setBoardState(initializedBoard);
     setSelectedEvidenceId((current) =>
       updatedBundle.evidenceItems.some((item) => item.id === current && isUnlockedEvidence(item))
@@ -416,13 +427,19 @@ function RoomPreviewWorkspace({
     );
     applyUpdatedBundle(updatedBundle);
     const result = updatedBundle.gameFlow?.result;
-    if (!result?.correct) return false;
-    setTaskModalOpen(false);
-    if (updatedBundle.gameFlow?.done) {
-      setActiveStory({ kind: 'ending' });
-    } else if (result.stageCleared !== undefined) {
-      setActiveStory({ kind: 'transition', stage: result.stageCleared + 1 });
+    if (!result?.correct) {
+      if (result?.lost) {
+        setGameLost(true);
+        setShowGameStartMenu(true);
+        setTaskModalOpen(false);
+        setActiveStory(null);
+      }
+      return false;
     }
+    pendingCorrectRef.current = {
+      done: Boolean(updatedBundle.gameFlow?.done),
+      stageCleared: result.stageCleared,
+    };
     return true;
   };
 
@@ -434,6 +451,8 @@ function RoomPreviewWorkspace({
         { forceNew: true },
       );
       applyUpdatedBundle(freshBundle);
+      setGameLost(false);
+      setShowGameStartMenu(false);
       setActiveStory({ kind: 'intro' });
       setTaskModalOpen(false);
       setViewerEvidenceId(null);
@@ -852,6 +871,7 @@ function RoomPreviewWorkspace({
         }}
         onOpenExit={handleOpenExit}
         taskAvailable={Boolean(bundle.gameFlow?.task)}
+        score={bundle.gameFlow?.score ?? 1000}
       />
 
       <main className="relative flex flex-1 overflow-hidden">
@@ -935,12 +955,47 @@ function RoomPreviewWorkspace({
         />
       )}
 
+      {showGameStartMenu && bundle.gameFlow && (
+        <GameStartMenu
+          title={caseHeader.caseTitle}
+          asset={
+            bundle.gameFlow.uiAssets.cover?.[0] ??
+            bundle.gameFlow.uiAssets.intro[0] ??
+            bundle.gameFlow.uiAssets.transitions[0] ??
+            bundle.gameFlow.uiAssets.ending[0]
+          }
+          canContinue={
+            bundle.gameFlow.resume.wasResumed ||
+            bundle.gameFlow.resume.introSeen ||
+            bundle.gameFlow.resume.pendingTransitionStage !== null
+          }
+          lost={gameLost}
+          onNew={() => void handleStartNew()}
+          onContinue={() => {
+            setShowGameStartMenu(false);
+            setActiveStory(getInitialStory(bundle));
+          }}
+          onExit={() => navigate('/cases')}
+        />
+      )}
+
       {taskModalOpen && bundle.gameFlow?.task && (
         <MissionAnswerModal
           task={bundle.gameFlow.task}
           evidenceItems={evidenceItems}
           onSubmit={handleTaskSubmit}
           onRequestHint={handleRequestHint}
+          score={bundle.gameFlow.score}
+          onCorrectComplete={() => {
+            const pending = pendingCorrectRef.current;
+            pendingCorrectRef.current = null;
+            setTaskModalOpen(false);
+            if (pending?.done) {
+              setActiveStory({ kind: 'ending' });
+            } else if (pending?.stageCleared !== undefined) {
+              setActiveStory({ kind: 'transition', stage: pending.stageCleared + 1 });
+            }
+          }}
           onClose={() => setTaskModalOpen(false)}
         />
       )}

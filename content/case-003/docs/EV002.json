@@ -1,0 +1,55 @@
+{
+  "id": "EV002",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": ["CƠ QUAN ĐIỀU TRA KHU VỰC AN HÒA", "(HƯ CẤU)"],
+    "no": "AH-LK-2311-02",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "(Lần 1)",
+    "start": "10 giờ 00, ngày 23/11/2026",
+    "end": "10 giờ 38 cùng ngày",
+    "place": "Phòng làm việc 2, Nhà điều hành Hòa Mộc",
+    "officer": "Điều tra viên Nguyễn Diệu An",
+    "person": {
+      "code": "NV03",
+      "name": "Nguyễn Bảo Lệ",
+      "born": "1990",
+      "job": "Phụ trách thương lượng, đại diện bên mua",
+      "address": "Căn 08, Khu lưu trú Đồi Gió, xã Hồng Ngạn, tỉnh An Hòa (địa chỉ hư cấu)",
+      "role": "Người có liên quan; đại diện Công ty Đầu tư Thiên Khải"
+    },
+    "opening": "Người khai xác nhận hiểu mục đích buổi làm việc, tự nguyện trình bày và sẽ phân biệt điều mình trực tiếp biết với điều nghe từ người khác.",
+    "pages": [
+      [
+        {
+          "q": "Bà đến Hòa Mộc ngày 22/11 để làm gì?",
+          "a": "Tôi đến lúc 17 giờ 48 để rà bản dự thảo và chuẩn bị buổi ký sáng hôm sau. Tôi nhận thẻ khách V-09 và ở phòng họp."
+        },
+        {
+          "q": "Bà ở đâu từ 21 giờ 58 đến 22 giờ 26?",
+          "a": "Tôi gọi cho nhóm thẩm định từ phòng họp kính. Cuộc gọi kết thúc lúc 22 giờ 26. Tôi rời tòa nhà sau đó."
+        },
+        {
+          "q": "Bà và Khang có trao đổi phụ lục riêng không?",
+          "a": "Chúng tôi trao đổi nhiều phiên bản điều khoản. Tôi không nhớ có phụ lục nào ngoài bộ chính thức."
+        }
+      ],
+      [
+        {
+          "q": "Bà có tranh luận với Tâm không?",
+          "a": "Anh ấy yêu cầu làm rõ khoản Mộc Tín. Tôi bảo dữ liệu cần đối chiếu, không tranh cãi."
+        },
+        {
+          "q": "Bà có vào kho hồ sơ không?",
+          "a": "Không. Thẻ khách của tôi chỉ mở sảnh và phòng họp."
+        },
+        {
+          "q": "Vì sao bà quay lại sáng 23/11?",
+          "a": "Tôi mang bản bổ sung đã rà soát đến để chuẩn bị buổi ký. Chưa có hợp đồng chuyển nhượng hoàn tất. D03 đang khóa nên tôi gọi số hỗ trợ nội bộ ở sảnh; nhân viên trực mở cửa bằng cơ chế khẩn cấp, lúc đó tôi mới nhìn thấy Tâm bên trong."
+        }
+      ]
+    ],
+    "closing": "Người khai đọc lại, công nhận đúng với lời khai của mình và ký Nguyễn Bảo Lệ; người ghi ký Nguyễn Diệu An. Không có sửa chữa hoặc ký thay.",
+    "initials": "L"
+  }
+}

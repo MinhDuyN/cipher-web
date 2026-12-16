@@ -277,6 +277,7 @@ export function EvidenceBoard({
     }
 
     onSelectEvidence(id);
+    onOpenViewer(id);
   };
 
   const handleBoardContextMenu = (e: ReactMouseEvent<HTMLDivElement>) => {
@@ -423,7 +424,6 @@ export function EvidenceBoard({
               showPinRotation={settings.showPinRotation}
               onPointerDownDrag={handleCardPointerDown}
               onCardClick={handleCardClick}
-              onOpenViewer={onOpenViewer}
             />
           );
         })}

@@ -45,7 +45,6 @@ describe('BoardEvidenceCard character portrait', () => {
         showPinRotation: false,
         onPointerDownDrag: () => undefined,
         onCardClick: () => undefined,
-        onOpenViewer: () => undefined,
       }),
     );
 

@@ -115,6 +115,9 @@ const hydrateEvidence = (e, c, sessionId) => {
 };
 const assetsLabel = (index, count) => count > 1 ? ` · ảnh ${index + 1}` : '';
 const caseUiAssets = c => ({
+  cover: getCaseAssetsForCode(content, c.id, 'cover').map((asset, index) =>
+    publicAssetRef(asset, 'ui', `${c.title} · ảnh bìa ${index + 1}`),
+  ),
   intro: getCaseAssetsForCode(content, c.id, 'intro').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · mở đầu ${index + 1}`),
   ),

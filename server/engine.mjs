@@ -3,21 +3,26 @@ export class GameError extends Error {}
 const must = (ok, msg) => { if (!ok) throw new GameError(msg); };
 
 export const newState = (c) => ({ stage: 0, task: 0, statement: 0, score: c.startScore ?? 1000,
-  revealed: [], viewed: [], hints: {}, board: {}, passwords: {}, submissions: {}, done: false });
+  revealed: [], viewed: [], hints: {}, board: {}, passwords: {}, submissions: {}, done: false, lost: false });
 
 const task = (c, s) => c.stages[s.stage].tasks[s.task];
 const key = (c, s) => `${task(c, s).id}:${s.statement}`;
 const available = (c, s) => c.evidence.filter(e => e.stage <= s.stage);
 const people = (c, s) => c.people.filter(p => p.stage <= s.stage);
+const deduct = (s, amount) => {
+  s.score = Math.max(0, s.score - amount);
+  if (s.score === 0) s.lost = true;
+};
 
 export function view(c, s) {
   const t = s.done ? null : task(c, s);
+  if (s.lost) s.done = false;
   const st = t?.type === 'confront' ? t.statements[s.statement] : null;
   const hints = t ? (st ?? t).hints ?? [] : [];
   const used = t ? s.hints[key(c, s)] ?? 0 : 0;
   return {
     case: { id: c.id, code: c.code, title: c.title, stageCount: c.stages.length, intro: c.intro },
-    stage: s.stage, score: s.score, done: s.done, board: s.board,
+    stage: s.stage, score: s.score, done: s.done, lost: s.lost ?? false, board: s.board,
     people: people(c, s),
     folders: c.folders.map(f => {
       const all = available(c, s).filter(e => e.folder === f.id);
@@ -61,15 +66,18 @@ export const actions = {
   },
   hint(c, s) {
     must(!s.done, 'Vụ án đã kết thúc');
+    must(!s.lost, 'Điều tra đã kết thúc do hết điểm');
     const t = task(c, s);
     const list = (t.type === 'confront' ? t.statements[s.statement] : t).hints ?? [];
     const k = key(c, s), used = s.hints[k] ?? 0;
     must(used < list.length, 'Hết gợi ý');
     s.hints[k] = used + 1;
-    s.score = Math.max(0, s.score - (c.penalty?.hint ?? 100));
+    deduct(s, c.penalty?.hint ?? 100);
+    return s.lost ? { lost: true } : {};
   },
   answer(c, s, { taskId, statement, choice, evidenceId }) {
     must(!s.done, 'Vụ án đã kết thúc');
+    must(!s.lost, 'Điều tra đã kết thúc do hết điểm');
     const t = task(c, s);
     // chặn bấm đúp / tab cũ trả lời nhầm câu
     must(t.id === taskId && (t.type !== 'confront' || statement === s.statement + 1), 'Câu hỏi đã thay đổi, hãy tải lại');
@@ -83,9 +91,10 @@ export const actions = {
       correct = t.answer === choice;
     }
     if (!correct) {
-      s.score = Math.max(0, s.score - (t.type === 'confront' ? c.penalty?.wrongEvidence ?? 50 : c.penalty?.wrong ?? 250));
-      return { correct };
+      deduct(s, t.type === 'confront' ? c.penalty?.wrongEvidence ?? 50 : c.penalty?.wrong ?? 250);
+      return s.lost ? { correct, lost: true } : { correct };
     }
+    s.score += 200;
     if (t.type === 'confront' && ++s.statement < t.statements.length) return { correct };
     s.statement = 0;
     if (++s.task < c.stages[s.stage].tasks.length) return { correct };
@@ -96,6 +105,7 @@ export const actions = {
   },
   submit(c, s, { taskId, choice, evidenceIds }) {
     must(!s.done, 'Vụ án đã kết thúc');
+    must(!s.lost, 'Điều tra đã kết thúc do hết điểm');
     const t = task(c, s);
     must(t.id === taskId && t.submitEvidence, 'Câu hỏi này không yêu cầu nộp chứng cứ');
     if (t.answer !== undefined) must(typeof choice === 'string', 'Thiếu đáp án');
@@ -106,8 +116,12 @@ export const actions = {
     const evidenceCorrect = (t.submitEvidence.ids ?? []).every(id => evidenceIds.includes(id)) &&
       evidenceIds.length === (t.submitEvidence.ids ?? []).length;
     const correct = choiceCorrect && evidenceCorrect;
-    if (!correct) { s.score = Math.max(0, s.score - (c.penalty?.wrongEvidence ?? 50)); return { correct }; }
+    if (!correct) {
+      deduct(s, c.penalty?.wrongEvidence ?? 50);
+      return s.lost ? { correct, lost: true } : { correct };
+    }
     s.submissions[t.id] = evidenceIds;
+    s.score += 200;
     s.statement = 0;
     if (++s.task < c.stages[s.stage].tasks.length) return { correct, submitted: true };
     s.task = 0;

@@ -14,7 +14,6 @@ export function CaseCataloguePreviewSection({ cases }: CaseCataloguePreviewSecti
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeader
-            index="02"
             eyebrow="Danh mục vụ án"
             title="Danh sách hồ sơ vụ án"
             description="Lộ trình 5–10 vụ án độc lập vận hành trên cùng một nền tảng điều tra. Các vụ án tiếp theo sẽ mở khóa dần sau khi hoàn tất thẩm định."

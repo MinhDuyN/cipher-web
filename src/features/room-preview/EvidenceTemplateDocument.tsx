@@ -37,27 +37,33 @@ function Paper({
   );
 }
 
-function SignatureMark() {
+function SignatureMark({ name }: { name: string }) {
+  const words = String(name).trim().split(/\s+/).filter(Boolean);
+  const shortName = words.length <= 2 ? words.join(' ') : words.slice(-2).join(' ');
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 180 52"
-      className="mx-auto mt-2 h-10 w-36 text-[#173b87]"
+      className="mx-auto mt-1 h-10 w-36 text-[#173b87]"
       fill="none"
     >
-      <path
-        d="M8 37c7-2 8-20 13-21 7-1-2 24 4 25 4 1 11-18 15-17 4 1-2 15 2 17 4 2 14-20 20-19 6 1-2 17 4 18 7 1 15-14 21-14 5 0 0 10 5 12 7 2 16-8 22-8 5 0 7 4 12 5 9 2 18-3 27-6"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
       <path
         d="M71 45c25-5 47-5 80-4"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
+      <text
+        x="90"
+        y="35"
+        textAnchor="middle"
+        fill="currentColor"
+        fontFamily='"Segoe Script","Brush Script MT",cursive'
+        fontSize="18"
+        fontStyle="italic"
+      >
+        {shortName}
+      </text>
     </svg>
   );
 }
@@ -93,7 +99,7 @@ function Signatures({ names }: { names: string[] }) {
           ) : (
             <>
               <p className="text-xs italic leading-5">{name}</p>
-              <SignatureMark />
+              <SignatureMark name={name} />
             </>
           )}
         </div>
@@ -398,33 +404,59 @@ function Testimony({ data }: { data: any }) {
     <div className="space-y-5">
       {pages.map((questions, index) => (
         <Paper key={index} pageNumber={index + 1} pageCount={pages.length}>
-          <div className="grid grid-cols-2 gap-4 border-b border-[#9da1a5] pb-3 text-center text-xs font-semibold leading-5">
-            <div className="whitespace-pre-line">{record.agency?.join('\n')}</div>
-            <div>
-              <p>{record.no}</p>
-              <p>{record.start}</p>
+          {index === 0 && (
+            <>
+              <div className="grid grid-cols-2 gap-4 border-b border-[#9da1a5] pb-3 text-center text-xs font-semibold leading-5">
+                <div className="whitespace-pre-line">{record.agency?.join('\n')}</div>
+                <div>
+                  <p>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+                  <p className="mt-1 underline underline-offset-2">Độc lập - Tự do - Hạnh phúc</p>
+                </div>
+              </div>
+              <header className="space-y-1 py-7 text-center">
+                <h2 className="font-serif text-xl font-bold uppercase">{record.title}</h2>
+                <p className="text-xs italic">{record.sub}</p>
+              </header>
+              <p className="mb-3 text-[13px] leading-6">
+                Bắt đầu lúc {record.start}, tại {record.place}. Người ghi lời khai: {record.officer}.
+              </p>
+              <table className="w-full border-collapse text-[13px]">
+                <tbody>
+                  {[
+                    ['Người khai', record.person?.name],
+                    ['Năm sinh', record.person?.born],
+                    ['Nghề nghiệp', record.person?.job],
+                    ['Nơi ở', record.person?.address],
+                    ['Tư cách', record.person?.role],
+                  ].map(([label, value]) => (
+                    <tr key={label}>
+                      <td className="w-[28%] border border-[#687078] px-2.5 py-2 font-bold">{label}</td>
+                      <td className="border border-[#687078] px-2.5 py-2">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-4 text-[13px] leading-[1.7]">{record.opening}</p>
+            </>
+          )}
+
+          {index > 0 && (
+            <div className="mb-5 border-b border-[#9da1a5] pb-3 text-[11px] text-[#555]">
+              {record.no} · {record.title} · Trang {index + 1}/{pages.length}
             </div>
-          </div>
-          <header className="space-y-1 py-5 text-center">
-            <h2 className="font-serif text-xl font-bold uppercase">{record.title}</h2>
-            <p className="text-xs italic">{record.sub}</p>
-          </header>
-          <div className="space-y-2 border-y border-[#c4c0b8] py-3 text-[13px] leading-5">
-            <p><b>Địa điểm:</b> {record.place}</p>
-            <p><b>Người lập:</b> {record.officer}</p>
-            <p>
-              <b>Người khai:</b> {record.person?.name} · sinh năm {record.person?.born} ·{' '}
-              {record.person?.job}
-            </p>
-            <p><b>Tư cách:</b> {record.person?.role}</p>
-            <p>{record.opening}</p>
-          </div>
-          <div className="space-y-4 py-4">
+          )}
+
+          <div className="space-y-3 py-5">
             {questions.map((entry, questionIndex) => (
-              <section key={questionIndex} className="space-y-1.5 text-[13px] leading-[1.7]">
-                <p><b>Hỏi:</b> {entry.q}</p>
-                <p className="whitespace-pre-line"><b>Đáp:</b> {entry.a}</p>
-              </section>
+              <div key={questionIndex} className="grid grid-cols-[3.6em_1fr] gap-2 text-[13px] leading-[1.7]">
+                <small className="pt-1 font-mono text-[10px] text-[#777]">
+                  {record.person?.code}.{questionIndex + 1 + index * questions.length}
+                </small>
+                <div>
+                  <p><b>Hỏi:</b> {entry.q}</p>
+                  <p className="whitespace-pre-line"><b>Đáp:</b> {entry.a}</p>
+                </div>
+              </div>
             ))}
           </div>
           {index === pages.length - 1 && (
@@ -434,13 +466,13 @@ function Testimony({ data }: { data: any }) {
                 <div>
                   <p className="font-bold">NGƯỜI KHAI</p>
                   <p className="italic">Đã ký</p>
-                  <SignatureMark />
-                  <p>{record.initials}</p>
+                  <SignatureMark name={record.person?.name ?? record.initials} />
+                  <p>{record.person?.name ?? record.initials}</p>
                 </div>
                 <div>
                   <p className="font-bold">ĐIỀU TRA VIÊN</p>
                   <p className="italic">Đã ký</p>
-                  <SignatureMark />
+                  <SignatureMark name={record.officer} />
                   <p>{record.officer}</p>
                 </div>
               </div>

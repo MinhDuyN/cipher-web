@@ -67,8 +67,10 @@ export interface SessionGameFlow {
   readonly stageTitle: string;
   readonly score: number;
   readonly done: boolean;
+  readonly lost: boolean;
   readonly intro: readonly { speaker: string; text: string }[];
   readonly uiAssets: {
+    readonly cover?: readonly PublicPlayerAssetRef[];
     readonly intro: readonly PublicPlayerAssetRef[];
     readonly transitions: readonly PublicPlayerAssetRef[];
     readonly ending: readonly PublicPlayerAssetRef[];
@@ -76,7 +78,7 @@ export interface SessionGameFlow {
   readonly recaps: readonly { title: string; outro: string; explain: string }[];
   readonly ending: readonly { title: string; text: string }[] | null;
   readonly task: PlayerTaskView | null;
-  readonly result?: { correct: boolean; stageCleared?: number; submitted?: boolean };
+  readonly result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean };
   readonly resume: SessionResumeState;
 }
 
@@ -890,6 +892,7 @@ export function mapServerViewToPlayerSessionBundle(
       stageTitle: v.stageTitle,
       score: v.score,
       done: v.done,
+      lost: v.lost ?? false,
       intro: v.case.intro,
       uiAssets: v.case.uiAssets,
       recaps: v.recaps,

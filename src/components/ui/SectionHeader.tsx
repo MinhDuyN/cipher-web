@@ -1,5 +1,5 @@
 interface SectionHeaderProps {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: string;
   description?: string;
@@ -14,8 +14,12 @@ export function SectionHeader({
   return (
     <div className="max-w-2xl">
       <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-brass uppercase">
-        <span>{index}</span>
-        <span className="h-px w-6 bg-brass/40" aria-hidden="true" />
+        {index && (
+          <>
+            <span>{index}</span>
+            <span className="h-px w-6 bg-brass/40" aria-hidden="true" />
+          </>
+        )}
         <span>{eyebrow}</span>
       </div>
       <h2 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-ink-primary sm:text-3xl">

@@ -1,0 +1,89 @@
+{
+  "id": "EV012",
+  "parts": [
+    {
+      "label": "Phần A · Nhật ký kiểm soát thẻ HM-ACCESS",
+      "mau": "mau-nhat-ky-he-thong",
+      "data": {
+        "foot": "Xuất lúc 10:10 ngày 23/11/2026 bởi Nguyễn Diệu An · bản chỉ đọc",
+        "app": "HM-ACCESS · Nhật ký kiểm soát ra vào (hư cấu)",
+        "device": "Bộ ghi thẻ · cửa kho D03 và cảm biến D02",
+        "range": "22/11/2026 21:00 – 23/11/2026 06:31",
+        "cards": [
+          ["Số bản ghi", "7"],
+          ["Đồng hồ", "Lệch 0 phút"],
+          ["Thẻ trong phạm vi", "5"],
+          ["Bộ ghi", "HM-ACCESS"]
+        ],
+        "filter": ["Tất cả sự kiện", "Tất cả thẻ", "Bản xuất chỉ đọc"],
+        "rows": [
+          ["22/11 21:16", "Mở D03", "Thẻ HS-06 · mã thẻ", "Thành công", "ok", "Thẻ có quyền kho"],
+          ["22/11 21:28", "Đóng D03", "Thẻ HS-06 · mã thẻ", "Thành công", "ok", "Cửa khóa lại"],
+          ["22/11 21:53", "Mở D03", "Thẻ TC-03 · mã thẻ", "Từ chối", "no", "Thẻ không có quyền kho"],
+          ["22/11 21:54", "Kiểm tra cảm biến D02", "Bộ ghi HM-ACCESS", "Bình thường", "in", "Không có tín hiệu mở cửa"],
+          ["22/11 22:02", "Mở D03", "Thẻ KH-01 · mã thẻ", "Thành công", "ok", "Quyền quản trị; cửa đóng sau 18 giây"],
+          ["22/11 22:16", "Mở D03", "Thẻ KH-01 · mã thẻ", "Thành công", "ok", "Lượt rời kho; cửa tự khóa sau 18 giây"],
+          ["23/11 06:24", "Mở D03", "Cơ chế khẩn cấp · nhân viên trực", "Thành công", "wn", "Mở theo cuộc gọi hỗ trợ; Lệ đứng ngoài"]
+        ]
+      }
+    },
+    {
+      "label": "Phần B · Camera C01/C02",
+      "mau": "mau-camera-giam-sat",
+      "data": {
+        "cam": {
+          "app": "Hệ thống giám sát Nhà điều hành Hòa Mộc (hư cấu)",
+          "blocks": [
+            {
+              "t": "frame",
+              "src": "images/case-003_EV012_01.png",
+              "cam": "C01 · Cửa P-H và phòng họp kính",
+              "time": "22/11/2026 21:58",
+              "corner": "Khung trích xuất 1"
+            },
+            {
+              "t": "frame",
+              "src": "images/case-003_EV012_02.png",
+              "cam": "C02 · Hành lang và cửa kho D03",
+              "time": "22/11/2026 22:02",
+              "corner": "Khung trích xuất 2"
+            },
+            {
+              "t": "frame",
+              "src": "images/case-003_EV012_03.png",
+              "cam": "C02 · Phòng tài chính qua cửa P-T",
+              "time": "22/11/2026 22:10",
+              "corner": "Khung trích xuất 3"
+            },
+            {
+              "t": "frame",
+              "src": "images/case-003_EV012_04.png",
+              "cam": "C02 · Hành lang và cửa kho D03",
+              "time": "22/11/2026 22:16",
+              "corner": "Khung trích xuất 4"
+            },
+            {
+              "t": "log",
+              "title": "Nhật ký sự kiện · C01/C02 · 22–23/11/2026",
+              "rows": [
+                ["20:46", "Người rời", "p", "C01 · Một người mặc áo khoác giống mô tả của Khang rời D01; không nhận dạng được mặt"],
+                ["21:53", "Người xuất hiện", "p", "C02 · Một người đứng trước D03 rồi quay về hướng phòng tài chính; mặt không rõ"],
+                ["21:58", "Người xuất hiện", "p", "C01 · Lệ vào phòng họp kính và đặt laptop lên P05"],
+                ["22:02", "Người xuất hiện", "p", "C02 · Một người mặc áo khoác tối đi qua hành lang và vào D03; mặt khuất"],
+                ["22:08", "Phát hiện người", "p", "C01 · Lệ vẫn ở bàn trong phòng họp; cửa P-H mở"],
+                ["22:10", "Phát hiện người", "p", "C02 · Nhi tại P06 qua cửa P-T đang mở"],
+                ["22:15", "Trạng thái cửa", "m", "C02 · D03 đóng; không thấy người thứ hai tiếp cận cửa"],
+                ["22:16", "Người rời", "p", "C02 · Một người ra khỏi D03, quay về hướng sảnh; không nhận dạng được mặt. Trong nền, Nhi vẫn ở P06 qua cửa P-T"],
+                ["22:19", "Phát hiện người", "p", "C01 · Lệ vẫn ở bàn; không ghi nhận rời phòng qua lối duy nhất ra hành lang"],
+                ["22:29", "Người rời", "p", "C01 · Lệ rời phòng họp và đi ra D01"],
+                ["23/11 06:18", "Người xuất hiện", "p", "C02 · Lệ đến D03, thấy cửa đóng và dùng điện thoại gọi hỗ trợ"],
+                ["23/11 06:24", "Mở cửa", "p", "C02 · Nhân viên trực mở D03 theo quy trình khẩn cấp; Lệ đứng ngoài hành lang"]
+              ],
+              "note": "Không có âm thanh. Giờ camera đã đối chiếu với giờ chuẩn, sai lệch 0 phút. Khung hình không đủ nhận dạng khuôn mặt. C01/C02 không ghi hình trong kho; thời gian ghi liên tục ở các đoạn liên quan, không có GAP được ghi nhận."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -41,12 +41,11 @@ export function CataloguePage() {
   return (
     <div className="bg-obsidian py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 border-b border-hairline pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-7 border-b border-hairline pb-9 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
-            index="LƯU TRỮ"
             eyebrow="Danh mục vụ án"
-            title="Danh mục hồ sơ vụ án Cipher"
-            description="Khám phá các vụ án hiện có và lộ trình hồ sơ sắp phát hành. Mỗi vụ án vận hành độc lập trên cùng một nền tảng điều tra."
+            title="Chọn một vụ án để điều tra"
+            description="Mỗi hồ sơ có một câu chuyện, một lộ trình chứng cứ và một lời giải chỉ có thể chạm tới bằng suy luận."
           />
           <CaseFilterBar
             activeFilter={filter}

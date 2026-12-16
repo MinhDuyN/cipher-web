@@ -25,7 +25,7 @@ ins{text-decoration:none;font-style:italic;color:#22398f}
 .ini{display:inline-block;margin-left:4px;font:italic 12px cursive;color:#22398f;border-bottom:1px solid #22398f;transform:rotate(-8deg)}
 .sign{display:flex;justify-content:space-between;gap:10px;text-align:center;font-weight:700;margin-top:2em}
 .sign span{display:block;font-weight:400;font-style:italic}
-.sign b{display:block;font:italic 1.5em cursive;color:#22398f;margin:.5em 0}
+.sign b{display:block;font:italic 1.35em "Segoe Script","Brush Script MT",cursive;color:#22398f;margin:.5em 0;white-space:nowrap}
 footer{position:absolute;left:24px;right:24px;bottom:16px;display:flex;justify-content:space-between;font-size:.85em}
 </style>
 </head>
@@ -58,7 +58,7 @@ const head=`<div class="top"><div>${rec.agency.map(e).join("<br>")}<br><span sty
 <table>${[["Người khai",p.name],["Năm sinh",p.born],["Nghề nghiệp",p.job],["Nơi ở",p.address],["Tư cách",p.role]].map(([k,v])=>`<tr><td style="width:28%"><b>${k}</b></td><td>${e(v)}</td></tr>`).join("")}</table>
 <p>${e(rec.opening)}</p>`;
 const foot=`<p>${e(rec.closing)} Kết thúc lúc ${e(rec.end)}.</p>
-<div class="sign"><div>NGƯỜI KHAI<span>(ký, ghi rõ họ tên)</span><b>${e(rec.initials)}</b>${e(p.name)}</div><div>NGƯỜI GHI LỜI KHAI<span>(ký, ghi rõ họ tên)</span><b>ĐTV</b>${e(rec.officer)}</div></div>`;
+<div class="sign"><div>NGƯỜI KHAI<span>(ký, ghi rõ họ tên)</span><b>${e(p.name)}</b>${e(p.name)}</div><div>NGƯỜI GHI LỜI KHAI<span>(ký, ghi rõ họ tên)</span><b>${e(rec.officer)}</b>${e(rec.officer)}</div></div>`;
 let n=0;
 document.getElementById("doc").innerHTML=rec.pages.map((list,i)=>`<article class="sheet">${i?"":head}${list.map(x=>{const id=`${p.code}.${++n}`;return `<div class="qa" id="${e(id)}"><small>${e(id)}</small><div><p><b>Hỏi:</b> ${e(x.q)}</p><p><b>Đáp:</b> ${fix(x.a)}</p></div></div>`}).join("")}${i===total-1?foot:""}<footer><span>Ký nháy: <span class="ini">${e(rec.initials)}</span></span><span>Trang ${i+1}/${total}</span></footer></article>`).join("");
 addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});

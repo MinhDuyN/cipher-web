@@ -5,20 +5,20 @@
   --font-serif: "Lora", ui-serif, Georgia, Cambria, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-obsidian: #0B0D10;
-  --color-charcoal: #12151B;
-  --color-slate-panel: #181C24;
-  --color-slate-hover: #1E232D;
-  --color-hairline: #272D38;
-  --color-hairline-strong: #363E4D;
+  --color-obsidian: #0D0E10;
+  --color-charcoal: #17181C;
+  --color-slate-panel: #202228;
+  --color-slate-hover: #292B32;
+  --color-hairline: #34363D;
+  --color-hairline-strong: #484A53;
 
-  --color-ink-primary: #F0ECE4;
-  --color-ink-secondary: #B8BEC8;
-  --color-ink-muted: #868D9C;
+  --color-ink-primary: #F4F0E6;
+  --color-ink-secondary: #C1BAAE;
+  --color-ink-muted: #918D84;
 
-  --color-brass: #C69C6D;
-  --color-brass-soft: #D6B48B;
-  --color-brass-muted: #8C6E4B;
+  --color-brass: #C9A36A;
+  --color-brass-soft: #DFC397;
+  --color-brass-muted: #92774B;
 
   --color-status-open: #6FA68A;
   --color-status-pending: #8E95A5;
@@ -62,4 +62,24 @@
     rgba(198, 156, 109, 0.04),
     transparent 62%
   );
+}
+
+@keyframes wrong-answer-flash {
+  0% { opacity: 0; background: rgba(127, 29, 29, 0); }
+  18% { opacity: 1; background: rgba(127, 29, 29, 0.52); }
+  100% { opacity: 0; background: rgba(127, 29, 29, 0); }
+}
+
+@keyframes correct-answer-flash {
+  0% { opacity: 0; background: rgba(42, 99, 125, 0); }
+  18% { opacity: 1; background: rgba(72, 153, 194, 0.48); }
+  100% { opacity: 0; background: rgba(42, 99, 125, 0); }
+}
+
+.answer-wrong-flash {
+  animation: wrong-answer-flash 1.35s ease-out both;
+}
+
+.answer-correct-flash {
+  animation: correct-answer-flash 1.45s ease-out both;
 }

@@ -9,6 +9,8 @@ interface MissionAnswerModalProps {
   onClose: () => void;
   onSubmit: (choice: string, evidenceIds: readonly string[]) => Promise<boolean>;
   onRequestHint: () => Promise<void>;
+  score: number;
+  onCorrectComplete: () => void;
 }
 
 export function MissionAnswerModal({
@@ -17,6 +19,8 @@ export function MissionAnswerModal({
   onClose,
   onSubmit,
   onRequestHint,
+  score,
+  onCorrectComplete,
 }: MissionAnswerModalProps) {
   const [choice, setChoice] = useState('');
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
@@ -24,6 +28,7 @@ export function MissionAnswerModal({
   const [isRequestingHint, setIsRequestingHint] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [answerTone, setAnswerTone] = useState<'wrong' | 'correct' | null>(null);
   const availableEvidence = evidenceItems.filter((item) => item.status !== 'LOCKED');
   const canSubmit =
     Boolean(choice) &&
@@ -47,8 +52,18 @@ export function MissionAnswerModal({
     setFeedback(null);
     try {
       const correct = await onSubmit(choice, evidenceIds);
-      if (correct) onClose();
-      else setFeedback('Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.');
+      if (correct) {
+        setAnswerTone('correct');
+        setFeedback(null);
+        window.setTimeout(() => {
+          onCorrectComplete();
+          onClose();
+        }, 4000);
+      } else {
+        setAnswerTone('wrong');
+        setFeedback('Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.');
+        window.setTimeout(() => setAnswerTone(null), 3500);
+      }
     } catch (submitError) {
       setError(
         submitError instanceof Error
@@ -85,6 +100,40 @@ export function MissionAnswerModal({
       aria-label="Trả lời nhiệm vụ điều tra"
       onClick={isSubmitting ? undefined : onClose}
     >
+      {answerTone && (
+        <div
+          className={[
+            'pointer-events-none fixed inset-0 z-[80] flex items-start justify-center pt-16',
+            answerTone === 'wrong' ? 'answer-wrong-flash' : 'answer-correct-flash',
+          ].join(' ')}
+          aria-live="assertive"
+        >
+          <div
+            className={[
+              'mx-4 flex max-w-md items-center gap-3 rounded-lg border px-5 py-4 shadow-2xl backdrop-blur-md',
+              answerTone === 'wrong'
+                ? 'border-[#F58A8A]/70 bg-[#491818]/95 text-[#FFE2E2]'
+                : 'border-[#75C9F0]/70 bg-[#12384A]/95 text-[#E1F5FF]',
+            ].join(' ')}
+          >
+            {answerTone === 'wrong' ? (
+              <X className="h-5 w-5 shrink-0" />
+            ) : (
+              <CheckCircle2 className="h-5 w-5 shrink-0" />
+            )}
+            <div>
+              <p className="font-serif text-base font-semibold">
+                {answerTone === 'wrong' ? 'Câu trả lời chưa khớp' : 'Lập luận đã được xác nhận'}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed opacity-80">
+                {answerTone === 'wrong'
+                  ? 'Một điểm dữ kiện vẫn chưa khớp. Hãy mở lại hồ sơ và đối chiếu.'
+                  : 'Chứng cứ đang được mở khóa cho chặng điều tra tiếp theo.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
       <section
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-hairline-strong bg-charcoal shadow-2xl"
         onClick={(event) => event.stopPropagation()}
@@ -97,6 +146,9 @@ export function MissionAnswerModal({
             <h2 className="mt-1 font-serif text-lg font-semibold text-ink-primary">
               {task.question}
             </h2>
+            <p className="mt-1.5 font-mono text-[11px] text-ink-muted">
+              Điểm điều tra: <span className="font-semibold text-brass-soft">{score.toLocaleString('vi-VN')}</span>
+            </p>
           </div>
           <button
             type="button"
@@ -178,12 +230,12 @@ export function MissionAnswerModal({
             </section>
           )}
 
-          {task.hints.length > 0 && (
+          {(task.hints.length > 0 || task.hintsLeft > 0) && (
             <section className="rounded border border-hairline bg-obsidian/70 p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="flex items-center gap-2 font-mono text-xs font-semibold text-brass-soft">
                   <Lightbulb className="h-4 w-4" />
-                  Gợi ý đã mở
+                  Gợi ý điều tra
                 </h3>
                 <button
                   type="button"
@@ -195,6 +247,11 @@ export function MissionAnswerModal({
                   {isRequestingHint ? 'Đang tải…' : `Mở gợi ý (${task.hintsLeft})`}
                 </button>
               </div>
+              {task.hintsLeft > 0 && (
+                <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
+                  Mỗi gợi ý trừ điểm điều tra theo quy tắc của vụ án. Chỉ mở khi cần kiểm tra hướng suy luận.
+                </p>
+              )}
               {task.hints.length > 0 && (
                 <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink-secondary">
                   {task.hints.map((hint, index) => <li key={index}>{hint}</li>)}

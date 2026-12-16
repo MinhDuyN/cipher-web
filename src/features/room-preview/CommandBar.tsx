@@ -6,6 +6,7 @@ import {
   Send,
   Settings,
   Target,
+  Trophy,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SettingsPopover } from '@/features/room-preview/SettingsPopover';
@@ -29,6 +30,7 @@ interface CommandBarProps {
   onOpenSubmit: () => void;
   onOpenExit: () => void;
   taskAvailable: boolean;
+  score: number;
 }
 
 export function CommandBar({
@@ -48,6 +50,7 @@ export function CommandBar({
   onOpenSubmit,
   onOpenExit,
   taskAvailable,
+  score,
 }: CommandBarProps) {
   const progressPercent = Math.round(
     (completedMissionsCount / Math.max(totalMissionsCount, 1)) * 100,
@@ -119,6 +122,14 @@ export function CommandBar({
 
         {/* Right: Panel Toggles, Submit CTA, Settings, Exit */}
         <div className="order-2 flex items-center gap-1.5 sm:gap-2 xl:order-3">
+          <div
+            className="hidden items-center gap-1.5 rounded border border-hairline-strong bg-charcoal px-2.5 py-1.5 font-mono text-xs font-semibold text-brass-soft md:inline-flex"
+            title="Điểm điều tra hiện tại"
+          >
+            <Trophy className="h-3.5 w-3.5" />
+            {score.toLocaleString('vi-VN')} điểm
+          </div>
+
           <button
             type="button"
             onClick={() => onTogglePanel('mission')}

@@ -53,18 +53,18 @@ export function DocumentViewerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#05070A]/85 p-2 backdrop-blur-md sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label={`Trình xem tài liệu — ${item.code}`}
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-hairline-strong bg-charcoal shadow-2xl"
+        className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#536174] bg-[#11151C] shadow-[0_28px_90px_rgba(0,0,0,0.72)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Viewer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-obsidian/90 px-4 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#313A47] bg-[#0A0D12]/95 px-4 py-3 sm:px-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-xs font-semibold tracking-[0.18em] text-brass uppercase">
@@ -155,13 +155,13 @@ export function DocumentViewerModal({
         </div>
 
         {/* Zoomable Document Reading Surface */}
-        <div className="flex-1 overflow-auto bg-[#0D1015] p-5 sm:p-8">
+        <div className="flex-1 overflow-auto bg-[#0B0F15] p-3 sm:p-6">
           <div
             style={{
               transform: `scale(${docZoom})`,
               transformOrigin: 'top center',
             }}
-            className="mx-auto max-w-2xl space-y-6 transition-transform"
+            className="mx-auto max-w-3xl space-y-5 transition-transform"
           >
             {!item.templateData && item.category !== 'character' && <>
             {/* Documentary Visual Plate */}
@@ -215,33 +215,68 @@ export function DocumentViewerModal({
             {item.templateData ? (
               <EvidenceTemplateDocument item={item} assetUrl={primaryAssetUrl} />
             ) : (
-              <div className="rounded border border-hairline bg-charcoal p-6 sm:p-7">
-                <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-brass uppercase">
-                  Nội dung tài liệu
-                </p>
-                {item.category === 'character' && (
-                  <AssetImage
-                    src={primaryAssetUrl}
-                    alt={primaryAsset?.altText ?? item.title}
-                    className="mx-auto mt-5 max-h-[28rem] max-w-full rounded border border-hairline-strong object-contain"
-                    fallback={null}
-                  />
-                )}
-                <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                  {paragraphs.map((line, index) => (
-                    <p
-                      key={index}
-                      className={
-                        index === 0
-                          ? 'rounded border border-brass/25 bg-obsidian/80 px-3 py-2 font-mono text-xs text-brass-soft'
-                          : ''
+              item.category === 'character' ? (
+                <div className="grid overflow-hidden rounded-xl border border-[#465363] bg-[#111820] md:grid-cols-[42%_58%]">
+                  <div className="relative min-h-[360px] border-b border-[#465363] bg-[#090C12] md:min-h-[520px] md:border-r md:border-b-0">
+                    <AssetImage
+                      src={primaryAssetUrl}
+                      alt={primaryAsset?.altText ?? item.title}
+                      className="absolute inset-0 h-full w-full object-contain"
+                      fallback={
+                        <div className="flex h-full items-center justify-center font-serif text-ink-muted">
+                          Chân dung chưa khả dụng
+                        </div>
                       }
-                    >
-                      {line}
+                    />
+                    <div className="absolute right-4 bottom-4 left-4 border-t border-white/20 pt-3 font-mono text-[10px] tracking-[0.18em] text-white/60 uppercase">
+                      Hồ sơ nhân vật · {item.code}
+                    </div>
+                  </div>
+                  <div className="p-5 sm:p-7">
+                    <p className="font-mono text-[10px] tracking-[0.22em] text-brass-soft uppercase">
+                      Thông tin điều tra
                     </p>
-                  ))}
+                    <h3 className="mt-3 font-serif text-2xl font-semibold text-ink-primary">
+                      {item.title}
+                    </h3>
+                    <div className="mt-5 divide-y divide-hairline border-y border-hairline">
+                      {paragraphs.map((line, index) => {
+                        const separator = line.indexOf(':');
+                        const label = separator > 0 ? line.slice(0, separator) : `Thông tin ${index + 1}`;
+                        const value = separator > 0 ? line.slice(separator + 1).trim() : line;
+                        return (
+                          <div key={index} className="grid gap-1 px-1 py-3 sm:grid-cols-[120px_1fr]">
+                            <dt className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
+                              {label}
+                            </dt>
+                            <dd className="text-sm leading-6 text-ink-primary">{value}</dd>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="rounded-xl border border-hairline bg-charcoal p-6 sm:p-7">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-brass uppercase">
+                    Nội dung tài liệu
+                  </p>
+                  <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    {paragraphs.map((line, index) => (
+                      <p
+                        key={index}
+                        className={
+                          index === 0
+                            ? 'rounded border border-brass/25 bg-obsidian/80 px-3 py-2 font-mono text-xs text-brass-soft'
+                            : ''
+                        }
+                      >
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              )
             )}
           </div>
         </div>

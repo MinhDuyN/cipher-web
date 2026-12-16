@@ -46,7 +46,19 @@ test('chơi hết vụ demo, không lộ đáp án', () => {
   a.hint(c, s);
   a.answer(c, s, { taskId: 't3', statement: 1, evidenceId: 's2' });
   assert.equal(view(c, s).done, true);
-  assert.equal(s.score, 650);
+  assert.equal(s.score, 1250);
+});
+
+test('khi điểm về 0 thì vụ án chuyển sang trạng thái thua', () => {
+  const c = JSON.parse(readFileSync(new URL('./cases/demo.json', import.meta.url)));
+  c.startScore = 250;
+  c.penalty = { wrong: 250 };
+  const s = newState(c);
+  const result = a.answer(c, s, { taskId: 't1', choice: 'break' });
+  assert.equal(result.correct, false);
+  assert.equal(result.lost, true);
+  assert.equal(s.score, 0);
+  assert.equal(view(c, s).lost, true);
 });
 
 test('case mới mở đúng chứng cứ theo mission và chỉ chấm đáp án trên server', () => {

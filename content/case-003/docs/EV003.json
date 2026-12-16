@@ -1,0 +1,55 @@
+{
+  "id": "EV003",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": ["CƠ QUAN ĐIỀU TRA KHU VỰC AN HÒA", "(HƯ CẤU)"],
+    "no": "AH-LK-2311-03",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "(Lần 1)",
+    "start": "11 giờ 00, ngày 23/11/2026",
+    "end": "11 giờ 39 cùng ngày",
+    "place": "Phòng làm việc 2, Nhà điều hành Hòa Mộc",
+    "officer": "Điều tra viên Nguyễn Diệu An",
+    "person": {
+      "code": "NV04",
+      "name": "Phạm Hoàng Duy",
+      "born": "1993",
+      "job": "Cổ đông, sở hữu 18% cổ phần",
+      "address": "Nhà 18, Khu Nam Bãi, tỉnh An Hòa (địa chỉ hư cấu)",
+      "role": "Người có liên quan"
+    },
+    "opening": "Người khai xác nhận có thể yêu cầu đọc lại từng trang và cam đoan không đoán khi không nhớ.",
+    "pages": [
+      [
+        {
+          "q": "Ông đến công ty khi nào và rời lúc nào?",
+          "a": "Tôi đến khoảng 17 giờ 32. Tôi rời bằng xe công vụ HM-03 lúc 21 giờ 49; tôi lái xe."
+        },
+        {
+          "q": "Vì sao ông quan tâm đến giá bán?",
+          "a": "Tôi nắm 18% cổ phần. Tôi có khoản vay riêng được bảo đảm bằng 7% cổ phần, nên giá và thời điểm thanh toán ảnh hưởng trực tiếp đến tôi."
+        },
+        {
+          "q": "Ông giới thiệu Mộc Tín cho công ty phải không?",
+          "a": "Tôi có gửi thông tin liên hệ. Tôi không duyệt khoản tạm ứng, và tôi không nhận tiền từ nhà cung cấp."
+        }
+      ],
+      [
+        {
+          "q": "Ông có gặp Tâm tối đó không?",
+          "a": "Có, ở sảnh khoảng 19 giờ 10. Anh ấy nói đang rà một khoản chưa khớp; tôi không biết anh ấy đã tìm thấy gì."
+        },
+        {
+          "q": "Ông có quay lại sau khi rời đi?",
+          "a": "Không. Tôi chạy thẳng đến điểm dừng ở phía Nam khu xưởng rồi về nhà."
+        },
+        {
+          "q": "Ông có biết ai giữ bản phụ lục quyền lợi của Khang không?",
+          "a": "Không. Tôi chỉ xem bộ hồ sơ cổ đông."
+        }
+      ]
+    ],
+    "closing": "Người khai đọc lại, công nhận đúng với lời khai của mình và ký Phạm Hoàng Duy; người ghi ký Nguyễn Diệu An. Không có sửa chữa hoặc ký thay.",
+    "initials": "D"
+  }
+}

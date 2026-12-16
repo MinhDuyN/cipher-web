@@ -26,13 +26,13 @@ export function CaseCard({ caseItem }: CaseCardProps) {
         sublabel={caseItem.coverCaption}
         variant="cover"
         sealed={!isOpenable}
+        minimalOverlay
         assetUrl={
           (caseItem.coverAsset
             ? getValidatedAssetDeliveryUrl(caseItem.coverAsset)
             : null) ?? caseItem.coverAssetUrl
         }
       />
-
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
           <div className="flex items-center justify-between gap-2">
@@ -41,7 +41,6 @@ export function CaseCard({ caseItem }: CaseCardProps) {
             </span>
             <StatusBadge status={caseItem.status} />
           </div>
-
           <h3 className="mt-3 font-serif text-xl font-semibold tracking-tight text-ink-primary">
             {caseItem.title}
           </h3>
@@ -50,12 +49,10 @@ export function CaseCard({ caseItem }: CaseCardProps) {
               {caseItem.subtitle}
             </p>
           )}
-
           <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
             {caseItem.teaser}
           </p>
         </div>
-
         <div className="mt-6 border-t border-hairline pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
             <span className="inline-flex items-center gap-1.5 font-mono">

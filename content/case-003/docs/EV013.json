@@ -1,0 +1,89 @@
+{
+  "id": "EV013",
+  "parts": [
+    {
+      "label": "Phần A · Bản ghi âm từ điện thoại T-01",
+      "mau": "mau-ghi-am-video",
+      "data": {
+        "m": {
+          "kind": "audio",
+          "src": "audio/case-003_EV013_01.wav",
+          "title": "Ghi chú 22-11-3 · 22/11/2026",
+          "device": "Điện thoại T-01 của Trần Quang Tâm · kho hồ sơ",
+          "dur": "14:10",
+          "lines": [
+            ["00:00", "", "Tiếng cửa đóng, giấy đặt xuống bàn.", "n"],
+            ["00:15", "Trần Quang Tâm", "Khang, phụ lục này không có trong bộ gửi cổ đông."],
+            ["00:21", "Phạm Thành Khang", "Em ký phụ lục đó với Lệ. Khoản 900 triệu là phí sau chuyển giao, công ty không trả."],
+            ["00:30", "Trần Quang Tâm", "Anh biết. Nhưng nó được dùng để đổi lấy mức điều chỉnh 1 tỷ 350."],
+            ["00:39", "Phạm Thành Khang", "Mức đó dựa trên số liệu Nhi đưa."],
+            ["00:51", "Trần Quang Tâm", "Phiếu giao hàng 510 triệu đã ký ngày 19. Khoản còn treo không phải 860."],
+            ["01:03", "Phạm Thành Khang", "Chưa vào sổ thì chưa thể tính."],
+            ["01:10", "Trần Quang Tâm", "Tôi sẽ gửi cả hai bản cho hội đồng lúc tám giờ."],
+            ["01:18", "Phạm Thành Khang", "Anh không thể dừng giao dịch một mình."],
+            ["01:25", "Trần Quang Tâm", "Tôi không ký xác nhận số liệu sai."],
+            ["01:51", "", "Tiếng giấy kéo, ghế dịch trên sàn.", "n"],
+            ["02:00", "Phạm Thành Khang", "Đưa bản gốc cho em."],
+            ["02:06", "Trần Quang Tâm", "Không."],
+            ["02:10", "", "Khoảng lặng dài; âm thanh nền nhỏ, có tiếng giấy lật rời rạc, không nghe rõ lời thoại.", "n"],
+            ["13:28", "", "Tiếng ghế kéo nhanh, giấy xô lệch.", "n"],
+            ["13:34", "Trần Quang Tâm", "Đừng—"],
+            ["13:37", "", "Tiếng va chạm mạnh, giấy rơi; im lặng 8 giây.", "n"],
+            ["13:45", "Phạm Thành Khang", "Anh tự trượt. Chỉ cần nói vậy."],
+            ["13:52", "", "Tiếng thở gấp, bước chân lùi khỏi bàn.", "n"],
+            ["13:59", "Phạm Thành Khang", "Tâm? Anh nghe em không?"],
+            ["14:05", "", "Tiếng mở cửa, bước chân ra hành lang.", "n"],
+            ["14:10", "", "Tệp kết thúc.", "n"]
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần B · Thuộc tính tệp bản trích xuất",
+      "mau": "mau-thuoc-tinh-tep",
+      "data": {
+        "f": {
+          "title": "Thuộc tính: case-003_EV013_01.wav",
+          "tabs": ["Chung", "Chi tiết", "Bảo mật"],
+          "on": 1,
+          "groups": [
+            {
+              "h": "Tệp",
+              "rows": [
+                ["Tên bản trích xuất", "case-003_EV013_01.wav"],
+                ["Định dạng", "WAV · mono · 48 kHz"],
+                ["Thời lượng", "14 phút 10 giây"],
+                ["Tệp trên thiết bị gốc", "GhiChu_22-11-3.m4a"],
+                ["Thời điểm ghi", "22/11/2026 22:02:11–22:16:21"]
+              ]
+            },
+            {
+              "h": "Thiết bị ghi âm",
+              "rows": [
+                ["Thiết bị", "Điện thoại T-01 · Trần Quang Tâm"],
+                ["Ứng dụng", "HM Note 2.1 (hư cấu)"],
+                ["Ngày tạo", "22/11/2026 22:02:11"],
+                ["Ngày sửa", "22/11/2026 22:16:21"]
+              ]
+            },
+            {
+              "h": "Vị trí",
+              "rows": [
+                ["Vị trí trích xuất", "Góc Đông Bắc bàn P02, kho hồ sơ"],
+                ["Múi giờ", "UTC+7 · không ghi nhận độ lệch"]
+              ]
+            },
+            {
+              "h": "Toàn vẹn",
+              "rows": [
+                ["Mã băm lưu trữ (rút gọn)", "8F2A-11C0-7D46"],
+                ["Ghi chú", "Mã nhận dạng bản sao trong hồ sơ; không chứng minh danh tính người nói"],
+                ["Chỉnh sửa", "Không có dấu hiệu cắt ghép trong bản trích xuất"]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -27,18 +27,18 @@ export function NarrativeOverlay({
   const assetUrl = asset ? getValidatedAssetDeliveryUrl(asset) : null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 backdrop-blur-sm">
       <button
         type="button"
         onClick={onContinue}
-        className="group relative flex h-full max-h-[900px] w-full max-w-6xl flex-col justify-end overflow-hidden rounded-lg border border-brass/40 bg-[#0D1015] text-left shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
+        className="group relative flex h-full w-full flex-col justify-end overflow-hidden bg-[#0D1015] text-left shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
         aria-label={`${title}. ${continueLabel}`}
       >
         {assetUrl && (
           <AssetImage
             src={assetUrl}
             alt={asset?.altText ?? title}
-            className="absolute inset-0 h-full w-full object-cover opacity-65 transition-opacity group-hover:opacity-75"
+            className="absolute inset-0 h-full w-full object-contain opacity-65 transition-opacity group-hover:opacity-75"
             fallback={null}
           />
         )}

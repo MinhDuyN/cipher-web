@@ -14,13 +14,12 @@ export function FeaturedCaseSection({ featuredCase }: FeaturedCaseSectionProps) 
     <section className="border-b border-hairline bg-charcoal/40 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="01"
           eyebrow="Hồ sơ nổi bật"
-          title="Hồ sơ nổi bật hiện tại"
-          description="Vụ án đầu tiên mở màn cho hệ thống điều tra Cipher — được thiết kế theo chuẩn tài liệu thực tế và bảo vệ nội dung chống spoiler."
+          title="Vụ án đang nhận điều tra"
+          description="Bắt đầu bằng dữ kiện công khai, đối chiếu từng lời khai và mở hồ sơ mới chỉ khi lập luận đã có căn cứ."
         />
 
-        <div className="mt-10 overflow-hidden rounded-lg border border-hairline bg-charcoal">
+        <div className="mt-10 overflow-hidden border-y border-hairline bg-charcoal/70 sm:rounded-xl sm:border">
           <div className="grid lg:grid-cols-12">
             <div className="lg:col-span-6">
               <DocumentaryPlaceholder
@@ -28,15 +27,16 @@ export function FeaturedCaseSection({ featuredCase }: FeaturedCaseSectionProps) 
                 label={featuredCase.coverAssetHint}
                 sublabel={featuredCase.coverCaption}
                 variant="cover"
+                minimalOverlay
+                assetUrl={featuredCase.coverAsset?.deliveryUrl ?? featuredCase.coverAssetUrl}
               />
             </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+            <div className="relative flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-8">
+              <div className="absolute top-0 left-0 h-full w-1 bg-gradient-to-b from-brass via-brass/20 to-transparent" aria-hidden="true" />
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs tracking-[0.16em] text-brass uppercase">
-                    {featuredCase.code}
-                    {featuredCase.version ? ` · ${featuredCase.version}` : ''}
+                  <span className="font-mono text-[10px] tracking-[0.22em] text-brass-soft uppercase">
+                    Hồ sơ đang điều tra
                   </span>
                   <StatusBadge status={featuredCase.status} />
                 </div>
@@ -45,7 +45,7 @@ export function FeaturedCaseSection({ featuredCase }: FeaturedCaseSectionProps) 
                   {featuredCase.title}
                 </h3>
                 {featuredCase.subtitle && (
-                  <p className="mt-1 font-mono text-xs tracking-[0.18em] text-ink-muted uppercase">
+                  <p className="mt-2 font-mono text-[10px] tracking-[0.18em] text-ink-muted uppercase">
                     {featuredCase.subtitle}
                   </p>
                 )}
@@ -54,44 +54,22 @@ export function FeaturedCaseSection({ featuredCase }: FeaturedCaseSectionProps) 
                   {featuredCase.teaser}
                 </p>
 
-                <dl className="mt-6 grid grid-cols-2 gap-3 border-y border-hairline py-4 text-xs sm:grid-cols-4">
-                  <div>
-                    <dt className="flex items-center gap-1.5 font-mono text-ink-muted uppercase">
-                      <Users className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                      Nhân vật
-                    </dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-ink-primary">
-                      {featuredCase.metrics.characterCount ?? '—'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="flex items-center gap-1.5 font-mono text-ink-muted uppercase">
-                      <Layers className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                      Nhiệm vụ
-                    </dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-ink-primary">
-                      {featuredCase.metrics.missionCount ?? '—'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="flex items-center gap-1.5 font-mono text-ink-muted uppercase">
-                      <FileText className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                      Chứng cứ
-                    </dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-ink-primary">
-                      {featuredCase.metrics.evidenceCount ?? '—'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="flex items-center gap-1.5 font-mono text-ink-muted uppercase">
-                      <Clock className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                      Thời lượng
-                    </dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-ink-primary">
-                      {featuredCase.metrics.estimatedDuration}
-                    </dd>
-                  </div>
-                </dl>
+                <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-hairline bg-hairline text-xs sm:grid-cols-4">
+                  {[
+                    { icon: Users, label: 'Nhân vật', value: featuredCase.metrics.characterCount ?? '—' },
+                    { icon: Layers, label: 'Nhiệm vụ', value: featuredCase.metrics.missionCount ?? '—' },
+                    { icon: FileText, label: 'Chứng cứ', value: featuredCase.metrics.evidenceCount ?? '—' },
+                    { icon: Clock, label: 'Thời lượng', value: featuredCase.metrics.estimatedDuration },
+                  ].map(({ icon: Icon, label, value }) => (
+                    <div key={label} className="bg-obsidian/70 px-3 py-3">
+                      <dt className="flex items-center gap-1.5 font-mono text-[10px] text-ink-muted uppercase">
+                        <Icon className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
+                        {label}
+                      </dt>
+                      <dd className="mt-1 font-mono text-sm font-medium text-ink-primary">{value}</dd>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

@@ -1,0 +1,55 @@
+{
+  "id": "EV004",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": ["CƠ QUAN ĐIỀU TRA KHU VỰC AN HÒA", "(HƯ CẤU)"],
+    "no": "AH-LK-2311-04",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "(Lần 1)",
+    "start": "13 giờ 15, ngày 23/11/2026",
+    "end": "13 giờ 55 cùng ngày",
+    "place": "Phòng làm việc 2, Nhà điều hành Hòa Mộc",
+    "officer": "Điều tra viên Nguyễn Diệu An",
+    "person": {
+      "code": "NV05",
+      "name": "Võ Ngọc Nhi",
+      "born": "1987",
+      "job": "Trưởng phòng tài chính",
+      "address": "Căn 03, Khu nhà công nhân Minh Phúc, xã Hồng Ngạn, tỉnh An Hòa (địa chỉ hư cấu)",
+      "role": "Người có liên quan"
+    },
+    "opening": "Người khai xác nhận tự đọc lại câu trả lời, được yêu cầu nói rõ số liệu nào nhớ chắc và số liệu nào cần kiểm tra.",
+    "pages": [
+      [
+        {
+          "q": "Bà làm việc đến mấy giờ tối 22/11?",
+          "a": "Tôi ở phòng tài chính đến 22 giờ 24 để đối chiếu sổ. Tôi không vào kho hồ sơ."
+        },
+        {
+          "q": "Bà ký khoản tạm ứng 860 triệu cho Mộc Tín?",
+          "a": "Tôi duyệt theo đề nghị mua vật liệu. Việc ghi nhận giao hàng còn thiếu một bước, nhưng tôi nghĩ sẽ cập nhật sau."
+        },
+        {
+          "q": "Bà có nhận khoản tiền cá nhân từ Mộc Tín không?",
+          "a": "Không. Tôi nhận một khoản hoàn ứng đi lại, không liên quan khoản tạm ứng."
+        }
+      ],
+      [
+        {
+          "q": "Bà có quyền mở cửa kho không?",
+          "a": "Thẻ TC-03 của tôi mở được phòng tài chính, không mở được kho."
+        },
+        {
+          "q": "Bà và Tâm có bất đồng gì?",
+          "a": "Anh ấy muốn hoãn báo cáo. Tôi cho rằng chờ đủ biên nhận rồi mới điều chỉnh là hợp lý. Tôi có nói câu đó với anh ấy."
+        },
+        {
+          "q": "Bà có nghe hoặc thấy cuộc gặp ở kho?",
+          "a": "Không. Từ phòng tài chính tôi không nhìn thấy bên trong kho và không nghe rõ cuộc nói chuyện ở hành lang."
+        }
+      ]
+    ],
+    "closing": "Người khai đọc lại, công nhận đúng với lời khai của mình và ký Võ Ngọc Nhi; người ghi ký Nguyễn Diệu An. Không có sửa chữa hoặc ký thay.",
+    "initials": "N"
+  }
+}

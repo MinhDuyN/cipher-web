@@ -1,0 +1,89 @@
+{
+  "id": "EV006",
+  "mau": "mau-so-do-mat-bang",
+  "data": {
+    "plan": {
+      "title": "SƠ ĐỒ NHÀ ĐIỀU HÀNH CÔNG TY NỘI THẤT HÒA MỘC",
+      "code": "HM-MB-01",
+      "by": "Nguyễn Diệu An · Phan Gia Hưng",
+      "date": "23/11/2026",
+      "size": [20, 14],
+      "blind": false,
+      "rooms": [
+        {"name": "Phòng họp kính", "x": 0, "y": 0, "w": 8, "h": 6},
+        {"name": "Phòng tài chính", "x": 8, "y": 0, "w": 6, "h": 6},
+        {"name": "Phòng nghỉ", "x": 14, "y": 0, "w": 6, "h": 6},
+        {"name": "Sảnh/tiếp nhận", "x": 0, "y": 6, "w": 5, "h": 4},
+        {"name": "Hành lang", "x": 5, "y": 6, "w": 9, "h": 2},
+        {"name": "Khu làm việc chung", "x": 5, "y": 8, "w": 9, "h": 6},
+        {"name": "Kho hồ sơ", "x": 14, "y": 6, "w": 6, "h": 8}
+      ],
+      "walls": [
+        {"from": [0, 0], "to": [20, 0]},
+        {"from": [20, 0], "to": [20, 14]},
+        {"from": [20, 14], "to": [0, 14]},
+        {"from": [0, 14], "to": [0, 0]},
+        {"from": [8, 0], "to": [8, 6], "type": "partition"},
+        {"from": [14, 0], "to": [14, 6], "type": "partition"},
+        {"from": [0, 6], "to": [7, 6], "type": "partition"},
+        {"from": [8, 6], "to": [10, 6], "type": "partition"},
+        {"from": [11, 6], "to": [14, 6], "type": "partition"},
+        {"from": [14, 6], "to": [16, 6], "type": "partition"},
+        {"from": [17, 6], "to": [20, 6], "type": "partition"},
+        {"from": [14, 6], "to": [14, 7], "type": "partition"},
+        {"from": [14, 8], "to": [14, 14], "type": "partition"}
+      ],
+      "doors": [
+        {"id": "D01", "from": [0, 7], "to": [0, 8], "kind": "main", "state": "closed", "swing": 1},
+        {"id": "D02", "from": [20, 11], "to": [20, 12], "kind": "side", "state": "locked", "swing": -1},
+        {"id": "D03", "from": [14, 7], "to": [14, 8], "kind": "side", "state": "closed", "swing": 1},
+        {"id": "P-H", "from": [7, 6], "to": [8, 6], "kind": "side", "state": "open", "swing": 1},
+        {"id": "P-T", "from": [10, 6], "to": [11, 6], "kind": "side", "state": "open", "swing": 1},
+        {"id": "P-N", "from": [16, 6], "to": [17, 6], "kind": "side", "state": "closed", "swing": 1}
+      ],
+      "windows": [
+        {"id": "W01", "from": [16, 0], "to": [18, 0], "state": "Đóng, chốt trong"}
+      ],
+      "furniture": [
+        {"name": "P01 · Tủ hồ sơ", "x": 14.2, "y": 6.3, "w": 5.5, "h": 0.6, "tall": true},
+        {"name": "P02 · Bàn kiểm kê", "x": 15.4, "y": 9, "w": 2, "h": 1},
+        {"name": "P03 · Xe đẩy thấp", "x": 18, "y": 10.8, "w": 1, "h": 0.7},
+        {"name": "P04 · Điện thoại", "x": 17.1, "y": 9.1, "w": 0.2, "h": 0.2},
+        {"name": "P05 · Bàn họp", "x": 1, "y": 2.2, "w": 6, "h": 1.2},
+        {"name": "P06 · Bàn tài chính", "x": 9, "y": 1, "w": 4, "h": 0.8},
+        {"name": "P07 · Bàn tiếp nhận", "x": 0.5, "y": 8.5, "w": 2, "h": 0.8}
+      ],
+      "cameras": [
+        {"id": "C01", "at": [7.6, 6.5], "angle": 200, "fov": 120, "range": 12},
+        {"id": "C02", "at": [10.5, 6.5], "angle": 320, "fov": 130, "range": 8}
+      ],
+      "sensors": [
+        {"id": "S-D02", "at": [19.8, 11.5], "label": "Cảm biến mở/đóng cửa dịch vụ"},
+        {"id": "S-D03", "at": [13.8, 7.5], "label": "Đầu đọc thẻ cửa kho"}
+      ],
+      "paths": [
+        {"label": "Lối chính D01 đến D03", "points": [[0, 7.5], [5, 7.5], [7.6, 6.5], [10.5, 6.5], [14, 7.5]]},
+        {"label": "Lối dịch vụ bên trong kho", "points": [[14, 7.5], [17, 9], [19, 11.5], [20, 11.5]]}
+      ],
+      "measures": [
+        {"from": [0, 0], "to": [20, 0]},
+        {"from": [20, 0], "to": [20, 14]},
+        {"from": [5, 6], "to": [14, 6]},
+        {"from": [5, 6], "to": [5, 8]},
+        {"from": [14, 6], "to": [20, 6]},
+        {"from": [20, 6], "to": [20, 14]}
+      ],
+      "annotations": [
+        {"at": [17, 8.2], "text": "P04 đặt trên góc Đông Bắc P02"},
+        {"at": [10.5, 7.7], "text": "Hành lang rộng 2 m"},
+        {"at": [3.8, 5.6], "text": "Tường kính"}
+      ],
+      "notes": [
+        "Bản vẽ đo tại hiện trường ngày 23/11/2026; trạng thái cửa thể hiện lúc 22:10 ngày 22/11.",
+        "C01 và C02 đặt tại hành lang, nhìn vào phòng qua cửa P-H và P-T đang mở; không có camera trong kho.",
+        "D02 chỉ mở từ trong kho; cảm biến không ghi nhận cửa mở trong khoảng 21:00 ngày 22/11 đến 06:31 ngày 23/11.",
+        "Sơ đồ mô tả vị trí, không kết luận đường đi hoặc hành vi của bất kỳ ai."
+      ]
+    }
+  }
+}

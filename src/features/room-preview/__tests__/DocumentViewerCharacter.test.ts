@@ -28,10 +28,10 @@ describe('DocumentViewerModal character details', () => {
       }),
     );
 
-    expect(markup).toContain('Nội dung tài liệu');
-    expect(markup).toMatch(/<p[^>]*>63 tuổi<\/p>/);
-    expect(markup).toMatch(/<p[^>]*>Góa chồng<\/p>/);
-    expect(markup).toMatch(/<p[^>]*>Sống ở phòng chủ tầng trệt<\/p>/);
+    expect(markup).toContain('Thông tin điều tra');
+    expect(markup).toContain('63 tuổi');
+    expect(markup).toContain('Góa chồng');
+    expect(markup).toContain('Sống ở phòng chủ tầng trệt');
     expect(markup).not.toContain('Short profile introduction');
   });
 });

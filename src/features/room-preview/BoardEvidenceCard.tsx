@@ -28,7 +28,6 @@ interface BoardEvidenceCardProps {
   showPinRotation: boolean;
   onPointerDownDrag: (e: ReactPointerEvent<HTMLDivElement>, id: string) => void;
   onCardClick: (e: ReactMouseEvent<HTMLDivElement>, id: string) => void;
-  onOpenViewer: (id: string) => void;
 }
 
 const CATEGORY_ICON: Record<EvidenceCategory, typeof FileText> = {
@@ -54,7 +53,6 @@ export function BoardEvidenceCard({
   showPinRotation,
   onPointerDownDrag,
   onCardClick,
-  onOpenViewer,
 }: BoardEvidenceCardProps) {
   const Icon = CATEGORY_ICON[item.category];
   const isCharacter = item.category === 'character';
@@ -76,10 +74,6 @@ export function BoardEvidenceCard({
       data-board-card="true"
       onPointerDown={(event) => onPointerDownDrag(event, item.id)}
       onClick={(event) => onCardClick(event, item.id)}
-      onDoubleClick={(event) => {
-        event.stopPropagation();
-        if (!event.shiftKey) onOpenViewer(item.id);
-      }}
       style={{
         width: `${BOARD_CARD_WIDTH}px`,
         height: `${isCharacter ? BOARD_CHARACTER_CARD_HEIGHT : BOARD_CARD_HEIGHT}px`,
