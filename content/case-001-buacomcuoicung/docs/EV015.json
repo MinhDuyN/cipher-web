@@ -1,0 +1,34 @@
+{
+  "id": "EV015",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "plain",
+        "ink": "#1a2a6c",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "06/12/2026 · Niêm phong: NP-BK-015"
+          },
+          {
+            "t": "l",
+            "text": "Hảo,"
+          },
+          {
+            "t": "l",
+            "text": "Những hôm tôi làm việc riêng trong phòng, cô cứ để khay nước bên ngoài. Không cần gõ cửa, cũng không cần gọi vào. Nếu có ai hỏi thì nói tôi đang bận. Đừng hỏi khách là ai và đừng chuyển lời khi tôi chưa ra."
+          },
+          {
+            "t": "l",
+            "text": "Khoản tiền tôi đưa thêm là cho những hôm như vậy. Cô cứ ghi lại phần đã nhận cho rõ. Cách sắp xếp này tôi đã nói với cô từ trước, cô cứ theo như đã đồng ý."
+          },
+          {
+            "t": "sg",
+            "text": "Vĩnh, 06/12."
+          }
+        ]
+      }
+    ]
+  }
+}

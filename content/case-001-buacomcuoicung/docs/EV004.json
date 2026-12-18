@@ -1,0 +1,80 @@
+{
+  "id": "EV004",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "TỔ ĐIỀU TRA",
+      "HỒ SƠ VỤ VIỆC BÌNH KHÊ (HƯ CẤU)"
+    ],
+    "no": "BB-LK-1213-04",
+    "title": "BIÊN BẢN LẤY LỜI KHAI",
+    "sub": "(Lần 1 · Niêm phong: NP-BK-004)",
+    "start": "13 giờ 15, ngày 13/12/2026",
+    "end": "13 giờ 40 cùng ngày",
+    "place": "Phòng ghi lời khai của Tổ điều tra — điểm tiếp nhận hồ sơ Bình Khê",
+    "officer": "Lê Hải An — điều tra viên thuộc Tổ điều tra",
+    "person": {
+      "code": "NV05",
+      "name": "Trần Văn Phát",
+      "born": "1971",
+      "job": "Quản lý kho tại Nội thất Vĩnh Thành",
+      "address": "Số 42 đường Cây Tràm, khu dân cư Bình Khê, thị trấn Hòa Phúc, huyện An Lưu, tỉnh Minh Giang (địa chỉ hư cấu)",
+      "role": "Em trai ông Trần Quang Vĩnh"
+    },
+    "opening": "Người được hỏi đã được thông báo mục đích ghi lời khai, cam đoan trình bày trung thực những gì trực tiếp biết và xác nhận đọc lại trước khi ký.",
+    "pages": [
+      [
+        {
+          "q": "Ông có quan hệ thế nào với ông Trần Quang Vĩnh?",
+          "a": "Tôi là em trai. Tôi phụ trách kho và một phần giao nhận. Hai anh em làm chung lâu năm, nhưng không phải chuyện gì cũng đồng ý."
+        },
+        {
+          "q": "Gần đây hai người có bất đồng gì?",
+          "a": "Chuyện chi phí kho với cách kiểm tra hàng. Anh Vĩnh muốn giấy tờ đủ từng món. Tôi nói làm thực tế có lúc hàng về trước, giấy về sau. Ông ấy không thích nghe vậy."
+        },
+        {
+          "q": "Ông có biết khoản đầu tư Hạo Minh không?",
+          "a": "Tôi nghe tên công ty. Tôi không lập đề xuất, không duyệt, cũng không nhận tiền từ công ty đó. Tôi có thấy anh Vĩnh giữ một tập hồ sơ màu kem."
+        },
+        {
+          "q": "Tối 12/12 ông ở đâu?",
+          "a": "Tôi ăn cơm ở nhà anh Vĩnh. Ăn xong tôi nói phải ghé kho xem một chuyến hàng bị lệch phiếu. Tôi rời nhà trước 21 giờ. Tôi không nhớ chính xác là 20 giờ mấy."
+        }
+      ],
+      [
+        {
+          "q": "Có ai đi cùng ông không?",
+          "a": "Không. Tôi tự đi. Ở kho có người trực ca tối, họ biết tôi tới. Tôi có ký vào sổ giao nhận."
+        },
+        {
+          "q": "Ông có quay lại nhà sau đó không?",
+          "a": "Tôi không quay lại. Tôi nghe tin anh tôi có chuyện qua điện thoại sau đó."
+        },
+        {
+          "q": "Ông có gặp ông Vĩnh trong phòng làm việc tối đó không?",
+          "a": "Không. Tôi không có việc gì vào phòng làm việc. Nếu cần nói thì tôi nói ngoài phòng khách."
+        },
+        {
+          "q": "Ông có nghe tiếng cãi nhau trong nhà trước khi rời đi không?",
+          "a": "Trong bữa cơm có nói chuyện căng. Sau đó tôi không nghe rõ. Tôi đang lo chuyện kho nên không để ý."
+        }
+      ],
+      [
+        {
+          "q": "Ông có giấu điều gì về hoạt động kho không?",
+          "a": "Có một phiếu nhập bị để chậm, tôi nhận trách nhiệm vì không thúc người giao bổ sung. Không phải tôi lấy hàng. Tôi sợ anh Vĩnh lại nói tôi làm việc không ra gì nên lúc đầu không muốn nhắc."
+        },
+        {
+          "q": "Phiếu nhập đó có liên quan Hạo Minh không?",
+          "a": "Không. Đó là lô gỗ của nhà cung cấp khác. Tôi không muốn trộn hai việc với nhau."
+        },
+        {
+          "q": "Ông có biết những cuộc hẹn riêng của ông Vĩnh không?",
+          "a": "Tôi biết ông ấy hay muốn đóng cửa làm việc. Tôi không biết khách là ai. Tôi cũng không hỏi."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 13:40 cùng ngày. Người được hỏi xác nhận đã đọc lại và ký tên.",
+    "initials": "Phát"
+  }
+}

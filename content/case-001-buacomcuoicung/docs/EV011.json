@@ -1,0 +1,221 @@
+{
+  "id": "EV011",
+  "parts": [
+    {
+      "label": "Phần A · Tài khoản Nội thất Vĩnh Thành",
+      "mau": "mau-sao-ke-ngan-hang",
+      "data": {
+        "st": {
+          "bank": "NGÂN HÀNG THỊNH HÀ",
+          "bankSub": "(HƯ CẤU) · Trích xuất theo yêu cầu Tổ điều tra · Niêm phong: NP-BK-011",
+          "no": "TH-1312-04A",
+          "title": "SAO KÊ TÀI KHOẢN — PHẦN A",
+          "sub": "Kỳ sao kê: Từ 25/11/2026 đến 03/12/2026 · Ngày trích xuất: 13/12/2026",
+          "info": [
+            [
+              "Chủ tài khoản",
+              "CƠ SỞ NỘI THẤT VĨNH THÀNH"
+            ],
+            [
+              "Số tài khoản",
+              "0600-1188-204 (hư cấu)"
+            ],
+            [
+              "Loại tiền",
+              "VND"
+            ],
+            [
+              "Số dư đầu kỳ",
+              null
+            ]
+          ],
+          "open": 1000000000,
+          "rows": [
+            [
+              "26/11/2026",
+              "Chuyển tiền theo VT-DA-2611-04A — Hạo Minh",
+              -120000000
+            ],
+            [
+              "30/11/2026",
+              "Chuyển tiền theo VT-DA-2611-04B — Hạo Minh",
+              -150000000
+            ],
+            [
+              "02/12/2026",
+              "Chuyển tiền theo VT-DA-2611-04C — Hạo Minh",
+              -150000000
+            ]
+          ],
+          "note": "Gói sao kê TH-1312-04 do Ngân hàng Thịnh Hà trích xuất ngày 13/12/2026 theo yêu cầu Tổ điều tra (người tiếp nhận: Lê Hải An). Tổng chi sang Công ty TNHH Thiết bị Hạo Minh: 420.000.000 đồng; số dư cuối kỳ: 580.000.000 đồng.",
+          "stamp": [
+            "ĐÃ XÁC NHẬN",
+            "ĐIỆN TỬ"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần B · Tài khoản Công ty TNHH Thiết bị Hạo Minh",
+      "mau": "mau-sao-ke-ngan-hang",
+      "data": {
+        "st": {
+          "bank": "NGÂN HÀNG THỊNH HÀ",
+          "bankSub": "(HƯ CẤU) · Trích xuất theo yêu cầu Tổ điều tra · Niêm phong: NP-BK-011",
+          "no": "TH-1312-04B",
+          "title": "SAO KÊ TÀI KHOẢN — PHẦN B",
+          "sub": "Kỳ sao kê: Từ 25/11/2026 đến 06/12/2026 · Ngày trích xuất: 13/12/2026",
+          "info": [
+            [
+              "Chủ tài khoản",
+              "CÔNG TY TNHH THIẾT BỊ HẠO MINH"
+            ],
+            [
+              "Số tài khoản",
+              "0600-7788-119 (hư cấu)"
+            ],
+            [
+              "Loại tiền",
+              "VND"
+            ],
+            [
+              "Số dư đầu kỳ",
+              null
+            ]
+          ],
+          "open": 0,
+          "rows": [
+            [
+              "26/11/2026",
+              "Nhận tiền từ Nội thất Vĩnh Thành",
+              120000000
+            ],
+            [
+              "26/11/2026",
+              "Chuyển khoản Đỗ Minh Khang",
+              -120000000
+            ],
+            [
+              "30/11/2026",
+              "Nhận tiền từ Nội thất Vĩnh Thành",
+              150000000
+            ],
+            [
+              "02/12/2026",
+              "Nhận tiền từ Nội thất Vĩnh Thành",
+              150000000
+            ],
+            [
+              "02/12/2026",
+              "Chuyển khoản Đỗ Minh Khang",
+              -90000000
+            ],
+            [
+              "03/12/2026",
+              "Chuyển khoản Lê Thu Hạnh — hỗ trợ hồ sơ",
+              -90000000
+            ]
+          ],
+          "note": "Từ 420.000.000 đồng nhận từ Vĩnh Thành, sao kê ghi nhận 210.000.000 đồng chuyển tiếp cho Đỗ Minh Khang, 90.000.000 đồng chuyển cho Lê Thu Hạnh và số dư cuối kỳ 120.000.000 đồng tại ngày 06/12/2026. Sao kê không xác định cá nhân sử dụng số dư còn lại.",
+          "stamp": [
+            "ĐÃ XÁC NHẬN",
+            "ĐIỆN TỬ"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần C · Tài khoản cá nhân Đỗ Minh Khang",
+      "mau": "mau-sao-ke-ngan-hang",
+      "data": {
+        "st": {
+          "bank": "NGÂN HÀNG THỊNH HÀ",
+          "bankSub": "(HƯ CẤU) · Trích xuất theo yêu cầu Tổ điều tra · Niêm phong: NP-BK-011",
+          "no": "TH-1312-04C",
+          "title": "SAO KÊ TÀI KHOẢN — PHẦN C",
+          "sub": "Kỳ sao kê: Từ 25/11/2026 đến 06/12/2026 · Ngày trích xuất: 13/12/2026",
+          "info": [
+            [
+              "Chủ tài khoản",
+              "ĐỖ MINH KHANG"
+            ],
+            [
+              "Số tài khoản",
+              "0600-3344-805 (hư cấu)"
+            ],
+            [
+              "Loại tiền",
+              "VND"
+            ],
+            [
+              "Số dư đầu kỳ",
+              null
+            ]
+          ],
+          "open": 45000000,
+          "rows": [
+            [
+              "26/11/2026",
+              "Nhận từ Công ty TNHH Thiết bị Hạo Minh",
+              120000000
+            ],
+            [
+              "02/12/2026",
+              "Nhận từ Công ty TNHH Thiết bị Hạo Minh",
+              90000000
+            ]
+          ],
+          "note": "Tổng ghi có liên quan trong kỳ: 210.000.000 đồng; số dư cuối kỳ tại 06/12/2026: 255.000.000 đồng. Sao kê chỉ chứng minh giao dịch giữa các tài khoản được nêu.",
+          "stamp": [
+            "ĐÃ XÁC NHẬN",
+            "ĐIỆN TỬ"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần D · Tài khoản cá nhân Lê Thu Hạnh",
+      "mau": "mau-sao-ke-ngan-hang",
+      "data": {
+        "st": {
+          "bank": "NGÂN HÀNG THỊNH HÀ",
+          "bankSub": "(HƯ CẤU) · Trích xuất theo yêu cầu Tổ điều tra · Niêm phong: NP-BK-011",
+          "no": "TH-1312-04D",
+          "title": "SAO KÊ TÀI KHOẢN — PHẦN D",
+          "sub": "Kỳ sao kê: Từ 25/11/2026 đến 06/12/2026 · Ngày trích xuất: 13/12/2026",
+          "info": [
+            [
+              "Chủ tài khoản",
+              "LÊ THU HẠNH"
+            ],
+            [
+              "Số tài khoản",
+              "0600-5522-631 (hư cấu)"
+            ],
+            [
+              "Loại tiền",
+              "VND"
+            ],
+            [
+              "Số dư đầu kỳ",
+              null
+            ]
+          ],
+          "open": 12000000,
+          "rows": [
+            [
+              "03/12/2026",
+              "Nhận từ Công ty TNHH Thiết bị Hạo Minh — hỗ trợ hồ sơ",
+              90000000
+            ]
+          ],
+          "note": "Tổng ghi có liên quan trong kỳ: 90.000.000 đồng; số dư cuối kỳ tại 06/12/2026: 102.000.000 đồng. Sao kê không tự chứng minh mục đích thực tế của khoản tiền.",
+          "stamp": [
+            "ĐÃ XÁC NHẬN",
+            "ĐIỆN TỬ"
+          ]
+        }
+      }
+    }
+  ]
+}

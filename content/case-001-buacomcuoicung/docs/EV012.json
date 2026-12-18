@@ -1,0 +1,145 @@
+{
+  "id": "EV012",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Lê Thu Hạnh",
+      "sub": "Zolo (hư cấu) · Mã xuất ZL-Q-1202 · Thiết bị Trần Minh Quân · Niêm phong: NP-BK-012",
+      "clock": "15:40",
+      "battery": "74%",
+      "me": "Trần Minh Quân",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Thứ Ba, 24/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em gửi anh bộ hồ sơ Hạo Minh rồi. Họ có thể giao theo từng đợt, không phải chờ đủ một lần.",
+          "time": "16:42"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh thấy thiếu biên bản nghiệm thu.",
+          "time": "16:45",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Chưa giao thì làm sao có nghiệm thu. Họ gửi danh sách trước, phần còn lại bổ sung sau.",
+          "time": "16:47"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Ba đợt đều phải có xác nhận. Anh đã ghi chú rõ rồi.",
+          "time": "16:51",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em biết. Em sẽ để phần đó trong danh sách cần bổ sung. Anh xem phần giá trước đi.",
+          "time": "16:54"
+        },
+        {
+          "t": "day",
+          "text": "Thứ Năm, 26/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Bên đó báo cần chuyển đợt đầu hôm nay?",
+          "time": "09:12",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Dạ. Họ nói lịch hàng đã giữ. Nếu mình lùi thì phải xếp lại.",
+          "time": "09:14"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh đã ký bộ này hôm qua. Nhớ theo sát phần chứng từ.",
+          "time": "09:17",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em sẽ theo. Để em cập nhật trạng thái.",
+          "time": "09:18"
+        },
+        {
+          "t": "day",
+          "text": "Thứ Hai, 30/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Đợt hai vẫn chưa có biên bản giao nhận.",
+          "time": "14:06",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Họ gửi danh sách thiết bị rồi. Em đã đính kèm. Anh xem lại email nhé.",
+          "time": "14:09"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Danh sách không thay cho nghiệm thu.",
+          "time": "14:13",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em hiểu. Nhưng nếu chưa giải ngân thì họ không xuất tiếp. Em sẽ chịu trách nhiệm bổ sung hồ sơ.",
+          "time": "14:16"
+        },
+        {
+          "t": "day",
+          "text": "Thứ Tư, 02/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Đợt cuối chuyển rồi. Em phải chốt giấy tờ với họ.",
+          "time": "10:22",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Dạ. Anh đừng gửi bản nháp ra ngoài lúc này. Để em gom lại một lượt cho thống nhất.",
+          "time": "10:25"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh không muốn phải giải thích vì sao hồ sơ thiếu nữa.",
+          "time": "10:28",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em biết. Em xử lý.",
+          "time": "10:31"
+        },
+        {
+          "t": "sys",
+          "text": "Trần Minh Quân bàn giao lúc 15:30 ngày 13/12/2026 · Lê Hải An lập bản xuất lúc 15:40."
+        }
+      ]
+    }
+  }
+}

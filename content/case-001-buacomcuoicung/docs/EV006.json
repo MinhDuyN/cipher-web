@@ -1,0 +1,119 @@
+{
+  "id": "EV006",
+  "parts": [
+    {
+      "label": "Ảnh 01/04 · Toàn cảnh phòng làm việc",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "p": {
+          "title": "Ảnh số 01/04 · Toàn cảnh phòng làm việc (Niêm phong: NP-BK-006)",
+          "src": "images/case-001-buacomcuoicung_EV006_01.png",
+          "time": "12/12/2026 22:18",
+          "device": "Máy ảnh hiện trường · Tổ điều tra",
+          "scale": "",
+          "tags": [
+            {
+              "n": 1,
+              "x": 58,
+              "y": 66,
+              "label": "Một người đàn ông nằm cạnh bàn làm việc, đầu và vai quay khỏi ống kính, không thấy rõ thương tích"
+            },
+            {
+              "n": 2,
+              "x": 42,
+              "y": 54,
+              "label": "Ghế làm việc bọc nệm nâu sẫm nghiêng sang một bên cạnh bàn"
+            },
+            {
+              "n": 3,
+              "x": 76,
+              "y": 32,
+              "label": "Đèn bàn ánh vàng trên góc bàn làm việc đang bật"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Ảnh 02/04 · Khu vực bàn và vật kim loại màu đồng",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "p": {
+          "title": "Ảnh số 02/04 · Khu vực bàn làm việc (Niêm phong: NP-BK-006)",
+          "src": "images/case-001-buacomcuoicung_EV006_02.png",
+          "time": "12/12/2026 22:24",
+          "device": "Máy ảnh hiện trường · Tổ điều tra",
+          "scale": "10 cm",
+          "tags": [
+            {
+              "n": 1,
+              "x": 48,
+              "y": 36,
+              "label": "Mặt bàn gỗ có chồng giấy tờ, một cây bút và khoảng trống ở mép bàn"
+            },
+            {
+              "n": 2,
+              "x": 62,
+              "y": 76,
+              "label": "Vật kim loại màu đồng xỉn dạng chữ nhật nằm trên sàn gần chân bàn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Ảnh 03/04 · Ghế làm việc và cốc thủy tinh",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "p": {
+          "title": "Ảnh số 03/04 · Ghế nghiêng và cốc thủy tinh (Niêm phong: NP-BK-006)",
+          "src": "images/case-001-buacomcuoicung_EV006_03.png",
+          "time": "12/12/2026 22:31",
+          "device": "Máy ảnh hiện trường · Tổ điều tra",
+          "scale": "10 cm",
+          "tags": [
+            {
+              "n": 1,
+              "x": 38,
+              "y": 54,
+              "label": "Ghế làm việc bọc nệm nâu sẫm nằm nghiêng cạnh bàn, không xác định được thời điểm đổ"
+            },
+            {
+              "n": 2,
+              "x": 67,
+              "y": 72,
+              "label": "Cốc thủy tinh trong nằm nghiêng trên sàn gần chân bàn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Ảnh 04/04 · Góc cửa phòng làm việc",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "p": {
+          "title": "Ảnh số 04/04 · Góc cửa phòng làm việc (Niêm phong: NP-BK-006)",
+          "src": "images/case-001-buacomcuoicung_EV006_04.png",
+          "time": "12/12/2026 22:38",
+          "device": "Máy ảnh hiện trường · Tổ điều tra",
+          "scale": "",
+          "tags": [
+            {
+              "n": 1,
+              "x": 32,
+              "y": 48,
+              "label": "Cửa phòng làm việc mở hé vào trong, không ghi nhận dấu vết cạy phá rõ ràng"
+            },
+            {
+              "n": 2,
+              "x": 64,
+              "y": 42,
+              "label": "Một phần nền gỗ và ánh đèn từ trong phòng hắt ra hành lang"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

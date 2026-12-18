@@ -1,0 +1,130 @@
+{
+  "id": "EV016",
+  "parts": [
+    {
+      "label": "Phần A · Email riêng ngày 18/09/2020",
+      "mau": "mau-email",
+      "data": {
+        "m": {
+          "app": "Hộp thư riêng Trần Quang Vĩnh (Hư cấu) · Niêm phong: NP-BK-016",
+          "mails": [
+            {
+              "from": "Trần Quang Vĩnh <vinh.tq@vinhthanh.example>",
+              "to": "Lê Thu Hạnh <hanh.lt@mail.example>",
+              "cc": "",
+              "bcc": "",
+              "date": "Thứ Sáu, 18/09/2020",
+              "subject": "Những điều không thể gọi là công việc",
+              "flag": "Đã gửi",
+              "body": [
+                "Hạnh,",
+                "Anh không thể tiếp tục gọi những lần gặp riêng của chúng ta là chuyện công việc. Cả hai đều biết mối quan hệ này đã đi xa hơn những gì người ngoài nhìn thấy. Anh biết em muốn có một cuộc sống khác, nhưng anh chưa muốn chuyện giữa chúng ta kết thúc.",
+                "Anh muốn em ở gần gia đình này. Anh sẽ tìm cách để em và Quân có cơ hội tìm hiểu nhau. Em hiểu ý anh, nhưng anh muốn em tự suy nghĩ trước khi trả lời.",
+                "Vĩnh"
+              ],
+              "att": [],
+              "quote": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần B · Email về cuộc gặp với Quân ngày 04/02/2021",
+      "mau": "mau-email",
+      "data": {
+        "m": {
+          "app": "Hộp thư riêng Trần Quang Vĩnh (Hư cấu) · Niêm phong: NP-BK-016",
+          "mails": [
+            {
+              "from": "Trần Quang Vĩnh <vinh.tq@vinhthanh.example>",
+              "to": "Lê Thu Hạnh <hanh.lt@mail.example>",
+              "cc": "",
+              "bcc": "",
+              "date": "Thứ Năm, 04/02/2021",
+              "subject": "Cuộc gặp với Quân",
+              "flag": "Đã gửi",
+              "body": [
+                "Hạnh,",
+                "Anh đã nói với Quân rằng anh muốn hai đứa tìm hiểu nhau. Cuộc gặp sắp tới sẽ được thu xếp như một dịp gặp gỡ bình thường, nhưng em biết anh là người chủ động mở đầu chuyện này. Nếu em đồng ý, anh sẽ tiếp tục thu xếp để hai người tiến tới hôn nhân. Quân không biết quan hệ trước đây giữa chúng ta. Anh không muốn chuyện đó xuất hiện trong cuộc nói chuyện của hai người.",
+                "Anh muốn em cân nhắc nghiêm túc. Em vẫn có quyền từ chối, nhưng anh muốn em hiểu đây không chỉ là một cuộc gặp tình cờ.",
+                "Vĩnh"
+              ],
+              "att": [],
+              "quote": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần C · Phản hồi qua Zolo ngày 06/02/2021 (thiết bị giao cho Hạnh)",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Trần Quang Vĩnh",
+          "sub": "Zolo (hư cấu) · Thiết bị công việc giao cho Lê Thu Hạnh · Xuất 13/12, 16:40",
+          "clock": "16:40",
+          "battery": "68%",
+          "me": "Lê Thu Hạnh",
+          "blocks": [
+            {
+              "t": "day",
+              "text": "Thứ Bảy, 06/02/2021"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Em biết cuộc gặp với Quân là do ông thu xếp.",
+              "time": "21:16",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Em hiểu vì sao anh muốn như vậy.",
+              "time": "21:19"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Em biết chuyện cũ chưa từng đơn giản. Nhưng em đồng ý gặp Quân.",
+              "time": "21:23",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Em có hiểu anh muốn hai đứa đi đến đâu không?",
+              "time": "21:25"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Em hiểu. Nếu sau này thành hôn thì đó là quyết định của em.",
+              "time": "21:27",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Anh sẽ không nhắc lại chuyện trước đây.",
+              "time": "21:29"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Em cũng không muốn Quân biết.",
+              "time": "21:31",
+              "st": "Đã xem"
+            },
+            {
+              "t": "sys",
+              "text": "Quân bàn giao thiết bị công việc ngày 13/12/2026 · Lê Hải An lập bản xuất lúc 16:40."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

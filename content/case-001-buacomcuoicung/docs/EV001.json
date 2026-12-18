@@ -1,0 +1,80 @@
+{
+  "id": "EV001",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "TỔ ĐIỀU TRA",
+      "HỒ SƠ VỤ VIỆC BÌNH KHÊ (HƯ CẤU)"
+    ],
+    "no": "BB-LK-1213-01",
+    "title": "BIÊN BẢN LẤY LỜI KHAI",
+    "sub": "(Lần 1 · Niêm phong: NP-BK-001)",
+    "start": "09 giờ 10, ngày 13/12/2026",
+    "end": "09 giờ 35 cùng ngày",
+    "place": "Phòng ghi lời khai của Tổ điều tra — điểm tiếp nhận hồ sơ Bình Khê",
+    "officer": "Lê Hải An — điều tra viên thuộc Tổ điều tra",
+    "person": {
+      "code": "NV02",
+      "name": "Võ Thị Lành",
+      "born": "1967",
+      "job": "Nội trợ, cùng quản lý gia đình",
+      "address": "Số 18 đường Bến Mộc, khu dân cư Bình Khê, thị trấn Hòa Phúc, huyện An Lưu, tỉnh Minh Giang (địa chỉ hư cấu)",
+      "role": "Vợ ông Trần Quang Vĩnh"
+    },
+    "opening": "Người được hỏi đã được thông báo mục đích ghi lời khai, cam đoan trình bày theo những gì trực tiếp biết và có quyền đọc lại, sửa đổi trước khi ký.",
+    "pages": [
+      [
+        {
+          "q": "Bà có quan hệ thế nào với ông Trần Quang Vĩnh?",
+          "a": "Tôi là vợ ông Vĩnh. Chúng tôi sống ở nhà số 18 đường Bến Mộc. Quân là con trai, Hạnh là vợ Quân. Phát là em trai ông Vĩnh."
+        },
+        {
+          "q": "Tối 12/12, những ai dùng bữa tại nhà?",
+          "a": "Ông Vĩnh, tôi, Quân, Hạnh với chú Phát. Hảo làm trong bếp, có dọn đồ ăn. Hảo không ngồi ăn cùng."
+        },
+        {
+          "q": "Trong bữa cơm có chuyện gì đáng chú ý không?",
+          "a": "Ông Vĩnh nói có một khoản đầu tư cần xem lại. Ông bảo đầu tuần sẽ đưa hồ sơ đi đối chiếu. Quân hỏi lại vài câu. Tôi không nhớ nguyên văn. Mấy chuyện làm ăn của ông ấy, nhiều khi tôi không được biết hết."
+        },
+        {
+          "q": "Bà có tranh luận với ông Vĩnh không?",
+          "a": "Có chuyện tiền bạc. Ông ấy hay tự quyết rồi mới nói với tôi. Tôi không muốn đem giấy tờ nhà ra bảo đảm cho việc làm ăn. Chuyện đó chúng tôi cãi nhau mấy lần, không phải tối hôm đó mới có."
+        }
+      ],
+      [
+        {
+          "q": "Sau bữa cơm, bà ở đâu?",
+          "a": "Tôi ở phòng ăn một lúc rồi vào bếp. Hảo dọn chén. Quân đi ra đi vào phòng khách. Hạnh có lúc ở bếp phụ Hảo dọn chén, sau đó tôi không để ý nữa. Chú Phát nói có việc phải ghé kho."
+        },
+        {
+          "q": "Bà có vào phòng làm việc của ông Vĩnh tối hôm đó không?",
+          "a": "Tôi không nhớ mình có vào hay không. Tôi không có việc gì cần vào đó. Ông ấy đóng cửa thì tôi cũng không muốn hỏi."
+        },
+        {
+          "q": "Bà có biết ông Vĩnh thường tiếp ai riêng trong phòng làm việc không?",
+          "a": "Tôi biết ông ấy có những lúc muốn yên tĩnh, không cho ai làm phiền. Còn khách là ai thì ông ấy không nói. Tôi cũng không hỏi. Vợ chồng già rồi, có những chuyện hỏi ra lại thêm mệt."
+        },
+        {
+          "q": "Bà có nghe tiếng cãi nhau hoặc tiếng đồ vật rơi trong khoảng sau 21 giờ không?",
+          "a": "Tôi có nghe tiếng gì đó ở phía cuối nhà, nhưng lúc ấy trong bếp cũng có tiếng nước với chén đĩa. Tôi không dám chắc là tiếng gì. Tôi không nghe rõ ai nói."
+        }
+      ],
+      [
+        {
+          "q": "Bà phát hiện ông Vĩnh trong tình trạng nào?",
+          "a": "Khoảng hơn 22 giờ, tôi đi gọi ông ấy vì đèn phòng còn sáng. Cửa phòng không đóng hẳn. Ông nằm cạnh bàn, ghế nghiêng xuống. Tôi gọi mấy lần không thấy trả lời nên chạy ra gọi mọi người."
+        },
+        {
+          "q": "Trước đó bà có thấy ai đi vào hoặc đi ra phòng làm việc không?",
+          "a": "Tôi không nhìn rõ. Tôi không muốn nói điều mình không chắc."
+        },
+        {
+          "q": "Bà có biết ông Vĩnh đang định giao hồ sơ cho ai không?",
+          "a": "Ông chỉ nói sáng thứ Hai sẽ đưa hồ sơ đi đối chiếu. Ông không nói tên người nhận trước mặt tôi."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 09:35 cùng ngày. Người được hỏi xác nhận nội dung trên là lời trình bày của mình; những phần không nhớ rõ đã được ghi đúng là không nhớ rõ.",
+    "initials": "Lành"
+  }
+}

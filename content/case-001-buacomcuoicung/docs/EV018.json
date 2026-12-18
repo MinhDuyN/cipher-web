@@ -1,0 +1,132 @@
+{
+  "id": "EV018",
+  "parts": [
+    {
+      "label": "Phần A · Sổ bìa nâu của Trần Quang Vĩnh",
+      "mau": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "pages": [
+          {
+            "paper": "ruled",
+            "ink": "#1c2430",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "04/12/2026 · Niêm phong: NP-BK-018"
+              },
+              {
+                "t": "l",
+                "text": "Ba lần chuyển. Tổng 420. Hồ sơ giao nhận không có phần nghiệm thu tương ứng trong tập đang kiểm tra. Cần xem sao kê bên nhận, không kết luận chỉ từ bộ chứng từ trong nhà."
+              }
+            ]
+          },
+          {
+            "paper": "ruled",
+            "ink": "#1c2430",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "06/12/2026"
+              },
+              {
+                "t": "l",
+                "text": "Báo cáo của bên kiểm soát: cả ba hồ sơ do Hạnh lập, Quân ký, không có giấy giao nhận. Bên nhận là Hạo Minh, người đại diện tên Khang. Chưa có sao kê bên nhận nên chưa biết tiền đi tiếp đâu."
+              }
+            ]
+          },
+          {
+            "paper": "ruled",
+            "ink": "#1c2430",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "08/12/2026"
+              },
+              {
+                "t": "l",
+                "text": "Không chỉ là người đại diện công ty. Trong trao đổi riêng của Hạnh và Khang có chuyện “phần của em”, chuyện đừng để mình lần ra, và cả những câu không còn là công việc. Chưa kết luận vội; xem lại nguồn và ngày tháng đã."
+              }
+            ]
+          },
+          {
+            "paper": "ruled",
+            "ink": "#1c2430",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "09/12/2026"
+              },
+              {
+                "t": "l",
+                "text": "Tìm lại thư cũ. Chuyện trước ngày cưới không thể tiếp tục được dùng để giữ mọi người trong im lặng. Mình đã đi quá xa khi nghĩ có thể sắp xếp cuộc đời người khác."
+              }
+            ]
+          },
+          {
+            "paper": "ruled",
+            "ink": "#1c2430",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "10/12/2026"
+              },
+              {
+                "t": "l",
+                "text": "Dừng giải ngân. Sáng thứ Hai 14/12 giao hồ sơ cho đơn vị đối chiếu độc lập theo kế hoạch. Sau đó nói với Quân. Không dùng chuyện cũ để đe dọa; phải nói rõ sự thật."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "Phần B · Tin nhắn Zolo tối 12/12/2026 (điện thoại Trần Quang Vĩnh)",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Lê Thu Hạnh",
+          "sub": "Zolo (hư cấu) · Điện thoại cá nhân Trần Quang Vĩnh · Trích xuất 13/12, 17:00",
+          "clock": "17:00",
+          "battery": "54%",
+          "me": "Trần Quang Vĩnh",
+          "blocks": [
+            {
+              "t": "day",
+              "text": "Thứ Bảy, 12/12/2026"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Sau bữa cơm em qua phòng làm việc. Có vài chuyện phải nói trực tiếp.",
+              "time": "20:48"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Được. Đừng gọi người khác vào. Chúng ta nói cho xong.",
+              "time": "20:51",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Chỉ nói chuyện hồ sơ thôi, phải không?",
+              "time": "20:53"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Không chỉ có hồ sơ nữa.",
+              "time": "20:55",
+              "st": "Đã xem"
+            },
+            {
+              "t": "sys",
+              "text": "Phần trích xuất kết thúc ở tin nhắn 20:55; không có tin nhắn nào khác trong ngày 12/12."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

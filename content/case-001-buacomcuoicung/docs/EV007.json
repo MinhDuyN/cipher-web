@@ -1,0 +1,87 @@
+{
+  "id": "EV007",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "TỔ ĐIỀU TRA",
+            "HỒ SƠ VỤ VIỆC BÌNH KHÊ (HƯ CẤU)",
+            "Số: HS-KN-1212-01"
+          ],
+          "date": "Bình Khê, ngày 12 tháng 12 năm 2026"
+        },
+        {
+          "t": "title",
+          "text": "BÁO CÁO GHI NHẬN BAN ĐẦU TẠI HIỆN TRƯỜNG",
+          "sub": "Địa điểm: Nhà số 18 đường Bến Mộc, khu dân cư Bình Khê · Niêm phong: NP-BK-007"
+        },
+        {
+          "t": "h",
+          "text": "1. THÔNG TIN NGƯỜI ĐƯỢC GHI NHẬN"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Họ tên",
+              "Trần Quang Vĩnh"
+            ],
+            [
+              "Giới tính / Tuổi",
+              "Nam, 62 tuổi"
+            ],
+            [
+              "Vị trí phát hiện",
+              "Sàn phòng làm việc, cạnh bàn gỗ (phát hiện khoảng 22:10 ngày 12/12/2026)"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "2. QUAN SÁT BAN ĐẦU"
+        },
+        {
+          "t": "p",
+          "text": "Nạn nhân có chấn thương vùng đầu. Tại khu vực gần bàn làm việc có ghế bị nghiêng/đổ, cốc thủy tinh nằm nghiêng và một vật kim loại màu đồng."
+        },
+        {
+          "t": "p",
+          "text": "Cửa phòng làm việc mở hé tại thời điểm ghi nhận. Không ghi nhận dấu hiệu cạy phá rõ ràng ở cửa trong phạm vi quan sát ban đầu."
+        },
+        {
+          "t": "h",
+          "text": "3. NHẬN ĐỊNH BAN ĐẦU"
+        },
+        {
+          "t": "p",
+          "text": "Ghi nhận chấn thương vùng đầu có tính chất phù hợp với tác động của vật cứng; nạn nhân được phát hiện khi đã tử vong. Thông tin ban đầu trong hồ sơ vụ việc cho rằng chấn thương vùng đầu liên quan trực tiếp đến tình trạng tử vong; báo cáo này không thay thế kết luận chuyên môn y tế/pháp y."
+        },
+        {
+          "t": "p",
+          "text": "Tài liệu ở giai đoạn này chưa đủ cơ sở phân biệt cú va chạm do tai nạn với tác động có chủ ý. Không xác định được vật kim loại màu đồng tại hiện trường là vật gây chấn thương."
+        },
+        {
+          "t": "h",
+          "text": "4. GIỚI HẠN GHI NHẬN"
+        },
+        {
+          "t": "p",
+          "text": "Đây là ghi nhận ban đầu, không phải kết luận giám định toàn diện. Không có kết quả dấu vân tay, ADN, giám định hung khí hoặc nhận dạng người gây thương tích trong tài liệu này. Không ghi nhận thời điểm tử vong chính xác tới phút."
+        },
+        {
+          "t": "p",
+          "text": "Thời điểm lập báo cáo: 23 giờ 10 ngày 12/12/2026."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "ĐIỀU TRA VIÊN LÊ HẢI AN"
+          ]
+        }
+      ]
+    ]
+  }
+}
