@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { PlayerAssetRef } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
@@ -532,6 +532,423 @@ function SystemLog({ data }: { data: any }) {
   );
 }
 
+function parseTranscriptSeconds(timeStr: string): number {
+  const parts = String(timeStr).split(':').map(Number);
+  if (parts.some((n) => Number.isNaN(n))) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return parts[0] ?? 0;
+}
+
+function AudioVideoTranscript({
+  data,
+  assets,
+}: {
+  data: any;
+  assets: readonly PlayerAssetRef[];
+}) {
+  const mediaRef = useRef<HTMLAudioElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [mediaFailed, setMediaFailed] = useState(false);
+  const record = data?.m ?? data?.data?.m ?? data;
+  const isVideo = record?.kind === 'video';
+  const mediaAsset = assets.find((asset) => asset.category === 'audio') ?? assets[0];
+  const mediaUrl = mediaAsset ? getValidatedAssetDeliveryUrl(mediaAsset) : null;
+  const lines: any[][] = Array.isArray(record?.lines) ? record.lines : [];
+
+  const handleSeek = (timeStr: string) => {
+    const el = isVideo ? videoRef.current : mediaRef.current;
+    if (!el) return;
+    try {
+      el.currentTime = parseTranscriptSeconds(timeStr);
+      void el.play().catch(() => {});
+    } catch {
+      // ignore media seek errors before metadata loads
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-[#2b333d] bg-[#171b20] text-[#dfe5ea] shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f1215] px-4 py-2.5 text-xs text-[#9aa6b0]">
+        <span className="font-medium text-[#e6edf5]">{record?.title}</span>
+        <span className="font-mono text-[11px] uppercase">
+          {isVideo ? 'Video' : 'Âm thanh'}
+        </span>
+      </div>
+
+      <div className="space-y-3 border-b border-[#232a31] p-4">
+        {mediaUrl && !mediaFailed ? (
+          isVideo ? (
+            <video
+              ref={videoRef}
+              controls
+              preload="metadata"
+              src={mediaUrl}
+              onError={() => setMediaFailed(true)}
+              className="w-full rounded bg-black"
+            />
+          ) : (
+            <audio
+              ref={mediaRef}
+              controls
+              preload="metadata"
+              src={mediaUrl}
+              onError={() => setMediaFailed(true)}
+              className="w-full"
+            />
+          )
+        ) : (
+          <div className="flex aspect-[16/4] items-center justify-center rounded border border-[#303844] bg-[#101419] px-4 text-center font-mono text-xs text-[#8f9ba5]">
+            {mediaFailed
+              ? 'Tệp âm thanh/video hiện không tải được.'
+              : 'Chưa có tệp phát trực tiếp; sử dụng bản gỡ băng bên dưới.'}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#8f9ba5]">
+          {record?.dur && <span>Thời lượng: {record.dur}</span>}
+          {record?.device && <span>Nguồn: {record.device}</span>}
+        </div>
+      </div>
+
+      <div className="divide-y divide-[#232a31] px-3 py-2">
+        {lines.map((line, index) => {
+          const time = String(line?.[0] ?? '');
+          const speaker = String(line?.[1] ?? '');
+          const text = String(line?.[2] ?? '');
+          const isNote = Boolean(line?.[3]);
+          return (
+            <button
+              key={`${time}-${index}`}
+              type="button"
+              onClick={() => handleSeek(time)}
+              className={[
+                'flex w-full items-start gap-3 px-2 py-2 text-left text-sm leading-relaxed transition-colors hover:bg-[#202830]',
+                isNote ? 'italic text-[#8f9ba5]' : 'text-[#dfe5ea]',
+              ].join(' ')}
+            >
+              <span className="w-12 shrink-0 font-mono text-xs text-[#7aa7d6]">{time}</span>
+              <span className="w-24 shrink-0 text-xs font-medium text-[#9bb0c3]">
+                {speaker}
+              </span>
+              <span className="min-w-0 flex-1">{text}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function formatVnd(amount: number): string {
+  return `${amount < 0 ? '−' : ''}${Math.abs(amount).toLocaleString('vi-VN')}`;
+}
+
+function BankStatement({ data }: { data: any }) {
+  const st = data?.st ?? data?.data?.st ?? data;
+  const open = Number(st?.open ?? 0);
+  const rows: any[][] = Array.isArray(st?.rows) ? st.rows : [];
+  const info: any[][] = Array.isArray(st?.info) ? st.info : [];
+  const stamp: string[] = Array.isArray(st?.stamp) ? st.stamp : [];
+
+  let runningBalance = open;
+  let totalDebit = 0;
+  let totalCredit = 0;
+  const computedRows = rows.map((row) => {
+    const amount = Number(row?.[2] ?? 0);
+    runningBalance += amount;
+    if (amount < 0) totalDebit -= amount;
+    else totalCredit += amount;
+    return {
+      time: String(row?.[0] ?? ''),
+      desc: String(row?.[1] ?? ''),
+      amount,
+      balance: runningBalance,
+    };
+  });
+
+  return (
+    <article
+      className="relative overflow-hidden rounded-sm bg-[#fbfbf9] p-6 text-[13px] leading-relaxed text-[#1b1f24] shadow-xl sm:p-9"
+      style={{ fontFamily: 'Arial, "Segoe UI", sans-serif' }}
+    >
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b-[3px] border-[#0f5c63] pb-3">
+        <b className="text-xl tracking-wide text-[#0f5c63]">{st?.bank}</b>
+        <span className="text-right text-xs text-[#4b5560]">
+          {st?.bankSub}
+          {st?.no && (
+            <>
+              <br />
+              Số: {st.no}
+            </>
+          )}
+        </span>
+      </div>
+
+      <h3 className="mt-5 text-center font-serif text-lg font-bold uppercase text-[#1b1f24]">
+        {st?.title}
+      </h3>
+      {st?.sub && <p className="mt-1 text-center text-xs text-[#4b5560]">{st.sub}</p>}
+
+      {info.length >= 2 && (
+        <table className="mt-4 w-full border-collapse text-xs">
+          <tbody>
+            {[0, 2].map((idx) => {
+              const left = info[idx];
+              const right = info[idx + 1];
+              if (!left && !right) return null;
+              return (
+                <tr key={idx}>
+                  <td className="w-[18%] py-1 pr-2 text-[#4b5560]">{left?.[0]}</td>
+                  <td className="py-1 pr-4 font-semibold">{left?.[1]}</td>
+                  <td className="w-[18%] py-1 pr-2 text-[#4b5560]">{right?.[0]}</td>
+                  <td className="py-1 font-semibold">
+                    {right?.[1] === null ? formatVnd(open) : right?.[1]}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full border-collapse text-xs">
+          <thead>
+            <tr className="bg-[#0f5c63] text-left text-white">
+              <th className="px-2.5 py-2 font-semibold">Thời gian</th>
+              <th className="px-2.5 py-2 font-semibold">Nội dung giao dịch</th>
+              <th className="px-2.5 py-2 text-right font-semibold">Ghi nợ</th>
+              <th className="px-2.5 py-2 text-right font-semibold">Ghi có</th>
+              <th className="px-2.5 py-2 text-right font-semibold">Số dư</th>
+            </tr>
+          </thead>
+          <tbody>
+            {computedRows.map((row, index) => (
+              <tr key={index} className="border-b border-[#d9dee3]">
+                <td className="whitespace-nowrap px-2.5 py-2 align-top">{row.time}</td>
+                <td className="px-2.5 py-2 align-top">{row.desc}</td>
+                <td className="whitespace-nowrap px-2.5 py-2 text-right align-top tabular-nums">
+                  {row.amount < 0 ? formatVnd(-row.amount) : ''}
+                </td>
+                <td className="whitespace-nowrap px-2.5 py-2 text-right align-top tabular-nums">
+                  {row.amount > 0 ? formatVnd(row.amount) : ''}
+                </td>
+                <td className="whitespace-nowrap px-2.5 py-2 text-right align-top tabular-nums">
+                  {formatVnd(row.balance)}
+                </td>
+              </tr>
+            ))}
+            <tr className="border-t-2 border-[#0f5c63] font-bold">
+              <td colSpan={2} className="px-2.5 py-2.5">
+                Tổng phát sinh · Số dư cuối kỳ
+              </td>
+              <td className="whitespace-nowrap px-2.5 py-2.5 text-right tabular-nums">
+                {formatVnd(totalDebit)}
+              </td>
+              <td className="whitespace-nowrap px-2.5 py-2.5 text-right tabular-nums">
+                {formatVnd(totalCredit)}
+              </td>
+              <td className="whitespace-nowrap px-2.5 py-2.5 text-right tabular-nums">
+                {formatVnd(runningBalance)}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {st?.note && <p className="mt-4 pr-28 text-xs leading-relaxed text-[#4b5560]">{st.note}</p>}
+
+      {stamp.length > 0 && (
+        <div className="mt-4 flex justify-end">
+          <div className="flex h-24 w-24 -rotate-12 items-center justify-center rounded-full border-[3px] border-double border-[#b3261e] p-1 text-center text-[10px] font-bold text-[#b3261e] opacity-80">
+            <span>
+              {stamp[0]}
+              {stamp[1] && (
+                <>
+                  <br />
+                  {stamp[1]}
+                </>
+              )}
+            </span>
+          </div>
+        </div>
+      )}
+
+      <footer className="mt-5 flex justify-between border-t border-[#d9dee3] pt-2.5 text-[11px] text-[#4b5560]">
+        <span>Số: {st?.no}</span>
+        <span>Trang 1/1</span>
+      </footer>
+    </article>
+  );
+}
+
+function HandwrittenNotes({ data }: { data: any }) {
+  const pages: any[] = Array.isArray(data?.pages)
+    ? data.pages
+    : Array.isArray(data?.data?.pages)
+      ? data.data.pages
+      : [];
+
+  return (
+    <div className="space-y-6">
+      {pages.map((page, pageIndex) => {
+        const paper = page?.paper === 'sticky' ? 'sticky' : page?.paper === 'plain' ? 'plain' : 'ruled';
+        const paperClass =
+          paper === 'sticky'
+            ? 'mx-auto max-w-sm bg-[#ffe97a] p-6 shadow-xl'
+            : paper === 'plain'
+              ? 'mx-auto max-w-xl bg-[#faf8f2] p-8 shadow-xl'
+              : 'relative mx-auto max-w-xl bg-[#fdfcf6] py-7 pr-6 pl-14 shadow-xl';
+
+        const ruledStyle: CSSProperties =
+          paper === 'ruled'
+            ? {
+                color: page?.ink ?? '#1c2430',
+                backgroundImage:
+                  'repeating-linear-gradient(transparent 0 33px, #b8cce4 33px 34px)',
+                backgroundPosition: '0 26px',
+                fontFamily: '"Segoe Script", "Brush Script MT", Georgia, serif',
+              }
+            : {
+                color: page?.ink ?? '#1c2430',
+                fontFamily: '"Segoe Script", "Brush Script MT", Georgia, serif',
+              };
+
+        return (
+          <article key={pageIndex} className={paperClass} style={ruledStyle}>
+            {paper === 'ruled' && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 left-10 w-[2px] bg-[#e07a7a]"
+              />
+            )}
+            <div className="space-y-1.5 text-[17px] leading-[34px]">
+              {page?.blocks?.map((block: any, idx: number) => {
+                if (block.t === 'dt') {
+                  return (
+                    <div key={idx} className="text-right font-sans text-xs font-medium text-[#555]">
+                      {block.text}
+                    </div>
+                  );
+                }
+                if (block.t === 'sg') {
+                  return (
+                    <div key={idx} className="pt-2 text-right text-xl font-semibold">
+                      {block.text}
+                    </div>
+                  );
+                }
+                if (block.t === 's') {
+                  return (
+                    <div key={idx} className="line-through decoration-2">
+                      {block.text}
+                    </div>
+                  );
+                }
+                if (block.t === 'i') {
+                  return (
+                    <div key={idx} className="-mt-2 text-sm text-[#8b1c1c]">
+                      {block.text}
+                    </div>
+                  );
+                }
+                if (block.t === 'blot') {
+                  return (
+                    <span
+                      key={idx}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-20 w-20 rounded-full opacity-30"
+                      style={{
+                        left: `${block.x ?? 50}%`,
+                        top: `${block.y ?? 50}%`,
+                        background: 'radial-gradient(#7a4a1e, transparent 70%)',
+                      }}
+                    />
+                  );
+                }
+                return (
+                  <div key={idx} className="break-words">
+                    {block.text}
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+function EmailDocument({ data }: { data: any }) {
+  const m = data?.m ?? data?.data?.m ?? data;
+  const mails: any[] = Array.isArray(m?.mails) ? m.mails : [];
+
+  return (
+    <div className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-[#d5dbe3] bg-[#f3f5f8] text-[#1c2430] shadow-xl">
+      <div className="flex items-center justify-between bg-[#2b3a55] px-4 py-2.5 text-xs text-white">
+        <span className="font-medium">{m?.app ?? 'Hộp thư điện tử'}</span>
+        <span className="text-white/75">Chế độ xem hồ sơ</span>
+      </div>
+      <div className="space-y-3 p-3">
+        {mails.map((mail, index) => (
+          <article key={index} className="rounded border border-[#d5dbe3] bg-white">
+            <header className="border-b border-[#e3e8ee] px-4 py-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-bold text-[#1c2430]">{mail?.subject}</h3>
+                {mail?.flag && (
+                  <span className="rounded-full bg-[#fde9c8] px-2.5 py-0.5 text-[11px] font-semibold text-[#7a5200]">
+                    {mail.flag}
+                  </span>
+                )}
+              </div>
+              <dl className="mt-2 space-y-0.5">
+                {[
+                  ['Từ', mail?.from],
+                  ['Đến', mail?.to],
+                  ['Cc', mail?.cc],
+                  ['Bcc', mail?.bcc],
+                  ['Ngày', mail?.date],
+                ]
+                  .filter(([, value]) => Boolean(value))
+                  .map(([label, value]) => (
+                    <div key={String(label)} className="flex gap-2">
+                      <dt className="w-12 shrink-0 text-[#6b7686]">{label}</dt>
+                      <dd className="min-w-0 break-words">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </header>
+            <div className="space-y-2.5 px-4 py-3.5 text-sm leading-relaxed">
+              {(Array.isArray(mail?.body) ? mail.body : []).map((para: string, pIdx: number) => (
+                <p key={pIdx}>{para}</p>
+              ))}
+            </div>
+            {mail?.quote && (
+              <blockquote className="mx-4 mb-3 border-l-[3px] border-[#c5cdd8] pl-3 text-xs text-[#5b6676]">
+                {mail.quote}
+              </blockquote>
+            )}
+            {Array.isArray(mail?.att) && mail.att.length > 0 && (
+              <div className="flex flex-wrap gap-2 px-4 pb-3">
+                {mail.att.map((att: any[], aIdx: number) => (
+                  <span
+                    key={aIdx}
+                    className="rounded border border-[#cfd6df] bg-[#f3f5f8] px-2.5 py-1 text-xs"
+                  >
+                    {att?.[0]} {att?.[1] ? `· ${att[1]}` : ''}
+                  </span>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function EvidenceTemplateDocument({
   item,
   assetUrl,
@@ -590,8 +1007,21 @@ export function EvidenceTemplateDocument({
   if (item.template === 'mau-cuoc-goi-sms') {
     return <SmsLog data={data.data ?? data} />;
   }
+  if (item.template === 'mau-ghi-am-video') {
+    return <AudioVideoTranscript data={data} assets={item.assets ?? []} />;
+  }
+  if (item.template === 'mau-sao-ke-ngan-hang') {
+    return <BankStatement data={data} />;
+  }
+  if (item.template === 'mau-thu-tay-so-ghi-chep') {
+    return <HandwrittenNotes data={data} />;
+  }
+  if (item.template === 'mau-email') {
+    return <EmailDocument data={data} />;
+  }
 
-  const pages: Page[] = data.data?.pages ?? data.pages ?? [];
+  const rawPages: unknown[] = data.data?.pages ?? data.pages ?? [];
+  const pages: Page[] = rawPages.filter((page): page is Page => Array.isArray(page));
   return (
     <div className="space-y-5">
       {pages.map((page, index) => (

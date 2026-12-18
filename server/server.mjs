@@ -7,6 +7,7 @@ import { actions, newState, view, GameError } from './engine.mjs';
 import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
 import {
   getCaseAssetsForCode,
+  getCaseMediaAssetsForCode,
   getPublicCaseAsset,
   isEvidenceAssetUnlocked,
   normalizeAssetCode,
@@ -23,7 +24,18 @@ const released = isCaseAvailable;
 const files = join(dir, 'files');
 const content = resolve(dir, '..', 'content');
 const assetSigningSecret = process.env.ASSET_SIGNING_SECRET ?? randomBytes(32).toString('hex');
-const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4' };
+const MIME = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.m4a': 'audio/mp4',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+};
 const send = (res, code, data) => res.writeHead(code, {
   'content-type': 'application/json; charset=utf-8',
   'cache-control': 'no-store',
@@ -85,8 +97,10 @@ const publicCase = c => {
 };
 const hydrateEvidence = (e, c, sessionId) => {
   const source = e.data?.source;
-  const caseAssets = getCaseAssetsForCode(content, c.id, e.code);
-  const category = e.type === 'character' ? 'character' : e.type === 'photo' || e.type === 'camera' ? 'scene' : 'evidence';
+  const imageAssets = getCaseAssetsForCode(content, c.id, e.code);
+  const mediaAssets = getCaseMediaAssetsForCode(content, c.id, e.code);
+  const caseAssets = [...imageAssets, ...mediaAssets];
+  const imageCategory = e.type === 'character' ? 'character' : e.type === 'photo' || e.type === 'camera' ? 'scene' : 'evidence';
   const person = e.type === 'character'
     ? c.people.find(person => normalizeAssetCode(person.id) === normalizeAssetCode(e.code))
     : null;
@@ -94,11 +108,12 @@ const hydrateEvidence = (e, c, sessionId) => {
     c.public?.publicCharacters?.some(character =>
       normalizeAssetCode(character.code) === normalizeAssetCode(e.code),
     );
-  const assets = caseAssets.map((asset, index) =>
-    isPublicCharacter
-      ? publicAssetRef(asset, category, `${e.title}${assetsLabel(index, caseAssets.length)}`)
-      : privateAssetRef(asset, sessionId, category, `${e.title}${assetsLabel(index, caseAssets.length)}`),
-  );
+  const assets = caseAssets.map((asset, index) => {
+    const assetCategory = asset.mediaKind === 'audio' ? 'audio' : imageCategory;
+    return isPublicCharacter
+      ? publicAssetRef(asset, assetCategory, `${e.title}${assetsLabel(index, caseAssets.length)}`)
+      : privateAssetRef(asset, sessionId, assetCategory, `${e.title}${assetsLabel(index, caseAssets.length)}`);
+  });
   if (!source) return { ...e, assets, ...(person ? { isVictim: Boolean(person.victim) } : {}) };
   try {
     const file = resolve(content, '..', source);
@@ -142,11 +157,34 @@ const isValidAssetSignature = (sessionId, assetId, expires, token) => {
   const supplied = Buffer.from(token, 'hex');
   return expected.length === supplied.length && timingSafeEqual(expected, supplied);
 };
-const deliverImage = (res, asset) => {
-  res.writeHead(200, {
-    'content-type': MIME[asset.extension] ?? 'application/octet-stream',
+const deliverAsset = (req, res, asset) => {
+  const size = statSync(asset.filePath).size;
+  const contentType = MIME[asset.extension] ?? 'application/octet-stream';
+  const baseHeaders = {
+    'content-type': contentType,
+    'accept-ranges': 'bytes',
     'cache-control': 'private, no-store',
     'x-content-type-options': 'nosniff',
+  };
+  const rangeHeader = typeof req.headers.range === 'string' ? req.headers.range : '';
+  const rangeMatch = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+  if (rangeMatch && size > 0) {
+    const start = rangeMatch[1] ? Number(rangeMatch[1]) : Math.max(0, size - Number(rangeMatch[2] || 0));
+    const end = rangeMatch[1] && rangeMatch[2] ? Math.min(size - 1, Number(rangeMatch[2])) : size - 1;
+    if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || start > end || end >= size) {
+      res.writeHead(416, { ...baseHeaders, 'content-range': `bytes */${size}` });
+      return res.end();
+    }
+    res.writeHead(206, {
+      ...baseHeaders,
+      'content-range': `bytes ${start}-${end}/${size}`,
+      'content-length': String(end - start + 1),
+    });
+    return createReadStream(asset.filePath, { start, end }).pipe(res);
+  }
+  res.writeHead(200, {
+    ...baseHeaders,
+    'content-length': String(size),
   });
   return createReadStream(asset.filePath).pipe(res);
 };
@@ -170,7 +208,7 @@ createServer(async (req, res) => {
       const asset = c && released(c)
         ? getPublicCaseAsset(content, c.id, assetId, publicCharacterCodes)
         : null;
-      return asset ? deliverImage(res, asset) : send(res, 404, { error: 'Không có ảnh công khai' });
+      return asset ? deliverAsset(req, res, asset) : send(res, 404, { error: 'Không có ảnh công khai' });
     }
 
     if (root === 'api' && a === 'sessions' && id && action === 'assets' && assetId && req.method === 'GET') {
@@ -183,10 +221,12 @@ createServer(async (req, res) => {
       const expires = requestUrl.searchParams.get('expires') ?? '';
       const token = requestUrl.searchParams.get('token') ?? '';
       if (!evidence || !isEvidenceAssetUnlocked(state, evidence.id) || !isValidAssetSignature(id, assetId, expires, token))
-        return send(res, 404, { error: 'Không có ảnh được mở khóa' });
-      const asset = getCaseAssetsForCode(content, c.id, evidence.code)
-        .find(item => item.assetId === assetId);
-      return asset ? deliverImage(res, asset) : send(res, 404, { error: 'Không có ảnh được mở khóa' });
+        return send(res, 404, { error: 'Không có tư liệu được mở khóa' });
+      const asset = [
+        ...getCaseAssetsForCode(content, c.id, evidence.code),
+        ...getCaseMediaAssetsForCode(content, c.id, evidence.code),
+      ].find(item => item.assetId === assetId);
+      return asset ? deliverAsset(req, res, asset) : send(res, 404, { error: 'Không có tư liệu được mở khóa' });
     }
 
     if (root === 'files') {

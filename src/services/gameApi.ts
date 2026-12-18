@@ -67,6 +67,7 @@ export interface PublicCaseDTO {
 export interface GameView {
   sessionId: string; stage: number; score: number; done: boolean; lost?: boolean; board: Record<string, unknown>;
   stageTitle: string;
+  stageLeadIn?: string | null;
   case: {
     id: string; code: string; title: string; stageCount: number;
     intro: { speaker: string; text: string }[];
@@ -91,7 +92,7 @@ export interface GameView {
   };
   recaps: { title: string; outro: string; explain: string }[];
   ending: null | { title: string; text: string }[];
-  result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean };
+  result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string };
 }
 
 const s = (id: string) => `/api/sessions/${id}`;
@@ -111,7 +112,7 @@ export const gameApi = {
     id: string,
     a: { taskId: string; choice?: string; statement?: number; evidenceId?: string },
     signal?: AbortSignal,
-  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number } }>(
+  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; wrongMessage?: string } }>(
     `${s(id)}/answer`,
     a,
     signal,
@@ -120,7 +121,7 @@ export const gameApi = {
     id: string,
     a: { taskId: string; choice: string; evidenceIds: readonly string[] },
     signal?: AbortSignal,
-  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean } }>(
+  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string } }>(
     `${s(id)}/submit`,
     a,
     signal,

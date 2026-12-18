@@ -59,10 +59,15 @@ function createConversationEvidence(
     const partData = asRecord(part.data);
     const chat = asRecord(partData?.chat);
     const phone = asRecord(partData?.d);
+    const statement = asRecord(partData?.st);
+    const mailContainer = asRecord(partData?.m);
+    const firstMail = Array.isArray(mailContainer?.mails) ? asRecord(mailContainer.mails[0]) : null;
     const label = typeof part.label === 'string' ? part.label : '';
     const title =
       (typeof chat?.title === 'string' && chat.title) ||
       (typeof phone?.title === 'string' && phone.title) ||
+      (typeof statement?.title === 'string' && statement.title) ||
+      (typeof firstMail?.subject === 'string' && firstMail.subject) ||
       label ||
       item.title;
     const template = typeof part.mau === 'string' ? part.mau : item.template;
@@ -91,6 +96,8 @@ function createConversationEvidence(
       summary:
         (typeof chat?.sub === 'string' && chat.sub) ||
         (typeof phone?.sec === 'string' && phone.sec) ||
+        (typeof statement?.sub === 'string' && statement.sub) ||
+        (typeof mailContainer?.app === 'string' && mailContainer.app) ||
         label ||
         item.summary,
       documentTypeLabel: label || item.documentTypeLabel,
@@ -414,7 +421,7 @@ function RoomPreviewWorkspace({
   const handleTaskSubmit = async (
     choice: string,
     evidenceIds: readonly string[],
-  ): Promise<boolean> => {
+  ): Promise<{ correct: boolean; wrongMessage?: string }> => {
     const task = bundle.gameFlow?.task;
     if (!task || !playerSessionRepository.answerCurrentTask) {
       throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
@@ -434,13 +441,13 @@ function RoomPreviewWorkspace({
         setTaskModalOpen(false);
         setActiveStory(null);
       }
-      return false;
+      return { correct: false, wrongMessage: result?.wrongMessage };
     }
     pendingCorrectRef.current = {
       done: Boolean(updatedBundle.gameFlow?.done),
       stageCleared: result.stageCleared,
     };
-    return true;
+    return { correct: true };
   };
 
   const handleStartNew = async () => {
@@ -1022,12 +1029,21 @@ function RoomPreviewWorkspace({
         <NarrativeOverlay
           eyebrow={activeStory.stage === 0 ? 'Bắt đầu điều tra' : 'Chuyển chặng điều tra'}
           title={
-            bundle.gameFlow.recaps[activeStory.stage - 1]?.title ??
-            bundle.gameFlow.stageTitle
+            bundle.gameFlow.stageLeadIn
+              ? bundle.gameFlow.stageTitle
+              : bundle.gameFlow.recaps[activeStory.stage - 1]?.title ??
+                bundle.gameFlow.stageTitle
           }
           entries={[
             ...(activeStory.stage === 0
-              ? [{ text: bundle.gameFlow.task?.question ?? '' }]
+              ? [
+                  {
+                    text:
+                      bundle.gameFlow.stageLeadIn ??
+                      bundle.gameFlow.task?.question ??
+                      '',
+                  },
+                ]
               : [
                   {
                     text:
@@ -1037,6 +1053,9 @@ function RoomPreviewWorkspace({
                     text:
                       bundle.gameFlow.recaps[activeStory.stage - 1]?.explain ?? '',
                   },
+                  ...(bundle.gameFlow.stageLeadIn
+                    ? [{ text: bundle.gameFlow.stageLeadIn }]
+                    : []),
                 ]),
           ].filter((entry) => Boolean(entry.text))}
           asset={bundle.gameFlow.uiAssets.transitions[activeStory.stage]}

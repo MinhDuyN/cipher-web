@@ -141,4 +141,58 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(chatMarkup).toContain('Bản trích xuất trên máy Phạm Quốc Khải');
     expect(chatMarkup).toContain('Đừng gửi trước khi nghe em giải thích.');
   });
+
+  it('renders audio transcript, bank statements, handwritten notes, and email parts', () => {
+    const caseDir = join(import.meta.dirname, '../../../../content/case-001-buacomcuoicung/docs');
+    const audioDoc = JSON.parse(readFileSync(join(caseDir, 'EV008.json'), 'utf8'));
+    const statementsDoc = JSON.parse(readFileSync(join(caseDir, 'EV011.json'), 'utf8'));
+    const notesDoc = JSON.parse(readFileSync(join(caseDir, 'EV015.json'), 'utf8'));
+    const emailAndChatDoc = JSON.parse(readFileSync(join(caseDir, 'EV016.json'), 'utf8'));
+
+    const expiresAt = new Date(Date.now() + 60_000).toISOString();
+    const audioMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: {
+          template: 'mau-ghi-am-video',
+          templateData: audioDoc,
+          assets: [
+            {
+              assetId: 'ev8-1',
+              category: 'audio',
+              deliveryType: 'private_signed',
+              deliveryUrl: `/api/sessions/s1/assets/ev8-1?expires=${Date.now() + 60_000}&token=${'a'.repeat(64)}`,
+              expiresAt,
+              altText: 'EV008 audio',
+            },
+          ],
+        },
+      }),
+    );
+    const statementMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-sao-ke-ngan-hang', templateData: statementsDoc },
+      }),
+    );
+    const notesMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-thu-tay-so-ghi-chep', templateData: notesDoc },
+      }),
+    );
+    const emailMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-email', templateData: emailAndChatDoc },
+      }),
+    );
+
+    expect(audioMarkup).toContain('<audio');
+    expect(audioMarkup).toContain('03:48');
+    expect(audioMarkup).toContain('Tôi đã đối chiếu lại ba lần chuyển');
+    expect(statementMarkup).toContain('SAO KÊ TÀI KHOẢN — PHẦN A');
+    expect(statementMarkup).toContain('420.000.000');
+    expect(statementMarkup).toContain('580.000.000');
+    expect(notesMarkup).toContain('Đừng hỏi khách là ai');
+    expect(notesMarkup).toContain('Vĩnh, 06/12.');
+    expect(emailMarkup).toContain('Những điều không thể gọi là công việc');
+    expect(emailMarkup).toContain('Em hiểu. Nếu sau này thành hôn thì đó là quyết định của em.');
+  });
 });

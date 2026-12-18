@@ -5,7 +5,13 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { actions as a, newState, view } from './engine.mjs';
-import { getCaseAssetsForCode, getPublicCaseAsset, listCaseAssets } from './assets.mjs';
+import {
+  getCaseAssetsForCode,
+  getCaseMediaAssetsForCode,
+  getPublicCaseAsset,
+  listCaseAssets,
+  listCaseMediaAssets,
+} from './assets.mjs';
 import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
 
 test('danh mục backend nhận case mới được thêm khi server vẫn đang chạy', () => {
@@ -126,4 +132,52 @@ test('case assets resolve by case/code and only presentation art is public', () 
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'ending-1', publicCharacterCodes));
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'nv1-1', publicCharacterCodes));
   assert.equal(getPublicCaseAsset(contentDir, c.id, 'ev5-1', publicCharacterCodes), null);
+});
+
+test('vụ án Bữa cơm cuối cùng giữ kín NV07/EV tương lai và phân giải đủ 18 ảnh + 1 audio', () => {
+  const c = JSON.parse(readFileSync(new URL('./cases/case-001-buacomcuoicung.json', import.meta.url)));
+  const contentDir = resolve(fileURLToPath(new URL('../content', import.meta.url)));
+  const assets = listCaseAssets(contentDir, c.id);
+  const mediaAssets = listCaseMediaAssets(contentDir, c.id);
+  const publicCharacterCodes = c.public.publicCharacters.map((character) => character.code);
+
+  assert.equal(assets.length, 18);
+  assert.equal(mediaAssets.length, 1);
+  assert.equal(getCaseAssetsForCode(contentDir, c.id, 'EV006').length, 4);
+  assert.equal(getCaseMediaAssetsForCode(contentDir, c.id, 'EV008')[0]?.filename, 'case-001-buacomcuoicung_EV008_01.mp3');
+  assert.equal(getPublicCaseAsset(contentDir, c.id, 'nv7-1', publicCharacterCodes), null);
+  assert.equal(getPublicCaseAsset(contentDir, c.id, 'ev6-1', publicCharacterCodes), null);
+  assert.equal(getPublicCaseAsset(contentDir, c.id, 'ev8-1', publicCharacterCodes), null);
+
+  const s = newState(c);
+  const initialView = view(c, s);
+  assert.equal(initialView.stageTitle, c.stages[0].title);
+  assert.equal(initialView.stageLeadIn, c.stages[0].leadIn);
+  assert.ok(!initialView.people.some((person) => person.id === 'nv07'));
+  assert.doesNotMatch(JSON.stringify(initialView), /"answer"|"submitEvidence"|"explain"|Đỗ Minh Khang/);
+
+  a.open(c, s, { folderId: 'chars' });
+  a.open(c, s, { folderId: 'm1' });
+  assert.ok(!view(c, s).evidence.some((item) => item.code === 'NV07'));
+  assert.ok(view(c, s).evidence.some((item) => item.code === 'EV008'));
+
+  const wrongM1 = a.answer(c, s, { taskId: 'm1-q1', choice: 'A' });
+  assert.equal(wrongM1.correct, false);
+  assert.equal(wrongM1.wrongMessage, c.stages[0].wrongMessage);
+  assert.equal(a.answer(c, s, { taskId: 'm1-q1', choice: 'B' }).stageCleared, 0);
+
+  a.open(c, s, { folderId: 'm2' });
+  assert.equal(a.submit(c, s, { taskId: 'm2-q1', choice: 'C', evidenceIds: ['ev010', 'ev011'] }).stageCleared, 1);
+
+  a.open(c, s, { folderId: 'm3' });
+  assert.equal(a.answer(c, s, { taskId: 'm3-q1', choice: 'C' }).stageCleared, 2);
+
+  a.open(c, s, { folderId: 'chars' });
+  a.open(c, s, { folderId: 'm4' });
+  const m4View = view(c, s);
+  assert.ok(m4View.people.some((person) => person.id === 'nv07'));
+  assert.ok(m4View.evidence.some((item) => item.code === 'NV07'));
+  assert.equal(a.submit(c, s, { taskId: 'm4-q1', choice: 'C', evidenceIds: ['ev008', 'ev018'] }).stageCleared, 3);
+  assert.equal(view(c, s).done, true);
+  assert.equal(view(c, s).ending.length, 6);
 });

@@ -65,6 +65,7 @@ export interface SessionResumeState {
 export interface SessionGameFlow {
   readonly stage: number;
   readonly stageTitle: string;
+  readonly stageLeadIn?: string | null;
   readonly score: number;
   readonly done: boolean;
   readonly lost: boolean;
@@ -78,7 +79,13 @@ export interface SessionGameFlow {
   readonly recaps: readonly { title: string; outro: string; explain: string }[];
   readonly ending: readonly { title: string; text: string }[] | null;
   readonly task: PlayerTaskView | null;
-  readonly result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean };
+  readonly result?: {
+    correct: boolean;
+    lost?: boolean;
+    stageCleared?: number;
+    submitted?: boolean;
+    wrongMessage?: string;
+  };
   readonly resume: SessionResumeState;
 }
 
@@ -796,9 +803,8 @@ function mapServerBoardState(
 function serverEvidenceCategory(type: string): EvidenceCategory {
   if (type === 'character') return 'character';
   if (type === 'photo' || type === 'camera') return 'scene_photos';
-  if (type === 'chat') return 'documents_records';
+  if (type === 'chat' || type === 'letter' || type === 'document') return 'documents_records';
   if (type === 'log') return 'logs_timeline';
-  if (type === 'document') return 'documents_records';
   return 'forensic_exam';
 }
 
@@ -890,6 +896,7 @@ export function mapServerViewToPlayerSessionBundle(
     gameFlow: {
       stage: v.stage,
       stageTitle: v.stageTitle,
+      stageLeadIn: v.stageLeadIn ?? null,
       score: v.score,
       done: v.done,
       lost: v.lost ?? false,

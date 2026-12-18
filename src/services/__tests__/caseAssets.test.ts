@@ -4,9 +4,11 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   getCaseAssetsForCode,
+  getCaseMediaAssetsForCode,
   getPublicCaseAsset,
   isEvidenceAssetUnlocked,
   listCaseAssets,
+  listCaseMediaAssets,
 } from '../../../server/assets.mjs';
 
 const temporaryDirs: string[] = [];
@@ -88,5 +90,22 @@ describe('dynamic case image resolution', () => {
     expect(isEvidenceAssetUnlocked({ revealed: ['ev-open'] }, 'ev-open')).toBe(true);
     expect(isEvidenceAssetUnlocked({ revealed: ['ev-open'] }, 'ev-locked')).toBe(false);
     expect(isEvidenceAssetUnlocked({}, 'ev-locked')).toBe(false);
+  });
+
+  it('resolves private audio assets by caseId and evidence code without leaking them publicly', () => {
+    const contentDir = mkdtempSync(join(tmpdir(), 'cipher-media-'));
+    temporaryDirs.push(contentDir);
+    const audioDir = join(contentDir, 'case-audio', 'audio');
+    mkdirSync(audioDir, { recursive: true });
+    writeFileSync(join(audioDir, 'case-audio_EV008_01.mp3'), '');
+
+    const media = listCaseMediaAssets(contentDir, 'case-audio');
+    expect(media).toHaveLength(1);
+    expect(getCaseMediaAssetsForCode(contentDir, 'case-audio', 'EV008')[0]).toMatchObject({
+      assetId: 'ev8-1',
+      mediaKind: 'audio',
+      filename: 'case-audio_EV008_01.mp3',
+    });
+    expect(getPublicCaseAsset(contentDir, 'case-audio', 'ev8-1')).toBeNull();
   });
 });

@@ -3,6 +3,7 @@ export interface ResolvedCaseAsset {
   caseId: string;
   code: string;
   index: number;
+  mediaKind?: 'image' | 'audio' | 'video';
   filename: string;
   filePath: string;
   extension: string;
@@ -10,7 +11,13 @@ export interface ResolvedCaseAsset {
 
 export function normalizeAssetCode(code: string): string;
 export function listCaseAssets(contentDir: string, caseId: string): ResolvedCaseAsset[];
+export function listCaseMediaAssets(contentDir: string, caseId: string): ResolvedCaseAsset[];
 export function getCaseAssetsForCode(
+  contentDir: string,
+  caseId: string,
+  code: string,
+): ResolvedCaseAsset[];
+export function getCaseMediaAssetsForCode(
   contentDir: string,
   caseId: string,
   code: string,

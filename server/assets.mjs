@@ -3,6 +3,8 @@ import { join, resolve, sep } from 'node:path';
 
 const CASE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 const IMAGE_PATTERN = /\.(?:png|jpe?g|webp)$/i;
+const AUDIO_PATTERN = /\.(?:mp3|wav|ogg|m4a)$/i;
+const VIDEO_PATTERN = /\.(?:mp4|webm)$/i;
 const PUBLIC_PRESENTATION_CODES = new Set(['intro', 'transition', 'ending']);
 
 export function normalizeAssetCode(code) {
@@ -10,16 +12,16 @@ export function normalizeAssetCode(code) {
   return match ? `${match[1].toUpperCase()}${Number(match[2])}` : code?.toLowerCase();
 }
 
-export function listCaseAssets(contentDir, caseId) {
+function scanAssetDirectory(contentDir, caseId, subdir, filenamePattern, extPattern, mediaKind) {
   if (typeof caseId !== 'string' || !CASE_ID_PATTERN.test(caseId)) return [];
 
   const caseDir = resolve(contentDir, caseId);
-  const imageDir = resolve(caseDir, 'images');
-  if (!imageDir.startsWith(caseDir + sep)) return [];
+  const assetDir = resolve(caseDir, subdir);
+  if (!assetDir.startsWith(caseDir + sep)) return [];
 
   let names;
   try {
-    names = readdirSync(imageDir, { withFileTypes: true })
+    names = readdirSync(assetDir, { withFileTypes: true })
       .filter(entry => entry.isFile())
       .map(entry => entry.name);
   } catch (error) {
@@ -29,9 +31,8 @@ export function listCaseAssets(contentDir, caseId) {
 
   const prefix = `${caseId}_`;
   return names.flatMap(filename => {
-    if (!filename.startsWith(prefix) || !IMAGE_PATTERN.test(filename)) return [];
-    const match = /^(NV0*\d+|EV0*\d+|cover|intro|transition|ending)_(\d+)\.(?:png|jpe?g|webp)$/i
-      .exec(filename.slice(prefix.length));
+    if (!filename.startsWith(prefix) || !extPattern.test(filename)) return [];
+    const match = filenamePattern.exec(filename.slice(prefix.length));
     if (!match) return [];
 
     const code = normalizeAssetCode(match[1]);
@@ -41,16 +42,54 @@ export function listCaseAssets(contentDir, caseId) {
       caseId,
       code,
       index,
+      mediaKind,
       filename,
-      filePath: join(imageDir, filename),
+      filePath: join(assetDir, filename),
       extension: filename.slice(filename.lastIndexOf('.')).toLowerCase(),
     }];
   }).sort((a, b) => a.code.localeCompare(b.code) || a.index - b.index);
 }
 
+export function listCaseAssets(contentDir, caseId) {
+  return scanAssetDirectory(
+    contentDir,
+    caseId,
+    'images',
+    /^(NV0*\d+|EV0*\d+|cover|intro|transition|ending)_(\d+)\.(?:png|jpe?g|webp)$/i,
+    IMAGE_PATTERN,
+    'image',
+  );
+}
+
+export function listCaseMediaAssets(contentDir, caseId) {
+  return [
+    ...scanAssetDirectory(
+      contentDir,
+      caseId,
+      'audio',
+      /^(EV0*\d+)_(\d+)\.(?:mp3|wav|ogg|m4a)$/i,
+      AUDIO_PATTERN,
+      'audio',
+    ),
+    ...scanAssetDirectory(
+      contentDir,
+      caseId,
+      'video',
+      /^(EV0*\d+)_(\d+)\.(?:mp4|webm)$/i,
+      VIDEO_PATTERN,
+      'video',
+    ),
+  ].sort((a, b) => a.code.localeCompare(b.code) || a.index - b.index);
+}
+
 export function getCaseAssetsForCode(contentDir, caseId, code) {
   const normalizedCode = normalizeAssetCode(code);
   return listCaseAssets(contentDir, caseId).filter(asset => asset.code === normalizedCode);
+}
+
+export function getCaseMediaAssetsForCode(contentDir, caseId, code) {
+  const normalizedCode = normalizeAssetCode(code);
+  return listCaseMediaAssets(contentDir, caseId).filter(asset => asset.code === normalizedCode);
 }
 
 export function getPublicCaseAsset(contentDir, caseId, assetId, publicCharacterCodes = []) {

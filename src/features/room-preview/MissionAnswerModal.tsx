@@ -7,7 +7,10 @@ interface MissionAnswerModalProps {
   task: PlayerTaskView;
   evidenceItems: readonly PlayerEvidenceDTO[];
   onClose: () => void;
-  onSubmit: (choice: string, evidenceIds: readonly string[]) => Promise<boolean>;
+  onSubmit: (
+    choice: string,
+    evidenceIds: readonly string[],
+  ) => Promise<{ correct: boolean; wrongMessage?: string }>;
   onRequestHint: () => Promise<void>;
   score: number;
   onCorrectComplete: () => void;
@@ -51,8 +54,8 @@ export function MissionAnswerModal({
     setError(null);
     setFeedback(null);
     try {
-      const correct = await onSubmit(choice, evidenceIds);
-      if (correct) {
+      const outcome = await onSubmit(choice, evidenceIds);
+      if (outcome.correct) {
         setAnswerTone('correct');
         setFeedback(null);
         window.setTimeout(() => {
@@ -61,7 +64,9 @@ export function MissionAnswerModal({
         }, 4000);
       } else {
         setAnswerTone('wrong');
-        setFeedback('Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.');
+        setFeedback(
+          outcome.wrongMessage ?? 'Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.',
+        );
         window.setTimeout(() => setAnswerTone(null), 3500);
       }
     } catch (submitError) {

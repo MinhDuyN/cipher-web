@@ -33,6 +33,7 @@ export function view(c, s) {
       .map(e => ({ ...e, isNew: !s.viewed.includes(e.id) })),
     progress: { viewed: s.viewed.length, total: available(c, s).length },
     stageTitle: c.stages[s.stage]?.title ?? '',
+    stageLeadIn: s.done ? null : (c.stages[s.stage]?.leadIn ?? null),
     task: t && {
       id: t.id, type: t.type, question: t.question, index: s.task + 1, count: c.stages[s.stage].tasks.length,
       options: t.type === 'choice' ? t.options
@@ -92,7 +93,13 @@ export const actions = {
     }
     if (!correct) {
       deduct(s, t.type === 'confront' ? c.penalty?.wrongEvidence ?? 50 : c.penalty?.wrong ?? 250);
-      return s.lost ? { correct, lost: true } : { correct };
+      const wrongMessage = (t.type === 'confront' ? t.statements[s.statement]?.wrongMessage : t.wrongMessage)
+        ?? c.stages[s.stage]?.wrongMessage;
+      return {
+        correct,
+        ...(s.lost ? { lost: true } : {}),
+        ...(wrongMessage ? { wrongMessage } : {}),
+      };
     }
     s.score += 200;
     if (t.type === 'confront' && ++s.statement < t.statements.length) return { correct };
@@ -118,7 +125,12 @@ export const actions = {
     const correct = choiceCorrect && evidenceCorrect;
     if (!correct) {
       deduct(s, c.penalty?.wrongEvidence ?? 50);
-      return s.lost ? { correct, lost: true } : { correct };
+      const wrongMessage = t.wrongMessage ?? c.stages[s.stage]?.wrongMessage;
+      return {
+        correct,
+        ...(s.lost ? { lost: true } : {}),
+        ...(wrongMessage ? { wrongMessage } : {}),
+      };
     }
     s.submissions[t.id] = evidenceIds;
     s.score += 200;
