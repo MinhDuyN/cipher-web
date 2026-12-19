@@ -122,12 +122,24 @@ export function CommandBar({
 
         {/* Right: Panel Toggles, Submit CTA, Settings, Exit */}
         <div className="order-2 flex items-center gap-1.5 sm:gap-2 xl:order-3">
-          <div
-            className="hidden items-center gap-1.5 rounded border border-hairline-strong bg-charcoal px-2.5 py-1.5 font-mono text-xs font-semibold text-brass-soft md:inline-flex"
-            title="Điểm điều tra hiện tại"
-          >
-            <Trophy className="h-3.5 w-3.5" />
-            {score.toLocaleString('vi-VN')} điểm
+          <div className="score-badge rounded-md">
+            <div
+              key={score}
+              className="score-bump inline-flex items-center gap-2 rounded-md border-2 border-brass bg-gradient-to-br from-[#3A2C14] via-[#2A2010] to-obsidian px-3 py-1"
+              title="Điểm điều tra hiện tại"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brass text-obsidian">
+                <Trophy className="h-3.5 w-3.5" />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="hidden font-mono text-[9px] font-semibold tracking-[0.2em] text-brass-soft/80 uppercase sm:block">
+                  Điểm
+                </span>
+                <span className="font-mono text-base font-bold text-[#F3D08E]">
+                  {score.toLocaleString('vi-VN')}
+                </span>
+              </span>
+            </div>
           </div>
 
           <button

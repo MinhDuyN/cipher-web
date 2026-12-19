@@ -64,22 +64,48 @@
   );
 }
 
-@keyframes wrong-answer-flash {
-  0% { opacity: 0; background: rgba(127, 29, 29, 0); }
-  18% { opacity: 1; background: rgba(127, 29, 29, 0.52); }
-  100% { opacity: 0; background: rgba(127, 29, 29, 0); }
+/* Verdict rubber stamp: slams down, holds long enough to read, then fades. */
+@keyframes verdict-stamp-in {
+  0% { opacity: 0; transform: scale(2.6) rotate(-4deg); filter: blur(3px); }
+  55% { opacity: 1; transform: scale(0.92) rotate(-11deg); filter: blur(0); }
+  70% { transform: scale(1.04) rotate(-9deg); }
+  82% { transform: scale(1) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-10deg); }
 }
 
-@keyframes correct-answer-flash {
-  0% { opacity: 0; background: rgba(42, 99, 125, 0); }
-  18% { opacity: 1; background: rgba(72, 153, 194, 0.48); }
-  100% { opacity: 0; background: rgba(42, 99, 125, 0); }
+@keyframes verdict-backdrop-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
-.answer-wrong-flash {
-  animation: wrong-answer-flash 1.35s ease-out both;
+.verdict-backdrop {
+  animation: verdict-backdrop-in 0.25s ease-out both;
 }
 
-.answer-correct-flash {
-  animation: correct-answer-flash 1.45s ease-out both;
+.verdict-stamp {
+  background: rgba(10, 10, 12, 0.35);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25), 0 20px 60px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 0 1px currentColor;
+  mix-blend-mode: screen;
+  animation: verdict-stamp-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Score badge bump when the value changes. */
+@keyframes score-bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.18); box-shadow: 0 0 22px rgba(214, 167, 95, 0.75); }
+  100% { transform: scale(1); }
+}
+
+.score-bump {
+  animation: score-bump 0.7s ease-out;
+}
+
+@keyframes score-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(214, 167, 95, 0.25); }
+  50% { box-shadow: 0 0 16px rgba(214, 167, 95, 0.5); }
+}
+
+.score-badge {
+  animation: score-glow 3s ease-in-out infinite;
 }

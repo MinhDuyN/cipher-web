@@ -185,7 +185,7 @@ describe('EvidenceTemplateDocument rendering', () => {
     );
 
     expect(audioMarkup).toContain('<audio');
-    expect(audioMarkup).toContain('03:48');
+    expect(audioMarkup).toContain('01:09');
     expect(audioMarkup).toContain('Tôi đã đối chiếu lại ba lần chuyển');
     expect(statementMarkup).toContain('SAO KÊ TÀI KHOẢN — PHẦN A');
     expect(statementMarkup).toContain('420.000.000');

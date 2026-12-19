@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Lightbulb, Send, X } from 'lucide-react';
+import { CheckCircle2, Lightbulb, Send, Trophy, X } from 'lucide-react';
 import type { PlayerEvidenceDTO } from '@/types/domain';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
 
@@ -13,7 +13,6 @@ interface MissionAnswerModalProps {
   ) => Promise<{ correct: boolean; wrongMessage?: string }>;
   onRequestHint: () => Promise<void>;
   score: number;
-  onCorrectComplete: () => void;
 }
 
 export function MissionAnswerModal({
@@ -23,7 +22,6 @@ export function MissionAnswerModal({
   onSubmit,
   onRequestHint,
   score,
-  onCorrectComplete,
 }: MissionAnswerModalProps) {
   const [choice, setChoice] = useState('');
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
@@ -31,7 +29,6 @@ export function MissionAnswerModal({
   const [isRequestingHint, setIsRequestingHint] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [answerTone, setAnswerTone] = useState<'wrong' | 'correct' | null>(null);
   const availableEvidence = evidenceItems.filter((item) => item.status !== 'LOCKED');
   const canSubmit =
     Boolean(choice) &&
@@ -55,19 +52,11 @@ export function MissionAnswerModal({
     setFeedback(null);
     try {
       const outcome = await onSubmit(choice, evidenceIds);
-      if (outcome.correct) {
-        setAnswerTone('correct');
-        setFeedback(null);
-        window.setTimeout(() => {
-          onCorrectComplete();
-          onClose();
-        }, 4000);
-      } else {
-        setAnswerTone('wrong');
+      // Correct answers are handled by the page (modal closes, stamp, then narrative).
+      if (!outcome.correct) {
         setFeedback(
           outcome.wrongMessage ?? 'Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.',
         );
-        window.setTimeout(() => setAnswerTone(null), 3500);
       }
     } catch (submitError) {
       setError(
@@ -105,40 +94,6 @@ export function MissionAnswerModal({
       aria-label="Trả lời nhiệm vụ điều tra"
       onClick={isSubmitting ? undefined : onClose}
     >
-      {answerTone && (
-        <div
-          className={[
-            'pointer-events-none fixed inset-0 z-[80] flex items-start justify-center pt-16',
-            answerTone === 'wrong' ? 'answer-wrong-flash' : 'answer-correct-flash',
-          ].join(' ')}
-          aria-live="assertive"
-        >
-          <div
-            className={[
-              'mx-4 flex max-w-md items-center gap-3 rounded-lg border px-5 py-4 shadow-2xl backdrop-blur-md',
-              answerTone === 'wrong'
-                ? 'border-[#F58A8A]/70 bg-[#491818]/95 text-[#FFE2E2]'
-                : 'border-[#75C9F0]/70 bg-[#12384A]/95 text-[#E1F5FF]',
-            ].join(' ')}
-          >
-            {answerTone === 'wrong' ? (
-              <X className="h-5 w-5 shrink-0" />
-            ) : (
-              <CheckCircle2 className="h-5 w-5 shrink-0" />
-            )}
-            <div>
-              <p className="font-serif text-base font-semibold">
-                {answerTone === 'wrong' ? 'Câu trả lời chưa khớp' : 'Lập luận đã được xác nhận'}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed opacity-80">
-                {answerTone === 'wrong'
-                  ? 'Một điểm dữ kiện vẫn chưa khớp. Hãy mở lại hồ sơ và đối chiếu.'
-                  : 'Chứng cứ đang được mở khóa cho chặng điều tra tiếp theo.'}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
       <section
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-hairline-strong bg-charcoal shadow-2xl"
         onClick={(event) => event.stopPropagation()}
@@ -151,8 +106,13 @@ export function MissionAnswerModal({
             <h2 className="mt-1 font-serif text-lg font-semibold text-ink-primary">
               {task.question}
             </h2>
-            <p className="mt-1.5 font-mono text-[11px] text-ink-muted">
-              Điểm điều tra: <span className="font-semibold text-brass-soft">{score.toLocaleString('vi-VN')}</span>
+            <p
+              key={score}
+              className="score-bump mt-2 inline-flex items-center gap-2 rounded-md border-2 border-brass bg-gradient-to-br from-[#3A2C14] to-obsidian px-2.5 py-1 font-mono text-xs text-brass-soft"
+            >
+              <Trophy className="h-3.5 w-3.5 text-brass" />
+              Điểm điều tra:
+              <span className="text-base font-bold text-[#F3D08E]">{score.toLocaleString('vi-VN')}</span>
             </p>
           </div>
           <button
