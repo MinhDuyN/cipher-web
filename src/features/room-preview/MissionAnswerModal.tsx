@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, Lightbulb, Send, X } from 'lucide-react';
+import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
 import type { PlayerEvidenceDTO } from '@/types/domain';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
 
@@ -7,6 +8,8 @@ interface MissionAnswerModalProps {
   task: PlayerTaskView;
   evidenceItems: readonly PlayerEvidenceDTO[];
   onClose: () => void;
+  onUnlockPassword: (password: string) => Promise<void>;
+  onPasswordUnlocked: () => void;
   onSubmit: (
     choice: string,
     evidenceIds: readonly string[],
@@ -20,6 +23,8 @@ export function MissionAnswerModal({
   task,
   evidenceItems,
   onClose,
+  onUnlockPassword,
+  onPasswordUnlocked,
   onSubmit,
   onRequestHint,
   score,
@@ -28,24 +33,54 @@ export function MissionAnswerModal({
   const [choice, setChoice] = useState('');
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [password, setPassword] = useState('');
+  const [isUnlocking, setIsUnlocking] = useState(false);
   const [isRequestingHint, setIsRequestingHint] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [answerTone, setAnswerTone] = useState<'wrong' | 'correct' | null>(null);
+  const [answerTone, setAnswerTone] = useState<'wrong' | null>(null);
   const availableEvidence = evidenceItems.filter((item) => item.status !== 'LOCKED');
+  const needsPassword = task.requiresPassword && !task.passwordUnlocked;
+  const evidenceCount = task.type === 'confront' ? 1 : task.minEvidence;
   const canSubmit =
-    Boolean(choice) &&
-    (!task.requiresEvidence || evidenceIds.length === task.minEvidence);
+    !needsPassword &&
+    task.type !== 'password' &&
+    (task.type === 'confront'
+      ? evidenceIds.length === 1
+      : Boolean(choice) &&
+        (!task.requiresEvidence || evidenceIds.length === task.minEvidence));
 
   const toggleEvidence = (id: string) => {
     setFeedback(null);
     setEvidenceIds((current) =>
       current.includes(id)
         ? current.filter((evidenceId) => evidenceId !== id)
-        : current.length < 2
+        : current.length < evidenceCount
           ? [...current, id]
           : current,
     );
+  };
+
+  const handleUnlockPassword = async () => {
+    if (!password.trim() || isUnlocking) return;
+    setIsUnlocking(true);
+    setError(null);
+    setFeedback(null);
+    try {
+      await onUnlockPassword(password);
+      setPassword('');
+      if (task.type === 'password') onCorrectComplete();
+      else if (task.requiresEvidence) onPasswordUnlocked();
+      else setFeedback('Mật khẩu chính xác. Nhiệm vụ đã được mở khóa.');
+    } catch (unlockError) {
+      setError(
+        unlockError instanceof Error
+          ? unlockError.message
+          : 'Không thể xác thực mật khẩu. Vui lòng thử lại.',
+      );
+    } finally {
+      setIsUnlocking(false);
+    }
   };
 
   const handleSubmit = async () => {
@@ -56,18 +91,13 @@ export function MissionAnswerModal({
     try {
       const outcome = await onSubmit(choice, evidenceIds);
       if (outcome.correct) {
-        setAnswerTone('correct');
-        setFeedback(null);
-        window.setTimeout(() => {
-          onCorrectComplete();
-          onClose();
-        }, 4000);
+        onCorrectComplete();
       } else {
         setAnswerTone('wrong');
         setFeedback(
           outcome.wrongMessage ?? 'Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.',
         );
-        window.setTimeout(() => setAnswerTone(null), 3500);
+        window.setTimeout(() => setAnswerTone(null), 3600);
       }
     } catch (submitError) {
       setError(
@@ -105,40 +135,7 @@ export function MissionAnswerModal({
       aria-label="Trả lời nhiệm vụ điều tra"
       onClick={isSubmitting ? undefined : onClose}
     >
-      {answerTone && (
-        <div
-          className={[
-            'pointer-events-none fixed inset-0 z-[80] flex items-start justify-center pt-16',
-            answerTone === 'wrong' ? 'answer-wrong-flash' : 'answer-correct-flash',
-          ].join(' ')}
-          aria-live="assertive"
-        >
-          <div
-            className={[
-              'mx-4 flex max-w-md items-center gap-3 rounded-lg border px-5 py-4 shadow-2xl backdrop-blur-md',
-              answerTone === 'wrong'
-                ? 'border-[#F58A8A]/70 bg-[#491818]/95 text-[#FFE2E2]'
-                : 'border-[#75C9F0]/70 bg-[#12384A]/95 text-[#E1F5FF]',
-            ].join(' ')}
-          >
-            {answerTone === 'wrong' ? (
-              <X className="h-5 w-5 shrink-0" />
-            ) : (
-              <CheckCircle2 className="h-5 w-5 shrink-0" />
-            )}
-            <div>
-              <p className="font-serif text-base font-semibold">
-                {answerTone === 'wrong' ? 'Câu trả lời chưa khớp' : 'Lập luận đã được xác nhận'}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed opacity-80">
-                {answerTone === 'wrong'
-                  ? 'Một điểm dữ kiện vẫn chưa khớp. Hãy mở lại hồ sơ và đối chiếu.'
-                  : 'Chứng cứ đang được mở khóa cho chặng điều tra tiếp theo.'}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {answerTone && <AnswerFeedbackStamp tone={answerTone} />}
       <section
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-hairline-strong bg-charcoal shadow-2xl"
         onClick={(event) => event.stopPropagation()}
@@ -152,7 +149,7 @@ export function MissionAnswerModal({
               {task.question}
             </h2>
             <p className="mt-1.5 font-mono text-[11px] text-ink-muted">
-              Điểm điều tra: <span className="font-semibold text-brass-soft">{score.toLocaleString('vi-VN')}</span>
+              Điểm điều tra: <span className="font-semibold text-[#75C9F0]">{score.toLocaleString('vi-VN')}</span>
             </p>
           </div>
           <button
@@ -167,8 +164,52 @@ export function MissionAnswerModal({
         </header>
 
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
-          <section className="space-y-2.5">
-            {task.options?.map((option) => (
+          {task.statement && (
+            <section className="rounded-md border border-brass/40 bg-obsidian/80 p-4">
+              <p className="font-mono text-[10px] font-semibold tracking-wider text-brass-soft uppercase">
+                Đối chất {task.statement.index}/{task.statement.count} · {task.statement.source}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-primary">
+                “{task.statement.text}”
+              </p>
+            </section>
+          )}
+
+          {needsPassword && (
+            <section className="rounded-md border border-brass/40 bg-obsidian/80 p-4">
+              <label
+                htmlFor="mission-password"
+                className="block font-mono text-xs font-semibold tracking-wider text-brass-soft uppercase"
+              >
+                Nhập mật khẩu để mở khóa
+              </label>
+              <div className="mt-2 flex gap-2">
+                <input
+                  id="mission-password"
+                  type="password"
+                  autoComplete="off"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') void handleUnlockPassword();
+                  }}
+                  className="min-w-0 flex-1 rounded border border-hairline-strong bg-charcoal px-3 py-2 text-sm text-ink-primary focus:border-brass focus:outline-none"
+                />
+                <button
+                  type="button"
+                  disabled={!password.trim() || isUnlocking}
+                  onClick={() => void handleUnlockPassword()}
+                  className="rounded border border-brass bg-brass px-3 py-2 text-xs font-semibold text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isUnlocking ? 'Đang kiểm tra…' : 'Mở khóa'}
+                </button>
+              </div>
+            </section>
+          )}
+
+          {!needsPassword && task.type !== 'confront' && task.type !== 'password' && (
+            <section className="space-y-2.5">
+              {task.options?.map((option) => (
               <label
                 key={option.id}
                 className={[
@@ -192,13 +233,16 @@ export function MissionAnswerModal({
                 <span>{option.label}</span>
               </label>
             ))}
-          </section>
+            </section>
+          )}
 
-          {task.requiresEvidence && (
+          {!needsPassword && (task.requiresEvidence || task.type === 'confront') && (
             <section>
               <div className="mb-2 flex items-center justify-between gap-3">
                 <h3 className="font-mono text-xs font-semibold tracking-wider text-brass-soft uppercase">
-                  Vật chứng hỗ trợ · chọn đúng {task.minEvidence}
+                  {task.type === 'confront'
+                    ? 'Chọn chứng cứ bác bỏ lời khai'
+                    : `Vật chứng hỗ trợ · chọn đúng ${task.minEvidence}`}
                 </h3>
                 <span className="font-mono text-[11px] text-ink-muted">
                   {evidenceIds.length} đã chọn
@@ -279,9 +323,13 @@ export function MissionAnswerModal({
 
         <footer className="flex items-center justify-between gap-3 border-t border-hairline bg-obsidian/80 px-5 py-4">
           <span className="font-mono text-[11px] text-ink-muted">
-            {task.requiresEvidence
-              ? `Cần chọn ${task.minEvidence} vật chứng`
-              : 'Đáp án sẽ được xác thực trên máy chủ'}
+            {needsPassword
+              ? 'Mở khóa trước khi trả lời'
+              : task.type === 'confront'
+                ? 'Cần chọn 1 chứng cứ'
+                : task.requiresEvidence
+                  ? `Cần chọn ${task.minEvidence} vật chứng`
+                  : 'Đáp án sẽ được xác thực trên máy chủ'}
           </span>
           <button
             type="button"

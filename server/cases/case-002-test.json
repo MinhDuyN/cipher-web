@@ -368,6 +368,7 @@
             { "id": "unknown", "label": "Không có căn cứ để xác định bất kỳ người nào cần điều tra thêm." }
           ],
           "answer": "khai",
+          "suspectAnswer": "nv05",
           "hints": [
             "Xác định bản ghi nào cho thấy người khai đã quay lại và hồ sơ dụng cụ nào ghi T-04.",
             "Chọn hai vật chứng trực tiếp ghi nhận lượt vào và việc lấy/trả dụng cụ."

@@ -1,0 +1,16 @@
+{
+  "id": "ev013",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "plain",
+        "blocks": [
+          { "t": "dt", "text": "[NGÀY GIỜ]" },
+          { "text": "[GHI CHÚ CUỐI CÙNG]" },
+          { "t": "sg", "text": "[CHỮ KÝ]" }
+        ]
+      }
+    ]
+  }
+}

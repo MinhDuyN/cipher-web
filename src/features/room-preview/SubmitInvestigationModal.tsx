@@ -12,10 +12,13 @@ import {
 import { useAsyncMutation } from '@/hooks/useAsyncMutation';
 import type {
   MissionSubmissionRequest,
-  MissionSubmissionResponse,
   SessionEvidenceState,
   UnlockedPlayerEvidenceDTO,
 } from '@/types/domain';
+import type {
+  PlayerMissionSubmissionResult,
+  PlayerSessionBundle,
+} from '@/services/playerSessionRepository';
 import type {
   PreviewConclusionOption,
   PreviewSuspectOption,
@@ -29,10 +32,12 @@ interface SubmitInvestigationModalProps {
   evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
   suspectOptions: readonly PreviewSuspectOption[];
   conclusionOptions: readonly PreviewConclusionOption[];
+  minEvidence: number;
   onSubmitInvestigation: (
     request: MissionSubmissionRequest,
     signal: AbortSignal,
-  ) => Promise<MissionSubmissionResponse>;
+  ) => Promise<PlayerMissionSubmissionResult>;
+  onCorrectComplete: (bundle: PlayerSessionBundle) => void;
   onClose: () => void;
 }
 
@@ -44,11 +49,13 @@ export function SubmitInvestigationModal({
   evidenceStates,
   suspectOptions,
   conclusionOptions,
+  minEvidence,
   onSubmitInvestigation,
+  onCorrectComplete,
   onClose,
 }: SubmitInvestigationModalProps) {
   const supportingEvidence = unlockedEvidence.filter((item) => item.category !== 'character');
-  const [step, setStep] = useState<'select' | 'review' | 'confirmed'>('select');
+  const [step, setStep] = useState<'select' | 'review' | 'confirmed' | 'needs_revision'>('select');
   const [selectedSuspectId, setSelectedSuspectId] = useState<string>(
     suspectOptions[0]?.id ?? '',
   );
@@ -62,6 +69,8 @@ export function SubmitInvestigationModal({
     conclusionOptions[0]?.id ?? '',
   );
   const [optionalNote, setOptionalNote] = useState('');
+  const [submissionResult, setSubmissionResult] =
+    useState<PlayerMissionSubmissionResult | null>(null);
 
   const {
     state: submitState,
@@ -78,7 +87,7 @@ export function SubmitInvestigationModal({
   const isSubmitting = submitState.status === 'submitting';
 
   const handleSafeClose = () => {
-    if (isSubmitting) return;
+    if (isSubmitting || submissionResult?.correct) return;
     onClose();
   };
 
@@ -94,13 +103,18 @@ export function SubmitInvestigationModal({
       optionalNote,
     });
     if (result) {
-      setStep('confirmed');
+      setSubmissionResult(result);
+      setStep(result.correct ? 'confirmed' : 'needs_revision');
     }
   };
 
   const toggleEvidence = (id: string) => {
     setSelectedEvidenceIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+      prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : prev.length < 2
+          ? [...prev, id]
+          : prev,
     );
   };
 
@@ -117,7 +131,8 @@ export function SubmitInvestigationModal({
   const canProceedToReview =
     Boolean(selectedSuspectId) &&
     Boolean(selectedConclusionId) &&
-    selectedEvidenceIds.length > 0;
+    selectedEvidenceIds.length >= minEvidence &&
+    selectedEvidenceIds.length <= 2;
 
   return (
     <div
@@ -140,12 +155,13 @@ export function SubmitInvestigationModal({
             <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
               {step === 'select' && 'Bước 1/2 — Chọn kết luận điều tra'}
               {step === 'review' && 'Bước 2/2 — Rà soát & xác nhận'}
-              {step === 'confirmed' && 'Đã ghi nhận'}
+              {step === 'confirmed' && 'Kết luận chính xác'}
+              {step === 'needs_revision' && 'Cần xem lại kết luận'}
             </h2>
           </div>
           <button
             type="button"
-            disabled={isSubmitting}
+            disabled={isSubmitting || Boolean(submissionResult?.correct)}
             onClick={handleSafeClose}
             className="rounded border border-hairline-strong bg-charcoal p-1.5 text-ink-secondary hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
             aria-label="Đóng khung gửi kết quả"
@@ -380,15 +396,23 @@ export function SubmitInvestigationModal({
                 <Info className="mt-0.5 h-5 w-5 shrink-0 text-brass-soft" />
                 <div>
                   <p className="font-semibold text-ink-primary">
-                    Kết quả đã được ghi nhận.
+                    Kết luận chính xác.
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                    Luồng nộp kết quả này chỉ dùng để kiểm thử trải nghiệm chọn cấu trúc của Build
-                    02.1. Trong phiên bản chính thức, toàn bộ lựa chọn sẽ được xác thực trực tiếp
-                    trên máy chủ theo dữ liệu canon.
+                    {submissionResult?.message}
                   </p>
                 </div>
               </div>
+            </div>
+          )}
+
+          {step === 'needs_revision' && (
+            <div
+              role="alert"
+              className="rounded-lg border border-[#C85454]/60 bg-[#A33B3B]/15 p-5 text-sm leading-relaxed text-[#F2B8B5]"
+            >
+              <p className="font-semibold">Kết luận chưa chính xác.</p>
+              <p className="mt-2 text-xs">{submissionResult?.message}</p>
             </div>
           )}
         </div>
@@ -453,10 +477,28 @@ export function SubmitInvestigationModal({
           {step === 'confirmed' && (
             <button
               type="button"
-              onClick={onClose}
+              onClick={() => {
+                if (submissionResult) onCorrectComplete(submissionResult.bundle);
+              }}
               className="ml-auto rounded border border-brass bg-brass px-5 py-2 text-xs font-semibold text-obsidian hover:bg-brass-soft"
             >
-              Quay lại bảng điều tra
+              {submissionResult?.bundle.gameFlow?.done
+                ? 'Xem phần kết'
+                : 'Tiếp tục điều tra'}
+            </button>
+          )}
+
+          {step === 'needs_revision' && (
+            <button
+              type="button"
+              onClick={() => {
+                setSubmissionResult(null);
+                resetSubmit();
+                setStep('select');
+              }}
+              className="ml-auto rounded border border-brass bg-brass px-5 py-2 text-xs font-semibold text-obsidian hover:bg-brass-soft"
+            >
+              Chỉnh sửa kết luận
             </button>
           )}
         </div>

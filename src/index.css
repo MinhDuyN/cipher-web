@@ -64,22 +64,43 @@
   );
 }
 
-@keyframes wrong-answer-flash {
-  0% { opacity: 0; background: rgba(127, 29, 29, 0); }
-  18% { opacity: 1; background: rgba(127, 29, 29, 0.52); }
-  100% { opacity: 0; background: rgba(127, 29, 29, 0); }
+@keyframes answer-stamp-entry {
+  0% {
+    opacity: 0;
+    transform: translateY(-42vh) rotate(-16deg) scale(2.15);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(9px) rotate(7deg) scale(0.9);
+  }
+  23% {
+    transform: translateY(-3px) rotate(-5deg) scale(1.04);
+  }
+  31%, 78% {
+    opacity: 1;
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) rotate(-4deg) scale(0.96);
+  }
 }
 
-@keyframes correct-answer-flash {
-  0% { opacity: 0; background: rgba(42, 99, 125, 0); }
-  18% { opacity: 1; background: rgba(72, 153, 194, 0.48); }
-  100% { opacity: 0; background: rgba(42, 99, 125, 0); }
+.answer-stamp {
+  border-style: double;
+  animation: answer-stamp-entry 3.6s cubic-bezier(0.2, 0.75, 0.3, 1) both;
 }
 
-.answer-wrong-flash {
-  animation: wrong-answer-flash 1.35s ease-out both;
+.answer-wrong-stamp {
+  background: radial-gradient(ellipse at center, rgba(127, 29, 29, 0.3), transparent 68%);
 }
 
-.answer-correct-flash {
-  animation: correct-answer-flash 1.45s ease-out both;
+.answer-correct-stamp {
+  background: radial-gradient(ellipse at center, rgba(30, 111, 153, 0.28), transparent 68%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-stamp {
+    animation-duration: 1ms;
+  }
 }

@@ -13,6 +13,15 @@ const deduct = (s, amount) => {
   s.score = Math.max(0, s.score - amount);
   if (s.score === 0) s.lost = true;
 };
+const advanceTask = (c, s) => {
+  s.statement = 0;
+  if (++s.task < c.stages[s.stage].tasks.length) return {};
+  s.task = 0;
+  const stageCleared = s.stage;
+  if (stageCleared === c.stages.length - 1) s.done = true;
+  else s.stage++;
+  return { stageCleared };
+};
 
 export function view(c, s) {
   const t = s.done ? null : task(c, s);
@@ -27,7 +36,12 @@ export function view(c, s) {
     folders: c.folders.map(f => {
       const all = available(c, s).filter(e => e.folder === f.id);
       const sealed = all.filter(e => !s.revealed.includes(e.id)).length;
-      return { ...f, sealed, supplement: sealed > 0 && sealed < all.length };
+      return {
+        id: f.id, code: f.code, title: f.title, sealed,
+        supplement: sealed > 0 && sealed < all.length,
+        requiresPassword: Boolean(f.password),
+        passwordUnlocked: !f.password || Boolean(s.passwords[`folder:${f.id}`]),
+      };
     }).filter(f => f.sealed > 0),
     evidence: available(c, s).filter(e => s.revealed.includes(e.id))
       .map(e => ({ ...e, isNew: !s.viewed.includes(e.id) })),
@@ -39,6 +53,8 @@ export function view(c, s) {
       options: t.type === 'choice' ? t.options
         : t.type === 'person' ? people(c, s).filter(p => !p.victim).map(p => ({ id: p.id, label: p.name })) : undefined,
       statement: st && { index: s.statement + 1, count: t.statements.length, personId: t.person, text: st.text, source: st.source },
+      requiresPassword: Boolean(t.password) || t.type === 'password',
+      passwordUnlocked: Boolean(s.passwords[t.id]),
       requiresEvidence: Boolean(t.submitEvidence),
       minEvidence: t.submitEvidence?.min ?? 0,
       hints: hints.slice(0, used), hintsLeft: hints.length - used,
@@ -50,14 +66,31 @@ export function view(c, s) {
 }
 
 export const actions = {
-  unlock(c, s, { password }) {
+  unlock(c, s, { password, folderId }) {
+    if (folderId !== undefined) {
+      const folder = c.folders.find(f => f.id === folderId);
+      must(folder?.password, 'Hồ sơ này không yêu cầu mật khẩu');
+      must(typeof password === 'string' && password === folder.password, 'Mật khẩu không đúng');
+      s.passwords[`folder:${folder.id}`] = true;
+      return { unlocked: true, folderId };
+    }
+
+    must(!s.done && !s.lost, 'Điều tra đã kết thúc');
     const t = task(c, s);
-    must(t.password, 'Nhiệm vụ này không yêu cầu mật khẩu');
-    must(typeof password === 'string' && password === t.password, 'Mật khẩu không đúng');
+    const expectedPassword = t?.password ?? (t?.type === 'password' ? t.answer : undefined);
+    must(typeof expectedPassword === 'string' && expectedPassword.length > 0, 'Nhiệm vụ này không yêu cầu mật khẩu');
+    must(typeof password === 'string' && password === expectedPassword, 'Mật khẩu không đúng');
     s.passwords[t.id] = true;
+    if (t.type === 'password') {
+      s.score += 200;
+      return { correct: true, ...advanceTask(c, s) };
+    }
     return { unlocked: true };
   },
   open(c, s, { folderId }) {
+    const folder = c.folders.find(f => f.id === folderId);
+    must(folder, 'Không tìm thấy hồ sơ');
+    must(!folder.password || s.passwords[`folder:${folder.id}`], 'Cần nhập mật khẩu để mở hồ sơ');
     for (const e of available(c, s))
       if (e.folder === folderId && !s.revealed.includes(e.id)) s.revealed.push(e.id);
   },
@@ -82,6 +115,8 @@ export const actions = {
     const t = task(c, s);
     // chặn bấm đúp / tab cũ trả lời nhầm câu
     must(t.id === taskId && (t.type !== 'confront' || statement === s.statement + 1), 'Câu hỏi đã thay đổi, hãy tải lại');
+    must(t.type !== 'password', 'Nhiệm vụ này yêu cầu mật khẩu');
+    must(!t.password || s.passwords[t.id], 'Cần mở khóa nhiệm vụ bằng mật khẩu');
     must(!t.submitEvidence, 'Nhiệm vụ này yêu cầu nộp đáp án và chứng cứ');
     let correct;
     if (t.type === 'confront') {
@@ -103,26 +138,24 @@ export const actions = {
     }
     s.score += 200;
     if (t.type === 'confront' && ++s.statement < t.statements.length) return { correct };
-    s.statement = 0;
-    if (++s.task < c.stages[s.stage].tasks.length) return { correct };
-    s.task = 0;
-    const stageCleared = s.stage;
-    if (stageCleared === c.stages.length - 1) s.done = true; else s.stage++;
-    return { correct, stageCleared };
+    return { correct, ...advanceTask(c, s) };
   },
-  submit(c, s, { taskId, choice, evidenceIds }) {
+  submit(c, s, { taskId, choice, suspectId, evidenceIds, optionalNote }) {
     must(!s.done, 'Vụ án đã kết thúc');
     must(!s.lost, 'Điều tra đã kết thúc do hết điểm');
     const t = task(c, s);
     must(t.id === taskId && t.submitEvidence, 'Câu hỏi này không yêu cầu nộp chứng cứ');
+    must(!t.password || s.passwords[t.id], 'Cần mở khóa nhiệm vụ bằng mật khẩu');
     if (t.answer !== undefined) must(typeof choice === 'string', 'Thiếu đáp án');
     must(Array.isArray(evidenceIds) && evidenceIds.length <= 2, 'Chỉ được nộp tối đa 2 chứng cứ');
+    const suspectCorrect = t.suspectAnswer === undefined ||
+      (typeof suspectId === 'string' && suspectId === t.suspectAnswer);
     for (const id of evidenceIds) must(s.revealed.includes(id), 'Tài liệu chưa được mở');
     must(evidenceIds.length >= (t.submitEvidence.min ?? 1), 'Chưa đủ chứng cứ');
     const choiceCorrect = t.answer === undefined || t.answer === choice;
     const evidenceCorrect = (t.submitEvidence.ids ?? []).every(id => evidenceIds.includes(id)) &&
       evidenceIds.length === (t.submitEvidence.ids ?? []).length;
-    const correct = choiceCorrect && evidenceCorrect;
+    const correct = choiceCorrect && suspectCorrect && evidenceCorrect;
     if (!correct) {
       deduct(s, c.penalty?.wrongEvidence ?? 50);
       const wrongMessage = t.wrongMessage ?? c.stages[s.stage]?.wrongMessage;
@@ -132,14 +165,9 @@ export const actions = {
         ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
-    s.submissions[t.id] = evidenceIds;
+    s.submissions[t.id] = { choice, suspectId, evidenceIds, optionalNote };
     s.score += 200;
-    s.statement = 0;
-    if (++s.task < c.stages[s.stage].tasks.length) return { correct, submitted: true };
-    s.task = 0;
-    const stageCleared = s.stage;
-    if (stageCleared === c.stages.length - 1) s.done = true; else s.stage++;
-    return { correct, submitted: true, stageCleared };
+    return { correct, submitted: true, ...advanceTask(c, s) };
   },
   board(c, s, { board }) {
     must(board && typeof board === 'object' && JSON.stringify(board).length < 20000, 'Bàn không hợp lệ');

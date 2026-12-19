@@ -690,6 +690,7 @@
             }
           ],
           "answer": "C",
+          "suspectAnswer": "nv04",
           "submitEvidence": {
             "ids": ["ev008", "ev018"],
             "min": 2

@@ -16,6 +16,7 @@ export function AssetImage({ src, alt, className, fallback }: AssetImageProps) {
       src={src}
       alt={alt}
       className={className}
+      loading="lazy"
       draggable={false}
       onError={() => setFailedSrc(src)}
     />

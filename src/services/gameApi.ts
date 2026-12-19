@@ -78,21 +78,25 @@ export interface GameView {
       ending: readonly PublicPlayerAssetRef[];
     };
   };
-  people: { id: string; name: string; role: string; victim?: boolean }[];
-  folders: { id: string; code: string; title: string; sealed: number; supplement: boolean }[];
+  people: { id: string; name: string; role: string; victim?: boolean; suspect?: boolean }[];
+  folders: {
+    id: string; code: string; title: string; sealed: number; supplement: boolean;
+    requiresPassword: boolean; passwordUnlocked: boolean;
+  }[];
   evidence: Evidence[];
   progress: { viewed: number; total: number };
   task: null | {
-    id: string; type: 'choice' | 'person' | 'confront'; question: string; index: number; count: number;
+    id: string; type: 'choice' | 'person' | 'confront' | 'password'; question: string; index: number; count: number;
     options?: { id: string; label: string }[];
     statement: null | { index: number; count: number; personId: string; text: string; source: string };
+    requiresPassword: boolean; passwordUnlocked: boolean;
     requiresEvidence: boolean;
     minEvidence: number;
     hints: string[]; hintsLeft: number;
   };
   recaps: { title: string; outro: string; explain: string }[];
   ending: null | { title: string; text: string }[];
-  result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string };
+  result?: { correct?: boolean; unlocked?: boolean; folderId?: string; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string };
 }
 
 const s = (id: string) => `/api/sessions/${id}`;
@@ -104,6 +108,8 @@ export const gameApi = {
     call<GameView>(s(id), undefined, signal),
   open: (id: string, folderId: string, signal?: AbortSignal) =>
     call<GameView>(`${s(id)}/open`, { folderId }, signal),
+  unlock: (id: string, password: string, folderId?: string, signal?: AbortSignal) =>
+    call<GameView>(`${s(id)}/unlock`, { password, ...(folderId ? { folderId } : {}) }, signal),
   view: (id: string, evidenceId: string, signal?: AbortSignal) =>
     call<GameView>(`${s(id)}/view`, { evidenceId }, signal),
   hint: (id: string, signal?: AbortSignal) =>
@@ -119,7 +125,13 @@ export const gameApi = {
   ),
   submit: (
     id: string,
-    a: { taskId: string; choice: string; evidenceIds: readonly string[] },
+    a: {
+      taskId: string;
+      choice: string;
+      suspectId?: string;
+      evidenceIds: readonly string[];
+      optionalNote?: string;
+    },
     signal?: AbortSignal,
   ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string } }>(
     `${s(id)}/submit`,

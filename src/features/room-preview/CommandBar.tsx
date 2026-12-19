@@ -30,6 +30,7 @@ interface CommandBarProps {
   onOpenSubmit: () => void;
   onOpenExit: () => void;
   taskAvailable: boolean;
+  submissionRequired: boolean;
   score: number;
 }
 
@@ -50,6 +51,7 @@ export function CommandBar({
   onOpenSubmit,
   onOpenExit,
   taskAvailable,
+  submissionRequired,
   score,
 }: CommandBarProps) {
   const progressPercent = Math.round(
@@ -121,13 +123,16 @@ export function CommandBar({
         </button>
 
         {/* Right: Panel Toggles, Submit CTA, Settings, Exit */}
-        <div className="order-2 flex items-center gap-1.5 sm:gap-2 xl:order-3">
+        <div className="order-2 flex flex-wrap items-center gap-1.5 sm:gap-2 xl:order-3">
           <div
-            className="hidden items-center gap-1.5 rounded border border-hairline-strong bg-charcoal px-2.5 py-1.5 font-mono text-xs font-semibold text-brass-soft md:inline-flex"
+            className="inline-flex items-center gap-2 rounded-md border border-[#4BA7D3]/60 bg-gradient-to-br from-[#12384A] to-[#17232B] px-3 py-1.5 font-mono text-xs font-semibold text-[#BEEBFF] shadow-[0_0_16px_rgba(75,167,211,0.18)]"
             title="Điểm điều tra hiện tại"
           >
-            <Trophy className="h-3.5 w-3.5" />
-            {score.toLocaleString('vi-VN')} điểm
+            <Trophy className="h-4 w-4 shrink-0 text-[#75C9F0]" />
+            <span className="flex flex-col leading-tight">
+              <span className="text-[9px] tracking-[0.12em] text-[#75C9F0] uppercase">Điểm số</span>
+              <span className="text-sm tabular-nums">{score.toLocaleString('vi-VN')}</span>
+            </span>
           </div>
 
           <button
@@ -190,8 +195,12 @@ export function CommandBar({
             className="inline-flex items-center gap-1.5 rounded border border-[#C85454] bg-[#A33B3B] px-3 py-1.5 text-xs font-semibold tracking-wide text-[#FAF7F2] transition-colors hover:bg-[#B84A4A] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Send className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">TRẢ LỜI NHIỆM VỤ</span>
-            <span className="lg:hidden">Trả lời</span>
+            <span className="hidden lg:inline">
+              {submissionRequired ? 'NỘP KẾT LUẬN' : 'TRẢ LỜI NHIỆM VỤ'}
+            </span>
+            <span className="lg:hidden">
+              {submissionRequired ? 'Nộp kết luận' : 'Trả lời'}
+            </span>
           </button>
 
           <button

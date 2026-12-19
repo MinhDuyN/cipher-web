@@ -13,6 +13,8 @@ import {
 import { EvidenceLibraryPanel } from '@/features/room-preview/EvidenceLibraryPanel';
 import { FullscreenOnboardingBanner } from '@/features/room-preview/FullscreenOnboardingBanner';
 import { MissionAnswerModal } from '@/features/room-preview/MissionAnswerModal';
+import { SubmitInvestigationModal } from '@/features/room-preview/SubmitInvestigationModal';
+import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
@@ -25,6 +27,7 @@ import {
 import { playerSessionRepository } from '@/services/playerSessionRepository';
 import type {
   PlayerEvidenceDTO,
+  MissionSubmissionRequest,
   SessionBoardState,
   UnlockedPlayerEvidenceDTO,
 } from '@/types/domain';
@@ -282,6 +285,8 @@ function RoomPreviewWorkspace({
     null,
   );
   const [taskModalOpen, setTaskModalOpen] = useState(false);
+  const [submitModalOpen, setSubmitModalOpen] = useState(false);
+  const [correctFeedbackVisible, setCorrectFeedbackVisible] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [activeStory, setActiveStory] = useState<ActiveStory>(() => getInitialStory(initialBundle));
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -290,6 +295,9 @@ function RoomPreviewWorkspace({
   const [boardSyncWarning, setBoardSyncWarning] = useState<string | null>(null);
   const [showGameStartMenu, setShowGameStartMenu] = useState(true);
   const [gameLost, setGameLost] = useState(Boolean(initialBundle.gameFlow?.lost));
+  const [folderPassword, setFolderPassword] = useState('');
+  const [folderPasswordError, setFolderPasswordError] = useState<string | null>(null);
+  const [isUnlockingFolder, setIsUnlockingFolder] = useState(false);
   const [settings, setSettings] = useState<RoomSettings>({
     showGrid: true,
     showConnections: true,
@@ -298,7 +306,11 @@ function RoomPreviewWorkspace({
 
   const isMountedRef = useRef(true);
   const boardOpSeqRef = useRef(0);
-  const pendingCorrectRef = useRef<{ done: boolean; stageCleared?: number } | null>(null);
+  const pendingCorrectRef = useRef<{
+    bundle: PlayerSessionBundle;
+    done: boolean;
+    stageCleared?: number;
+  } | null>(null);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -350,6 +362,12 @@ function RoomPreviewWorkspace({
     return () => window.clearTimeout(timer);
   }, [boardSyncWarning]);
 
+  useEffect(() => {
+    if (!correctFeedbackVisible) return;
+    const timer = window.setTimeout(() => setCorrectFeedbackVisible(false), 3600);
+    return () => window.clearTimeout(timer);
+  }, [correctFeedbackVisible]);
+
   const commitBoardState = (
     updater: (prev: SessionBoardState) => SessionBoardState,
   ) => {
@@ -387,6 +405,7 @@ function RoomPreviewWorkspace({
       setGameLost(true);
       setShowGameStartMenu(true);
       setTaskModalOpen(false);
+      setSubmitModalOpen(false);
       setActiveStory(null);
     }
     setBoardState(initializedBoard);
@@ -430,11 +449,12 @@ function RoomPreviewWorkspace({
       session.id,
       task.id,
       choice,
-      task.requiresEvidence ? evidenceIds : undefined,
+      task.requiresEvidence || task.type === 'confront' ? evidenceIds : undefined,
+      { statement: task.statement?.index },
     );
-    applyUpdatedBundle(updatedBundle);
     const result = updatedBundle.gameFlow?.result;
     if (!result?.correct) {
+      applyUpdatedBundle(updatedBundle);
       if (result?.lost) {
         setGameLost(true);
         setShowGameStartMenu(true);
@@ -444,10 +464,76 @@ function RoomPreviewWorkspace({
       return { correct: false, wrongMessage: result?.wrongMessage };
     }
     pendingCorrectRef.current = {
+      bundle: updatedBundle,
       done: Boolean(updatedBundle.gameFlow?.done),
       stageCleared: result.stageCleared,
     };
     return { correct: true };
+  };
+
+  const handleTaskPasswordUnlock = async (password: string) => {
+    const task = bundle.gameFlow?.task;
+    if (!task) throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để mở khóa.');
+    const updatedBundle = await playerSessionRepository.unlockPassword(
+      session.id,
+      password,
+    );
+    if (task.type === 'password' && updatedBundle.gameFlow?.result?.correct) {
+      const result = updatedBundle.gameFlow.result;
+      pendingCorrectRef.current = {
+        bundle: updatedBundle,
+        done: Boolean(updatedBundle.gameFlow.done),
+        stageCleared: result.stageCleared,
+      };
+    } else {
+      applyUpdatedBundle(updatedBundle);
+    }
+  };
+
+  const handleSubmitInvestigation = async (
+    request: MissionSubmissionRequest,
+    signal: AbortSignal,
+  ) => {
+    const result = await playerSessionRepository.submitMissionAttempt(
+      request,
+      { signal },
+    );
+    if (!result.correct) applyUpdatedBundle(result.bundle);
+    return result;
+  };
+
+  const handleFinalSubmissionComplete = (updatedBundle: PlayerSessionBundle) => {
+    applyUpdatedBundle(updatedBundle);
+    setSubmitModalOpen(false);
+    setTaskModalOpen(false);
+    const result = updatedBundle.gameFlow?.result;
+    if (updatedBundle.gameFlow?.done) {
+      setActiveStory({ kind: 'ending' });
+    } else if (result?.stageCleared !== undefined) {
+      setActiveStory({ kind: 'transition', stage: result.stageCleared + 1 });
+    }
+  };
+
+  const handleFolderPasswordUnlock = async () => {
+    const folder = bundle.passwordFolders[0];
+    if (!folder || !folderPassword.trim() || isUnlockingFolder) return;
+    setIsUnlockingFolder(true);
+    setFolderPasswordError(null);
+    try {
+      const updatedBundle = await playerSessionRepository.unlockPassword(
+        session.id,
+        folderPassword,
+        { folderId: folder.id },
+      );
+      setFolderPassword('');
+      applyUpdatedBundle(updatedBundle);
+    } catch (error) {
+      setFolderPasswordError(
+        error instanceof Error ? error.message : 'Không thể xác thực mật khẩu.',
+      );
+    } finally {
+      setIsUnlockingFolder(false);
+    }
   };
 
   const handleStartNew = async () => {
@@ -460,6 +546,7 @@ function RoomPreviewWorkspace({
       applyUpdatedBundle(freshBundle);
       setGameLost(false);
       setShowGameStartMenu(false);
+      setSubmitModalOpen(false);
       setActiveStory({ kind: 'intro' });
       setTaskModalOpen(false);
       setViewerEvidenceId(null);
@@ -874,10 +961,21 @@ function RoomPreviewWorkspace({
         onReopenFullscreenGuide={() => setShowFullscreenGuide(true)}
         onOpenSubmit={() => {
           setSettingsOpen(false);
-          setTaskModalOpen(true);
+          const task = bundle.gameFlow?.task;
+          if (task?.requiresPassword && !task.passwordUnlocked) {
+            setTaskModalOpen(true);
+          } else if (task?.requiresEvidence) {
+            setSubmitModalOpen(true);
+          } else {
+            setTaskModalOpen(true);
+          }
         }}
         onOpenExit={handleOpenExit}
         taskAvailable={Boolean(bundle.gameFlow?.task)}
+        submissionRequired={Boolean(
+          bundle.gameFlow?.task?.requiresEvidence &&
+          (!bundle.gameFlow.task.requiresPassword || bundle.gameFlow.task.passwordUnlocked),
+        )}
         score={bundle.gameFlow?.score ?? 1000}
       />
 
@@ -990,12 +1088,20 @@ function RoomPreviewWorkspace({
         <MissionAnswerModal
           task={bundle.gameFlow.task}
           evidenceItems={evidenceItems}
+          onUnlockPassword={handleTaskPasswordUnlock}
+          onPasswordUnlocked={() => {
+            setTaskModalOpen(false);
+            setSubmitModalOpen(true);
+          }}
           onSubmit={handleTaskSubmit}
           onRequestHint={handleRequestHint}
           score={bundle.gameFlow.score}
           onCorrectComplete={() => {
             const pending = pendingCorrectRef.current;
             pendingCorrectRef.current = null;
+            if (!pending) return;
+            applyUpdatedBundle(pending.bundle);
+            setCorrectFeedbackVisible(true);
             setTaskModalOpen(false);
             if (pending?.done) {
               setActiveStory({ kind: 'ending' });
@@ -1005,6 +1111,69 @@ function RoomPreviewWorkspace({
           }}
           onClose={() => setTaskModalOpen(false)}
         />
+      )}
+
+      {submitModalOpen && bundle.gameFlow?.task?.requiresEvidence && (
+        <SubmitInvestigationModal
+          sessionId={session.id}
+          caseVersionId={session.caseVersionId}
+          missionId={bundle.gameFlow.task.id}
+          unlockedEvidence={unlockedEvidence}
+          evidenceStates={boardState.evidenceStates}
+          suspectOptions={bundle.suspectOptions}
+          conclusionOptions={bundle.conclusionOptions}
+          minEvidence={bundle.gameFlow.task.minEvidence}
+          onSubmitInvestigation={handleSubmitInvestigation}
+          onCorrectComplete={handleFinalSubmissionComplete}
+          onClose={() => setSubmitModalOpen(false)}
+        />
+      )}
+
+      {!activeStory && !taskModalOpen && !submitModalOpen && bundle.passwordFolders[0] && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="folder-password-title"
+        >
+          <form
+            className="w-full max-w-sm rounded-lg border border-hairline-strong bg-charcoal p-5 shadow-2xl"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void handleFolderPasswordUnlock();
+            }}
+          >
+            <p className="font-mono text-[10px] font-semibold tracking-wider text-brass-soft uppercase">
+              Hồ sơ được bảo vệ
+            </p>
+            <h2 id="folder-password-title" className="mt-1 font-serif text-lg font-semibold">
+              {bundle.passwordFolders[0].code} · {bundle.passwordFolders[0].title}
+            </h2>
+            <label htmlFor="folder-password" className="mt-4 block text-xs text-ink-secondary">
+              Nhập mật khẩu để mở tài liệu
+            </label>
+            <input
+              id="folder-password"
+              type="password"
+              autoComplete="off"
+              value={folderPassword}
+              onChange={(event) => setFolderPassword(event.target.value)}
+              className="mt-2 w-full rounded border border-hairline-strong bg-obsidian px-3 py-2 text-sm text-ink-primary focus:border-brass focus:outline-none"
+            />
+            {folderPasswordError && (
+              <p role="alert" className="mt-2 text-xs text-[#F4B4B4]">
+                {folderPasswordError}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={!folderPassword.trim() || isUnlockingFolder}
+              className="mt-4 w-full rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
+            </button>
+          </form>
+        </div>
       )}
 
       {exitDialogOpen && (
@@ -1073,6 +1242,7 @@ function RoomPreviewWorkspace({
           onContinue={handleContinueStory}
         />
       )}
+      {correctFeedbackVisible && <AnswerFeedbackStamp tone="correct" />}
     </div>
   );
 }

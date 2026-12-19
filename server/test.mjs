@@ -40,7 +40,7 @@ test('case ẩn không được công khai hoặc mở phiên chơi', () => {
 });
 
 test('chơi hết vụ demo, không lộ đáp án', () => {
-  const c = JSON.parse(readFileSync(new URL('./cases/demo.json', import.meta.url)));
+  const c = JSON.parse(readFileSync(new URL('../docs/archive/demo.json', import.meta.url)));
   const s = newState(c);
   assert.doesNotMatch(JSON.stringify(view(c, s)), /"answer"|"explain"|Camera đầu hẻm/);
   a.open(c, s, { folderId: 'hs1' });
@@ -50,13 +50,92 @@ test('chơi hết vụ demo, không lộ đáp án', () => {
   a.answer(c, s, { taskId: 't2', choice: 'nam' });
   a.open(c, s, { folderId: 'hs1' });
   a.hint(c, s);
+  assert.deepEqual(view(c, s).task.statement, {
+    index: 1,
+    count: 1,
+    personId: 'nam',
+    text: 'Khóa cửa xong tôi về nhà và không quay lại.',
+    source: 'Biên bản N1',
+  });
   a.answer(c, s, { taskId: 't3', statement: 1, evidenceId: 's2' });
   assert.equal(view(c, s).done, true);
   assert.equal(s.score, 1250);
 });
 
+test('mật khẩu khóa nhiệm vụ và hồ sơ, task password tiến sang chặng kế tiếp', () => {
+  const c = {
+    id: 'password-case',
+    startScore: 1000,
+    people: [],
+    folders: [{ id: 'sealed', code: 'HS-02', title: 'Hồ sơ kín', password: 'folder-key' }],
+    evidence: [{
+      id: 'ev-sealed',
+      code: 'EV01',
+      folder: 'sealed',
+      stage: 0,
+      type: 'document',
+      title: 'Tài liệu mật',
+      summary: '',
+      documentTypeLabel: '',
+      timestampLabel: '',
+      contentMarkdown: '',
+    }],
+    stages: [
+      {
+        title: 'Mở khóa',
+        tasks: [
+          {
+            id: 'gated-choice',
+            type: 'choice',
+            question: 'Câu hỏi có mật khẩu',
+            password: 'task-key',
+            options: [{ id: 'correct', label: 'Đáp án' }],
+            answer: 'correct',
+          },
+          {
+            id: 'password-task',
+            type: 'password',
+            question: 'Nhập mật khẩu cuối chặng',
+            password: 'next-key',
+          },
+        ],
+      },
+      {
+        title: 'Hoàn tất',
+        tasks: [{
+          id: 'last-task',
+          type: 'choice',
+          question: 'Câu cuối',
+          options: [{ id: 'done', label: 'Xong' }],
+          answer: 'done',
+        }],
+      },
+    ],
+    ending: [{ title: 'Kết thúc', text: 'Đã phá án.' }],
+  };
+  const s = newState(c);
+
+  assert.equal(view(c, s).task.requiresPassword, true);
+  assert.equal(view(c, s).folders[0].passwordUnlocked, false);
+  assert.equal('password' in view(c, s).folders[0], false);
+  assert.throws(() => a.open(c, s, { folderId: 'sealed' }), /mật khẩu/i);
+  assert.throws(() => a.unlock(c, s, { password: 'wrong' }), /Mật khẩu không đúng/);
+  assert.deepEqual(a.unlock(c, s, { password: 'task-key' }), { unlocked: true });
+  assert.equal(view(c, s).task.passwordUnlocked, true);
+  assert.equal(a.answer(c, s, { taskId: 'gated-choice', choice: 'correct' }).correct, true);
+  assert.equal(view(c, s).task.type, 'password');
+  assert.deepEqual(a.unlock(c, s, { password: 'next-key' }), { correct: true, stageCleared: 0 });
+  assert.equal(view(c, s).stage, 1);
+  assert.deepEqual(a.unlock(c, s, { folderId: 'sealed', password: 'folder-key' }), {
+    unlocked: true,
+    folderId: 'sealed',
+  });
+  a.open(c, s, { folderId: 'sealed' });
+  assert.equal(view(c, s).evidence[0].id, 'ev-sealed');
+});
+
 test('khi điểm về 0 thì vụ án chuyển sang trạng thái thua', () => {
-  const c = JSON.parse(readFileSync(new URL('./cases/demo.json', import.meta.url)));
+  const c = JSON.parse(readFileSync(new URL('../docs/archive/demo.json', import.meta.url)));
   c.startScore = 250;
   c.penalty = { wrong: 250 };
   const s = newState(c);
@@ -101,16 +180,66 @@ test('case mới mở đúng chứng cứ theo mission và chỉ chấm đáp á
   const incorrectSubmission = a.submit(c, s, {
     taskId: 'm3-evidence',
     choice: 'mai',
+    suspectId: 'nv02',
     evidenceIds: ['ev006', 'ev009'],
   });
   assert.equal(incorrectSubmission.correct, false);
   assert.equal(s.done, false);
+  const incorrectSuspect = a.submit(c, s, {
+    taskId: 'm3-evidence',
+    choice: 'khai',
+    suspectId: 'nv02',
+    evidenceIds: ['ev006', 'ev009'],
+  });
+  assert.equal(incorrectSuspect.correct, false);
   const finalSubmission = a.submit(c, s, {
     taskId: 'm3-evidence',
     choice: 'khai',
+    suspectId: 'nv05',
     evidenceIds: ['ev009', 'ev006'],
+    optionalNote: 'Nhật ký ra vào mâu thuẫn với lời khai.',
   });
   assert.equal(finalSubmission.correct, true);
+  assert.equal(s.done, true);
+  assert.equal(s.submissions['m3-evidence'].suspectId, 'nv05');
+  assert.equal(s.submissions['m3-evidence'].optionalNote, 'Nhật ký ra vào mâu thuẫn với lời khai.');
+  assert.equal(view(c, s).ending[0].title, c.ending[0].title);
+});
+
+test('case-003 DOSSIER giữ đúng số hồ sơ và chơi được qua password, confront, kết luận', () => {
+  const c = JSON.parse(readFileSync(new URL('./cases/case-003-dossier-template.json', import.meta.url)));
+  assert.equal(c.people.length, 6);
+  assert.equal(c.people.filter((person) => person.victim).length, 1);
+  assert.equal(c.people.filter((person) => person.suspect).length, 4);
+  assert.equal(c.people.find((person) => person.id === 'nv06').suspect, false);
+  assert.deepEqual(c.stages.map((stage) => stage.tasks.length), [1, 1, 2]);
+  assert.deepEqual(
+    c.stages.map((stage, index) => c.evidence.filter((evidence) => evidence.stage === index && evidence.type !== 'character').length),
+    [5, 5, 3],
+  );
+
+  const s = newState(c);
+  a.open(c, s, { folderId: 'characters' });
+  a.open(c, s, { folderId: 'initial' });
+  assert.equal(a.answer(c, s, { taskId: 'm1-access', choice: 'timeline' }).stageCleared, 0);
+  a.open(c, s, { folderId: 'timeline' });
+  assert.equal(a.answer(c, s, { taskId: 'm2-trace', choice: 'trace' }).stageCleared, 1);
+
+  a.open(c, s, { folderId: 'final' });
+  assert.throws(() => a.open(c, s, { folderId: 'sealed' }), /mật khẩu/i);
+  a.unlock(c, s, { folderId: 'sealed', password: '[MẬT KHẨU]' });
+  a.open(c, s, { folderId: 'sealed' });
+  assert.equal(a.answer(c, s, {
+    taskId: 'm3-confront',
+    statement: 1,
+    evidenceId: 'ev011',
+  }).correct, true);
+  assert.equal(a.submit(c, s, {
+    taskId: 'm3-conclusion',
+    choice: 'conclusion',
+    suspectId: 'nv03',
+    evidenceIds: ['ev008', 'ev012'],
+  }).correct, true);
   assert.equal(s.done, true);
   assert.equal(view(c, s).ending[0].title, c.ending[0].title);
 });
@@ -177,7 +306,12 @@ test('vụ án Bữa cơm cuối cùng giữ kín NV07/EV tương lai và phân 
   const m4View = view(c, s);
   assert.ok(m4View.people.some((person) => person.id === 'nv07'));
   assert.ok(m4View.evidence.some((item) => item.code === 'NV07'));
-  assert.equal(a.submit(c, s, { taskId: 'm4-q1', choice: 'C', evidenceIds: ['ev008', 'ev018'] }).stageCleared, 3);
+  assert.equal(a.submit(c, s, {
+    taskId: 'm4-q1',
+    choice: 'C',
+    suspectId: 'nv04',
+    evidenceIds: ['ev008', 'ev018'],
+  }).stageCleared, 3);
   assert.equal(view(c, s).done, true);
   assert.equal(view(c, s).ending.length, 6);
 });
