@@ -1,10 +1,6 @@
 import { useState } from 'react';
-<<<<<<< HEAD
 import { CheckCircle2, Lightbulb, Send, Trophy, X } from 'lucide-react';
-=======
-import { CheckCircle2, Lightbulb, Send, X } from 'lucide-react';
 import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
->>>>>>> agents/highlight-score-feedback-animation
 import type { PlayerEvidenceDTO } from '@/types/domain';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
 
@@ -20,6 +16,7 @@ interface MissionAnswerModalProps {
   ) => Promise<{ correct: boolean; wrongMessage?: string }>;
   onRequestHint: () => Promise<void>;
   score: number;
+  onCorrectComplete: () => void;
 }
 
 export function MissionAnswerModal({
@@ -31,6 +28,7 @@ export function MissionAnswerModal({
   onSubmit,
   onRequestHint,
   score,
+  onCorrectComplete,
 }: MissionAnswerModalProps) {
   const [choice, setChoice] = useState('');
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
@@ -40,10 +38,7 @@ export function MissionAnswerModal({
   const [isRequestingHint, setIsRequestingHint] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-<<<<<<< HEAD
-=======
   const [answerTone, setAnswerTone] = useState<'wrong' | null>(null);
->>>>>>> agents/highlight-score-feedback-animation
   const availableEvidence = evidenceItems.filter((item) => item.status !== 'LOCKED');
   const needsPassword = task.requiresPassword && !task.passwordUnlocked;
   const evidenceCount = task.type === 'confront' ? 1 : task.minEvidence;
@@ -95,13 +90,6 @@ export function MissionAnswerModal({
     setFeedback(null);
     try {
       const outcome = await onSubmit(choice, evidenceIds);
-<<<<<<< HEAD
-      // Correct answers are handled by the page (modal closes, stamp, then narrative).
-      if (!outcome.correct) {
-        setFeedback(
-          outcome.wrongMessage ?? 'Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.',
-        );
-=======
       if (outcome.correct) {
         onCorrectComplete();
       } else {
@@ -110,7 +98,6 @@ export function MissionAnswerModal({
           outcome.wrongMessage ?? 'Chưa chính xác. Hãy đối chiếu lại hồ sơ rồi thử lại.',
         );
         window.setTimeout(() => setAnswerTone(null), 3600);
->>>>>>> agents/highlight-score-feedback-animation
       }
     } catch (submitError) {
       setError(
@@ -148,10 +135,7 @@ export function MissionAnswerModal({
       aria-label="Trả lời nhiệm vụ điều tra"
       onClick={isSubmitting ? undefined : onClose}
     >
-<<<<<<< HEAD
-=======
       {answerTone && <AnswerFeedbackStamp tone={answerTone} />}
->>>>>>> agents/highlight-score-feedback-animation
       <section
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-hairline-strong bg-charcoal shadow-2xl"
         onClick={(event) => event.stopPropagation()}
@@ -164,7 +148,6 @@ export function MissionAnswerModal({
             <h2 className="mt-1 font-serif text-lg font-semibold text-ink-primary">
               {task.question}
             </h2>
-<<<<<<< HEAD
             <p
               key={score}
               className="score-bump mt-2 inline-flex items-center gap-2 rounded-md border-2 border-brass bg-gradient-to-br from-[#3A2C14] to-obsidian px-2.5 py-1 font-mono text-xs text-brass-soft"
@@ -172,10 +155,6 @@ export function MissionAnswerModal({
               <Trophy className="h-3.5 w-3.5 text-brass" />
               Điểm điều tra:
               <span className="text-base font-bold text-[#F3D08E]">{score.toLocaleString('vi-VN')}</span>
-=======
-            <p className="mt-1.5 font-mono text-[11px] text-ink-muted">
-              Điểm điều tra: <span className="font-semibold text-[#75C9F0]">{score.toLocaleString('vi-VN')}</span>
->>>>>>> agents/highlight-score-feedback-animation
             </p>
           </div>
           <button

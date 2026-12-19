@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPanel';
 import { CommandBar } from '@/features/room-preview/CommandBar';
@@ -13,12 +13,8 @@ import {
 import { EvidenceLibraryPanel } from '@/features/room-preview/EvidenceLibraryPanel';
 import { FullscreenOnboardingBanner } from '@/features/room-preview/FullscreenOnboardingBanner';
 import { MissionAnswerModal } from '@/features/room-preview/MissionAnswerModal';
-<<<<<<< HEAD
-import { VerdictStamp, type VerdictKind } from '@/features/room-preview/VerdictStamp';
-=======
 import { SubmitInvestigationModal } from '@/features/room-preview/SubmitInvestigationModal';
 import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
->>>>>>> agents/highlight-score-feedback-animation
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
@@ -310,28 +306,11 @@ function RoomPreviewWorkspace({
 
   const isMountedRef = useRef(true);
   const boardOpSeqRef = useRef(0);
-<<<<<<< HEAD
-  const pendingCorrectRef = useRef<{ done: boolean; stageCleared?: number } | null>(null);
-  const [verdict, setVerdict] = useState<VerdictKind | null>(null);
-  const handleVerdictDone = useCallback(() => {
-    if (verdict === 'correct') {
-      const pending = pendingCorrectRef.current;
-      pendingCorrectRef.current = null;
-      if (pending?.done) {
-        setActiveStory({ kind: 'ending' });
-      } else if (pending?.stageCleared !== undefined) {
-        setActiveStory({ kind: 'transition', stage: pending.stageCleared + 1 });
-      }
-    }
-    setVerdict(null);
-  }, [verdict]);
-=======
   const pendingCorrectRef = useRef<{
     bundle: PlayerSessionBundle;
     done: boolean;
     stageCleared?: number;
   } | null>(null);
->>>>>>> agents/highlight-score-feedback-animation
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -482,7 +461,6 @@ function RoomPreviewWorkspace({
         setTaskModalOpen(false);
         setActiveStory(null);
       }
-      if (!result?.lost) setVerdict('wrong');
       return { correct: false, wrongMessage: result?.wrongMessage };
     }
     pendingCorrectRef.current = {
@@ -490,10 +468,6 @@ function RoomPreviewWorkspace({
       done: Boolean(updatedBundle.gameFlow?.done),
       stageCleared: result.stageCleared,
     };
-    // Close the answer form right away so the next question never shows; the
-    // stamp then hands off to the narrative screen.
-    setTaskModalOpen(false);
-    setVerdict('correct');
     return { correct: true };
   };
 
@@ -1122,8 +1096,6 @@ function RoomPreviewWorkspace({
           onSubmit={handleTaskSubmit}
           onRequestHint={handleRequestHint}
           score={bundle.gameFlow.score}
-<<<<<<< HEAD
-=======
           onCorrectComplete={() => {
             const pending = pendingCorrectRef.current;
             pendingCorrectRef.current = null;
@@ -1137,14 +1109,10 @@ function RoomPreviewWorkspace({
               setActiveStory({ kind: 'transition', stage: pending.stageCleared + 1 });
             }
           }}
->>>>>>> agents/highlight-score-feedback-animation
           onClose={() => setTaskModalOpen(false)}
         />
       )}
 
-<<<<<<< HEAD
-      {verdict && <VerdictStamp kind={verdict} onDone={handleVerdictDone} />}
-=======
       {submitModalOpen && bundle.gameFlow?.task?.requiresEvidence && (
         <SubmitInvestigationModal
           sessionId={session.id}
@@ -1207,7 +1175,6 @@ function RoomPreviewWorkspace({
           </form>
         </div>
       )}
->>>>>>> agents/highlight-score-feedback-animation
 
       {exitDialogOpen && (
         <ExitSessionDialog

@@ -123,8 +123,7 @@ export function CommandBar({
         </button>
 
         {/* Right: Panel Toggles, Submit CTA, Settings, Exit */}
-<<<<<<< HEAD
-        <div className="order-2 flex items-center gap-1.5 sm:gap-2 xl:order-3">
+        <div className="order-2 flex flex-wrap items-center gap-1.5 sm:gap-2 xl:order-3">
           <div className="score-badge rounded-md">
             <div
               key={score}
@@ -143,18 +142,6 @@ export function CommandBar({
                 </span>
               </span>
             </div>
-=======
-        <div className="order-2 flex flex-wrap items-center gap-1.5 sm:gap-2 xl:order-3">
-          <div
-            className="inline-flex items-center gap-2 rounded-md border border-[#4BA7D3]/60 bg-gradient-to-br from-[#12384A] to-[#17232B] px-3 py-1.5 font-mono text-xs font-semibold text-[#BEEBFF] shadow-[0_0_16px_rgba(75,167,211,0.18)]"
-            title="Điểm điều tra hiện tại"
-          >
-            <Trophy className="h-4 w-4 shrink-0 text-[#75C9F0]" />
-            <span className="flex flex-col leading-tight">
-              <span className="text-[9px] tracking-[0.12em] text-[#75C9F0] uppercase">Điểm số</span>
-              <span className="text-sm tabular-nums">{score.toLocaleString('vi-VN')}</span>
-            </span>
->>>>>>> agents/highlight-score-feedback-animation
           </div>
 
           <button
