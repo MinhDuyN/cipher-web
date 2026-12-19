@@ -1,0 +1,16 @@
+{
+  "id": "ev007",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "d": {
+      "title": "Nhật ký liên lạc",
+      "sec": "[SỐ ĐIỆN THOẠI]",
+      "call": [
+        ["[GIỜ]", "missed", "[LIÊN HỆ]", "Cuộc gọi nhỡ"]
+      ],
+      "sms": [
+        ["[GIỜ]", "[NGÀY]", "[NỘI DUNG TIN NHẮN]"]
+      ]
+    }
+  }
+}

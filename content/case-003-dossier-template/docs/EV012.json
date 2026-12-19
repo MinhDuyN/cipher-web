@@ -1,0 +1,20 @@
+{
+  "id": "ev012",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "[HỆ THỐNG EMAIL]",
+      "mails": [
+        {
+          "subject": "[TÊN TỆP ĐÍNH KÈM]",
+          "from": "[NGƯỜI GỬI]",
+          "to": "[NGƯỜI NHẬN]",
+          "date": "[NGÀY GIỜ]",
+          "flag": "TÀI LIỆU BẢO MẬT",
+          "body": ["[NỘI DUNG THEN CHỐT]"],
+          "att": [["[TỆP ĐÍNH KÈM]", "[MẬT KHẨU]"]]
+        }
+      ]
+    }
+  }
+}

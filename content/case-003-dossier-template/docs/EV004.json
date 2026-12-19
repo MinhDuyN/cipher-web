@@ -1,0 +1,18 @@
+{
+  "id": "ev004",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "[HỆ THỐNG TIẾP NHẬN]",
+    "device": "[THIẾT BỊ]",
+    "range": "[KHOẢNG THỜI GIAN]",
+    "cards": [
+      ["Mã hồ sơ", "[MÃ HỒ SƠ]"],
+      ["Trạng thái", "[TRẠNG THÁI]"]
+    ],
+    "filter": ["[BỘ LỌC]"],
+    "rows": [
+      ["[THỜI GIAN]", "[SỰ KIỆN]", "[NGƯỜI GHI NHẬN]", "[TRẠNG THÁI]", "ok"]
+    ],
+    "foot": "[GHI CHÚ HỆ THỐNG]"
+  }
+}

@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readFileSync, createReadStream, statSync } from 'node:fs';
+import { existsSync, readFileSync, createReadStream, statSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { join, resolve, extname, sep } from 'node:path';
@@ -14,6 +14,9 @@ import {
 } from './assets.mjs';
 
 const dir = import.meta.dirname;
+const envFile = resolve(dir, '..', '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+
 const casesDirectory = join(dir, 'cases');
 const db = new DatabaseSync(process.env.DB_PATH ?? join(dir, 'game.db'));
 db.exec('CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, case_id TEXT, state TEXT, updated_at TEXT)');
@@ -23,7 +26,11 @@ const put = db.prepare("INSERT OR REPLACE INTO sessions VALUES (?, ?, ?, datetim
 const released = isCaseAvailable;
 const files = join(dir, 'files');
 const content = resolve(dir, '..', 'content');
-const assetSigningSecret = process.env.ASSET_SIGNING_SECRET ?? randomBytes(32).toString('hex');
+const configuredAssetSigningSecret = process.env.ASSET_SIGNING_SECRET?.trim();
+if (!configuredAssetSigningSecret) {
+  console.warn('[security] ASSET_SIGNING_SECRET is unset; using a random secret. Signed asset URLs will become invalid after restart.');
+}
+const assetSigningSecret = configuredAssetSigningSecret || randomBytes(32).toString('hex');
 const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',

@@ -64,6 +64,7 @@
   );
 }
 
+<<<<<<< HEAD
 /* Verdict rubber stamp: slams down, holds long enough to read, then fades. */
 @keyframes verdict-stamp-in {
   0% { opacity: 0; transform: scale(2.6) rotate(-4deg); filter: blur(3px); }
@@ -108,4 +109,45 @@
 
 .score-badge {
   animation: score-glow 3s ease-in-out infinite;
+=======
+@keyframes answer-stamp-entry {
+  0% {
+    opacity: 0;
+    transform: translateY(-42vh) rotate(-16deg) scale(2.15);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(9px) rotate(7deg) scale(0.9);
+  }
+  23% {
+    transform: translateY(-3px) rotate(-5deg) scale(1.04);
+  }
+  31%, 78% {
+    opacity: 1;
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0) rotate(-4deg) scale(0.96);
+  }
+}
+
+.answer-stamp {
+  border-style: double;
+  animation: answer-stamp-entry 3.6s cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+.answer-wrong-stamp {
+  background: radial-gradient(ellipse at center, rgba(127, 29, 29, 0.3), transparent 68%);
+}
+
+.answer-correct-stamp {
+  background: radial-gradient(ellipse at center, rgba(30, 111, 153, 0.28), transparent 68%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-stamp {
+    animation-duration: 1ms;
+  }
+>>>>>>> agents/highlight-score-feedback-animation
 }

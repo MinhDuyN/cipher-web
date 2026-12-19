@@ -1,10 +1,111 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   mapServerViewToPlayerSessionBundle,
   type ServerView,
 } from '@/services/playerSessionRepository';
+import { gameApi } from '@/services/gameApi';
 
 describe('server session asset mapping', () => {
+  it('sends password unlock and structured conclusion requests to their API routes', async () => {
+    const fetchMock = vi.fn().mockImplementation(async () =>
+      new Response(JSON.stringify({}), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      await gameApi.unlock('session-01', 'password-01', 'folder-01');
+      await gameApi.submit('session-01', {
+        taskId: 'final-task',
+        choice: 'answer-b',
+        suspectId: 'nv04',
+        evidenceIds: ['ev008', 'ev018'],
+        optionalNote: 'Đối chiếu lời khai.',
+      });
+
+      expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/sessions/session-01/unlock');
+      expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual({
+        password: 'password-01',
+        folderId: 'folder-01',
+      });
+      expect(fetchMock.mock.calls[1]?.[0]).toBe('/api/sessions/session-01/submit');
+      expect(JSON.parse(fetchMock.mock.calls[1]?.[1]?.body as string)).toEqual({
+        taskId: 'final-task',
+        choice: 'answer-b',
+        suspectId: 'nv04',
+        evidenceIds: ['ev008', 'ev018'],
+        optionalNote: 'Đối chiếu lời khai.',
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('preserves confrontation statements and maps password-protected folders', () => {
+    const statement = {
+      index: 2,
+      count: 3,
+      personId: 'suspect-01',
+      text: 'Tôi đã rời khỏi hiện trường trước 21 giờ.',
+      source: 'Biên bản lời khai',
+    };
+    const serverView: ServerView = {
+      sessionId: 'session-password',
+      stage: 0,
+      score: 900,
+      done: false,
+      board: {},
+      stageTitle: 'Mission 1',
+      case: {
+        id: 'case-password',
+        code: 'PASS',
+        title: 'Password case',
+        stageCount: 1,
+        intro: [],
+        uiAssets: { intro: [], transitions: [], ending: [] },
+      },
+      folders: [{
+        id: 'folder-secret',
+        code: 'HS-02',
+        title: 'Hồ sơ mật',
+        sealed: 2,
+        supplement: false,
+        requiresPassword: true,
+        passwordUnlocked: false,
+      }],
+      people: [
+        { id: 'suspect-01', name: 'Suspect', role: 'Nghi phạm' },
+        { id: 'witness-01', name: 'Witness', role: 'Điều tra viên · nhân chứng', suspect: false },
+      ],
+      progress: { viewed: 0, total: 2 },
+      evidence: [],
+      task: {
+        id: 'confront-01',
+        type: 'confront',
+        question: 'Đối chiếu lời khai',
+        index: 1,
+        count: 1,
+        options: undefined,
+        statement,
+        requiresPassword: false,
+        passwordUnlocked: false,
+        requiresEvidence: false,
+        minEvidence: 0,
+        hints: [],
+        hintsLeft: 1,
+      },
+      recaps: [],
+      ending: null,
+    };
+
+    const bundle = mapServerViewToPlayerSessionBundle(serverView);
+
+    expect(bundle.gameFlow?.task?.statement).toEqual(statement);
+    expect(bundle.suspectOptions.map((person) => person.id)).toEqual(['suspect-01']);
+    expect(bundle.passwordFolders).toEqual([{
+      id: 'folder-secret',
+      code: 'HS-02',
+      title: 'Hồ sơ mật',
+    }]);
+  });
+
   it('preserves API asset references and maps camera evidence into scene cards', () => {
     const expires = Date.now() + 10 * 60 * 1000;
     const expiresAt = new Date(expires).toISOString();

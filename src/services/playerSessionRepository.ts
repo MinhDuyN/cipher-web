@@ -46,13 +46,26 @@ export interface PlayerRoomCaseHeader {
 
 export interface PlayerTaskView {
   readonly id: string;
-  readonly type: 'choice' | 'person' | 'confront';
+  readonly type: 'choice' | 'person' | 'confront' | 'password';
   readonly question: string;
   readonly options?: readonly { id: string; label: string }[];
+  readonly statement: {
+    readonly index: number;
+    readonly count: number;
+    readonly personId: string;
+    readonly text: string;
+    readonly source: string;
+  } | null;
+  readonly requiresPassword: boolean;
+  readonly passwordUnlocked: boolean;
   readonly requiresEvidence: boolean;
   readonly minEvidence: number;
   readonly hints: readonly string[];
   readonly hintsLeft: number;
+}
+
+export interface PlayerTaskAnswerOptions extends RequestOptions {
+  readonly statement?: number;
 }
 
 export interface SessionResumeState {
@@ -80,7 +93,9 @@ export interface SessionGameFlow {
   readonly ending: readonly { title: string; text: string }[] | null;
   readonly task: PlayerTaskView | null;
   readonly result?: {
-    correct: boolean;
+    correct?: boolean;
+    unlocked?: boolean;
+    folderId?: string;
     lost?: boolean;
     stageCleared?: number;
     submitted?: boolean;
@@ -99,10 +114,17 @@ export interface PlayerSessionBundle {
   readonly missions: readonly PlayerMissionDTO[];
   readonly evidenceItems: readonly PlayerEvidenceDTO[];
   readonly boardState: SessionBoardState;
+  readonly passwordFolders: readonly { id: string; code: string; title: string }[];
   readonly connectionLabelPresets: readonly string[];
   readonly suspectOptions: readonly PreviewSuspectOption[];
   readonly conclusionOptions: readonly PreviewConclusionOption[];
   readonly gameFlow?: SessionGameFlow;
+}
+
+export interface PlayerMissionSubmissionResult extends MissionSubmissionResponse {
+  readonly correct: boolean;
+  readonly wrongMessage?: string;
+  readonly bundle: PlayerSessionBundle;
 }
 
 /**
@@ -127,7 +149,12 @@ export interface PlayerSessionRepository {
     taskId: string,
     choice: string,
     evidenceIds?: readonly string[],
-    options?: RequestOptions,
+    options?: PlayerTaskAnswerOptions,
+  ): Promise<PlayerSessionBundle>;
+  unlockPassword(
+    sessionId: string,
+    password: string,
+    options?: RequestOptions & { readonly folderId?: string },
   ): Promise<PlayerSessionBundle>;
   requestTaskHint?(
     sessionId: string,
@@ -150,7 +177,7 @@ export interface PlayerSessionRepository {
   submitMissionAttempt(
     request: MissionSubmissionRequest,
     options?: RequestOptions,
-  ): Promise<MissionSubmissionResponse>;
+  ): Promise<PlayerMissionSubmissionResult>;
 }
 
 const PREVIEW_SESSION_ID = 'preview-session-case-001';
@@ -530,6 +557,7 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
       missions,
       evidenceItems: buildPlayerEvidenceDTOs(boardState),
       boardState: cloneBoardState(boardState),
+      passwordFolders: [],
       connectionLabelPresets: [...CONNECTION_LABEL_PRESETS],
       suspectOptions: PREVIEW_SUSPECT_OPTIONS.map((opt) => ({ ...opt })),
       conclusionOptions: PREVIEW_CONCLUSION_OPTIONS.map((opt) => ({ ...opt })),
@@ -542,6 +570,15 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
     const saved = validateAndNormalizeBoardState(validSessionId, nextState);
     inMemoryBoardStates.set(validSessionId, saved);
     return cloneBoardState(saved);
+  },
+
+  async unlockPassword(_sessionId, _password, options) {
+    assertNotAborted(options?.signal);
+    throw new RepositoryError(
+      'business',
+      'PASSWORD_UNLOCK_UNAVAILABLE',
+      'Mật khẩu chỉ khả dụng khi kết nối backend.',
+    );
   },
 
   async resetPreviewSessionBoard(sessionId, options) {
@@ -566,12 +603,18 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
 
     const validReq = validation.value;
 
+    const bundle = await mockPlayerSessionRepository.startOrLoadPreviewSession(
+      'case-001',
+      options,
+    );
     return {
       submissionId: `preview-sub-${Date.now()}`,
       sessionId: validReq.sessionId,
       missionId: validReq.missionId,
       outcome: 'recorded_preview',
       recordedAt: new Date().toISOString(),
+      correct: false,
+      bundle,
       message:
         'Bản xem trước — Không chấm đúng/sai & chưa gửi dữ liệu lên hệ thống thật.',
     };
@@ -864,7 +907,9 @@ export function mapServerViewToPlayerSessionBundle(
       genericNotice: 'Nhiệm vụ chưa được mở khóa.',
     };
   });
-  const suspectOptions = v.people.filter(person => !person.victim).map(person => ({ id: person.id, code: person.id.toUpperCase(), label: person.name, roleNote: person.role }));
+  const suspectOptions = v.people
+    .filter(person => !person.victim && person.suspect !== false)
+    .map(person => ({ id: person.id, code: person.id.toUpperCase(), label: person.name, roleNote: person.role }));
   const conclusionOptions = (v.task?.options ?? []).map(option => ({ id: option.id, code: option.id, label: option.label, description: 'Lựa chọn kết luận điều tra' }));
   return {
     session: {
@@ -910,6 +955,9 @@ export function mapServerViewToPlayerSessionBundle(
             type: v.task.type,
             question: v.task.question,
             options: v.task.options,
+            statement: v.task.statement,
+            requiresPassword: v.task.requiresPassword,
+            passwordUnlocked: v.task.passwordUnlocked,
             requiresEvidence: v.task.requiresEvidence,
             minEvidence: v.task.minEvidence,
             hints: v.task.hints,
@@ -924,6 +972,9 @@ export function mapServerViewToPlayerSessionBundle(
         pendingTransitionStage: resume?.pendingTransitionStage ?? null,
       },
     },
+    passwordFolders: v.folders
+      .filter(folder => folder.requiresPassword && !folder.passwordUnlocked)
+      .map(({ id, code, title }) => ({ id, code, title })),
   };
 }
 
@@ -935,7 +986,9 @@ async function openAvailableFolders(
   const openedFolders = new Set<string>();
   while (true) {
     const nextFolder = currentView.folders.find(
-      (folder) => folder.sealed > 0 && !openedFolders.has(folder.id),
+      (folder) => folder.sealed > 0 &&
+        (!folder.requiresPassword || folder.passwordUnlocked) &&
+        !openedFolders.has(folder.id),
     );
     if (!nextFolder) return currentView;
     openedFolders.add(nextFolder.id);
@@ -986,12 +1039,45 @@ const serverPlayerSessionRepository: PlayerSessionRepository = {
   },
   async answerCurrentTask(sessionId, taskId, choice, evidenceIds, options) {
     assertNotAborted(options?.signal);
-    let updated = evidenceIds
+    let updated: ServerView = evidenceIds !== undefined && options?.statement === undefined
       ? await gameApi.submit(sessionId, { taskId, choice, evidenceIds }, options?.signal)
-      : await gameApi.answer(sessionId, { taskId, choice }, options?.signal);
+      : await gameApi.answer(sessionId, {
+          taskId,
+          choice,
+          ...(options?.statement !== undefined ? { statement: options.statement } : {}),
+          ...(options?.statement !== undefined && evidenceIds?.[0]
+            ? { evidenceId: evidenceIds[0] }
+            : {}),
+        }, options?.signal);
     const result = updated.result;
     updated = await openAvailableFolders(updated, options?.signal);
     updated.result = result;
+    const existing = readResumeRecord(updated.case.id);
+    const record: StoredResumeRecord = {
+      sessionId,
+      lastActivity: Date.now(),
+      introSeen: existing?.introSeen ?? true,
+      boardInitialized: existing?.boardInitialized ?? false,
+      pendingTransitionStage:
+        result?.stageCleared !== undefined
+          ? updated.done ? 'ending' : result.stageCleared + 1
+          : existing?.pendingTransitionStage ?? null,
+    };
+    writeResumeRecord(updated.case.id, record);
+    return mapServerViewToPlayerSessionBundle(updated, record, true);
+  },
+  async unlockPassword(sessionId, password, options) {
+    assertNotAborted(options?.signal);
+    let updated = await gameApi.unlock(
+      sessionId,
+      password,
+      options?.folderId,
+      options?.signal,
+    );
+    if (options?.folderId) {
+      updated = await gameApi.open(sessionId, options.folderId, options.signal);
+    }
+    const result = updated.result;
     const existing = readResumeRecord(updated.case.id);
     const record: StoredResumeRecord = {
       sessionId,
@@ -1066,7 +1152,53 @@ const serverPlayerSessionRepository: PlayerSessionRepository = {
     touchResumeRecordForSession(sessionId);
     return cloneBoardState(next);
   },
-  async submitMissionAttempt(request, options) { assertNotAborted(options?.signal); const res = await fetch(`/api/sessions/${request.sessionId}/submit`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ taskId: request.missionId, evidenceIds: request.evidenceIds }), signal: options?.signal }); if (!res.ok) throw new RepositoryError('business', 'SUBMIT_FAILED', 'Không thể nộp kết quả.'); const data = await res.json(); return { submissionId: `server-${Date.now()}`, sessionId: request.sessionId, missionId: request.missionId, outcome: data.result?.correct ? 'accepted' : 'needs_revision', recordedAt: new Date().toISOString(), message: data.result?.correct ? 'Đã ghi nhận.' : 'Chưa đúng.' }; },
+  async submitMissionAttempt(request, options) {
+    assertNotAborted(options?.signal);
+    const updated = await gameApi.submit(
+      request.sessionId,
+      {
+        taskId: request.missionId,
+        choice: request.conclusionId,
+        suspectId: request.suspectId,
+        evidenceIds: request.evidenceIds,
+        optionalNote: request.optionalNote,
+      },
+      options?.signal,
+    );
+    const result = updated.result;
+    if (typeof result?.correct !== 'boolean') {
+      throw new RepositoryError(
+        'system',
+        'SUBMIT_RESULT_MISSING',
+        'Máy chủ không trả về kết quả xác thực.',
+      );
+    }
+    const existing = readResumeRecord(updated.case.id);
+    const record: StoredResumeRecord = {
+      sessionId: request.sessionId,
+      lastActivity: Date.now(),
+      introSeen: existing?.introSeen ?? true,
+      boardInitialized: existing?.boardInitialized ?? false,
+      pendingTransitionStage:
+        result.stageCleared !== undefined
+          ? updated.done ? 'ending' : result.stageCleared + 1
+          : existing?.pendingTransitionStage ?? null,
+    };
+    writeResumeRecord(updated.case.id, record);
+    return {
+      submissionId: `server-${Date.now()}`,
+      sessionId: request.sessionId,
+      missionId: request.missionId,
+      outcome: result.correct ? 'accepted' : 'needs_revision',
+      recordedAt: new Date().toISOString(),
+      message: result.correct
+        ? 'Kết luận chính xác. Hồ sơ đã được xác nhận.'
+        : result.wrongMessage ?? 'Kết luận chưa chính xác. Hãy đối chiếu lại chứng cứ.',
+      correct: result.correct,
+      wrongMessage: result.wrongMessage,
+      bundle: mapServerViewToPlayerSessionBundle(updated, record, true),
+    };
+  },
 };
 
 export const playerSessionRepository: PlayerSessionRepository =

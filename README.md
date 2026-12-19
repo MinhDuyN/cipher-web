@@ -1,10 +1,33 @@
-# Cipher Frontend
+# Cipher
 
-A single player case exploration frontend built with React 19, TypeScript, Vite, and Tailwind v4.
-It uses mock data to preview case and room experiences.
+Game hồ sơ vụ án chơi đơn, gồm frontend React/TypeScript/Vite và backend Node.js cục bộ dùng SQLite.
 
-Routes: `/`, `/cases`, `/cases/:slug`, `/room-preview`.
+## Chạy cục bộ
 
-Commands: `pnpm install`, `pnpm dev`, `pnpm test`, `pnpm run typecheck`, `pnpm run build`, `pnpm run security:check`.
+Cần Node.js 22.13 trở lên và pnpm 11.5.0. Cài dependencies một lần:
 
-Chưa có backend.
+```sh
+pnpm install
+```
+
+Chạy backend và frontend trong hai terminal riêng:
+
+```sh
+pnpm exec node server/server.mjs
+```
+
+```sh
+pnpm dev
+```
+
+Frontend Vite chuyển tiếp `/api` và `/files` tới backend tại `localhost:3001`.
+Các trang chính: `/`, `/cases`, `/cases/:slug`, `/room-preview`.
+
+## Kiểm tra
+
+```sh
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm security:check
+```
