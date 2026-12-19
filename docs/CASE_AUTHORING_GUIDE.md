@@ -61,3 +61,10 @@ Backend dùng [assets.mjs](../server/assets.mjs) để tự tìm asset theo case
 3. Viết JSON tài liệu trong `content/<case-id>/docs/`, khai báo `template` và `data.source` tương ứng; dùng field theo bảng renderer.
 4. Thêm media vào `images/`, `audio/`, `video/` theo đúng tên `<case-id>_<EV/NV-code>_<số>.<ext>`; kiểm tra asset được gắn với evidence code.
 5. Chạy `pnpm validate:cases`, xử lý lỗi và xem cảnh báo renderer; sau khi thay placeholder, tạm đặt `hidden: false`, chạy backend bằng `pnpm exec node server/server.mjs` và frontend bằng `pnpm dev` trong hai terminal, mở case và chơi thử đến ending.
+
+## Tài liệu đi kèm và lưu ý bổ sung
+
+- Khuôn JSON chạy được cho mọi template (renderer riêng và generic), cùng bảng lỗi hay gặp: [SCHEMA_EXAMPLES.md](SCHEMA_EXAMPLES.md). Danh mục mẫu và media: [TEMPLATE_CATALOG.md](TEMPLATE_CATALOG.md). Khi mâu thuẫn, ưu tiên SCHEMA_EXAMPLES.md.
+- `mau-anh-hien-truong` và `mau-camera-giam-sat`: ngoài việc backend tự phân giải asset theo evidence code, JSON nguồn nên khai `src` tương đối từ thư mục case (ví dụ `images/<case-id>_EV005_01.png`); camera nhiều frame mỗi frame một `src`, đánh `_01`, `_02`... theo thứ tự frame. File phải tồn tại để `pnpm validate:cases` qua.
+- Ảnh hiện trường và frame camera hiển thị tỷ lệ 4:3; chân dung nhân vật dùng `<case-id>_NV01_01.jpg`.
+- Mẫu generic chỉ hiển thị thô theo `data.pages`; muốn bố cục HTML gốc cần làm renderer riêng.

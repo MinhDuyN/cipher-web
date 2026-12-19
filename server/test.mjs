@@ -208,6 +208,8 @@ test('case mới mở đúng chứng cứ theo mission và chỉ chấm đáp á
 
 test('case-003 DOSSIER giữ đúng số hồ sơ và chơi được qua password, confront, kết luận', () => {
   const c = JSON.parse(readFileSync(new URL('./cases/case-003-dossier-template.json', import.meta.url)));
+  assert.equal(isCaseAvailable(c), true);
+  assert.equal(c.public.status, 'preview');
   assert.equal(c.people.length, 6);
   assert.equal(c.people.filter((person) => person.victim).length, 1);
   assert.equal(c.people.filter((person) => person.suspect).length, 4);
