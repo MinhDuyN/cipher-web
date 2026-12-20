@@ -1,0 +1,46 @@
+{
+  "id": "EV005",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. ĐÀ LẠT",
+      "ĐỘI CẢNH SÁT HÌNH SỰ"
+    ],
+    "no": "BB-LK-02/SM",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người thân liên quan · Lần 1",
+    "start": "09:00 ngày 14/12/2026",
+    "place": "Phòng làm việc Đội Cảnh sát hình sự, Công an TP. Đà Lạt",
+    "officer": "Đại úy Nguyễn Hoàng Phúc",
+    "person": {
+      "code": "NV03",
+      "name": "Đỗ Minh Khang",
+      "born": "1993 (33 tuổi)",
+      "job": "Quản lý homestay Biệt thự Sương Mai (cháu ruột nạn nhân)",
+      "address": "Nhà phụ cạnh vườn, Biệt thự Sương Mai, TP. Đà Lạt",
+      "role": "Người có quyền lợi, nghĩa vụ liên quan · SĐT: 0900 000 003"
+    },
+    "opening": "Tôi là Đỗ Minh Khang, con chị gái ông Lâm Quốc Thịnh. Cháu sống ở nhà phụ ngay cạnh vườn để tiện quản lý khách đặt phòng homestay.",
+    "pages": [
+      [
+        {
+          "q": "Anh gặp ông Lâm Quốc Thịnh lần cuối vào lúc nào tối 13/12?",
+          "a": "Khoảng 23:00 tôi ngồi uống trà ở phòng khách với chú. Chú bảo sáng 14/12 có việc phải xuống văn phòng ký giấy tờ nhưng không nói rõ là giấy gì, tôi cũng không hỏi thêm."
+        },
+        {
+          "q": "Sau 23:00 anh đi đâu và có bằng chứng nào không?",
+          "a": "Tôi về nhà phụ thay áo khoác rồi khoảng 00:15 chạy xe máy qua cổng chính xuống quán bar Hầm Gỗ gặp bạn. Tôi ngồi ở bar tới gần 02:00 mới về tới biệt thự lúc khoảng 02:10."
+        },
+        {
+          "q": "Khi ở quán bar anh có liên lạc gì với ông Thịnh không?",
+          "a": "Có ạ, đúng 00:52 chú còn nhắn Zalo bảo tôi sáng mai 9 giờ chở chú xuống văn phòng ký giấy. Lúc 01:05 tôi nhắn lại là dạ con nhớ. Mấy anh xem máy chú là thấy ngay, chứng tỏ lúc đó chú vẫn còn thức và hoàn toàn bình thường."
+        },
+        {
+          "q": "Anh có từng chạm vào cục chặn cửa bằng đá granite ở trước cửa nhà kính không?",
+          "a": "Dạ không, mấy tháng nay tôi bận làm sổ sách đặt phòng trên máy tính chứ có ra nhà kính đâu, chưa từng đụng tới cục đá đó lần nào."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 09:35 ngày 14/12/2026, anh Đỗ Minh Khang đã đọc lại và ký tên xác nhận."
+  }
+}

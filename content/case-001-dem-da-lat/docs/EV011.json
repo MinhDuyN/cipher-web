@@ -1,0 +1,25 @@
+{
+  "id": "EV011",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "Router Wi-Fi Biệt thự Sương Mai · TP-Archer AX55",
+    "device": "Nhật ký DHCP / Kết nối thiết bị (Đồng bộ NTP GMT+7)",
+    "range": "13/12/2026 22:00 – 14/12/2026 03:00",
+    "cards": [
+      ["Tổng thiết bị ghi nhận", "04 điện thoại"],
+      ["Cảnh báo bất thường", "01 thiết bị rời mạng cùng lúc với xe ra cổng"]
+    ],
+    "filter": ["Băng tần: 2.4GHz / 5GHz", "Chế độ: Sự kiện kết nối & ngắt kết nối"],
+    "rows": [
+      ["13/12 22:39", "Máy của Phạm Thu Hằng", "Ngắt kết nối (Rời vùng phủ)", "Wi-Fi", "ok"],
+      ["13/12 23:12", "Máy của Vũ Hải Đăng", "Ngắt kết nối (Rời vùng phủ)", "Wi-Fi", "ok"],
+      ["14/12 00:14", "Máy của Đỗ Minh Khang", "Ngắt kết nối (Rời vùng phủ)", "Wi-Fi", "ok"],
+      ["14/12 00:14", "Máy của Lâm Quốc Thịnh", "Ngắt kết nối (Rời vùng phủ)", "Wi-Fi", "wn"],
+      ["14/12 00:22", "Máy của Phạm Thu Hằng", "Kết nối lại thành công", "Wi-Fi", "ok"],
+      ["14/12 01:33", "Máy của Vũ Hải Đăng", "Kết nối lại thành công", "Wi-Fi", "ok"],
+      ["14/12 02:11", "Máy của Đỗ Minh Khang", "Kết nối lại thành công", "Wi-Fi", "ok"],
+      ["14/12 02:12", "Máy của Lâm Quốc Thịnh", "Kết nối lại thành công", "Wi-Fi", "wn"]
+    ],
+    "foot": "Lưu ý: lúc 00:52 ngày 14/12, điện thoại của Lâm Quốc Thịnh và Đỗ Minh Khang đều đang ở ngoài vùng phủ Wi-Fi của biệt thự; máy của Phạm Thu Hằng ở trong vùng phủ."
+  }
+}

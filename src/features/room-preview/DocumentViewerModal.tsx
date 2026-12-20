@@ -301,7 +301,7 @@ export function DocumentViewerModal({
       asset,
       url: getValidatedAssetDeliveryUrl(asset),
     }));
-    const paragraphs = targetItem.contentMarkdown
+    const paragraphs = (targetItem.contentMarkdown ?? '')
       .split(/\n{2,}/)
       .map((block) => block.trim())
       .filter(Boolean);

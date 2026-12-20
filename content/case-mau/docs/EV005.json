@@ -1,0 +1,42 @@
+{
+  "id": "EV005",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "cam": {
+      "app": "Hệ thống Camera nội bộ Trạm Sương Lam · Đầu ghi NVR-01",
+      "blocks": [
+        {
+          "t": "frame",
+          "cam": "C02 · Hành lang cửa dịch vụ D02",
+          "time": "22/11/2026 22:36",
+          "src": "images/case-mau_EV005_01.png",
+          "corner": "Người mặc áo khoác bảo trì đi từ cửa D02 về phía phòng máy P02."
+        },
+        {
+          "t": "frame",
+          "cam": "C02 · Hành lang cửa dịch vụ D02",
+          "time": "22/11/2026 22:54",
+          "src": "images/case-mau_EV005_02.png",
+          "corner": "Cùng người trên rời hành lang D02, tay trái cầm hộp cảm biến S-14."
+        },
+        {
+          "t": "log",
+          "title": "Bảng tổng hợp mốc chuyển động trên kênh C02",
+          "rows": [
+            [
+              "22:36:08",
+              "Phát hiện chuyển động hướng D02 → P02",
+              "Khớp lượt quẹt Thẻ K-03"
+            ],
+            [
+              "22:54:19",
+              "Phát hiện chuyển động hướng P02 → D02",
+              "Rời trạm qua lối dịch vụ"
+            ]
+          ],
+          "note": "Camera C02 không ghi âm thanh; đồng hồ đầu ghi đồng bộ chuẩn với bộ điều khiển cửa KX-4."
+        }
+      ]
+    }
+  }
+}

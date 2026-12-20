@@ -1,0 +1,62 @@
+{
+  "id": "EV002",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CÔNG AN HUYỆN AN LƯU (HƯ CẤU)",
+            "ĐỘI KỸ THUẬT HÌNH SỰ",
+            "Số: 12/BB-KN"
+          ],
+          "date": "An Lưu, ngày 23/11/2026"
+        },
+        {
+          "t": "title",
+          "text": "BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG SƠ BỘ",
+          "sub": "Khu vực phòng máy P02 và cửa dịch vụ D02"
+        },
+        {
+          "t": "p",
+          "text": "Hồi 07:10 ngày 23/11/2026, tổ công tác do Điều tra viên Trần Văn Bình (40 tuổi, SĐT 0900 000 005) chủ trì tiến hành ghi nhận hiện trường phòng máy P02."
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Hạng mục kiểm tra",
+              "Ghi nhận thực tế"
+            ],
+            [
+              "Giá đỡ thiết bị R-02",
+              "Ốc cố định bị tháo rời bằng cờ-lê chuyên dụng, không phải gãy do rung chấn thời tiết."
+            ],
+            [
+              "Tủ hồ sơ bàn trực P02",
+              "Khóa mã số 4 chữ số đang đóng; bên ngoài dán nhãn nhắc ghép 2 số mã phòng và 2 số cuối năm lắp đặt (2008)."
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "t": "h",
+          "text": "II. NHẬN ĐỊNH BAN ĐẦU & TÀI LIỆU THU GIỮ"
+        },
+        {
+          "t": "p",
+          "text": "Thu giữ tạm thời bộ nhật ký kiểm soát cửa KX-4 và đầu ghi camera hành lang C02 để đối chiếu thời gian ra vào thực tế từ 21:00 đến 23:30 ngày 22/11/2026."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Cán bộ khám nghiệm: Điều tra viên Trần Văn Bình",
+            "Dấu tròn Đội Kỹ thuật Hình sự An Lưu"
+          ]
+        }
+      ]
+    ]
+  }
+}

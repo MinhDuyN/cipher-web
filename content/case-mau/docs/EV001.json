@@ -1,0 +1,38 @@
+{
+  "id": "EV001",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN HUYỆN AN LƯU (HƯ CẤU)",
+      "ĐỘI ĐIỀU TRA TỔNG HỢP"
+    ],
+    "no": "BB-LK-01/MAU",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người phát hiện sự việc · Lần 1",
+    "start": "08:20 ngày 23/11/2026",
+    "place": "Phòng làm việc số 1 · Trạm Quan Trắc Sương Lam",
+    "officer": "Điều tra viên Trần Văn Bình",
+    "person": {
+      "code": "NV02",
+      "name": "Phan Ngọc Mai",
+      "born": "1983 (43 tuổi)",
+      "job": "Quản lý Trạm Quan Trắc Sương Lam",
+      "address": "Thị trấn An Lưu (hư cấu)",
+      "role": "Người làm chứng · Phòng trực A1 · SĐT: 0900 000 002"
+    },
+    "opening": "Tôi là Phan Ngọc Mai, quản lý trạm. Tôi cam đoan trình bày trung thực những thông tin đã chứng kiến và danh sách nhân sự ca trực tối 22/11/2026.",
+    "pages": [
+      [
+        {
+          "q": "Đề nghị bà cho biết những ai có mặt hoặc liên quan đến ca trực tối 22/11/2026 tại Trạm Sương Lam?",
+          "a": "Ca trực chính là anh Đào Minh Tùng (38 tuổi, kỹ thuật viên trực ca, SĐT 0900 000 001). Ngoài tôi (SĐT 0900 000 002) còn có anh Phạm Quốc Khải (31 tuổi, kỹ thuật viên bảo trì, SĐT 0900 000 003) và chị Lê Thu Hạnh (29 tuổi, nhân viên kho thiết bị, SĐT 0900 000 004)."
+        },
+        {
+          "q": "Bà rời trạm lúc nào và có quay lại trong đêm 22/11 không?",
+          "a": "Tôi bàn giao sổ trực lúc 18:05 rồi về thẳng nhà, cả tối không quay lại khu vực cửa dịch vụ D02."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 08:55 ngày 23/11/2026, người khai đã đọc lại và ký xác nhận."
+  }
+}

@@ -722,34 +722,35 @@
         {
           "id": "m1-cause",
           "type": "choice",
-          "question": "Căn cứ biên bản khám nghiệm và đơn thuốc, chi tiết nào bác bỏ giả thuyết ông Trần Quốc Bách say bia rồi trượt ngã đập đầu khi tàu phanh gấp?",
+          "question": "Kết quả pháp y và hồ sơ vận hành đầu máy cho thấy nguyên nhân tử vong thực sự của ông Trần Quốc Bách là gì?",
           "options": [
             {
               "id": "brake-accident",
-              "label": "Tàu chỉ phanh giảm tốc nhẹ nên không đủ lực gây rách da trán."
+              "label": "Chấn thương sọ não khi tàu phanh gấp lúc 02:18 làm ngã đập đầu vào gờ bàn."
             },
             {
               "id": "staged-asphyxia",
-              "label": "Nạn nhân tử vong do ngạt cơ học từ 01:30–01:45 (trước cú phanh 02:18), nồng độ cồn 0,0 mg/100ml và vết rách trán hình thành sau chết."
+              "label": "Ngạt cơ học xảy ra trước cú phanh gấp, còn vết rách trán được tạo sau khi chết."
             },
             {
               "id": "drug-overdose",
-              "label": "Nạn nhân uống quá liều thuốc ngủ Zolpidem dẫn đến ngừng tim đột ngột trên giường."
+              "label": "Suy hô hấp cấp do uống quá liều thuốc an thần kết hợp với rượu bia."
             },
             {
               "id": "locked-inside",
-              "label": "Chốt xích cơ bên trong cửa khoang bị gãy chứng tỏ có người phá khóa từ ngoài."
+              "label": "Bị đánh gục từ bên ngoài sau khi có kẻ dùng lực phá bung chốt xích an toàn."
             }
           ],
           "answer": "staged-asphyxia",
           "hints": [
-            "Đối chiếu nguyên nhân tử vong, nồng độ cồn trong biên bản pháp y với đơn thuốc ngoại trú và mốc phanh gấp trên hộp đen đầu máy."
+            "Đừng chỉ nhìn vị trí vết thương trên ảnh hiện trường; hãy kiểm tra thứ tự hình thành thương tích và khung giờ chết ước tính.",
+            "Đặt biên bản pháp y cạnh hộp đen đầu máy và đơn thuốc ngoại trú để đối chiếu nồng độ cồn, hàm lượng thuốc và mốc 02:18."
           ]
         },
         {
           "id": "m1-target",
           "type": "choice",
-          "question": "Kẻ đột nhập vào Khoang 03 đã nhắm tới tài liệu cụ thể nào trong cặp da của nạn nhân?",
+          "question": "Đối chiếu hiện trường bên trong cặp da nạn nhân, kẻ đột nhập Khoang 03 đã nhắm tới tài liệu nào?",
           "options": [
             {
               "id": "pl07a",
@@ -757,7 +758,7 @@
             },
             {
               "id": "pl07b",
-              "label": "Phụ lục PL-07B bị xé khỏi chân ghim bấm, chỉ còn sót mẩu góc giấy trong cặp."
+              "label": "Phụ lục PL-07B trong tập hồ sơ kiểm toán kho vật tư tại Đồng Hới."
             },
             {
               "id": "prescription",
@@ -765,12 +766,13 @@
             },
             {
               "id": "train-log",
-              "label": "Bản in nhật ký hành trình hộp đen của đầu máy SH-2409."
+              "label": "Bản in nhật ký hành trình hộp đen của đoàn tàu đêm TN19."
             }
           ],
           "answer": "pl07b",
           "hints": [
-            "Kiểm tra kỹ trạng thái tập hồ sơ bên trong cặp da trên ảnh hiện trường và phần ghi nhận hành lý của biên bản khám nghiệm."
+            "Một số tài liệu liên quan đến sai phạm neo cáp vẫn nằm nguyên tại chỗ — hãy tìm xem phần nào đang thiếu bất thường.",
+            "Xem lại mục kiểm kê bên trong cặp da nạn nhân và vết rách ở chân ghim bấm trong biên bản khám nghiệm."
           ]
         }
       ],
@@ -785,7 +787,7 @@
           "id": "m2-confront-nv05",
           "type": "confront",
           "person": "nv05",
-          "question": "Đối chất lời khai ban đầu của tiếp viên Lê Trọng Nghĩa về vị trí trực và lý do rời Phòng Trực Đầu A trong đêm.",
+          "question": "Kiểm chứng các khẳng định của tiếp viên Lê Trọng Nghĩa về ca trực đêm 14/11 – rạng sáng 15/11.",
           "statements": [
             {
               "text": "Từ 01:00 đến 04:00 sáng tôi ngồi trực liên tục trong Phòng Trực Tiếp Viên ở Đầu A, không rời đi đâu cả.",
@@ -794,7 +796,8 @@
                 "ev009"
               ],
               "hints": [
-                "Kiểm tra mốc thời gian camera Đầu A ghi hình Lê Trọng Nghĩa đẩy xe rời Phòng Trực và quay lại."
+                "Lời khai giữ nguyên vị trí suốt ba tiếng cần được đối chứng bằng dữ liệu hình ảnh độc lập ở Đầu A.",
+                "Kiểm tra khung hình và bảng sự kiện từ sau 01:00 cho đến trước 02:00 trên tuyến hành lang gần Phòng Trực."
               ]
             },
             {
@@ -804,7 +807,8 @@
                 "ev010"
               ],
               "hints": [
-                "Đọc lại tin nhắn SMS trên điện thoại công vụ của Lê Trọng Nghĩa về hai kiện hàng nhận ở Đông Hà."
+                "Kiểm tra xem tiếp viên này có giao dịch hay thỏa thuận riêng nào ngoài giờ làm việc trước khi tàu qua Ga Huế không.",
+                "Đối chiếu liên lạc cá nhân buổi tối 14/11 trên điện thoại công vụ của Lê Trọng Nghĩa."
               ]
             }
           ]
@@ -812,28 +816,29 @@
         {
           "id": "m2-clock-offset",
           "type": "choice",
-          "question": "Khi đối chiếu nhật ký khóa thẻ từ VingLock Rail với các nguồn giờ chuẩn GPS/nhà mạng, lượt quẹt thẻ MASTER-04 mở cửa Khoang 03 ghi 01:18 thực tế xảy ra vào lúc nào?",
+          "question": "Sau khi hiệu chỉnh sai số thiết bị trên Toa VIP 04, lượt quẹt thẻ MASTER-04 mở Khoang 03 lúc 01:18 thực tế diễn ra vào thời điểm nào?",
           "options": [
             {
               "id": "time-0118",
-              "label": "Đúng 01:18 giờ thực, vì bộ điều khiển khóa chạy độc lập không có sai số."
+              "label": "Đúng 01:18 giờ thực, vì bộ khóa tự đồng bộ theo mạng không dây trên tàu."
             },
             {
               "id": "time-0103",
-              "label": "01:03 giờ thực (đồng hồ VingLock chạy nhanh 15 phút)."
+              "label": "01:03 giờ thực, do bộ nhớ khóa chạy nhanh hơn giờ chuẩn 15 phút."
             },
             {
               "id": "time-0133",
-              "label": "01:33 giờ thực (đồng hồ VingLock chạy chậm 15 phút so với giờ chuẩn GMT+7)."
+              "label": "01:33 giờ thực, do bộ nhớ khóa chạy chậm hơn giờ chuẩn 15 phút."
             },
             {
               "id": "time-0218",
-              "label": "02:18 giờ thực, trùng thời điểm tàu phanh khẩn cấp trên đèo Hải Vân."
+              "label": "02:18 giờ thực, do bộ khóa bị nhảy lùi giờ khi tàu phanh khẩn cấp."
             }
           ],
           "answer": "time-0133",
           "hints": [
-            "So sánh giờ Lê Trọng Nghĩa mở Khoang 03 báo án sáng 15/11 (hoặc lúc Bùi Khắc Duy lên tàu ở Ga Huế) giữa nguồn giờ chuẩn và dòng tương ứng trên log VingLock."
+            "Đừng tin vào một đồng hồ đơn lẻ; hãy tìm ít nhất hai sự kiện được ghi nhận đồng thời trên cả khóa cửa lẫn nguồn giờ chuẩn.",
+            "So sánh thời điểm mở Khoang 03 lúc sáng sớm (hoặc lúc hành khách lên tàu tại Ga Huế) giữa log thẻ từ và camera/giờ nhà mạng."
           ]
         }
       ],
@@ -848,7 +853,7 @@
           "id": "m3-confront-nv02",
           "type": "confront",
           "person": "nv02",
-          "question": "Đối chất lời khai ban đầu của Phó Tổng Giám đốc Vũ Hoàng Sơn về việc ngủ liền mạch trong Khoang 01 suốt đêm.",
+          "question": "Kiểm chứng lời khai ban đầu của Phó Tổng Giám đốc Vũ Hoàng Sơn.",
           "statements": [
             {
               "text": "Tôi ngủ liền mạch một mình trong Khoang 01 từ 23:30 đến 04:20, không bước ra hành lang và không sang Toa Căng-tin 03.",
@@ -860,7 +865,8 @@
                 "ev016"
               ],
               "hints": [
-                "Đối chiếu camera Đầu A, nhật ký thẻ từ, tin nhắn Zalo hoặc bảng kê hóa đơn POS tại Toa Căng-tin 03."
+                "Kiểm tra xem có bất kỳ dấu vết di chuyển hoặc chi tiêu nào của khách Khoang 01 sau nửa đêm không.",
+                "Đối chiếu đồng thời các nguồn quanh khung 00:50 – 01:55 gồm hành lang Đầu A, thẻ từ, tin nhắn cá nhân và hóa đơn căng-tin."
               ]
             }
           ]
@@ -869,7 +875,7 @@
           "id": "m3-confront-nv04",
           "type": "confront",
           "person": "nv04",
-          "question": "Đối chất lời khai ban đầu của giám đốc Ngô Minh Triết về việc không tìm gặp và không liên lạc với ông Trần Quốc Bách.",
+          "question": "Kiểm chứng lời khai ban đầu của giám đốc Ngô Minh Triết.",
           "statements": [
             {
               "text": "Suốt đêm trên tàu tôi không hề bước tới cửa Khoang 03 và cũng không nhắn tin liên lạc với ông Trần Quốc Bách.",
@@ -879,7 +885,8 @@
                 "ev015"
               ],
               "hints": [
-                "Đối chiếu lượt quẹt thẻ bị từ chối ở cửa Khoang 03 và đoạn tin nhắn Zalo lúc 00:19."
+                "Lời khai phủ nhận cả hai việc tiếp cận cửa phòng lẫn liên lạc riêng — chỉ cần một trong hai có dấu vết là đủ bác bỏ.",
+                "Rà soát các lượt quẹt thẻ bị từ chối lúc đầu đêm và lịch sử tin nhắn giữa Ngô Minh Triết với nạn nhân."
               ]
             }
           ]
@@ -888,7 +895,7 @@
           "id": "m3-confront-nv07",
           "type": "confront",
           "person": "nv07",
-          "question": "Đối chất lời khai ban đầu của bác sĩ Bùi Khắc Duy về việc đổi vé lên tàu tại Ga Huế và hoạt động trong đêm.",
+          "question": "Kiểm chứng các khẳng định của bác sĩ Bùi Khắc Duy về chuyến đi từ Ga Huế.",
           "statements": [
             {
               "text": "Tôi hoàn toàn không biết anh rể cũ Trần Quốc Bách đi chuyến tàu đêm TN19.",
@@ -897,7 +904,8 @@
                 "ev017"
               ],
               "hints": [
-                "Kiểm tra thư điện tử gửi tới hộp thư công vụ của ông Trần Quốc Bách tối 14/11."
+                "Việc đổi vé lên tàu giữa chặng lúc nửa đêm liệu có trùng hợp với một liên lạc trước giờ tàu chạy không?",
+                "Tìm trong hộp thư công vụ của ông Trần Quốc Bách các trao đổi liên quan gia đình tối 14/11."
               ]
             },
             {
@@ -908,7 +916,8 @@
                 "ev008"
               ],
               "hints": [
-                "Kiểm tra camera Đầu B soi cửa Khoang 06 và lượt quẹt thẻ quay lại khoang trong nhật ký VingLock."
+                "Kiểm tra khu vực hành lang phía cuối toa nơi giáp cửa Khoang 06 ngay sau 01:00.",
+                "Đối chiếu thời điểm mở cửa Khoang 06 trên camera Đầu B với lượt quẹt thẻ quay trở vào trong nhật ký VingLock."
               ]
             }
           ]
@@ -917,7 +926,7 @@
           "id": "m3-confront-nv03",
           "type": "confront",
           "person": "nv03",
-          "question": "Đối chất lời khai ban đầu của kế toán trưởng Đặng Thu Hà về việc khóa cửa ngủ suốt đêm trong Khoang 02.",
+          "question": "Kiểm chứng lời khai ban đầu của kế toán trưởng Đặng Thu Hà.",
           "statements": [
             {
               "text": "Tôi ngủ say trong Khoang 02 suốt đêm, không mở cửa tiếp ai và không hề rời khỏi Khoang 02 tới sáng.",
@@ -927,7 +936,8 @@
                 "ev015"
               ],
               "hints": [
-                "Kiểm tra đoạn trao đổi Zalo nửa đêm với Vũ Hoàng Sơn và camera Đầu B soi khu bồn rửa mặt/WC."
+                "Kiểm tra ai có mặt quanh khu sinh hoạt chung cuối Toa 04 vào đúng khung giờ gây án.",
+                "So sánh hoạt động trên camera Đầu B và ảnh chụp màn hình trao đổi cá nhân giữa Đặng Thu Hà với Phó Tổng Giám đốc."
               ]
             }
           ]
@@ -935,55 +945,57 @@
         {
           "id": "m3-elimination",
           "type": "choice",
-          "question": "Sau khi loại trừ các nghi phạm có chứng cứ độc lập xác nhận vị trí trong khung giờ gây án thật 01:33 – 01:41, ai là người duy nhất không bị camera hay nhân chứng khóa chặt vị trí bên ngoài hành lang giữa Toa 04?",
+          "question": "Xét riêng khung giờ gây án thực tế 01:33 – 01:41, ai là người duy nhất không bị nguồn độc lập nào khóa chặt vị trí ngoài hành lang giữa Toa 04?",
           "options": [
             {
               "id": "elim-nv02",
-              "label": "Vũ Hoàng Sơn — vì đã rời Khoang 02 lúc 01:23 và không quay lại Khoang 01."
+              "label": "Vũ Hoàng Sơn (rời Khoang 02 lúc 01:23 và không vào Khoang 01 tới 01:51)."
             },
             {
               "id": "elim-nv04",
-              "label": "Ngô Minh Triết — vì đã cố tình đổi vé chọn Khoang 04 sát vách Khoang 03."
+              "label": "Ngô Minh Triết (chủ động mua vé sát Khoang 03 và từng quẹt nhầm thẻ)."
             },
             {
               "id": "elim-nv06",
-              "label": "Phan Thanh Thảo — vì đã rời Toa Căng-tin 03 quay về hành lang Toa 04 từ 01:28, trong khi 5 nghi phạm còn lại đều được camera và hóa đơn POS khóa chặt vị trí suốt 01:30 – 01:43."
+              "label": "Phan Thanh Thảo (trở về hành lang Toa 04 từ 01:28, sau đó không qua camera)."
             },
             {
               "id": "elim-nv07",
-              "label": "Bùi Khắc Duy — vì từng mở cửa Khoang 06 bước ra hành lang lúc 01:05."
+              "label": "Bùi Khắc Duy (từng bước ra khỏi Khoang 06 lúc 01:05 trước khi quay lại)."
             }
           ],
           "answer": "elim-nv06",
           "hints": [
-            "Đối chiếu giờ chuẩn trên camera Đầu A, camera Đầu B và hóa đơn POS căng-tin cho đúng khoảng 01:33 – 01:41 (không phải 01:18)."
+            "Rất dễ loại nhầm người vì họ có nói dối ở đầu đêm. Hãy vẽ lại mốc giờ CHUẨN của tất cả 6 nghi phạm chỉ riêng trong đoạn 01:33 – 01:41.",
+            "Kiểm tra vị trí của Sơn/Triết (Toa Căng-tin 03), Hà (WC Đầu B), Nghĩa (Tủ kỹ thuật) và Duy (cửa Khoang 06 đóng kín) so với hướng đi của Thảo lúc 01:28."
           ]
         },
         {
           "id": "m3-sealed-motive",
           "type": "choice",
-          "question": "Sau khi ghép mật khẩu 8 chữ số mở thư mục niêm phong HS-04, tài liệu Phụ lục PL-07B vạch trần ai là người dùng tài khoản ERP xác nhận khống 5.400.000.000đ cho công ty sân sau Minh Khôi?",
+          "question": "Nội dung bên trong tệp sao lưu bảo mật HS-04 xác nhận ai là người đứng sau khoản thất thoát 5.400.000.000đ tại kho Đồng Hới?",
           "options": [
             {
               "id": "motive-nv02",
-              "label": "Vũ Hoàng Sơn — dùng quyền Phó Tổng Giám đốc ký duyệt giải ngân."
+              "label": "Vũ Hoàng Sơn ký duyệt khống lệnh giải ngân để bù khoản lãi ngoài sổ sách."
             },
             {
               "id": "motive-nv03",
-              "label": "Đặng Thu Hà — tự ý trích quỹ nhàn rỗi chuyển cho Công ty Minh Khôi."
+              "label": "Đặng Thu Hà tự ý trích quỹ nhàn rỗi chuyển vòng qua công ty sân sau."
             },
             {
               "id": "motive-nv06",
-              "label": "Phan Thanh Thảo — dùng tài khoản ERP cá nhân xác nhận khớp 4 lô hàng khống trị giá 5.400.000.000đ và nhận tiền chuyển vòng về tài khoản cá nhân bù lỗ phái sinh."
+              "label": "Phan Thanh Thảo xác nhận khớp ERP cho công ty Minh Khôi rồi nhận tiền hoàn."
             },
             {
               "id": "motive-nv04",
-              "label": "Ngô Minh Triết — lập Công ty Minh Khôi làm chi nhánh phụ giao neo cáp."
+              "label": "Ngô Minh Triết dựng công ty Minh Khôi làm đầu mối phụ rút tiền vật tư."
             }
           ],
           "answer": "motive-nv06",
           "hints": [
-            "Ghép mật khẩu 8 chữ số từ số giường thực nằm, 4 số cuối mã đặt chỗ vé thực đi chuyến TN19 và số hiệu Phụ lục bị xé để giải mã HS-04."
+            "Để mở HS-04, hãy lần theo quy tắc mật khẩu 8 chữ số được nạn nhân gợi ý trong sổ tay cá nhân và thư gửi Chủ tịch HĐQT.",
+            "Ghép đúng ba mảnh số theo thứ tự: số giường thực nằm của nạn nhân + 4 số cuối mã đặt chỗ vé thực đi + số hiệu Phụ lục bị xé."
           ]
         }
       ],
@@ -998,7 +1010,7 @@
           "id": "m4-confront-nv06",
           "type": "confront",
           "person": "nv06",
-          "question": "Đối chất trực diện hai lời khai then chốt của chuyên viên Phan Thanh Thảo dựa trên hồ sơ kiểm toán đã giải mã và kết quả giám định kỹ thuật.",
+          "question": "Bẻ gãy hai lời khai bảo vệ ngoại phạm và sự vô can của Phan Thanh Thảo.",
           "statements": [
             {
               "text": "Tôi không phê duyệt bất kỳ chứng từ ERP nào liên quan đến Công ty Minh Khôi và cũng không nhận khoản tiền nào từ công ty vật tư nào tại Đồng Hới.",
@@ -1008,7 +1020,8 @@
                 "ev019"
               ],
               "hints": [
-                "Đối chiếu bản gốc Phụ lục PL-07B hoặc sao kê Ngân hàng Đông Hải vừa giải mã từ thư mục HS-04."
+                "Cần dùng dữ liệu gốc vừa giải mã từ kho lưu trữ bảo mật để bác bỏ cả tài khoản ERP lẫn dòng tiền.",
+                "Kiểm tra Phụ lục kiểm toán kho Đồng Hới hoặc sao kê tài khoản cá nhân của Phan Thanh Thảo trong thư mục HS-04."
               ]
             },
             {
@@ -1018,7 +1031,8 @@
                 "ev020"
               ],
               "hints": [
-                "Đối chiếu thời điểm chụp gốc và tọa độ GPS trong báo cáo giám định thuộc tính tệp EXIF của bức ảnh."
+                "Một bức ảnh gửi vào lúc 01:36 không có nghĩa là nó được chụp đúng lúc 01:36.",
+                "Đối chiếu thông số kỹ thuật gốc của tệp ảnh bàn làm việc (thời gian tạo, chỉnh sửa và vị trí GPS)."
               ]
             }
           ]
@@ -1026,23 +1040,23 @@
         {
           "id": "m4-conclusion",
           "type": "choice",
-          "question": "Chốt kết luận điều tra: Chỉ định hung thủ sát hại ông Trần Quốc Bách và nộp đúng 2 chứng cứ trực tiếp (1) vạch trần thủ đoạn tạo bức ảnh ngoại phạm giả lúc 01:36 và (2) gắn kết dấu vết sinh học trên hung khí gây ngạt cùng bản gốc Phụ lục PL-07B bị xé.",
+          "question": "Chốt kết luận cuối cùng: chỉ định hung thủ sát hại ông Trần Quốc Bách và nộp đúng 2 chứng cứ trực tiếp buộc tội.",
           "options": [
             {
               "id": "concl-nv04",
-              "label": "Ngô Minh Triết sát hại ông Trần Quốc Bách để hủy biên bản lỗi lớp mạ neo cáp 420.000.000đ."
+              "label": "Ngô Minh Triết sát hại nạn nhân để chặn báo cáo sai phạm neo cáp 420.000.000đ."
             },
             {
               "id": "concl-nv06",
-              "label": "Phan Thanh Thảo sát hại ông Trần Quốc Bách lúc 01:33 – 01:41 để cướp Phụ lục PL-07B che giấu vụ tham ô 5.400.000.000đ, dùng ảnh chụp sẵn tại Ga Huế để ngụy tạo ngoại phạm lúc 01:36."
+              "label": "Phan Thanh Thảo sát hại nạn nhân để cướp Phụ lục PL-07B che giấu vụ tham ô."
             },
             {
               "id": "concl-nv07",
-              "label": "Bùi Khắc Duy lên tàu ở Ga Huế dùng kiến thức y khoa sát hại anh rể cũ để xóa khoản nợ 1.200.000.000đ."
+              "label": "Bùi Khắc Duy lợi dụng chuyên môn y khoa gây án nhằm xóa khoản nợ 1.200.000.000đ."
             },
             {
               "id": "concl-nv05",
-              "label": "Tiếp viên Lê Trọng Nghĩa dùng thẻ tổng MASTER-04 đột nhập Khoang 03 cướp tài liệu và dàn dựng tai nạn."
+              "label": "Lê Trọng Nghĩa dùng thẻ tổng MASTER-04 đột nhập khoang khách để cướp hồ sơ."
             }
           ],
           "answer": "concl-nv06",
@@ -1055,7 +1069,8 @@
             "min": 2
           },
           "hints": [
-            "Mở khóa thư mục HS-04 để hoàn tất bức tranh động cơ, sau đó chọn hai tài liệu giám định kỹ thuật trực tiếp phá vỡ bức ảnh 01:36 và chỉ ra dấu vết vật chứng trên gối Giường 06 cùng vali Khoang 05."
+            "Chứng cứ động cơ chưa đủ buộc tội trực tiếp. Bạn cần 2 tài liệu chứng minh (a) ngoại phạm lúc 01:36 là giả tạo và (b) dấu vết vật lý nối thẳng hung thủ với hung khí.",
+            "Chọn cặp kết quả giám định kỹ thuật vừa mở ở Chặng 4: giám định tệp ảnh gửi Zalo và ảnh giám định vật chứng thu giữ tại Khoang 03/05."
           ]
         }
       ],

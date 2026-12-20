@@ -1,0 +1,34 @@
+{
+  "id": "EV007",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Điện thoại cá nhân · Đào Minh Tùng",
+    "sec": "SIM di động · 0900 000 001 · Mạng viễn thông GMT+7",
+    "call": [
+      [
+        "21:45",
+        "out",
+        "0900 000 002 · Phan Ngọc Mai",
+        "01:12"
+      ],
+      [
+        "22:33",
+        "missed",
+        "0900 000 003 · Phạm Quốc Khải",
+        ""
+      ]
+    ],
+    "sms": [
+      [
+        "22:05",
+        "22/11/2026 · HỆ THỐNG TRẠM",
+        "Cảnh báo tự động: Cụm cảm biến dự phòng S-14 chưa được quét mã hoàn kho cuối ngày."
+      ],
+      [
+        "22:20",
+        "22/11/2026 · 0900 000 002",
+        "Sáng mai 08:00 họp bàn giao kiểm kê thiết bị quý IV tại phòng trực A1."
+      ]
+    ]
+  }
+}

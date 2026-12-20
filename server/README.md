@@ -1,25 +1,28 @@
-# Cipher backend
+# Cipher Backend
 
-Cần Node 22.13 trở lên, không cần cài thư viện.
+Cần **Node 22.13+** (dùng sẵn `node:sqlite` tích hợp của Node, không cần cài thêm thư viện ngoài).
 
-    node server/server.mjs        # chạy API ở cổng 3001
-    node --test server/test.mjs   # kiểm tra luật chơi
+```bash
+pnpm exec node server/server.mjs   # chạy API ở cổng 3001
+node --test server/test.mjs        # kiểm tra logic engine & phân giải media
+pnpm validate:cases                # kiểm tra toàn bộ case runtime trong server/cases/
+```
 
-Trong `vite.config.ts`, thêm vào cấu hình:
+Trong `vite.config.ts`, frontend proxy các route `/api` và `/files` sang `http://localhost:3001`.
 
-    server: { proxy: { '/api': 'http://localhost:3001', '/files': 'http://localhost:3001' } },
+## Cấu trúc dữ liệu Runtime vs Bộ mẫu tham khảo
 
-## Thêm vụ án
-Sao chép `cases/case-002-test.json`, đổi `id` và nội dung, rồi đặt ảnh vào `content/<id>/images/` theo quy ước:
-- `<id>_NV<code>_<index>.png` và `<id>_EV<code>_<index>.png`
-- `<id>_cover_<index>.png`, `<id>_intro_<index>.png`, `<id>_transition_<index>.png`, `<id>_ending_<index>.png`
+- **Case runtime đang phát hành:** đặt file khai báo tại `server/cases/<case-id>.json` và tài nguyên đi kèm tại `content/<case-id>/` (`docs/`, `images/`, và `audio/` hoặc `video/` nếu có). Backend quét lại `server/cases/*.json` theo từng request nên case mới tự xuất hiện trên `/api/cases` mà không cần sửa danh mục ở frontend.
+- **Bộ mẫu tham khảo (`content/case-mau/`):** chứa `case.json`, `docs/EV001..EV012.json` và media minh họa tối giản để làm chuẩn schema và chạy test kỹ thuật. Thư mục này **không** nằm trong `server/cases/` nên không bao giờ được nạp làm vụ án runtime.
+- **Quy trình tạo case mới chuẩn:** mở [`docs/huong-dan-tao-case.html`](../docs/huong-dan-tao-case.html) và đối chiếu các tài liệu [`docs/CASE_AUTHORING_GUIDE.md`](../docs/CASE_AUTHORING_GUIDE.md), [`docs/SCHEMA_EXAMPLES.md`](../docs/SCHEMA_EXAMPLES.md), [`docs/TEMPLATE_CATALOG.md`](../docs/TEMPLATE_CATALOG.md).
 
-`docs/archive/demo.json` là fixture legacy chỉ dùng trong test, không phải case runtime. Backend đọc lại `cases/*.json` theo từng request, nên case mới sẽ xuất hiện trong `/api/cases` sau khi lưu file mà không cần sửa danh mục ở frontend. Backend tự dò và nhóm ảnh theo mã chứng cứ/nhân vật; không cần khai báo URL ảnh trong case JSON hoặc frontend. Cover và chân dung công khai dùng asset URL trong Case API. Ảnh chứng cứ chỉ được trả trong DTO sau khi mở khóa, với URL ký ngắn hạn được kiểm tra lại theo phiên và trạng thái mở khóa khi tải file.
-- Đặt `"hidden": true` trên case JSON để ẩn case khỏi danh mục/chi tiết công khai và chặn bắt đầu hoặc khôi phục phiên chơi.
-- `stage` bắt đầu từ 0: nhân vật và chứng cứ chỉ hiện từ chặng đó.
-- Một nhóm (ví dụ C1 có 3 ảnh Zalo) là MỘT chứng cứ có nhiều `pages`. Kéo trang nào vào đối chất cũng gửi cùng `id`.
-- `releaseAt` (ISO, ví dụ `2027-02-06T00:00:00+07:00`) để hiện đếm ngược.
-- Loại chứng cứ mới (bản đồ, voice): đặt `type` mới và viết thêm component hiển thị ở FE, server không cần sửa.
+## Cơ chế kỹ thuật của Server
 
-## Ghép FE
-Lưu `sessionId` vào localStorage để chơi tiếp. Gọi qua `src/services/gameApi.ts`.
+- **Bảo mật dữ liệu & phân giải Asset:**
+  - Ảnh bìa (`cover`), ảnh dẫn chuyện (`intro`, `transition`, `ending`) và chân dung nhân vật công khai (`public.publicCharacters`) được cấp qua `/api/assets/public/<caseId>/<assetId>`.
+  - Ảnh/audio/video của chứng cứ chỉ được trả trong DTO sau khi người chơi đã mở khóa chứng cứ đó, kèm URL ký HMAC ngắn hạn (`/api/sessions/<sessionId>/assets/<assetId>?expires=...&token=...`) và được kiểm tra lại quyền mở khóa khi tải file.
+  - Đáp án nhiệm vụ (`answer`, `suspectAnswer`, `submitEvidence`, `password`, `explain`) chỉ được đối chiếu trên server trong `server/engine.mjs`, không bao giờ xuất ra payload gửi về client.
+- **Cờ điều khiển phát hành trên case JSON:**
+  - `"hidden": true`: ẩn hoàn toàn khỏi `/api/cases` và chặn mở/khôi phục phiên chơi.
+  - `"releaseAt"` (chuỗi ISO, ví dụ `"2027-02-06T00:00:00+07:00"`): chặn mở phiên trước thời điểm phát hành.
+- **Kết nối Frontend:** lưu `sessionId` theo phiên chơi và giao tiếp qua `src/services/gameApi.ts` & `src/services/playerSessionRepository.ts`.

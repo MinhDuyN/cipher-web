@@ -1,0 +1,573 @@
+{
+  "id": "case-mau",
+  "code": "MAU-001",
+  "title": "Đêm ở Trạm Quan Trắc Mẫu",
+  "place": "Trạm Quan Trắc Sương Lam · Huyện An Lưu (hư cấu)",
+  "public": {
+    "code": "CASE_MAU",
+    "title": "Đêm ở Trạm Quan Trắc Mẫu",
+    "subtitle": "BỘ HỒ SƠ MẪU THAM CHIẾU SCHEMA CIPHER",
+    "version": "1.0 · Fixture tham khảo",
+    "status": "preview",
+    "difficulty": "standard",
+    "locationLabel": "An Lưu · Việt Nam (hư cấu)",
+    "eraLabel": "Điều tra tài liệu hiện đại",
+    "teaser": "Bộ dữ liệu mẫu trung tính dùng để tham chiếu cấu trúc JSON, 10 renderer riêng, mẫu generic và quy ước đặt tên media.",
+    "coverCaption": "Ảnh bìa minh họa bộ hồ sơ mẫu",
+    "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
+    "featured": false,
+    "tags": [
+      "Hồ sơ mẫu",
+      "Tham chiếu Schema",
+      "Hư cấu"
+    ],
+    "estimatedDuration": "15–20 phút",
+    "publicBriefing": [
+      "Đây là bộ hồ sơ mẫu đặt tại content/case-mau/ để làm chuẩn cấu trúc JSON và kiểm thử kỹ thuật, không nạp vào danh sách case runtime."
+    ],
+    "investigationScope": [
+      "3 chặng điều tra mẫu (choice, confront, mở khóa mật khẩu folder và nộp kết luận).",
+      "6 nhân vật minh họa (gồm nạn nhân, nghi phạm, điều tra viên suspect: false và nhân vật mở ở chặng sau)."
+    ],
+    "publicCharacters": [
+      {
+        "id": "nv01",
+        "code": "NV01",
+        "displayName": "Đào Minh Tùng",
+        "publicRole": "Nạn nhân · Kỹ thuật viên trực ca",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung NV01",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Phan Ngọc Mai",
+        "publicRole": "Quản lý trạm quan trắc",
+        "publicNote": "43 tuổi",
+        "assetNote": "Chân dung NV02",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv03",
+        "code": "NV03",
+        "displayName": "Phạm Quốc Khải",
+        "publicRole": "Kỹ thuật viên bảo trì",
+        "publicNote": "31 tuổi",
+        "assetNote": "Chân dung NV03",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv04",
+        "code": "NV04",
+        "displayName": "Lê Thu Hạnh",
+        "publicRole": "Nhân viên kho thiết bị",
+        "publicNote": "29 tuổi",
+        "assetNote": "Chân dung NV04",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv05",
+        "code": "NV05",
+        "displayName": "Trần Văn Bình",
+        "publicRole": "Điều tra viên · Nhân chứng",
+        "publicNote": "40 tuổi",
+        "assetNote": "Chân dung NV05",
+        "isCanonPendingSync": false
+      }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Bộ mẫu kỹ thuật (Reference Fixture)",
+      "guestNote": "Chỉ phục vụ tham khảo schema và chạy kiểm thử tự động.",
+      "accountNote": "Không phát hành làm vụ án runtime."
+    },
+    "canonNotice": "Toàn bộ nhân vật, tổ chức và địa danh trong bộ mẫu này hoàn toàn hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": {
+    "wrong": 150,
+    "wrongEvidence": 75,
+    "hint": 50
+  },
+  "intro": [
+    {
+      "speaker": "Điều tra viên Trần Văn Bình",
+      "text": "Kỹ thuật viên Đào Minh Tùng được phát hiện bất tỉnh cạnh giá đỡ R-02 tại phòng máy P02 sáng 23/11/2026. Hãy đối chiếu lời khai và dữ liệu ghi nhận tại trạm."
+    }
+  ],
+  "people": [
+    {
+      "id": "nv01",
+      "name": "Đào Minh Tùng",
+      "role": "Nạn nhân · Kỹ thuật viên trực ca",
+      "victim": true,
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv02",
+      "name": "Phan Ngọc Mai",
+      "role": "Quản lý trạm quan trắc",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv03",
+      "name": "Phạm Quốc Khải",
+      "role": "Kỹ thuật viên bảo trì",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv04",
+      "name": "Lê Thu Hạnh",
+      "role": "Nhân viên kho thiết bị",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv05",
+      "name": "Trần Văn Bình",
+      "role": "Điều tra viên · Nhân chứng",
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv06",
+      "name": "Ngô Gia Huy",
+      "role": "Cộng tác viên vận chuyển đêm",
+      "suspect": true,
+      "stage": 2
+    }
+  ],
+  "folders": [
+    {
+      "id": "characters",
+      "code": "NV",
+      "title": "Hồ sơ nhân vật"
+    },
+    {
+      "id": "initial",
+      "code": "HS-01",
+      "title": "Hiện trường & Lời khai ban đầu"
+    },
+    {
+      "id": "timeline",
+      "code": "HS-02",
+      "title": "Nhật ký, Camera & Liên lạc"
+    },
+    {
+      "id": "sealed",
+      "code": "HS-03",
+      "title": "Tủ hồ sơ mã số · Bàn trực P02",
+      "description": "Ngăn tủ sắt dưới gầm bàn trực phòng P02 nơi ông Đào Minh Tùng cất bản đối chiếu thiết bị trước khi xảy ra sự việc.",
+      "passwordHint": "Mật khẩu gồm 4 chữ số ghi chú trong sổ tay cá nhân của nạn nhân.",
+      "password": "2408"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "char-nv01",
+      "code": "NV01",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Đào Minh Tùng · Nạn nhân",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Đào Minh Tùng · Nạn nhân · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv02",
+      "code": "NV02",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phan Ngọc Mai",
+      "summary": "43 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Phan Ngọc Mai · 43 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv03",
+      "code": "NV03",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phạm Quốc Khải",
+      "summary": "31 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Phạm Quốc Khải · 31 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv04",
+      "code": "NV04",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Lê Thu Hạnh",
+      "summary": "29 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Lê Thu Hạnh · 29 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv05",
+      "code": "NV05",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Văn Bình",
+      "summary": "40 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trần Văn Bình · 40 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv06",
+      "code": "NV06",
+      "folder": "characters",
+      "stage": 2,
+      "type": "character",
+      "title": "Ngô Gia Huy",
+      "summary": "35 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Ngô Gia Huy · 35 tuổi",
+      "assets": []
+    },
+    {
+      "id": "ev001",
+      "code": "EV001",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản ghi lời khai · Phan Ngọc Mai",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-mau/docs/EV001.json"
+      },
+      "summary": "Ghi nhận danh sách nhân sự ca trực, SĐT liên lạc và lời khai rời trạm lúc 18:05 của Phan Ngọc Mai.",
+      "documentTypeLabel": "Biên bản lời khai · Phan Ngọc Mai",
+      "timestampLabel": "23/11/2026 08:20",
+      "contentMarkdown": "Biên bản ghi lời khai ban đầu của Phan Ngọc Mai.",
+      "assets": []
+    },
+    {
+      "id": "ev002",
+      "code": "EV002",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản khám nghiệm hiện trường sơ bộ",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-mau/docs/EV002.json"
+      },
+      "summary": "Đai ốc giá đỡ R-02 bị tháo bằng dụng cụ chuyên dụng; phát hiện tủ hồ sơ khóa mã số dưới bàn trực P02.",
+      "documentTypeLabel": "Biên bản hiện trường · Phòng P02",
+      "timestampLabel": "23/11/2026 07:10",
+      "contentMarkdown": "Biên bản khám nghiệm hiện trường sơ bộ tại phòng máy P02.",
+      "assets": []
+    },
+    {
+      "id": "ev003",
+      "code": "EV003",
+      "folder": "initial",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh hiện trường · Giá đỡ R-02 và bàn trực P02",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-mau/docs/EV003.json"
+      },
+      "summary": "Ảnh chụp vị trí đai ốc còn nguyên ren trên bàn kỹ thuật và tủ hồ sơ khóa 4 số dưới gầm bàn.",
+      "documentTypeLabel": "Ảnh hiện trường · Phòng P02",
+      "timestampLabel": "23/11/2026 07:15",
+      "contentMarkdown": "Ảnh chụp hiện trường phòng máy P02.",
+      "assets": []
+    },
+    {
+      "id": "ev012",
+      "code": "EV012",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Phiếu khám sức khỏe định kỳ · Đào Minh Tùng",
+      "template": "mau-don-thuoc-benh-an",
+      "data": {
+        "source": "content/case-mau/docs/EV012.json"
+      },
+      "summary": "Xác nhận nạn nhân không có bệnh lý tim mạch hay choáng ngất tự phát.",
+      "documentTypeLabel": "Hồ sơ y tế · Đào Minh Tùng",
+      "timestampLabel": "10/11/2026",
+      "contentMarkdown": "Phiếu khám sức khỏe định kỳ của Đào Minh Tùng.",
+      "assets": []
+    },
+    {
+      "id": "ev004",
+      "code": "EV004",
+      "folder": "timeline",
+      "stage": 1,
+      "type": "log",
+      "title": "Nhật ký kiểm soát cửa từ KX-4 · Cửa D02",
+      "template": "mau-nhat-ky-he-thong",
+      "data": {
+        "source": "content/case-mau/docs/EV004.json"
+      },
+      "summary": "Ghi nhận Thẻ K-03 của Phạm Quốc Khải mở cửa dịch vụ D02 lúc 22:36.",
+      "documentTypeLabel": "Nhật ký thẻ từ · Cửa D02",
+      "timestampLabel": "22/11/2026 18:00 – 23:30",
+      "contentMarkdown": "Dữ liệu trích xuất bộ kiểm soát cửa KX-4.",
+      "assets": []
+    },
+    {
+      "id": "ev005",
+      "code": "EV005",
+      "folder": "timeline",
+      "stage": 1,
+      "type": "camera",
+      "title": "Camera C02 · Hành lang cửa dịch vụ D02",
+      "template": "mau-camera-giam-sat",
+      "data": {
+        "source": "content/case-mau/docs/EV005.json"
+      },
+      "summary": "Hai khung hình camera ghi lại người mặc áo bảo trì vào lúc 22:36 và cầm hộp S-14 rời đi lúc 22:54.",
+      "documentTypeLabel": "Camera giám sát · Hành lang D02",
+      "timestampLabel": "22/11/2026 22:36 – 22:54",
+      "contentMarkdown": "Trích xuất camera hành lang cửa dịch vụ D02.",
+      "assets": []
+    },
+    {
+      "id": "ev006",
+      "code": "EV006",
+      "folder": "timeline",
+      "stage": 1,
+      "type": "chat",
+      "title": "Ảnh chụp màn hình Zalo từ điện thoại nhân sự trạm",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-mau/docs/EV006.json"
+      },
+      "summary": "Hai ảnh chụp màn hình Zalo thu từ điện thoại Đào Minh Tùng và Phan Ngọc Mai tối 22/11.",
+      "documentTypeLabel": "Ảnh chụp màn hình Zalo · Trạm Sương Lam",
+      "timestampLabel": "22/11/2026",
+      "contentMarkdown": "Ảnh chụp màn hình hội thoại Zalo trên máy Đào Minh Tùng và Phan Ngọc Mai.",
+      "assets": []
+    },
+    {
+      "id": "ev007",
+      "code": "EV007",
+      "folder": "timeline",
+      "stage": 1,
+      "type": "document",
+      "title": "Nhật ký cuộc gọi & SMS · Đào Minh Tùng",
+      "template": "mau-cuoc-goi-sms",
+      "data": {
+        "source": "content/case-mau/docs/EV007.json"
+      },
+      "summary": "Cuộc gọi nhỡ lúc 22:33 từ Phạm Quốc Khải và tin nhắn SMS cảnh báo thiếu cảm biến S-14.",
+      "documentTypeLabel": "Cuộc gọi & SMS · Đào Minh Tùng",
+      "timestampLabel": "22/11/2026",
+      "contentMarkdown": "Trích xuất cuộc gọi và SMS trên máy Đào Minh Tùng.",
+      "assets": []
+    },
+    {
+      "id": "ev009",
+      "code": "EV009",
+      "folder": "timeline",
+      "stage": 1,
+      "type": "document",
+      "title": "Sổ tay ghi chép ca trực · Đào Minh Tùng",
+      "template": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "source": "content/case-mau/docs/EV009.json"
+      },
+      "summary": "Ghi chép phát hiện mất cảm biến S-14 và quy tắc mã số 4 chữ số mở tủ hồ sơ bàn trực P02.",
+      "documentTypeLabel": "Sổ ghi chép · Đào Minh Tùng",
+      "timestampLabel": "22/11/2026 21:40",
+      "contentMarkdown": "Trang sổ tay viết tay của Đào Minh Tùng.",
+      "assets": []
+    },
+    {
+      "id": "ev008",
+      "code": "EV008",
+      "folder": "timeline",
+      "stage": 2,
+      "type": "document",
+      "title": "Sao kê tài khoản · Phạm Quốc Khải",
+      "template": "mau-sao-ke-ngan-hang",
+      "data": {
+        "source": "content/case-mau/docs/EV008.json"
+      },
+      "summary": "Khoản nhận đặt cọc 18.000.000đ bán linh kiện đo đạc vào chiều 21/11/2026.",
+      "documentTypeLabel": "Sao kê ngân hàng · Phạm Quốc Khải",
+      "timestampLabel": "20/11 – 23/11/2026",
+      "contentMarkdown": "Sao kê tài khoản thanh toán của Phạm Quốc Khải.",
+      "assets": []
+    },
+    {
+      "id": "ev010",
+      "code": "EV010",
+      "folder": "sealed",
+      "stage": 2,
+      "type": "document",
+      "title": "Bản in Email nháp lưu trong tủ mã số P02",
+      "template": "mau-email",
+      "data": {
+        "source": "content/case-mau/docs/EV010.json"
+      },
+      "summary": "Xác nhận Phạm Quốc Khải giữ cờ-lê chuyên dụng mở giá đỡ R-02 và chìa kho phụ từ chiều 21/11.",
+      "documentTypeLabel": "Email nội bộ · Đào Minh Tùng",
+      "timestampLabel": "22/11/2026 22:18",
+      "contentMarkdown": "Bản nháp email đối chiếu thiết bị S-14.",
+      "assets": []
+    },
+    {
+      "id": "ev011",
+      "code": "EV011",
+      "folder": "timeline",
+      "stage": 2,
+      "type": "audio",
+      "title": "Bản ghi âm bộ đàm nội bộ kênh P02",
+      "template": "mau-ghi-am-video",
+      "data": {
+        "source": "content/case-mau/docs/EV011.json"
+      },
+      "summary": "Đoạn hội thoại lúc xô xát cạnh giá đỡ R-02 giữa Đào Minh Tùng và Phạm Quốc Khải.",
+      "documentTypeLabel": "Ghi âm bộ đàm · Kênh P02",
+      "timestampLabel": "22/11/2026 22:48",
+      "contentMarkdown": "Bản ghi âm và gỡ băng kênh bộ đàm P02.",
+      "assets": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "ST01",
+      "title": "Chặng 1 · Hiện trường phòng máy P02",
+      "leadIn": "Kiểm tra hiện trường ban đầu để xác định sự cố tại giá đỡ R-02 là tai nạn hay có tác động chủ đích.",
+      "wrongMessage": "Hãy đối chiếu biên bản khám nghiệm hiện trường và ảnh chụp đai ốc giá đỡ R-02.",
+      "tasks": [
+        {
+          "id": "m1-cause",
+          "type": "choice",
+          "question": "Chi tiết nào tại hiện trường bác bỏ khả năng giá đỡ R-02 tự gãy rơi do rung chấn thời tiết?",
+          "options": [
+            {
+              "id": "weather",
+              "label": "Mưa lớn làm chập nguồn điện tổng của trạm."
+            },
+            {
+              "id": "unbolted",
+              "label": "Các đai ốc còn nguyên ren, bị tháo rời bằng cờ-lê chuyên dụng và đặt gọn trên mặt bàn."
+            }
+          ],
+          "answer": "unbolted",
+          "hints": [
+            "Xem kỹ bảng ghi nhận trong EV002 và thẻ đánh dấu số 1 trên ảnh EV003."
+          ]
+        }
+      ],
+      "outro": "Hiện trường cho thấy có người chủ động tháo thiết bị trong đêm. Bộ nhật ký cửa từ, camera và liên lạc đã được trích xuất.",
+      "explain": "EV002 và EV003 chứng minh giá đỡ R-02 bị tháo bằng dụng cụ chuyên dụng chứ không phải tai nạn tự nhiên."
+    },
+    {
+      "id": "ST02",
+      "title": "Chặng 2 · Dấu vết lúc 22:36",
+      "tasks": [
+        {
+          "id": "m2-confront",
+          "type": "confront",
+          "person": "nv02",
+          "question": "Đối chiếu chi tiết không khớp trong lời khai ban đầu của quản lý Phan Ngọc Mai.",
+          "statements": [
+            {
+              "text": "Tôi bàn giao sổ trực lúc 18:05 rồi về thẳng nhà, cả tối không quay lại khu vực trạm.",
+              "source": "EV001 · Biên bản ghi lời khai Phan Ngọc Mai",
+              "answer": [
+                "ev006"
+              ],
+              "hints": [
+                "Kiểm tra tin nhắn lúc 22:22 trong ảnh chụp màn hình nhóm Zalo trên máy Phan Ngọc Mai."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m2-timeline",
+          "type": "choice",
+          "question": "Ai là người thực sự mở cửa dịch vụ D02 đi vào hành lang phòng P02 lúc 22:36?",
+          "options": [
+            {
+              "id": "mai",
+              "label": "Phan Ngọc Mai"
+            },
+            {
+              "id": "hanh",
+              "label": "Lê Thu Hạnh"
+            },
+            {
+              "id": "khai",
+              "label": "Phạm Quốc Khải"
+            }
+          ],
+          "answer": "khai",
+          "hints": [
+            "Đối chiếu mã thẻ mở cửa thành công lúc 22:36 trong EV004 với hai khung hình camera ở EV005."
+          ]
+        }
+      ],
+      "outro": "Đã xác định người xâm nhập qua cửa D02 lúc 22:36. Hãy mở tủ hồ sơ mã số dưới bàn trực P02 để thu giữ chứng cứ quyết định.",
+      "explain": "Phan Ngọc Mai chỉ ghé cổng ngoài lúc 22:20, Lê Thu Hạnh bị từ chối thẻ lúc 22:12, còn Thẻ K-03 của Phạm Quốc Khải mở cửa D02 đúng lúc 22:36."
+    },
+    {
+      "id": "ST03",
+      "title": "Chặng 3 · Mở khóa tủ mã số & Kết luận",
+      "tasks": [
+        {
+          "id": "m3-conclusion",
+          "type": "choice",
+          "question": "Mở tủ mã số P02 và chọn kết luận chính xác kèm hai chứng cứ trực tiếp buộc tội thủ phạm.",
+          "options": [
+            {
+              "id": "khai-theft",
+              "label": "Phạm Quốc Khải đột nhập lấy cảm biến S-14 đem bán và xô ngã Đào Minh Tùng khi bị phát hiện."
+            },
+            {
+              "id": "other-accident",
+              "label": "Sự cố va chạm ngẫu nhiên không liên quan đến thiết bị S-14."
+            }
+          ],
+          "answer": "khai-theft",
+          "suspectAnswer": "nv03",
+          "submitEvidence": {
+            "ids": [
+              "ev010",
+              "ev011"
+            ],
+            "min": 2
+          },
+          "hints": [
+            "Mở tủ mã số HS-03 bằng mật khẩu 4 số ghi trong sổ tay EV009 để lấy EV010, kết hợp với bản ghi âm bộ đàm EV011."
+          ]
+        }
+      ],
+      "outro": "Hồ sơ mẫu đã hoàn tất toàn bộ chu trình kiểm thử.",
+      "explain": "EV010 trong tủ khóa xác nhận Khải giữ dụng cụ mở giá đỡ R-02, còn EV011 ghi lại trực tiếp cuộc giằng co giữa Tùng và Khải."
+    }
+  ],
+  "ending": [
+    {
+      "title": "Khép lại hồ sơ mẫu · Trạm Quan Trắc Sương Lam",
+      "text": "Đối chiếu chuỗi chứng cứ từ nhật ký cửa từ KX-4 (EV004), camera hành lang (EV005), sao kê đặt cọc linh kiện (EV008), bản đối chiếu trong tủ mã số (EV010) và ghi âm bộ đàm (EV011), Phạm Quốc Khải đã thừa nhận hành vi tự ý tháo cảm biến S-14 và xô xát với Đào Minh Tùng."
+    }
+  ]
+}

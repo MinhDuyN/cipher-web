@@ -1,0 +1,74 @@
+{
+  "id": "EV007",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "app": "Hệ thống Camera Biệt thự Sương Mai · Đầu ghi NVR-SM01",
+    "blocks": [
+      {
+        "t": "frame",
+        "cam": "CAM-02 · Cổng phụ sau bếp",
+        "time": "13/12/2026 22:38",
+        "src": "images/case-001-dem-da-lat_EV007_01.png",
+        "corner": "Người phụ nữ mặc áo khoác len đỏ đô đi bộ ra khỏi cổng phụ."
+      },
+      {
+        "t": "frame",
+        "cam": "CAM-01 · Cổng chính mặt tiền",
+        "time": "13/12/2026 23:12",
+        "src": "images/case-001-dem-da-lat_EV007_02.png",
+        "corner": "Ô tô sedan màu đen của khách phòng 202 lùi khỏi sân ra đường Khe Sanh."
+      },
+      {
+        "t": "frame",
+        "cam": "CAM-01 · Cổng chính mặt tiền",
+        "time": "14/12/2026 00:14",
+        "src": "images/case-001-dem-da-lat_EV007_03.png",
+        "corner": "Xe máy do người đàn ông mặc áo khoác dù xanh rêu điều khiển rời cổng chính."
+      },
+      {
+        "t": "frame",
+        "cam": "CAM-02 · Cổng phụ sau bếp",
+        "time": "14/12/2026 00:21",
+        "src": "images/case-001-dem-da-lat_EV007_04.png",
+        "corner": "Người phụ nữ áo đỏ đô đi bộ từ ngoài đường trở vào cổng phụ."
+      },
+      {
+        "t": "log",
+        "title": "Bảng tổng hợp sự kiện CAM-01 & CAM-02 (13/12 22:00 – 14/12 03:00)",
+        "rows": [
+          [
+            "22:38",
+            "CAM-02",
+            "Phạm Thu Hằng đi bộ ra cổng phụ"
+          ],
+          [
+            "23:12",
+            "CAM-01",
+            "Ô tô của Vũ Hải Đăng rời cổng chính"
+          ],
+          [
+            "00:14",
+            "CAM-01",
+            "Xe máy của Đỗ Minh Khang rời cổng chính"
+          ],
+          [
+            "00:21",
+            "CAM-02",
+            "Phạm Thu Hằng quay lại cổng phụ"
+          ],
+          [
+            "01:32",
+            "CAM-01",
+            "Ô tô của Vũ Hải Đăng quay về cổng chính"
+          ],
+          [
+            "02:10",
+            "CAM-01",
+            "Xe máy của Đỗ Minh Khang quay về cổng chính"
+          ]
+        ],
+        "note": "Đồng hồ đầu ghi NVR-SM01 đồng bộ tự động qua máy chủ NTP GMT+7."
+      }
+    ]
+  }
+}

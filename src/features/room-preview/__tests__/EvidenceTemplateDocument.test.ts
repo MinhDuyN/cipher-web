@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
 
+const sampleDocsDir = join(import.meta.dirname, '../../../../content/case-mau/docs');
+
 describe('EvidenceTemplateDocument rendering', () => {
   it('prints every page number and renders stamp metadata as a round seal, not a signer', () => {
     const markup = renderToStaticMarkup(
@@ -35,13 +37,8 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(markup).toContain('DẤU TRÒN');
   });
 
-  it('renders every conversation in the backend chat-parts payload', () => {
-    const templateData = JSON.parse(
-      readFileSync(
-        join(import.meta.dirname, '../../../../content/case-001/docs/EV004.json'),
-        'utf8',
-      ),
-    );
+  it('renders every conversation in the multi-part chat payload from case-mau', () => {
+    const templateData = JSON.parse(readFileSync(join(sampleDocsDir, 'EV006.json'), 'utf8'));
     const markup = renderToStaticMarkup(
       createElement(EvidenceTemplateDocument, {
         item: {
@@ -51,20 +48,15 @@ describe('EvidenceTemplateDocument rendering', () => {
       }),
     );
 
-    expect(markup).toContain('Huy (con)');
-    expect(markup).toContain('Thu Hà (phòng 2)');
-    expect(markup).toContain('Minh Khoa (phòng 3)');
-    expect(markup).toContain('Chú Tín (phòng 1)');
-    expect(markup).toContain('Mẹ vừa uống ly sữa đậu nành nóng');
+    expect(markup).toContain('Chụp màn hình từ máy: Đào Minh Tùng');
+    expect(markup).toContain('Chụp màn hình từ máy: Phan Ngọc Mai');
+    expect(markup).toContain('Phạm Quốc Khải');
+    expect(markup).toContain('Lê Thu Hạnh');
+    expect(markup).toContain('cụm cảm biến S-14');
   });
 
-  it('renders the backend SMS and call-log template payload', () => {
-    const templateData = JSON.parse(
-      readFileSync(
-        join(import.meta.dirname, '../../../../content/case-001/docs/EV007.json'),
-        'utf8',
-      ),
-    );
+  it('renders the SMS and call-log template payload from case-mau', () => {
+    const templateData = JSON.parse(readFileSync(join(sampleDocsDir, 'EV007.json'), 'utf8'));
     const markup = renderToStaticMarkup(
       createElement(EvidenceTemplateDocument, {
         item: {
@@ -74,19 +66,14 @@ describe('EvidenceTemplateDocument rendering', () => {
       }),
     );
 
-    expect(markup).toContain('Điện thoại · Trần Thị Mai');
-    expect(markup).toContain('Huy (con)');
-    expect(markup).toContain('DIENLUC.SH');
-    expect(markup).toContain('14/10/2026');
+    expect(markup).toContain('Điện thoại cá nhân · Đào Minh Tùng');
+    expect(markup).toContain('Phan Ngọc Mai');
+    expect(markup).toContain('HỆ THỐNG TRẠM');
+    expect(markup).toContain('22/11/2026');
   });
 
-  it('renders the new case testimony as paginated question-and-answer records', () => {
-    const templateData = JSON.parse(
-      readFileSync(
-        join(import.meta.dirname, '../../../../content/case-002-test/docs/EV001.json'),
-        'utf8',
-      ),
-    );
+  it('renders testimony records as paginated question-and-answer documents', () => {
+    const templateData = JSON.parse(readFileSync(join(sampleDocsDir, 'EV001.json'), 'utf8'));
     const markup = renderToStaticMarkup(
       createElement(EvidenceTemplateDocument, {
         item: {
@@ -98,19 +85,24 @@ describe('EvidenceTemplateDocument rendering', () => {
 
     expect(markup).toContain('BIÊN BẢN GHI LỜI KHAI');
     expect(markup).toContain('Phan Ngọc Mai');
-    expect(markup).toContain('Tôi tới khoảng 17 giờ 20');
+    expect(markup).toContain('18:05');
     expect(markup).toContain('Trang 1/1');
   });
 
-  it('renders all report/photo parts and the timeline/camera system details', () => {
-    const caseDir = join(import.meta.dirname, '../../../../content/case-002-test/docs');
-    const report = JSON.parse(readFileSync(join(caseDir, 'EV005.json'), 'utf8'));
-    const camera = JSON.parse(readFileSync(join(caseDir, 'EV007.json'), 'utf8'));
-    const systemLog = JSON.parse(readFileSync(join(caseDir, 'EV006.json'), 'utf8'));
-    const chats = JSON.parse(readFileSync(join(caseDir, 'EV008.json'), 'utf8'));
+  it('renders official report, scene photo, system log, and camera templates from case-mau', () => {
+    const report = JSON.parse(readFileSync(join(sampleDocsDir, 'EV002.json'), 'utf8'));
+    const photo = JSON.parse(readFileSync(join(sampleDocsDir, 'EV003.json'), 'utf8'));
+    const systemLog = JSON.parse(readFileSync(join(sampleDocsDir, 'EV004.json'), 'utf8'));
+    const camera = JSON.parse(readFileSync(join(sampleDocsDir, 'EV005.json'), 'utf8'));
+
     const reportMarkup = renderToStaticMarkup(
       createElement(EvidenceTemplateDocument, {
         item: { template: 'mau-giay-to-co-quan', templateData: report, assets: [] },
+      }),
+    );
+    const photoMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-anh-hien-truong', templateData: photo, assets: [] },
       }),
     );
     const cameraMarkup = renderToStaticMarkup(
@@ -123,31 +115,23 @@ describe('EvidenceTemplateDocument rendering', () => {
         item: { template: 'mau-nhat-ky-he-thong', templateData: systemLog },
       }),
     );
-    const chatMarkup = renderToStaticMarkup(
-      createElement(EvidenceTemplateDocument, {
-        item: { template: 'mau-tin-nhan-chat', templateData: chats },
-      }),
-    );
 
-    expect(reportMarkup).toContain('Ảnh hiện trường 1/2');
-    expect(reportMarkup).toContain('Ảnh hiện trường 2/2');
+    expect(reportMarkup).toContain('BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG SƠ BỘ');
     expect(reportMarkup).toContain('Trang 2/2');
-    expect(cameraMarkup).toContain('C02 · Cửa dịch vụ D02');
+    expect(photoMarkup).toContain('Đai ốc giá đỡ R-02 còn nguyên ren');
+    expect(cameraMarkup).toContain('C02 · Hành lang cửa dịch vụ D02');
     expect(cameraMarkup).toContain('22:36');
-    expect(cameraMarkup).toContain('Không có âm thanh.');
-    expect(logMarkup).toContain('KX-4 · Nhật ký kiểm soát ra vào');
-    expect(logMarkup).toContain('Thẻ K-05 · Phạm Quốc Khải');
-    expect(chatMarkup).toContain('Bản trích xuất trên máy Đào Minh Tùng');
-    expect(chatMarkup).toContain('Bản trích xuất trên máy Phạm Quốc Khải');
-    expect(chatMarkup).toContain('Đừng gửi trước khi nghe em giải thích.');
+    expect(cameraMarkup).toContain('không ghi âm thanh');
+    expect(logMarkup).toContain('KX-4 · Nhật ký kiểm soát cửa từ');
+    expect(logMarkup).toContain('Thẻ K-03 · Phạm Quốc Khải');
   });
 
-  it('renders audio transcript, bank statements, handwritten notes, and email parts', () => {
-    const caseDir = join(import.meta.dirname, '../../../../content/case-001-buacomcuoicung/docs');
-    const audioDoc = JSON.parse(readFileSync(join(caseDir, 'EV008.json'), 'utf8'));
-    const statementsDoc = JSON.parse(readFileSync(join(caseDir, 'EV011.json'), 'utf8'));
-    const notesDoc = JSON.parse(readFileSync(join(caseDir, 'EV015.json'), 'utf8'));
-    const emailAndChatDoc = JSON.parse(readFileSync(join(caseDir, 'EV016.json'), 'utf8'));
+  it('renders audio transcript, bank statement, handwritten notes, email, and medical generic templates from case-mau', () => {
+    const bankDoc = JSON.parse(readFileSync(join(sampleDocsDir, 'EV008.json'), 'utf8'));
+    const notesDoc = JSON.parse(readFileSync(join(sampleDocsDir, 'EV009.json'), 'utf8'));
+    const emailDoc = JSON.parse(readFileSync(join(sampleDocsDir, 'EV010.json'), 'utf8'));
+    const audioDoc = JSON.parse(readFileSync(join(sampleDocsDir, 'EV011.json'), 'utf8'));
+    const medicalDoc = JSON.parse(readFileSync(join(sampleDocsDir, 'EV012.json'), 'utf8'));
 
     const expiresAt = new Date(Date.now() + 60_000).toISOString();
     const audioMarkup = renderToStaticMarkup(
@@ -157,12 +141,12 @@ describe('EvidenceTemplateDocument rendering', () => {
           templateData: audioDoc,
           assets: [
             {
-              assetId: 'ev8-1',
+              assetId: 'ev11-1',
               category: 'audio',
               deliveryType: 'private_signed',
-              deliveryUrl: `/api/sessions/s1/assets/ev8-1?expires=${Date.now() + 60_000}&token=${'a'.repeat(64)}`,
+              deliveryUrl: `/api/sessions/s1/assets/ev11-1?expires=${Date.now() + 60_000}&token=${'a'.repeat(64)}`,
               expiresAt,
-              altText: 'EV008 audio',
+              altText: 'EV011 audio',
             },
           ],
         },
@@ -170,7 +154,7 @@ describe('EvidenceTemplateDocument rendering', () => {
     );
     const statementMarkup = renderToStaticMarkup(
       createElement(EvidenceTemplateDocument, {
-        item: { template: 'mau-sao-ke-ngan-hang', templateData: statementsDoc },
+        item: { template: 'mau-sao-ke-ngan-hang', templateData: bankDoc },
       }),
     );
     const notesMarkup = renderToStaticMarkup(
@@ -180,20 +164,24 @@ describe('EvidenceTemplateDocument rendering', () => {
     );
     const emailMarkup = renderToStaticMarkup(
       createElement(EvidenceTemplateDocument, {
-        item: { template: 'mau-email', templateData: emailAndChatDoc },
+        item: { template: 'mau-email', templateData: emailDoc },
+      }),
+    );
+    const medicalMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-don-thuoc-benh-an', templateData: medicalDoc },
       }),
     );
 
     expect(audioMarkup).toContain('<audio');
-    expect(audioMarkup).toContain('01:09');
-    expect(audioMarkup).toContain('Tôi đã đối chiếu lại ba lần chuyển');
-    expect(statementMarkup).toContain('SAO KÊ TÀI KHOẢN — PHẦN A');
-    expect(statementMarkup).toContain('420.000.000');
-    expect(statementMarkup).toContain('580.000.000');
-    expect(notesMarkup).toContain('Đừng hỏi khách là ai');
-    expect(notesMarkup).toContain('Vĩnh, 06/12.');
-    expect(emailMarkup).toContain('Những điều không thể gọi là công việc');
-    expect(emailMarkup).toContain('Em hiểu. Nếu sau này thành hôn thì đó là quyết định của em.');
+    expect(audioMarkup).toContain('00:09');
+    expect(audioMarkup).toContain('Anh đưa biên bản kiểm kê đây cho em');
+    expect(statementMarkup).toContain('SAO KÊ TÀI KHOẢN THANH TOÁN');
+    expect(statementMarkup).toContain('18.000.000');
+    expect(notesMarkup).toContain('2408');
+    expect(notesMarkup).toContain('Đào Minh Tùng');
+    expect(emailMarkup).toContain('Bản nháp biên bản bàn giao thiếu hụt thiết bị S-14');
+    expect(medicalMarkup).toContain('PHIẾU KHÁM SỨC KHỎE ĐỊNH KỲ');
   });
 
   it('distinguishes regular SMS logs from Zalo phone screenshots and shows which character device captured each Zalo screenshot', () => {

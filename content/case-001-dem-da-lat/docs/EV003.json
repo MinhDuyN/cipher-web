@@ -1,0 +1,31 @@
+{
+  "id": "EV003",
+  "mau": "mau-so-do-mat-bang",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "SƠ ĐỒ MẶT BẰNG BIỆT THỰ SƯƠNG MAI",
+          "sub": "Đường Khe Sanh, TP. Đà Lạt · Bản vẽ hiện trường tỷ lệ minh họa"
+        },
+        {
+          "t": "p",
+          "text": "Khuôn viên biệt thự bao kín bằng hàng rào lưới thép cao 2m, chỉ có hai lối ra vào đường phố là Cổng chính (mặt tiền) và Cổng phụ (lối đi bộ sau bếp)."
+        },
+        {
+          "t": "table",
+          "rows": [
+            ["Khu vực", "Vị trí & đặc điểm quan sát"],
+            ["Cổng chính", "Có lắp Camera CAM-01 quét toàn bộ lối xe ô tô và xe máy ra vào."],
+            ["Cổng phụ (sau bếp)", "Có lắp Camera CAM-02 quét lối đi bộ của quản gia và nhân viên giao hàng."],
+            ["Nhà chính (Tầng 1)", "Gồm phòng khách, phòng làm việc (két sắt âm tường) và phòng ngủ chính của ông Lâm Quốc Thịnh."],
+            ["Nhà chính (Tầng 2)", "Phòng 202 của khách lưu trú Vũ Hải Đăng; cửa sổ nhìn xuống góc vườn sau."],
+            ["Nhà phụ cạnh vườn", "Nơi ở của Đỗ Minh Khang, có cửa nhỏ mở thẳng ra lối đi xuống cầu thang đá nhà kính."],
+            ["Cầu thang đá & Nhà kính", "Nằm sâu sau đồi thông nhỏ, hoàn toàn ngoài tầm quét của cả CAM-01 và CAM-02."]
+          ]
+        }
+      ]
+    ]
+  }
+}

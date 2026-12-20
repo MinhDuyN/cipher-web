@@ -1,96 +1,117 @@
 # Cipher · JSON schema examples
 
-Hướng dẫn viết case mà không cần đọc code. Case mẫu tham chiếu: `server/cases/case-002-test.json`; tài liệu renderer: `docs/CASE_AUTHORING_GUIDE.md` (bản tracked trong HEAD), `docs/TEMPLATE_CATALOG.md`.
+Hướng dẫn viết dữ liệu case mà không cần đọc code. Bộ mẫu tham chiếu chuẩn đặt tại `content/case-mau/` (`content/case-mau/case.json` và `content/case-mau/docs/EV001.json`..`EV012.json` — chỉ làm fixture tham khảo, không đặt trong `server/cases/`). Tài liệu đi kèm: `docs/CASE_AUTHORING_GUIDE.md`, `docs/TEMPLATE_CATALOG.md`.
 
-> **Cách dùng mẫu:** JSON trong mục B là nội dung file nguồn `content/<case-id>/docs/EVxxx.json`. Trong case, khai `evidence[].type`, `evidence[].template` và `evidence[].data.source` trỏ tới file đó. `mau` trong file nguồn là nhãn mẫu; renderer được chọn bằng `evidence[].template` (hoặc `parts[].mau`). Mẫu generic chỉ hiện dữ liệu thô theo `data.pages`, không dựng giao diện HTML gốc.
+> **Cách dùng mẫu:** JSON trong mục B là nội dung file nguồn `content/<case-id>/docs/EVxxx.json`. Trong file case runtime (`server/cases/<case-id>.json`), khai `evidence[].type`, `evidence[].template` và `evidence[].data.source` trỏ tới file đó. Mẫu generic chỉ dựng văn bản/bảng cơ bản theo `data.pages` (`letterhead`, `title`, `h`, `p`, `table`, `sign`).
 
-## MỤC A — Khuôn case JSON
+## MỤC A — Khuôn case JSON (trích từ `content/case-mau/case.json`)
 
-Ví dụ rút gọn từ `case-002-test`; nội dung dài được rút gọn, giữ tên field/schema. EV001 và các nhân vật NV01/NV02/NV05 lấy từ case đó. Case-002 không có điều tra viên `suspect:false` hoặc folder password; các dòng NV06 và `sealed` bên dưới là cấu trúc minh họa theo case-003, không phải trích dẫn từ case-002.
+Ví dụ dưới đây giữ nguyên 100% tên field và schema thật từ `content/case-mau/case.json` (rút gọn bớt số nhân vật/tài liệu lặp lại nhưng giữ đủ: nạn nhân, nghi phạm, điều tra viên `suspect: false`, folder `characters`, folder thường, folder khóa `password` kèm `description` + `passwordHint`, thẻ ảnh nhân vật `char-nvXX`, EV tài liệu và cả 3 loại task `choice`, `confront`, nộp kết luận `submitEvidence` + `suspectAnswer`).
 
 ```json
 {
-  "id": "case-002-test",
-  "code": "SL-002",
-  "title": "Đêm ở Trạm Sương",
-  "place": "Trạm Quan trắc Sương Lam · An Lưu (hư cấu)",
+  "id": "case-mau",
+  "code": "MAU-001",
+  "title": "Đêm ở Trạm Quan Trắc Mẫu",
+  "place": "Trạm Quan Trắc Sương Lam · Huyện An Lưu (hư cấu)",
   "public": {
-    "code": "CASE_002_TEST",
-    "title": "Đêm ở Trạm Sương",
-    "subtitle": "ĐIỀU TRA TẠI TRẠM QUAN TRẮC SƯƠNG LAM",
+    "code": "CASE_MAU",
+    "title": "Đêm ở Trạm Quan Trắc Mẫu",
+    "subtitle": "BỘ HỒ SƠ MẪU THAM CHIẾU SCHEMA CIPHER",
     "version": "1.0 · Đã phát hành",
     "status": "available",
     "difficulty": "standard",
     "locationLabel": "An Lưu · Việt Nam (hư cấu)",
     "eraLabel": "Điều tra tài liệu hiện đại",
-    "teaser": "Một kỹ thuật viên được phát hiện tử vong tại trạm quan trắc sau ca trực đêm.",
-    "coverCaption": "Hồ sơ vụ án tại Trạm Quan trắc Sương Lam",
+    "teaser": "Một kỹ thuật viên được phát hiện bất tỉnh tại phòng máy sau ca trực đêm.",
+    "coverCaption": "Hồ sơ vụ án tại Trạm Quan Trắc Sương Lam",
     "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
     "featured": false,
     "tags": ["Chơi đơn", "Suy luận chứng cứ", "Hồ sơ hư cấu"],
     "estimatedDuration": "30–45 phút",
-    "publicBriefing": ["Hãy đọc lời khai và hồ sơ ban đầu, rồi đối chiếu từng mốc thời gian."],
-    "investigationScope": ["3 mission điều tra nối tiếp.", "5 nhân vật cần đối chiếu."],
+    "publicBriefing": [
+      "Hãy đọc kỹ các biên bản lời khai ban đầu và đối chiếu từng mốc thời gian với dữ liệu độc lập."
+    ],
+    "investigationScope": [
+      "3 chặng điều tra nối tiếp.",
+      "6 nhân vật liên quan cần đối chiếu."
+    ],
     "publicCharacters": [
       {
         "id": "nv01",
         "code": "NV01",
         "displayName": "Đào Minh Tùng",
-        "publicRole": "Nạn nhân · kỹ thuật viên đo đạc",
-        "publicNote": "38 tuổi, phụ trách ca trực đêm.",
-        "assetNote": "Chân dung hồ sơ NV01",
+        "publicRole": "Nạn nhân · Kỹ thuật viên trực ca",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung NV01",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Phan Ngọc Mai",
+        "publicRole": "Quản lý trạm quan trắc",
+        "publicNote": "43 tuổi",
+        "assetNote": "Chân dung NV02",
         "isCanonPendingSync": false
       }
     ],
     "playModesNotice": {
       "supportedNow": "Có thể chơi ngay · Chơi đơn",
-      "guestNote": "Không cần đăng ký; tiến trình gắn với phiên chơi trên thiết bị này.",
-      "accountNote": "Tài khoản sẽ được bổ sung sau."
+      "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
+      "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
     },
-    "canonNotice": "Mọi nhân vật, địa điểm và tổ chức trong hồ sơ này đều hư cấu."
+    "canonNotice": "Toàn bộ nhân vật, tổ chức và địa danh trong hồ sơ này hoàn toàn hư cấu."
   },
   "startScore": 1000,
   "penalty": { "wrong": 150, "wrongEvidence": 75, "hint": 50 },
   "intro": [
     {
-      "speaker": "Điều phối viên",
-      "text": "Đào Minh Tùng được phát hiện tử vong tại Trạm Quan trắc Sương Lam. Hãy đối chiếu lời khai và hồ sơ."
+      "speaker": "Điều tra viên Trần Văn Bình",
+      "text": "Kỹ thuật viên Đào Minh Tùng được phát hiện bất tỉnh cạnh giá đỡ R-02 tại phòng máy P02 sáng 23/11/2026. Hãy đối chiếu lời khai và dữ liệu ghi nhận tại trạm."
     }
   ],
   "people": [
     {
       "id": "nv01",
       "name": "Đào Minh Tùng",
-      "role": "Nạn nhân · kỹ thuật viên đo đạc",
+      "role": "Nạn nhân · Kỹ thuật viên trực ca",
       "victim": true,
+      "suspect": false,
       "stage": 0
     },
-    { "id": "nv02", "name": "Phan Ngọc Mai", "role": "Quản lý trạm", "stage": 0 },
     {
-      "id": "nv05",
-      "name": "Phạm Quốc Khải",
-      "role": "Kỹ thuật viên thiết bị",
+      "id": "nv02",
+      "name": "Phan Ngọc Mai",
+      "role": "Quản lý trạm quan trắc",
       "suspect": true,
       "stage": 0
     },
     {
-      "id": "nv06",
-      "name": "[ĐIỀU TRA VIÊN]",
-      "role": "Điều tra viên · nhân chứng",
+      "id": "nv03",
+      "name": "Phạm Quốc Khải",
+      "role": "Kỹ thuật viên bảo trì",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv05",
+      "name": "Trần Văn Bình",
+      "role": "Điều tra viên · Nhân chứng",
       "suspect": false,
       "stage": 0
     }
   ],
   "folders": [
     { "id": "characters", "code": "NV", "title": "Hồ sơ nhân vật" },
-    { "id": "initial", "code": "HS-01", "title": "Lời khai và hiện trường" },
+    { "id": "initial", "code": "HS-01", "title": "Hiện trường & Lời khai ban đầu" },
     {
       "id": "sealed",
-      "code": "HS-04",
-      "title": "Laptop cá nhân · Đào Minh Tùng",
-      "description": "Máy tính xách tay thu giữ tại bàn trực, đang khóa màn hình bằng mã PIN.",
-      "passwordHint": "Đối chiếu ghi chú ca trực và mã thiết bị trong biên bản.",
-      "password": "[MẬT KHẨU]"
+      "code": "HS-03",
+      "title": "Tủ hồ sơ mã số · Bàn trực P02",
+      "description": "Ngăn tủ sắt dưới gầm bàn trực phòng P02 nơi nạn nhân cất bản đối chiếu thiết bị trước khi xảy ra sự việc.",
+      "passwordHint": "Mật khẩu gồm 4 chữ số ghi chú trong sổ tay cá nhân của nạn nhân.",
+      "password": "2408"
     }
   ],
   "evidence": [
@@ -126,246 +147,237 @@ Ví dụ rút gọn từ `case-002-test`; nội dung dài được rút gọn, g
       "folder": "initial",
       "stage": 0,
       "type": "document",
-      "title": "Lời khai ban đầu của Phan Ngọc Mai",
+      "title": "Biên bản ghi lời khai · Phan Ngọc Mai",
       "template": "mau-bien-ban-loi-khai",
-      "data": { "source": "content/case-002-test/docs/EV001.json" },
-      "summary": "Mai khai đã rời trạm rồi quay lại lấy sổ tay.",
-      "documentTypeLabel": "Biên bản lời khai · NV02",
+      "data": { "source": "content/case-mau/docs/EV001.json" },
+      "summary": "Ghi nhận danh sách nhân sự ca trực, SĐT liên lạc và lời khai rời trạm lúc 18:05 của Phan Ngọc Mai.",
+      "documentTypeLabel": "Biên bản lời khai · Phan Ngọc Mai",
       "timestampLabel": "23/11/2026 08:20",
-      "contentMarkdown": "EV001 · Biên bản ghi lời khai Phan Ngọc Mai",
+      "contentMarkdown": "Biên bản ghi lời khai ban đầu của Phan Ngọc Mai.",
       "assets": []
     }
   ],
   "stages": [
     {
       "id": "ST01",
-      "title": "Mission 1 · Tai nạn hay dấu hiệu bất thường?",
+      "title": "Chặng 1 · Hiện trường & Đối chất",
       "tasks": [
         {
           "id": "m1-cause",
           "type": "choice",
-          "question": "Chi tiết nào cần được điều tra trước?",
+          "question": "Chi tiết nào tại hiện trường bác bỏ khả năng giá đỡ R-02 tự gãy rơi do thời tiết?",
           "options": [
-            { "id": "weather", "label": "Kết luận ngay là tai nạn do mưa." },
-            { "id": "support", "label": "Đối chiếu dấu mới với lịch sử dụng dụng cụ." }
+            { "id": "weather", "label": "Mưa lớn làm chập nguồn điện tổng của trạm." },
+            { "id": "unbolted", "label": "Các đai ốc còn nguyên ren, bị tháo rời bằng cờ-lê chuyên dụng." }
           ],
-          "answer": "support",
-          "hints": ["Đáp án nằm trong hồ sơ hiện trường."]
+          "answer": "unbolted",
+          "hints": ["Đối chiếu bảng ghi nhận hiện trường với thẻ đánh dấu trên ảnh hiện trường."]
         },
         {
           "id": "m1-confront",
           "type": "confront",
           "person": "nv02",
-          "question": "Chọn chứng cứ đối chiếu lời khai.",
+          "question": "Chọn chứng cứ đối chiếu lời khai của Phan Ngọc Mai.",
           "statements": [
             {
-              "text": "Tôi đã rời trạm và không quay lại.",
-              "source": "EV001 · Biên bản lời khai",
+              "text": "Tôi bàn giao sổ trực lúc 18:05 rồi về thẳng nhà, cả tối không quay lại khu vực trạm.",
+              "source": "EV001 · Biên bản ghi lời khai Phan Ngọc Mai",
               "answer": ["ev001"],
-              "hints": ["Đối chiếu lời khai với một nguồn độc lập."]
+              "hints": ["Đối chiếu lời khai với ảnh chụp màn hình nhóm Zalo."]
             }
           ]
         },
         {
           "id": "m1-conclusion",
           "type": "choice",
-          "question": "Chọn kết luận và nộp chứng cứ hỗ trợ.",
+          "question": "Chọn kết luận chính xác và nộp chứng cứ buộc tội.",
           "options": [
-            { "id": "other", "label": "Người khác chịu trách nhiệm." },
-            { "id": "khai", "label": "Phạm Quốc Khải cần được điều tra thêm." }
+            { "id": "khai-theft", "label": "Phạm Quốc Khải tự ý tháo cảm biến S-14 và gây ra vụ xô xát." },
+            { "id": "other-accident", "label": "Sự cố va chạm ngẫu nhiên không liên quan đến thiết bị S-14." }
           ],
-          "answer": "khai",
-          "suspectAnswer": "nv05",
+          "answer": "khai-theft",
+          "suspectAnswer": "nv03",
           "submitEvidence": { "ids": ["ev001"], "min": 1 },
-          "hints": ["Chọn chứng cứ trực tiếp ghi nhận mốc thời gian."]
+          "hints": ["Chọn chứng cứ trực tiếp ghi nhận hành vi và thời điểm xâm nhập."]
         }
       ],
-      "outro": "Các mốc đã được đối chiếu.",
-      "explain": "Một kết luận cần được hỗ trợ bằng hồ sơ đã mở."
+      "outro": "Các mốc thời gian đã được xác minh đầy đủ.",
+      "explain": "Kết luận điều tra được chứng minh trọn vẹn bằng chuỗi chứng cứ độc lập."
     }
   ],
   "ending": [
     {
       "title": "Kết luận điều tra",
-      "text": "Hồ sơ cần được chuyển cho điều tra pháp lý tiếp tục xác minh."
+      "text": "Toàn bộ diễn biến vụ việc đã được làm sáng tỏ và lập hồ sơ xử lý theo quy định."
     }
   ]
 }
 ```
 
-**Ghi chú schema**
+**Ghi chú schema bắt buộc:**
 
-- `id`, `code`, `title`, `place`, `public`, `startScore`, `penalty`, `intro`, `people`, `folders`, `evidence`, `stages`, `ending` là cấu trúc case đang dùng. Validator yêu cầu `id` và các mảng `people/folders/evidence/stages`; case cần thêm nội dung `public`, `intro`, `ending` để hoàn chỉnh trải nghiệm.
-- Mỗi person/evidence/folder/task phải có ID duy nhất. `stage` là chỉ số từ **0**; `stages[].id` có thể bỏ, nhưng nếu khai thì cũng duy nhất (ví dụ `ST01`).
-- `people[].suspect:false` loại điều tra viên/nhân chứng khỏi danh sách nghi phạm. `victim:true` đánh dấu nạn nhân.
-- `evidence.folder` trỏ tới **folder.id**; `evidence.data.source` là đường dẫn tương đối từ project root tới file JSON tài liệu. `evidence.code` dùng để gắn asset như EV001/NV01, không thay `evidence.id`.
-- Task `choice`: `answer` phải bằng một `options[].id` (đáp án đúng); `hints` nằm trực tiếp trên task.
-- Task `confront`: `person` trỏ `people[].id`; mỗi `statements[]` có `text`, `source`, `answer[]` chứa **evidence.id**, và có thể có `hints[]`. Đáp án đối chất là evidence ID, không phải code.
-- Kết luận là task `choice` có `submitEvidence`; `suspectAnswer` trỏ `people[].id`; `submitEvidence.ids[]` trỏ `evidence[].id`, không phải code. `answer` vẫn trỏ option đúng. Với bộ submit hiện tại, khai tối đa 2 evidence ID.
-- Case-002 thật không có password folder, confront, hoặc investigator `suspect:false`; các dòng đó là ví dụ bổ sung từ schema case-003. Thay password placeholder bằng giá trị bạn chọn.
+- Mỗi `person` / `evidence` / `folder` / `task` phải có `id` duy nhất. `stage` là chỉ số nguyên bắt đầu từ **0**.
+- `people[].suspect: false` loại điều tra viên, nhân chứng và nạn nhân khỏi danh sách nghi phạm khi nộp kết luận. `victim: true` đánh dấu nạn nhân.
+- Thẻ ảnh nhân vật `char-nvXX` (`type: "character"`, `folder: "characters"`) chỉ hiển thị khung Polaroid gồm **Họ tên** (kèm `· Nạn nhân` nếu là nạn nhân) và **Tuổi**; toàn bộ chức vụ, số khoang/phòng và SĐT `0900 000 0NN` phải ghi trong các EV lời khai/xác minh ở Stage 0.
+- `evidence.folder` trỏ tới **`folders[].id`**; `evidence.data.source` là đường dẫn tương đối từ thư mục gốc dự án tới file JSON tài liệu (`content/<case-id>/docs/EVxxx.json`).
+- Task `choice`: `answer` bằng đúng một `options[].id`; `hints` nằm trực tiếp trên task. Với độ khó Trung bình/Khó, đặt **2 gợi ý phân tầng** (`hints[0]` định hướng mâu thuẫn, `hints[1]` thu hẹp cặp tài liệu/khung giờ đối chiếu) và giữ mọi `options[]` dài tương đương nhau, có ít nhất 2 phương án nhiễu hợp lý.
+- Task `confront`: `person` trỏ `people[].id`; mỗi phần tử `statements[]` có `text`, `source`, `answer[]` chứa mảng **`evidence[].id`** (ví dụ `["ev006"]`, không dùng mã hoa `"EV006"`), và `hints[]` (2 gợi ý phân tầng cho độ khó Trung bình/Khó).
+- Task nộp kết luận: là task `choice` có thêm `suspectAnswer` (trỏ `people[].id`) và `submitEvidence: { "ids": [...], "min": 1..2 }` (tối đa **2** evidence ID).
 
-## MỤC B — Ví dụ tối thiểu cho mọi template
+## MỤC B — Ví dụ tối thiểu chạy được cho mọi template
 
-`type` dưới đây là giá trị cần ghi trên `evidence[]` trong case JSON. `mau` trong file nguồn nên khớp template. Với mọi ví dụ, wrapper nguồn là `{ "id": "EVxxx", "mau": "...", "data": ... }`; renderer thường đọc `data` wrapper, một số component cũng chấp nhận payload trực tiếp ở root.
+`type` dưới đây là giá trị khai trên `evidence[]` trong case JSON; `mau` trong file nguồn khớp với `template`.
 
 ### Renderer riêng (10)
 
-**`mau-bien-ban-loi-khai`** · `type: "document"` · wrapper `data` · không dùng media.
+**`mau-bien-ban-loi-khai`** · `type: "document"` · wrapper `data` · không dùng media (đồng bộ từ `content/case-mau/docs/EV001.json`).
 
 ```json
-{"id":"EV001","mau":"mau-bien-ban-loi-khai","data":{"agency":["CƠ QUAN ĐIỀU TRA (HƯ CẤU)"],"no":"LK-001","title":"BIÊN BẢN GHI LỜI KHAI","sub":"Lần 1","start":"08:20 ngày 23/11/2026","place":"Phòng làm việc 1","officer":"Điều tra viên A","person":{"code":"NV02","name":"Phan Ngọc Mai","born":"1983","job":"Quản lý trạm","address":"An Lưu","role":"Người làm chứng"},"opening":"Người khai cam đoan trình bày điều mình biết.","pages":[[{"q":"Bà rời trạm lúc nào?","a":"Tôi rời lúc 18:05."}]],"closing":"Biên bản đã được đọc lại và xác nhận."}}
+{"id":"EV001","mau":"mau-bien-ban-loi-khai","data":{"agency":["CÔNG AN HUYỆN AN LƯU (HƯ CẤU)","ĐỘI ĐIỀU TRA TỔNG HỢP"],"no":"BB-LK-01/MAU","title":"BIÊN BẢN GHI LỜI KHAI","sub":"Người phát hiện sự việc · Lần 1","start":"08:20 ngày 23/11/2026","place":"Phòng làm việc số 1 · Trạm Quan Trắc Sương Lam","officer":"Điều tra viên Trần Văn Bình","person":{"code":"NV02","name":"Phan Ngọc Mai","born":"1983 (43 tuổi)","job":"Quản lý Trạm Quan Trắc Sương Lam","address":"Thị trấn An Lưu (hư cấu)","role":"Người làm chứng · SĐT: 0900 000 002"},"opening":"Tôi cam đoan trình bày trung thực những gì đã chứng kiến.","pages":[[{"q":"Bà rời trạm lúc nào?","a":"Tôi bàn giao sổ trực lúc 18:05 rồi về thẳng nhà."}]],"closing":"Biên bản đã được đọc lại và ký xác nhận."}}
 ```
 
-**`mau-nhat-ky-he-thong`** · `type: "log"` · wrapper `data` · không dùng media.
+**`mau-nhat-ky-he-thong`** · `type: "log"` · wrapper `data` · không dùng media (`content/case-mau/docs/EV004.json`). Cột trạng thái thứ 5 dùng `"ok"`, `"wn"` (cảnh báo) hoặc nhãn tiếng Việt như `"Từ chối"`.
 
 ```json
-{"id":"EV006","mau":"mau-nhat-ky-he-thong","data":{"app":"KX-4 · Nhật ký ra vào","device":"Bộ ghi cửa D01","range":"22/11/2026 17:00–23:00","cards":[["Số bản ghi","1"]],"rows":[["22/11 22:36","Vào D01","Thẻ K-05","Thành công","ok"]]}}
+{"id":"EV004","mau":"mau-nhat-ky-he-thong","data":{"app":"KX-4 · Nhật ký kiểm soát cửa từ","device":"Bộ điều khiển cửa dịch vụ D02","range":"22/11/2026 18:00 – 23:30","cards":[["Tổng lượt quẹt thẻ","03 bản ghi"]],"filter":["Cửa: D02"],"rows":[["22/11 18:04","Cửa D02","Thẻ M-02 · Phan Ngọc Mai","Quẹt thẻ ra khỏi trạm","ok"],["22/11 22:12","Cửa D02","Thẻ K-04 · Lê Thu Hạnh","Từ chối · Hết giờ phân quyền","Từ chối"],["22/11 22:36","Cửa D02","Thẻ K-03 · Phạm Quốc Khải","Mở khóa ngoài giờ trực","wn"]],"foot":"Đồng bộ NTP chuẩn GMT+7."}}
 ```
 
-**`mau-anh-hien-truong`** · `type: "photo"` · wrapper `data` · **cần ảnh** theo `images/<case-id>_EV005_01.png` (ảnh đơn, renderer hiển thị 4:3).
+**`mau-anh-hien-truong`** · `type: "photo"` · wrapper `data.p` (hoặc `data`) · **cần 1 ảnh 4:3** tại `images/<case-id>_EV003_01.png` (`content/case-mau/docs/EV003.json`).
 
 ```json
-{"id":"EV005","mau":"mau-anh-hien-truong","data":{"title":"Ảnh hiện trường · R-02","src":"images/case-002-test_EV005_01.png","time":"23/11/2026 07:12","tags":[{"n":1,"x":49,"y":53,"label":"Giá đỡ R-02"}]}}
+{"id":"EV003","mau":"mau-anh-hien-truong","data":{"p":{"title":"Ảnh hiện trường · Giá đỡ thiết bị R-02","src":"images/case-mau_EV003_01.png","time":"23/11/2026 07:15","tags":[{"n":1,"x":46,"y":52,"label":"Đai ốc giá đỡ R-02 còn nguyên ren nằm trên mặt bàn"}]}}}
 ```
 
-**`mau-camera-giam-sat`** · `type: "camera"` · wrapper `data` · **cần một ảnh cho mỗi frame**, theo thứ tự `images/<case-id>_EV007_01.png`, `_02.png`... (renderer 4:3).
+**`mau-camera-giam-sat`** · `type: "camera"` · wrapper `data.cam` (hoặc `data`) · **cần 1 ảnh 4:3 cho mỗi frame** theo đúng thứ tự `images/<case-id>_EV005_01.png`, `_02.png`... (`content/case-mau/docs/EV005.json`).
 
 ```json
-{"id":"EV007","mau":"mau-camera-giam-sat","data":{"app":"Camera C02","blocks":[{"t":"frame","src":"images/case-002-test_EV007_01.png","cam":"C02 · Cửa dịch vụ","time":"22/11/2026 22:36"},{"t":"log","title":"Sự kiện","rows":[["22:36","Người xuất hiện","p","Một người đi vào D02"]]}]}}
+{"id":"EV005","mau":"mau-camera-giam-sat","data":{"cam":{"app":"Hệ thống Camera nội bộ · Đầu ghi NVR-01","blocks":[{"t":"frame","cam":"C02 · Hành lang cửa D02","time":"22/11/2026 22:36","src":"images/case-mau_EV005_01.png","corner":"Người mặc áo khoác bảo trì đi về phía phòng P02."},{"t":"log","title":"Bảng mốc chuyển động","rows":[["22:36:08","Chuyển động hướng D02 → P02","Khớp Thẻ K-03"]],"note":"Camera không ghi âm thanh."}]}}}
 ```
 
-**`mau-tin-nhan-chat`** · `type: "chat"` · dùng bắt buộc cho **Zalo / Messenger / ứng dụng chat** (không dùng `mau-cuoc-goi-sms` cho Zalo). Bắt buộc khai `me` (họ tên nhân vật chủ máy chụp màn hình/trích xuất) và `sub` ghi rõ chụp màn hình từ điện thoại của ai (`from: "me"` là tin chủ máy gửi ở bên phải; `from: "them"` là tin đối phương ở bên trái; nếu chat nhóm thì tin `"them"` thêm `"sender": "Họ tên"`). Nếu một EV gồm nhiều ảnh chụp màn hình Zalo từ các máy khác nhau thì đặt mảng `parts[]` ở cấp root (`{ "id": "EV008", "mau": "mau-tin-nhan-chat", "parts": [{ "label": "Phần 1 · Ảnh chụp màn hình Zalo từ điện thoại ...", "mau": "mau-tin-nhan-chat", "data": { "chat": { ... } } }] }`). Renderer không nhúng file ảnh/audio trực tiếp trong bong bóng chat; tách media thành EV riêng nếu cần xem ảnh.
+**`mau-tin-nhan-chat`** · `type: "chat"` · dùng bắt buộc cho **Zalo / Messenger / ứng dụng chat** (không dùng `mau-cuoc-goi-sms` cho Zalo). Bắt buộc khai `me` (họ tên nhân vật chủ máy chụp màn hình/trích xuất) và `sub` ghi rõ chụp màn hình từ điện thoại của ai (`from: "me"` là tin chủ máy gửi ở bên phải; `from: "them"` là tin đối phương ở bên trái; nếu chat nhóm thì tin `"them"` thêm `"sender": "Họ tên"`). Nếu một EV gồm nhiều ảnh chụp màn hình Zalo từ các máy khác nhau thì đặt mảng `parts[]` ở cấp root như `content/case-mau/docs/EV006.json`. Renderer không nhúng file ảnh/audio trực tiếp trong bong bóng chat; tách media thành EV riêng nếu cần xem ảnh.
 
 ```json
-{"id":"EV008","mau":"mau-tin-nhan-chat","data":{"chat":{"title":"Zalo · Phạm Quốc Khải","sub":"Ảnh chụp màn hình Zalo thu từ điện thoại Đào Minh Tùng (0900 000 001)","me":"Đào Minh Tùng","clock":"22:40","battery":"76%","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Anh có thấy S-14 không?","time":"21:58","st":"Đã xem"},{"t":"msg","from":"them","text":"Em đang rà lại, lát em báo.","time":"22:04"}]}}}
+{"id":"EV006","mau":"mau-tin-nhan-chat","parts":[{"label":"Phần 1 · Ảnh chụp màn hình Zalo từ điện thoại Đào Minh Tùng","mau":"mau-tin-nhan-chat","data":{"chat":{"title":"Zalo · Phạm Quốc Khải","sub":"Ảnh chụp màn hình Zalo thu từ điện thoại Đào Minh Tùng (0900 000 001)","me":"Đào Minh Tùng","clock":"22:35","battery":"76%","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Phiếu kiểm kê cuối ca đang thiếu cụm cảm biến S-14.","time":"21:58","st":"Đã xem"},{"t":"msg","from":"them","text":"Để em chạy qua cửa dịch vụ D02 nói chuyện trực tiếp.","time":"22:31"}]}}}]}
 ```
 
-**`mau-cuoc-goi-sms`** · `type: "document"` · wrapper `data` · chỉ dùng cho **nhật ký cuộc gọi di động và tin nhắn SMS/OTP thường** (không dùng cho Zalo/Messenger).
+**`mau-cuoc-goi-sms`** · `type: "document"` · wrapper `data` · chỉ dùng cho **nhật ký cuộc gọi di động và tin nhắn SMS/OTP thường** (`content/case-mau/docs/EV007.json`).
 
 ```json
-{"id":"EV009","mau":"mau-cuoc-goi-sms","data":{"title":"Điện thoại · Phan Ngọc Mai","sec":"SIM di động · 0900 000 002","call":[["22:10","missed","0900 000 005 · Phạm Quốc Khải",""]],"sms":[["22:12","22/11/2026 · TỔNG ĐÀI","Mã xác thực OTP của quý khách là 481920"]]}}
+{"id":"EV007","mau":"mau-cuoc-goi-sms","data":{"title":"Điện thoại cá nhân · Đào Minh Tùng","sec":"SIM di động · 0900 000 001","call":[["22:33","missed","0900 000 003 · Phạm Quốc Khải",""]],"sms":[["22:05","22/11/2026 · HỆ THỐNG TRẠM","Cảnh báo tự động: Cụm cảm biến S-14 chưa hoàn kho."]]}}
 ```
 
-**`mau-ghi-am-video`** · `type: "audio"` hoặc `"video"` · wrapper `data.m` · **cần file media**, lần lượt `audio/<case-id>_EV008_01.mp3` hoặc `video/<case-id>_EV008_01.mp4`; video khuyến nghị 16:9, audio không có tỷ lệ.
+**`mau-ghi-am-video`** · `type: "audio"` hoặc `"video"` · wrapper `data.m` · **cần file media** tại `audio/<case-id>_EV011_01.mp3` hoặc `video/<case-id>_EV012_01.mp4` (`content/case-mau/docs/EV011.json`).
 
 ```json
-{"id":"EV008","mau":"mau-ghi-am-video","data":{"m":{"kind":"audio","src":"audio/case-001-buacomcuoicung_EV008_01.mp3","title":"Ghi âm cuộc gọi","device":"Điện thoại NV02","dur":"00:12","lines":[["00:02","NV02","Tôi sẽ quay lại sau."],["00:08","","[tiếng cửa đóng]","n"]]}}}
+{"id":"EV011","mau":"mau-ghi-am-video","data":{"m":{"kind":"audio","src":"audio/case-mau_EV011_01.mp3","title":"Bản ghi âm bộ đàm nội bộ kênh P02","device":"Bộ ghi âm tổng đài kênh 02","dur":"00:18","lines":[["00:03","Đào Minh Tùng","Anh mang hộp cảm biến S-14 đi đâu lúc tối muộn thế này?"],["00:15","","[Tiếng va chạm kim loại rồi tín hiệu ngắt]","n"]]}}}
 ```
 
-Ví dụ audio dùng asset có sẵn `content/case-001-buacomcuoicung/audio/case-001-buacomcuoicung_EV008_01.mp3`; nếu đổi `case-id` hoặc evidence code, đổi tên/đặt media tương ứng.
-
-**`mau-sao-ke-ngan-hang`** · `type: "document"` · wrapper `data.st` · không dùng media.
+**`mau-sao-ke-ngan-hang`** · `type: "document"` · wrapper `data.st` · không dùng media (`content/case-mau/docs/EV008.json`).
 
 ```json
-{"id":"EV009","mau":"mau-sao-ke-ngan-hang","data":{"st":{"bank":"Ngân hàng Lam Hà (hư cấu)","bankSub":"Sao kê điện tử","no":"ST-001","title":"SAO KÊ TÀI KHOẢN","sub":"Kỳ 22/11/2026","open":5000000,"info":[["Chủ tài khoản","NV02"],["Tài khoản","0001"],["Số dư đầu kỳ",null],["Loại tiền","VND"]],"rows":[["22/11 22:10","Mua vật tư",-250000]],"stamp":["XÁC NHẬN","ĐIỆN TỬ"],"note":"Bản sao điện tử."}}}
+{"id":"EV008","mau":"mau-sao-ke-ngan-hang","data":{"st":{"bank":"Ngân hàng TMCP Lam Hà (Hư cấu)","bankSub":"Sao kê điện tử","no":"SK-2026-1123","title":"SAO KÊ TÀI KHOẢN THANH TOÁN","sub":"Kỳ 20/11 – 23/11/2026","open":12500000,"info":[["Chủ tài khoản","Phạm Quốc Khải"],["Số tài khoản","1900882341"],["Số dư đầu kỳ",null],["Loại tiền","VND"]],"rows":[["21/11 15:20","Nhận tiền đặt cọc linh kiện đo đạc",18000000],["22/11 19:40","Phí gửi hàng đêm",-350000]],"stamp":["ĐÃ ĐỐI CHIẾU","SAO KÊ ĐIỆN TỬ"],"note":"Bản sao kê điện tử."}}}
 ```
 
-**`mau-thu-tay-so-ghi-chep`** · `type: "document"` · wrapper `data` · không dùng media.
+**`mau-thu-tay-so-ghi-chep`** · `type: "document"` · wrapper `data` · không dùng media (`content/case-mau/docs/EV009.json`).
 
 ```json
-{"id":"EV010","mau":"mau-thu-tay-so-ghi-chep","data":{"pages":[{"paper":"ruled","ink":"#1c2430","blocks":[{"t":"dt","text":"22/11 · 21:40"},{"t":"text","text":"Kiểm tra tủ lần hai."},{"t":"s","text":"Không có gì bất thường."},{"t":"i","text":"S-14 vẫn thiếu."},{"t":"sg","text":"NV02"}]}]}}
+{"id":"EV009","mau":"mau-thu-tay-so-ghi-chep","data":{"pages":[{"paper":"ruled","ink":"#1c2b45","blocks":[{"t":"dt","text":"22/11/2026 · 21:40"},{"t":"text","text":"Kiểm tra kho lần hai: khay cảm biến S-14 trống."},{"t":"s","text":"Tạm ghi thiếu do hiệu chuẩn."},{"t":"i","text":"Không có đợt thu hồi nào! Bản đối chiếu cất trong tủ mã số 2408."},{"t":"sg","text":"Đào Minh Tùng"}]}]}}
 ```
 
-**`mau-email`** · `type: "document"` · wrapper `data.m` · file đính kèm chỉ là metadata `att`, không cần/không phát file media.
+**`mau-email`** · `type: "document"` · wrapper `data.m` · `att[]` chỉ là nhãn metadata đính kèm, không cần file media (`content/case-mau/docs/EV010.json`).
 
 ```json
-{"id":"EV011","mau":"mau-email","data":{"m":{"app":"Hộp thư hư cấu","mails":[{"subject":"Phiếu kiểm kê","from":"nv02@example.test","to":"nv03@example.test","date":"22/11/2026 22:10","body":["Gửi lại bản đối chiếu trước sáng mai."],"att":[["kiem_ke.pdf","84 KB"]]}]}}}
+{"id":"EV010","mau":"mau-email","data":{"m":{"app":"Hệ thống Thư nội bộ · Trạm Sương Lam","mails":[{"subject":"Bản nháp biên bản thiếu hụt thiết bị S-14","from":"tung.dm@suonglam-station.test","to":"mai.pn@suonglam-station.test","date":"22/11/2026 22:18","flag":"LƯU TRONG TỦ MÃ SỐ","body":["Phạm Quốc Khải là người cuối cùng ký mượn cờ-lê mở giá đỡ R-02."],"quote":"Đề nghị thu hồi thẻ kỹ thuật K-03.","att":[["Bien_ban_doi_chieu_S14.pdf","128 KB"]]}]}}}
 ```
 
-### Generic (10) — hiển thị thô
+### Generic (10) — dựng qua `data.pages`
 
-Các mẫu dưới đây **không** có renderer riêng. Đặt block trong `data.pages`; fallback chỉ dựng văn bản/bảng cơ bản (`letterhead`, `title`, `h`, `p`, `table`, `sign`), không diễn giải schema riêng của HTML. Không cần media; file scan nếu thêm vào cần renderer/UI hiển thị riêng.
+Các mẫu dưới đây dùng generic renderer (`data.pages`), gồm mảng các trang, mỗi trang là mảng các block `letterhead`, `title`, `h`, `p`, `table`, `sign`. Không cần media đính kèm.
 
-**`mau-don-thuoc-benh-an`** · `type: "document"` · wrapper `data.pages`.
+**`mau-don-thuoc-benh-an`** · `type: "document"` · wrapper `data.pages` (`content/case-mau/docs/EV012.json`).
 
 ```json
-{"id":"EV012","mau":"mau-don-thuoc-benh-an","data":{"pages":[[{"t":"title","text":"ĐƠN THUỐC","sub":"Mã bệnh nhân BN-01"},{"t":"h","text":"Kê đơn"},{"t":"table","rows":[["Thuốc","Liều"],["Thuốc A","1 viên/ngày"]]},{"t":"sign","who":["Bác sĩ A","Dấu tròn Bệnh viện hư cấu"]}]]}}
+{"id":"EV012","mau":"mau-don-thuoc-benh-an","data":{"pages":[[{"t":"title","text":"PHIẾU KHÁM SỨC KHỎE ĐỊNH KỲ","sub":"Mã phiếu YT-2211"},{"t":"h","text":"Kết quả khám"},{"t":"table","rows":[["Hạng mục","Ghi nhận"],["Huyết áp","120/78 mmHg · Bình thường"]]},{"t":"sign","who":["Bác sĩ phụ trách: Bác sĩ Nguyễn Hữu Hòa","Dấu tròn Phòng Y tế Hư cấu"]}]]}}
 ```
 
-**`mau-giay-to-co-quan`** · `type: "document"` · wrapper `data.pages`.
+**`mau-giay-to-co-quan`** · `type: "document"` · wrapper `data.pages` (`content/case-mau/docs/EV002.json`).
 
 ```json
-{"id":"EV013","mau":"mau-giay-to-co-quan","data":{"pages":[[{"t":"letterhead","left":["CƠ QUAN ĐIỀU TRA","(HƯ CẤU)","Số: HS-001"],"date":"An Lưu, 23/11/2026"},{"t":"title","text":"BIÊN BẢN HIỆN TRƯỜNG","sub":"Bản sao"},{"t":"p","text":"Ghi nhận một dấu vết tại cửa D02."},{"t":"table","rows":[["Mã","Mô tả"],["EV013","Vết xước mới"]]},{"t":"sign","who":["Điều tra viên A","Dấu tròn Hư cấu"]}]]}}
+{"id":"EV002","mau":"mau-giay-to-co-quan","data":{"pages":[[{"t":"letterhead","left":["CÔNG AN HUYỆN AN LƯU (HƯ CẤU)","ĐỘI KỸ THUẬT HÌNH SỰ","Số: 12/BB-KN"],"date":"An Lưu, ngày 23/11/2026"},{"t":"title","text":"BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG","sub":"Bản trích lục"},{"t":"p","text":"Ghi nhận dấu tháo ốc tại giá đỡ R-02."},{"t":"table","rows":[["Hạng mục","Mô tả"],["Giá đỡ R-02","Đai ốc tháo bằng cờ-lê chuyên dụng"]]},{"t":"sign","who":["Cán bộ khám nghiệm: Điều tra viên Trần Văn Bình","Dấu tròn Đội Kỹ thuật Hình sự An Lưu"]}]]}}
 ```
 
 **`mau-hoa-don-bien-nhan`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV014","mau":"mau-hoa-don-bien-nhan","data":{"pages":[[{"t":"title","text":"HÓA ĐƠN BÁN LẺ"},{"t":"table","rows":[["Số","HD-001"],["Giờ","22:10"],["Mặt hàng","Găng tay"],["Tổng cộng","120.000 đ"],["Thanh toán","ĐÃ THANH TOÁN"]]}]]}}
+{"id":"EV014","mau":"mau-hoa-don-bien-nhan","data":{"pages":[[{"t":"title","text":"HÓA ĐƠN BÁN LẺ"},{"t":"table","rows":[["Số hóa đơn","HD-001"],["Giờ thanh toán","22:10"],["Mặt hàng","Găng tay bảo hộ"],["Tổng cộng","120.000đ"],["Trạng thái","ĐÃ THANH TOÁN TIỀN MẶT"]]}]]}}
 ```
 
 **`mau-hoa-don-dien-nuoc`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV015","mau":"mau-hoa-don-dien-nuoc","data":{"pages":[[{"t":"title","text":"HÓA ĐƠN TIỀN ĐIỆN","sub":"Kỳ tháng 11"},{"t":"table","rows":[["Mã khách hàng","KH-001"],["Chỉ số đầu/cuối","1200 / 1280"],["Tiêu thụ","80 kWh"],["Tổng cộng","450.000 đ"]]}]]}}
+{"id":"EV015","mau":"mau-hoa-don-dien-nuoc","data":{"pages":[[{"t":"title","text":"PHIẾU ĐỐI SOÁT ĐIỆN NĂNG","sub":"Kỳ tháng 11/2026"},{"t":"table","rows":[["Mã điểm đo","KH-001"],["Chỉ số đầu / cuối","1200 / 1280"],["Sản lượng","80 kWh"],["Thành tiền","450.000đ"]]}]]}}
 ```
 
-**`mau-lich-ghi-chu.html` · `mau-lich-ghi-chu`** · `type: "document"` · wrapper `data.pages`.
+**`mau-lich-ghi-chu`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV016","mau":"mau-lich-ghi-chu","data":{"pages":[[{"t":"title","text":"LỊCH VÀ GHI CHÚ"},{"t":"table","rows":[["Ngày/giờ","Sự kiện","Địa điểm","Trạng thái"],["22/11 22:00","Gặp NV02","Cửa D02","Đã sửa từ 19:30"]]}]]}}
+{"id":"EV016","mau":"mau-lich-ghi-chu","data":{"pages":[[{"t":"title","text":"LỊCH HẸN & GHI CHÚ"},{"t":"table","rows":[["Ngày / giờ","Sự kiện","Địa điểm","Ghi chú"],["22/11 22:00","Kiểm tra kho dự phòng","Cửa D02","Đã dời từ 19:30"]]}]]}}
 ```
 
 **`mau-so-do-mat-bang`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV017","mau":"mau-so-do-mat-bang","data":{"pages":[[{"t":"title","text":"SƠ ĐỒ TẦNG P03"},{"t":"p","text":"Tỷ lệ 1:100 · cửa D02 ở phía Bắc."},{"t":"table","rows":[["Vị trí","Mô tả"],["CAM-02","Hành lang phía Đông"],["R-02","Ngoài khung camera"]]}]]}}
+{"id":"EV017","mau":"mau-so-do-mat-bang","data":{"pages":[[{"t":"title","text":"SƠ ĐỒ MẶT BẰNG PHÒNG MÁY P02"},{"t":"p","text":"Bố trí từ Đông sang Tây: Cửa dịch vụ D02 → Hành lang có Camera C02 → Phòng máy P02 (vùng khuất góc camera)."},{"t":"table","rows":[["Khu vực","Đặc điểm giám sát"],["Hành lang D02","Trong tầm quét trực tiếp của Camera C02"],["Phòng máy P02","Cửa khóa thẻ từ KX-4, bên trong không lắp camera"]]}]]}}
 ```
 
 **`mau-thuoc-tinh-tep`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV018","mau":"mau-thuoc-tinh-tep","data":{"pages":[[{"t":"title","text":"THUỘC TÍNH TỆP · IMG_01.jpg"},{"t":"table","rows":[["Ngày chụp","22/11/2026 21:10"],["Ngày tạo","23/11/2026 08:15"],["Thiết bị","Máy KN-02"],["Hash","a1b2c3"]]}]]}}
+{"id":"EV018","mau":"mau-thuoc-tinh-tep","data":{"pages":[[{"t":"title","text":"BẢNG GIÁM ĐỊNH METADATA EXIF · IMG_01.jpg"},{"t":"table","rows":[["Thời gian chụp gốc (DateTimeOriginal)","22/11/2026 21:10:08"],["Thời gian chỉnh sửa (ModifyDate)","22/11/2026 21:18:42"],["Thiết bị chụp","Máy ảnh kỹ thuật số KN-02"],["Mã băm SHA-256","8f14e45fceea167a5a36dedd4bea2543"]]}]]}}
 ```
 
 **`mau-trinh-duyet`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV019","mau":"mau-trinh-duyet","data":{"pages":[[{"t":"title","text":"LỊCH SỬ TRÌNH DUYỆT"},{"t":"table","rows":[["Ngày/giờ","Loại","Tiêu đề/URL"],["22/11 20:10","search","cách mở tủ KX-4"],["22/11 20:20","visit","portal.example"]]}]]}}
+{"id":"EV019","mau":"mau-trinh-duyet","data":{"pages":[[{"t":"title","text":"TRÍCH XUẤT LỊCH SỬ TRÌNH DUYỆT"},{"t":"table","rows":[["Thời gian","Loại thao tác","Tiêu đề / Đường dẫn"],["22/11 20:10","Tìm kiếm","cách tháo cụm cảm biến S-14 không báo động"],["22/11 20:20","Truy cập","suonglam-station.test/kho-thiet-bi"]]}]]}}
 ```
 
 **`mau-ve-dat-cho`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV020","mau":"mau-ve-dat-cho","data":{"pages":[[{"t":"title","text":"VÉ XE KHÁCH"},{"t":"table","rows":[["Từ/đến","An Lưu → Vân Khê"],["Khởi hành","22/11/2026 20:00"],["Hành khách","NV03"],["Mã vé","VX-001"],["Trạng thái","Đã đổi giờ"]]}]]}}
+{"id":"EV020","mau":"mau-ve-dat-cho","data":{"pages":[[{"t":"title","text":"THÔNG TIN VÉ ĐIỆN TỬ & LỊCH SỬ ĐỔI CHỖ"},{"t":"table","rows":[["Hành trình","An Lưu → Đà Nẵng"],["Giờ khởi hành","22/11/2026 23:30"],["Hành khách","Phạm Quốc Khải"],["Mã đặt chỗ","VX-4821"],["Trạng thái","Đã đổi giờ khởi hành lúc 21:15"]]}]]}}
 ```
 
 **`mau-vi-tri-gps`** · `type: "document"` · wrapper `data.pages`.
 
 ```json
-{"id":"EV021","mau":"mau-vi-tri-gps","data":{"pages":[[{"t":"title","text":"LỊCH SỬ VỊ TRÍ GPS"},{"t":"table","rows":[["Giờ","Địa điểm","Sai số","Dừng"],["22:10","Cửa D01","120 m","4 phút"],["22:36","Cửa D02","80 m","12 phút"]]}]]}}
+{"id":"EV021","mau":"mau-vi-tri-gps","data":{"pages":[[{"t":"title","text":"NHẬT KÝ ĐỊNH VỊ GPS THIẾT BỊ"},{"t":"table","rows":[["Thời điểm","Vị trí ghi nhận","Sai số","Thời gian dừng"],["22:10","Cổng chính Trạm Sương Lam","25 m","4 phút"],["22:36","Lối cửa dịch vụ D02","15 m","18 phút"]]}]]}}
 ```
 
-## MỤC C — Lỗi hay gặp
+## MỤC C — Bảng lỗi hay gặp
 
 | Sai | Đúng |
 |---|---|
-| Dùng `option.answer` hoặc đáp án là label | Đặt `task.answer` bằng `options[].id`. |
-| `statements[].answer: "ev001"` hoặc dùng `"EV001"` | Dùng mảng evidence **ID**: `["ev001"]`; code chỉ dùng định danh asset. |
-| `suspectAnswer: "NV05"` | Dùng `people[].id`, ví dụ `"nv05"`. |
-| `evidence.folder` đặt `"HS-01"` | Phải là `folders[].id`, ví dụ `"initial"`; `code` chỉ là nhãn hiển thị. |
-| Quên file nguồn hoặc đặt `data.source` là đường dẫn tuyệt đối | Trỏ tới JSON tồn tại, tương đối từ root, ví dụ `content/case-002-test/docs/EV001.json`. |
-| Để renderer tìm `template` bên trong `data.source` rồi bỏ `evidence[].template` | Khai `template` trên evidence trong case; file nguồn thêm `mau` theo quy ước. |
-| Ghi `pages` thành object hoặc `rows` thành chuỗi | Giữ đúng kiểu mảng: `pages` là mảng trang, `rows` là mảng hàng, `options`/`hints` là mảng. |
-| Dùng block HTML mẫu cho template generic và kỳ vọng UI giống HTML | Generic chỉ hiểu `data.pages` và block cơ bản; bố cục HTML cần renderer riêng. |
-| Đánh stage từ 1 hoặc dùng `"stage": "0"` | `stage` là số nguyên bắt đầu từ 0: `0`, `1`, `2`... |
-| ID task/person/folder/evidence trùng hoặc tham chiếu ID không tồn tại | Đặt ID duy nhất; kiểm tra mọi folder/person/evidence/option được tham chiếu tồn tại. |
-| Ghi đường dẫn `src` thành `content/<case-id>/images/...` hoặc URL web ngoài | Trong file nguồn dùng `images/...`, `audio/...`, `video/...`; file phải tồn tại và đúng chuẩn tên backend. |
-| Camera có 3 frame nhưng chỉ tạo 1 ảnh, hoặc ảnh EV sai code | Mỗi frame ảnh có asset cùng code EV, đánh số liên tiếp theo thứ tự frame. |
-| `type:"document"` cho photo/camera/audio/video có media bắt buộc nhưng không có file | Dùng type tương ứng (`photo`, `camera`, `audio`/`video`) và đặt media đúng thư mục/code. |
+| Dùng `option.answer` hoặc đặt `answer` bằng câu chữ dài | Đặt `task.answer` bằng `options[].id`. |
+| `statements[].answer: "ev006"` (chuỗi đơn) hoặc `"EV006"` (mã hoa) | Dùng mảng evidence **ID** chữ thường: `["ev006"]`; `code` (`"EV006"`) chỉ dùng gắn tên file media. |
+| `suspectAnswer: "NV03"` | Dùng `people[].id` chữ thường, ví dụ `"nv03"`. |
+| `evidence.folder` đặt `"HS-01"` | Phải trỏ `folders[].id`, ví dụ `"initial"`; `"HS-01"` chỉ là `code` hiển thị. |
+| Đặt `data.source` là đường dẫn tuyệt đối hoặc quên tạo file | Dùng đường dẫn tương đối từ gốc dự án, ví dụ `content/case-mau/docs/EV001.json`. |
+| Nhét hội thoại Zalo vào `mau-cuoc-goi-sms` hoặc quên ghi máy của ai | Zalo / Messenger phải dùng `mau-tin-nhan-chat` kèm `"me"` và `"sub"` nêu rõ chụp màn hình từ máy nhân vật nào. |
+| Ghi `sign.who` kèm mã `NVxx` ở cuối chuỗi | Chuỗi chữ ký phải kết thúc bằng họ tên đầy đủ (ví dụ `"Điều tra viên Trần Văn Bình"`). |
+| Nhồi SĐT và chức vụ vào `char-nvXX` rồi bỏ sót ở biên bản lời khai | `char-nvXX` chỉ hiện Tên + Tuổi; mọi SĐT `0900 000 0NN`, chức vụ và vị trí phải nằm trong EV lời khai Stage 0. |
 
-## MỤC D — Quy ước tên file và ID
+## MỤC D — Quy ước đặt tên file media và ID
 
-- **Case ID:** chữ/số, bắt đầu bằng chữ/số; có thể dùng `-`/`_`, ví dụ `case-002-test`. Phải khớp ID trong JSON, thư mục content và prefix media.
-- **Entity ID:** duy nhất trong một case giữa people/folders/evidence/stages/tasks. Validator cho phép chuỗi ID có chữ/số và dấu phân cách; ví dụ `nv01`, `initial`, `ev001`, `ST01`, `m1-cause`. Stage ID có thể bỏ; task ID không được trùng.
-- **Codes:** nhân vật `NV01`, evidence `EV001`; giữ code ổn định để asset map đúng. `id` khác `code`: tác vụ tham chiếu bằng `id`, filename dùng `code`.
-- **Stage index:** `people[].stage` và `evidence[].stage` là số nguyên từ 0 tới `stages.length - 1`.
-- **Ảnh:** `content/<case-id>/images/<case-id>_<NV/EV-code>_<NN>.<ext>`, ví dụ `content/case-002-test/images/case-002-test_EV005_01.png`. Có thể dùng code UI `cover`, `intro`, `transition`, `ending`. Phần mở rộng: PNG/JPG/JPEG/WEBP.
-- **Audio:** `content/<case-id>/audio/<case-id>_<EV-code>_<NN>.<ext>`, ví dụ `content/case-001-buacomcuoicung/audio/case-001-buacomcuoicung_EV008_01.mp3`. Phần mở rộng: MP3/WAV/OGG/M4A.
-- **Video:** `content/<case-id>/video/<case-id>_<EV-code>_<NN>.<ext>`, phần mở rộng MP4/WEBM. Chỉ EV code dùng cho audio/video.
-- **JSON media path:** `src` trong source JSON (khi cần validator kiểm tra) viết tương đối từ thư mục case: `images/<case-id>_EV001_01.png`; không ghi đường dẫn tuyệt đối, URL ngoài, hoặc `/files/<case-id>/...`. Validator yêu cầu file tồn tại và đúng quy ước phân giải.
-- Đánh số nhiều asset `_01`, `_02`...; mã EV/NV được backend chuẩn hóa chữ hoa/thường, nhưng prefix `<case-id>_` phải khớp chính xác.
-
-## Kiểm tra ví dụ JSON
-
-Các fenced block `json` trong tài liệu này được viết dưới dạng JSON thuần, không chứa comment. Trước khi dùng, parse từng block; với template media, tạo file asset đúng tên trước khi chạy `pnpm validate:cases`.
+- **Case ID:** chữ thường, số và dấu `-` (ví dụ `case-mau` hoặc `case-002-chuyen-tau-dem`). Phải khớp nhau ở 3 nơi: `id` trong `server/cases/<case-id>.json`, tên thư mục `content/<case-id>/`, và tiền tố tên mọi file media `<case-id>_...`.
+- **ID nội bộ vs Mã hiển thị:**
+  - Nhân vật: `people[].id` là `nv01`, `nv02`...; thẻ ảnh trong `evidence[]` có `id: "char-nv01"`, `code: "NV01"`.
+  - Chứng cứ: `evidence[].id` là `ev001`, `ev002`...; `evidence[].code` là `EV001`, `EV002`...
+- **Tên file ảnh (`content/<case-id>/images/`):**
+  - Chân dung nhân vật (`3:4`): `<case-id>_NV01_01.jpg` (hoặc `.png/.jpeg/.webp`).
+  - Ảnh hiện trường (`4:3`): `<case-id>_EV003_01.png`.
+  - Khung hình camera (`4:3`): `<case-id>_EV005_01.png`, `<case-id>_EV005_02.png`... theo đúng thứ tự block `frame` trong EV JSON.
+  - Ảnh giao diện (`16:9`): `<case-id>_cover_01.jpg`, `<case-id>_transition_01.jpg`, `<case-id>_transition_02.jpg`... (tương ứng từng stage từ Stage 0), `<case-id>_ending_01.jpg` (`_intro_01.jpg` tùy chọn).
+- **Tên file âm thanh / video (chỉ khi case được phép dùng `mau-ghi-am-video`):**
+  - Audio: `content/<case-id>/audio/<case-id>_EV011_01.mp3`.
+  - Video: `content/<case-id>/video/<case-id>_EV012_01.mp4`.

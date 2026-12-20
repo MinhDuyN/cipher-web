@@ -186,9 +186,8 @@ export interface PlayerSessionRepository {
   ): Promise<PlayerMissionSubmissionResult>;
 }
 
-const PREVIEW_SESSION_ID = 'preview-session-case-001';
-const PREVIEW_CASE_ID = 'case-001';
-const PREVIEW_CASE_VERSION_ID = 'case-001-preview-v2-2';
+const DEFAULT_PREVIEW_CASE_SLUG = 'case-mau';
+const PREVIEW_CASE_VERSION_SUFFIX = 'preview-v1';
 
 function buildInitialBoardState(sessionId: string): SessionBoardState {
   const now = new Date().toISOString();
@@ -507,7 +506,7 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
     const rawSlug =
       typeof caseSlug === 'string' && caseSlug.trim().length > 0
         ? caseSlug.trim().toLowerCase()
-        : 'case-001';
+        : DEFAULT_PREVIEW_CASE_SLUG;
     const slugCheck = validateIdentifier(rawSlug, 'caseSlug');
     if (!slugCheck.valid || !slugCheck.value) {
       throw new RepositoryError(
@@ -517,10 +516,7 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
       );
     }
     const normalizedSlug = slugCheck.value;
-    const sessionId =
-      normalizedSlug === 'case-001'
-        ? PREVIEW_SESSION_ID
-        : `preview-session-${normalizedSlug}`;
+    const sessionId = `preview-session-${normalizedSlug}`;
 
     let boardState = inMemoryBoardStates.get(sessionId);
     if (!boardState) {
@@ -535,10 +531,10 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
 
     const session: PlaySession = {
       id: sessionId,
-      caseId: PREVIEW_CASE_ID,
+      caseId: normalizedSlug,
       caseSlug: normalizedSlug,
-      caseVersionId: PREVIEW_CASE_VERSION_ID,
-      versionLabel: 'v2.2',
+      caseVersionId: `${normalizedSlug}-${PREVIEW_CASE_VERSION_SUFFIX}`,
+      versionLabel: 'v1.0',
       mode: 'guest_solo',
       guestSessionRef: 'guest-preview-memory',
       status: 'active',
@@ -609,8 +605,9 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
 
     const validReq = validation.value;
 
+    const slugFromSession = validReq.sessionId.replace(/^preview-session-/, '') || DEFAULT_PREVIEW_CASE_SLUG;
     const bundle = await mockPlayerSessionRepository.startOrLoadPreviewSession(
-      'case-001',
+      slugFromSession,
       options,
     );
     return {

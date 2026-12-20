@@ -7,7 +7,7 @@ import type { MissionSubmissionRequest, SessionBoardState } from '@/types/domain
 
 describe('R4 — playerSessionRepository.submitMissionAttempt regression', () => {
   it('accepts a valid MissionSubmissionRequest and returns preview confirmation', async () => {
-    const bundle = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundle = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     const validRequest: MissionSubmissionRequest = {
       clientRequestId: 'req-1735689600-test01',
       sessionId: bundle.session.id,
@@ -27,7 +27,7 @@ describe('R4 — playerSessionRepository.submitMissionAttempt regression', () =>
   });
 
   it('rejects invalid submission requests without creating a result or mutating in-memory session state', async () => {
-    const bundleBefore = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundleBefore = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     const snapshotBefore = JSON.stringify(bundleBefore.boardState);
 
     const invalidRequests: unknown[] = [
@@ -82,12 +82,12 @@ describe('R4 — playerSessionRepository.submitMissionAttempt regression', () =>
     }
 
     // Confirm zero side effects on in-memory session boardState
-    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     expect(JSON.stringify(bundleAfter.boardState)).toBe(snapshotBefore);
   });
 
   it('honors an aborted AbortSignal before processing and causes zero side effects', async () => {
-    const bundleBefore = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundleBefore = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     const snapshotBefore = JSON.stringify(bundleBefore.boardState);
 
     const controller = new AbortController();
@@ -116,17 +116,17 @@ describe('R4 — playerSessionRepository.submitMissionAttempt regression', () =>
     expect((thrown as RepositoryError).kind).toBe('cancelled');
     expect((thrown as RepositoryError).code).toBe('REQUEST_ABORTED');
 
-    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     expect(JSON.stringify(bundleAfter.boardState)).toBe(snapshotBefore);
   });
 });
 
 describe('Stage 1 F-02 / F-03 — board state validation, client unlock block, and slug guards', () => {
   it('blocks client attempts to unlock LOCKED evidence via updateSessionBoardState and preserves state', async () => {
-    const bundleBefore = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundleBefore = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     await playerSessionRepository.resetPreviewSessionBoard(bundleBefore.session.id);
 
-    const freshBundle = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const freshBundle = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     const lockedItem = freshBundle.evidenceItems.find((item) => item.status === 'LOCKED');
     expect(lockedItem).toBeDefined();
     if (!lockedItem) return;
@@ -157,7 +157,7 @@ describe('Stage 1 F-02 / F-03 — board state validation, client unlock block, a
     expect((thrown as RepositoryError).kind).toBe('business');
     expect((thrown as RepositoryError).code).toBe('FORBIDDEN_EVIDENCE_UNLOCK');
 
-    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     expect(JSON.stringify(bundleAfter.boardState)).toBe(snapshotBefore);
     const reloadedLocked = bundleAfter.evidenceItems.find((i) => i.id === lockedItem.id);
     expect(reloadedLocked?.status).toBe('LOCKED');
@@ -166,7 +166,7 @@ describe('Stage 1 F-02 / F-03 — board state validation, client unlock block, a
   });
 
   it('rejects invalid sessionId, NaN board coordinates, and invalid connections without mutating state', async () => {
-    const bundle = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundle = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     const snapshotBefore = JSON.stringify(bundle.boardState);
 
     await expect(
@@ -207,12 +207,12 @@ describe('Stage 1 F-02 / F-03 — board state validation, client unlock block, a
       playerSessionRepository.updateSessionBoardState(bundle.session.id, selfLinkState),
     ).rejects.toMatchObject({ kind: 'business', code: 'INVALID_BOARD_STATE' });
 
-    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundleAfter = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     expect(JSON.stringify(bundleAfter.boardState)).toBe(snapshotBefore);
   });
 
   it('accepts valid board moves and connection updates, and safely handles malformed slugs & deprecated repository', async () => {
-    const bundle = await playerSessionRepository.startOrLoadPreviewSession('case-001');
+    const bundle = await playerSessionRepository.startOrLoadPreviewSession('case-mau');
     const movedState: SessionBoardState = {
       ...bundle.boardState,
       evidenceStates: {

@@ -1,0 +1,14 @@
+{
+  "id": "EV014",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Điện thoại cá nhân · Lâm Quốc Thịnh",
+    "sec": "SIM di động · 0900 000 001 · Nhật ký tổng đài viễn thông GMT+7",
+    "call": [
+      ["23:28", "out", "0900 000 002 · Phạm Thu Hằng", "Không nghe máy"]
+    ],
+    "sms": [
+      ["19:15", "13/12/2026 · DAILÝ BẢO HIỂM", "Kính nhắc ông Lâm Quốc Thịnh lịch hẹn lúc 09:00 sáng 14/12/2026 để ký phụ lục điều chỉnh hợp đồng."]
+    ]
+  }
+}

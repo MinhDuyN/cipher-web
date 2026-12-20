@@ -1,0 +1,38 @@
+{
+  "id": "EV012",
+  "mau": "mau-don-thuoc-benh-an",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "PHIẾU KHÁM SỨC KHỎE ĐỊNH KỲ NHÂN VIÊN TRỰC ĐÊM",
+          "sub": "Phòng Y tế Cơ quan · Mã phiếu YT-2211"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Họ và tên",
+              "Đào Minh Tùng (38 tuổi)"
+            ],
+            [
+              "Tình trạng tim mạch & huyết áp",
+              "Bình thường (120/78 mmHg), không có tiền sử choáng ngất tự phát"
+            ],
+            [
+              "Kết luận y tế",
+              "Đủ sức khỏe trực ca đêm độc lập tại phòng máy P02"
+            ]
+          ]
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Bác sĩ phụ trách: Bác sĩ Nguyễn Hữu Hòa"
+          ]
+        }
+      ]
+    ]
+  }
+}

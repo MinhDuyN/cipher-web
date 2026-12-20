@@ -1,0 +1,31 @@
+{
+  "id": "EV011",
+  "mau": "mau-ghi-am-video",
+  "data": {
+    "m": {
+      "kind": "audio",
+      "src": "audio/case-mau_EV011_01.mp3",
+      "title": "Bản ghi âm hộp thoại bộ đàm nội bộ kênh P02",
+      "device": "Bộ ghi âm tổng đài trực kênh 02",
+      "dur": "00:18",
+      "lines": [
+        [
+          "00:03",
+          "Đào Minh Tùng",
+          "Khải, anh mang hộp cảm biến S-14 đi đâu lúc tối muộn thế này?"
+        ],
+        [
+          "00:09",
+          "Phạm Quốc Khải",
+          "Anh đưa biên bản kiểm kê đây cho em, đừng báo lên trạm!"
+        ],
+        [
+          "00:15",
+          "",
+          "[Tiếng va chạm kim loại cạnh giá đỡ R-02 rồi tín hiệu ngắt]",
+          "n"
+        ]
+      ]
+    }
+  }
+}

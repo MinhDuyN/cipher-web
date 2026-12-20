@@ -340,9 +340,9 @@
       <div class="eyebrow">CIPHER CASE PIPELINE · v2</div>
       <h1>Quy trình chuẩn &amp; Bộ Prompt tạo Case mới</h1>
       <p class="subtitle">
-        Lưu tại <strong>G:\cipher-web\docs\huong-dan-tao-case.html</strong>. Nguyên tắc v2: <strong>đáp án được chốt
-          ngay từ đầu</strong>, mỗi prompt chỉ làm <strong>một việc nhỏ</strong>, AI yếu chỉ cần <strong>chép và kiểm
-          tra</strong>, không phải sáng tác.
+        Lưu tại <strong>docs/huong-dan-tao-case.html</strong>. Nguyên tắc v2: <strong>đáp án được chốt
+          ngay từ đầu</strong>, mỗi prompt chỉ làm <strong>một việc nhỏ</strong>, AI tích hợp chỉ cần <strong>chép và kiểm
+          tra</strong>, không phải sáng tác. Bộ mẫu chuẩn tham chiếu đặt tại <code>content/case-mau/</code>.
       </p>
     </header>
 
@@ -384,6 +384,11 @@
         <span class="node-badge done">BẠN THỰC HIỆN</span>
         <h3>5. Chơi thử &amp; Push</h3>
         <p>Chơi đến ending, sửa spec trước rồi mới đồng bộ.</p>
+      </a>
+      <a class="flow-node" href="#step-6">
+        <span class="node-badge agent">AGENT · TIỆN ÍCH</span>
+        <h3>6. Xoá case</h3>
+        <p>Gỡ sạch case theo <code>{case-id}</code> an toàn.</p>
       </a>
     </div>
 
@@ -439,24 +444,24 @@ Lưu ý:
         <div class="sub-title"><span>0B — Khuôn JSON thật (MỚI, bắt buộc)</span><button class="copy-btn"
             onclick="copyText('p0b', this)">Copy Prompt 0B</button></div>
         <p class="tip"><strong>Vì sao cần:</strong> Gemini không đọc được code của bạn nên sẽ tự đoán tên field. File
-          này cho Gemini (và Copilot) khuôn JSON <em>đúng 100%</em> lấy từ <code>case-002-test</code>, nhờ đó dữ liệu
+          này cho Gemini (và Copilot) khuôn JSON <em>đúng 100%</em> trích từ bộ mẫu chuẩn <code>content/case-mau/</code>, nhờ đó dữ liệu
           Gemini viết ra có thể chép thẳng vào web.</p>
-        <pre id="p0b">Tạo file `docs/SCHEMA_EXAMPLES.md` làm khuôn mẫu cho chatbot khác viết dữ liệu case Cipher mà KHÔNG cần đọc code.
+        <pre id="p0b">Tạo (hoặc cập nhật) file `docs/SCHEMA_EXAMPLES.md` làm khuôn mẫu cho chatbot khác viết dữ liệu case Cipher mà KHÔNG cần đọc code.
 
-Đọc: `server/cases/case-002-test.json`, mọi file trong `content/case-002-test/docs/`, `docs/CASE_AUTHORING_GUIDE.md`, `docs/TEMPLATE_CATALOG.md`, `validate.mjs`, `src/features/room-preview/EvidenceTemplateDocument.tsx`.
+Đọc: `content/case-mau/case.json`, mọi file trong `content/case-mau/docs/`, `docs/CASE_AUTHORING_GUIDE.md`, `docs/TEMPLATE_CATALOG.md`, `validate.mjs`, `src/features/room-preview/EvidenceTemplateDocument.tsx`.
 
 File gồm 4 mục:
 
-MỤC A — Khuôn case JSON (trích NGUYÊN VĂN từ `case-002-test.json`, rút gọn chữ nhưng giữ đủ field thật):
+MỤC A — Khuôn case JSON (trích NGUYÊN VĂN từ `content/case-mau/case.json`, rút gọn các mục lặp lại nhưng giữ đủ 100% tên field thật):
 - các field cấp cao nhất (id, code, title, place, public, startScore, penalty, intro...) và giá trị thực tế đang dùng;
 - 1 person thường, 1 person victim, 1 person điều tra viên `suspect: false`;
-- 1 folder `characters` (`"id": "characters", "code": "NV", "title": "Hồ sơ nhân vật"`), 1 folder tài liệu không khóa, 1 folder có `password` (kèm ghi chú bối cảnh khóa);
-- 1 evidence hồ sơ nhân vật `type: "character"` (`char-nv01`, `code: "NV01"`, `folder: "characters"`, không dùng `template`/`data.source`) và 1 evidence tài liệu đầy đủ field (`template`, `type`, `data.source`, `assets`);
+- 1 folder `characters` (`"id": "characters", "code": "NV", "title": "Hồ sơ nhân vật"`), 1 folder tài liệu không khóa, 1 folder có `password` (kèm `description` và `passwordHint`);
+- 1 evidence ảnh nhân vật `type: "character"` (`char-nv01`, `code: "NV01"`, `folder: "characters"`, chỉ ghi gọn Họ tên + Tuổi, không dùng `template`/`data.source`) và 1 evidence tài liệu đầy đủ field (`template`, `type`, `data.source`, `assets`);
 - 1 stage đầy đủ gồm ĐỦ CẢ 3 loại task: `choice`, `confront`, nộp kết luận (`submitEvidence`, `suspectAnswer`). Ghi rõ field nào đánh dấu ĐÁP ÁN ĐÚNG, `hints` nằm ở đâu, `statements` có cấu trúc gì, evidence được tham chiếu bằng `id` hay `code`;
 - 1 mục `ending`.
-Chú thích ngoài khối code (JSON không được chứa comment): field nào bắt buộc, field nào là tham chiếu tới ID nào, stage tính từ 0.
+Chú thích ngoài khối code (JSON không được chứa comment): field nào bắt buộc, field nào là tham chiếu tới ID nào, stage tính từ 0, và giải thích rõ `content/case-mau/` là bộ fixture tham khảo (không đặt trong `server/cases/`).
 
-MỤC B — Với MỖI template trong TEMPLATE_CATALOG.md (cả renderer riêng lẫn generic): 1 file JSON mẫu tối thiểu NHƯNG chạy được (renderer riêng: ưu tiên lấy từ `content/case-002-test/docs/`, thiếu thì dựng từ renderer; generic: dựng theo schema generic `data.pages` và ghi chú mẫu này hiển thị thô). Ghi rõ: dữ liệu nằm ở root hay trong wrapper `data`, giá trị `type` khi khai trong case JSON, có cần ảnh/audio/video không và tên file media theo quy ước nào.
+MỤC B — Với MỖI template trong TEMPLATE_CATALOG.md (cả renderer riêng lẫn generic): 1 file JSON mẫu tối thiểu NHƯNG chạy được (renderer riêng: ưu tiên trích từ `content/case-mau/docs/`, thiếu thì dựng khớp renderer; generic: dựng theo schema generic `data.pages` và ghi chú mẫu này dùng generic renderer). Ghi rõ: dữ liệu nằm ở root hay trong wrapper `data`, giá trị `type` khi khai trong case JSON, phân biệt rõ `mau-cuoc-goi-sms` (SMS/cuộc gọi thường) với `mau-tin-nhan-chat` (Zalo/chat kèm `me` chủ máy chụp màn hình), có cần ảnh/audio/video không và tên file media theo quy ước nào.
 
 MỤC C — Bảng "lỗi hay gặp" (sai tên field, quên wrapper, sai kiểu mảng, stage đánh từ 1, ID không tồn tại, tên file ảnh sai...).
 
@@ -505,7 +510,9 @@ THIẾT LẬP (tôi đã chọn):
 QUY TẮC CỨNG:
 R1. THIẾT KẾ NGƯỢC: quyết định hung thủ, động cơ, thủ đoạn, sai sót hung thủ để lại và ĐÁP ÁN của mọi nhiệm vụ TRƯỚC, rồi mới nghĩ ra tài liệu để chứng minh chúng.
 R2. Được dùng MỌI template trong TEMPLATE_CATALOG.md. Tự chọn loại và số lượng tài liệu cho hợp lý với vụ án và quy mô đã chọn. Mẫu "Renderer riêng" viết theo khuôn SCHEMA_EXAMPLES.md mục B; mẫu "Generic" viết theo schema generic `data.pages` ghi trong catalog/SCHEMA_EXAMPLES.md. mau-ghi-am-video chỉ dùng khi được phép. Phân biệt rạch ròi 2 mẫu tin nhắn: tin nhắn SMS thường / OTP / nhật ký cuộc gọi di động dùng `mau-cuoc-goi-sms`; còn tin nhắn qua Zalo / Messenger / ứng dụng chat BẮT BUỘC dùng `mau-tin-nhan-chat` (`type: "chat"`) và EV đó phải ghi rõ là ảnh chụp màn hình / trích xuất từ điện thoại của nhân vật nào.
-R3. Mỗi nhiệm vụ phải có ĐÚNG MỘT đáp án mà người chơi suy ra được chỉ từ tài liệu trong game, không cần kiến thức ngoài, không phải đoán mò. Đáp án nào cũng phải chỉ ra được chuỗi EV chứng minh.
+R3. Mỗi nhiệm vụ phải có ĐÚNG MỘT đáp án mà người chơi suy ra được chỉ từ tài liệu trong game, không cần kiến thức ngoài, không phải đoán mò. Đáp án nào cũng phải chỉ ra được chuỗi EV chứng minh. **Quy tắc chống lộ đáp án & gợi ý phân tầng:**
+  - Với mọi task `choice`: tất cả `options[]` phải có **độ dài tương đương (±20%), cùng giọng văn trung tính, CẤM nhồi lý do/giải thích chứng minh vào riêng đáp án đúng**; ít nhất 2 phương án sai phải bám sát bí mật/red herring có thật của nghi phạm khác để người chơi phải suy luận đa tầng mới loại được. Câu hỏi KHÔNG tự chỉ thẳng loại chứng cứ hay chi tiết chốt.
+  - Số lượng `hints[]` (áp dụng cho cả `choice`, `confront` từng `statement` và nộp kết luận): độ khó **Dễ** → 1 gợi ý; độ khó **Trung bình** hoặc **Khó** → **BẮT BUỘC đúng 2 gợi ý phân tầng** (`hints[0]`: hướng suy luận/mâu thuẫn cần kiểm chứng, tuyệt đối không nêu tên EV chốt; `hints[1]`: thu hẹp cặp tài liệu hoặc khung giờ cần đối chiếu, vẫn để người chơi tự suy ra đáp án).
 R4. Mỗi nghi phạm nhiễu phải có bí mật riêng (lý do nói dối) VÀ có ít nhất 1 EV cụ thể giúp loại họ. Không để ai vô tội mà không có cách minh oan.
 R5. Được dùng giống thật: tên tỉnh/thành, quận/huyện, tên đường, ứng dụng quen thuộc (Zalo, Messenger, app ngân hàng, ví điện tử, camera an ninh). PHẢI hư cấu hoàn toàn: tên công ty, cơ sở kinh doanh, quán, chung cư, bệnh viện, họ tên đầy đủ, biển số xe, mã số thuế, email.
 R6. Số điện thoại: viết ĐỦ chữ số theo dạng 0900 000 0NN (NN là số thứ tự nhân vật, ví dụ NV03 → 0900 000 003). Tuyệt đối không dùng chữ x. Lưu ý giao diện thẻ ảnh nhân vật trên bàn chơi chỉ hiển thị Họ tên + Tuổi, nên toàn bộ lý lịch cần dùng để điều tra của nhân vật (nghề nghiệp/chức vụ, vị trí phòng/khoang, mối quan hệ với nạn nhân và SĐT 0900 000 0NN) BẮT BUỘC phải được ghi nhận đầy đủ trong các biên bản lời khai / báo cáo xác minh nhân thân ở Stage 0.
@@ -561,7 +568,7 @@ Với mỗi EV, xuất đúng định dạng này:
 Phục vụ: (1 dòng: dùng cho mắt xích nào ở A6, hoặc "nền")
 
 QUY TẮC:
-B1. JSON phải đúng khuôn của template đó trong SCHEMA_EXAMPLES.md mục B: đúng wrapper (root hay "data"), đúng tên field, đúng kiểu mảng. KHÔNG tự đặt tên field mới. JSON hợp lệ: không comment, không dấu phẩy thừa. Riêng tin nhắn: SMS di động thường / OTP / cuộc gọi dùng `mau-cuoc-goi-sms`; tin nhắn Zalo / Messenger dùng `mau-tin-nhan-chat` (nếu nhiều luồng hội thoại thì đặt mảng `parts[]` ở cấp root, mỗi phần tử có `label` ghi rõ máy nhân vật nào, `mau: "mau-tin-nhan-chat"`, `data: { chat: { title, sub, me, clock, battery, blocks } }`), trong đó BẮT BUỘC khai `me` là họ tên nhân vật chủ máy chụp màn hình/trích xuất, `sub` ghi rõ chụp màn hình từ điện thoại của ai, `from: "me"` là tin chủ máy gửi, `from: "them"` là tin đối phương (nhóm chat thì tin `"them"` thêm `sender` ghi họ tên người gửi). Riêng `mau-nhat-ky-he-thong`: cột trạng thái thứ 5 dùng `ok`, `wn` (cảnh báo) hoặc nhãn tiếng Việt ngắn gọn (không dùng `warn`/`err`).
+B1. JSON phải đúng khuôn của template đó trong SCHEMA_EXAMPLES.md mục B: đúng wrapper (root hay "data"), đúng tên field, đúng kiểu mảng. KHÔNG tự đặt tên field mới. JSON hợp lệ: không comment, không dấu phẩy thừa. Riêng tin nhắn: SMS di động thường / OTP / cuộc gọi dùng `mau-cuoc-goi-sms`; tin nhắn Zalo / Messenger dùng `mau-tin-nhan-chat` (nếu nhiều luồng hội thoại thì đặt mảng `parts[]` ở cấp root, mỗi phần tử có `label` ghi rõ máy nhân vật nào, `mau: "mau-tin-nhan-chat"`, `data: { chat: { title, sub, me, clock, battery, blocks } }`), trong đó BẮT BUỘC khai `me` là họ tên nhân vật chủ máy chụp màn hình/trích xuất, `sub` ghi rõ chụp màn hình từ điện thoại của ai, `from: "me"` là tin chủ máy gửi, `from: "them"` là tin đối phương (nhóm chat thì tin `"them"` thêm `sender` ghi họ tên người gửi). Riêng `mau-nhat-ky-he-thong`: cột trạng thái thứ 5 dùng `ok`, `wn` (cảnh báo) hoặc nhãn tiếng Việt ngắn gọn (không dùng `warn`/`err`). TUYỆT ĐỐI KHÔNG bọc thêm object phụ trong `data` với các mẫu: `mau-anh-hien-truong` (dùng thẳng `data: { title, src, time, tags }`, KHÔNG bọc `data.p`), `mau-camera-giam-sat` (dùng thẳng `data: { app, blocks }`, KHÔNG bọc `data.cam`), `mau-sao-ke-ngan-hang` (dùng thẳng `data: { bank, ... }`, KHÔNG bọc `data.st`), `mau-email` (dùng thẳng `data: { app, mails }`, KHÔNG bọc `data.m`).
 B2. Mọi giờ, số tiền, tên, mã chứng từ phải khớp A3, A4, A5, A6; các biên bản lời khai / báo cáo xác minh ở Stage 0 phải ghi đủ tuổi/năm sinh, nghề nghiệp, vị trí có mặt, mối quan hệ và SĐT 0900 000 0NN của các nhân vật ở A3 (vì ảnh chân dung trên bàn chỉ hiện Tên + Tuổi). Không thêm manh mối mới ngoài A5/A6; nếu thấy cần thì DỪNG và báo, đừng tự thêm.
 B3. Văn phong tiếng Việt tự nhiên, mỗi nhân vật nói/viết khác nhau (tuổi, nghề, thói quen). Nội dung phải trông như dữ liệu đời thật, KHÔNG có câu nhận xét kiểu "đây là manh mối" và KHÔNG gọi ai là hung thủ.
 B4. Manh mối chính nằm ở chi tiết nhỏ (một con số, một mốc giờ, một chữ bị sửa), không in đậm, không nhắc lại ở chỗ khác trong cùng EV.
@@ -590,7 +597,7 @@ Kết thúc bằng: HẾT LÔ, chờ lệnh.</pre>
 Với mỗi stage (đếm từ 0): tiêu đề stage và danh sách task. Với mỗi task: ID task, loại (choice / confront / nộp kết luận), câu hỏi, các option (nếu choice) kèm ID option. KHÔNG ghi đáp án ở mục này.
 
 ## C2. JSON case hoàn chỉnh [SECRET]
-Một khối code json DUY NHẤT là nội dung file `server/cases/{case-id}.json`, đúng khuôn SCHEMA_EXAMPLES.md mục A, gồm: các field cấp cao (copy startScore, penalty... từ ví dụ), khối `public` ĐẦY ĐỦ như ví dụ (code, title, subtitle, version, status, difficulty, locationLabel, eraLabel, teaser, coverCaption, tags, estimatedDuration, publicBriefing, investigationScope, publicCharacters, playModesNotice, canonNotice; chỉ chứa thông tin KHÔNG spoil), intro, people[], folders[] (luôn có folder `{"id":"characters","code":"NV","title":"Hồ sơ nhân vật"}` cùng các folder hồ sơ và folder khóa kèm `password`, `title` tên vật thể ngắn gọn không lộ liễu, `description` bối cảnh cốt truyện và `passwordHint` gợi ý tinh tế nếu có), evidence[] (gồm đầy đủ các mục ảnh nhân vật `char-nv01`..`char-nvNN` có `type: "character"`, `code: "NVxx"`, `folder: "characters"`, `stage` khớp `people[].stage`, chỉ ghi gọn `title` là Họ tên — thêm `· Nạn nhân` nếu là nạn nhân — và `summary`/`contentMarkdown` chỉ ghi số tuổi như `"45 tuổi"`, `assets: []` để phòng chơi tự nạp chân dung Polaroid; toàn bộ chức vụ/SĐT/tiểu sử đã đưa sang EV lời khai Stage 0 + toàn bộ mục tài liệu `ev001`.. chỉ chứa metadata + `data.source` trỏ `content/{case-id}/docs/EVxxx.json`, `assets: []`), stages[] (đầy đủ tasks, đáp án đúng, hints, statements), ending[].
+Một khối code json DUY NHẤT là nội dung file `server/cases/{case-id}.json`, đúng khuôn SCHEMA_EXAMPLES.md mục A, gồm: các field cấp cao (copy đúng `code`, `place`, `startScore`, `penalty: { wrong, wrongEvidence, hint }` từ ví dụ), khối `public` ĐẦY ĐỦ như ví dụ (code, title, subtitle, version, status [CHỈ dùng "available" | "preview" | "coming_soon", KHÔNG dùng "published"], difficulty [dùng "intro" | "standard" | "advanced" nếu cần], locationLabel, eraLabel, teaser, coverCaption, tags, estimatedDuration, publicBriefing [BẮT BUỘC là mảng string[]], investigationScope [mảng string[]], publicCharacters [mảng object đúng khuôn {id, code, displayName, publicRole, publicNote, assetNote, isCanonPendingSync} — KHÔNG dùng {name, age, role}], playModesNotice, canonNotice; chỉ chứa thông tin KHÔNG spoil), `intro` [BẮT BUỘC là mảng object `{ speaker, text }[]`, KHÔNG dùng chuỗi string], people[], folders[] (luôn có folder `{"id":"characters","code":"NV","title":"Hồ sơ nhân vật"}` cùng các folder hồ sơ và folder khóa kèm `password`, `title` tên vật thể ngắn gọn không lộ liễu, `description` bối cảnh cốt truyện và `passwordHint` gợi ý tinh tế nếu có), evidence[] (gồm đầy đủ các mục ảnh nhân vật `char-nv01`..`char-nvNN` có `type: "character"`, `code: "NVxx"`, `folder: "characters"`, `stage` khớp `people[].stage`, chỉ ghi gọn `title` là Họ tên — thêm `· Nạn nhân` nếu là nạn nhân — và `summary`/`contentMarkdown` chỉ ghi số tuổi như `"45 tuổi"`, `assets: []` để phòng chơi tự nạp chân dung Polaroid; toàn bộ chức vụ/SĐT/tiểu sử đã đưa sang EV lời khai Stage 0 + toàn bộ mục tài liệu `ev001`.. chỉ chứa metadata + `data.source` trỏ `content/{case-id}/docs/EVxxx.json`, `assets: []`), stages[] (đầy đủ tasks, đáp án đúng, `options[]` cân bằng độ dài không lộ đáp án kèm phương án nhiễu thật, `hints[]` phân tầng — bắt buộc **2 hints** cho mỗi task và mỗi `statement` nếu case ở độ khó Trung bình hoặc Khó, statements), ending[].
 - Mọi ID tham chiếu phải tồn tại. Stage đếm từ 0. Nộp kết luận tối đa 2 evidence.
 - Không đặt hidden: true.
 - Chữ hiển thị trong C2 (`documentTypeLabel`, `summary`, `contentMarkdown` của `char-nvXX`, nhãn option, `explain`, `ending`...) dùng HỌ TÊN, không dùng mã NVxx. Ví dụ `documentTypeLabel`: "Sao kê ngân hàng · Lê Ngọc Hân". Mã NVxx chỉ nằm ở `id`, `code` và các field tham chiếu.
@@ -627,10 +634,31 @@ Tick ✅/❌: (1) mọi ID ở tasks tồn tại trong people/folders/evidence/o
 Kết thúc bằng: HẾT PHẦN C.</pre>
 
         <div class="note" style="margin-top:14px">
-          <strong>Ghép <code>spec.md</code>:</strong> tạo file <code>content/{case-id}/spec.md</code>, dán lần lượt:
+          <strong>Ghép <code>spec.md</code> (làm tay):</strong> tạo file <code>content/{case-id}/spec.md</code>, dán lần lượt:
           phần A (A1→A8), phần B (mọi lô, đúng thứ tự EV), phần C (C1→C7). Giữ nguyên các nhãn <code>[PUBLIC]</code> /
           <code>[SECRET]</code> ở tiêu đề mục. Bước 2B sẽ dùng chúng để cắt phần đáp án ra.
         </div>
+
+        <div class="sub-title"><span>Prompt 1D — Agent ghép &amp; xuất spec.md (chỉ dùng khi Agent tự làm 1A, 1B, 1C)</span><button class="copy-btn"
+            onclick="copyText('p1d', this)">Copy Prompt 1D</button></div>
+        <p class="tip"><strong>Lưu ý:</strong> gửi trong CÙNG phiên Agent đã làm xong A, B, C (Agent phải còn thấy nội dung
+          các phần đó). Nếu Agent đã tự ghi file lẻ thì ghi rõ đường dẫn ở dòng NGUỒN. Nếu bạn tự dán tay từ Gemini thì
+          bỏ qua prompt này.</p>
+        <pre id="p1d">NHIỆM VỤ: ghép và lưu file `content/{case-id}/spec.md` từ phần A, B, C đã viết ở các lượt trước trong phiên này.
+NGUỒN: [Nội dung đã xuất trong phiên này | hoặc liệt kê đường dẫn file lẻ nếu đã ghi ra đĩa]
+LÀM:
+1. Tạo file `content/{case-id}/spec.md` theo đúng thứ tự: phần A (A1 đến A8), phần B (MỌI lô, đúng thứ tự EV001, EV002... theo A5), phần C (C1 đến C7).
+2. Chép NGUYÊN VĂN từng mục, giữ nguyên tiêu đề, nhãn [PUBLIC] / [SECRET], và từng khối ```json của mục "### EVxxx" và C2. Bỏ các dòng "HẾT PHẦN A", "HẾT LÔ", "HẾT PHẦN C" và các bảng "Đối soát lô". Không thêm lời dẫn, không tóm tắt, không viết lại.
+3. Kiểm tra sau khi ghi:
+   a) Có đủ 8 mục A1..A8, đủ C1..C7 (C5b, C5c nằm trong C5), và đủ mục "### EVxxx" cho MỌI EV liệt kê ở A5 (liệt kê EV thiếu nếu có).
+   b) Mỗi khối json ở B và C2 parse được bằng node (trích từng khối ra rồi JSON.parse, chạy inline hoặc ở /tmp, không để lại file).
+   c) Mọi tiêu đề mục A2, A4, A5, A6, A7, C2, C3, C6, C7 còn nhãn [SECRET]; A1, C1 còn [PUBLIC].
+4. Báo cáo bảng ngắn: Mục | Có/Thiếu | Ghi chú; số EV tìm thấy / số EV ở A5; số khối json parse OK / tổng; đường dẫn file đã lưu và số dòng.
+QUY TẮC BẮT BUỘC:
+- Bạn chỉ GHÉP và KIỂM TRA, không sáng tác, không sửa chữ/số/giờ/tên/ID. Lỗi cú pháp JSON hoặc mục thiếu thì DỪNG phần đó và ghi vào "Cần người quyết định", không tự vá.
+- Chỉ được tạo/ghi đúng 1 file `content/{case-id}/spec.md`. Không đụng vào case khác, `content/case-mau/`, `content/mau/`, `src/`, `server/`.
+- Nếu `content/{case-id}/spec.md` đã tồn tại thì DỪNG và hỏi trước khi ghi đè.
+- Báo cáo cuối không quá 15 dòng, dạng bảng.</pre>
       </div>
     </section>
 
@@ -651,7 +679,7 @@ Kết thúc bằng: HẾT PHẦN C.</pre>
 Rà soát nghiêm khắc, KHÔNG khen xã giao, theo đúng 8 mục:
 1. Timeline hợp nhất: gom mọi mốc giờ từ tất cả EV theo thứ tự tăng dần, chỉ ra xung đột, hở thời gian, nhân vật bị "phân thân", và so với A4.
 2. Logic thực tế Việt Nam: động cơ, thủ đoạn, khả năng tiếp cận, chuyển khoản, camera, di chuyển, pháp y có hợp lý không.
-3. Tính duy nhất của đáp án: với từng task trong C1/C2, có đáp án khác cũng đúng được không? Chuỗi chứng minh ở A6 có thật sự đủ bằng EV, hay đang dựa vào kiến thức ngoài?
+3. Tính duy nhất, độ khó & gợi ý: với từng task trong C1/C2, có đáp án khác cũng đúng được không? Chuỗi chứng minh ở A6 có thật sự đủ bằng EV, hay đang dựa vào kiến thức ngoài? **Soi chống lộ đáp án:** có option đúng nào dài hơn hẳn hoặc tự nhồi sẵn lời giải thích so với các option sai không? Có ít nhất 2 phương án nhiễu bám vào red herring thật không? Câu hỏi có lỡ chỉ thẳng loại chứng cứ chốt không? Với case độ khó Trung bình/Khó, **mọi task và confront statement đã đủ 2 hints phân tầng** (hint 1 định hướng suy luận, hint 2 thu hẹp vùng đối chiếu mà không đọc thẳng đáp án) chưa?
 4. Nghi phạm nhiễu: ai bị loại quá dễ, ai thiếu chứng cứ minh oan khiến người chơi vẫn nghi oan đến cuối?
 5. Mật khẩu folder khóa (nếu có): có gắn với vật thể thật trong cốt truyện và được dẫn dắt tự nhiên qua lời khai nhân vật không (tiêu đề không quá thẳng thắn/lộ liễu, có `description` & `passwordHint` hợp lý)? Người chơi có tự suy ra được từ các EV ĐÃ MỞ SẴN mà không phải đoán mò và không bị lộ đáp án trước khi mở khóa không?
 6. Tên/SĐT & Lý lịch trên bàn chơi: còn tên cơ sở/thương hiệu giống thật không? SĐT nào còn chữ x hoặc sai dạng 0900 000 0NN? Vì thẻ ảnh nhân vật (`char-nvXX`) chỉ hiện Tên + Tuổi, mọi SĐT và chức vụ/vị trí của nhân vật ở A3 đã được ghi nhận đầy đủ trong các EV lời khai/xác minh ở Stage 0 chưa?
@@ -749,10 +777,10 @@ Kết thúc bằng: HẾT. Chờ lệnh "Tạo ảnh số N".
     <section class="step-card" id="step-4">
       <div class="step-head">
         <div>
-          <h2>Bước 4 — Tích hợp lên web <span class="tag agent">Copilot Agent · G:\cipher-web · 4A → 4D</span></h2>
+          <h2>Bước 4 — Tích hợp lên web <span class="tag agent">Copilot Agent · Thư mục gốc dự án · 4A → 4D</span></h2>
           <div class="step-meta">Trước khi chạy: <code>spec.md</code> đã chốt nằm ở
             <code>content/{case-id}/spec.md</code>, ảnh nằm ở <code>content/{case-id}/images/</code>,
-            <code>docs/SCHEMA_EXAMPLES.md</code> đã có (Bước 0B). Mỗi tiểu bước = 1 phiên chat Copilot mới.
+            <code>docs/SCHEMA_EXAMPLES.md</code> và bộ mẫu <code>content/case-mau/</code> đã có sẵn. Mỗi tiểu bước = 1 phiên chat Agent mới.
           </div>
         </div>
       </div>
@@ -766,7 +794,7 @@ Kết thúc bằng: HẾT. Chờ lệnh "Tạo ảnh số N".
             onclick="copyText('p4a', this)">Copy Prompt 4A</button></div>
         <pre id="p4a">NHIỆM VỤ: tạo file `server/cases/{case-id}.json`.
 
-ĐỌC: `docs/CASE_AUTHORING_GUIDE.md`, `docs/SCHEMA_EXAMPLES.md`, `server/cases/case-002-test.json` (chỉ xem cấu trúc), `content/{case-id}/spec.md` mục "C2. JSON case hoàn chỉnh".
+ĐỌC: `docs/CASE_AUTHORING_GUIDE.md`, `docs/SCHEMA_EXAMPLES.md`, `content/case-mau/case.json` (chỉ xem cấu trúc mẫu), `content/{case-id}/spec.md` mục "C2. JSON case hoàn chỉnh".
 
 LÀM:
 1. Chép NGUYÊN VĂN khối JSON ở mục C2 của spec.md vào `server/cases/{case-id}.json`.
@@ -778,7 +806,7 @@ QUY TẮC BẮT BUỘC:
 - Bạn chỉ CHÉP và KIỂM TRA, không sáng tác. Không đổi chữ, số, giờ, tên, ID so với spec.md.
 - Chỉ được sửa: lỗi cú pháp JSON, tên field sai so với docs/SCHEMA_EXAMPLES.md, ID/đường dẫn gõ sai chính tả. Mỗi chỗ sửa phải liệt kê trong báo cáo.
 - Gặp mâu thuẫn hoặc thiếu dữ liệu: DỪNG phần đó, ghi vào mục "Cần người quyết định", không tự đoán.
-- Không đụng vào case khác, `src/`, `server/*.mjs`, `content/mau/`.
+- Không đụng vào case khác, `content/case-mau/`, `src/`, `server/*.mjs`, `content/mau/`.
 - Báo cáo cuối không quá 15 dòng, dạng bảng.</pre>
 
         <div class="sub-title"><span>4B — Tạo file tài liệu EV (lặp theo lô 5 EV)</span><button class="copy-btn"
@@ -797,7 +825,7 @@ QUY TẮC BẮT BUỘC:
 - Bạn chỉ CHÉP và KIỂM TRA, không sáng tác. Không đổi chữ, số, giờ, tên, ID so với spec.md.
 - Chỉ được sửa: lỗi cú pháp JSON, tên field sai so với docs/SCHEMA_EXAMPLES.md, ID/đường dẫn gõ sai chính tả. Mỗi chỗ sửa phải liệt kê trong báo cáo.
 - Gặp mâu thuẫn hoặc thiếu dữ liệu: DỪNG phần đó, ghi vào mục "Cần người quyết định", không tự đoán.
-- Không đụng vào case khác, `src/`, `server/*.mjs`, `content/mau/`.
+- Không đụng vào case khác, `content/case-mau/`, `src/`, `server/*.mjs`, `content/mau/`.
 - Báo cáo cuối không quá 15 dòng, dạng bảng.</pre>
 
         <div class="sub-title"><span>4C — Xếp ảnh đúng tên</span><button class="copy-btn"
@@ -816,7 +844,7 @@ LÀM:
 QUY TẮC BẮT BUỘC:
 - Bạn chỉ KIỂM TRA và ĐỔI TÊN, không sáng tác.
 - Gặp mâu thuẫn hoặc thiếu dữ liệu: DỪNG phần đó và ghi vào mục "Cần người quyết định".
-- Không đụng vào case khác, `src/`, `server/*.mjs`, `content/mau/`.
+- Không đụng vào case khác, `content/case-mau/`, `src/`, `server/*.mjs`, `content/mau/`.
 - Báo cáo cuối không quá 15 dòng, dạng bảng.</pre>
 
         <div class="sub-title"><span>4D — Validate &amp; đối chiếu đáp án</span><button class="copy-btn"
@@ -833,7 +861,7 @@ QUY TẮC BẮT BUỘC:
 - Bạn chỉ CHÉP và KIỂM TRA, không sáng tác. Không đổi chữ, số, giờ, tên, ID so với spec.md.
 - Chỉ được sửa: lỗi cú pháp JSON, tên field sai so với docs/SCHEMA_EXAMPLES.md, ID/đường dẫn gõ sai chính tả. Mỗi chỗ sửa phải liệt kê trong báo cáo.
 - Gặp mâu thuẫn hoặc thiếu dữ liệu: DỪNG phần đó, ghi vào mục "Cần người quyết định", không tự đoán.
-- Không đụng vào case khác, `src/`, `server/*.mjs`, `content/mau/`.
+- Không đụng vào case khác, `content/case-mau/`, `src/`, `server/*.mjs`, `content/mau/`.
 - Báo cáo cuối không quá 15 dòng, dạng bảng.</pre>
       </div>
     </section>
@@ -843,7 +871,7 @@ QUY TẮC BẮT BUỘC:
       <div class="step-head">
         <div>
           <h2>Bước 5 — Chơi thử &amp; đẩy lên Git</h2>
-          <div class="step-meta">Mở 2 terminal riêng tại <code>G:\cipher-web</code>.</div>
+          <div class="step-meta">Mở 2 terminal riêng tại thư mục gốc dự án <code>cipher-web</code>.</div>
         </div>
         <button class="copy-btn" onclick="copyText('p5', this)">Copy lệnh Git</button>
       </div>
@@ -891,12 +919,46 @@ LÀM:
 2. Chạy lại `pnpm validate:cases`, `pnpm typecheck`, `node --test server/test.mjs`.
 3. Báo cáo bảng ngắn: file đã đổi | thay đổi | kết quả validate.
 
-QUY TẮC: không sáng tác, không đổi chữ/số/giờ/ID so với spec.md, không đụng vào case khác hoặc code. Gặp mâu thuẫn thì DỪNG và báo.</pre>
+QUY TẮC: không sáng tác, không đổi chữ/số/giờ/ID so với spec.md, không đụng vào case khác, `content/case-mau/`, `content/mau/` hoặc code. Gặp mâu thuẫn thì DỪNG và báo.</pre>
 
         <div class="sub-title"><span>Đẩy lên Git (chỉ file của case này)</span></div>
         <pre id="p5">git add server/cases/{case-id}.json content/{case-id}
 git commit -m "feat({case-id}): add new case"
 git push origin main</pre>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="step-card" id="step-6">
+      <div class="step-head">
+        <div>
+          <h2>Bước 6 — Xoá case theo Case ID <span class="tag agent">Copilot Agent · Tiện ích dọn dẹp</span></h2>
+          <div class="step-meta">Nhập đúng tên vụ án vào ô <strong>Case ID của lần này</strong> ở đầu trang, nút Copy sẽ tự thay <code>{case-id}</code> vào prompt.</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="sub-title"><span>Prompt 6 — Xoá an toàn một case game</span><button class="copy-btn"
+            onclick="copyText('p6', this)">Copy Prompt 6</button></div>
+        <p class="tip"><strong>Lưu ý:</strong> kiểm tra kỹ giá trị <code>{case-id}</code> sau khi dán trước khi gửi cho Agent. Prompt này tự chặn việc đụng vào <code>content/mau/</code>, <code>content/case-mau/</code> và dữ liệu hệ thống.</p>
+        <pre id="p6">NHIỆM VỤ: xoá hoàn toàn case `{case-id}` khỏi project Cipher một cách an toàn.
+
+KIỂM TRA TRƯỚC KHI XOÁ:
+1. Xác nhận `{case-id}` KHÔNG phải rỗng, KHÔNG phải placeholder `{case-id}`, và KHÔNG thuộc danh sách bảo vệ: `mau`, `case-mau`. Nếu trùng hoặc sai tên thì DỪNG NGAY và báo.
+2. Quét toàn bộ repo tìm các tham chiếu tới `{case-id}` (trong `src/`, `server/`, `docs/`, `validate.mjs`, tests). Liệt kê rõ những file sẽ xoá và những chỗ còn tham chiếu cần xử lý.
+
+LÀM:
+1. Xoá đúng 2 vị trí của case (nếu tồn tại):
+   - File case runtime: `server/cases/{case-id}.json`
+   - Thư mục tài nguyên case: `content/{case-id}/` (gồm `docs/`, `images/`, `audio/`, `video/`, `spec.md`...)
+   - Nếu tồn tại thư mục legacy `server/files/{case-id}/` thì xoá luôn.
+2. Nếu còn tham chiếu tới `{case-id}` trong test, `src/data/mockCases.ts` hoặc tài liệu đang dùng: báo rõ từng vị trí và xử lý gọn để không gãy test/build (KHÔNG xoá bài test để làm pass, thay bằng fixture `case-mau` nếu cần).
+3. Chạy kiểm tra: `pnpm validate:cases`, `pnpm typecheck`, `node --test server/test.mjs`, `pnpm test`.
+4. Báo cáo bảng ngắn: File/thư mục đã xoá | Tham chiếu đã cập nhật (nếu có) | Kết quả 4 lệnh kiểm tra | Vấn đề còn tồn tại (nếu có).
+
+QUY TẮC BẮT BUỘC:
+- TUYỆT ĐỐI KHÔNG xoá, sửa hay đổi tên: `content/mau/`, `content/case-mau/`, các case khác trong `server/cases/` và `content/`, `.env`, `server/game.db`, dữ liệu session thật.
+- Không commit/push Git.
+- Nếu phát hiện `{case-id}` là case runtime duy nhất còn lại khiến `pnpm validate:cases` hoặc test fail, DỪNG và báo lại cho tôi quyết định.</pre>
       </div>
     </section>
 

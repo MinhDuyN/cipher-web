@@ -22,7 +22,7 @@ describe('BoardEvidenceCard dossiervn-style cards', () => {
           assetId: 'nv1-1',
           category: 'character',
           deliveryType: 'public_static',
-          deliveryUrl: '/api/assets/public/case-001/nv1-1',
+          deliveryUrl: '/api/assets/public/case-mau/nv1-1',
           expiresAt: null,
           altText: 'Chân dung',
         },
@@ -50,7 +50,7 @@ describe('BoardEvidenceCard dossiervn-style cards', () => {
       }),
     );
 
-    expect(markup).toContain('src="/api/assets/public/case-001/nv1-1"');
+    expect(markup).toContain('src="/api/assets/public/case-mau/nv1-1"');
     expect(markup).toContain('aria-label="Nạn nhân"');
     expect(markup).toContain('NẠN NHÂN');
     expect(markup).toContain('Trần Thị Mai');

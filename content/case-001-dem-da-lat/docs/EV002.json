@@ -1,0 +1,29 @@
+{
+  "id": "EV002",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh hiện trường · Bậc đá trên cùng trước cửa nhà kính",
+    "src": "images/case-001-dem-da-lat_EV002_01.png",
+    "time": "14/12/2026 07:05",
+    "tags": [
+      {
+        "n": 1,
+        "x": 38,
+        "y": 62,
+        "label": "Cục chặn cửa bằng đá granite bề mặt sạch và còn ẩm, đặt ngay cạnh nền đất phủ bụi"
+      },
+      {
+        "n": 2,
+        "x": 64,
+        "y": 48,
+        "label": "Vòi tưới nước tự động bằng ống nhựa xanh ngay sát góc cửa kính"
+      },
+      {
+        "n": 3,
+        "x": 22,
+        "y": 78,
+        "label": "Mảnh chậu lan đất nung vỡ ở bậc đá phía dưới"
+      }
+    ]
+  }
+}

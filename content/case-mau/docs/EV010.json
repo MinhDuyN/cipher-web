@@ -1,0 +1,29 @@
+{
+  "id": "EV010",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "Hệ thống Thư nội bộ · Trạm Quan Trắc Sương Lam",
+      "mails": [
+        {
+          "subject": "Bản nháp biên bản bàn giao thiếu hụt thiết bị S-14",
+          "from": "tung.dm@suonglam-station.test",
+          "to": "mai.pn@suonglam-station.test",
+          "date": "22/11/2026 22:18",
+          "flag": "LƯU TRONG TỦ MÃ SỐ P02",
+          "body": [
+            "Chị Mai, tôi đã xuất bản in đối chiếu mã serial S-14 cất trong tủ mã số dưới bàn trực P02.",
+            "Lịch sử mượn dụng cụ ghi nhận Phạm Quốc Khải là người cuối cùng ký nhận cờ-lê mở giá đỡ R-02 và chìa kho phụ lúc 16:30 chiều 21/11."
+          ],
+          "quote": "Đề nghị thu hồi thẻ kỹ thuật K-03 ngay trong sáng thứ Hai 23/11/2026.",
+          "att": [
+            [
+              "Bien_ban_doi_chieu_S14.pdf",
+              "128 KB"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

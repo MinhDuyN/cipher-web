@@ -1,0 +1,40 @@
+{
+  "id": "EV017",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "TRUNG TÂM PHÁP Y LÂM ĐỒNG",
+            "PHÒNG GIÁM ĐỊNH PHÁP Y",
+            "Số: 91/KL-GĐPY"
+          ],
+          "date": "Đà Lạt, ngày 14/12/2026"
+        },
+        {
+          "t": "title",
+          "text": "KẾT LUẬN GIÁM ĐỊNH PHÁP Y",
+          "sub": "Bổ sung sau giải phẫu tử thi ông Lâm Quốc Thịnh"
+        },
+        {
+          "t": "table",
+          "rows": [
+            ["Khung giờ tử vong xác định", "Từ 23:30 ngày 13/12/2026 đến 00:10 ngày 14/12/2026."],
+            ["Nguyên nhân tử vong chính", "Chấn thương sọ não nặng tại vùng đỉnh đầu do vật cứng, nặng, cạnh vuông gây ra (phù hợp với cục chặn cửa bằng đá granite)."],
+            ["Thương tích vùng chẩm", "Hình thành sau khi nạn nhân đã ngã lăn xuống bậc đá do cú đánh đầu tiên."],
+            ["Kết luận", "Loại trừ nguyên nhân trượt chân ngã tự nhiên."]
+          ]
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Giám định viên: Bác sĩ Trần Quốc Dũng",
+            "Dấu tròn Trung tâm Pháp y Lâm Đồng"
+          ]
+        }
+      ]
+    ]
+  }
+}

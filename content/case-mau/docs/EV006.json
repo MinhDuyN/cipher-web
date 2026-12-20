@@ -1,0 +1,71 @@
+{
+  "id": "EV006",
+  "mau": "mau-tin-nhan-chat",
+  "parts": [
+    {
+      "label": "Phần 1 · Ảnh chụp màn hình Zalo từ điện thoại Đào Minh Tùng",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Zalo · Phạm Quốc Khải",
+          "sub": "Ảnh chụp màn hình Zalo thu từ điện thoại Đào Minh Tùng (0900 000 001)",
+          "me": "Đào Minh Tùng",
+          "clock": "22:35",
+          "battery": "76%",
+          "blocks": [
+            {
+              "t": "day",
+              "text": "Chủ Nhật, 22/11/2026"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Phiếu kiểm kê cuối ca đang thiếu cụm cảm biến S-14. Sáng mai tôi buộc phải gửi báo cáo cho chị Mai.",
+              "time": "21:58",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Đừng gửi vội anh Tùng ơi, để em chạy qua cửa dịch vụ D02 nói chuyện trực tiếp 5 phút.",
+              "time": "22:31"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần 2 · Ảnh chụp màn hình Zalo từ điện thoại Phan Ngọc Mai",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Nhóm Zalo · Tổ Vận Hành Trạm Sương Lam",
+          "sub": "Ảnh chụp màn hình Zalo thu từ điện thoại Phan Ngọc Mai (0900 000 002) · 05 thành viên",
+          "me": "Phan Ngọc Mai",
+          "clock": "07:40",
+          "battery": "82%",
+          "blocks": [
+            {
+              "t": "day",
+              "text": "Chủ Nhật, 22/11/2026"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "sender": "Lê Thu Hạnh",
+              "text": "Em để quên túi tài liệu ở sảnh ngoài nên 22:12 có ghé quẹt thẻ cửa D02 mà hệ thống khóa giờ rồi nên em về luôn ạ.",
+              "time": "22:15"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Chị vừa chạy tạt qua cổng trạm lúc 22:20 lấy tập hóa đơn ở chốt bảo vệ ngoài cổng rồi về, anh Tùng nhớ khóa kỹ phòng P02 nhé.",
+              "time": "22:22",
+              "st": "Đã xem"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

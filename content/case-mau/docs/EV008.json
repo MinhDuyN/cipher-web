@@ -1,0 +1,49 @@
+{
+  "id": "EV008",
+  "mau": "mau-sao-ke-ngan-hang",
+  "data": {
+    "st": {
+      "bank": "Ngân hàng TMCP Lam Hà (Hư cấu)",
+      "bankSub": "Chi nhánh An Lưu · Bản sao kê xác minh điện tử",
+      "no": "SK-2026-1123",
+      "title": "SAO KÊ TÀI KHOẢN THANH TOÁN",
+      "sub": "Kỳ trích xuất: 20/11/2026 – 23/11/2026",
+      "open": 12500000,
+      "info": [
+        [
+          "Chủ tài khoản",
+          "Phạm Quốc Khải"
+        ],
+        [
+          "Số tài khoản",
+          "1900882341"
+        ],
+        [
+          "Số dư đầu kỳ",
+          null
+        ],
+        [
+          "Loại tiền",
+          "VND"
+        ]
+      ],
+      "rows": [
+        [
+          "21/11 15:20",
+          "Tạm ứng tiền đặt cọc linh kiện đo đạc cũ từ Cửa hàng Thiết bị Minh Tâm",
+          18000000
+        ],
+        [
+          "22/11 19:40",
+          "Thanh toán phí vận chuyển gửi hàng đêm tuyến An Lưu",
+          -350000
+        ]
+      ],
+      "stamp": [
+        "ĐÃ ĐỐI CHIẾU",
+        "SAO KÊ ĐIỆN TỬ"
+      ],
+      "note": "Chứng từ trích xuất theo yêu cầu phối hợp xác minh dòng tiền."
+    }
+  }
+}

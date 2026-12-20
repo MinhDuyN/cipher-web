@@ -25,8 +25,8 @@ export const CONNECTION_LABEL_PRESETS: string[] = [
 ];
 
 export const PREVIEW_CASE_HEADER = {
-  caseCode: 'CASE_001',
-  caseTitle: 'NGƯỜI ĐƯỢC MỞ CỬA',
+  caseCode: 'CASE_PREVIEW',
+  caseTitle: 'HỒ SƠ MẪU PHÒNG ĐIỀU TRA',
   badge: 'STUDIO PREVIEW · MOCK DATA',
   currentStageLabel: 'Chặng 2 / 4',
   currentMissionTitle: 'Đối chiếu mốc thời gian tiếp cận khu vực hành lang (Mẫu xem trước)',

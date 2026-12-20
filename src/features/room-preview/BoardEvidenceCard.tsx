@@ -1,6 +1,7 @@
-import type {
-  MouseEvent as ReactMouseEvent,
-  PointerEvent as ReactPointerEvent,
+import {
+  memo,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
 } from 'react';
 import {
   Camera,
@@ -72,7 +73,7 @@ function RedPushpin({ isLinkSource }: { isLinkSource: boolean }) {
   );
 }
 
-export function BoardEvidenceCard({
+function BoardEvidenceCardInner({
   item,
   sessionState,
   isSelected,
@@ -116,15 +117,17 @@ export function BoardEvidenceCard({
   return (
     <div
       data-board-card="true"
+      data-card-id={item.id}
       onPointerDown={(event) => onPointerDownDrag(event, item.id)}
       onClick={(event) => onCardClick(event, item.id)}
       style={{
         width: `${BOARD_CARD_WIDTH}px`,
         height: `${isCharacter ? BOARD_CHARACTER_CARD_HEIGHT : BOARD_CARD_HEIGHT}px`,
         transform: `translate3d(${sessionState.boardPosition.x}px, ${sessionState.boardPosition.y}px, 0) rotate(${showPinRotation ? sessionState.boardPosition.rotation : 0}deg)`,
+        willChange: 'transform',
       }}
       className={[
-        'group absolute top-0 left-0 select-none pt-1 transition-transform',
+        'group absolute top-0 left-0 select-none pt-1',
         hasLinkSource ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing',
         isLinkSource
           ? 'z-30'
@@ -312,3 +315,5 @@ export function BoardEvidenceCard({
     </div>
   );
 }
+
+export const BoardEvidenceCard = memo(BoardEvidenceCardInner);

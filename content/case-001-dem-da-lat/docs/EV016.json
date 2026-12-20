@@ -1,0 +1,29 @@
+{
+  "id": "EV016",
+  "mau": "mau-email",
+  "data": {
+    "app": "Bản in Email lưu trong két sắt âm tường · Lâm Quốc Thịnh",
+    "mails": [
+      {
+        "subject": "Chuyện tiền cọc phòng homestay và hợp đồng bảo hiểm",
+        "from": "thinh.lq@suongmai-villa.test",
+        "to": "khang.dm@suongmai-villa.test",
+        "date": "13/12/2026 20:30",
+        "flag": "ĐÃ IN LƯU KÉT",
+        "body": [
+          "Khang, chú đã rà lại toàn bộ sao kê đặt phòng homestay và phát hiện cháu làm giả phiếu thu, giữ riêng 420.000.000đ tiền cọc của khách.",
+          "Sáng mai 09:00 ngày 14/12 chú sẽ xuống văn phòng bảo hiểm ký phụ lục đổi người thụ hưởng sang quỹ học bổng. Cháu tự chuẩn bị tinh thần đi."
+        ]
+      },
+      {
+        "subject": "Xác nhận lịch hẹn 09:00 sáng 14/12/2026",
+        "from": "thinh.lq@suongmai-villa.test",
+        "to": "tuvan@antam-baohiem.test",
+        "date": "13/12/2026 21:05",
+        "body": [
+          "Xác nhận sáng mai 09:00 tôi có mặt tại văn phòng đại lý để hoàn tất thủ tục thay đổi người thụ hưởng cho hợp đồng số AT-DL-2021-904."
+        ]
+      }
+    ]
+  }
+}

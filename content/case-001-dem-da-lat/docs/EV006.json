@@ -1,0 +1,38 @@
+{
+  "id": "EV006",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. ĐÀ LẠT",
+      "ĐỘI CẢNH SÁT HÌNH SỰ"
+    ],
+    "no": "BB-LK-03/SM",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Khách lưu trú dài ngày · Lần 1",
+    "start": "09:45 ngày 14/12/2026",
+    "place": "Phòng làm việc Đội Cảnh sát hình sự, Công an TP. Đà Lạt",
+    "officer": "Đại úy Nguyễn Hoàng Phúc",
+    "person": {
+      "code": "NV04",
+      "name": "Vũ Hải Đăng",
+      "born": "1981 (45 tuổi)",
+      "job": "Nhà đầu tư bất động sản tự do",
+      "address": "Phòng 202, Biệt thự Sương Mai, TP. Đà Lạt",
+      "role": "Người có quyền lợi, nghĩa vụ liên quan · SĐT: 0900 000 004"
+    },
+    "opening": "Tôi là Vũ Hải Đăng, thuê phòng 202 ở Biệt thự Sương Mai hơn ba tháng nay để tìm mua quỹ đất nghỉ dưỡng tại Đà Lạt.",
+    "pages": [
+      [
+        {
+          "q": "Tối 13/12 giữa ông và ông Lâm Quốc Thịnh có xảy ra mâu thuẫn gì không?",
+          "a": "Đúng 21:00 chúng tôi có to tiếng ở phòng khách. Tôi trả giá mua lại toàn bộ Biệt thự Sương Mai là 18.000.000.000đ nhưng ông ấy cứ khăng khăng giữ lại làm kỷ niệm cho vợ cũ đã mất. Nói chuyện không hợp nên 21:30 tôi có nhắn Zalo bảo ông ấy cân nhắc lại."
+        },
+        {
+          "q": "Từ sau 22:00 tối 13/12 đến sáng 14/12 ông ở đâu?",
+          "a": "Sau 22:00 tôi về thẳng phòng 202, có mở hé cửa sổ hút vài điếu thuốc cho đỡ bực rồi đi ngủ, không hề bước chân ra khỏi phòng hay lái xe đi đâu cho tới sáng."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 10:15 ngày 14/12/2026, ông Vũ Hải Đăng đã đọc lại và ký tên xác nhận."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "EV004",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "KX-4 · Nhật ký kiểm soát cửa từ",
+    "device": "Bộ điều khiển cửa dịch vụ D02 (Đồng bộ NTP chuẩn GMT+7)",
+    "range": "22/11/2026 18:00 – 23:30",
+    "cards": [
+      [
+        "Tổng lượt quẹt thẻ",
+        "03 bản ghi"
+      ],
+      [
+        "Cảnh báo mở ngoài giờ",
+        "01 bản ghi"
+      ]
+    ],
+    "filter": [
+      "Cửa: D02",
+      "Chế độ: Toàn bộ sự kiện"
+    ],
+    "rows": [
+      [
+        "22/11 18:04",
+        "Cửa D02",
+        "Thẻ M-02 · Phan Ngọc Mai",
+        "Quẹt thẻ ra khỏi trạm",
+        "ok"
+      ],
+      [
+        "22/11 22:12",
+        "Cửa D02",
+        "Thẻ K-04 · Lê Thu Hạnh",
+        "Từ chối · Hết giờ phân quyền kho",
+        "Từ chối"
+      ],
+      [
+        "22/11 22:36",
+        "Cửa D02",
+        "Thẻ K-03 · Phạm Quốc Khải",
+        "Mở khóa từ bên ngoài ngoài giờ trực",
+        "wn"
+      ]
+    ],
+    "foot": "Hệ thống KX-4 tự động ghi nhận mã định danh chip thẻ tại thời điểm chốt từ nhả khóa."
+  }
+}

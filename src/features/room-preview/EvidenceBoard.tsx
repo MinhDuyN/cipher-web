@@ -48,6 +48,7 @@ export function EvidenceBoard({
   onEditConnection,
 }: EvidenceBoardProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const boardPlaneRef = useRef<HTMLDivElement | null>(null);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 32, y: 24 });
   const [linkSourceId, setLinkSourceId] = useState<string | null>(null);
@@ -56,16 +57,32 @@ export function EvidenceBoard({
 
   const zoomRef = useRef(zoom);
   const panRef = useRef(pan);
+  const evidenceStatesRef = useRef(evidenceStates);
+  const linkSourceIdRef = useRef(linkSourceId);
+  const showPinRotationRef = useRef(settings.showPinRotation);
+  const onSelectEvidenceRef = useRef(onSelectEvidence);
+  const onMoveEvidenceRef = useRef(onMoveEvidence);
+  const onOpenViewerRef = useRef(onOpenViewer);
   zoomRef.current = zoom;
   panRef.current = pan;
+  evidenceStatesRef.current = evidenceStates;
+  linkSourceIdRef.current = linkSourceId;
+  showPinRotationRef.current = settings.showPinRotation;
+  onSelectEvidenceRef.current = onSelectEvidence;
+  onMoveEvidenceRef.current = onMoveEvidence;
+  onOpenViewerRef.current = onOpenViewer;
 
   const dragStateRef = useRef<{
     type: 'card' | 'pan';
     cardId?: string;
+    cardEl?: HTMLElement | null;
     startClientX: number;
     startClientY: number;
     originX: number;
     originY: number;
+    currentX: number;
+    currentY: number;
+    rotation: number;
     moved: boolean;
   } | null>(null);
 
@@ -188,41 +205,53 @@ export function EvidenceBoard({
       type: 'pan',
       startClientX: e.clientX,
       startClientY: e.clientY,
-      originX: pan.x,
-      originY: pan.y,
+      originX: panRef.current.x,
+      originY: panRef.current.y,
+      currentX: panRef.current.x,
+      currentY: panRef.current.y,
+      rotation: 0,
       moved: false,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
-  const handleCardPointerDown = (
-    e: ReactPointerEvent<HTMLDivElement>,
-    cardId: string,
-  ) => {
-    if (e.button !== 0) return;
-    e.stopPropagation();
-    setContextMenu(null);
+  const handleCardPointerDown = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>, cardId: string) => {
+      if (e.button !== 0) return;
+      e.stopPropagation();
+      setContextMenu(null);
 
-    // Shift+Click or active link-source click should not start dragging
-    if (e.shiftKey || linkSourceId) {
-      return;
-    }
+      // Shift+Click or active link-source click should not start dragging
+      if (e.shiftKey || linkSourceIdRef.current) {
+        return;
+      }
 
-    const cardState = evidenceStates[cardId];
-    if (!cardState) return;
+      const cardState = evidenceStatesRef.current[cardId];
+      if (!cardState) return;
 
-    onSelectEvidence(cardId);
-    dragStateRef.current = {
-      type: 'card',
-      cardId,
-      startClientX: e.clientX,
-      startClientY: e.clientY,
-      originX: cardState.boardPosition.x,
-      originY: cardState.boardPosition.y,
-      moved: false,
-    };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
+      const cardEl = e.currentTarget;
+      const rotation = showPinRotationRef.current
+        ? cardState.boardPosition.rotation
+        : 0;
+      onSelectEvidenceRef.current(cardId);
+      dragStateRef.current = {
+        type: 'card',
+        cardId,
+        cardEl,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        originX: cardState.boardPosition.x,
+        originY: cardState.boardPosition.y,
+        currentX: cardState.boardPosition.x,
+        currentY: cardState.boardPosition.y,
+        rotation,
+        moved: false,
+      };
+      cardEl.style.zIndex = '50';
+      cardEl.setPointerCapture(e.pointerId);
+    },
+    [],
+  );
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragStateRef.current;
@@ -239,46 +268,70 @@ export function EvidenceBoard({
     }
 
     if (drag.type === 'pan') {
-      setPan({
-        x: drag.originX + dx,
-        y: drag.originY + dy,
-      });
+      const nextX = Math.round(drag.originX + dx);
+      const nextY = Math.round(drag.originY + dy);
+      drag.currentX = nextX;
+      drag.currentY = nextY;
+      if (boardPlaneRef.current) {
+        boardPlaneRef.current.style.transform = `translate3d(${nextX}px, ${nextY}px, 0) scale(${zoomRef.current})`;
+      }
       return;
     }
 
     if (drag.type === 'card' && drag.cardId) {
-      onMoveEvidence(
-        drag.cardId,
-        Math.round(drag.originX + dx / zoom),
-        Math.round(drag.originY + dy / zoom),
-      );
+      const nextX = Math.round(drag.originX + dx / zoomRef.current);
+      const nextY = Math.round(drag.originY + dy / zoomRef.current);
+      drag.currentX = nextX;
+      drag.currentY = nextY;
+      if (drag.cardEl) {
+        drag.cardEl.style.transform = `translate3d(${nextX}px, ${nextY}px, 0) rotate(${drag.rotation}deg)`;
+      }
     }
   };
 
   const handlePointerUp = () => {
-    if (dragStateRef.current?.moved) {
+    const drag = dragStateRef.current;
+    dragStateRef.current = null;
+    if (!drag) return;
+
+    if (drag.cardEl) {
+      drag.cardEl.style.zIndex = '';
+    }
+
+    if (drag.moved) {
       justDraggedRef.current = true;
       window.setTimeout(() => {
         justDraggedRef.current = false;
       }, 60);
+
+      if (drag.type === 'pan') {
+        setPan({ x: drag.currentX, y: drag.currentY });
+      } else if (drag.type === 'card' && drag.cardId) {
+        onMoveEvidenceRef.current(drag.cardId, drag.currentX, drag.currentY);
+      }
     }
-    dragStateRef.current = null;
   };
 
-  const handleCardClick = (e: ReactMouseEvent<HTMLDivElement>, id: string) => {
-    e.stopPropagation();
-    setContextMenu(null);
+  const completeOrStartLinkRef = useRef(completeOrStartLink);
+  completeOrStartLinkRef.current = completeOrStartLink;
 
-    if (justDraggedRef.current) return;
+  const handleCardClick = useCallback(
+    (e: ReactMouseEvent<HTMLDivElement>, id: string) => {
+      e.stopPropagation();
+      setContextMenu(null);
 
-    if (e.shiftKey || linkSourceId) {
-      completeOrStartLink(id);
-      return;
-    }
+      if (justDraggedRef.current) return;
 
-    onSelectEvidence(id);
-    onOpenViewer(id);
-  };
+      if (e.shiftKey || linkSourceIdRef.current) {
+        completeOrStartLinkRef.current(id);
+        return;
+      }
+
+      onSelectEvidenceRef.current(id);
+      onOpenViewerRef.current(id);
+    },
+    [],
+  );
 
   const handleBoardContextMenu = (e: ReactMouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
@@ -324,9 +377,11 @@ export function EvidenceBoard({
 
       {/* Transformed Evidence Board Plane */}
       <div
+        ref={boardPlaneRef}
         style={{
           transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
           transformOrigin: '0 0',
+          willChange: 'transform',
         }}
         className="relative h-[1600px] w-[2200px]"
       >

@@ -1,0 +1,25 @@
+{
+  "id": "EV003",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "p": {
+      "title": "Ảnh hiện trường · Giá đỡ thiết bị R-02 tại phòng P02",
+      "src": "images/case-mau_EV003_01.png",
+      "time": "23/11/2026 07:15",
+      "tags": [
+        {
+          "n": 1,
+          "x": 46,
+          "y": 52,
+          "label": "Đai ốc giá đỡ R-02 còn nguyên ren, nằm gọn trên mặt bàn kỹ thuật"
+        },
+        {
+          "n": 2,
+          "x": 74,
+          "y": 64,
+          "label": "Tủ hồ sơ mã số 4 chữ số gắn dưới gầm bàn trực P02"
+        }
+      ]
+    }
+  }
+}

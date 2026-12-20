@@ -1,0 +1,64 @@
+{
+  "id": "EV008",
+  "mau": "mau-tin-nhan-chat",
+  "parts": [
+    {
+      "label": "Phần 1 · Ảnh chụp màn hình Zalo từ điện thoại Lâm Quốc Thịnh (chat với Vũ Hải Đăng)",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Zalo · Vũ Hải Đăng",
+          "sub": "Ảnh chụp màn hình Zalo thu từ điện thoại Lâm Quốc Thịnh (0900 000 001)",
+          "me": "Lâm Quốc Thịnh",
+          "clock": "07:12",
+          "battery": "61%",
+          "blocks": [
+            { "t": "day", "text": "Chủ Nhật, 13/12/2026" },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Anh cân nhắc lại giá 18 tỷ giúp em. Nếu anh đồng ý thì sáng mai em đặt cọc ngay, giữ nhà làm gì cho mệt người.",
+              "time": "21:30"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Tôi đã nói rõ là không bán. Cậu nghỉ ngơi đi.",
+              "time": "21:42",
+              "st": "Đã xem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần 2 · Ảnh chụp màn hình Zalo từ điện thoại Lâm Quốc Thịnh (chat với Đỗ Minh Khang)",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Zalo · Đỗ Minh Khang",
+          "sub": "Ảnh chụp màn hình Zalo thu từ điện thoại Lâm Quốc Thịnh (0900 000 001)",
+          "me": "Lâm Quốc Thịnh",
+          "clock": "07:13",
+          "battery": "61%",
+          "blocks": [
+            { "t": "day", "text": "Thứ Hai, 14/12/2026" },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Khang ơi mai 9h nhớ chở chú xuống văn phòng ký giấy nha",
+              "time": "00:52",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Dạ con nhớ",
+              "time": "01:05"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
