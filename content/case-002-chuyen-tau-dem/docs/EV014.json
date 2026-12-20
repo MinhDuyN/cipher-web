@@ -1,0 +1,46 @@
+{
+  "id": "EV014",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN THÀNH PHỐ ĐÀ NẴNG",
+      "ĐỘI ĐIỀU TRA TỔNG HỢP · TUYẾN ĐƯỜNG SẮT"
+    ],
+    "no": "BB-LK-02/TN19",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người đi cùng đoàn công tác · Lần 1",
+    "start": "06:20 ngày 15/11/2026",
+    "place": "Phòng làm việc số 2, Ban quản lý Ga Đà Nẵng",
+    "officer": "Thiếu tá Lê Minh Hoàng",
+    "person": {
+      "code": "NV06",
+      "name": "Phan Thanh Thảo",
+      "born": "1997 (29 tuổi)",
+      "job": "Chuyên viên Kiểm toán Nội bộ · Công ty CP Đầu tư Hạ tầng Hải Vân Nam",
+      "address": "Chung cư Hoàng Lan, phường Hòa Cường Bắc, quận Hải Châu, TP. Đà Nẵng",
+      "role": "Người có quyền lợi, nghĩa vụ liên quan · Hành khách Khoang 05 Toa VIP 04 · SĐT: 0900 000 006"
+    },
+    "opening": "Tôi là Phan Thanh Thảo, trợ lý đoàn kiểm toán nội bộ đi cùng anh Trần Quốc Bách ra Đồng Hới từ ngày 12/11. Tôi xin trình bày lại toàn bộ sinh hoạt của mình trên tàu TN19 tối 14/11 và rạng sáng 15/11.",
+    "pages": [
+      [
+        {
+          "q": "Trong đêm 14/11 sang 15/11, chị có sang Khoang 03 gặp ông Trần Quốc Bách hoặc thấy ai khả nghi ngoài hành lang không?",
+          "a": "Không ạ. Tối qua từ lúc lên tàu ở Đồng Hới anh Bách bảo hơi mệt nên về thẳng Khoang 03 nghỉ sớm, tôi không hề gõ cửa hay sang khoang anh ấy. Do tôi phải tổng hợp lại bảng nghiệm thu gửi kịp sáng thứ Hai nên lúc 01:09 tôi mang laptop sang Toa Căng-tin 03 gọi một cốc trà hoa cúc ngồi làm việc. Đến 01:26 tôi thanh toán 45.000đ tiền mặt rồi 01:28 đi về thẳng Khoang 05."
+        },
+        {
+          "q": "Sau khi quay về Khoang 05 lúc 01:28, chị làm gì và có ai chứng kiến không?",
+          "a": "Tôi đóng cửa Khoang 05 ngồi trên giường rà nốt số liệu trên laptop liên tục từ 01:28 đến hơn 02:00 mới tắt đèn đi ngủ, không hề bước chân ra hành lang. Anh có thể kiểm tra nhóm Zalo Phòng Kiểm Toán Nội Bộ: đúng lúc 01:36 tôi còn chụp ngay một bức ảnh bàn làm việc trên giường Khoang 05 gửi lên nhóm than tàu lắc để mấy anh chị trong phòng biết tiến độ."
+        },
+        {
+          "q": "Chị có phê duyệt chứng từ ERP hay liên quan đến khoản chi tạm ứng cho công ty vật tư nào khác tại kho Đồng Hới ngoài Phụ lục PL-07A không?",
+          "a": "Tôi không phê duyệt bất kỳ chứng từ ERP nào liên quan đến Công ty Minh Khôi và cũng không nhận khoản tiền nào từ công ty vật tư nào tại Đồng Hới. Đợt kiểm kho lần này anh Bách chỉ giao tôi rà soát lỗi lớp mạ neo cáp 420.000.000đ của bên Bắc Trường Phát ở Phụ lục PL-07A thôi. Trước giờ ra ga Đồng Hới anh ấy còn tự đóng cửa phòng làm việc, bảo phải nén toàn bộ hồ sơ gốc vào tệp sao lưu mã hóa gửi lên hệ thống công ty chứ không cho tôi chạm vào."
+        },
+        {
+          "q": "Miếng băng cá nhân trên ngón cái tay phải của chị là do vết thương khi nào?",
+          "a": "Chiều hôm qua tầm 17:30 lúc rút kẹp sắt đóng hồ sơ ở kho Đồng Hới tôi sơ ý bị cạnh sắt cứa xước da nhẹ, tôi đã bôi chút kem nghệ trong túi xách rồi dán băng cá nhân chống nước từ chiều qua đến giờ chưa tháo."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 06:55 ngày 15/11/2026, chị Phan Thanh Thảo đã đọc lại, xác nhận đúng lời trình bày và ký tên."
+  }
+}

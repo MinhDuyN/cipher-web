@@ -195,4 +195,29 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(emailMarkup).toContain('Những điều không thể gọi là công việc');
     expect(emailMarkup).toContain('Em hiểu. Nếu sau này thành hôn thì đó là quyết định của em.');
   });
+
+  it('distinguishes regular SMS logs from Zalo phone screenshots and shows which character device captured each Zalo screenshot', () => {
+    const caseDir = join(import.meta.dirname, '../../../../content/case-002-chuyen-tau-dem/docs');
+    const smsDoc = JSON.parse(readFileSync(join(caseDir, 'EV010.json'), 'utf8'));
+    const zaloDoc = JSON.parse(readFileSync(join(caseDir, 'EV015.json'), 'utf8'));
+
+    const smsMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-cuoc-goi-sms', templateData: smsDoc },
+      }),
+    );
+    const zaloMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-tin-nhan-chat', templateData: zaloDoc },
+      }),
+    );
+
+    expect(smsMarkup).toContain('Tin nhắn SMS');
+    expect(smsMarkup).not.toContain('Zalo');
+
+    expect(zaloMarkup).toContain('Chụp màn hình từ máy: Vũ Hoàng Sơn');
+    expect(zaloMarkup).toContain('Chụp màn hình từ máy: Ngô Minh Triết');
+    expect(zaloMarkup).toContain('Chụp màn hình từ máy: Phan Thanh Thảo');
+    expect(zaloMarkup).toContain('Trần Quốc Bách');
+  });
 });

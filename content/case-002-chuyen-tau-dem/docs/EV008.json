@@ -1,0 +1,110 @@
+{
+  "id": "EV008",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "VingLock Rail v2.4 · Nhật ký khóa thẻ từ",
+    "device": "Bộ điều khiển trung tâm Toa VIP 04 (VL-04-CORE)",
+    "range": "14/11/2026 23:30 – 15/11/2026 04:30",
+    "cards": [
+      [
+        "Tổng lượt quẹt thẻ",
+        "12 bản ghi"
+      ],
+      [
+        "Lượt từ chối truy cập",
+        "02 bản ghi"
+      ],
+      [
+        "Đồng bộ NTP",
+        "Offline (112 ngày)"
+      ]
+    ],
+    "rows": [
+      [
+        "14/11 23:48",
+        "Khoang 03",
+        "THẺ K03-A (Trần Quốc Bách)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ],
+      [
+        "15/11 00:03",
+        "Khoang 03",
+        "THẺ K04-A (Ngô Minh Triết)",
+        "Từ chối truy cập · Sai phân quyền khoang",
+        "Từ chối"
+      ],
+      [
+        "15/11 00:05",
+        "Khoang 04",
+        "THẺ K04-A (Ngô Minh Triết)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ],
+      [
+        "15/11 00:39",
+        "Khoang 06",
+        "THẺ K06-A (Bùi Khắc Duy)",
+        "Mở khóa từ ngoài thành công (Kích hoạt lần đầu)",
+        "ok"
+      ],
+      [
+        "15/11 00:40",
+        "Khoang 02",
+        "THẺ K01-A (Vũ Hoàng Sơn)",
+        "Từ chối truy cập · Sai phân quyền khoang",
+        "Từ chối"
+      ],
+      [
+        "15/11 00:54",
+        "Khoang 06",
+        "THẺ K06-A (Bùi Khắc Duy)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ],
+      [
+        "15/11 01:13",
+        "Khoang 05",
+        "THẺ K05-A (Phan Thanh Thảo)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ],
+      [
+        "15/11 01:18",
+        "Khoang 03",
+        "THẺ MASTER-04 (Thẻ tổng Toa 04)",
+        "Mở khóa từ ngoài thành công",
+        "wn"
+      ],
+      [
+        "15/11 01:28",
+        "Khoang 02",
+        "THẺ K02-A (Đặng Thu Hà)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ],
+      [
+        "15/11 01:34",
+        "Khoang 04",
+        "THẺ K04-A (Ngô Minh Triết)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ],
+      [
+        "15/11 01:36",
+        "Khoang 01",
+        "THẺ K01-A (Vũ Hoàng Sơn)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ],
+      [
+        "15/11 04:06",
+        "Khoang 03",
+        "THẺ MASTER-04 (Thẻ tổng Toa 04)",
+        "Mở khóa từ ngoài thành công",
+        "ok"
+      ]
+    ],
+    "foot": "Lưu ý kỹ thuật: Bộ điều khiển VL-04-CORE chạy pin đồng hồ nội bộ (RTC Offline 112 ngày chưa đồng bộ máy chủ NTP). Hệ thống chỉ ghi nhận thao tác quẹt thẻ từ phía ngoài hành lang."
+  }
+}

@@ -2,8 +2,10 @@
 
 @theme {
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Lora", ui-serif, Georgia, Cambria, serif;
+  --font-serif: "Noto Serif", "Times New Roman", ui-serif, Georgia, Cambria, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-dossier: "Noto Serif", "Times New Roman", Georgia, serif;
+  --font-handwriting: "Patrick Hand", "Segoe Print", cursive;
 
   --color-obsidian: #0D0E10;
   --color-charcoal: #17181C;
@@ -38,6 +40,45 @@
     background-color: var(--color-obsidian);
     color: var(--color-ink-primary);
   }
+
+  ::selection {
+    background-color: #f59e0b;
+    color: #0b0d10;
+  }
+}
+
+.ev-selectable-surface ::selection,
+.ev-selectable-surface::selection {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.ev-user-highlight {
+  background-color: rgba(253, 224, 71, 0.9);
+  color: #111827;
+  border-radius: 2px;
+  padding: 0 2px;
+  box-shadow: inset 0 -2px 0 rgba(217, 119, 6, 0.38);
+}
+
+.font-dossier {
+  font-family: var(--font-dossier);
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+.notebook-ruled-page {
+  background-color: #fbf7ec;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(116, 148, 184, 0.38) 31px,
+    rgba(116, 148, 184, 0.38) 32px
+  );
+  background-position: 0 12px;
 }
 
 .archival-grid {

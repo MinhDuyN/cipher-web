@@ -10,8 +10,8 @@ Danh sách dưới đây khớp các nhánh `item.template` riêng trong [Eviden
 | `mau-nhat-ky-he-thong` | `app`, `device`, `range`, `cards: [[nhãn,giá trị]]`, `rows: string[][]`. `filter[]`, `foot` tùy chọn. |
 | `mau-anh-hien-truong` | `title`, `time`, `tags[]`; mỗi tag là `[nhãn,x%,y%,mô_tả]` hoặc `{n,x,y,label}`. Ảnh lấy tự động theo `case-id + evidence.code`. |
 | `mau-camera-giam-sat` | `blocks[]`; block `frame` cần `cam`, `time`, block `log` cần `title`, `rows`. Có thể bọc trong `cam`; `app`, `corner`, `note` tùy chọn. Mỗi frame ảnh lấy theo thứ tự asset của evidence. |
-| `mau-tin-nhan-chat` | `parts[]` hoặc một chat trực tiếp; chat có `title`, `sub`, `blocks[]`. Block ngày dùng `{t:"day",text}`, block tin nhắn dùng `from`, `text`, `time` (có thể thêm `st`). |
-| `mau-cuoc-goi-sms` | `title`, `sec`, `call[]`, `sms[]`. Mỗi cuộc gọi là `[giờ,trạng_thái,nội_dung,nhãn_kết_quả]`; mỗi SMS là `[giờ,ngày,nội_dung]`. Có thể dùng trực tiếp hoặc làm part `mau:"mau-cuoc-goi-sms"` trong chat. |
+| `mau-tin-nhan-chat` | Dùng cho Zalo / Messenger / ứng dụng chat. `parts[]` ở root hoặc một `chat` trực tiếp; `chat` có `title`, `sub` (ghi rõ chụp màn hình từ điện thoại của ai), `me` (họ tên chủ máy chụp màn hình), `clock` / `battery` tùy chọn, `blocks[]`. Block ngày dùng `{t:"day",text}`, block tin nhắn dùng `from` (`"me"` hoặc `"them"`), `sender` (họ tên người gửi nếu chat nhóm), `text`, `time`, `st` tùy chọn. |
+| `mau-cuoc-goi-sms` | Chỉ dùng cho nhật ký cuộc gọi di động & tin nhắn SMS/OTP thường (không dùng cho Zalo). `title` (máy của ai), `sec` (SIM · SĐT), `call[]` (`[giờ,in\|out\|missed,đối_phương,thời_lượng]`), `sms[]` (`[giờ,ngày_và_người_gửi,nội_dung]`). |
 | `mau-ghi-am-video` | `m.{title,kind,lines}`; `kind` là `audio` hoặc `video`; mỗi line là `[thời_gian,người_nói,nội_dung,isNote?]`. `dur`, `device` tùy chọn. File phát được lấy tự động theo evidence code. |
 | `mau-sao-ke-ngan-hang` | `st.{bank,title,open,rows}`; mỗi row là `[thời_gian,nội_dung,số_tiền]` (số âm là ghi nợ). `bankSub`, `sub`, `no`, `info`, `stamp`, `note` tùy chọn. |
 | `mau-thu-tay-so-ghi-chep` | `pages[]`, mỗi trang có `blocks[]`; block cần `text`, có thể thêm `t`, `x`, `y`. `t` hỗ trợ `dt`, `sg`, `s`, `i`, `blot`; `paper` (`ruled`, `plain`, `sticky`) và `ink` tùy chọn. |
@@ -35,8 +35,8 @@ content/<case-id>/
 Case JSON chứa `id`, `code`, `title`, `place`, `public`, `startScore`, `penalty`, `intro`, `people[]`, `folders[]`, `evidence[]`, `stages[]`, `ending[]`. Bộ khung `case-003-dossier-template.json` được đặt `hidden: true`; chỉ bỏ cờ này để chơi thử sau khi đã thay placeholder.
 
 - `people[]`: `id`, `name`, `role`, `stage` (chỉ số stage bắt đầu từ 0); có thể có `victim`. Người không phải nghi phạm (như điều tra viên/nhân chứng) đặt `suspect: false` để không xuất hiện trong lựa chọn nghi phạm ở modal kết luận.
-- `folders[]`: `id`, `code`, `title`; `password` nếu cần khóa folder.
-- `evidence[]`: `id`, `code`, `folder` (phải trỏ tới folder ID), `stage` (chỉ số từ 0), `type`, nội dung hiển thị và thường là `template` + `data.source`. `data.source` trỏ tương đối từ root project, ví dụ `content/case-002-test/docs/EV001.json`. Giữ `assets: []` nếu theo mẫu; backend tự phân giải asset theo evidence code.
+- `folders[]`: `id`, `code`, `title` (luôn có folder `characters`); nếu khóa mật khẩu thì thêm `password`, `description` (bối cảnh vật thể khóa trong cốt truyện) và `passwordHint` (gợi ý tinh tế).
+- `evidence[]`: gồm các thẻ ảnh nhân vật `char-nvXX` (`type: "character"`, `folder: "characters"`, chỉ ghi gọn Họ tên + Tuổi; mọi chức vụ/SĐT/lý lịch đưa vào EV lời khai Stage 0) và các tài liệu `evXXX` có `id`, `code`, `folder`, `stage` (chỉ số từ 0), `type`, `template` + `data.source` trỏ tương đối từ root project (ví dụ `content/case-002-test/docs/EV001.json`). Giữ `assets: []`; backend tự phân giải asset theo evidence code.
 - `stages[]`: `title`, `tasks[]`, `outro`, `explain`. Task có `id`, `type`, `question`; `choice` tham chiếu `options[].id`, `person` tham chiếu people ID, `confront` dùng `person` và `statements[].answer` chứa evidence IDs. Nhiệm vụ nộp kết luận dùng `submitEvidence.ids` (tối đa 2) và có thể đặt `suspectAnswer` là people ID.
 - `ending[]`: các mục `{title,text}` dùng sau khi hoàn tất.
 

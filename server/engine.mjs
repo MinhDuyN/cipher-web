@@ -37,7 +37,10 @@ export function view(c, s) {
       const all = available(c, s).filter(e => e.folder === f.id);
       const sealed = all.filter(e => !s.revealed.includes(e.id)).length;
       return {
-        id: f.id, code: f.code, title: f.title, sealed,
+        id: f.id, code: f.code, title: f.title,
+        ...(f.description ? { description: f.description } : {}),
+        ...(f.passwordHint ? { passwordHint: f.passwordHint } : {}),
+        sealed,
         supplement: sealed > 0 && sealed < all.length,
         requiresPassword: Boolean(f.password),
         passwordUnlocked: !f.password || Boolean(s.passwords[`folder:${f.id}`]),

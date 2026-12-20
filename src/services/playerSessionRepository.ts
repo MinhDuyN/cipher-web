@@ -114,7 +114,13 @@ export interface PlayerSessionBundle {
   readonly missions: readonly PlayerMissionDTO[];
   readonly evidenceItems: readonly PlayerEvidenceDTO[];
   readonly boardState: SessionBoardState;
-  readonly passwordFolders: readonly { id: string; code: string; title: string }[];
+  readonly passwordFolders: readonly {
+    id: string;
+    code: string;
+    title: string;
+    description?: string;
+    passwordHint?: string;
+  }[];
   readonly connectionLabelPresets: readonly string[];
   readonly suspectOptions: readonly PreviewSuspectOption[];
   readonly conclusionOptions: readonly PreviewConclusionOption[];
@@ -974,7 +980,13 @@ export function mapServerViewToPlayerSessionBundle(
     },
     passwordFolders: v.folders
       .filter(folder => folder.requiresPassword && !folder.passwordUnlocked)
-      .map(({ id, code, title }) => ({ id, code, title })),
+      .map(({ id, code, title, description, passwordHint }) => ({
+        id,
+        code,
+        title,
+        ...(description ? { description } : {}),
+        ...(passwordHint ? { passwordHint } : {}),
+      })),
   };
 }
 

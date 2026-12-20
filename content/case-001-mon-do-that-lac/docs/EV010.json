@@ -1,0 +1,112 @@
+{
+  "id": "EV010",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CỬA HÀNG THIẾT BỊ VĂN PHÒNG AN PHÚC",
+            "HỒ SƠ ĐỐI CHIẾU NỘI BỘ",
+            "Ngày lập: 16/12/2026"
+          ]
+        },
+        {
+          "t": "title",
+          "text": "PHẦN I — XÁC NHẬN BÀN GIAO PHONG BÌ TIỀN MẶT",
+          "sub": "Ghi nhận việc bàn giao cuối ca"
+        },
+        {
+          "t": "p",
+          "text": "Thời điểm bàn giao: 20:25 ngày 16/12/2026."
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Nội dung",
+              "Thông tin"
+            ],
+            [
+              "Người bàn giao",
+              "Trần Quốc Minh · NV01"
+            ],
+            [
+              "Người nhận",
+              "Lê Ngọc Hân · NV02"
+            ],
+            [
+              "Tài sản bàn giao",
+              "01 phong bì tiền mặt đã niêm phong"
+            ],
+            [
+              "Số tiền",
+              "14.600.000đ"
+            ],
+            [
+              "Mục đích",
+              "Cất giữ trong ngăn kéo thu ngân"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Người nhận xác nhận đã nhận phong bì theo nội dung nêu trên."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Người bàn giao: Trần Quốc Minh · NV01",
+            "Người nhận: Lê Ngọc Hân · NV02"
+          ]
+        },
+        {
+          "t": "title",
+          "text": "PHẦN II — BIÊN NHẬN GIAO HÀNG",
+          "sub": "Xác nhận chuyến giao hàng của NV03"
+        },
+        {
+          "t": "p",
+          "text": "Thời điểm hoàn tất giao hàng: 20:46 ngày 16/12/2026."
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Nội dung",
+              "Thông tin"
+            ],
+            [
+              "Nhân viên giao hàng",
+              "Phạm Đức Toàn · NV03"
+            ],
+            [
+              "Đơn vị nhận",
+              "Đối tác nhận hàng"
+            ],
+            [
+              "Kết quả",
+              "Đã giao hàng"
+            ],
+            [
+              "Xác nhận",
+              "Người nhận ký xác nhận"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Chữ ký xác nhận thuộc phần biên nhận giao hàng, độc lập với phần xác nhận bàn giao phong bì ở phía trên."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Người giao: Phạm Đức Toàn · NV03",
+            "Người nhận hàng: Đại diện đối tác"
+          ]
+        }
+      ]
+    ]
+  }
+}

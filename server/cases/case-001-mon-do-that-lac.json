@@ -1,0 +1,431 @@
+{
+  "id": "case-001-mon-do-that-lac",
+  "code": "CASE-001",
+  "title": "Phong bì cuối ca",
+  "place": "Cửa hàng Thiết bị Văn phòng An Phúc · đường Phạm Thái Bường, Vĩnh Long (hư cấu)",
+  "public": {
+    "code": "CASE_001_MON_DO_THAT_LAC",
+    "title": "Phong bì cuối ca",
+    "subtitle": "HỒ SƠ ĐIỀU TRA MỘT VỤ MẤT CẮP TẠI CỬA HÀNG",
+    "version": "1.0 · Hồ sơ điều tra",
+    "status": "available",
+    "difficulty": "easy",
+    "locationLabel": "Vĩnh Long · Việt Nam (hư cấu)",
+    "eraLabel": "Điều tra tài liệu hiện đại",
+    "teaser": "Một phong bì tiền mặt được niêm phong biến mất sau ca làm việc. Không có dấu hiệu phá khóa, nhưng lời khai của những người có mặt lại không hoàn toàn trùng khớp.",
+    "coverCaption": "Hồ sơ vụ án Phong bì cuối ca",
+    "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
+    "featured": false,
+    "tags": [
+      "Chơi đơn",
+      "Suy luận chứng cứ",
+      "Điều tra tài liệu",
+      "Hồ sơ hư cấu"
+    ],
+    "estimatedDuration": "20–30 phút",
+    "publicBriefing": [
+      "Cửa hàng Thiết bị Văn phòng An Phúc báo mất một phong bì tiền mặt được niêm phong, để trong ngăn kéo thu ngân vào cuối ngày 16/12/2026.",
+      "Không có dấu hiệu đột nhập hay phá khóa. Những người có mặt trong ca làm đưa ra các lời giải thích khác nhau về thời điểm rời cửa hàng và công việc cuối ca.",
+      "Hãy đối chiếu lời khai, tin nhắn, nhật ký hệ thống, chứng từ và các dấu vết liên quan để xác định diễn biến sự việc."
+    ],
+    "investigationScope": [
+      "2 giai đoạn điều tra nối tiếp.",
+      "5 nhân vật cần đối chiếu.",
+      "10 tài liệu thuộc hồ sơ vụ án.",
+      "Không cần kiến thức bên ngoài để giải vụ án."
+    ],
+    "publicCharacters": [
+      {
+        "id": "nv01",
+        "code": "NV01",
+        "displayName": "Trần Quốc Minh",
+        "publicRole": "Chủ cửa hàng",
+        "publicNote": "Người trình báo sự việc và cung cấp lời khai ban đầu.",
+        "assetNote": "Chân dung hồ sơ NV01",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Lê Ngọc Hân",
+        "publicRole": "Nhân viên thu ngân",
+        "publicNote": "Phụ trách công việc thu ngân trong ca xảy ra sự việc.",
+        "assetNote": "Chân dung hồ sơ NV02",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv03",
+        "code": "NV03",
+        "displayName": "Phạm Đức Toàn",
+        "publicRole": "Nhân viên kho và giao hàng",
+        "publicNote": "Có lịch giao hàng trong buổi tối xảy ra vụ việc.",
+        "assetNote": "Chân dung hồ sơ NV03",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv04",
+        "code": "NV04",
+        "displayName": "Nguyễn Thị Thu Hà",
+        "publicRole": "Nhân viên đóng gói và hỗ trợ",
+        "publicNote": "Tham gia công việc cuối ca tại cửa hàng.",
+        "assetNote": "Chân dung hồ sơ NV04",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv05",
+        "code": "NV05",
+        "displayName": "Đặng Hoàng Nam",
+        "publicRole": "Điều tra viên",
+        "publicNote": "Tiếp nhận và rà soát thông tin điều tra.",
+        "assetNote": "Chân dung hồ sơ NV05",
+        "isCanonPendingSync": false
+      }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Có thể chơi ngay · Chơi đơn",
+      "guestNote": "Không cần đăng ký; tiến trình gắn với phiên chơi trên thiết bị này.",
+      "accountNote": "Tài khoản sẽ được bổ sung sau."
+    },
+    "canonNotice": "Mọi nhân vật, địa điểm, cửa hàng và tổ chức trong hồ sơ này đều hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": {
+    "wrong": 150,
+    "wrongEvidence": 75,
+    "hint": 50
+  },
+  "intro": [
+    {
+      "speaker": "Điều phối viên",
+      "text": "Cửa hàng Thiết bị Văn phòng An Phúc báo mất một phong bì tiền mặt được niêm phong, để trong ngăn kéo thu ngân vào cuối ngày 16/12/2026. Không có dấu hiệu đột nhập hay phá khóa. Những người có mặt trong ca làm đưa ra các lời giải thích khác nhau về thời điểm rời cửa hàng và công việc cuối ca."
+    },
+    {
+      "speaker": "Điều phối viên",
+      "text": "Nhiệm vụ của bạn là đối chiếu lời khai, tin nhắn, nhật ký hệ thống, chứng từ và dấu vết liên quan để xác định diễn biến sự việc và người đã lấy phong bì. Không cần kiến thức bên ngoài để giải vụ án."
+    }
+  ],
+  "people": [
+    {
+      "id": "nv01",
+      "name": "Trần Quốc Minh",
+      "role": "Chủ cửa hàng · Người trình báo",
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv02",
+      "name": "Lê Ngọc Hân",
+      "role": "Nhân viên thu ngân",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv03",
+      "name": "Phạm Đức Toàn",
+      "role": "Nhân viên kho/giao hàng",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv04",
+      "name": "Nguyễn Thị Thu Hà",
+      "role": "Nhân viên đóng gói/hỗ trợ",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv05",
+      "name": "Đặng Hoàng Nam",
+      "role": "Điều tra viên · Nhân chứng",
+      "suspect": false,
+      "stage": 0
+    }
+  ],
+  "folders": [
+    {
+      "id": "initial",
+      "code": "HS-01",
+      "title": "Lời khai và hiện trường"
+    },
+    {
+      "id": "followup",
+      "code": "HS-02",
+      "title": "Dấu vết và đối chiếu"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev001",
+      "code": "EV001",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản ghi lời khai Trần Quốc Minh",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV001.json"
+      },
+      "summary": "Lời khai của chủ cửa hàng về việc bàn giao phong bì và thời điểm phát hiện mất.",
+      "documentTypeLabel": "Biên bản lời khai · NV01",
+      "timestampLabel": "16/12/2026 21:30",
+      "contentMarkdown": "EV001 · Biên bản ghi lời khai Trần Quốc Minh",
+      "assets": []
+    },
+    {
+      "id": "ev002",
+      "code": "EV002",
+      "folder": "initial",
+      "stage": 0,
+      "type": "chat",
+      "title": "Nhóm làm việc · An Phúc",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV002.json"
+      },
+      "summary": "Đoạn hội thoại nhóm làm việc trong khoảng thời gian cuối ca.",
+      "documentTypeLabel": "Trích xuất tin nhắn",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV002 · Trích xuất hội thoại nhóm làm việc",
+      "assets": []
+    },
+    {
+      "id": "ev003",
+      "code": "EV003",
+      "folder": "initial",
+      "stage": 0,
+      "type": "log",
+      "title": "Nhật ký thao tác hệ thống POS",
+      "template": "mau-nhat-ky-he-thong",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV003.json"
+      },
+      "summary": "Nhật ký ghi nhận thao tác mở ngăn kéo thu ngân bằng tài khoản POS.",
+      "documentTypeLabel": "Nhật ký hệ thống",
+      "timestampLabel": "16/12/2026 20:43",
+      "contentMarkdown": "EV003 · Nhật ký thao tác hệ thống POS",
+      "assets": []
+    },
+    {
+      "id": "ev004",
+      "code": "EV004",
+      "folder": "initial",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên nhận gửi xe tại Long Hồ",
+      "template": "mau-hoa-don-bien-nhan",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV004.json"
+      },
+      "summary": "Biên nhận ghi nhận thời điểm phương tiện vào và rời bãi gửi xe.",
+      "documentTypeLabel": "Biên nhận gửi xe · NV04",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV004 · Biên nhận gửi xe",
+      "assets": []
+    },
+    {
+      "id": "ev005",
+      "code": "EV005",
+      "folder": "initial",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh hiện trường ngăn kéo thu ngân",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV005.json"
+      },
+      "summary": "Ảnh hiện trường ghi nhận ngăn kéo thu ngân và ổ khóa.",
+      "documentTypeLabel": "Ảnh hiện trường",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV005 · Ảnh hiện trường ngăn kéo thu ngân",
+      "assets": []
+    },
+    {
+      "id": "ev006",
+      "code": "EV006",
+      "folder": "followup",
+      "stage": 1,
+      "type": "document",
+      "title": "Sao kê tài khoản cá nhân",
+      "template": "mau-sao-ke-ngan-hang",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV006.json"
+      },
+      "summary": "Sao kê ghi nhận khoản nộp tiền mặt và khoản thanh toán nợ trong tài khoản cá nhân.",
+      "documentTypeLabel": "Sao kê ngân hàng · NV02",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV006 · Sao kê tài khoản cá nhân",
+      "assets": []
+    },
+    {
+      "id": "ev007",
+      "code": "EV007",
+      "folder": "followup",
+      "stage": 1,
+      "type": "document",
+      "title": "Email nhắc hạn thanh toán",
+      "template": "mau-email",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV007.json"
+      },
+      "summary": "Email nhắc khoản nợ cá nhân đến hạn thanh toán ngày hôm sau.",
+      "documentTypeLabel": "Email · NV02",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV007 · Email nhắc hạn thanh toán",
+      "assets": []
+    },
+    {
+      "id": "ev008",
+      "code": "EV008",
+      "folder": "followup",
+      "stage": 1,
+      "type": "document",
+      "title": "Sổ ghi chép cá nhân",
+      "template": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV008.json"
+      },
+      "summary": "Ghi chép liên quan đến việc tự ý bán thùng carton cũ của cửa hàng.",
+      "documentTypeLabel": "Sổ ghi chép · NV03",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV008 · Sổ ghi chép cá nhân",
+      "assets": []
+    },
+    {
+      "id": "ev009",
+      "code": "EV009",
+      "folder": "followup",
+      "stage": 1,
+      "type": "document",
+      "title": "Lịch sử hành trình GPS",
+      "template": "mau-vi-tri-gps",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV009.json"
+      },
+      "summary": "Dữ liệu hành trình thiết bị định vị của NV03 trong chuyến giao hàng.",
+      "documentTypeLabel": "Lịch sử GPS · NV03",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV009 · Lịch sử hành trình GPS",
+      "assets": []
+    },
+    {
+      "id": "ev010",
+      "code": "EV010",
+      "folder": "followup",
+      "stage": 1,
+      "type": "document",
+      "title": "Hồ sơ bàn giao và biên nhận giao hàng",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-001-mon-do-that-lac/docs/EV010.json"
+      },
+      "summary": "Hồ sơ gồm xác nhận bàn giao phong bì cho NV02 và biên nhận chuyến giao hàng của NV03.",
+      "documentTypeLabel": "Hồ sơ đối chiếu nội bộ",
+      "timestampLabel": "16/12/2026",
+      "contentMarkdown": "EV010 · Hồ sơ bàn giao và biên nhận giao hàng",
+      "assets": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "ST01",
+      "title": "Phong bì biến mất",
+      "tasks": [
+        {
+          "id": "s0-check-pos",
+          "type": "choice",
+          "question": "Theo nhật ký hệ thống, thời điểm nào ngăn kéo tiền được mở bằng tài khoản thu ngân HAN02?",
+          "options": [
+            {
+              "id": "time-2031",
+              "label": "20:31"
+            },
+            {
+              "id": "time-2043",
+              "label": "20:43"
+            },
+            {
+              "id": "time-2052",
+              "label": "20:52"
+            },
+            {
+              "id": "time-2105",
+              "label": "21:05"
+            }
+          ],
+          "answer": "time-2043",
+          "hints": [
+            "Mở EV003 và chú ý dòng ghi nhận thao tác mở ngăn kéo thu ngân."
+          ]
+        }
+      ],
+      "outro": "Mốc thao tác trên hệ thống đã được xác định. Hồ sơ cần được mở rộng để đối chiếu dòng tiền và các hướng nghi vấn còn lại.",
+      "explain": "EV003 ghi nhận tài khoản HAN02 mở ngăn kéo thu ngân lúc 20:43. Đây là tài khoản POS cá nhân; cần đối chiếu mốc này với lời khai trong EV002 và các tài liệu ở giai đoạn tiếp theo."
+    },
+    {
+      "id": "ST02",
+      "title": "Dấu vết của dòng tiền",
+      "tasks": [
+        {
+          "id": "s1-final-conclusion",
+          "type": "choice",
+          "question": "Ai là người thực hiện hành vi lấy phong bì tiền mặt 14.600.000đ?",
+          "options": [
+            {
+              "id": "suspect-nv01",
+              "label": "NV01 — Trần Quốc Minh"
+            },
+            {
+              "id": "suspect-nv02",
+              "label": "NV02 — Lê Ngọc Hân"
+            },
+            {
+              "id": "suspect-nv03",
+              "label": "NV03 — Phạm Đức Toàn"
+            },
+            {
+              "id": "suspect-nv04",
+              "label": "NV04 — Nguyễn Thị Thu Hà"
+            }
+          ],
+          "answer": "suspect-nv02",
+          "suspectAnswer": "nv02",
+          "submitEvidence": {
+            "ids": [
+              "ev003",
+              "ev006"
+            ],
+            "min": 2
+          },
+          "hints": [
+            "Đối chiếu tài khoản cá nhân mở ngăn kéo với tài khoản nhận khoản tiền mặt có giá trị trùng khớp.",
+            "Hai tài liệu cần thiết là EV003 và EV006."
+          ]
+        }
+      ],
+      "outro": "Các chứng cứ trọng yếu đã được đối chiếu. Người chơi cần phân biệt đáp án theo canon với giới hạn chứng minh của nhật ký thao tác và dữ liệu dòng tiền.",
+      "explain": "EV003 ghi nhận tài khoản POS HAN02 mở ngăn kéo lúc 20:43 nhưng không xác định trực tiếp người thao tác. EV006 ghi nhận tài khoản cá nhân của Lê Ngọc Hân nộp tiền mặt 14.600.000đ lúc 21:11 và thanh toán khoản nợ 13.900.000đ lúc 21:17, nhưng không xác định nguồn gốc tiền nộp. Hai tài liệu tạo nghi vấn mạnh nhất đối với NV02; chúng không trực tiếp chứng minh người thao tác POS hoặc tiền nộp ATM chính là tiền trong phong bì. "
+    }
+  ],
+  "ending": [
+    {
+      "title": "Kết luận điều tra",
+      "text": "Người lấy phong bì là Lê Ngọc Hân, nhân viên thu ngân NV02. Lúc 20:25 ngày 16/12/2026, Trần Quốc Minh đã trực tiếp giao phong bì tiền mặt 14.600.000đ cho Hân để cất vào ngăn kéo thu ngân. Hân biết số tiền bên trong và có quyền tiếp cận ngăn kéo trong ca làm."
+    },
+    {
+      "title": "Ngoại phạm bị phá vỡ",
+      "text": "Lúc 20:31, Hân nhắn trong nhóm làm việc rằng mình đã rời cửa hàng. Tuy nhiên, EV003 ghi nhận tài khoản POS cá nhân HAN02 mở ngăn kéo thu ngân lúc 20:43. EV002 xác nhận tài khoản POS của mỗi nhân viên là tài khoản riêng, không dùng chung. Điều này khiến lời nhắn của Hân rằng đã rời cửa hàng lúc 20:31 trở nên đáng nghi; tuy nhiên, nhật ký định danh tài khoản chứ không trực tiếp định danh người thao tác hoặc chứng minh Hân vẫn có mặt tại cửa hàng. "
+    },
+    {
+      "title": "Dấu vết dòng tiền",
+      "text": "Lúc 21:11, tài khoản ngân hàng cá nhân của Hân ghi nhận giao dịch nộp tiền mặt 14.600.000đ qua ATM — trùng giá trị với số tiền trong phong bì bị mất. Sáu phút sau, Hân thanh toán khoản nợ cá nhân 13.900.000đ. EV007 xác nhận khoản nợ này đến hạn ngày 17/12/2026. Các giao dịch củng cố nghi vấn về động cơ và dòng tiền, nhưng sao kê không xác định nguồn gốc tiền mặt hoặc chứng minh đó là tiền trong phong bì. "
+    },
+    {
+      "title": "Các hướng nghi vấn còn lại",
+      "text": "EV004 ghi tên Nguyễn Thị Thu Hà trên biên nhận gửi xe tại Long Hồ, nhưng không có biển số hoặc mã phương tiện để xác minh chiếc xe do Hà sử dụng; vì vậy tài liệu này không loại trừ tuyệt đối Hà. Phạm Đức Toàn có bí mật tự ý bán thùng carton cũ. EV009 định vị thiết bị GPS được gán cho Toàn, còn EV010 ghi nhận Toàn hoàn tất giao hàng lúc 20:46; các dữ kiện này hỗ trợ hướng đối chiếu nhưng không tự chứng minh vị trí của Toàn lúc 20:43. Bí mật bán carton là sai phạm riêng, không phải bằng chứng lấy phong bì. "
+    },
+    {
+      "title": "Khép lại hồ sơ",
+      "text": "Theo sự thật canon của vụ án, người lấy phong bì là Lê Ngọc Hân. Trong hồ sơ chứng cứ, EV003 và EV006 là hai tài liệu trọng yếu tạo nghi vấn mạnh nhất đối với Hân: EV003 ghi nhận tài khoản HAN02 mở ngăn kéo lúc 20:43; EV006 ghi nhận tài khoản cá nhân của Hân nộp tiền mặt 14.600.000đ lúc 21:11 và thanh toán khoản nợ 13.900.000đ lúc 21:17. Tuy nhiên, hai tài liệu này chưa trực tiếp chứng minh Hân là người thao tác POS hoặc tiền nộp ATM có nguồn gốc từ phong bì. Vì vậy cần phân biệt đáp án canon với mức độ chứng minh mà hồ sơ hiện có thể hỗ trợ. "
+    }
+  ]
+}

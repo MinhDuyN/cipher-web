@@ -1,0 +1,47 @@
+{
+  "id": "EV004",
+  "mau": "mau-hoa-don-bien-nhan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "BIÊN NHẬN GỬI XE"
+        },
+        {
+          "t": "p",
+          "text": "Trung tâm mua sắm tại Long Hồ · Ngày 16/12/2026"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Thông tin",
+              "Nội dung"
+            ],
+            [
+              "Khách gửi",
+              "Nguyễn Thị Thu Hà · NV04"
+            ],
+            [
+              "Ngày gửi",
+              "16/12/2026"
+            ],
+            [
+              "Giờ vào bãi",
+              "20:24"
+            ],
+            [
+              "Giờ ra bãi",
+              "21:02"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Biên nhận ghi nhận thời điểm phương tiện vào và rời bãi gửi xe. Biên nhận không thể hiện biển số hoặc mã phương tiện; tên khách gửi không đủ để xác định ai thực tế sử dụng phương tiện."
+        }
+      ]
+    ]
+  }
+}

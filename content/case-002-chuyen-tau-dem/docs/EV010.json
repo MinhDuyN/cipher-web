@@ -1,0 +1,40 @@
+{
+  "id": "EV010",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Điện thoại công vụ · Lê Trọng Nghĩa",
+    "sec": "SIM di động · 0900 000 005 · Giờ mạng viễn thông GMT+7",
+    "call": [
+      [
+        "23:18",
+        "in",
+        "Chủ hàng ký gửi · Ga Đông Hà",
+        "00:42"
+      ],
+      [
+        "00:48",
+        "out",
+        "0900 000 008 · Hồ Văn Nam",
+        "00:28"
+      ],
+      [
+        "04:22",
+        "out",
+        "0900 000 009 · Thiếu tá Lê Minh Hoàng",
+        "01:45"
+      ]
+    ],
+    "sms": [
+      [
+        "23:22",
+        "14/11/2026 · Chủ hàng ký gửi Ga Đông Hà",
+        "Hai kiện rượu ngoại anh vừa nhận trực tiếp qua cửa lên xuống Đầu B Toa 04 ở Ga Đông Hà lúc nãy có một thùng bị nghiêng thấm ướt giấy bọc rồi đấy anh Nghĩa. Qua Ga Huế tàu chạy êm anh tranh thủ xuống Tủ đồ vải Đầu B quấn nilon kỹ lại kẻo mùi ra hành lang, vào Đà Nẵng bên em gửi đủ 3.000.000đ tiền công như hẹn."
+      ],
+      [
+        "04:25",
+        "15/11/2026 · 0900 000 009",
+        "Anh Nghĩa giữ nguyên hiện trường Khoang 03 và đóng chốt cửa nối Toa 04, tổ công tác đang di chuyển ra Đường ray số 3."
+      ]
+    ]
+  }
+}

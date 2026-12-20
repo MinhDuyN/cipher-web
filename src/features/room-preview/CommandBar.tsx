@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Compass,
   FolderOpen,
   HelpCircle,
@@ -32,6 +33,9 @@ interface CommandBarProps {
   taskAvailable: boolean;
   submissionRequired: boolean;
   score: number;
+  notebookOpen?: boolean;
+  notebookCount?: number;
+  onToggleNotebook?: () => void;
 }
 
 export function CommandBar({
@@ -53,6 +57,9 @@ export function CommandBar({
   taskAvailable,
   submissionRequired,
   score,
+  notebookOpen = false,
+  notebookCount = 0,
+  onToggleNotebook,
 }: CommandBarProps) {
   const progressPercent = Math.round(
     (completedMissionsCount / Math.max(totalMissionsCount, 1)) * 100,
@@ -180,6 +187,29 @@ export function CommandBar({
               </span>
             )}
           </button>
+
+          {onToggleNotebook && (
+            <button
+              type="button"
+              onClick={onToggleNotebook}
+              className={[
+                'relative inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-medium transition-colors',
+                notebookOpen
+                  ? 'border-brass bg-brass/20 text-brass-soft'
+                  : 'border-hairline-strong bg-charcoal text-ink-primary hover:border-brass/60',
+              ].join(' ')}
+              aria-label="Mở sổ tay thám tử"
+              aria-expanded={notebookOpen}
+            >
+              <BookOpen className="h-3.5 w-3.5 text-brass" />
+              <span className="hidden sm:inline">Sổ tay</span>
+              {notebookCount > 0 && (
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brass px-1 font-mono text-[10px] font-bold text-obsidian">
+                  {notebookCount}
+                </span>
+              )}
+            </button>
+          )}
 
           <button
             type="button"

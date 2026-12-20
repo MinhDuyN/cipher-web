@@ -1,0 +1,81 @@
+{
+  "id": "EV012",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "app": "Sông Hàn Rail CCTV · Đầu ghi GPS đồng bộ GMT+7",
+    "blocks": [
+      {
+        "t": "frame",
+        "src": "images/case-002-chuyen-tau-dem_EV012_01.png",
+        "cam": "CAM-04B · Đầu B Toa 04 (Cửa Khoang 06, Tủ đồ vải kỹ thuật & WC)",
+        "time": "15/11/2026 00:54"
+      },
+      {
+        "t": "frame",
+        "src": "images/case-002-chuyen-tau-dem_EV012_02.png",
+        "cam": "CAM-04B · Đầu B Toa 04 (Cửa Khoang 06, Tủ đồ vải kỹ thuật & WC)",
+        "time": "15/11/2026 01:14"
+      },
+      {
+        "t": "frame",
+        "src": "images/case-002-chuyen-tau-dem_EV012_03.png",
+        "cam": "CAM-04B · Đầu B Toa 04 (Cửa Khoang 06, Tủ đồ vải kỹ thuật & WC)",
+        "time": "15/11/2026 01:30"
+      },
+      {
+        "t": "log",
+        "title": "Nhật ký chuyển động CAM-04B (00:50 – 04:20 ngày 15/11/2026)",
+        "rows": [
+          [
+            "00:54",
+            "Vào Khoang 06",
+            "p",
+            "Bùi Khắc Duy kéo vali tới cuối toa, quẹt thẻ mở cửa Khoang 06 lần đầu rồi đóng cửa."
+          ],
+          [
+            "01:05",
+            "Rời Khoang 06",
+            "p",
+            "Bùi Khắc Duy mở cửa Khoang 06 đi ngược lên phía hành lang Khoang 01–05."
+          ],
+          [
+            "01:09",
+            "Vào Khoang 06",
+            "p",
+            "Bùi Khắc Duy quay lại quẹt thẻ vào Khoang 06; cửa Khoang 06 đóng kín liên tục không mở thêm lần nào tới 04:18."
+          ],
+          [
+            "01:14",
+            "Vào Tủ kỹ thuật",
+            "p",
+            "Tiếp viên Lê Trọng Nghĩa đi bộ xuống Đầu B (không đẩy xe phục vụ, trên cổ áo gile không đeo dây thẻ tổng), mở khóa cơ chui vào Tủ đồ vải kỹ thuật và khép cửa từ bên trong."
+          ],
+          [
+            "01:30",
+            "Vào khu WC",
+            "p",
+            "Đặng Thu Hà (áo cardigan len màu be, tóc búi kẹp đồi mồi) xuống bồn rửa mặt Đầu B vốc nước rửa mặt, sau đó bước vào buồng WC chốt cửa lúc 01:33."
+          ],
+          [
+            "01:43",
+            "Rời khu WC",
+            "p",
+            "Đặng Thu Hà mở cửa buồng WC ra rửa tay và đi ngược về phía hành lang Khoang 01–05."
+          ],
+          [
+            "01:46",
+            "Rời Tủ kỹ thuật",
+            "p",
+            "Tiếp viên Lê Trọng Nghĩa bước ra khỏi Tủ đồ vải kỹ thuật, khóa cửa tủ và đi ngược lên hành lang."
+          ],
+          [
+            "04:18",
+            "Rời Khoang 06",
+            "p",
+            "Bùi Khắc Duy mở cửa Khoang 06 kéo vali chuẩn bị xuống Ga Đà Nẵng. Cửa nối Toa 05 nguyên niêm phong suốt đêm."
+          ]
+        ]
+      }
+    ]
+  }
+}

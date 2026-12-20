@@ -1,0 +1,23 @@
+{
+  "id": "EV007",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "Hộp thư điện tử",
+      "mails": [
+        {
+          "subject": "Nhắc hạn thanh toán khoản vay",
+          "from": "Bộ phận nhắc nợ · Đơn vị cho vay",
+          "to": "Lê Ngọc Hân",
+          "body": [
+            "Chào chị Hân,",
+            "Hệ thống ghi nhận khoản thanh toán cá nhân của chị còn 13.900.000đ.",
+            "Khoản thanh toán này đến hạn vào ngày 17/12/2026. Đề nghị chị hoàn tất đúng hạn để tránh phát sinh phí chậm thanh toán.",
+            "Trân trọng,",
+            "Bộ phận nhắc nợ."
+          ]
+        }
+      ]
+    }
+  }
+}

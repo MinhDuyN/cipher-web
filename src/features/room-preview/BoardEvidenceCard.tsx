@@ -1,9 +1,11 @@
-import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
+import type {
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from 'react';
 import {
   Camera,
   Clock,
   Cpu,
-  Eye,
   FileSearch,
   FileText,
   Link2,
@@ -18,6 +20,10 @@ import type {
 import { AssetImage } from '@/components/ui/AssetImage';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { EvidenceTemplateDocument } from './EvidenceTemplateDocument';
+import {
+  extractCharacterPortraitMeta,
+  getEvidenceInternalPageInfo,
+} from './detectiveWorkspaceUtils';
 
 interface BoardEvidenceCardProps {
   item: UnlockedPlayerEvidenceDTO;
@@ -41,8 +47,30 @@ const CATEGORY_ICON: Record<EvidenceCategory, typeof FileText> = {
 };
 
 export const BOARD_CARD_WIDTH = 272;
-export const BOARD_CARD_HEIGHT = 320;
-export const BOARD_CHARACTER_CARD_HEIGHT = 252;
+export const BOARD_CARD_HEIGHT = 328;
+export const BOARD_CHARACTER_CARD_HEIGHT = 282;
+
+function RedPushpin({ isLinkSource }: { isLinkSource: boolean }) {
+  return (
+    <div
+      className="pointer-events-none absolute -top-2 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center"
+      aria-hidden="true"
+    >
+      <span
+        className={[
+          'h-[18px] w-[18px] rounded-full border shadow-[0_4px_8px_rgba(0,0,0,0.65)] transition-transform group-hover:scale-105',
+          isLinkSource
+            ? 'border-[#ffe4e1] ring-2 ring-[#ff8b80]'
+            : 'border-[#7a130e]/70',
+        ].join(' ')}
+        style={{
+          background:
+            'radial-gradient(circle at 34% 30%, #ff857a 0%, #dc2f26 52%, #86150f 100%)',
+        }}
+      />
+    </div>
+  );
+}
 
 export function BoardEvidenceCard({
   item,
@@ -60,14 +88,30 @@ export function BoardEvidenceCard({
   const primaryAssetUrl = primaryAsset
     ? getValidatedAssetDeliveryUrl(primaryAsset)
     : null;
+
+  const isPhotoCard =
+    !isCharacter &&
+    (item.template === 'mau-anh-hien-truong' ||
+      item.template === 'mau-camera-giam-sat' ||
+      (Boolean(primaryAssetUrl) && !item.templateData));
+
+  const pageInfo = getEvidenceInternalPageInfo(item);
+  const characterMeta = isCharacter ? extractCharacterPortraitMeta(item) : null;
+
   const previewScale =
     item.template === 'mau-tin-nhan-chat' || item.template === 'mau-cuoc-goi-sms'
-      ? 0.7
-      : item.template === 'mau-anh-hien-truong'
-        ? 0.62
-        : item.templateData
-          ? 0.65
-          : 1;
+      ? 0.56
+      : item.template === 'mau-nhat-ky-he-thong' ||
+          item.template === 'mau-sao-ke-ngan-hang' ||
+          item.template === 'mau-email'
+        ? 0.46
+        : 0.42;
+
+  const selectionFrameClass = isLinkSource
+    ? 'ring-2 ring-[#FF7F72] shadow-[0_18px_42px_rgba(220,47,38,0.45)]'
+    : isSelected
+      ? 'ring-2 ring-[#F2C66D] shadow-[0_18px_42px_rgba(242,198,109,0.34)]'
+      : 'group-hover:ring-2 group-hover:ring-[#F2C66D]/75';
 
   return (
     <div
@@ -80,79 +124,136 @@ export function BoardEvidenceCard({
         transform: `translate3d(${sessionState.boardPosition.x}px, ${sessionState.boardPosition.y}px, 0) rotate(${showPinRotation ? sessionState.boardPosition.rotation : 0}deg)`,
       }}
       className={[
-        'group absolute top-0 left-0 select-none overflow-hidden rounded-md border bg-[#171B23] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.58)] transition-[border-color,box-shadow,filter]',
+        'group absolute top-0 left-0 select-none pt-1 transition-transform',
         hasLinkSource ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing',
         isLinkSource
-          ? 'z-30 border-[#FF7F72] ring-2 ring-[#FF7F72]/75 shadow-[0_18px_42px_rgba(184,74,74,0.42)]'
+          ? 'z-30'
           : isSelected
-            ? 'z-20 border-[#F2C66D] ring-2 ring-[#F2C66D]/70 shadow-[0_18px_42px_rgba(242,198,109,0.28)]'
-            : 'z-10 border-[#536174] hover:z-40 hover:border-[#F2C66D] hover:ring-2 hover:ring-[#F2C66D]/65 hover:brightness-110 hover:shadow-[0_18px_42px_rgba(242,198,109,0.25)]',
+            ? 'z-20'
+            : 'z-10 hover:z-40',
       ].join(' ')}
     >
-      <div
-        className={[
-          'pointer-events-none absolute inset-x-3 top-3 z-30 flex items-center justify-between gap-2 transition-opacity',
-          isSelected || isLinkSource
-            ? 'opacity-100'
-            : 'opacity-0 group-hover:opacity-100',
-        ].join(' ')}
-        aria-hidden="true"
-      >
-        <span className="inline-flex min-w-0 items-center gap-1.5 rounded border border-white/20 bg-[#090C11]/95 px-2 py-1 font-mono text-[9px] font-bold tracking-wider text-[#F2C66D] shadow-lg">
-          {hasLinkSource && !isLinkSource ? (
-            <Link2 className="h-3 w-3 shrink-0" />
-          ) : isCharacter ? (
-            <UserRound className="h-3 w-3 shrink-0" />
-          ) : (
-            <Eye className="h-3 w-3 shrink-0" />
-          )}
-          <span className="truncate">{item.code}</span>
-        </span>
-      </div>
+      <RedPushpin isLinkSource={isLinkSource} />
 
-      {!isCharacter && (
+      {/* Link mode floating hint */}
+      {hasLinkSource && !isLinkSource && (
         <div
-          className="pointer-events-none absolute -top-2.5 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center"
+          className="pointer-events-none absolute top-3 left-1/2 z-40 -translate-x-1/2 opacity-0 transition-opacity group-hover:opacity-100"
           aria-hidden="true"
         >
-          <span
-            className={[
-              'h-4 w-4 rounded-full border shadow-[0_3px_6px_rgba(0,0,0,0.75)]',
-              isLinkSource
-                ? 'border-[#F5B4B4] bg-[#C85252]'
-                : 'border-[#E8CCA4] bg-brass',
-            ].join(' ')}
-          />
+          <span className="inline-flex items-center gap-1 rounded bg-[#090C11]/95 px-2 py-0.5 font-mono text-[9.5px] font-bold text-[#F2C66D] shadow-lg">
+            <Link2 className="h-3 w-3" />
+            Nối dây
+          </span>
         </div>
       )}
 
-      {isCharacter ? (
-        <div className="flex h-full items-center justify-center overflow-hidden rounded-sm bg-gradient-to-br from-[#1F242E] via-[#141820] to-[#0C0E13]">
-          <div className="relative h-full aspect-[3/4]">
-            <AssetImage
-              src={primaryAssetUrl}
-              alt={primaryAsset?.altText ?? item.title}
-              className="h-full w-full object-contain"
-              fallback={
-                <div className="flex h-full w-full items-center justify-center text-brass">
-                  <Icon className="h-10 w-10" aria-hidden="true" />
-                </div>
-              }
-            />
-            {item.isVictim && (
+      {isCharacter && characterMeta ? (
+        <div className="flex h-full flex-col items-center">
+          {/* Polaroid white-bordered portrait */}
+          <div
+            className={[
+              'relative w-[178px] rounded-[2px] border border-[#ddd7ca] bg-[#faf8f3] p-2 pb-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.62)] transition-shadow',
+              selectionFrameClass,
+            ].join(' ')}
+          >
+            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#e4e0d7]">
+              <AssetImage
+                src={primaryAssetUrl}
+                alt={primaryAsset?.altText ?? characterMeta.name}
+                className="h-full w-full object-cover"
+                fallback={
+                  <div className="flex h-full w-full items-center justify-center text-[#7a7468]">
+                    <Icon className="h-10 w-10" aria-hidden="true" />
+                  </div>
+                }
+              />
+              {characterMeta.isVictim && (
+                <span
+                  role="img"
+                  aria-label="Nạn nhân"
+                  className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rotate-[-2deg] border-2 border-[#b3261e] bg-[#fbf9f3]/95 py-0.5 text-center font-mono text-[10.5px] font-extrabold tracking-[0.16em] text-[#b3261e] shadow-md"
+                >
+                  NẠN NHÂN
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Detached dossiervn-style paper name & age strip */}
+          <div className="mt-1.5 w-[206px] rounded-[2px] border border-[#d5cebf] bg-[#f4efe4] px-2.5 py-1 text-center shadow-[0_5px_14px_rgba(0,0,0,0.5)]">
+            <p className="truncate text-[12px] leading-tight">
               <span
-                role="img"
-                aria-label="Nạn nhân"
-                className="pointer-events-none absolute right-1 bottom-2 rotate-[-3deg] border-2 border-[#a3332c] bg-[#f7f4ed]/95 px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.16em] text-[#a3332c] shadow-md"
+                className={
+                  characterMeta.isVictim
+                    ? 'font-bold text-[#b3261e]'
+                    : 'font-bold text-[#1a1917]'
+                }
               >
-                NẠN NHÂN
+                {characterMeta.name}
+              </span>
+              {characterMeta.age && (
+                <span className="font-medium text-[#524e46]">
+                  {' '}
+                  · {characterMeta.age}
+                </span>
+              )}
+            </p>
+          </div>
+        </div>
+      ) : isPhotoCard ? (
+        <figure className="flex h-full flex-col justify-start pt-1">
+          {/* White-bordered landscape photo print */}
+          <div
+            className={[
+              'relative w-full rounded-[2px] border border-[#ddd7ca] bg-[#faf8f3] p-2 shadow-[0_14px_30px_rgba(0,0,0,0.62)] transition-shadow',
+              selectionFrameClass,
+            ].join(' ')}
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#d0cbc0] bg-[#1e232a]">
+              <AssetImage
+                src={primaryAssetUrl}
+                alt={primaryAsset?.altText ?? item.title}
+                className="h-full w-full object-cover"
+                fallback={
+                  <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-[#9aa5b1]">
+                    {item.title}
+                  </div>
+                }
+              />
+              {pageInfo.shortBadge && (
+                <span className="absolute right-1.5 bottom-1.5 rounded-[2px] bg-[#16181d]/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shadow">
+                  {pageInfo.shortBadge}
+                </span>
+              )}
+            </div>
+
+            {sessionState.status === 'NEW' && (
+              <span className="absolute -top-1.5 -right-1 rotate-3 rounded-[2px] bg-[#c92a2a] px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold tracking-wider text-white uppercase shadow-md">
+                MỚI
               </span>
             )}
           </div>
-        </div>
+
+          {/* Detached paper label strip */}
+          <figcaption className="mt-2 flex items-center gap-1.5 rounded-[2px] border border-[#d5cebf] bg-[#f4efe4] px-2.5 py-1.5 shadow-[0_5px_14px_rgba(0,0,0,0.5)]">
+            <span className="shrink-0 font-mono text-[11px] font-extrabold text-[#b92b27]">
+              {item.code}
+            </span>
+            <span className="truncate text-[12px] font-semibold text-[#1c1b18]">
+              {item.title}
+            </span>
+          </figcaption>
+        </figure>
       ) : (
-        <figure className="mx-1 my-1 flex h-[286px] flex-col overflow-hidden rounded-sm">
-          <div className="relative min-h-0 flex-1 overflow-hidden border border-[#52565a] bg-[#f7f4ed]">
+        <figure className="mx-auto flex h-full w-[236px] flex-col">
+          {/* Pinned miniature A4 document sheet */}
+          <div
+            className={[
+              'relative min-h-0 flex-1 overflow-hidden rounded-[2px] border border-[#d7d0c2] bg-[#f6f3ec] shadow-[0_14px_30px_rgba(0,0,0,0.62)] transition-shadow',
+              selectionFrameClass,
+            ].join(' ')}
+          >
             {item.template && item.templateData ? (
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
@@ -163,39 +264,46 @@ export function BoardEvidenceCard({
                     minHeight: `${100 / previewScale}%`,
                   }}
                 >
-                  <EvidenceTemplateDocument item={item} assetUrl={primaryAssetUrl} />
+                  <EvidenceTemplateDocument
+                    item={item}
+                    assetUrl={primaryAssetUrl}
+                    activePage={0}
+                  />
                 </div>
               </div>
-            ) : primaryAssetUrl ? (
-              <AssetImage
-                src={primaryAssetUrl}
-                alt={primaryAsset?.altText ?? item.title}
-                className="h-full w-full bg-[#f7f4ed] object-contain"
-                fallback={
-                  <div className="flex h-full w-full items-center justify-center p-4 text-center font-serif text-sm text-[#45515d]">
-                    {item.title}
-                  </div>
-                }
-              />
             ) : (
-              <div className="h-full overflow-hidden p-4 text-[#17202a]">
-                <p className="font-serif text-center text-sm font-bold">{item.title}</p>
-                <p className="mt-3 line-clamp-8 font-serif text-xs leading-relaxed">
+              <div
+                className="h-full overflow-hidden p-4 text-[#1c1b18]"
+                style={{ fontFamily: 'var(--font-dossier)' }}
+              >
+                <p className="border-b border-[#ccc5b6] pb-2 text-center text-xs font-bold uppercase">
+                  {item.title}
+                </p>
+                <p className="mt-2.5 line-clamp-9 text-[11px] leading-relaxed text-[#33302b]">
                   {item.summary}
                 </p>
               </div>
             )}
+
             {sessionState.status === 'NEW' && (
-              <span className="absolute top-2 right-2 rotate-6 bg-[#B84A4A] px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-white uppercase shadow">
+              <span className="absolute top-1.5 right-1.5 rotate-3 rounded-[2px] bg-[#c92a2a] px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold tracking-wider text-white uppercase shadow-md">
                 MỚI
               </span>
             )}
+
+            {pageInfo.shortBadge && (
+              <span className="absolute right-2 bottom-2 rounded-[2px] bg-[#1c1e22]/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white shadow">
+                {pageInfo.shortBadge}
+              </span>
+            )}
           </div>
-          <figcaption className="flex h-9 shrink-0 items-center gap-2 border-t border-[#C69C6D] bg-[#10151D] px-2 font-mono text-[10px] text-white">
-            <span className="shrink-0 rounded border border-[#F08A7B]/60 bg-[#702D2A] px-1.5 py-0.5 font-bold text-[#FFE0D9] shadow-sm">
+
+          {/* Detached paper label strip */}
+          <figcaption className="mt-2 flex shrink-0 items-center gap-1.5 rounded-[2px] border border-[#d5cebf] bg-[#f4efe4] px-2.5 py-1.5 shadow-[0_5px_14px_rgba(0,0,0,0.5)]">
+            <span className="shrink-0 font-mono text-[11px] font-extrabold text-[#b92b27]">
               {item.code}
             </span>
-            <span className="truncate font-sans font-semibold tracking-normal text-[#F1F4F8]">
+            <span className="truncate text-[12px] font-semibold text-[#1c1b18]">
               {item.title}
             </span>
           </figcaption>

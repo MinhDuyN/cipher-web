@@ -1,0 +1,73 @@
+{
+  "id": "EV018",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CÔNG TY CP ĐẦU TƯ HẠ TẦNG HẢI VÂN NAM",
+            "BAN KIỂM SOÁT NỘI BỘ",
+            "Phụ lục: PL-07B/KT-ĐH"
+          ],
+          "date": "Đồng Hới, ngày 14/11/2026"
+        },
+        {
+          "t": "title",
+          "text": "PHỤ LỤC PL-07B · BÁO CÁO ĐỐI CHIẾU SAI PHẠM TẠM ỨNG VẬT TƯ",
+          "sub": "Bản gốc điện tử lưu trong thư mục niêm phong Backup_KT_DongHoi.zip"
+        },
+        {
+          "t": "p",
+          "text": "Qua kiểm tra thực tế sổ nhập kho bản giấy tại Kho vật tư Bắc Miền Trung (Đồng Hới) và đối chiếu với 04 ủy nhiệm chi tạm ứng đã giải ngân từ tháng 01/2026 đến tháng 10/2026 cho đối tác Công ty TNHH Thương mại Vật tư Minh Khôi (MST: 0409642518), xác định toàn bộ 04 lô thép và phụ gia trị giá 5.400.000.000đ hoàn toàn không có hàng nhập kho."
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Số chứng từ",
+              "Ngày giải ngân",
+              "Số tiền tạm ứng",
+              "Tài khoản ERP xác nhận khớp kho"
+            ],
+            [
+              "UNC-0118",
+              "19/01/2026",
+              "1.250.000.000đ",
+              "thao.pt@haivannam-infra.vn (Phan Thanh Thảo)"
+            ],
+            [
+              "UNC-0409",
+              "12/04/2026",
+              "1.400.000.000đ",
+              "thao.pt@haivannam-infra.vn (Phan Thanh Thảo)"
+            ],
+            [
+              "UNC-0722",
+              "08/07/2026",
+              "1.350.000.000đ",
+              "thao.pt@haivannam-infra.vn (Phan Thanh Thảo)"
+            ],
+            [
+              "UNC-1015",
+              "21/10/2026",
+              "1.400.000.000đ",
+              "thao.pt@haivannam-infra.vn (Phan Thanh Thảo)"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Xác minh hồ sơ đăng ký thuế cho thấy email khôi phục quản trị và thông tin liên hệ ban đầu của Công ty Minh Khôi trùng khớp với chuyên viên Phan Thanh Thảo. Đã trực tiếp thông báo yêu cầu Phan Thanh Thảo viết bản tự thú và phương án hoàn trả 5.400.000.000đ trước 08:00 ngày 16/11/2026; quá hạn sẽ chuyển toàn bộ hồ sơ sang Cơ quan CSĐT."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Trưởng ban Kiểm soát Nội bộ: Trần Quốc Bách"
+          ]
+        }
+      ]
+    ]
+  }
+}

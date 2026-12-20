@@ -1,0 +1,42 @@
+{
+  "id": "EV011",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#1c2430",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "Đồng Hới, 14/11/2026 · 20:45"
+          },
+          {
+            "t": "text",
+            "text": "Đã kiểm xong sổ kho giấy tại Đồng Hới. Chuyện Bắc Trường Phát giao thiếu độ dày mạ neo cáp 420.000.000đ (PL-07A) chỉ là phần nổi."
+          },
+          {
+            "t": "text",
+            "text": "Đối chiếu 4 phiếu nhập kho gốc mới lòi ra khoản tạm ứng 5.400.000.000đ chuyển cho một công ty vật tư ma (PL-07B) hoàn toàn không có hàng về bãi. Bảng đối chiếu ERP đã bị chính người trong ban kiểm toán chỉnh khớp giả."
+          },
+          {
+            "t": "s",
+            "text": "Về Đà Nẵng theo chuyến tàu ngày mai cùng đoàn."
+          },
+          {
+            "t": "i",
+            "text": "Đổi gấp sang chuyến tàu đêm TN19 mang hồ sơ giấy về trước để tránh bị cản trở trước cuộc họp sáng thứ Hai."
+          },
+          {
+            "t": "text",
+            "text": "Ghi nhớ mật khẩu tệp nén Backup_KT_DongHoi.zip (8 chữ số viết liền): [2 số giường thực nằm] + [4 số cuối mã đặt chỗ vé tàu thực đi] + [2 số hiệu Phụ lục sai phạm tỷ đồng PL-__B]."
+          },
+          {
+            "t": "sg",
+            "text": "Trần Quốc Bách"
+          }
+        ]
+      }
+    ]
+  }
+}

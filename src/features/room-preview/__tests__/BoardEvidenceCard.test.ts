@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { BoardEvidenceCard } from '../BoardEvidenceCard';
 
-describe('BoardEvidenceCard character portrait', () => {
-  it('shows only the full portrait and labels a victim in red', () => {
+describe('BoardEvidenceCard dossiervn-style cards', () => {
+  it('renders a white-bordered Polaroid portrait with victim stamp and only Name + Age label', () => {
     const item: UnlockedPlayerEvidenceDTO = {
       id: 'char-nv01',
       code: 'NV01',
@@ -17,14 +17,16 @@ describe('BoardEvidenceCard character portrait', () => {
       timestampLabel: 'Hồ sơ công khai',
       contentMarkdown: 'Hồ sơ nhân vật',
       isVictim: true,
-      assets: [{
-        assetId: 'nv1-1',
-        category: 'character',
-        deliveryType: 'public_static',
-        deliveryUrl: '/api/assets/public/case-001/nv1-1',
-        expiresAt: null,
-        altText: 'Chân dung',
-      }],
+      assets: [
+        {
+          assetId: 'nv1-1',
+          category: 'character',
+          deliveryType: 'public_static',
+          deliveryUrl: '/api/assets/public/case-001/nv1-1',
+          expiresAt: null,
+          altText: 'Chân dung',
+        },
+      ],
       boardPosition: { x: 0, y: 0, rotation: 0 },
     };
     const markup = renderToStaticMarkup(
@@ -51,8 +53,58 @@ describe('BoardEvidenceCard character portrait', () => {
     expect(markup).toContain('src="/api/assets/public/case-001/nv1-1"');
     expect(markup).toContain('aria-label="Nạn nhân"');
     expect(markup).toContain('NẠN NHÂN');
-    expect(markup).not.toContain('Trần Thị Mai');
-    expect(markup).not.toContain('63 tuổi');
-    expect(markup).not.toContain('Xem tài liệu');
+    expect(markup).toContain('Trần Thị Mai');
+    expect(markup).toContain('63 tuổi');
+    expect(markup).not.toContain('chủ nhà trọ Phú Thịnh');
+  });
+
+  it('renders page count badge and detached code+title paper strip on multi-page EV cards', () => {
+    const evItem: UnlockedPlayerEvidenceDTO = {
+      id: 'ev013',
+      code: 'EV013',
+      title: 'Báo cáo xác minh nhân thân & lời khai',
+      category: 'documents_records',
+      status: 'NEW',
+      summary: 'Báo cáo 2 trang.',
+      documentTypeLabel: 'Báo cáo',
+      timestampLabel: '15/11/2026',
+      contentMarkdown: '',
+      template: 'mau-giay-to-co-quan',
+      templateData: {
+        data: {
+          pages: [
+            [{ t: 'p', text: 'Trang 1' }],
+            [{ t: 'p', text: 'Trang 2' }],
+          ],
+        },
+      },
+      assets: [],
+      boardPosition: { x: 0, y: 0, rotation: 0 },
+    };
+
+    const markup = renderToStaticMarkup(
+      createElement(BoardEvidenceCard, {
+        item: evItem,
+        sessionState: {
+          sessionId: 'session-1',
+          evidenceId: evItem.id,
+          status: 'NEW',
+          boardPosition: evItem.boardPosition,
+          unlockedAt: null,
+          viewedAt: null,
+          pinnedAt: null,
+        },
+        isSelected: false,
+        isLinkSource: false,
+        hasLinkSource: false,
+        showPinRotation: false,
+        onPointerDownDrag: () => undefined,
+        onCardClick: () => undefined,
+      }),
+    );
+
+    expect(markup).toContain('EV013');
+    expect(markup).toContain('2 tr');
+    expect(markup).toContain('MỚI');
   });
 });

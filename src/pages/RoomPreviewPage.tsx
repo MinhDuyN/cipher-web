@@ -3,7 +3,16 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPanel';
 import { CommandBar } from '@/features/room-preview/CommandBar';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
+import { DetectiveNotebookModal } from '@/features/room-preview/DetectiveNotebookModal';
 import { DocumentViewerModal } from '@/features/room-preview/DocumentViewerModal';
+import {
+  findSiblingEvidenceGroup,
+  loadCaseHighlightsMap,
+  loadDetectiveNotebook,
+  saveCaseHighlightsMap,
+  saveDetectiveNotebook,
+  type DetectiveNoteEntry,
+} from '@/features/room-preview/detectiveWorkspaceUtils';
 import { ExitSessionDialog } from '@/features/room-preview/ExitSessionDialog';
 import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
 import {
@@ -60,14 +69,22 @@ function createConversationEvidence(
     const part = asRecord(rawPart);
     if (!part) return [];
     const partData = asRecord(part.data);
-    const chat = asRecord(partData?.chat);
+    const chat =
+      asRecord(partData?.chat) ??
+      (Array.isArray(partData?.blocks) ? partData : null);
     const phone = asRecord(partData?.d);
     const statement = asRecord(partData?.st);
     const mailContainer = asRecord(partData?.m);
     const firstMail = Array.isArray(mailContainer?.mails) ? asRecord(mailContainer.mails[0]) : null;
     const label = typeof part.label === 'string' ? part.label : '';
+    const rawChatTitle = typeof chat?.title === 'string' ? chat.title : '';
+    const rawChatMe = typeof chat?.me === 'string' ? chat.me.replace(/\s*\([^)]*\)\s*$/, '').trim() : '';
+    const formattedChatTitle =
+      rawChatTitle && rawChatMe && !rawChatTitle.toLowerCase().includes(rawChatMe.toLowerCase())
+        ? `${rawChatTitle} (chụp từ máy ${rawChatMe})`
+        : rawChatTitle;
     const title =
-      (typeof chat?.title === 'string' && chat.title) ||
+      formattedChatTitle ||
       (typeof phone?.title === 'string' && phone.title) ||
       (typeof statement?.title === 'string' && statement.title) ||
       (typeof firstMail?.subject === 'string' && firstMail.subject) ||
@@ -295,9 +312,17 @@ function RoomPreviewWorkspace({
   const [boardSyncWarning, setBoardSyncWarning] = useState<string | null>(null);
   const [showGameStartMenu, setShowGameStartMenu] = useState(true);
   const [gameLost, setGameLost] = useState(Boolean(initialBundle.gameFlow?.lost));
+  const [activePasswordFolderId, setActivePasswordFolderId] = useState<string | null>(null);
   const [folderPassword, setFolderPassword] = useState('');
   const [folderPasswordError, setFolderPasswordError] = useState<string | null>(null);
   const [isUnlockingFolder, setIsUnlockingFolder] = useState(false);
+  const [notebookOpen, setNotebookOpen] = useState(false);
+  const [detectiveNotes, setDetectiveNotes] = useState<DetectiveNoteEntry[]>(() =>
+    loadDetectiveNotebook(initialBundle.session.caseId),
+  );
+  const [highlightsByEvidence, setHighlightsByEvidence] = useState<
+    Record<string, string[]>
+  >(() => loadCaseHighlightsMap(initialBundle.session.caseId));
   const [settings, setSettings] = useState<RoomSettings>({
     showGrid: true,
     showConnections: true,
@@ -514,8 +539,22 @@ function RoomPreviewWorkspace({
     }
   };
 
+  const activePasswordFolder = useMemo(
+    () =>
+      activePasswordFolderId
+        ? bundle.passwordFolders.find((f) => f.id === activePasswordFolderId) ?? null
+        : null,
+    [activePasswordFolderId, bundle.passwordFolders],
+  );
+
+  const handleClosePasswordModal = () => {
+    setActivePasswordFolderId(null);
+    setFolderPassword('');
+    setFolderPasswordError(null);
+  };
+
   const handleFolderPasswordUnlock = async () => {
-    const folder = bundle.passwordFolders[0];
+    const folder = activePasswordFolder;
     if (!folder || !folderPassword.trim() || isUnlockingFolder) return;
     setIsUnlockingFolder(true);
     setFolderPasswordError(null);
@@ -526,6 +565,7 @@ function RoomPreviewWorkspace({
         { folderId: folder.id },
       );
       setFolderPassword('');
+      setActivePasswordFolderId(null);
       applyUpdatedBundle(updatedBundle);
     } catch (error) {
       setFolderPasswordError(
@@ -673,9 +713,103 @@ function RoomPreviewWorkspace({
     [missions],
   );
 
+  useEffect(() => {
+    setDetectiveNotes(loadDetectiveNotebook(session.caseId));
+    setHighlightsByEvidence(loadCaseHighlightsMap(session.caseId));
+  }, [session.caseId]);
+
+  const handleAddHighlights = (evidenceId: string, phrases: readonly string[]) => {
+    setHighlightsByEvidence((prev) => {
+      const existing = prev[evidenceId] ?? [];
+      const merged = Array.from(new Set([...existing, ...phrases]));
+      const next = { ...prev, [evidenceId]: merged };
+      saveCaseHighlightsMap(session.caseId, next);
+      return next;
+    });
+  };
+
+  const handleRemoveHighlight = (evidenceId: string, phrase: string) => {
+    setHighlightsByEvidence((prev) => {
+      const filtered = (prev[evidenceId] ?? []).filter(
+        (entry) => entry.toLowerCase() !== phrase.toLowerCase(),
+      );
+      const next = { ...prev, [evidenceId]: filtered };
+      saveCaseHighlightsMap(session.caseId, next);
+      return next;
+    });
+  };
+
+  const handleClearHighlights = (evidenceId: string) => {
+    setHighlightsByEvidence((prev) => {
+      const next = { ...prev, [evidenceId]: [] };
+      saveCaseHighlightsMap(session.caseId, next);
+      return next;
+    });
+  };
+
+  const handleAddDetectiveNote = (draft: {
+    evidenceId?: string;
+    evidenceCode?: string;
+    evidenceTitle?: string;
+    quote?: string;
+    content: string;
+  }) => {
+    const now = new Date().toISOString();
+    const entry: DetectiveNoteEntry = {
+      id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      evidenceId: draft.evidenceId,
+      evidenceCode: draft.evidenceCode,
+      evidenceTitle: draft.evidenceTitle,
+      quote: draft.quote,
+      content: draft.content,
+      createdAt: now,
+      updatedAt: now,
+    };
+    setDetectiveNotes((prev) => {
+      const next = [...prev, entry];
+      saveDetectiveNotebook(session.caseId, next);
+      return next;
+    });
+  };
+
+  const handleUpdateDetectiveNote = (
+    noteId: string,
+    patch: { content: string; quote?: string },
+  ) => {
+    const now = new Date().toISOString();
+    setDetectiveNotes((prev) => {
+      const next = prev.map((note) =>
+        note.id === noteId
+          ? {
+              ...note,
+              content: patch.content,
+              quote: patch.quote,
+              updatedAt: now,
+            }
+          : note,
+      );
+      saveDetectiveNotebook(session.caseId, next);
+      return next;
+    });
+  };
+
+  const handleDeleteDetectiveNote = (noteId: string) => {
+    setDetectiveNotes((prev) => {
+      const next = prev.filter((note) => note.id !== noteId);
+      saveDetectiveNotebook(session.caseId, next);
+      return next;
+    });
+  };
+
   const viewerItem = useMemo(
     () => displayEvidenceItems.find((item) => item.id === viewerEvidenceId) ?? null,
     [displayEvidenceItems, viewerEvidenceId],
+  );
+
+  const viewerSiblings = useMemo(
+    () =>
+      viewerItem ? findSiblingEvidenceGroup(viewerItem, displayEvidenceItems) : [],
+    [viewerItem, displayEvidenceItems],
   );
 
   const editingConnection = useMemo(
@@ -977,6 +1111,12 @@ function RoomPreviewWorkspace({
           (!bundle.gameFlow.task.requiresPassword || bundle.gameFlow.task.passwordUnlocked),
         )}
         score={bundle.gameFlow?.score ?? 1000}
+        notebookOpen={notebookOpen}
+        notebookCount={detectiveNotes.length}
+        onToggleNotebook={() => {
+          setSettingsOpen(false);
+          setNotebookOpen((prev) => !prev);
+        }}
       />
 
       <main className="relative flex flex-1 overflow-hidden">
@@ -986,6 +1126,37 @@ function RoomPreviewWorkspace({
             className="pointer-events-none absolute top-14 left-1/2 z-40 max-w-md -translate-x-1/2 rounded border border-[#C85454]/70 bg-charcoal/95 px-4 py-2 text-center text-xs text-[#F4B4B4] shadow-xl backdrop-blur-md"
           >
             {boardSyncWarning}
+          </div>
+        )}
+        {!activeStory && bundle.passwordFolders.length > 0 && (
+          <div className="absolute top-4 left-4 z-30 flex flex-col gap-2">
+            {bundle.passwordFolders.map((folder) => (
+              <button
+                key={folder.id}
+                type="button"
+                onClick={() => {
+                  setFolderPassword('');
+                  setFolderPasswordError(null);
+                  setActivePasswordFolderId(folder.id);
+                }}
+                className="group flex max-w-xs items-start gap-2.5 rounded-lg border border-brass/70 bg-charcoal/95 px-3.5 py-2.5 text-left shadow-xl backdrop-blur-md transition-colors hover:border-brass hover:bg-slate-panel"
+              >
+                <span className="mt-0.5 text-sm leading-none" aria-hidden="true">
+                  🔒
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-mono text-[10px] font-semibold tracking-wider text-brass-soft uppercase">
+                    {folder.code} · Hồ sơ khóa mật khẩu
+                  </span>
+                  <span className="mt-0.5 block truncate text-xs font-medium text-ink-primary">
+                    {folder.title}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] text-ink-muted group-hover:text-ink-secondary">
+                    Bấm để mở khóa sau khi đã tìm ra mật khẩu
+                  </span>
+                </span>
+              </button>
+            ))}
           </div>
         )}
         <EvidenceBoard
@@ -1039,6 +1210,28 @@ function RoomPreviewWorkspace({
           }
           onTogglePin={handleTogglePin}
           onClose={() => setViewerEvidenceId(null)}
+          siblingItems={viewerSiblings}
+          onSelectSibling={(siblingId) => handleOpenViewer(siblingId)}
+          highlightsByEvidence={highlightsByEvidence}
+          onAddHighlights={handleAddHighlights}
+          onRemoveHighlight={handleRemoveHighlight}
+          onClearHighlights={handleClearHighlights}
+          onSaveQuickNote={handleAddDetectiveNote}
+          onOpenNotebook={() => setNotebookOpen(true)}
+        />
+      )}
+
+      {notebookOpen && (
+        <DetectiveNotebookModal
+          caseTitle={caseHeader.caseTitle}
+          caseCode={caseHeader.caseCode}
+          notes={detectiveNotes}
+          unlockedEvidence={displayEvidenceItems}
+          onAddNote={handleAddDetectiveNote}
+          onUpdateNote={handleUpdateDetectiveNote}
+          onDeleteNote={handleDeleteDetectiveNote}
+          onOpenEvidence={(evidenceId) => handleOpenViewer(evidenceId)}
+          onClose={() => setNotebookOpen(false)}
         />
       )}
 
@@ -1129,33 +1322,62 @@ function RoomPreviewWorkspace({
         />
       )}
 
-      {!activeStory && !taskModalOpen && !submitModalOpen && bundle.passwordFolders[0] && (
+      {!activeStory && !taskModalOpen && !submitModalOpen && activePasswordFolder && (
         <div
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="folder-password-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) handleClosePasswordModal();
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') handleClosePasswordModal();
+          }}
         >
           <form
-            className="w-full max-w-sm rounded-lg border border-hairline-strong bg-charcoal p-5 shadow-2xl"
+            className="relative w-full max-w-md rounded-lg border border-hairline-strong bg-charcoal p-5 shadow-2xl"
             onSubmit={(event) => {
               event.preventDefault();
               void handleFolderPasswordUnlock();
             }}
           >
-            <p className="font-mono text-[10px] font-semibold tracking-wider text-brass-soft uppercase">
-              Hồ sơ được bảo vệ
-            </p>
-            <h2 id="folder-password-title" className="mt-1 font-serif text-lg font-semibold">
-              {bundle.passwordFolders[0].code} · {bundle.passwordFolders[0].title}
-            </h2>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] font-semibold tracking-wider text-brass-soft uppercase">
+                  Hồ sơ được bảo vệ · {activePasswordFolder.code}
+                </p>
+                <h2 id="folder-password-title" className="mt-1 font-serif text-lg font-semibold text-ink-primary">
+                  {activePasswordFolder.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={handleClosePasswordModal}
+                aria-label="Đóng hộp thoại mật khẩu để xem lại hồ sơ"
+                className="rounded border border-hairline px-2 py-1 text-xs text-ink-muted transition-colors hover:border-hairline-strong hover:text-ink-primary"
+              >
+                ✕
+              </button>
+            </div>
+            {activePasswordFolder.description && (
+              <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
+                {activePasswordFolder.description}
+              </p>
+            )}
+            {activePasswordFolder.passwordHint && (
+              <p className="mt-2.5 rounded border border-brass/30 bg-brass/10 px-3 py-2 text-xs leading-relaxed text-brass-soft">
+                {activePasswordFolder.passwordHint}
+              </p>
+            )}
             <label htmlFor="folder-password" className="mt-4 block text-xs text-ink-secondary">
-              Nhập mật khẩu để mở tài liệu
+              Nhập mật khẩu để mở khóa
             </label>
             <input
               id="folder-password"
               type="password"
               autoComplete="off"
+              autoFocus
               value={folderPassword}
               onChange={(event) => setFolderPassword(event.target.value)}
               className="mt-2 w-full rounded border border-hairline-strong bg-obsidian px-3 py-2 text-sm text-ink-primary focus:border-brass focus:outline-none"
@@ -1165,13 +1387,22 @@ function RoomPreviewWorkspace({
                 {folderPasswordError}
               </p>
             )}
-            <button
-              type="submit"
-              disabled={!folderPassword.trim() || isUnlockingFolder}
-              className="mt-4 w-full rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
-            </button>
+            <div className="mt-4 flex gap-2.5">
+              <button
+                type="button"
+                onClick={handleClosePasswordModal}
+                className="flex-1 rounded border border-hairline-strong bg-obsidian px-3 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-brass/60 hover:text-ink-primary"
+              >
+                Để sau · Xem lại tài liệu
+              </button>
+              <button
+                type="submit"
+                disabled={!folderPassword.trim() || isUnlockingFolder}
+                className="flex-1 rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
+              </button>
+            </div>
           </form>
         </div>
       )}

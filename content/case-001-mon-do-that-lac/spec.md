@@ -51,8 +51,7 @@ Hai dữ kiện này tạo nghi vấn mạnh đối với Hân, nhưng chưa t�
 - **Điện thoại:** `0900 000 001`
 - **Trạng thái:** Không phải nghi phạm
 - **Ngoại hình:** Cao khoảng 172 cm, vóc người trung bình hơi đậm; trán rộng, mặt trái xoan; tóc đen ngắn rẽ ngôi trái; có nốt ruồi nhỏ ở má phải.
-- **Trang phục thường ngày:** Áo polo, quần kaki, giày hoặc dép da.
-- **Trang phục ngày xảy ra vụ việc:** Áo polo xanh navy, quần kaki be, dép da đen.
+- **Trang phục lúc xảy ra vụ việc (dùng cho mọi ảnh):** Áo polo xanh navy, quần kaki be, dép da đen.
 - **Lời khai:** Đã giao phong bì cho thu ngân cất vào ngăn kéo rồi rời cửa hàng; quay lại thì phát hiện phong bì biến mất.
 - **Sự thật:** Rời cửa hàng lúc 20:32 và quay lại lúc 21:05. Không có động cơ lấy tiền.
 
@@ -63,8 +62,7 @@ Hai dữ kiện này tạo nghi vấn mạnh đối với Hân, nhưng chưa t�
 - **Điện thoại:** `0900 000 002`
 - **Trạng thái:** Nghi phạm — thủ phạm thực sự
 - **Ngoại hình:** Cao khoảng 160 cm, dáng người mảnh; mặt tròn, da sáng, mắt hai mí; tóc bob đen ngang vai hơi uốn; có vết sẹo nhỏ gần chân mày trái.
-- **Trang phục thường ngày:** Áo trơn, quần dài, giày thể thao.
-- **Trang phục ngày xảy ra vụ việc:** Áo màu kem, quần đen, giày thể thao trắng, túi tote vải màu nâu.
+- **Trang phục lúc xảy ra vụ việc (dùng cho mọi ảnh):** Áo màu kem, quần đen, giày thể thao trắng, túi tote vải màu nâu.
 - **Bí mật/động cơ:** Có khoản nợ cá nhân 13.900.000đ đến hạn ngày 17/12/2026.
 - **Lời khai:** Nói đã rời cửa hàng lúc 20:31.
 - **Sự thật:** Ở lại đến 20:52, dùng tài khoản POS cá nhân để mở ngăn kéo và lấy phong bì.
@@ -76,8 +74,7 @@ Hai dữ kiện này tạo nghi vấn mạnh đối với Hân, nhưng chưa t�
 - **Điện thoại:** `0900 000 003`
 - **Trạng thái:** Nghi phạm
 - **Ngoại hình:** Cao khoảng 168 cm, vai rộng, vóc người chắc; mặt vuông; tóc đen cắt ngắn; đeo kính gọng đen; có vết sẹo mờ ở cằm.
-- **Trang phục thường ngày:** Áo polo, quần jean, giày thể thao.
-- **Trang phục ngày xảy ra vụ việc:** Áo polo xanh đậm, quần jean xanh, giày thể thao xám.
+- **Trang phục lúc xảy ra vụ việc (dùng cho mọi ảnh):** Áo polo xanh đậm, quần jean xanh, giày thể thao xám.
 - **Bí mật:** Từng tự ý bán một phần thùng carton cũ để lấy tiền riêng.
 - **Lời khai:** Có chuyến giao hàng và không ở cửa hàng.
 - **Sự thật:** Toàn thực sự ở trên tuyến giao hàng trong khoảng thời gian quan trọng. Anh che giấu việc bán carton vì sợ bị kỷ luật, không liên quan đến vụ mất phong bì.
@@ -89,8 +86,7 @@ Hai dữ kiện này tạo nghi vấn mạnh đối với Hân, nhưng chưa t�
 - **Điện thoại:** `0900 000 004`
 - **Trạng thái:** Nghi phạm
 - **Ngoại hình:** Cao khoảng 155 cm, vóc người hơi đầy; mặt trái xoan tròn, mắt nhỏ; tóc đen ngang vai uốn nhẹ; có nốt ruồi nhỏ bên phải cổ.
-- **Trang phục thường ngày:** Áo hoa, quần tối màu, dép thấp.
-- **Trang phục ngày xảy ra vụ việc:** Áo cardigan nâu bên ngoài áo thun trắng, quần jean tối màu, dép nâu.
+- **Trang phục lúc xảy ra vụ việc (dùng cho mọi ảnh):** Áo cardigan nâu bên ngoài áo thun trắng, quần jean tối màu, dép nâu.
 - **Bí mật:** Từng mang một số vật dụng văn phòng còn dư của cửa hàng về nhà khi chưa xin phép.
 - **Lời khai:** Nói đã đi thẳng về nhà sau khi kết thúc công việc.
 - **Sự thật:** Rời cửa hàng lúc 20:15. EV004 có biên nhận gửi xe tại Long Hồ ghi tên NV04, với giờ vào bãi 20:24 và giờ ra bãi 21:02. Biên nhận không có biển số hoặc mã phương tiện, nên không đủ để xác minh phương tiện đó thuộc hoặc do Hà sử dụng, cũng không đủ để loại trừ tuyệt đối Hà khỏi nghi vấn.
@@ -102,8 +98,7 @@ Hai dữ kiện này tạo nghi vấn mạnh đối với Hân, nhưng chưa t�
 - **Điện thoại:** `0900 000 005`
 - **Trạng thái:** Không phải nghi phạm
 - **Ngoại hình:** Cao khoảng 175 cm, dáng người cao gầy; mặt dài, mũi thẳng; tóc đen ngắn gọn; đeo kính chữ nhật màu bạc.
-- **Trang phục thường ngày:** Áo sơ mi, quần tây, giày da.
-- **Trang phục ngày xảy ra vụ việc:** Áo sơ mi xanh nhạt, quần đen, áo khoác tối màu.
+- **Trang phục lúc xảy ra vụ việc (dùng cho mọi ảnh):** Áo sơ mi xanh nhạt, quần đen, áo khoác tối màu.
 - **Vai trò trong vụ án:** Tiếp nhận và rà soát thông tin điều tra; không có mặt tại cửa hàng trong thời điểm xảy ra vụ việc.
 
 ## A4. Dòng thời gian sự việc
@@ -1391,19 +1386,34 @@ Tọa độ tính theo phần trăm chiều rộng và chiều cao ảnh, gốc 
 
 ## C5.2. Chân dung nhân vật [SECRET]
 
-Chỉ tạo chân dung cho nhân vật có `suspect: true`. Case không có nạn nhân là con người.
+Tạo chân dung cho TẤT CẢ nhân vật trong `people[]` (NV01–NV05), gồm cả chủ cửa hàng và điều tra viên. Case không có nạn nhân là con người.
 
 | Tên file | NV | Mô tả — chép từ A3 | Khung |
 |---|---|---|---|
-| `case-001-mon-do-that-lac_NV02_01.jpg` | NV02 — Lê Ngọc Hân | Cao khoảng 160 cm, dáng người mảnh; mặt tròn, da sáng, mắt hai mí; tóc bob đen ngang vai hơi uốn; có vết sẹo nhỏ gần chân mày trái. Trang phục thường ngày: Áo trơn, quần dài, giày thể thao. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
-| `case-001-mon-do-that-lac_NV03_01.jpg` | NV03 — Phạm Đức Toàn | Cao khoảng 168 cm, vai rộng, vóc người chắc; mặt vuông; tóc đen cắt ngắn; đeo kính gọng đen; có vết sẹo mờ ở cằm. Trang phục thường ngày: Áo polo, quần jean, giày thể thao. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
-| `case-001-mon-do-that-lac_NV04_01.jpg` | NV04 — Nguyễn Thị Thu Hà | Cao khoảng 155 cm, vóc người hơi đầy; mặt trái xoan tròn, mắt nhỏ; tóc đen ngang vai uốn nhẹ; có nốt ruồi nhỏ bên phải cổ. Trang phục thường ngày: Áo hoa, quần tối màu, dép thấp. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
+| `case-001-mon-do-that-lac_NV01_01.jpg` | NV01 — Trần Quốc Minh | Cao khoảng 172 cm, vóc người trung bình hơi đậm; trán rộng, mặt trái xoan; tóc đen ngắn rẽ ngôi trái; có nốt ruồi nhỏ ở má phải. Trang phục: Áo polo xanh navy. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
+| `case-001-mon-do-that-lac_NV02_01.jpg` | NV02 — Lê Ngọc Hân | Cao khoảng 160 cm, dáng người mảnh; mặt tròn, da sáng, mắt hai mí; tóc bob đen ngang vai hơi uốn; có vết sẹo nhỏ gần chân mày trái. Trang phục: Áo màu kem. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
+| `case-001-mon-do-that-lac_NV03_01.jpg` | NV03 — Phạm Đức Toàn | Cao khoảng 168 cm, vai rộng, vóc người chắc; mặt vuông; tóc đen cắt ngắn; đeo kính gọng đen; có vết sẹo mờ ở cằm. Trang phục: Áo polo xanh đậm. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
+| `case-001-mon-do-that-lac_NV04_01.jpg` | NV04 — Nguyễn Thị Thu Hà | Cao khoảng 155 cm, vóc người hơi đầy; mặt trái xoan tròn, mắt nhỏ; tóc đen ngang vai uốn nhẹ; có nốt ruồi nhỏ bên phải cổ. Trang phục: Áo cardigan nâu bên ngoài áo thun trắng. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
+| `case-001-mon-do-that-lac_NV05_01.jpg` | NV05 — Đặng Hoàng Nam | Cao khoảng 175 cm, dáng người cao gầy; mặt dài, mũi thẳng; tóc đen ngắn gọn; đeo kính chữ nhật màu bạc. Trang phục: Áo sơ mi xanh nhạt, áo khoác tối màu. | Chính diện, vai trở lên, nền trơn, ánh sáng đều, **3:4** |
 
 **Quy tắc chung cho chân dung:**
 - Không chữ, số, logo, watermark hoặc tên nhân vật trên ảnh.
 - Không thêm phụ kiện hoặc đặc điểm nhận dạng chưa có trong mô tả.
 - Giữ đúng độ tuổi, vóc dáng, kiểu tóc và đặc điểm nhận dạng trong mô tả.
-- Trang phục thể hiện trang phục thường ngày như A3; không thay bằng trang phục ngày xảy ra vụ việc nếu khác mô tả.
+- Trang phục lấy từ mục "Trang phục lúc xảy ra vụ việc" ở A3 (bộ duy nhất của nhân vật). Ảnh chỉ từ vai trở lên nên chỉ thể hiện phần áo; không vẽ quần, giày, túi.
+
+## C5.3. Ảnh tiêu đề, chuyển cảnh, endgame
+
+Không ảnh nào có người, nên không cần ảnh tham chiếu chân dung. Bối cảnh khớp C5.1 (cửa hàng văn phòng phẩm nhỏ, đường Phạm Thái Bường, Vĩnh Long). Không thêm vật chứng hoặc chi tiết mới ngoài hồ sơ.
+
+| Tên file | Loại | Nội dung cảnh | Tỷ lệ |
+|---|---|---|---|
+| `case-001-mon-do-that-lac_cover_01.jpg` | Tiêu đề | Mặt tiền cửa hàng thiết bị văn phòng nhỏ vào chiều muộn, đèn bên trong còn sáng, cửa kính, không có người. Không tiết lộ diễn biến vụ án. | **16:9** |
+| `case-001-mon-do-that-lac_stage00_01.jpg` | Chuyển cảnh Stage 0 — Phong bì biến mất | Khu quầy thu ngân bên trong cửa hàng lúc cuối ca, không có người, ngăn kéo thu ngân đóng, ánh sáng trong nhà. | **16:9** |
+| `case-001-mon-do-that-lac_stage01_01.jpg` | Chuyển cảnh Stage 1 — Dấu vết của dòng tiền | Mặt tiền cửa hàng vào buổi tối, cửa đã đóng, ánh sáng từ đèn đường, không có người. | **16:9** |
+| `case-001-mon-do-that-lac_ending_01.jpg` | Endgame | Khu quầy thu ngân trong cửa hàng tối, chỉ còn một đèn bàn nhỏ chiếu sáng, ngăn kéo đóng, không có người. Không hiển thị phong bì hoặc tiền. | **16:9** |
+
+**Yêu cầu chung:** không chứa chữ, số, timestamp, logo, watermark (kể cả biển hiệu có chữ); phong cách ảnh thật chụp tại Việt Nam, không giống tranh minh họa hoặc poster.
 
 ---
 
@@ -1435,6 +1445,7 @@ Chỉ tạo chân dung cho nhân vật có `suspect: true`. Case không có nạ
 | 7 | Giờ giấc ở B khớp A4 | ✅ | EV002 đã chỉnh tin nhắn nhắc tài khoản POS của NV01 từ 20:33 về 20:30; thứ tự hiện tại là NV01 20:30, Hân 20:31, NV01 20:32.  |
 | 8 | Không có chữ x trong SĐT, không có tên thật của cơ sở kinh doanh | PARTIAL | Số điện thoại trong A3 đúng định dạng. Tên ngân hàng được ghi là hư cấu; tên cửa hàng “An Phúc” cần rà soát trùng tên doanh nghiệp/cơ sở thực tế tại Vĩnh Long trước khi phát hành, không thể xác nhận chỉ bằng tuyên bố hư cấu trong hồ sơ.  |
 | 9 | Định dạng ngày/giờ/tiền đúng quy ước | ✅ | Dùng ngày `dd/mm/yyyy`, giờ 24h và tiền VND có dấu phân cách hàng nghìn. |
+| 10 | C5.2 đủ chân dung mọi nhân vật; C5.3 đủ ảnh tiêu đề, chuyển cảnh và endgame | ✅ | 5 chân dung NV01–NV05; 1 ảnh tiêu đề, 2 ảnh chuyển cảnh (Stage 0, Stage 1), 1 ảnh endgame. |
 
 ## Các lỗi cần xử lý trước khi đưa vào runtime
 
@@ -1442,7 +1453,7 @@ Chỉ tạo chân dung cho nhân vật có `suspect: true`. Case không có nạ
 2. **EV004 — giới hạn định danh phương tiện:** Không bổ sung biển số/mã phương tiện vì nguồn không cung cấp. Đã sửa nội dung tài liệu và phần diễn giải để nói rõ EV004 không đủ xác minh phương tiện do NV04 sử dụng, cũng không loại trừ tuyệt đối NV04. 
 3. **EV006 — thông tin tài khoản:** Số tài khoản `•••• 4821` và tên ngân hàng trong file EV006 là dữ liệu bổ sung chưa được chốt ở Part A. Cần xác nhận đây là dữ liệu hư cấu được phép thêm, hoặc thay bằng định danh đã được duyệt.
 4. **Kiểm tra validator:** Chạy `pnpm validate:cases` sau khi tạo đủ file case và docs; kiểm tra riêng cảnh báo generic renderer đối với EV004, EV009 và EV010.
-5. **Kiểm tra asset:** Ảnh EV005 và ba ảnh chân dung NV02–NV04 phải được tạo đúng tên, đúng thư mục và đúng tỷ lệ trước khi xác nhận asset hoàn chỉnh.
+5. **Kiểm tra asset:** Ảnh EV005, năm ảnh chân dung NV01–NV05 và bốn ảnh ở C5.3 (tiêu đề, 2 chuyển cảnh, endgame) phải được tạo đúng tên, đúng thư mục và đúng tỷ lệ trước khi xác nhận asset hoàn chỉnh. Tên file và tỷ lệ ảnh ở C5.3 cần đối chiếu với `CASE_AUTHORING_GUIDE.md` và validator trước khi tạo.
 
 **Kết luận audit:** Đã xử lý mâu thuẫn thời gian EV002 và sửa các diễn giải vượt quá sức chứng minh của EV004/EV009. EV004 vẫn không định danh phương tiện — đây là giới hạn dữ liệu được ghi nhận minh bạch, không phải lỗi được phép tự bịa thông tin để lấp. Case vẫn cần chạy validator trên các file thực tế và kiểm tra asset trước khi đánh dấu hoàn tất. 
 

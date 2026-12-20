@@ -1,0 +1,34 @@
+{
+  "id": "EV003",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "An Phúc POS · Nhật ký thao tác",
+    "device": "POS-THU-NGAN-01",
+    "range": "16/12/2026 20:30–20:50",
+    "cards": [
+      [
+        "Thiết bị",
+        "POS-THU-NGAN-01"
+      ],
+      [
+        "Số bản ghi trong khoảng lọc",
+        "1"
+      ]
+    ],
+    "rows": [
+      [
+        "16/12 20:43",
+        "Mở ngăn kéo thu ngân",
+        "HAN02",
+        "Thành công",
+        "ok"
+      ]
+    ],
+    "filter": [
+      "Ngày: 16/12/2026",
+      "Thiết bị: POS-THU-NGAN-01",
+      "Thao tác: Mở ngăn kéo thu ngân"
+    ],
+    "foot": "Nhật ký được trích xuất trực tiếp từ hệ thống POS."
+  }
+}

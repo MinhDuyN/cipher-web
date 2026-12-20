@@ -1,0 +1,80 @@
+{
+  "id": "EV007",
+  "mau": "mau-ve-dat-cho",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "TRÍCH XUẤT DANH SÁCH VÉ ĐIỆN TỬ & LỊCH SỬ ĐỔI CHỖ TOA VIP 04",
+          "sub": "Đoàn tàu đêm TN19 · Ngày khởi hành: 14/11/2026 · Hệ thống bán vé Sông Hàn Rail"
+        },
+        {
+          "t": "p",
+          "text": "Toàn bộ 6 khoang đôi VIP trên Toa 04 đã được đặt kín cho chặng hành trình về Ga Đà Nẵng rạng sáng 15/11/2026."
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Vị trí",
+              "Hành khách",
+              "Chặng đi",
+              "Mã đặt chỗ",
+              "Trạng thái & lịch sử giao dịch"
+            ],
+            [
+              "Khoang 01 (Giường 01–02)",
+              "Vũ Hoàng Sơn",
+              "Đồng Hới → Đà Nẵng",
+              "HV-4401",
+              "ĐÃ SỬ DỤNG · Đặt ngày 12/11/2026 qua tài khoản doanh nghiệp Hải Vân Nam."
+            ],
+            [
+              "Khoang 02 (Giường 03–04)",
+              "Đặng Thu Hà",
+              "Đồng Hới → Đà Nẵng",
+              "HV-4402",
+              "ĐÃ SỬ DỤNG · Đặt ngày 12/11/2026 qua tài khoản doanh nghiệp Hải Vân Nam."
+            ],
+            [
+              "Khoang 03 (Chuyến ngày 15/11)",
+              "Trần Quốc Bách",
+              "Đồng Hới → Đà Nẵng",
+              "HV-8812",
+              "ĐÃ HỦY lúc 18:38 ngày 14/11/2026 (vé chuyến ban ngày do hành chính công ty đặt trước)."
+            ],
+            [
+              "Khoang 03 (Giường 05–06)",
+              "Trần Quốc Bách",
+              "Đồng Hới → Đà Nẵng",
+              "HV-4926",
+              "ĐÃ SỬ DỤNG · Khách tự đặt bao nguyên khoang lúc 18:40 ngày 14/11/2026, giá vé 2.600.000đ."
+            ],
+            [
+              "Khoang 04 (Giường 07–08)",
+              "Ngô Minh Triết",
+              "Đồng Hới → Đà Nẵng",
+              "HV-5104",
+              "ĐÃ SỬ DỤNG · Đổi từ Toa 05 sang chọn đích danh Khoang 04 lúc 19:55 ngày 14/11/2026."
+            ],
+            [
+              "Khoang 05 (Giường 09–10)",
+              "Phan Thanh Thảo",
+              "Đồng Hới → Đà Nẵng",
+              "HV-4409",
+              "ĐÃ SỬ DỤNG · Đặt ngày 12/11/2026 cùng đoàn công tác Hải Vân Nam."
+            ],
+            [
+              "Khoang 06 (Giường 11–12)",
+              "Bùi Khắc Duy",
+              "Huế → Đà Nẵng",
+              "HV-5388",
+              "ĐÃ SỬ DỤNG · Đổi khẩn từ chuyến chiều 15/11 sang lên tàu tại Ga Huế lúc 22:40 ngày 14/11/2026."
+            ]
+          ]
+        }
+      ]
+    ]
+  }
+}

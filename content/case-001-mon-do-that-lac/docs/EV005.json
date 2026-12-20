@@ -1,0 +1,23 @@
+{
+  "id": "EV005",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Hiện trường · Ngăn kéo thu ngân",
+    "src": "images/case-001-mon-do-that-lac_EV005_01.png",
+    "time": "16/12/2026",
+    "tags": [
+      {
+        "n": 1,
+        "x": 51,
+        "y": 48,
+        "label": "Ngăn kéo thu ngân"
+      },
+      {
+        "n": 2,
+        "x": 66,
+        "y": 57,
+        "label": "Ổ khóa ngăn kéo"
+      }
+    ]
+  }
+}

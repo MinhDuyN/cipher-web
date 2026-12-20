@@ -1,0 +1,49 @@
+{
+  "id": "EV006",
+  "mau": "mau-so-do-mat-bang",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "SƠ ĐỒ MẶT BẰNG KỸ THUẬT TOA VIP 04 & TOA CĂNG-TIN 03",
+          "sub": "Đoàn tàu đêm TN19 · Đơn vị khai thác: Công ty CP Dịch vụ Đường sắt Sông Hàn Rail"
+        },
+        {
+          "t": "p",
+          "text": "Bố trí tuyến tính từ Bắc xuống Nam: Toa Căng-tin 03 → Đầu A Toa 04 → Hành lang giữa (Khoang 01 đến Khoang 05) → Đầu B Toa 04 (Khoang 06, Tủ đồ vải kỹ thuật, Buồng rửa mặt/WC) → Cửa thông Toa 05. Toàn bộ cửa khoang ngủ dùng khóa thẻ từ VingLock Rail tự động chốt khi khép: mở từ bên trong bằng tay nắm cơ không sinh nhật ký thẻ; mở từ bên ngoài bắt buộc quẹt thẻ và luôn ghi log (trừ trường hợp gạt chốt lưỡi gà khép hờ cửa). Toa VIP dùng điều hòa khép kín với cửa sổ kính cường lực cố định không mở được, trần mỗi khoang đều lắp cảm biến báo khói tự động."
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Khu vực / Thiết bị",
+              "Vị trí & bố trí cụ thể",
+              "Phạm vi quan sát camera & ghi chú lối đi"
+            ],
+            [
+              "Toa Căng-tin 03",
+              "Quầy pha chế POS ở đầu toa; 6 bàn phục vụ (Bàn 01–06) bố trí dọc cửa sổ.",
+              "Chỉ có một lối nối duy nhất sang Đầu A Toa 04 qua cửa trượt."
+            ],
+            [
+              "Đầu A Toa 04 & CAM-04A",
+              "Cửa trượt nối Toa 03–04, Phòng Trực Tiếp Viên, sau đó hành lang ngoặt chữ Z tránh tủ điện.",
+              "CAM-04A soi trọn cửa nối Toa 03–04 và cửa Phòng Trực Tiếp Viên. Bị vách chữ Z che khuất nên không nhìn thấy dọc hành lang Khoang 01–05."
+            ],
+            [
+              "Hành lang giữa (Khoang 01–05)",
+              "Khoang 01 (Vũ Hoàng Sơn), Khoang 02 (Đặng Thu Hà), Khoang 03 (Trần Quốc Bách: Giường 05–06), Khoang 04 (Ngô Minh Triết), Khoang 05 (Phan Thanh Thảo).",
+              "Vùng mù hoàn toàn của cả hai camera để đảm bảo riêng tư hành khách VIP. Xe đẩy phục vụ của tiếp viên thường đỗ sát vách ngoài Khoang 05 (đêm 15/11 ghi nhận đỗ tại đây từ 01:12 đến 01:47)."
+            ],
+            [
+              "Đầu B Toa 04 & CAM-04B",
+              "Cửa Khoang 06 (Bùi Khắc Duy), Tủ đồ vải kỹ thuật (khóa cơ), Buồng rửa mặt/WC chung và cửa nối Toa 05.",
+              "CAM-04B soi trọn cửa Khoang 06, cửa Tủ đồ vải kỹ thuật, cửa Buồng rửa mặt/WC và cửa nối Toa 05. Cửa nối Toa 05 khóa niêm phong cơ học từ 23:00 đến 04:25 nên Đầu B là khu cụt hoàn toàn, không có lối vòng."
+            ]
+          ]
+        }
+      ]
+    ]
+  }
+}

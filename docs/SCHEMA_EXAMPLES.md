@@ -82,15 +82,44 @@ Ví dụ rút gọn từ `case-002-test`; nội dung dài được rút gọn, g
     }
   ],
   "folders": [
+    { "id": "characters", "code": "NV", "title": "Hồ sơ nhân vật" },
     { "id": "initial", "code": "HS-01", "title": "Lời khai và hiện trường" },
     {
       "id": "sealed",
       "code": "HS-04",
-      "title": "Tài liệu bảo mật",
+      "title": "Laptop cá nhân · Đào Minh Tùng",
+      "description": "Máy tính xách tay thu giữ tại bàn trực, đang khóa màn hình bằng mã PIN.",
+      "passwordHint": "Đối chiếu ghi chú ca trực và mã thiết bị trong biên bản.",
       "password": "[MẬT KHẨU]"
     }
   ],
   "evidence": [
+    {
+      "id": "char-nv01",
+      "code": "NV01",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Đào Minh Tùng · Nạn nhân",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Đào Minh Tùng · Nạn nhân · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv02",
+      "code": "NV02",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phan Ngọc Mai",
+      "summary": "43 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Phan Ngọc Mai · 43 tuổi",
+      "assets": []
+    },
     {
       "id": "ev001",
       "code": "EV001",
@@ -205,16 +234,16 @@ Ví dụ rút gọn từ `case-002-test`; nội dung dài được rút gọn, g
 {"id":"EV007","mau":"mau-camera-giam-sat","data":{"app":"Camera C02","blocks":[{"t":"frame","src":"images/case-002-test_EV007_01.png","cam":"C02 · Cửa dịch vụ","time":"22/11/2026 22:36"},{"t":"log","title":"Sự kiện","rows":[["22:36","Người xuất hiện","p","Một người đi vào D02"]]}]}}
 ```
 
-**`mau-tin-nhan-chat`** · `type: "chat"` · wrapper `data` · renderer web hiện tại không phát ảnh/voice/file nhúng; tách media thành evidence riêng.
+**`mau-tin-nhan-chat`** · `type: "chat"` · dùng bắt buộc cho **Zalo / Messenger / ứng dụng chat** (không dùng `mau-cuoc-goi-sms` cho Zalo). Bắt buộc khai `me` (họ tên nhân vật chủ máy chụp màn hình/trích xuất) và `sub` ghi rõ chụp màn hình từ điện thoại của ai (`from: "me"` là tin chủ máy gửi ở bên phải; `from: "them"` là tin đối phương ở bên trái; nếu chat nhóm thì tin `"them"` thêm `"sender": "Họ tên"`). Nếu một EV gồm nhiều ảnh chụp màn hình Zalo từ các máy khác nhau thì đặt mảng `parts[]` ở cấp root (`{ "id": "EV008", "mau": "mau-tin-nhan-chat", "parts": [{ "label": "Phần 1 · Ảnh chụp màn hình Zalo từ điện thoại ...", "mau": "mau-tin-nhan-chat", "data": { "chat": { ... } } }] }`). Renderer không nhúng file ảnh/audio trực tiếp trong bong bóng chat; tách media thành EV riêng nếu cần xem ảnh.
 
 ```json
-{"id":"EV008","mau":"mau-tin-nhan-chat","data":{"title":"Đào Minh Tùng","sub":"Trích xuất 23/11/2026","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Anh có thấy S-14 không?","time":"21:58","st":"Đã xem"}]}}
+{"id":"EV008","mau":"mau-tin-nhan-chat","data":{"chat":{"title":"Zalo · Phạm Quốc Khải","sub":"Ảnh chụp màn hình Zalo thu từ điện thoại Đào Minh Tùng (0900 000 001)","me":"Đào Minh Tùng","clock":"22:40","battery":"76%","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Anh có thấy S-14 không?","time":"21:58","st":"Đã xem"},{"t":"msg","from":"them","text":"Em đang rà lại, lát em báo.","time":"22:04"}]}}}
 ```
 
-**`mau-cuoc-goi-sms`** · `type: "document"` · wrapper `data` · không dùng media.
+**`mau-cuoc-goi-sms`** · `type: "document"` · wrapper `data` · chỉ dùng cho **nhật ký cuộc gọi di động và tin nhắn SMS/OTP thường** (không dùng cho Zalo/Messenger).
 
 ```json
-{"id":"EV008","mau":"mau-cuoc-goi-sms","data":{"title":"Điện thoại · NV02","sec":"SIM · 09xx","call":[["22:10","missed","Số lạ",""]],"sms":[["22:12","22/11/2026","OTP 481920"]]}}
+{"id":"EV009","mau":"mau-cuoc-goi-sms","data":{"title":"Điện thoại · Phan Ngọc Mai","sec":"SIM di động · 0900 000 002","call":[["22:10","missed","0900 000 005 · Phạm Quốc Khải",""]],"sms":[["22:12","22/11/2026 · TỔNG ĐÀI","Mã xác thực OTP của quý khách là 481920"]]}}
 ```
 
 **`mau-ghi-am-video`** · `type: "audio"` hoặc `"video"` · wrapper `data.m` · **cần file media**, lần lượt `audio/<case-id>_EV008_01.mp3` hoặc `video/<case-id>_EV008_01.mp4`; video khuyến nghị 16:9, audio không có tỷ lệ.
