@@ -139,9 +139,14 @@ export const actions = {
         ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
+    const explain = t.type === 'confront'
+      ? (t.statements[s.statement]?.explain ?? t.explain)
+      : t.explain;
     s.score += 200;
-    if (t.type === 'confront' && ++s.statement < t.statements.length) return { correct };
-    return { correct, ...advanceTask(c, s) };
+    if (t.type === 'confront' && ++s.statement < t.statements.length) {
+      return { correct, ...(explain ? { explain } : {}) };
+    }
+    return { correct, ...(explain ? { explain } : {}), ...advanceTask(c, s) };
   },
   submit(c, s, { taskId, choice, suspectId, evidenceIds, optionalNote }) {
     must(!s.done, 'Vụ án đã kết thúc');
@@ -168,9 +173,10 @@ export const actions = {
         ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
+    const explain = t.explain;
     s.submissions[t.id] = { choice, suspectId, evidenceIds, optionalNote };
     s.score += 200;
-    return { correct, submitted: true, ...advanceTask(c, s) };
+    return { correct, submitted: true, ...(explain ? { explain } : {}), ...advanceTask(c, s) };
   },
   board(c, s, { board }) {
     must(board && typeof board === 'object' && JSON.stringify(board).length < 20000, 'Bàn không hợp lệ');

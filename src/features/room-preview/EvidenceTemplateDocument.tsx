@@ -1162,7 +1162,7 @@ function formatVnd(amount: number): string {
 }
 
 function BankStatement({ data }: { data: any }) {
-  const st = data?.st ?? data?.data?.st ?? data;
+  const st = data?.st ?? data?.data?.st ?? data?.data ?? data;
   const open = Number(st?.open ?? 0);
   const rows: any[][] = Array.isArray(st?.rows) ? st.rows : [];
   const info: any[][] = Array.isArray(st?.info) ? st.info : [];
@@ -1217,7 +1217,9 @@ function BankStatement({ data }: { data: any }) {
               return (
                 <tr key={idx}>
                   <td className="w-[18%] py-1.5 pr-2 text-[#4b5560]">{ht(left?.[0])}</td>
-                  <td className="py-1.5 pr-4 font-semibold">{ht(left?.[1])}</td>
+                  <td className="py-1.5 pr-4 font-semibold">
+                    {left?.[1] === null ? formatVnd(open) : ht(left?.[1])}
+                  </td>
                   <td className="w-[18%] py-1.5 pr-2 text-[#4b5560]">{ht(right?.[0])}</td>
                   <td className="py-1.5 font-semibold">
                     {right?.[1] === null ? formatVnd(open) : ht(right?.[1])}
@@ -1431,7 +1433,7 @@ function EmailDocument({
   data: any;
   activePage?: number | null;
 }) {
-  const m = data?.m ?? data?.data?.m ?? data;
+  const m = data?.m ?? data?.data?.m ?? data?.data ?? data;
   const allMails: any[] = Array.isArray(m?.mails) ? m.mails : [];
   const mails =
     typeof activePage === 'number' && allMails[activePage]

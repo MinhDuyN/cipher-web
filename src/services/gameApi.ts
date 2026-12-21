@@ -96,7 +96,7 @@ export interface GameView {
   };
   recaps: { title: string; outro: string; explain: string }[];
   ending: null | { title: string; text: string }[];
-  result?: { correct?: boolean; unlocked?: boolean; folderId?: string; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string };
+  result?: { correct?: boolean; unlocked?: boolean; folderId?: string; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string; explain?: string };
 }
 
 const s = (id: string) => `/api/sessions/${id}`;
@@ -118,7 +118,7 @@ export const gameApi = {
     id: string,
     a: { taskId: string; choice?: string; statement?: number; evidenceId?: string },
     signal?: AbortSignal,
-  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; wrongMessage?: string } }>(
+  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; wrongMessage?: string; explain?: string } }>(
     `${s(id)}/answer`,
     a,
     signal,
@@ -133,7 +133,7 @@ export const gameApi = {
       optionalNote?: string;
     },
     signal?: AbortSignal,
-  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string } }>(
+  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string; explain?: string } }>(
     `${s(id)}/submit`,
     a,
     signal,

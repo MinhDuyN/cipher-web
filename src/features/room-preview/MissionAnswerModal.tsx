@@ -13,7 +13,7 @@ interface MissionAnswerModalProps {
   onSubmit: (
     choice: string,
     evidenceIds: readonly string[],
-  ) => Promise<{ correct: boolean; wrongMessage?: string }>;
+  ) => Promise<{ correct: boolean; wrongMessage?: string; explain?: string }>;
   onRequestHint: () => Promise<void>;
   score: number;
   onCorrectComplete: () => void;
@@ -37,6 +37,7 @@ export function MissionAnswerModal({
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [isRequestingHint, setIsRequestingHint] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [verifiedExplain, setVerifiedExplain] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [answerTone, setAnswerTone] = useState<'wrong' | null>(null);
   const availableEvidence = evidenceItems.filter((item) => item.status !== 'LOCKED');
@@ -91,7 +92,11 @@ export function MissionAnswerModal({
     try {
       const outcome = await onSubmit(choice, evidenceIds);
       if (outcome.correct) {
-        onCorrectComplete();
+        if (outcome.explain) {
+          setVerifiedExplain(outcome.explain);
+        } else {
+          onCorrectComplete();
+        }
       } else {
         setAnswerTone('wrong');
         setFeedback(
@@ -127,13 +132,25 @@ export function MissionAnswerModal({
     }
   };
 
+  const handleDismiss = () => {
+    if (isSubmitting) return;
+    if (verifiedExplain) {
+      setVerifiedExplain(null);
+      setChoice('');
+      setEvidenceIds([]);
+      onCorrectComplete();
+      return;
+    }
+    onClose();
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label="Trả lời nhiệm vụ điều tra"
-      onClick={isSubmitting ? undefined : onClose}
+      onClick={handleDismiss}
     >
       {answerTone && <AnswerFeedbackStamp tone={answerTone} />}
       <section
@@ -160,7 +177,7 @@ export function MissionAnswerModal({
           <button
             type="button"
             disabled={isSubmitting}
-            onClick={onClose}
+            onClick={handleDismiss}
             className="rounded border border-hairline-strong bg-charcoal p-1.5 text-ink-secondary hover:text-ink-primary disabled:opacity-40"
             aria-label="Đóng nhiệm vụ"
           >
@@ -314,6 +331,18 @@ export function MissionAnswerModal({
             </section>
           )}
 
+          {verifiedExplain && (
+            <section
+              role="status"
+              className="rounded-md border border-emerald-500/45 bg-emerald-950/35 p-4 text-sm text-emerald-100"
+            >
+              <p className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                Đã xác minh
+              </p>
+              <p className="mt-2 leading-relaxed text-emerald-50/95">{verifiedExplain}</p>
+            </section>
+          )}
           {feedback && (
             <p role="status" className="rounded border border-[#C85454]/50 bg-[#702D2A]/30 px-3 py-2 text-xs text-[#F4B4B4]">
               {feedback}
@@ -328,23 +357,41 @@ export function MissionAnswerModal({
 
         <footer className="flex items-center justify-between gap-3 border-t border-hairline bg-obsidian/80 px-5 py-4">
           <span className="font-mono text-[11px] text-ink-muted">
-            {needsPassword
-              ? 'Mở khóa trước khi trả lời'
-              : task.type === 'confront'
-                ? 'Cần chọn 1 chứng cứ'
-                : task.requiresEvidence
-                  ? `Cần chọn ${task.minEvidence} vật chứng`
-                  : 'Đáp án sẽ được xác thực trên máy chủ'}
+            {verifiedExplain
+              ? 'Nhấn Tiếp tục để chuyển sang bước kế tiếp'
+              : needsPassword
+                ? 'Mở khóa trước khi trả lời'
+                : task.type === 'confront'
+                  ? 'Cần chọn 1 chứng cứ'
+                  : task.requiresEvidence
+                    ? `Cần chọn ${task.minEvidence} vật chứng`
+                    : 'Đáp án sẽ được xác thực trên máy chủ'}
           </span>
-          <button
-            type="button"
-            disabled={!canSubmit || isSubmitting}
-            onClick={() => void handleSubmit()}
-            className="inline-flex items-center gap-2 rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-brass-soft disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {isSubmitting ? <CheckCircle2 className="h-4 w-4" /> : <Send className="h-4 w-4" />}
-            {isSubmitting ? 'Đang xác thực…' : 'Gửi câu trả lời'}
-          </button>
+          {verifiedExplain ? (
+            <button
+              type="button"
+              onClick={() => {
+                setVerifiedExplain(null);
+                setChoice('');
+                setEvidenceIds([]);
+                onCorrectComplete();
+              }}
+              className="inline-flex items-center gap-2 rounded border border-emerald-400/70 bg-emerald-500 px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-emerald-400"
+            >
+              <CheckCircle2 className="h-4 w-4" />
+              Tiếp tục
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={!canSubmit || isSubmitting}
+              onClick={() => void handleSubmit()}
+              className="inline-flex items-center gap-2 rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-brass-soft disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {isSubmitting ? <CheckCircle2 className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+              {isSubmitting ? 'Đang xác thực…' : 'Gửi câu trả lời'}
+            </button>
+          )}
         </footer>
       </section>
     </div>

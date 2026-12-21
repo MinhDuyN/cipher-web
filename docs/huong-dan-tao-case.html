@@ -91,6 +91,35 @@
       font-family: "Cascadia Code", "Consolas", monospace;
     }
 
+    .story-box {
+      background: #0b0d11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .story-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .story-box textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
     .flow-title {
       font-size: 16px;
       margin: 0 0 12px;
@@ -491,40 +520,55 @@ Lưu ý:
           kế <strong>ngược từ đáp án</strong> nên mọi manh mối đều có chủ đích.
         </div>
 
+        <div class="story-box">
+          <label for="storyBrief">Tình huống / Ý tưởng cốt truyện bạn muốn hướng tới (tùy chọn — tự chèn vào Prompt 1A khi bấm Copy):</label>
+          <textarea id="storyBrief" rows="3" placeholder="Ví dụ: Vụ án tại xưởng rang cà phê gia đình ở Bảo Lộc; người chú đột tử tưởng do ngạt khí lò rang, người quản kho bị camera bắt gặp nói dối vì ăn cắp hàng nhưng kẻ chủ mưu thật sự là cô cháu dâu đứng sau hợp đồng nhượng quyền... (Để trống nếu muốn AI tự sáng tạo hoàn toàn)"></textarea>
+        </div>
+
         <div class="sub-title"><span>Prompt 1A — Thiết kế &amp; chốt đáp án</span><button class="copy-btn"
             onclick="copyText('p1a', this)">Copy Prompt 1A</button></div>
         <p class="tip"><strong>Lưu ý:</strong> sửa các phần trong ngoặc vuông <code>[...]</code> ở mục THIẾT LẬP trước
           khi gửi.</p>
-        <pre id="p1a">Bạn là biên kịch game trinh thám Việt Nam. Hãy đọc kỹ 3 file đính kèm: CASE_AUTHORING_GUIDE.md (cách game vận hành), TEMPLATE_CATALOG.md (các mẫu tài liệu), SCHEMA_EXAMPLES.md (khuôn JSON thật). Sau đó thiết kế 1 vụ án mới cho game Cipher, phong cách thực tế, đời thường, chặt chẽ như hồ sơ vụ án Việt Nam (gần dossiervn.com).
+        <pre id="p1a">Bạn là biên kịch game trinh thám Việt Nam. Hãy đọc kỹ 3 file đính kèm: CASE_AUTHORING_GUIDE.md (cách game vận hành), TEMPLATE_CATALOG.md (các mẫu tài liệu), SCHEMA_EXAMPLES.md (khuôn JSON thật). Sau đó thiết kế 1 vụ án mới cho game Cipher, phong cách thực tế, đời thường, xoắn não và chặt chẽ như hồ sơ vụ án Việt Nam (chuẩn nhịp đa tầng của dossiervn.com).
 
 THIẾT LẬP (tôi đã chọn):
 - case-id: {case-id}
+- Tình huống / Ý tưởng cốt truyện mong muốn: {story-brief}
 - Độ khó: [Dễ / Trung bình / Khó]
-- Quy mô: [5 nhân vật, 10 tài liệu | 6-7 nhân vật, 12-16 tài liệu | 8-9 nhân vật, 16-22 tài liệu], [2 / 3 / 4] stage
-- Folder khóa mật khẩu: [Không dùng / Có - dễ / Có - ghép 2-3 manh mối ở stage trước]
-- Nghi phạm nhiễu: [Ít, dễ loại / Trung bình / Nhiều người có bí mật riêng, nói dối nhưng vô tội]
+- Quy mô: [5 nhân vật, 10 tài liệu | 6-7 nhân vật, 14-18 tài liệu | 8-9 nhân vật, 18-24 tài liệu], [2 / 3 / 4] stage
+- Folder khóa mật khẩu: [Không dùng / Có - dễ / Có - ghép 2-3 manh mối theo mạch cốt truyện]
+- Nghi phạm nhiễu: [Ít, dễ loại / Trung bình / Nhiều người có bí mật riêng, cùng nói dối chồng chéo nhưng vô tội]
 - Mức độ hints: [Chỉ rõ tài liệu / Chỉ hướng suy luận / Tối thiểu]
-- Nhiệm vụ: [1 choice mỗi stage / Nhiều confront và đối chiếu chéo]
+- Nhiệm vụ: [1 câu hỏi hóc búa mỗi stage (suy luận nhiều tầng, không chia nhỏ bước dẫn) | Nhiều câu choice + confront từng bước]
 - Cho phép tài liệu audio/video (mau-ghi-am-video): [Không / Có]  (mặc định Không, vì chatbot không tạo được file âm thanh/video)
 
 QUY TẮC CỨNG:
-R1. THIẾT KẾ NGƯỢC: quyết định hung thủ, động cơ, thủ đoạn, sai sót hung thủ để lại và ĐÁP ÁN của mọi nhiệm vụ TRƯỚC, rồi mới nghĩ ra tài liệu để chứng minh chúng.
+R1. THIẾT KẾ NGƯỢC &amp; CẤU TRÚC LẬT GIẢ THUYẾT (CHỐNG QUÁ DỄ): quyết định hung thủ, động cơ, thủ đoạn, sai sót hung thủ để lại và ĐÁP ÁN của mọi nhiệm vụ TRƯỚC, rồi mới nghĩ ra tài liệu. Nếu có ý tưởng ở mục "Tình huống / Ý tưởng cốt truyện mong muốn", BẮT BUỘC phát triển bám sát hạt nhân đó. Với độ khó **Trung bình** hoặc **Khó**, NGHIÊM CẤM cốt truyện đơn tuyến thẳng tuột (kiểu 4 người khai thật 100%, chỉ 1 người khai sai và người đó là hung thủ luôn từ Stage 0):
+  - **Chồng chéo lời khai dối:** tối thiểu **2–3 nghi phạm vô tội CŨNG PHẢI khai gian hoặc giấu lịch trình thật** trong khung giờ nhạy cảm (vì che giấu bí mật riêng như biển thủ lẻ, ngoại tình, gặp lén, quay lại xóa dấu vết cá nhân...), trong khi **hung thủ thật lại có vỏ bọc ngoại phạm ban đầu trông rất hợp lý**.
+  - **Bắt buộc có ít nhất 1 bước "Lật giả thuyết" (Twist chuyển tầng) giữa các Stage:** nghi phạm lộ mâu thuẫn rõ nhất ở Stage 0 **KHÔNG ĐƯỢC** đi thẳng một mạch đơn giản thành hung thủ cuối (ví dụ: Stage 0 bóc người nói dối A → Stage 1 phát hiện A nói dối vì bí mật khác và hành vi của A vô tình che khuất hoặc mở ra kẽ hở của kẻ khác; hoặc tách *người trực tiếp chạm hiện trường / bị lợi dụng* với *kẻ chủ mưu đứng sau*).
+  - **Chồng chéo không gian - thời gian:** trong khung giờ xảy ra án mạng phải có ít nhất **2 người cùng di chuyển gần khu vực liên quan** để riêng camera hoặc log cửa ở Stage 0 chưa đủ chốt hung thủ.
 R2. Được dùng MỌI template trong TEMPLATE_CATALOG.md. Tự chọn loại và số lượng tài liệu cho hợp lý với vụ án và quy mô đã chọn. Mẫu "Renderer riêng" viết theo khuôn SCHEMA_EXAMPLES.md mục B; mẫu "Generic" viết theo schema generic `data.pages` ghi trong catalog/SCHEMA_EXAMPLES.md. mau-ghi-am-video chỉ dùng khi được phép. Phân biệt rạch ròi 2 mẫu tin nhắn: tin nhắn SMS thường / OTP / nhật ký cuộc gọi di động dùng `mau-cuoc-goi-sms`; còn tin nhắn qua Zalo / Messenger / ứng dụng chat BẮT BUỘC dùng `mau-tin-nhan-chat` (`type: "chat"`) và EV đó phải ghi rõ là ảnh chụp màn hình / trích xuất từ điện thoại của nhân vật nào.
-R3. Mỗi nhiệm vụ phải có ĐÚNG MỘT đáp án mà người chơi suy ra được chỉ từ tài liệu trong game, không cần kiến thức ngoài, không phải đoán mò. Đáp án nào cũng phải chỉ ra được chuỗi EV chứng minh. **Quy tắc chống lộ đáp án & gợi ý phân tầng:**
-  - Với mọi task `choice`: tất cả `options[]` phải có **độ dài tương đương (±20%), cùng giọng văn trung tính, CẤM nhồi lý do/giải thích chứng minh vào riêng đáp án đúng**; ít nhất 2 phương án sai phải bám sát bí mật/red herring có thật của nghi phạm khác để người chơi phải suy luận đa tầng mới loại được. Câu hỏi KHÔNG tự chỉ thẳng loại chứng cứ hay chi tiết chốt.
-  - Số lượng `hints[]` (áp dụng cho cả `choice`, `confront` từng `statement` và nộp kết luận): độ khó **Dễ** → 1 gợi ý; độ khó **Trung bình** hoặc **Khó** → **BẮT BUỘC đúng 2 gợi ý phân tầng** (`hints[0]`: hướng suy luận/mâu thuẫn cần kiểm chứng, tuyệt đối không nêu tên EV chốt; `hints[1]`: thu hẹp cặp tài liệu hoặc khung giờ cần đối chiếu, vẫn để người chơi tự suy ra đáp án).
-R4. Mỗi nghi phạm nhiễu phải có bí mật riêng (lý do nói dối) VÀ có ít nhất 1 EV cụ thể giúp loại họ. Không để ai vô tội mà không có cách minh oan.
+R3. Mỗi nhiệm vụ phải có ĐÚNG MỘT đáp án mà người chơi suy ra được chỉ từ tài liệu trong game, không cần kiến thức ngoài, không phải đoán mò. Đáp án nào cũng phải chỉ ra được chuỗi EV chứng minh. **Quy tắc chống lộ đáp án, chống bịa tình tiết &amp; gợi ý phân tầng:**
+  - Với mọi task `choice`: tất cả `options[]` phải có **độ dài tương đương (±20%), cùng giọng văn trung tính, CẤM nhồi lý do/giải thích chứng minh vào riêng đáp án đúng**; ít nhất 2 phương án sai phải bám sát bí mật/red herring có thật đã xuất hiện trong tài liệu (TUYỆT ĐỐI CẤM bịa chi tiết chưa từng có trong bất kỳ EV nào như "nợ cờ bạc", "chi phí sửa chữa bị đội giá" hay "cửa khóa trong" để nhét vào option/câu hỏi) và mỗi option sai phải có EV căn cứ rõ ràng. Câu hỏi KHÔNG tự chỉ thẳng loại chứng cứ hay chi tiết chốt. Khi câu hỏi là "Ai trực tiếp thực hiện / Ai có động cơ mạnh nhất?" và không cần mô tả dài, ưu tiên dùng `type: "person"` (`answer` là `people[].id`, hệ thống tự hiển thị danh sách nhân vật trừ nạn nhân).
+  - Với mọi task `confront`: `statements[].text` phải **bám sát nguyên văn hoặc diễn đạt trung thực đúng lời khai thực tế** của nhân vật trong EV lời khai tương ứng — CẤM gán cho nhân vật câu nói trái ngược với lời khai gốc (ví dụ nhân vật khai đi bar nhưng statement lại viết "ở nhà ngủ suốt đêm"). BẮT BUỘC ghi `statements[].source` (trích tên biên bản lời khai) và kiểm tra xem có EV thứ 2 nào cũng bác bỏ hợp lý phát biểu đó không — nếu có thì đưa đủ vào mảng `statements[].answer[]` để không chấm oan người chơi. Không nhảy thẳng từ "nói dối" sang "là hung thủ".
+  - **Phản hồi khi trả lời sai (`wrongMessage`):** mọi task (hoặc tối thiểu mỗi stage) PHẢI viết `wrongMessage` ngắn gọn định hướng người chơi **cách đọc lại / đối chiếu lại tài liệu** (không lộ đáp án, không chỉ báo "Sai" cụt lủn).
+  - **Quy tắc câu hỏi hóc búa 1 bước (khi chọn chế độ 1 câu/stage):** mỗi stage CHỈ đặt **đúng 1 task trọng tâm** (không tách thành câu dẫn phụ + câu chốt). Câu hỏi phải yêu cầu **ít nhất 2 tầng suy luận ẩn**: (1) người chơi tự phát hiện một **ý trung gian** từ các EV (không hỏi thẳng ý trung gian trong đề), (2) dùng ý trung gian đó để phá giải câu hỏi hiện tại. `hints[0]` gợi mở ý trung gian cần tìm; `hints[1]` thu hẹp cặp EV để kiểm chứng ý trung gian đó.
+  - Số lượng `hints[]` (áp dụng cho cả `choice`, `person`, `confront` từng `statement` và nộp kết luận): độ khó **Dễ** → 1 gợi ý; độ khó **Trung bình** hoặc **Khó** → **BẮT BUỘC đúng 2 gợi ý phân tầng** (`hints[0]`: hướng suy luận/mâu thuẫn cần kiểm chứng, tuyệt đối không nêu tên EV chốt; `hints[1]`: thu hẹp cặp tài liệu hoặc khung giờ cần đối chiếu, vẫn để người chơi tự suy ra đáp án).
+R4. **Chiều sâu nghi phạm nhiễu &amp; Cấm tự thú sớm / Cấm bảng tóm tắt hộ:**
+  - Mỗi nghi phạm nhiễu phải có bí mật riêng (lý do thực sự khiến họ nói dối/che giấu) VÀ có ít nhất 1 chuỗi EV độc lập giúp minh oan cho họ khỏi hành vi giết người.
+  - **CẤM tự thú ở lời khai đầu:** trong biên bản lời khai Lần 1 (Stage 0), nghi phạm **TUYỆT ĐỐI KHÔNG tự khai toạc bí mật đáng xấu hổ/sai phạm của mình** khi chưa có chứng cứ ép; họ phải giấu nhẹm, nói nửa thật nửa giả hoặc khéo léo đẩy nghi vấn sang mâu thuẫn có thật của người khác. Bí mật của họ chỉ bị khui ra qua **lời khai chéo của người khác** (*cross-testimony*), tin nhắn, sổ ghi chép hoặc chứng từ tài chính.
+  - **CẤM lập EV "bảng tổng hợp hộ người chơi":** TUYỆT ĐỐI KHÔNG tạo biên bản công an tóm tắt sẵn một bảng gom Trang phục + Phòng ở + Lịch trình của toàn bộ nhân vật. Đặc điểm trang phục, phụ kiện, phương tiện của từng người phải được **cài chéo tự nhiên rải rác** (ví dụ: lời khai người A nhắc thoáng qua lúc 21h30 thấy người B mặc áo khoác gì, ảnh chụp trong nhóm Zalo, vé gửi xe...) để người chơi phải tự tổng hợp.
 R5. Được dùng giống thật: tên tỉnh/thành, quận/huyện, tên đường, ứng dụng quen thuộc (Zalo, Messenger, app ngân hàng, ví điện tử, camera an ninh). PHẢI hư cấu hoàn toàn: tên công ty, cơ sở kinh doanh, quán, chung cư, bệnh viện, họ tên đầy đủ, biển số xe, mã số thuế, email.
 R6. Số điện thoại: viết ĐỦ chữ số theo dạng 0900 000 0NN (NN là số thứ tự nhân vật, ví dụ NV03 → 0900 000 003). Tuyệt đối không dùng chữ x. Lưu ý giao diện thẻ ảnh nhân vật trên bàn chơi chỉ hiển thị Họ tên + Tuổi, nên toàn bộ lý lịch cần dùng để điều tra của nhân vật (nghề nghiệp/chức vụ, vị trí phòng/khoang, mối quan hệ với nạn nhân và SĐT 0900 000 0NN) BẮT BUỘC phải được ghi nhận đầy đủ trong các biên bản lời khai / báo cáo xác minh nhân thân ở Stage 0.
 R7. Định dạng: ngày DD/MM/YYYY, giờ 24h, tiền 1.250.000đ.
 R8. Không lặp công thức "1 tách trà + 1 cúp điện + 1 camera + 1 ghi âm". Chọn bối cảnh và nút thắt khác biệt (tranh chấp làm ăn, bảo hiểm, tài sản, tai nạn ngụy tạo, tống tiền, mất tích...).
-R9. Chọn nhiều loại mẫu khác nhau, không để 1 mẫu chiếm quá 1/3 số tài liệu; ưu tiên mẫu hợp nhất với từng manh mối. Thiết kế theo tinh thần hồ sơ mở (kiểu dossiervn.com) với **lời khai nhân vật là trục dẫn dắt quan trọng nhất**: toàn bộ nhân vật chính và bộ hồ sơ điều tra nền tảng (hiện trường, ảnh hiện trường, lời khai ban đầu, camera an ninh, sơ đồ mặt bằng...) phải mở ngay từ Stage 0 để người chơi đọc lời khai, tự cảm nhận mâu thuẫn, dò ngược dữ liệu và lần ra sự thật hóc búa trên cùng một bàn chứng cứ — KHÔNG giấu bớt nhân vật hay camera cơ bản sang stage sau một cách khiên cưỡng. Các stage sau chỉ mở những tài liệu hợp lý theo mạch điều tra thực tế (kết quả giám định kỹ thuật/pháp y về sau, sao kê cần lệnh xác minh, biên bản đối chất vòng 2, dữ liệu bên trong thiết bị/két sắt vừa phá mật khẩu, hoặc nhân vật ẩn chỉ thực sự lộ diện qua lời khai/manh mối stage trước).
+R9. **Tự do số lượng, ưu tiên đầy đủ &amp; liên kết logic rành mạch:** KHÔNG áp trần cứng "1 mẫu không quá 1/3 số tài liệu" — AI tự chọn tổng số tài liệu và số lượng biên bản lời khai (`mau-bien-ban-loi-khai`) tương ứng với số nhân vật để mọi nhân vật liên quan đều có đủ lời khai, không bị cắt xén gây thiếu dữ kiện. Chỉ đa dạng hóa tự nhiên các nhóm tài liệu kỹ thuật/chứng từ còn lại (camera, chat, SMS, email, sao kê, log, hóa đơn, sơ đồ, lịch...) theo đúng bản chất từng manh mối. **Nguyên tắc bất di bất dịch:** chỉ được phép *thêm* thông tin gây nhiễu có kiểm soát (red herring hợp lý), **TUYỆT ĐỐI KHÔNG được *thiếu* thông tin tạo mối liên kết logic rành mạch** trên màn hình người chơi (mọi tình tiết dùng để suy luận, khớp camera, mở khóa, trả lời câu hỏi hay nêu ở ending đều phải có mặt rõ ràng trong EV đã mở). Thiết kế theo tinh thần hồ sơ mở (kiểu dossiervn.com) với **lời khai nhân vật là trục dẫn dắt quan trọng nhất**: toàn bộ nhân vật chính và bộ hồ sơ điều tra nền tảng (hiện trường, ảnh hiện trường, lời khai ban đầu, camera an ninh, sơ đồ mặt bằng...) phải mở ngay từ Stage 0 để người chơi đọc lời khai, tự cảm nhận mâu thuẫn, dò ngược dữ liệu và lần ra sự thật hóc búa trên cùng một bàn chứng cứ — KHÔNG giấu bớt nhân vật hay camera cơ bản sang stage sau một cách khiên cưỡng. Các stage sau chỉ mở những tài liệu hợp lý theo mạch điều tra thực tế (kết quả giám định kỹ thuật/pháp y về sau, sao kê cần lệnh xác minh, biên bản đối chất vòng 2, dữ liệu bên trong thiết bị/két sắt vừa phá mật khẩu, hoặc nhân vật ẩn chỉ thực sự lộ diện qua lời khai/manh mối stage trước).
 R10. Ở phần này CHƯA viết nội dung chi tiết tài liệu.
 
 HÃY XUẤT ĐÚNG THỨ TỰ (Markdown, mỗi mục một tiêu đề):
 
 ## A1. Tổng quan [PUBLIC]
-Slug (đúng {case-id}), tiêu đề, địa điểm, ngày xảy ra vụ việc, briefing mở đầu cho người chơi (KHÔNG spoil).
+Slug (đúng {case-id}), tiêu đề, địa điểm, ngày xảy ra vụ việc, briefing mở đầu cho người chơi (KHÔNG spoil) — kết thúc briefing bằng **đúng 1 nghi vấn trung tâm** rõ ràng để người chơi biết mở bàn hồ sơ Stage 0 lên cần xác minh điều gì trước.
 
 ## A2. Sự thật vụ án [SECRET]
 Hung thủ (mã NV), nạn nhân, động cơ, thủ đoạn từng bước, địa điểm, giờ, vật chứng thật, SAI SÓT hung thủ để lại, cách hung thủ tạo ngoại phạm giả.
@@ -537,21 +581,27 @@ appearance BẮT BUỘC có đủ: chiều cao/vóc dáng; khuôn mặt; kiểu 
 Bảng: Giờ | Ai ở đâu, làm gì (sự thật) | EV chứng minh (nếu có). Từ trước vụ việc đến lúc phát hiện.
 
 ## A5. Danh sách tài liệu dự kiến [SECRET]
-Bảng: EV (EV001..) | Folder | Stage (đếm từ 0) | template | type | Người liên quan | Mục đích | Manh mối chính EV này chứa | Nó chứng minh/loại trừ điều gì.
-Mỗi EV phải phục vụ ít nhất 1 mắt xích ở A6, hoặc ghi rõ là "nền" và nêu lý do tồn tại.
+Bảng: EV (EV001..) | Folder | Stage (đếm từ 0) | template | type | Người liên quan | Mục đích | Manh mối chính EV này chứa | Nó chứng minh/loại trừ điều gì | **Giới hạn (EV này KHÔNG chứng minh được gì)**.
+Mỗi EV phải phục vụ ít nhất 1 mắt xích ở A6, hoặc ghi rõ là "nền" và nêu lý do tồn tại. Ghi rõ cột **Giới hạn** để tránh nhảy cóc suy luận (ví dụ: chứng minh nhân vật nói dối lịch trình, nhưng CHƯA chứng minh là hung thủ).
+**QUY TẮC ĐÁNH SỐ THỨ TỰ EV CHỐNG ĐỤNG LOGIC KHI VIẾT TUẦN TỰ Ở 1B:** bắt buộc sắp xếp `EV001..EV0NN` tăng dần theo đúng thứ tự mở trên bàn chơi: **(1) các EV mở sẵn Stage 0 → (2) các EV mở sẵn Stage 1 → (3) các EV mở sẵn Stage 2... → (4) các EV nằm BÊN TRONG folder khóa mật khẩu LUÔN ĐẶT Ở CUỐI CÙNG danh sách** (ví dụ có 15 EV và folder khóa xuất hiện ở Stage 2 thì `EV001–EV013` là EV mở sẵn, còn `EV014–EV015` là EV bên trong folder khóa đặt ở cuối cùng).
 
 ## A6. ANSWER KEY — Đáp án đã chốt [SECRET]
-- Hung thủ: mã NV.
-- 2 EV nộp kết luận (tối đa 2) và vì sao đủ để kết luận.
-- Chuỗi suy luận từng bước: [EVxx + EVyy] → [kết luận], đánh số.
+- Hung thủ: mã NV (nếu có chủ mưu/đồng phạm/người biết trước/người trực tiếp thực hiện, phân định rõ vai trò từng người).
+- **1 EV duy nhất nộp kết luận** (`submitEvidence: { "ids": ["evXXX"], "min": 1 }`) và vì sao 1 EV đó là chứng cứ chốt quyết định gắn trực tiếp hung thủ với hành vi.
+- Chuỗi suy luận từng bước: [EVxx + EVyy] → [kết luận], đánh số. Với mỗi task (đặc biệt khi chọn chế độ 1 câu/stage), ghi rõ **Ý trung gian người chơi phải tự suy ra** (không hỏi trên UI) → **Đáp án cuối**.
 - Lý do loại từng nghi phạm khác, kèm EV.
-- Mật khẩu folder khóa (nếu có): bắt buộc gắn với một vật thể/tài liệu có thật trong cốt truyện (két sắt, laptop nạn nhân, file ZIP mã hóa, điện thoại khóa PIN...). Lý do cần mở khóa và hướng lần tìm mật khẩu phải được **gieo tự nhiên qua cốt truyện và lời khai của nhân vật** (lời khai dẫn dắt người chơi nhận ra vật thể đó chứa bí mật gì), tuyệt đối KHÔNG đặt tiêu đề folder quá thẳng thắn, lộ liễu hay dễ đoán. Ghi rõ: mật khẩu chính xác, `title` (tên vật thể ngắn gọn tự nhiên), `description` (bối cảnh cốt truyện vì sao nó đang khóa), `passwordHint` (gợi ý tinh tế, không lộ đáp án) và công thức ghép từ các EV ĐÃ MỞ SẴN trước đó.
+- Mật khẩu folder khóa (nếu có): bắt buộc gắn với một vật thể/tài liệu có thật trong cốt truyện (két sắt, laptop nạn nhân, file ZIP mã hóa, điện thoại khóa PIN...). Lý do cần mở khóa và các mảnh ghép mật khẩu phải xuất hiện **tự nhiên theo đúng tiến trình Stage của cốt truyện** (ví dụ khóa mở ở Stage 2 thì có thể gieo mảnh 1 ở lời khai Stage 0, mảnh 2 hoặc quy tắc ghép ở EV mở sẵn thuộc Stage 1 hoặc đầu Stage 2 ngay khi cốt truyện dẫn tới vật thể khóa — không ép nhồi gượng gạo vào 1 chỗ). Tuyệt đối KHÔNG đặt tiêu đề folder quá thẳng thắn, lộ liễu. Ghi rõ: mật khẩu dự kiến, `title`, `description`, `passwordHint` (ghi rõ định dạng như `DDMM` / `6 chữ số`, không lộ đáp án) và dự kiến lấy từ các EV mở sẵn nào. **CẤM vòng lặp khóa &amp; CẤM gán sai loại mẫu:** 100% EV chứa dữ kiện/quy tắc ghép mật khẩu BẮT BUỘC thuộc **folder KHÔNG khóa**, có `stage <= stage` mở folder khóa (tức là mang mã EV nhỏ hơn các EV trong folder khóa ở cuối bảng A5), và **PHẢI là mẫu văn bản/chat/ghi chép/lịch** (TUYỆT ĐỐI CẤM gán dữ kiện chữ/quy tắc ghép mật khẩu vào `mau-camera-giam-sat` hay `mau-anh-hien-truong`).
 
-## A7. Bố cục stage và folder [SECRET]
-Với mỗi stage (đếm từ 0): folder nào mở, EV nào thuộc stage nào, nhân vật nào xuất hiện ở stage nào (mặc định toàn bộ nhân vật đã biết mặt ở hiện trường/đoàn người liên quan đều đặt ở Stage 0; chỉ đặt ở stage sau nếu là nhân vật ẩn thực sự mới lộ danh tính nhờ manh mối trước đó).
+## A7. Bố cục stage, Bản đồ hiểu biết (Knowledge Map) &amp; Hook chuyển tầng [SECRET]
+Với mỗi stage (đếm từ 0), lập bảng/mục rõ 5 ý:
+1. Folder mở, EV mở và nhân vật xuất hiện ở stage này (mặc định toàn bộ nhân vật đã biết mặt đặt ở Stage 0; chỉ đặt ở stage sau nếu là nhân vật ẩn thực sự mới lộ diện).
+2. **Mục tiêu suy luận riêng &amp; ranh giới Stage:** theo tầng điều tra (xác định sự kiện → hành vi/ngoại phạm → động cơ/lợi ích → tổ chức/đối chất → kết luận). **Mỗi bước ngoặt lớn làm thay đổi giả thuyết hoặc mở nhóm EV mới PHẢI tách thành 1 stage riêng** để kích hoạt màn chuyển cảnh `outro` + `leadIn`; trong cùng 1 stage chỉ gom các task cùng một lớp suy luận (VD: 2–3 câu đối chất cùng 1 nghi phạm, hoặc xác định nguyên nhân → xác định người thực hiện).
+3. **Người chơi ĐÃ biết gì trước stage này** và **CHƯA biết gì** (cấm dùng thông tin của stage sau để giải task stage hiện tại).
+4. **`leadIn` mở stage:** 1–2 câu dẫn nhập đặt đúng câu hỏi/mục tiêu cho người chơi khi vừa bước vào stage.
+5. **`outro` &amp; `explain` chuyển tầng:** vừa xác nhận điều vừa làm sáng tỏ ở stage này, vừa giữ lại 1 câu hỏi mở ("hook") dẫn tự nhiên sang stage kế tiếp mà không spoil đáp án stage sau.
 
 ## A8. Tự kiểm tra phần A
-Tick ✅/❌ cho từng ý: mọi EV thuộc danh mục template cho phép trong TEMPLATE_CATALOG.md (không dùng mau-ghi-am-video khi đã chọn Không); toàn bộ nhân vật chính và hồ sơ nền tảng (lời khai đầu, hiện trường, camera cơ bản) mở ngay từ Stage 0; mọi mắt xích A6 có EV; mọi nghi phạm nhiễu có EV minh oan; mọi giờ ở A4 không mâu thuẫn; mọi nhân vật đủ appearance; không có số điện thoại chứa chữ x; folder khóa (nếu có) có lý do cốt truyện rõ ràng và đủ manh mối mở từ các EV đã mở. Nếu có ❌ thì sửa rồi xuất lại mục liên quan.
+Tick ✅/❌ cho từng ý: mọi EV thuộc danh mục template cho phép trong TEMPLATE_CATALOG.md (không dùng mau-ghi-am-video khi đã chọn Không); toàn bộ nhân vật chính và hồ sơ nền tảng mở ngay từ Stage 0; **với mức Trung bình/Khó: có ít nhất 2–3 người cùng nói dối chồng chéo, có bước lật giả thuyết giữa các stage, không ai tự thú bí mật ở Lần 1 và không có EV lập bảng tóm tắt hộ trang phục/lịch trình**; thứ tự `EV001..EV0NN` ở A5 đã xếp EV mở sẵn trước và **EV trong folder khóa đặt ở cuối cùng**; mọi EV ở A5 đều có cột Giới hạn chứng minh; mọi stage ở A7 có mục tiêu riêng, Knowledge Map và hook `leadIn`/`outro` không spoil; mọi mắt xích A6 có EV và chỉ dùng **1 EV duy nhất** nộp kết luận; mọi nghi phạm nhiễu có EV minh oan; mọi giờ ở A4 không mâu thuẫn; mọi nhân vật đủ appearance; không có số điện thoại chứa chữ x; folder khóa (nếu có) không có vòng lặp khóa và dữ kiện mật khẩu chỉ gắn vào EV dạng văn bản/chat/ghi chép mở sẵn (`stage <= stage` khóa). Nếu có ❌ thì sửa rồi xuất lại mục liên quan.
 
 Kết thúc bằng đúng dòng: HẾT PHẦN A. Chờ lệnh "Làm phần B".</pre>
 
@@ -570,10 +620,14 @@ Phục vụ: (1 dòng: dùng cho mắt xích nào ở A6, hoặc "nền")
 QUY TẮC:
 B1. JSON phải đúng khuôn của template đó trong SCHEMA_EXAMPLES.md mục B: đúng wrapper (root hay "data"), đúng tên field, đúng kiểu mảng. KHÔNG tự đặt tên field mới. JSON hợp lệ: không comment, không dấu phẩy thừa. Riêng tin nhắn: SMS di động thường / OTP / cuộc gọi dùng `mau-cuoc-goi-sms`; tin nhắn Zalo / Messenger dùng `mau-tin-nhan-chat` (nếu nhiều luồng hội thoại thì đặt mảng `parts[]` ở cấp root, mỗi phần tử có `label` ghi rõ máy nhân vật nào, `mau: "mau-tin-nhan-chat"`, `data: { chat: { title, sub, me, clock, battery, blocks } }`), trong đó BẮT BUỘC khai `me` là họ tên nhân vật chủ máy chụp màn hình/trích xuất, `sub` ghi rõ chụp màn hình từ điện thoại của ai, `from: "me"` là tin chủ máy gửi, `from: "them"` là tin đối phương (nhóm chat thì tin `"them"` thêm `sender` ghi họ tên người gửi). Riêng `mau-nhat-ky-he-thong`: cột trạng thái thứ 5 dùng `ok`, `wn` (cảnh báo) hoặc nhãn tiếng Việt ngắn gọn (không dùng `warn`/`err`). TUYỆT ĐỐI KHÔNG bọc thêm object phụ trong `data` với các mẫu: `mau-anh-hien-truong` (dùng thẳng `data: { title, src, time, tags }`, KHÔNG bọc `data.p`), `mau-camera-giam-sat` (dùng thẳng `data: { app, blocks }`, KHÔNG bọc `data.cam`), `mau-sao-ke-ngan-hang` (dùng thẳng `data: { bank, ... }`, KHÔNG bọc `data.st`), `mau-email` (dùng thẳng `data: { app, mails }`, KHÔNG bọc `data.m`).
 B2. Mọi giờ, số tiền, tên, mã chứng từ phải khớp A3, A4, A5, A6; các biên bản lời khai / báo cáo xác minh ở Stage 0 phải ghi đủ tuổi/năm sinh, nghề nghiệp, vị trí có mặt, mối quan hệ và SĐT 0900 000 0NN của các nhân vật ở A3 (vì ảnh chân dung trên bàn chỉ hiện Tên + Tuổi). Không thêm manh mối mới ngoài A5/A6; nếu thấy cần thì DỪNG và báo, đừng tự thêm.
-B3. Văn phong tiếng Việt tự nhiên, mỗi nhân vật nói/viết khác nhau (tuổi, nghề, thói quen). Nội dung phải trông như dữ liệu đời thật, KHÔNG có câu nhận xét kiểu "đây là manh mối" và KHÔNG gọi ai là hung thủ.
-B4. Manh mối chính nằm ở chi tiết nhỏ (một con số, một mốc giờ, một chữ bị sửa), không in đậm, không nhắc lại ở chỗ khác trong cùng EV.
+B3. Văn phong tiếng Việt tự nhiên, mỗi nhân vật nói/viết khác nhau (tuổi, nghề, thói quen, tâm lý phòng vệ). Nội dung phải trông như dữ liệu đời thật, KHÔNG có câu nhận xét kiểu "đây là manh mối" và KHÔNG gọi ai là hung thủ. **Cách viết lời khai có chiều sâu &amp; cài chéo (chống dễ):** trong lời khai Lần 1, nhân vật trộn sự thật với lời nói dối tinh vi (che giấu bí mật riêng, lảng tránh khung giờ nhạy cảm hoặc nhắc tới biểu hiện đáng ngờ có thật của người khác), **TUYỆT ĐỐI KHÔNG tự khai tuột bí mật của chính mình** khi chưa bị đối chất bằng chứng cứ. Đặc điểm trang phục/phương tiện (khớp A3) phải được **cài chéo tự nhiên** (người A kể lúc gặp người B thấy B mặc áo/cầm vật gì, hoặc lồng trong bối cảnh sinh hoạt), không liệt kê kiểu bảng điểm danh.
+B4. Manh mối chính nằm ở chi tiết nhỏ (một con số, một mốc giờ, một chữ bị sửa), không in đậm, không nhắc lại ở chỗ khác trong cùng EV. **Quy tắc tạo nhiễu hợp lý &amp; chống spoil bắt buộc cho dữ liệu khách quan:**
+  - **Ảnh hiện trường (`mau-anh-hien-truong`):** `tags[]` phải có **3–4 điểm chú thích trộn lẫn** cả dấu vết thật của vụ án lẫn **1–2 chi tiết nhiễu đời thường có thật** (liên quan đến hành động lén lút/sinh hoạt của nghi phạm vô tội, giải thích được ở EV khác), KHÔNG chỉ khoanh độc đúng hung khí.
+  - **Camera (`mau-camera-giam-sat`):** cả ghi chú dưới frame (`corner`) lẫn bảng sự kiện (`log.rows`) **CẤM ghi tên nhân vật hoặc số phòng**. Chỉ mô tả trung tính ngoại hình/trang phục/phương tiện để người chơi tự đối chiếu qua lời khai chéo. Bảng `log.rows` nên có thêm vài lượt di chuyển hợp lý gây nhiễu chồng chéo thay vì chỉ lọc trơ trọi 2–3 dòng đáp án.
+  - **Nhật ký hệ thống / Router Wi-Fi / Thẻ từ (`mau-nhat-ky-he-thong`):** `foot` và `cards` chỉ ghi thông tin kỹ thuật trung tính (không viết câu tóm tắt giải hộ); có các bản ghi sinh hoạt bình thường đan xen để người chơi tự lọc; không gắn riêng nhãn cảnh báo `wn` lên thiết bị của nạn nhân/hung thủ khi hệ thống thực tế ghi nhận như nhau (`ok`).
+  - **Sao kê ngân hàng (`mau-sao-ke-ngan-hang`):** đặt `["Số dư đầu kỳ", null]` ở **phần tử thứ 4** (index 3) của `info[]`, theo đúng thứ tự `[Chủ TK, Số TK, Loại tiền, Số dư đầu kỳ]`; trộn 4–7 giao dịch đời thường/kinh doanh hợp lý cạnh giao dịch mấu chốt.
 B5. Nội dung camera/ảnh hiện trường: viết các field chữ (cam, time, tags, log...) VÀ trường `src` đúng như SCHEMA_EXAMPLES.md (dạng `images/{case-id}_EVxxx_NN.png`, camera nhiều frame đánh _01, _02... theo thứ tự frame). Ảnh thật sẽ tạo riêng ở bước sau.
-B6. Ở cuối mỗi lô, thêm bảng "Đối soát lô": EV | giờ/số liệu then chốt | khớp A4 (✅/❌).
+B6. Ở cuối mỗi lô, thêm bảng "Đối soát lô": EV | giờ/số liệu then chốt | khớp A4 (✅/❌). **RIÊNG Ở LÔ CUỐI CÙNG CỦA PHẦN B (khi viết xong các EV nằm trong folder khóa ở cuối danh sách A5):** nếu vụ án có folder khóa mật khẩu, BẮT BUỘC xuất thêm mục **"Chốt công thức mật khẩu từ văn bản EV thực tế"** ngay dưới bảng đối soát — trích nguyên văn câu chữ đã thực sự viết trong các EV mở sẵn ở các lô trước (`stage <= stage` mở khóa) để xác nhận người chơi ghép ra đúng 100% từng ký tự của mật khẩu (nếu chữ thực tế đã viết tự nhiên hơn hoặc hơi khác dự kiến nháp ở A6 thì chốt mật khẩu chính thức theo đúng chữ thực tế trong EV để dùng cho C2 ở Bước 1C).
 B7. CHỮ NGƯỜI CHƠI NHÌN THẤY không chứa mã NVxx: tiêu đề, phụ đề, ô bảng, tên người gửi/ký, người nhận... luôn viết HỌ TÊN ĐẦY ĐỦ đúng như A3 (ví dụ "Lê Ngọc Hân", không viết "Lê Ngọc Hân · NV02" hay "NV02 · Lê Ngọc Hân"). Riêng trường chữ ký (`sign.who`, hoặc field tương tự): chuỗi phải KẾT THÚC bằng họ tên (hoặc chức danh) không kèm mã, vì renderer lấy 2 chữ cuối để vẽ chữ ký (ví dụ "Người nhận: Lê Ngọc Hân" ra chữ ký "Ngọc Hân"). Mã NVxx chỉ được dùng ở field ID/code kỹ thuật theo SCHEMA_EXAMPLES.md.
 
 Kết thúc bằng: HẾT LÔ, chờ lệnh.</pre>
@@ -594,21 +648,24 @@ Kết thúc bằng: HẾT LÔ, chờ lệnh.</pre>
         <pre id="p1c">Làm phần C.
 
 ## C1. Câu hỏi nhiệm vụ [PUBLIC]
-Với mỗi stage (đếm từ 0): tiêu đề stage và danh sách task. Với mỗi task: ID task, loại (choice / confront / nộp kết luận), câu hỏi, các option (nếu choice) kèm ID option. KHÔNG ghi đáp án ở mục này.
+Với mỗi stage (đếm từ 0): tiêu đề stage, `leadIn` mở đầu stage và danh sách task. Với mỗi task: ID task, loại (`choice` / `person` / `confront` / nộp kết luận), câu hỏi, các option (nếu `choice`) kèm ID option, các câu phát biểu kèm nguồn `source` (nếu `confront`). KHÔNG ghi đáp án ở mục này.
 
 ## C2. JSON case hoàn chỉnh [SECRET]
-Một khối code json DUY NHẤT là nội dung file `server/cases/{case-id}.json`, đúng khuôn SCHEMA_EXAMPLES.md mục A, gồm: các field cấp cao (copy đúng `code`, `place`, `startScore`, `penalty: { wrong, wrongEvidence, hint }` từ ví dụ), khối `public` ĐẦY ĐỦ như ví dụ (code, title, subtitle, version, status [CHỈ dùng "available" | "preview" | "coming_soon", KHÔNG dùng "published"], difficulty [dùng "intro" | "standard" | "advanced" nếu cần], locationLabel, eraLabel, teaser, coverCaption, tags, estimatedDuration, publicBriefing [BẮT BUỘC là mảng string[]], investigationScope [mảng string[]], publicCharacters [mảng object đúng khuôn {id, code, displayName, publicRole, publicNote, assetNote, isCanonPendingSync} — KHÔNG dùng {name, age, role}], playModesNotice, canonNotice; chỉ chứa thông tin KHÔNG spoil), `intro` [BẮT BUỘC là mảng object `{ speaker, text }[]`, KHÔNG dùng chuỗi string], people[], folders[] (luôn có folder `{"id":"characters","code":"NV","title":"Hồ sơ nhân vật"}` cùng các folder hồ sơ và folder khóa kèm `password`, `title` tên vật thể ngắn gọn không lộ liễu, `description` bối cảnh cốt truyện và `passwordHint` gợi ý tinh tế nếu có), evidence[] (gồm đầy đủ các mục ảnh nhân vật `char-nv01`..`char-nvNN` có `type: "character"`, `code: "NVxx"`, `folder: "characters"`, `stage` khớp `people[].stage`, chỉ ghi gọn `title` là Họ tên — thêm `· Nạn nhân` nếu là nạn nhân — và `summary`/`contentMarkdown` chỉ ghi số tuổi như `"45 tuổi"`, `assets: []` để phòng chơi tự nạp chân dung Polaroid; toàn bộ chức vụ/SĐT/tiểu sử đã đưa sang EV lời khai Stage 0 + toàn bộ mục tài liệu `ev001`.. chỉ chứa metadata + `data.source` trỏ `content/{case-id}/docs/EVxxx.json`, `assets: []`), stages[] (đầy đủ tasks, đáp án đúng, `options[]` cân bằng độ dài không lộ đáp án kèm phương án nhiễu thật, `hints[]` phân tầng — bắt buộc **2 hints** cho mỗi task và mỗi `statement` nếu case ở độ khó Trung bình hoặc Khó, statements), ending[].
-- Mọi ID tham chiếu phải tồn tại. Stage đếm từ 0. Nộp kết luận tối đa 2 evidence.
+Một khối code json DUY NHẤT là nội dung file `server/cases/{case-id}.json`, đúng khuôn SCHEMA_EXAMPLES.md mục A, gồm: các field cấp cao (copy đúng `code`, `place`, `startScore`, `penalty: { wrong, wrongEvidence, hint }` từ ví dụ), khối `public` ĐẦY ĐỦ như ví dụ (code, title, subtitle, version, status [CHỈ dùng "available" | "preview" | "coming_soon", KHÔNG dùng "published"], difficulty [dùng "intro" | "standard" | "advanced" nếu cần], locationLabel, eraLabel, teaser, coverCaption, tags, estimatedDuration, publicBriefing [BẮT BUỘC là mảng string[]], investigationScope [mảng string[]], publicCharacters [mảng object đúng khuôn {id, code, displayName, publicRole, publicNote, assetNote, isCanonPendingSync} — KHÔNG dùng {name, age, role}], playModesNotice, canonNotice; chỉ chứa thông tin KHÔNG spoil), `intro` [BẮT BUỘC là mảng object `{ speaker, text }[]`, KHÔNG dùng chuỗi string], people[], folders[] (luôn có folder `{"id":"characters","code":"NV","title":"Hồ sơ nhân vật"}` cùng các folder hồ sơ và folder khóa kèm `password`, `title` tên vật thể ngắn gọn không lộ liễu, `description` bối cảnh cốt truyện và `passwordHint` gợi ý tinh tế nếu có), evidence[] (gồm đầy đủ các mục ảnh nhân vật `char-nv01`..`char-nvNN` có `type: "character"`, `code: "NVxx"`, `folder: "characters"`, `stage` khớp `people[].stage`, chỉ ghi gọn `title` là Họ tên — thêm `· Nạn nhân` nếu là nạn nhân — và `summary`/`contentMarkdown` chỉ ghi số tuổi như `"45 tuổi"`, `assets: []` để phòng chơi tự nạp chân dung Polaroid; toàn bộ chức vụ/SĐT/tiểu sử đã đưa sang EV lời khai Stage 0 + toàn bộ mục tài liệu `ev001`.. chỉ chứa metadata + `data.source` trỏ `content/{case-id}/docs/EVxxx.json`, `assets: []`), stages[] (MỌI stage BẮT BUỘC có đủ `title`, `leadIn` [KHÔNG dùng `brief`], `outro` [vừa xác nhận kết quả stage vừa tạo hook sang stage kế], `explain`, `wrongMessage` mặc định và `tasks[]` gồm các loại `choice` / `person` / `confront` / nộp kết luận; mỗi task và mỗi `statement` BẮT BUỘC có `explain` ngắn gọn 1–2 câu chốt điều vừa xác minh để web hiển thị ngay trước khi sang câu kế trong cùng stage, có `wrongMessage` định hướng đọc lại tài liệu không lộ đáp án, `options[]` cân bằng độ dài bám EV thật, `hints[]` phân tầng — bắt buộc **2 hints** cho mỗi task và mỗi `statement` nếu case ở độ khó Trung bình hoặc Khó; mỗi `statement` trong `confront` có `text`, `source` trích biên bản, `answer[]` chứa đủ mọi EV bác bỏ hợp lệ), ending[].
+- Mọi ID tham chiếu phải tồn tại. Stage đếm từ 0. **Nộp kết luận CHỈ nộp đúng 1 chứng cứ duy nhất** (`submitEvidence: { "ids": ["evXXX"], "min": 1 }`).
 - Không đặt hidden: true.
-- Chữ hiển thị trong C2 (`documentTypeLabel`, `summary`, `contentMarkdown` của `char-nvXX`, nhãn option, `explain`, `ending`...) dùng HỌ TÊN, không dùng mã NVxx. Ví dụ `documentTypeLabel`: "Sao kê ngân hàng · Lê Ngọc Hân". Mã NVxx chỉ nằm ở `id`, `code` và các field tham chiếu.
+- Chữ hiển thị trong C2 (`documentTypeLabel`, `summary`, `contentMarkdown` của `char-nvXX`, nhãn option, `leadIn`, `outro`, `explain`, `wrongMessage`, `ending`...) dùng HỌ TÊN, không dùng mã NVxx. Ví dụ `documentTypeLabel`: "Sao kê ngân hàng · Lê Ngọc Hân". Mã NVxx chỉ nằm ở `id`, `code` và các field tham chiếu.
 - Danh sách people khớp A3 (mặc định toàn bộ nhân vật chính đặt `stage: 0`); điều tra viên/nhân chứng có `suspect: false`.
 
 ## C3. Bảng statements [SECRET]
-ST01..: Nghi phạm | Câu khai (nguyên văn) | Đúng/Sai | EV bác bỏ (nếu sai). Khớp với task confront trong C2.
+ST01..: Nghi phạm | Nguồn (`source`, ví dụ EV004) | Câu khai (nguyên văn) | Đúng/Sai | EV bác bỏ (`answer[]` — liệt kê đủ mọi EV hợp lệ) | Giới hạn (chưa chứng minh điều gì). Khớp với task confront trong C2.
 
 ## C4. Briefing &amp; Epilogue [PUBLIC / SECRET]
 - Briefing mở đầu (đã viết ở A1, chép lại cho đủ bộ).
-- Epilogue: đoạn giải thích trọn vẹn vụ án khi phá án thành công, khớp A2 và A6; chia thành các mục {title, text} đúng cấu trúc ending[] trong C2.
+- Epilogue (`ending[]` trong C2): chia thành ít nhất **3 mục `{ title, text }`** rõ ràng, khớp A2 và A6:
+  1. **Tái dựng diễn biến theo trình tự thời gian** (nối từng mốc giờ và hành vi với EV đã xuất hiện).
+  2. **Phân định vai trò từng người liên quan** (hung thủ / chủ mưu / đồng phạm / người biết trước nếu có — không gom chung nếu cốt truyện có nhiều vai trò).
+  3. **Giải mã nghi phạm nhiễu &amp; đóng mọi chi tiết đã gieo** (giải thích rõ bí mật riêng và lý do vô tội của từng nghi phạm còn lại).
 
 ## C5. Danh sách ảnh hiện trường và camera
 Ảnh hiện trường (mau-anh-hien-truong, 1 ảnh mỗi EV) và khung hình camera (mau-camera-giam-sat, mỗi frame 1 ảnh theo đúng thứ tự frame). Bảng: Tên file dự kiến {case-id}_EVxxx_NN.png | EV | Mục đích suy luận | Góc chụp | Bối cảnh | Vật thể/chi tiết BẮT BUỘC thấy rõ | Tỷ lệ (CỐ ĐỊNH 4:3 cho mọi ảnh hiện trường và frame camera, vì renderer hiển thị 4:3).
@@ -626,7 +683,7 @@ Bảng: Tên file | Loại | Nội dung cảnh | Nhân vật xuất hiện (nế
 Tỷ lệ: 16:9 (đối chiếu CASE_AUTHORING_GUIDE.md/validator, nếu khác thì theo tài liệu đó). Không chữ, số, logo. Địa điểm, vật thể và trang phục phải khớp Continuity Sheet và C5b.
 
 ## C6. Bảng đáp án nhanh [SECRET]
-Mỗi task: ID task | đáp án đúng (ID option / ID người / ID statement + EV) | EV chứng minh | hint đã viết. Dòng cuối: hung thủ, 2 EV kết luận, mật khẩu folder.
+Mỗi task: ID task | đáp án đúng (ID option / ID người / ID statement + EV) | EV chứng minh | `wrongMessage` &amp; `hints` đã viết. Dòng cuối: hung thủ, **1 EV duy nhất nộp kết luận**, mật khẩu folder.
 
 ## C7. Self-Audit cuối [SECRET]
 Tick ✅/❌: (1) mọi ID ở tasks tồn tại trong people/folders/evidence/options; (2) mọi evidence.folder tồn tại; (3) mọi data.source đúng đường dẫn và có file EV tương ứng ở phần B; (4) không EV mồ côi; (5) C6 khớp A6 và khớp C2; (6) JSON ở B và C2 hợp lệ, không field lạ so với SCHEMA_EXAMPLES.md; (7) giờ giấc ở B khớp A4; (8) không có chữ x trong SĐT, không có tên thật của cơ sở kinh doanh; (9) định dạng ngày/giờ/tiền đúng quy ước; (11) không còn mã NVxx trong chữ hiển thị (title, label, bảng, chữ ký, ending); (10) C5b có đủ chân dung cho mọi nhân vật trong people[], C5c có đủ ảnh tiêu đề, chuyển cảnh (mỗi stage 1 ảnh) và endgame. Nếu có ❌ thì sửa và chỉ xuất lại phần bị ảnh hưởng.
@@ -639,25 +696,60 @@ Kết thúc bằng: HẾT PHẦN C.</pre>
           <code>[SECRET]</code> ở tiêu đề mục. Bước 2B sẽ dùng chúng để cắt phần đáp án ra.
         </div>
 
-        <div class="sub-title"><span>Prompt 1D — Agent ghép &amp; xuất spec.md (chỉ dùng khi Agent tự làm 1A, 1B, 1C)</span><button class="copy-btn"
-            onclick="copyText('p1d', this)">Copy Prompt 1D</button></div>
-        <p class="tip"><strong>Lưu ý:</strong> gửi trong CÙNG phiên Agent đã làm xong A, B, C (Agent phải còn thấy nội dung
-          các phần đó). Nếu Agent đã tự ghi file lẻ thì ghi rõ đường dẫn ở dòng NGUỒN. Nếu bạn tự dán tay từ Gemini thì
-          bỏ qua prompt này.</p>
-        <pre id="p1d">NHIỆM VỤ: ghép và lưu file `content/{case-id}/spec.md` từ phần A, B, C đã viết ở các lượt trước trong phiên này.
-NGUỒN: [Nội dung đã xuất trong phiên này | hoặc liệt kê đường dẫn file lẻ nếu đã ghi ra đĩa]
+        <div class="sub-title"><span>Prompt 1D — Agent lưu nối tiếp vào <code>spec.md</code> sau mỗi phần (chống trôi ngữ cảnh)</span><button class="copy-btn"
+            onclick="copyText('p1d', this)">Copy Prompt 1D (Lưu/Nối tiếp)</button></div>
+        <p class="tip"><strong>Cách dùng (quan trọng):</strong> KHÔNG đợi làm xong hết A+B+C mới ghép 1 lần vì chat dài sẽ bị trôi ngữ cảnh. Thay vào đó, gửi ngay câu <strong>1D</strong> sau khi xong <strong>1A</strong> (tạo file), sau mỗi <strong>lô 1B</strong> (nối tiếp) và sau <strong>1C</strong> (nối tiếp). Xong hết mới bấm <strong>Copy lệnh kiểm tra 1D</strong> bên dưới.</p>
+        <pre id="p1d">NHIỆM VỤ: lưu NGUYÊN VĂN phần vừa xuất ở lượt ngay trước đó vào file `content/{case-id}/spec.md`.
+
 LÀM:
-1. Tạo file `content/{case-id}/spec.md` theo đúng thứ tự: phần A (A1 đến A8), phần B (MỌI lô, đúng thứ tự EV001, EV002... theo A5), phần C (C1 đến C7).
-2. Chép NGUYÊN VĂN từng mục, giữ nguyên tiêu đề, nhãn [PUBLIC] / [SECRET], và từng khối ```json của mục "### EVxxx" và C2. Bỏ các dòng "HẾT PHẦN A", "HẾT LÔ", "HẾT PHẦN C" và các bảng "Đối soát lô". Không thêm lời dẫn, không tóm tắt, không viết lại.
-3. Kiểm tra sau khi ghi:
-   a) Có đủ 8 mục A1..A8, đủ C1..C7 (C5b, C5c nằm trong C5), và đủ mục "### EVxxx" cho MỌI EV liệt kê ở A5 (liệt kê EV thiếu nếu có).
-   b) Mỗi khối json ở B và C2 parse được bằng node (trích từng khối ra rồi JSON.parse, chạy inline hoặc ở /tmp, không để lại file).
-   c) Mọi tiêu đề mục A2, A4, A5, A6, A7, C2, C3, C6, C7 còn nhãn [SECRET]; A1, C1 còn [PUBLIC].
-4. Báo cáo bảng ngắn: Mục | Có/Thiếu | Ghi chú; số EV tìm thấy / số EV ở A5; số khối json parse OK / tổng; đường dẫn file đã lưu và số dòng.
+- Nếu là **Phần A** (lượt lưu đầu tiên): tạo mới file `content/{case-id}/spec.md` và ghi NGUYÊN VĂN A1 đến A8. (Nếu file đã tồn tại từ bản nháp hỏng trước đó, hỏi xác nhận rồi mới ghi đè).
+- Nếu là **một lô Phần B** hoặc **Phần C**: **nối tiếp (append)** NGUYÊN VĂN vào cuối `content/{case-id}/spec.md`, tuyệt đối không sửa hay xóa nội dung đã lưu trước đó.
+- Bỏ dòng "HẾT PHẦN A", "HẾT LÔ", "HẾT PHẦN C" và bảng "Đối soát lô"; giữ nguyên tiêu đề, nhãn `[PUBLIC]` / `[SECRET]` và từng khối ```json.
+- Parse thử mọi khối ```json vừa ghi ở lượt này bằng `node` để chắc chắn không lỗi cú pháp.
+- Báo cáo gọn 3 dòng: phần vừa lưu | tổng số dòng hiện tại của `spec.md` | kết quả JSON parse (OK/Lỗi).
+
 QUY TẮC BẮT BUỘC:
-- Bạn chỉ GHÉP và KIỂM TRA, không sáng tác, không sửa chữ/số/giờ/tên/ID. Lỗi cú pháp JSON hoặc mục thiếu thì DỪNG phần đó và ghi vào "Cần người quyết định", không tự vá.
-- Chỉ được tạo/ghi đúng 1 file `content/{case-id}/spec.md`. Không đụng vào case khác, `content/case-mau/`, `content/mau/`, `src/`, `server/`.
-- Nếu `content/{case-id}/spec.md` đã tồn tại thì DỪNG và hỏi trước khi ghi đè.
+- Chỉ LƯU và KIỂM TRA CÚ PHÁP, không sáng tác, không tóm tắt, không sửa chữ/số/giờ/tên/ID.
+- Chỉ được ghi vào đúng 1 file `content/{case-id}/spec.md`. Không đụng vào case khác, `content/case-mau/`, `content/mau/`, `src/`, `server/`.</pre>
+        <div class="cmd-box">
+          <pre
+            id="p1d2">NHIỆM VỤ: kiểm tra tổng thể file `content/{case-id}/spec.md` sau khi đã nối đủ Phần A, mọi lô Phần B và Phần C.
+LÀM:
+1. Kiểm tra đủ 8 mục A1..A8, đủ C1..C7 (C5b, C5c nằm trong C5), và đủ mục "### EVxxx" cho MỌI EV liệt kê ở A5 (liệt kê EV thiếu nếu có).
+2. Trích toàn bộ khối ```json ở Phần B và C2 rồi chạy `node` `JSON.parse` từng khối (chạy inline, không để lại file tạm).
+3. Xác nhận mọi tiêu đề mục A2, A4, A5, A6, A7, C2, C3, C6, C7 còn nhãn `[SECRET]`; A1, C1 còn `[PUBLIC]`.
+4. Báo cáo bảng ngắn (không quá 15 dòng): Mục | Có/Thiếu | Ghi chú; số EV tìm thấy / số EV ở A5; số khối json parse OK / tổng; tổng số dòng của `spec.md`. Không sửa nội dung nếu không được yêu cầu.</pre>
+          <button class="copy-btn" onclick="copyText('p1d2', this)">Copy lệnh kiểm tra 1D</button>
+        </div>
+
+        <div class="sub-title"><span>Prompt 1E — Agent cắt <code>spec-cut.md</code> theo từng Stage cho Bước 2B</span><button class="copy-btn"
+            onclick="copyText('p1e', this)">Copy Prompt 1E</button></div>
+        <p class="tip"><strong>Lưu ý:</strong> chạy sau khi đã có <code>content/{case-id}/spec.md</code> (hoặc sau khi sửa xong ở Bước 2A). File <code>spec-cut.md</code> sẽ tách sẵn từng gói Stage 0, Stage 1, Stage 2... sạch đáp án để bạn copy thẳng sang Chat 2B chơi thử mù.</p>
+        <pre id="p1e">NHIỆM VỤ: đọc `content/{case-id}/spec.md` và tạo file `content/{case-id}/spec-cut.md` (bản sạch đáp án, chia sẵn từng gói Stage) để dùng trực tiếp cho Bước 2B (chơi thử mù cuốn chiếu).
+
+NGUỒN: `content/{case-id}/spec.md`
+
+LÀM:
+1. Đọc toàn bộ `content/{case-id}/spec.md` để xác định danh sách stage, folder khóa (nếu có), EV mở ở từng stage, `outro`/`leadIn` của từng stage trong `C2`, và câu hỏi từng stage trong `C1`.
+2. Tạo file `content/{case-id}/spec-cut.md` theo đúng cấu trúc từng gói copy:
+   - **## GÓI STAGE 0 (Dán vào Prompt 2B — Lượt 1):**
+     - Mục `A1` nguyên văn (briefing mở đầu).
+     - Mục `A3` (bảng nhân vật): CHỈ giữ các cột công khai `ID | Họ tên | Tuổi | Vai trò | SĐT giả | appearance` — **XÓA SẠCH** cột `Động cơ`, `Ngoại phạm khai`, `Sự thật ngoại phạm`, `suspect`.
+     - Toàn bộ EV mở ở Stage 0 thuộc **folder KHÔNG khóa** (chép nguyên văn khối `json` từng EV, **XÓA SẠCH** dòng `Phục vụ: ...`).
+     - Thông tin folder khóa xuất hiện ở Stage 0 (nếu có): chỉ ghi `title`, `description`, `passwordHint` — **TUYỆT ĐỐI KHÔNG ghi `password`**.
+     - Phần câu hỏi Stage 0 trong `C1` (không đáp án).
+   - **## GÓI STAGE 1 (Dán vào lệnh mở Stage tiếp `p2b2`):** *(lặp tương tự cho Stage 2, Stage 3...)*
+     - `outro` của stage trước + `leadIn` của stage này (trích từ `C2`).
+     - Các EV mới mở ở stage này thuộc **folder KHÔNG khóa** (chỉ giữ khối `json`, xóa dòng `Phục vụ: ...`).
+     - Nếu stage này có **folder khóa**: ghi riêng tiểu mục `### FOLDER KHÓA · CHỈ DÁN EV BÊN TRONG SAU KHI 2B GIẢI ĐÚNG MẬT KHẨU`, gồm `title`, `description`, `passwordHint` (KHÔNG ghi `password`) ở ngoài, rồi đặt riêng các EV bên trong folder khóa ở dưới dòng ngăn cách rõ ràng để người dùng không lỡ dán sớm.
+     - Phần câu hỏi của stage này trong `C1` (không đáp án).
+3. Kiểm tra rò rỉ sau khi ghi `content/{case-id}/spec-cut.md`:
+   - Xác nhận file KHÔNG chứa bất kỳ mục `[SECRET]` nào (`A2`, `A4`, `A5`, `A6`, `A7`, `C2`, `C3`, `C6`, `C7`), KHÔNG chứa dòng `Phục vụ:`, KHÔNG chứa mật khẩu thật của folder khóa, KHÔNG chứa trường `"answer"` hay `"suspectAnswer"`.
+4. Báo cáo bảng ngắn: Gói Stage | Số EV mở sẵn | Số EV trong folder khóa | Kết quả kiểm tra rò rỉ (SẠCH / CÓ RÒ RỈ) | Đường dẫn file.
+
+QUY TẮC BẮT BUỘC:
+- Chỉ CẮT và SẮP XẾP LẠI từ `spec.md`, không sáng tác, không sửa nội dung EV hay câu hỏi.
+- Chỉ được tạo/ghi đè đúng 1 file `content/{case-id}/spec-cut.md`. Không đụng vào `spec.md`, case khác, `content/case-mau/`, `content/mau/`, `src/`, `server/`.
 - Báo cáo cuối không quá 15 dòng, dạng bảng.</pre>
       </div>
     </section>
@@ -679,12 +771,12 @@ QUY TẮC BẮT BUỘC:
 Rà soát nghiêm khắc, KHÔNG khen xã giao, theo đúng 8 mục:
 1. Timeline hợp nhất: gom mọi mốc giờ từ tất cả EV theo thứ tự tăng dần, chỉ ra xung đột, hở thời gian, nhân vật bị "phân thân", và so với A4.
 2. Logic thực tế Việt Nam: động cơ, thủ đoạn, khả năng tiếp cận, chuyển khoản, camera, di chuyển, pháp y có hợp lý không.
-3. Tính duy nhất, độ khó & gợi ý: với từng task trong C1/C2, có đáp án khác cũng đúng được không? Chuỗi chứng minh ở A6 có thật sự đủ bằng EV, hay đang dựa vào kiến thức ngoài? **Soi chống lộ đáp án:** có option đúng nào dài hơn hẳn hoặc tự nhồi sẵn lời giải thích so với các option sai không? Có ít nhất 2 phương án nhiễu bám vào red herring thật không? Câu hỏi có lỡ chỉ thẳng loại chứng cứ chốt không? Với case độ khó Trung bình/Khó, **mọi task và confront statement đã đủ 2 hints phân tầng** (hint 1 định hướng suy luận, hint 2 thu hẹp vùng đối chiếu mà không đọc thẳng đáp án) chưa?
-4. Nghi phạm nhiễu: ai bị loại quá dễ, ai thiếu chứng cứ minh oan khiến người chơi vẫn nghi oan đến cuối?
-5. Mật khẩu folder khóa (nếu có): có gắn với vật thể thật trong cốt truyện và được dẫn dắt tự nhiên qua lời khai nhân vật không (tiêu đề không quá thẳng thắn/lộ liễu, có `description` & `passwordHint` hợp lý)? Người chơi có tự suy ra được từ các EV ĐÃ MỞ SẴN mà không phải đoán mò và không bị lộ đáp án trước khi mở khóa không?
+3. Tính duy nhất, độ khó, chống spoil dữ liệu &amp; gợi ý: với từng task trong C1/C2, có đáp án khác cũng đúng được không? Chuỗi chứng minh ở A6 có thật sự đủ bằng EV ĐÃ MỞ ở stage hiện tại (không dùng thông tin stage sau) hay đang dựa vào kiến thức ngoài? **Soi chống lộ đáp án &amp; chống bịa chi tiết:** có option đúng nào dài hơn hẳn hoặc tự nhồi sẵn lời giải thích so với các option sai không? Có câu hỏi, option hoặc ending nào bịa chi tiết chưa từng có trong bất kỳ EV nào không (ví dụ "nợ cờ bạc", "cửa khóa trong")? Mọi `confront.statements[]` có `source` rõ ràng, trung thực với lời khai gốc và đã gom đủ các EV bác bỏ hợp lệ trong `answer[]` chưa? **Nếu chọn chế độ 1 câu/stage:** mỗi stage có bị tách nhỏ thành câu dẫn quá dễ/lộ ý trung gian không, hay đã thực sự buộc người chơi đi qua ít nhất 2 tầng suy luận (tìm ý trung gian ẩn → chốt đáp án)? **Phản hồi &amp; chuyển tầng:** mọi stage đã có `leadIn`, `outro` (đóng câu cũ + mở hook mới không spoil), `explain` và mọi task/stage đã có `wrongMessage` định hướng đọc lại tài liệu chưa? **Camera** (`mau-camera-giam-sat`) có vô tình ghi tên nhân vật/số phòng ở `corner` hoặc `log.rows` không? **Log hệ thống** (`mau-nhat-ky-he-thong`) có viết `foot`/`cards` giải hộ suy luận hoặc gắn cờ `wn` lộ liễu lên riêng nạn nhân không? Với case độ khó Trung bình/Khó, **mọi task và confront statement đã đủ 2 hints phân tầng** (hint 1 định hướng suy luận, hint 2 thu hẹp vùng đối chiếu mà không đọc thẳng đáp án) chưa?
+4. Nghi phạm nhiễu, độ sâu lật kèo &amp; giới hạn chứng cứ (**Soi chống quá dễ**): với case Trung bình/Khó, có mắc bệnh **"4 người khai thật, chỉ 1 người nói dối và đó là hung thủ luôn từ Stage 0"** không? Có ít nhất 2–3 người cùng nói dối chồng chéo và có bước lật giả thuyết giữa các stage chưa? Có nghi phạm nào tự thú sẵn bí mật đáng xấu hổ ngay ở lời khai Lần 1 mà chưa bị chứng cứ ép không? Có EV nào lập bảng "tóm tắt hộ thám tử" (gom sẵn trang phục + lịch trình của mọi người vào 1 bảng) thay vì cài chéo tự nhiên không? Ảnh hiện trường (`tags[]`), log camera và sao kê đã có chi tiết nhiễu hợp lý chưa hay chỉ lọc trơ trọi đáp án? Ai thiếu chứng cứ minh oan khiến người chơi vẫn nghi oan đến cuối? Bảng A5 đã ghi rõ **Giới hạn (EV KHÔNG chứng minh được gì)** chưa?
+5. Mật khẩu folder khóa (nếu có): các EV trong folder khóa đã được đặt ở cuối danh sách EV và bắt buộc phải mở mới giải được câu hỏi của stage đó chưa (tránh lỗi không cần mở khóa vẫn phá đảo được)? Có gắn với vật thể thật và được dẫn dắt theo đúng tiến trình stage của cốt truyện không (`description` &amp; `passwordHint` ghi rõ định dạng mà không lộ đáp án)? Công thức mật khẩu có khớp 100% từng ký tự với văn bản thực tế trong các EV mở sẵn (`stage <= stage` khóa, không gán nhầm vào camera/ảnh) không?
 6. Tên/SĐT & Lý lịch trên bàn chơi: còn tên cơ sở/thương hiệu giống thật không? SĐT nào còn chữ x hoặc sai dạng 0900 000 0NN? Vì thẻ ảnh nhân vật (`char-nvXX`) chỉ hiện Tên + Tuổi, mọi SĐT và chức vụ/vị trí của nhân vật ở A3 đã được ghi nhận đầy đủ trong các EV lời khai/xác minh ở Stage 0 chưa?
-7. KỸ THUẬT: (a) mỗi JSON ở phần B hợp lệ cú pháp; (b) template có trong TEMPLATE_CATALOG.md (tin nhắn SMS thường dùng `mau-cuoc-goi-sms`; tin nhắn Zalo/chat dùng `mau-tin-nhan-chat` kèm trường `me` và `sub`/`label` ghi rõ chụp màn hình từ máy nhân vật nào); (c) tên field, wrapper khớp SCHEMA_EXAMPLES.md (đặc biệt `parts[]` ở root với chat nhiều luồng, trạng thái `ok`/`wn` với log hệ thống); (d) mọi ID ở tasks/evidence/people/folders tồn tại, stage đếm từ 0, nộp kết luận tối đa 2 EV, đã có folder `characters` và đủ `char-nvXX` (`type: "character"`, chỉ ghi gọn Tên + Tuổi) trong `evidence[]` khớp `people[]`; (e) mọi `data.source` của EV tài liệu có file tương ứng; (f) không EV mồ côi; (g) mọi nhân vật có đủ appearance không chứa chữ/logo; (h) chữ hiển thị không còn mã NVxx, trường chữ ký (`sign.who`) kết thúc bằng họ tên.
-8. Mâu thuẫn giữa các phần: A6 với C2 với C6; A5 với B; C5 (ảnh) với EV camera/ảnh hiện trường.
+7. KỸ THUẬT: (a) mỗi JSON ở phần B hợp lệ cú pháp; (b) template có trong TEMPLATE_CATALOG.md (tin nhắn SMS thường dùng `mau-cuoc-goi-sms`; tin nhắn Zalo/chat dùng `mau-tin-nhan-chat` kèm trường `me` và `sub`/`label` ghi rõ chụp màn hình từ máy nhân vật nào); (c) tên field, wrapper khớp SCHEMA_EXAMPLES.md (đặc biệt `parts[]` ở root với chat nhiều luồng, trạng thái `ok`/`wn` với log hệ thống, `leadIn`/`outro`/`explain`/`wrongMessage` trên `stages[]` thay vì field lạ như `brief`); (d) mọi ID ở tasks/evidence/people/folders tồn tại, stage đếm từ 0, **nộp kết luận chỉ đúng 1 EV** (`submitEvidence.ids` gồm 1 phần tử, `min: 1`), đã có folder `characters` và đủ `char-nvXX` (`type: "character"`, chỉ ghi gọn Tên + Tuổi) trong `evidence[]` khớp `people[]`; (e) mọi `data.source` của EV tài liệu có file tương ứng; (f) không EV mồ côi; (g) mọi nhân vật có đủ appearance không chứa chữ/logo; (h) chữ hiển thị không còn mã NVxx, trường chữ ký (`sign.who`) kết thúc bằng họ tên.
+8. Mâu thuẫn giữa các phần: A6 với C2 với C6; A5 với B; A7 (`leadIn`/`outro`) với C2; C4 (`ending[]`) với A2/A6; C5 (ảnh) với EV camera/ảnh hiện trường.
 
 ĐỊNH DẠNG ĐẦU RA: một bảng duy nhất, cột: # | Mục (1-8) | Vị trí (EVxxx, A4, C2...) | Lỗi | Mức (Nghiêm trọng / Nhẹ) | Cách sửa cụ thể. Nếu một mục không có lỗi, ghi "Không phát hiện" kèm 1 câu lý do. Sau bảng, DỪNG và chờ lệnh, không tự sửa.
 
@@ -697,23 +789,28 @@ Rà soát nghiêm khắc, KHÔNG khen xã giao, theo đúng 8 mục:
         <p class="tip" style="margin-top:10px">Sau câu chốt: thay các phần được xuất lại vào <code>spec.md</code>. Nếu
           còn lỗi "Nghiêm trọng", lặp lại 2A với spec mới cho đến khi bảng chỉ còn lỗi "Nhẹ" hoặc không có lỗi.</p>
 
-        <div class="sub-title"><span>2B — Chơi thử mù (Chat mới khác, tuyệt đối không dán phần [SECRET])</span><button
-            class="copy-btn" onclick="copyText('p2b', this)">Copy Prompt 2B</button></div>
-        <p class="tip"><strong>Chỉ dán vào chỗ [DÁN ...]:</strong> A1 (briefing), A3 nhưng xóa cột Động cơ / Sự thật
-          ngoại phạm, toàn bộ các EV ở phần B, và C1 (câu hỏi). <strong>KHÔNG dán</strong> A2, A4, A5, A6, A7, C2, C3,
-          C6, C7.</p>
-        <pre id="p2b">Bạn là người chơi bình thường, chưa biết gì về vụ án. Tôi đưa bạn hồ sơ vụ án và các nhiệm vụ. Hãy chơi như thật, CHỈ dựa vào tài liệu tôi đưa, không dùng suy đoán ngoài tài liệu.
+        <div class="sub-title"><span>2B — Chơi thử mù theo từng Stage (Chat mới khác, tuyệt đối không dán phần [SECRET])</span><button
+            class="copy-btn" onclick="copyText('p2b', this)">Copy Prompt 2B (Stage 0)</button></div>
+        <p class="tip"><strong>Nguyên tắc bắt buộc (chơi cuốn chiếu từng stage):</strong> ở tin nhắn đầu, <strong>CHỈ dán</strong> A1 (briefing), A3 (đã xóa cột Động cơ / Sự thật ngoại phạm), <strong>chỉ các EV mở ở Stage 0</strong> và câu hỏi <strong>Stage 0</strong> của C1. <strong>TUYỆT ĐỐI KHÔNG dán</strong> EV của Stage 1, 2... hay các mục [SECRET] để kiểm tra đúng lượng thông tin người chơi thật có.</p>
+        <pre id="p2b">Bạn là người chơi bình thường, chưa biết gì về vụ án. Chúng ta sẽ chơi thử mù **từng stage một** giống hệt người chơi thật. Bạn CHỈ được dùng các tài liệu tôi gửi ở lượt này, không dùng suy đoán ngoài tài liệu.
 
-Với từng nhiệm vụ, theo thứ tự stage, trả lời theo mẫu:
+Đây là hồ sơ **Stage 0**. Với từng nhiệm vụ trong Stage 0, trả lời theo mẫu:
 - Task: ID
-- Đáp án của bạn
+- Đáp án của bạn (nếu có folder khóa cần mật khẩu, hãy tự giải mật khẩu trước)
 - Các EV bạn dựa vào
 - Độ chắc chắn (Cao / Vừa / Thấp)
-- Chỗ nào còn mơ hồ hoặc có đáp án thứ hai cũng hợp lý (nếu có)
+- Chỗ nào còn mơ hồ, thiếu dữ kiện hoặc có đáp án thứ hai cũng hợp lý (nếu có)
 
-Cuối cùng: kết luận hung thủ, 2 EV nộp kết luận, mật khẩu folder (nếu có), và liệt kê mọi tài liệu bạn thấy vô dụng hoặc gây rối.
+Sau khi trả lời xong Stage 0, DỪNG và chờ tôi mở hồ sơ Stage tiếp theo.
 
-[DÁN A1 + A3 (đã cắt cột đáp án) + TOÀN BỘ EV PHẦN B + C1 VÀO ĐÂY]</pre>
+[DÁN A1 + A3 (đã cắt cột đáp án) + CHỈ CÁC EV CỦA STAGE 0 + CÂU HỎI STAGE 0 Ở C1 VÀO ĐÂY]</pre>
+        <div class="cmd-box">
+          <pre
+            id="p2b2">Bạn đã qua Stage trước. Dưới đây là phần chuyển tiếp (`outro` Stage trước + `leadIn` Stage mới), các EV mới mở ở Stage này và câu hỏi của Stage này. (Nếu có folder khóa mà bạn vừa giải đúng mật khẩu ở lượt trước, tôi cũng mở luôn các EV bên trong folder đó). Hãy tiếp tục trả lời đúng mẫu như lượt trước; nếu đây là Stage cuối, hãy chốt thêm: hung thủ, 1 EV duy nhất nộp kết luận và liệt kê mọi tài liệu bạn thấy vô dụng hoặc gây rối.
+
+[DÁN OUTRO STAGE TRƯỚC + LEADIN STAGE MỚI + EV MỚI MỞ Ở STAGE NÀY + CÂU HỎI STAGE NÀY VÀO ĐÂY]</pre>
+          <button class="copy-btn" onclick="copyText('p2b2', this)">Copy lệnh mở Stage tiếp</button>
+        </div>
         <p class="tip" style="margin-top:10px"><strong>So kết quả:</strong> đối chiếu câu trả lời của chat 2B với
           <code>C6</code>. Task nào sai, độ chắc chắn "Thấp" hoặc có "đáp án thứ hai hợp lý" thì quay lại Chat 2A để sửa
           đúng EV đó rồi chơi mù lại task ấy.
@@ -974,6 +1071,11 @@ QUY TẮC BẮT BUỘC:
       if (caseId) {
         text = text.split('{case-id}').join(caseId);
       }
+      var storyEl = document.getElementById('storyBrief');
+      var storyBrief = storyEl ? storyEl.value.trim() : '';
+      text = text.split('{story-brief}').join(
+        storyBrief || 'Tự do sáng tạo bối cảnh, mối quan hệ chồng chéo và bước ngoặt lật giả thuyết mới (không lặp mô-típ cũ)'
+      );
       navigator.clipboard.writeText(text).then(function () {
         var old = btn.innerText;
         btn.innerText = "Đã copy!";

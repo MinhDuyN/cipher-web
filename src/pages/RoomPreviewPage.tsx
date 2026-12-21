@@ -313,6 +313,10 @@ function RoomPreviewWorkspace({
   const [showGameStartMenu, setShowGameStartMenu] = useState(true);
   const [gameLost, setGameLost] = useState(Boolean(initialBundle.gameFlow?.lost));
   const [activePasswordFolderId, setActivePasswordFolderId] = useState<string | null>(null);
+  const [newPasswordFolderIds, setNewPasswordFolderIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const observedPasswordFolderIdsRef = useRef(new Set<string>());
   const [folderPassword, setFolderPassword] = useState('');
   const [folderPasswordError, setFolderPasswordError] = useState<string | null>(null);
   const [isUnlockingFolder, setIsUnlockingFolder] = useState(false);
@@ -343,6 +347,25 @@ function RoomPreviewWorkspace({
       isMountedRef.current = false;
     };
   }, []);
+
+  useEffect(() => {
+    observedPasswordFolderIdsRef.current.clear();
+    setNewPasswordFolderIds(new Set());
+  }, [session.id]);
+
+  useEffect(() => {
+    const newlyAvailableIds = bundle.passwordFolders
+      .map((folder) => folder.id)
+      .filter((id) => !observedPasswordFolderIdsRef.current.has(id));
+
+    for (const folder of bundle.passwordFolders) {
+      observedPasswordFolderIdsRef.current.add(folder.id);
+    }
+
+    if (newlyAvailableIds.length > 0) {
+      setNewPasswordFolderIds((current) => new Set([...current, ...newlyAvailableIds]));
+    }
+  }, [bundle.passwordFolders]);
 
   useEffect(() => {
     setBundle(initialBundle);
@@ -465,7 +488,7 @@ function RoomPreviewWorkspace({
   const handleTaskSubmit = async (
     choice: string,
     evidenceIds: readonly string[],
-  ): Promise<{ correct: boolean; wrongMessage?: string }> => {
+  ): Promise<{ correct: boolean; wrongMessage?: string; explain?: string }> => {
     const task = bundle.gameFlow?.task;
     if (!task || !playerSessionRepository.answerCurrentTask) {
       throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
@@ -493,7 +516,11 @@ function RoomPreviewWorkspace({
       done: Boolean(updatedBundle.gameFlow?.done),
       stageCleared: result.stageCleared,
     };
-    return { correct: true };
+    const midStageExplain =
+      result.stageCleared === undefined && !updatedBundle.gameFlow?.done
+        ? result.explain
+        : undefined;
+    return { correct: true, explain: midStageExplain };
   };
 
   const handleTaskPasswordUnlock = async (password: string) => {
@@ -1130,33 +1157,43 @@ function RoomPreviewWorkspace({
         )}
         {!activeStory && bundle.passwordFolders.length > 0 && (
           <div className="absolute top-4 left-4 z-30 flex flex-col gap-2">
-            {bundle.passwordFolders.map((folder) => (
-              <button
-                key={folder.id}
-                type="button"
-                onClick={() => {
-                  setFolderPassword('');
-                  setFolderPasswordError(null);
-                  setActivePasswordFolderId(folder.id);
-                }}
-                className="group flex max-w-xs items-start gap-2.5 rounded-lg border border-brass/70 bg-charcoal/95 px-3.5 py-2.5 text-left shadow-xl backdrop-blur-md transition-colors hover:border-brass hover:bg-slate-panel"
-              >
-                <span className="mt-0.5 text-sm leading-none" aria-hidden="true">
-                  🔒
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-mono text-[10px] font-semibold tracking-wider text-brass-soft uppercase">
-                    {folder.code} · Hồ sơ khóa mật khẩu
+            {bundle.passwordFolders.map((folder) => {
+              const isNew = newPasswordFolderIds.has(folder.id);
+              return (
+                <button
+                  key={folder.id}
+                  type="button"
+                  aria-label={`${isNew ? 'Hồ sơ khóa mới xuất hiện. ' : ''}${folder.code}, ${folder.title}. Nhấn để nhập mật khẩu.`}
+                  onClick={() => {
+                    setFolderPassword('');
+                    setFolderPasswordError(null);
+                    setActivePasswordFolderId(folder.id);
+                  }}
+                  className={`group relative flex max-w-xs items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-left shadow-xl backdrop-blur-md transition-[background-color,border-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-slate-panel ${
+                    isNew
+                      ? 'border-amber-300 bg-[#3B2B12]/95 ring-2 ring-amber-300/80 shadow-[0_0_28px_rgba(251,191,36,0.48)] animate-pulse'
+                      : 'border-brass/70 bg-charcoal/95 hover:border-brass'
+                  }`}
+                >
+                  <span className="mt-0.5 text-sm leading-none" aria-hidden="true">
+                    🔒
                   </span>
-                  <span className="mt-0.5 block truncate text-xs font-medium text-ink-primary">
-                    {folder.title}
+                  <span className="min-w-0">
+                    <span className={`block font-mono text-[10px] font-semibold tracking-wider uppercase ${isNew ? 'text-amber-200' : 'text-brass-soft'}`}>
+                      {isNew ? `${folder.code} · MỚI · HỒ SƠ KHÓA` : `${folder.code} · Hồ sơ khóa mật khẩu`}
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs font-medium text-ink-primary">
+                      {folder.title}
+                    </span>
+                    <span className={`mt-1 block text-[11px] ${isNew ? 'font-semibold text-amber-100' : 'text-ink-muted group-hover:text-ink-secondary'}`}>
+                      {isNew
+                        ? 'Hồ sơ mới có thể mở. Hãy suy luận mật khẩu từ chứng cứ, rồi nhấn vào đây.'
+                        : 'Nhấn để nhập mật khẩu khi đã tìm ra.'}
+                    </span>
                   </span>
-                  <span className="mt-0.5 block text-[11px] text-ink-muted group-hover:text-ink-secondary">
-                    Bấm để mở khóa sau khi đã tìm ra mật khẩu
-                  </span>
-                </span>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         )}
         <EvidenceBoard

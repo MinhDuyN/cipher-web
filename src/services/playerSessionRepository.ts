@@ -100,6 +100,7 @@ export interface SessionGameFlow {
     stageCleared?: number;
     submitted?: boolean;
     wrongMessage?: string;
+    explain?: string;
   };
   readonly resume: SessionResumeState;
 }

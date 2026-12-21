@@ -16,7 +16,7 @@
         "cam": "CAM-01 · Cổng chính mặt tiền",
         "time": "13/12/2026 23:12",
         "src": "images/case-001-dem-da-lat_EV007_02.png",
-        "corner": "Ô tô sedan màu đen của khách phòng 202 lùi khỏi sân ra đường Khe Sanh."
+        "corner": "Một ô tô sedan màu đen lùi khỏi sân qua cổng chính ra đường Khe Sanh."
       },
       {
         "t": "frame",
@@ -39,32 +39,32 @@
           [
             "22:38",
             "CAM-02",
-            "Phạm Thu Hằng đi bộ ra cổng phụ"
+            "Người phụ nữ mặc áo khoác len đỏ đô đi bộ ra cổng phụ"
           ],
           [
             "23:12",
             "CAM-01",
-            "Ô tô của Vũ Hải Đăng rời cổng chính"
+            "Ô tô sedan màu đen rời cổng chính"
           ],
           [
             "00:14",
             "CAM-01",
-            "Xe máy của Đỗ Minh Khang rời cổng chính"
+            "Xe máy do người đàn ông mặc áo khoác dù xanh rêu điều khiển rời cổng chính"
           ],
           [
             "00:21",
             "CAM-02",
-            "Phạm Thu Hằng quay lại cổng phụ"
+            "Người phụ nữ mặc áo khoác len đỏ đô đi bộ từ ngoài đường vào cổng phụ"
           ],
           [
             "01:32",
             "CAM-01",
-            "Ô tô của Vũ Hải Đăng quay về cổng chính"
+            "Ô tô sedan màu đen quay về cổng chính"
           ],
           [
             "02:10",
             "CAM-01",
-            "Xe máy của Đỗ Minh Khang quay về cổng chính"
+            "Xe máy do người đàn ông mặc áo khoác dù xanh rêu điều khiển quay về cổng chính"
           ]
         ],
         "note": "Đồng hồ đầu ghi NVR-SM01 đồng bộ tự động qua máy chủ NTP GMT+7."
