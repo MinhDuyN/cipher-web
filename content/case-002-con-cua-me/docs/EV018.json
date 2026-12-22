@@ -1,0 +1,38 @@
+{
+  "id": "EV018",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#1c2b45",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "2"
+          },
+          {
+            "t": "text",
+            "text": "để cả cho con Liên."
+          },
+          {
+            "t": "text",
+            "text": "Đứa nào thắc mắc thì nhớ lại xem, lúc mẹ ốm liệt ai đổ bô, ai thức đêm. Bố chúng mày mất, ai đứng ra lo cỗ. Nó chưa kêu với mẹ một câu."
+          },
+          {
+            "t": "text",
+            "text": "Người ta bảo nó là dâu. Mẹ không nghĩ thế. Nó mới là con gái của mẹ."
+          },
+          {
+            "t": "text",
+            "text": "Liên ạ, mẹ hay gắt, hay chê canh mặn, con đừng chấp. Mẹ không quen nói ngọt. Vườn ấy con trồng gì thì trồng, tiền ấy con giữ mà phòng lúc ốm đau, đừng đưa ai."
+          },
+          {
+            "t": "sg",
+            "text": "Mẹ Tần"
+          }
+        ]
+      }
+    ]
+  }
+}

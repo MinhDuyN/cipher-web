@@ -1,0 +1,60 @@
+{
+  "id": "EV009",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH NINH BÌNH",
+      "CÔNG AN XÃ VÂN LÃNG"
+    ],
+    "no": "BB-LK-06/VL",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Lời trình bày của trẻ em · Có người giám hộ",
+    "start": "10:45 ngày 23/11/2026",
+    "place": "Buồng sau · Nhà bà Đỗ Thị Tần",
+    "officer": "Cán bộ Vũ Thị Hạnh",
+    "person": {
+      "code": "NV06",
+      "name": "Lê Bảo An",
+      "born": "2018 (8 tuổi)",
+      "job": "Học sinh",
+      "address": "Đang theo mẹ về ở nhà bà ngoại tại thôn Đông Trại",
+      "role": "Cháu ngoại của nạn nhân, gọi ở nhà là bé Bi · Người giám hộ: mẹ Trần Thị Hoa, SĐT 0900 000 004"
+    },
+    "opening": "Cán bộ giải thích bằng lời dễ hiểu; mẹ cháu ngồi cạnh trong suốt buổi nói chuyện. Cháu được nghỉ bất cứ lúc nào muốn.",
+    "pages": [
+      [
+        {
+          "q": "Tối qua con ngủ có ngon không?",
+          "a": "Con chưa ngủ. Con đắp chăn giả vờ ạ."
+        },
+        {
+          "q": "Lúc con nằm thì mẹ ở đâu?",
+          "a": "Mẹ không nằm cạnh con. Con sờ sang không thấy, con sợ nên con không dám dậy."
+        },
+        {
+          "q": "Con có nghe thấy gì không?",
+          "a": "Con nghe bà ở ngoài ao. Bà bảo: “Con chưa đọc hết.” Bà nói to hơn mọi khi."
+        },
+        {
+          "q": "Con biết bà nói với ai không?",
+          "a": "Con không biết. Người kia nói bé lắm. Bà xưng con thì là bác với mẹ với cậu, ai bà cũng gọi là con."
+        }
+      ],
+      [
+        {
+          "q": "Lúc đó đài của bà có đang hát không?",
+          "a": "Chưa ạ. Lâu lâu sau mới có đài hát."
+        },
+        {
+          "q": "Con hay ngồi chơi với bà không?",
+          "a": "Có ạ. Bà cài kim băng ở cạp quần để giữ tiền cho con ăn quà. Bác Liên cũng hay cài, cái của bác có chìa khóa tủ thuốc, đi kêu leng keng."
+        },
+        {
+          "q": "Con còn nhớ gì nữa không?",
+          "a": "Con nhớ con mèo nhà bà Nhài kêu. Con muốn đi uống nước ạ."
+        }
+      ]
+    ],
+    "closing": "Buổi trò chuyện dừng theo đề nghị của cháu. Người giám hộ đã nghe đọc lại và ký thay."
+  }
+}

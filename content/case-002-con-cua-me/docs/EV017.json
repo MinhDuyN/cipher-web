@@ -1,0 +1,105 @@
+{
+  "id": "EV017",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CƠ QUAN CSĐT CÔNG AN TỈNH NINH BÌNH",
+            "PHÒNG KỸ THUẬT HÌNH SỰ",
+            "Số: 112/KL-KTHS"
+          ],
+          "date": "Ninh Bình, ngày 27/11/2026"
+        },
+        {
+          "t": "title",
+          "text": "KẾT LUẬN GIÁM ĐỊNH ĐỐI SÁNH",
+          "sub": "Dấu vết trên quần áo, giày thu giữ ngày 23/11/2026"
+        },
+        {
+          "t": "h",
+          "text": "1. Mẫu gửi giám định"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Ký hiệu",
+              "Mô tả, nơi thu"
+            ],
+            [
+              "M1",
+              "Quần vải nâu gụ cạp chun, cài kim băng; thu trong hòm gỗ tại buồng của vợ chồng anh Trần Văn Dũng, chị Nguyễn Thị Liên"
+            ],
+            [
+              "M2",
+              "Đôi giày thể thao trắng của anh Trần Văn Khang"
+            ],
+            [
+              "M3",
+              "Quần jeans xanh của chị Trần Thị Hoa"
+            ],
+            [
+              "S1",
+              "Đất và chất rải trên mặt kè cầu ao"
+            ],
+            [
+              "S2",
+              "Nước và thực vật nổi lấy tại ao"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "2. Kết quả"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Mẫu",
+              "Ghi nhận"
+            ],
+            [
+              "M1 · gấu và ống quần",
+              "Có cánh bèo tấm và vi tảo phù hợp với S2; đất đỏ lẫn vỏ trấu phù hợp với S1"
+            ],
+            [
+              "M1 · kim băng ở cạp",
+              "Vướng một đoạn sợi len màu tím"
+            ],
+            [
+              "M2",
+              "Đất đỏ lẫn tàn tro giấy vàng mã, bám hạt cỏ may; không có vỏ trấu, không có bèo"
+            ],
+            [
+              "M3",
+              "Không phát hiện dấu vết của nước ao"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "3. Kết luận"
+        },
+        {
+          "t": "p",
+          "text": "M1 đã ngâm trong nước có thành phần phù hợp với nước ao S2 và tiếp xúc đất mặt kè. Đất trên M2 không cùng thành phần với đất mặt kè S1. M3 không có dấu hiệu đã tiếp xúc nước ao."
+        },
+        {
+          "t": "p",
+          "text": "Sợi len tím trên M1 chưa đủ cơ sở để xác định nguồn từ trang phục cụ thể nào. Giám định không xác định người mặc và thời điểm quần bị ướt."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Giám định viên: Đinh Thị Mai",
+            "Trưởng phòng Kỹ thuật Hình sự: Thượng tá Phạm Văn Cường"
+          ]
+        }
+      ]
+    ]
+  }
+}

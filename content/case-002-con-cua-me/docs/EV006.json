@@ -1,0 +1,60 @@
+{
+  "id": "EV006",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH NINH BÌNH",
+      "CÔNG AN XÃ VÂN LÃNG"
+    ],
+    "no": "BB-LK-04/VL",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Trình bày của con gái nạn nhân · Lần 1",
+    "start": "09:15 ngày 23/11/2026",
+    "place": "Gian nhà ngoài · Nhà bà Đỗ Thị Tần",
+    "officer": "Điều tra viên Lê Quốc Thắng",
+    "person": {
+      "code": "NV04",
+      "name": "Trần Thị Hoa",
+      "born": "05/03/1988 (38 tuổi)",
+      "job": "Bán hàng online",
+      "address": "Lấy chồng xa, đang đưa con về nhà mẹ đẻ tại thôn Đông Trại",
+      "role": "Con gái của nạn nhân · SĐT: 0900 000 004"
+    },
+    "opening": "Em… tôi xin lỗi, tôi khóc từ sáng. Tôi sẽ cố nói cho rõ.",
+    "pages": [
+      [
+        {
+          "q": "Tối qua sau bữa cơm chị làm gì?",
+          "a": "Tôi cho cháu đi rửa ráy rồi vào buồng sau. Tôi nằm với cháu đến hơn mười giờ. Con bé lạ nhà, không có mẹ là nó không chịu ngủ."
+        },
+        {
+          "q": "Chị có vào buồng bà cụ không?",
+          "a": "Tối ấy tôi không vào buồng mẹ. Giá mà tôi vào thì có khi…"
+        },
+        {
+          "q": "Sau mười giờ chị có ra ngoài không?",
+          "a": "Có. Trăng đẹp quá, tôi ra sân chụp một tấm định đăng lên trang bán hàng. Ảnh còn trong máy, máy ghi mười giờ mười lăm, tôi gửi cán bộ luôn."
+        }
+      ],
+      [
+        {
+          "q": "Trong nhà có cái đài của bà cụ, chị biết gì về nó?",
+          "a": "Đài ấy chú Khang mua. Hồi chiều chị Liên bê xuống bếp, tôi ngồi nhặt rau ngay cạnh, được nghe ké mấy đoạn cải lương."
+        },
+        {
+          "q": "Trong nhà ai hay dọn dẹp, sắp xếp đồ?",
+          "a": "Chị Liên gọn gàng. Anh Dũng thì khỏi nói, đi bộ đội về cái gì cũng xếp ngay, cái điếu cày cũng phải đúng góc."
+        },
+        {
+          "q": "Lúc chú Khang đi, chị có để ý chú ấy mặc gì không?",
+          "a": "Cái áo gió xám. Tết tôi mua hai cái y hệt nhau cho hai ông anh em, giờ treo lẫn lộn, mẹ cứ mắng suốt."
+        },
+        {
+          "q": "Gần đây bà cụ có nói gì về tài sản không?",
+          "a": "Mẹ chỉ bảo mẹ tính cả rồi. Tôi đi lấy chồng, nói nhiều người ta bảo về tranh phần."
+        }
+      ]
+    ],
+    "closing": "Tôi đã đọc lại và ký. Cháu nhà tôi còn bé, có hỏi gì cháu xin cho tôi ngồi cạnh."
+  }
+}

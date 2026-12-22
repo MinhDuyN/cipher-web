@@ -1,0 +1,1025 @@
+{
+  "id": "case-002-con-cua-me",
+  "code": "CCM-002",
+  "title": "Con của mẹ",
+  "place": "Nhà bà Tần, thôn Đông Trại, xã Vân Lãng (hư cấu), tỉnh Ninh Bình",
+  "public": {
+    "code": "CASE_002",
+    "title": "Con của mẹ",
+    "subtitle": "ĐÔI DÉP TRÊN BẬC GẠCH",
+    "version": "1.0",
+    "status": "available",
+    "difficulty": "standard",
+    "locationLabel": "Ninh Bình · Việt Nam (xã hư cấu)",
+    "eraLabel": "Làng quê hiện đại · 2026",
+    "teaser": "Một cụ bà được phát hiện dưới cầu ao ngay trước buổi họp gia đình bàn chuyện đất.",
+    "coverCaption": "Hồ sơ tại thôn Đông Trại, xã Vân Lãng",
+    "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
+    "featured": false,
+    "tags": [
+      "Chơi đơn",
+      "Suy luận chứng cứ",
+      "Hồ sơ hư cấu"
+    ],
+    "estimatedDuration": "35–50 phút",
+    "publicBriefing": [
+      "05:15 sáng 23/11/2026, người hàng xóm sang rủ bà Đỗ Thị Tần (72 tuổi) đi tập dưỡng sinh thì thấy bà nằm dưới cầu ao sau nhà. Đôi dép còn trên bậc gạch. Chiếc đài trong buồng vẫn đang bật.",
+      "Đúng 08:00 hôm đó, gia đình định họp bàn bán đất. Cả nhà nói bà ra ao rửa chân rồi trượt ngã. Ai cũng kể được tối qua mình ở đâu.",
+      "Trước khi ký vào hai chữ “tai nạn”, hãy trả lời: đêm ấy bà Tần có thật sự ở ngoài cầu ao một mình?"
+    ],
+    "investigationScope": [
+      "3 chặng điều tra nối tiếp.",
+      "7 nhân vật liên quan cần đối chiếu."
+    ],
+    "publicCharacters": [
+      {
+        "id": "nv01",
+        "code": "NV01",
+        "displayName": "Đỗ Thị Tần",
+        "publicRole": "Nạn nhân · Chủ nhà",
+        "publicNote": "72 tuổi",
+        "assetNote": "Chân dung Đỗ Thị Tần",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Nguyễn Thị Liên",
+        "publicRole": "Con dâu trưởng · Làm ruộng, nấu cỗ thuê",
+        "publicNote": "40 tuổi",
+        "assetNote": "Chân dung Nguyễn Thị Liên",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv03",
+        "code": "NV03",
+        "displayName": "Trần Văn Dũng",
+        "publicRole": "Con trai trưởng · Thợ xây",
+        "publicNote": "48 tuổi",
+        "assetNote": "Chân dung Trần Văn Dũng",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv04",
+        "code": "NV04",
+        "displayName": "Trần Thị Hoa",
+        "publicRole": "Con gái · Bán hàng online",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Trần Thị Hoa",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv05",
+        "code": "NV05",
+        "displayName": "Trần Văn Khang",
+        "publicRole": "Con trai út · Công nhân ở Bắc Ninh",
+        "publicNote": "32 tuổi",
+        "assetNote": "Chân dung Trần Văn Khang",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv06",
+        "code": "NV06",
+        "displayName": "Lê Bảo An",
+        "publicRole": "Cháu ngoại · Bé Bi",
+        "publicNote": "8 tuổi",
+        "assetNote": "Chân dung Lê Bảo An",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv07",
+        "code": "NV07",
+        "displayName": "Phạm Thị Nhài",
+        "publicRole": "Hàng xóm, bạn thân của cụ Tần",
+        "publicNote": "70 tuổi",
+        "assetNote": "Chân dung Phạm Thị Nhài",
+        "isCanonPendingSync": false
+      }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Có thể chơi ngay · Chơi đơn",
+      "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
+      "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
+    },
+    "canonNotice": "Toàn bộ nhân vật, tổ chức và địa danh cấp thôn, xã trong hồ sơ này đều hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": {
+    "wrong": 150,
+    "wrongEvidence": 75,
+    "hint": 50
+  },
+  "intro": [
+    {
+      "speaker": "Điều tra viên Lê Quốc Thắng",
+      "text": "Năm giờ mười lăm sáng nay, cụ Đỗ Thị Tần được phát hiện dưới cầu ao sau nhà. Gia đình nói cụ trượt chân."
+    },
+    {
+      "speaker": "Điều tra viên Lê Quốc Thắng",
+      "text": "Tôi chưa ký vào hai chữ “tai nạn”. Đồng chí đọc hồ sơ, đối chiếu từng lời khai với những gì để lại trong nhà."
+    }
+  ],
+  "people": [
+    {
+      "id": "nv01",
+      "name": "Đỗ Thị Tần",
+      "role": "Nạn nhân · Chủ nhà",
+      "victim": true,
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv02",
+      "name": "Nguyễn Thị Liên",
+      "role": "Con dâu trưởng · Làm ruộng, nấu cỗ thuê",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv03",
+      "name": "Trần Văn Dũng",
+      "role": "Con trai trưởng · Thợ xây",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv04",
+      "name": "Trần Thị Hoa",
+      "role": "Con gái · Bán hàng online",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv05",
+      "name": "Trần Văn Khang",
+      "role": "Con trai út · Công nhân ở Bắc Ninh",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv06",
+      "name": "Lê Bảo An",
+      "role": "Cháu ngoại · Bé Bi",
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv07",
+      "name": "Phạm Thị Nhài",
+      "role": "Hàng xóm, bạn thân của cụ Tần",
+      "suspect": false,
+      "stage": 0
+    }
+  ],
+  "folders": [
+    {
+      "id": "characters",
+      "code": "NV",
+      "title": "Hồ sơ nhân vật"
+    },
+    {
+      "id": "hs01",
+      "code": "HS-01",
+      "title": "Hiện trường & Lời khai ban đầu"
+    },
+    {
+      "id": "hs02",
+      "code": "HS-02",
+      "title": "Điện thoại & Đồ vật"
+    },
+    {
+      "id": "hs03",
+      "code": "HS-03",
+      "title": "Kết quả xác minh"
+    },
+    {
+      "id": "hs04",
+      "code": "HS-04",
+      "title": "Đồ của cụ · Dưới gầm giường",
+      "description": "Chiếc tráp gỗ cũ cụ Tần không cho ai động vào. Khóa số còn nguyên.",
+      "passwordHint": "4 chữ số (DDMM). Một ngày cả nhà đều biết, chưa chắc là ngày sinh.",
+      "password": "1812"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "char-nv01",
+      "code": "NV01",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Đỗ Thị Tần · Nạn nhân",
+      "summary": "72 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Đỗ Thị Tần · Nạn nhân · 72 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv02",
+      "code": "NV02",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Nguyễn Thị Liên",
+      "summary": "40 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Nguyễn Thị Liên · 40 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv03",
+      "code": "NV03",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Văn Dũng",
+      "summary": "48 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trần Văn Dũng · 48 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv04",
+      "code": "NV04",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Thị Hoa",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trần Thị Hoa · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv05",
+      "code": "NV05",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Văn Khang",
+      "summary": "32 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trần Văn Khang · 32 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv06",
+      "code": "NV06",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Lê Bảo An",
+      "summary": "8 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Lê Bảo An · 8 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv07",
+      "code": "NV07",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phạm Thị Nhài",
+      "summary": "70 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Phạm Thị Nhài · 70 tuổi",
+      "assets": []
+    },
+    {
+      "id": "ev001",
+      "code": "EV001",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản khám nghiệm sơ bộ",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV001.json"
+      },
+      "summary": "Ghi nhận thân thể, trang phục và đồ vật tại nhà cụ Tần.",
+      "documentTypeLabel": "Biên bản khám nghiệm",
+      "timestampLabel": "23/11/2026 06:00",
+      "contentMarkdown": "Ghi nhận thân thể, trang phục và đồ vật tại nhà cụ Tần.",
+      "assets": []
+    },
+    {
+      "id": "ev002",
+      "code": "EV002",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh hiện trường · Cầu ao sau nhà",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV002.json"
+      },
+      "summary": "Bậc gạch và bờ kè tại cầu ao.",
+      "documentTypeLabel": "Ảnh hiện trường",
+      "timestampLabel": "23/11/2026 06:05",
+      "contentMarkdown": "Bậc gạch và bờ kè tại cầu ao.",
+      "assets": []
+    },
+    {
+      "id": "ev003",
+      "code": "EV003",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Sơ đồ nhà cụ Tần",
+      "template": "mau-so-do-mat-bang",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV003.json"
+      },
+      "summary": "Vị trí nhà, bếp, vườn, cầu ao, lối đi và camera.",
+      "documentTypeLabel": "Sơ đồ mặt bằng",
+      "timestampLabel": "23/11/2026",
+      "contentMarkdown": "Vị trí nhà, bếp, vườn, cầu ao, lối đi và camera.",
+      "assets": []
+    },
+    {
+      "id": "ev004",
+      "code": "EV004",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai · Nguyễn Thị Liên",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV004.json"
+      },
+      "summary": "Lời trình bày lần đầu của con dâu trưởng.",
+      "documentTypeLabel": "Biên bản lời khai · Nguyễn Thị Liên",
+      "timestampLabel": "23/11/2026 07:40",
+      "contentMarkdown": "Lời trình bày lần đầu của con dâu trưởng.",
+      "assets": []
+    },
+    {
+      "id": "ev005",
+      "code": "EV005",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai · Trần Văn Dũng",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV005.json"
+      },
+      "summary": "Lời trình bày lần đầu của con trai trưởng.",
+      "documentTypeLabel": "Biên bản lời khai · Trần Văn Dũng",
+      "timestampLabel": "23/11/2026 08:30",
+      "contentMarkdown": "Lời trình bày lần đầu của con trai trưởng.",
+      "assets": []
+    },
+    {
+      "id": "ev006",
+      "code": "EV006",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai · Trần Thị Hoa",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV006.json"
+      },
+      "summary": "Lời trình bày lần đầu của con gái.",
+      "documentTypeLabel": "Biên bản lời khai · Trần Thị Hoa",
+      "timestampLabel": "23/11/2026 09:15",
+      "contentMarkdown": "Lời trình bày lần đầu của con gái.",
+      "assets": []
+    },
+    {
+      "id": "ev007",
+      "code": "EV007",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai · Trần Văn Khang",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV007.json"
+      },
+      "summary": "Lời trình bày lần đầu của con trai út.",
+      "documentTypeLabel": "Biên bản lời khai · Trần Văn Khang",
+      "timestampLabel": "23/11/2026 10:00",
+      "contentMarkdown": "Lời trình bày lần đầu của con trai út.",
+      "assets": []
+    },
+    {
+      "id": "ev008",
+      "code": "EV008",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai · Phạm Thị Nhài",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV008.json"
+      },
+      "summary": "Lời kể của người hàng xóm phát hiện sự việc.",
+      "documentTypeLabel": "Biên bản lời khai · Phạm Thị Nhài",
+      "timestampLabel": "23/11/2026 07:00",
+      "contentMarkdown": "Lời kể của người hàng xóm phát hiện sự việc.",
+      "assets": []
+    },
+    {
+      "id": "ev009",
+      "code": "EV009",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời trình bày · Lê Bảo An",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV009.json"
+      },
+      "summary": "Cuộc trò chuyện với cháu ngoại, có mẹ ngồi cạnh.",
+      "documentTypeLabel": "Lời trẻ em có giám hộ · Lê Bảo An",
+      "timestampLabel": "23/11/2026 10:45",
+      "contentMarkdown": "Cuộc trò chuyện với cháu ngoại, có mẹ ngồi cạnh.",
+      "assets": []
+    },
+    {
+      "id": "ev010",
+      "code": "EV010",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "camera",
+      "title": "Camera tạp hóa đầu ngõ",
+      "template": "mau-camera-giam-sat",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV010.json"
+      },
+      "summary": "Khung hình và bảng mốc chuyển động ở đầu ngõ.",
+      "documentTypeLabel": "Trích xuất camera",
+      "timestampLabel": "22/11/2026 20:14–22:38",
+      "contentMarkdown": "Khung hình và bảng mốc chuyển động ở đầu ngõ.",
+      "assets": []
+    },
+    {
+      "id": "ev011",
+      "code": "EV011",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh trăng chị Hoa nộp",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV011.json"
+      },
+      "summary": "Tấm ảnh chụp ở sân, chị Hoa tự nộp.",
+      "documentTypeLabel": "Ảnh chụp · Trần Thị Hoa",
+      "timestampLabel": "22/11/2026 22:15",
+      "contentMarkdown": "Tấm ảnh chụp ở sân, chị Hoa tự nộp.",
+      "assets": []
+    },
+    {
+      "id": "ev012",
+      "code": "EV012",
+      "folder": "hs02",
+      "stage": 1,
+      "type": "document",
+      "title": "Tờ giấy trong cơi trầu",
+      "template": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV012.json"
+      },
+      "summary": "Tờ giấy viết tay tìm thấy trong cơi trầu.",
+      "documentTypeLabel": "Thư tay · Đỗ Thị Tần",
+      "timestampLabel": "Không ghi ngày",
+      "contentMarkdown": "Tờ giấy viết tay tìm thấy trong cơi trầu.",
+      "assets": []
+    },
+    {
+      "id": "ev013",
+      "code": "EV013",
+      "folder": "hs02",
+      "stage": 1,
+      "type": "chat",
+      "title": "Tin nhắn Zalo · Trần Văn Khang",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV013.json"
+      },
+      "summary": "Đoạn trò chuyện trích từ điện thoại anh Khang.",
+      "documentTypeLabel": "Trích xuất Zalo · Trần Văn Khang",
+      "timestampLabel": "22/11/2026",
+      "contentMarkdown": "Đoạn trò chuyện trích từ điện thoại anh Khang.",
+      "assets": []
+    },
+    {
+      "id": "ev014",
+      "code": "EV014",
+      "folder": "hs02",
+      "stage": 1,
+      "type": "document",
+      "title": "Cuộc gọi và SMS · Trần Văn Dũng",
+      "template": "mau-cuoc-goi-sms",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV014.json"
+      },
+      "summary": "Cuộc gọi và tin nhắn thường trong ngày.",
+      "documentTypeLabel": "Nhật ký điện thoại · Trần Văn Dũng",
+      "timestampLabel": "22/11/2026",
+      "contentMarkdown": "Cuộc gọi và tin nhắn thường trong ngày.",
+      "assets": []
+    },
+    {
+      "id": "ev015",
+      "code": "EV015",
+      "folder": "hs02",
+      "stage": 1,
+      "type": "chat",
+      "title": "Tin nhắn Zalo · Trần Thị Hoa",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV015.json"
+      },
+      "summary": "Đoạn trò chuyện của chị Hoa với chồng.",
+      "documentTypeLabel": "Ảnh chụp Zalo · Trần Thị Hoa",
+      "timestampLabel": "22/11/2026",
+      "contentMarkdown": "Đoạn trò chuyện của chị Hoa với chồng.",
+      "assets": []
+    },
+    {
+      "id": "ev016",
+      "code": "EV016",
+      "folder": "hs03",
+      "stage": 2,
+      "type": "document",
+      "title": "Phiếu tính tiền quán Gốc Gạo",
+      "template": "mau-hoa-don-bien-nhan",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV016.json"
+      },
+      "summary": "Phiếu của một bàn khách ở quán ven đường đê.",
+      "documentTypeLabel": "Phiếu tính tiền",
+      "timestampLabel": "22/11/2026",
+      "contentMarkdown": "Phiếu của một bàn khách ở quán ven đường đê.",
+      "assets": []
+    },
+    {
+      "id": "ev017",
+      "code": "EV017",
+      "folder": "hs03",
+      "stage": 2,
+      "type": "document",
+      "title": "Kết luận giám định đối sánh",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV017.json"
+      },
+      "summary": "Đối sánh dấu vết trên quần áo và giày với mẫu tại ao.",
+      "documentTypeLabel": "Kết luận giám định",
+      "timestampLabel": "27/11/2026",
+      "contentMarkdown": "Đối sánh dấu vết trên quần áo và giày với mẫu tại ao.",
+      "assets": []
+    },
+    {
+      "id": "ev018",
+      "code": "EV018",
+      "folder": "hs04",
+      "stage": 2,
+      "type": "document",
+      "title": "Tờ giấy trong tráp",
+      "template": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV018.json"
+      },
+      "summary": "Tờ giấy được cất trong chiếc tráp khóa số.",
+      "documentTypeLabel": "Thư tay · Đỗ Thị Tần",
+      "timestampLabel": "Không ghi ngày",
+      "contentMarkdown": "Tờ giấy được cất trong chiếc tráp khóa số.",
+      "assets": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-0",
+      "title": "Đôi dép trên bậc gạch",
+      "leadIn": "Cả nhà đều gọi đây là tai nạn. Trước hết, hãy xem những thứ để lại có đúng nếp của bà cụ không.",
+      "tasks": [
+        {
+          "id": "t0-1",
+          "type": "choice",
+          "question": "Nhận định nào đứng vững trước hiện trường và thói quen của bà?",
+          "options": [
+            {
+              "id": "truot-chan",
+              "label": "Bà trượt chân khi đang rửa chân một mình."
+            },
+            {
+              "id": "dong-do",
+              "label": "Có người đã chạm vào đồ của bà sau khi gặp nạn."
+            },
+            {
+              "id": "duoi-theo",
+              "label": "Bà ngã trong lúc đuổi theo người vừa cãi mình."
+            },
+            {
+              "id": "nghe-cheo",
+              "label": "Bà mở đài nghe chèo xong mới đi ra cầu ao."
+            }
+          ],
+          "answer": "dong-do",
+          "explain": "Đôi dép xếp ngay ngắn trái với thói quen đá mỗi nơi một chiếc của bà. Chiếc đài cũng đang ở nấc bà không bao giờ gạt tới.",
+          "wrongMessage": "Hãy đặt những gì còn lại ở hiện trường cạnh lời kể về nếp sinh hoạt của bà.",
+          "hints": [
+            "Xem đồ của bà được để thế nào, rồi hỏi người thân quen nếp ấy.",
+            "Đối chiếu ảnh cầu ao với lời anh Khang, bà Nhài và phần ghi về chiếc đài trong biên bản khám nghiệm."
+          ]
+        },
+        {
+          "id": "t0-2",
+          "type": "confront",
+          "person": "nv05",
+          "question": "Những chi tiết nào trong lời khai của anh Khang không khớp với chứng cứ? Chọn tài liệu đối chiếu cho từng ý.",
+          "explain": "Anh Khang đã nói sai về cuộc cãi, việc quay về và vết bùn trên giày.",
+          "wrongMessage": "Đọc lại lời khai rồi tìm nguồn không phải do anh Khang kể.",
+          "hints": [
+            "Mỗi câu cần một nguồn độc lập với người khai.",
+            "Xem lời người trong nhà và hàng xóm, camera đầu ngõ, biên bản khám nghiệm."
+          ],
+          "statements": [
+            {
+              "text": "Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng.",
+              "source": "EV007 · Lời khai của Trần Văn Khang",
+              "answer": [
+                "ev008",
+                "ev004"
+              ],
+              "explain": "Người nghe thấy kể hai mẹ con to tiếng, anh đã nói một câu rất nặng.",
+              "wrongMessage": "Ai ở đủ gần để nghe cuộc nói chuyện ấy?",
+              "hints": [
+                "Tìm người nghe được cuộc nói chuyện.",
+                "Đọc lời hàng xóm và người trong nhà về khoảng sau bữa cơm."
+              ]
+            },
+            {
+              "text": "Tôi đi thẳng sang nhà bạn, không quay lại.",
+              "source": "EV007 · Lời khai của Trần Văn Khang",
+              "answer": [
+                "ev010"
+              ],
+              "explain": "Camera ghi anh trở lại đầu ngõ lúc 22:36 rồi quay đi.",
+              "wrongMessage": "Một lời nói về đường đi cần nguồn ghi được đường đi.",
+              "hints": [
+                "Tìm nguồn ghi lại người qua đầu ngõ.",
+                "So người trong các khung hình sau 22:00 với đặc điểm của anh Khang."
+              ]
+            },
+            {
+              "text": "Bùn đó sáng nay mới dính vào giày tôi.",
+              "source": "EV007 · Lời khai của Trần Văn Khang",
+              "answer": [
+                "ev001"
+              ],
+              "explain": "Lúc khám nghiệm, bùn đỏ trên giày đã khô, không phải bùn vừa giẫm.",
+              "wrongMessage": "Hãy tìm nơi ghi tình trạng đôi giày vào sáng hôm đó.",
+              "hints": [
+                "Bùn mới dính và bùn cũ khác nhau ở tình trạng.",
+                "Đọc phần ghi nhận khác trong biên bản lúc 06:00–06:30."
+              ]
+            }
+          ]
+        }
+      ],
+      "outro": "Có người đã động vào đồ của bà, còn anh Khang đã quay về ngõ đêm đó.",
+      "explain": "Quay về ngõ chưa phải là ra cầu ao. Bà dặn lại điều gì mà cả nhà chưa ai nhắc?",
+      "wrongMessage": "Chưa khớp. Hãy đọc lại hồ sơ hiện trường và lời khai ban đầu."
+    },
+    {
+      "id": "stage-1",
+      "title": "Trang một",
+      "leadIn": "Một tờ giấy nằm trong cơi trầu và ba chiếc điện thoại vừa được trích xuất. Ai còn điều chưa nói?",
+      "tasks": [
+        {
+          "id": "t1-1",
+          "type": "choice",
+          "question": "Tờ giấy trong cơi trầu cho thấy điều gì?",
+          "options": [
+            {
+              "id": "chot-xong",
+              "label": "Bà đã chốt xong việc chia toàn bộ tài sản."
+            },
+            {
+              "id": "phan-dau",
+              "label": "Đây mới là phần đầu của điều bà muốn dặn."
+            },
+            {
+              "id": "dong-y-ban",
+              "label": "Bà viết để đồng ý cho họp bán đất hôm sau."
+            },
+            {
+              "id": "trach-ut",
+              "label": "Bà viết để trách chú út sau trận cãi nhau."
+            }
+          ],
+          "answer": "phan-dau",
+          "explain": "Tờ giấy đánh số 1 và dừng giữa câu. Điều bà muốn dặn còn phần sau.",
+          "wrongMessage": "Đọc kỹ từ dòng đầu tiên đến chữ cuối cùng của tờ giấy.",
+          "hints": [
+            "Để ý hình thức tờ giấy, không chỉ nội dung chia phần.",
+            "Xem ký hiệu ở đầu trang, câu cuối, rồi nhớ lại lời bé Bi."
+          ]
+        },
+        {
+          "id": "t1-2",
+          "type": "confront",
+          "person": "nv04",
+          "question": "Chị Hoa khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.",
+          "explain": "Chị Hoa đã rời con và vào buồng mẹ để tìm đồ.",
+          "wrongMessage": "Hãy tìm nguồn cho biết chị Hoa ở đâu trong khoảng từ 21:40 đến 22:00.",
+          "hints": [
+            "Có người nằm cạnh chị và chính điện thoại chị có thể nói khác.",
+            "Đọc lời bé Bi và đoạn Zalo của chị Hoa."
+          ],
+          "statements": [
+            {
+              "text": "Tôi nằm với cháu đến hơn mười giờ.",
+              "source": "EV006 · Lời khai của Trần Thị Hoa",
+              "answer": [
+                "ev015",
+                "ev009"
+              ],
+              "explain": "Bé Bi không thấy mẹ bên cạnh, còn tin nhắn cho thấy chị đang ở buồng bà.",
+              "wrongMessage": "Ai biết rõ chị có nằm đó hay không?",
+              "hints": [
+                "Nghĩ đến người được nói là nằm cạnh chị.",
+                "Đối chiếu lời bé Bi và tin nhắn từ 21:41."
+              ]
+            },
+            {
+              "text": "Tối ấy tôi không vào buồng mẹ.",
+              "source": "EV006 · Lời khai của Trần Thị Hoa",
+              "answer": [
+                "ev015"
+              ],
+              "explain": "Chính chị nhắn cho chồng là đã vào buồng mẹ lúc 21:41.",
+              "wrongMessage": "Câu này cần một nguồn do chính người khai để lại trong tối đó.",
+              "hints": [
+                "Tìm điều chị viết ra khi chưa biết sẽ bị hỏi.",
+                "Đọc đoạn Zalo trong khoảng 21:41–21:55."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t1-3",
+          "type": "confront",
+          "person": "nv03",
+          "question": "Anh Dũng khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.",
+          "explain": "Anh Dũng đã ra cổng vườn gặp người mua và nhận tiền cọc.",
+          "wrongMessage": "Xem lại những gì điện thoại anh Dũng ghi trong tối 22/11.",
+          "hints": [
+            "Tìm người đã hẹn gặp anh tối đó.",
+            "Đọc tin nhắn SMS trên máy anh Dũng từ 18:40 đến 22:25."
+          ],
+          "statements": [
+            {
+              "text": "Tôi ở nhà ngoài cả tối.",
+              "source": "EV005 · Lời khai của Trần Văn Dũng",
+              "answer": [
+                "ev014"
+              ],
+              "explain": "Lúc 20:57 có người báo đã đứng ở cổng vườn, và anh đã hẹn ra gặp.",
+              "wrongMessage": "Câu này nói về vị trí của anh, hãy tìm dấu hiệu có người hẹn anh ra.",
+              "hints": [
+                "Để ý các tin nhắn hẹn giờ, hẹn chỗ.",
+                "Xem tin lúc 18:40, 18:44 và 20:57."
+              ]
+            },
+            {
+              "text": "Còn chuyện đất chưa ai đưa tôi đồng nào.",
+              "source": "EV005 · Lời khai của Trần Văn Dũng",
+              "answer": [
+                "ev014"
+              ],
+              "explain": "Tin lúc 22:22 xác nhận anh đã nhận 150.000.000đ tiền cọc.",
+              "wrongMessage": "Tiền giao nhận thường để lại lời xác nhận.",
+              "hints": [
+                "Tìm lời nhắn nhắc đến số tiền.",
+                "Đọc tin nhắn đến sau 22:00 trên máy anh Dũng."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t1-4",
+          "type": "person",
+          "question": "Nếu sáng 23/11 bà không ký, ai phải móc tiền túi ra đền?",
+          "answer": "nv03",
+          "explain": "Anh Dũng đã nhận cọc; bà không ký thì anh phải đền gấp đôi.",
+          "wrongMessage": "Hãy tìm người đã nhận tiền, không chỉ người muốn bán đất.",
+          "hints": [
+            "Ai muốn bán đất và ai đã cầm tiền là hai câu hỏi khác nhau.",
+            "Đọc tin nhắn lúc 22:22 và xem đó là máy của ai."
+          ]
+        }
+      ],
+      "outro": "Anh Dũng đã nhận cọc và ra phía vườn sau, ngay gần cầu ao. Cô Hoa đã ở trong buồng mẹ.",
+      "explain": "Có áp lực tiền chưa phải là có mặt lúc bà ngã. Hãy tìm xem anh ấy ở đâu.",
+      "wrongMessage": "Chưa khớp. Hãy đọc lại tờ giấy và dữ liệu điện thoại."
+    },
+    {
+      "id": "stage-2",
+      "title": "Con của mẹ",
+      "leadIn": "Phiếu quán và kết quả giám định đã về. Người làm chứng cho nhau tối đó, ai thật sự nhìn thấy ai?",
+      "tasks": [
+        {
+          "id": "t2-1",
+          "type": "choice",
+          "question": "Chiếc đài được bật trong hoàn cảnh nào?",
+          "options": [
+            {
+              "id": "ba-bat",
+              "label": "Bà tự bật trước khi ra cầu ao rửa chân."
+            },
+            {
+              "id": "hoa-bat",
+              "label": "Cô Hoa bật trong lúc đang tìm đồ ở tủ."
+            },
+            {
+              "id": "sau-nga",
+              "label": "Một người bật khi bà đã gặp nạn dưới ao."
+            },
+            {
+              "id": "dung-bat",
+              "label": "Anh Dũng bật sau khi vừa đi từ ngoài về."
+            }
+          ],
+          "answer": "sau-nga",
+          "explain": "Bà ngã khoảng 21:45 và lúc 21:55 đài vẫn tắt, đến mười giờ mới có tiếng. Người bật đã để nguyên nấc FM.",
+          "wrongMessage": "Dựng lại thứ tự: tiếng bà nói, tiếng động ngoài ao, rồi tiếng đài.",
+          "hints": [
+            "Xác định trước lúc nào đài còn tắt và lúc nào có tiếng.",
+            "Ghép lời bé Bi, đoạn Zalo của chị Hoa, lời bà Nhài và biên bản khám nghiệm."
+          ]
+        },
+        {
+          "id": "t2-2",
+          "type": "confront",
+          "person": "nv02",
+          "question": "Chị Liên khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.",
+          "explain": "Ba lời khai dựng nên việc chị ở yên trong bếp đều không đứng được.",
+          "wrongMessage": "Đối chiếu từng câu với dữ liệu ghi giờ và vật chứng.",
+          "hints": [
+            "Xem ai làm chứng cho ai, và chiếc quần nào đã ở ngoài dây đêm đó.",
+            "Dùng phiếu quán, tin nhắn, camera, ảnh 22:15 và kết luận giám định."
+          ],
+          "statements": [
+            {
+              "text": "Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức.",
+              "source": "EV004 · Lời khai của Nguyễn Thị Liên",
+              "answer": [
+                "ev016",
+                "ev014",
+                "ev010"
+              ],
+              "explain": "Từ 21:38 đến 22:19 anh Dũng ở quán, 22:27 mới về ngõ. Không thể có câu nói ấy ở nhà ngoài lúc mười giờ.",
+              "wrongMessage": "Kiểm tra người được nêu tên có thật sự ở đó vào giờ ấy không.",
+              "hints": [
+                "Tìm xem anh Dũng ở đâu lúc 22:00.",
+                "Ghép phiếu quán Gốc Gạo với tin nhắn và camera từ 21:34 đến 22:27."
+              ]
+            },
+            {
+              "text": "Quần áo tôi giặt phơi xong từ trước bữa cơm.",
+              "source": "EV004 · Lời khai của Nguyễn Thị Liên",
+              "answer": [
+                "ev011",
+                "ev017"
+              ],
+              "explain": "Chiếc quần nâu còn trên dây lúc 22:15 và đã ngâm nước ao, khi bữa cơm chị vẫn đang mặc quần nâu.",
+              "wrongMessage": "Hãy tìm thứ gì đã được phơi trong đêm.",
+              "hints": [
+                "Một món đồ mặc lúc ăn cơm không thể đã phơi từ trước đó.",
+                "Xem ảnh 22:15, lời bà Nhài về bữa cơm và kết luận giám định."
+              ]
+            },
+            {
+              "text": "Sau bữa cơm tôi không ra phía cầu ao.",
+              "source": "EV004 · Lời khai của Nguyễn Thị Liên",
+              "answer": [
+                "ev017"
+              ],
+              "explain": "Quần thu trong hòm của vợ chồng chị có bèo tấm và đất kè của ao.",
+              "wrongMessage": "Cần một chứng cứ cho thấy quần áo đã chạm nước ao.",
+              "hints": [
+                "Lời nói về nơi đã đến có thể kiểm tra bằng dấu vết.",
+                "Đọc kết quả mẫu M1 trong kết luận giám định."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t2-3",
+          "type": "choice",
+          "question": "Câu “Con chưa đọc hết” nhằm ngăn điều gì?",
+          "options": [
+            {
+              "id": "dat-khong-ban",
+              "label": "Người kia vội tin rằng đất sẽ không được bán."
+            },
+            {
+              "id": "khong-duoc-phan",
+              "label": "Người kia vội tin rằng mình chẳng được phần."
+            },
+            {
+              "id": "so-bi-lay",
+              "label": "Người kia vội tin rằng sổ tiền đã bị lấy mất."
+            },
+            {
+              "id": "duoi-ut",
+              "label": "Người kia vội tin rằng mẹ muốn đuổi chú út đi."
+            }
+          ],
+          "answer": "khong-duoc-phan",
+          "explain": "Trang một chưa nhắc phần của một người, trang hai mới nói bà để vườn và sổ tiết kiệm cho ai.",
+          "wrongMessage": "Đọc hai trang giấy liền một mạch.",
+          "hints": [
+            "Ai đọc riêng trang một sẽ nghĩ mình thiếu điều gì?",
+            "Mở chiếc tráp dưới gầm giường và nối câu cuối trang một với câu đầu trang hai."
+          ]
+        },
+        {
+          "id": "t2-4",
+          "type": "choice",
+          "question": "Diễn biến nào đúng? Chọn người chịu trách nhiệm và một chứng cứ.",
+          "options": [
+            {
+              "id": "to-giay",
+              "label": "Giằng co vì tờ giấy, rồi làm như bà còn thức."
+            },
+            {
+              "id": "tien-coc",
+              "label": "Xô xát vì tiền cọc, rồi ra quán lấy cớ vắng nhà."
+            },
+            {
+              "id": "ban-dat",
+              "label": "Cãi vã vì bán đất, rồi quay lại ngõ lúc khuya."
+            },
+            {
+              "id": "luc-tu",
+              "label": "Bị bắt gặp lục tủ, rồi ra sân chụp ảnh che giấu."
+            }
+          ],
+          "answer": "to-giay",
+          "explain": "Chị Liên giằng tay mẹ chồng ở cầu ao, rồi bật đài và khai như thể bà còn thức. Chiếc quần ngâm nước ao nối chị với đêm đó.",
+          "wrongMessage": "Chọn người, diễn biến và chứng cứ cùng khớp với một chuỗi giờ giấc.",
+          "hints": [
+            "Người này cần làm cho mọi người tin bà vẫn còn thức sau lúc gặp nạn.",
+            "Chọn tài liệu nối một người mặc đồ cụ thể với nước ao."
+          ],
+          "suspectAnswer": "nv02",
+          "submitEvidence": {
+            "ids": [
+              "ev017"
+            ],
+            "min": 1
+          }
+        }
+      ],
+      "outro": "Lời làm chứng lúc 22:00 không thể có thật, và chiếc quần phơi dưới trăng đã ngâm nước ao.",
+      "explain": "Người ấy chỉ đọc một trang rồi đi hỏi cho ra lẽ. Câu trả lời nằm ở trang chưa kịp đọc.",
+      "wrongMessage": "Chưa khớp. Hãy dựng lại giờ giấc trước khi chọn."
+    }
+  ],
+  "ending": [
+    {
+      "title": "Tái dựng đêm 22/11",
+      "text": "Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM nghe cải lương (EV006). 19:00 cả nhà ăn cơm, chị mặc quần nâu (EV008). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014); 21:34 anh Dũng đi cùng ông Lộc ra đường đê (EV010).\n\nKhoảng 21:18, chị Liên mang thuốc vào buồng, thấy vắng mẹ và đọc trang một trong cơi trầu; chị khai lùi thành 21:15 và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV015). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.\n\n21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi sau bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017)."
+    },
+    {
+      "title": "Phân định vai trò",
+      "text": "Nguyễn Thị Liên là người duy nhất giằng co với cụ Tần, bỏ mặc cụ dưới ao và dàn dựng hiện trường. Việc không được tính trước. Không có chủ mưu, không có đồng phạm, không ai biết trước.\n\nTrần Văn Dũng, Trần Thị Hoa và Trần Văn Khang không biết chuyện xảy ra ở cầu ao. Anh Dũng nhận lời làm chứng lúc mười giờ vì chính anh cũng cần người khác tin mình ở nhà. Cháu Lê Bảo An và bà Phạm Thị Nhài chỉ là người nghe, người thấy."
+    },
+    {
+      "title": "Anh Khang: người đã về đến đầu ngõ",
+      "text": "Anh giấu việc mất việc và xấu hổ vì câu đã nói với mẹ. 21:05 anh ra mộ bố trên Gò Son, 21:41 còn nhắn đang ngồi với bố (EV013). Đất trên giày lẫn tro vàng mã và cỏ may, không có trấu hay bèo như đất kè (EV017); mộ vừa được đắp lại bằng đất đỏ (EV005). 22:36 anh về đầu ngõ, nghe đài hát, tưởng mẹ còn thức rồi quay đi (EV010, EV013)."
+    },
+    {
+      "title": "Anh Dũng và chị Hoa",
+      "text": "Anh Dũng lén nhận 150.000.000đ tiền cọc. 21:34 anh đi, ngồi quán Gốc Gạo từ 21:38 đến 22:19 và 22:27 mới về (EV010, EV014, EV016). Lối vườn ra đường đê không qua camera (EV003), và vệt xe ở đó thuộc về cuộc hẹn này. Cụ chưa ký, anh phải tự giải quyết số cọc với người mua.\n\nChị Hoa lục tủ tìm sổ tiết kiệm từ 21:41 đến 21:55, nghe tiếng “ùm” mà tưởng cá quẫy (EV015). Quần jeans của chị không có nước ao (EV017). Quần nâu cũng không thể là của chị: chỉ bà và chị Liên có hai chiếc cùng súc vải, còn chiếc của bà đang ở trên người bà (EV001, EV008)."
+    },
+    {
+      "title": "Những chi tiết còn lại",
+      "text": "Đôi dép gọn là thói quen của chị Liên; anh Dũng cũng hay xếp đồ nhưng lúc ấy anh đang ở quán. Đài ở FM vì buổi chiều nghe cải lương, thứ cụ Tần không bao giờ bật. Kim băng khớp lời bé Bi. Sợi len tím không đủ để xác định nguồn áo nên không dùng để buộc tội ai. Hai chiếc áo gió xám giống nhau là do chị Hoa mua cho hai anh em. Gáo và xà phòng là đồ rửa ráy hằng ngày; ô cửa còn sáng là buồng cụ, nơi chị Hoa vừa lục đồ."
+    },
+    {
+      "title": "Con của mẹ",
+      "text": "Số của chiếc tráp là 18/12, ngày chị Liên về làm dâu, cũng là ngày cụ Tần coi như mình có thêm một đứa con gái. Trang hai để vườn và sổ tiết kiệm cho chị, kèm lời dặn giữ lấy mà phòng lúc ốm đau (EV018).\n\nChị Liên đọc đến dòng cuối, nơi cụ viết chị mới là con gái của mẹ. Chị ngồi rất lâu rồi xin được khai lại từ đầu. Vụ việc được chuyển Cơ quan CSĐT Công an tỉnh xử lý theo quy định."
+    }
+  ]
+}
+
+
+
+

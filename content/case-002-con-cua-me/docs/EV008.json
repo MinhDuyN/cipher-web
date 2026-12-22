@@ -1,0 +1,60 @@
+{
+  "id": "EV008",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH NINH BÌNH",
+      "CÔNG AN XÃ VÂN LÃNG"
+    ],
+    "no": "BB-LK-01/VL",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Trình bày của người phát hiện sự việc · Lần 1",
+    "start": "07:00 ngày 23/11/2026",
+    "place": "Hiên nhà bà Phạm Thị Nhài",
+    "officer": "Điều tra viên Lê Quốc Thắng",
+    "person": {
+      "code": "NV07",
+      "name": "Phạm Thị Nhài",
+      "born": "1956 (70 tuổi)",
+      "job": "Làm ruộng, đã nghỉ",
+      "address": "Thôn Đông Trại, xã Vân Lãng, tỉnh Ninh Bình",
+      "role": "Hàng xóm sát vách, bạn thân của nạn nhân · SĐT: 0900 000 007"
+    },
+    "opening": "Khổ thân bà ấy. Tôi già rồi, nhớ đâu nói đấy, anh đừng cười.",
+    "pages": [
+      [
+        {
+          "q": "Bà phát hiện bà Tần lúc nào?",
+          "a": "Năm giờ mười lăm. Tôi khoác cái áo bông, sang rủ đi dưỡng sinh. Gọi không thưa, tôi vòng ra sau thì thấy dép bà ấy trên bậc, người thì ở dưới nước. Tôi hét khản cả cổ."
+        },
+        {
+          "q": "Tối qua bà có sang bên ấy không?",
+          "a": "Bảy giờ tôi sang xin bát mắm. Cả nhà đang ăn. Con Liên đứng dậy múc cho tôi, nó mặc cái quần nâu, tôi còn trêu hai mẹ con hai cái cùng súc vải. Súc ấy bà Tần mua ngoài chợ trên, cắt khéo lắm cũng chỉ được hai cái, mẹ một, con một."
+        },
+        {
+          "q": "Bà có nghe thấy gì bất thường không?",
+          "a": "Tám giờ hơn thằng Khang nó quát mẹ. Nó nói câu độc lắm, tôi ở bên này đang têm trầu mà rơi cả dao. Cãi đến chín giờ kém mười lăm mới im."
+        }
+      ],
+      [
+        {
+          "q": "Sau đó bà còn nghe gì nữa?",
+          "a": "Tôi nằm sớm mà không ngủ được. Đúng mười giờ đài bên ấy báo giờ, xong đến cải lương. Tôi nghe được một đoạn thì thiếp đi."
+        },
+        {
+          "q": "Bà Tần với con cái trong nhà thế nào?",
+          "a": "Bà ấy hay bảo tôi: cái số tôi thế mà được, đẻ một đứa, rước một đứa, hai đứa con gái. Con Liên nó ít mồm, nhưng cơm cháo thuốc thang một tay nó."
+        },
+        {
+          "q": "Bà cụ có thói quen gì đáng chú ý?",
+          "a": "Bà ấy với tôi mê chèo từ thời con gái. Cải lương bà ấy kêu rên rỉ nhức đầu, hễ nghe là tắt."
+        },
+        {
+          "q": "Còn chuyện gì bà muốn kể thêm không?",
+          "a": "Chả có gì. Nhà ấy được con Liên chịu khó, đi đâu thấy dép vứt chỏng chơ là cúi xuống xếp, dép tôi sang chơi nó cũng xếp. Đêm qua trăng sáng thế mà tôi có ngó sang đâu, tường nó che."
+        }
+      ]
+    ],
+    "closing": "Cán bộ đọc lại tôi nghe rồi, đúng thế. Tôi điểm chỉ cũng được, ký thì tay đang run."
+  }
+}

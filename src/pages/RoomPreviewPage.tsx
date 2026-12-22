@@ -15,6 +15,7 @@ import {
 } from '@/features/room-preview/detectiveWorkspaceUtils';
 import { ExitSessionDialog } from '@/features/room-preview/ExitSessionDialog';
 import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
+import { PasswordDigitRoller } from '@/features/room-preview/PasswordDigitRoller';
 import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
@@ -320,6 +321,7 @@ function RoomPreviewWorkspace({
   const [folderPassword, setFolderPassword] = useState('');
   const [folderPasswordError, setFolderPasswordError] = useState<string | null>(null);
   const [isUnlockingFolder, setIsUnlockingFolder] = useState(false);
+  const isConCuaMeCase = session.caseSlug === 'case-002-con-cua-me';
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [detectiveNotes, setDetectiveNotes] = useState<DetectiveNoteEntry[]>(() =>
     loadDetectiveNotebook(initialBundle.session.caseId),
@@ -573,11 +575,21 @@ function RoomPreviewWorkspace({
         : null,
     [activePasswordFolderId, bundle.passwordFolders],
   );
+  const usesRotatingChestLock = isConCuaMeCase && activePasswordFolder?.code === 'HS-04';
 
   const handleClosePasswordModal = () => {
     setActivePasswordFolderId(null);
     setFolderPassword('');
     setFolderPasswordError(null);
+  };
+
+  const handleOpenPasswordFolder = (folderId: string) => {
+    const folder = bundle.passwordFolders.find((item) => item.id === folderId);
+    setFolderPassword(
+      isConCuaMeCase && folder?.code === 'HS-04' ? '0000' : '',
+    );
+    setFolderPasswordError(null);
+    setActivePasswordFolderId(folderId);
   };
 
   const handleFolderPasswordUnlock = async () => {
@@ -1105,7 +1117,7 @@ function RoomPreviewWorkspace({
   };
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
+    <div className="room-preview-theme flex h-screen w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
       <CommandBar
         caseHeader={caseHeader}
         completedMissionsCount={completedMissionsCount}
@@ -1155,7 +1167,7 @@ function RoomPreviewWorkspace({
             {boardSyncWarning}
           </div>
         )}
-        {!activeStory && bundle.passwordFolders.length > 0 && (
+        {!activeStory && !isConCuaMeCase && bundle.passwordFolders.length > 0 && (
           <div className="absolute top-4 left-4 z-30 flex flex-col gap-2">
             {bundle.passwordFolders.map((folder) => {
               const isNew = newPasswordFolderIds.has(folder.id);
@@ -1165,9 +1177,7 @@ function RoomPreviewWorkspace({
                   type="button"
                   aria-label={`${isNew ? 'Hồ sơ khóa mới xuất hiện. ' : ''}${folder.code}, ${folder.title}. Nhấn để nhập mật khẩu.`}
                   onClick={() => {
-                    setFolderPassword('');
-                    setFolderPasswordError(null);
-                    setActivePasswordFolderId(folder.id);
+                    handleOpenPasswordFolder(folder.id);
                   }}
                   className={`group relative flex max-w-xs items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-left shadow-xl backdrop-blur-md transition-[background-color,border-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-slate-panel ${
                     isNew
@@ -1197,7 +1207,9 @@ function RoomPreviewWorkspace({
           </div>
         )}
         <EvidenceBoard
+          sessionId={session.id}
           pinnedItems={pinnedItems}
+          lockedFolders={isConCuaMeCase && !activeStory ? bundle.passwordFolders : []}
           evidenceStates={boardState.evidenceStates}
           connections={boardState.connections}
           selectedEvidenceId={selectedEvidenceId}
@@ -1206,6 +1218,7 @@ function RoomPreviewWorkspace({
           onSelectEvidence={setSelectedEvidenceId}
           onMoveEvidence={handleMoveEvidence}
           onOpenViewer={handleOpenViewer}
+          onOpenLockedFolder={handleOpenPasswordFolder}
           onAddConnection={handleAddConnection}
           onEditConnection={setEditingConnectionId}
         />
@@ -1407,18 +1420,22 @@ function RoomPreviewWorkspace({
                 {activePasswordFolder.passwordHint}
               </p>
             )}
-            <label htmlFor="folder-password" className="mt-4 block text-xs text-ink-secondary">
-              Nhập mật khẩu để mở khóa
+            <label htmlFor={usesRotatingChestLock ? undefined : 'folder-password'} className="mt-4 block text-center text-xs text-ink-secondary">
+              {usesRotatingChestLock ? 'Xoay từng vòng số để đặt mã mở tráp' : 'Nhập mật khẩu để mở khóa'}
             </label>
-            <input
-              id="folder-password"
-              type="password"
-              autoComplete="off"
-              autoFocus
-              value={folderPassword}
-              onChange={(event) => setFolderPassword(event.target.value)}
-              className="mt-2 w-full rounded border border-hairline-strong bg-obsidian px-3 py-2 text-sm text-ink-primary focus:border-brass focus:outline-none"
-            />
+            {usesRotatingChestLock ? (
+              <PasswordDigitRoller value={folderPassword} onChange={setFolderPassword} />
+            ) : (
+              <input
+                id="folder-password"
+                type="password"
+                autoComplete="off"
+                autoFocus
+                value={folderPassword}
+                onChange={(event) => setFolderPassword(event.target.value)}
+                className="mt-2 w-full rounded border border-hairline-strong bg-obsidian px-3 py-2 text-sm text-ink-primary focus:border-brass focus:outline-none"
+              />
+            )}
             {folderPasswordError && (
               <p role="alert" className="mt-2 text-xs text-[#F4B4B4]">
                 {folderPasswordError}

@@ -1,0 +1,93 @@
+{
+  "id": "EV016",
+  "mau": "mau-hoa-don-bien-nhan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "QUÁN GỐC GẠO",
+          "sub": "Đường đê, xã Vân Lãng · Phiếu tính tiền số 0386"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Ngày",
+              "22/11/2026"
+            ],
+            [
+              "Bàn",
+              "anh Lộc + 1 khách"
+            ],
+            [
+              "Giờ vào",
+              "21:38"
+            ],
+            [
+              "Giờ tính tiền",
+              "22:19"
+            ]
+          ]
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Món",
+              "Số lượng",
+              "Đơn giá",
+              "Thành tiền"
+            ],
+            [
+              "Bia hơi",
+              "6 cốc",
+              "8.000đ",
+              "48.000đ"
+            ],
+            [
+              "Lạc rang",
+              "1 đĩa",
+              "20.000đ",
+              "20.000đ"
+            ],
+            [
+              "Lòng lợn luộc",
+              "1 đĩa",
+              "90.000đ",
+              "90.000đ"
+            ],
+            [
+              "Nem chua",
+              "10 cái",
+              "5.000đ",
+              "50.000đ"
+            ],
+            [
+              "Trà đá",
+              "2 cốc",
+              "3.000đ",
+              "6.000đ"
+            ],
+            [
+              "Tổng cộng",
+              "",
+              "",
+              "214.000đ"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Đã thu tiền mặt. Cảm ơn quý khách."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Người thu tiền: Chủ quán Gốc Gạo"
+          ]
+        }
+      ]
+    ]
+  }
+}

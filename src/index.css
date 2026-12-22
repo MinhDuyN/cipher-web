@@ -92,8 +92,8 @@
   background-color: #0e1116;
   background-image:
     radial-gradient(circle at 50% 40%, rgba(198, 156, 109, 0.045), transparent 62%),
-    radial-gradient(rgba(234, 230, 223, 0.075) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
+    radial-gradient(rgba(234, 230, 223, 0.16) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 24px 24px;
 }
 
 .studio-board-plain {
@@ -103,6 +103,55 @@
     rgba(198, 156, 109, 0.04),
     transparent 62%
   );
+}
+
+.room-preview-theme {
+  --color-obsidian: #121512;
+  --color-charcoal: #1b211e;
+  --color-slate-panel: #252d28;
+  --color-slate-hover: #303b33;
+  --color-hairline: #354039;
+  --color-hairline-strong: #4b5a4e;
+  --color-ink-primary: #f2eee4;
+  --color-ink-secondary: #c5c6b7;
+  --color-ink-muted: #929b8c;
+  --color-brass: #d2ad70;
+  --color-brass-soft: #e2c58e;
+  --color-brass-muted: #9c8053;
+  background-image:
+    radial-gradient(ellipse at 50% -20%, rgba(194, 158, 100, 0.1), transparent 58%),
+    linear-gradient(145deg, #151a16, #101310 68%, #171511);
+}
+
+.room-preview-theme .studio-board-texture {
+  background-color: #17201d;
+  background-image:
+    radial-gradient(ellipse at 48% 36%, rgba(176, 143, 91, 0.1), transparent 62%),
+    radial-gradient(rgba(224, 209, 176, 0.13) 1px, transparent 1px),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.018), transparent 38%, rgba(0, 0, 0, 0.12));
+  background-size: 100% 100%, 27px 27px, 100% 100%;
+}
+
+.room-preview-theme .studio-board-plain {
+  background-color: #17201d;
+  background-image:
+    radial-gradient(ellipse at 48% 36%, rgba(176, 143, 91, 0.1), transparent 62%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.018), transparent 38%, rgba(0, 0, 0, 0.12));
+}
+
+.room-lock-digit {
+  animation: room-lock-digit-roll 160ms ease-out;
+}
+
+@keyframes room-lock-digit-roll {
+  from {
+    opacity: 0.35;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes answer-stamp-entry {

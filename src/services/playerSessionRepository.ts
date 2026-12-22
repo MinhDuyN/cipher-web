@@ -743,7 +743,7 @@ function mapServerBoardState(
 
   evidenceItems.forEach((item, index) => {
     if (item.status === 'LOCKED') return;
-    const position = { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 };
+    const position = { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -2 : 2 };
     const rawStored = persistedStates[item.id];
     const stored = isPlainObject(rawStored) ? rawStored : {};
     const storedPosition = isPlainObject(stored.boardPosition) ? stored.boardPosition : {};
@@ -876,7 +876,7 @@ export function mapServerViewToPlayerSessionBundle(
     template: item.template,
     templateData: item.templateData,
     assets: item.assets.map(asset => ({ ...asset })),
-    boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -1 : 1 },
+    boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -2 : 2 },
   }));
   const boardState = mapServerBoardState(v, evidenceItems);
   const missions: PlayerMissionDTO[] = Array.from({ length: v.case.stageCount }, (_, index) => {

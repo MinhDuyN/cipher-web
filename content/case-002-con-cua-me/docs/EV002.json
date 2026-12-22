@@ -1,0 +1,35 @@
+{
+  "id": "EV002",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh hiện trường · Cầu ao sau nhà",
+    "src": "images/case-002-con-cua-me_EV002_01.png",
+    "time": "23/11/2026 06:05",
+    "tags": [
+      {
+        "n": 1,
+        "x": 44,
+        "y": 58,
+        "label": "Đôi dép nhựa nâu trên bậc gạch, hai chiếc đặt sát nhau, mũi cùng hướng"
+      },
+      {
+        "n": 2,
+        "x": 68,
+        "y": 72,
+        "label": "Mép kè đắp đất đỏ, trên mặt có rắc trấu"
+      },
+      {
+        "n": 3,
+        "x": 17,
+        "y": 22,
+        "label": "Vệt lốp xe máy trên nền đất phía lối vườn"
+      },
+      {
+        "n": 4,
+        "x": 27,
+        "y": 64,
+        "label": "Gáo nhựa và mẩu xà phòng giặt để ở góc bậc"
+      }
+    ]
+  }
+}

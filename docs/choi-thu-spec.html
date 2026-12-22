@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bàn chơi thử spec.md</title>
+<meta name="claude:search" content="Trang chơi thử game trinh thám từ file spec.md. Người chơi nạp file, đọc chứng cứ theo từng stage, ghi nghi phạm đang ngờ rồi trả lời câu hỏi, đáp án được giấu.">
+<style>
+:root{color-scheme:light;--bg:#e8ecea;--card:#fff;--ink:#17231f;--mute:#56655f;--line:#b9c4bf;--tab:#1f5c4a;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121a17;--card:#1b2521;--ink:#e3ebe7;--mute:#9aaba4;--line:#364640;--tab:#7cc7ad;--on:#0f1a16}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121a17;--card:#1b2521;--ink:#e3ebe7;--mute:#9aaba4;--line:#364640;--tab:#7cc7ad;--on:#0f1a16}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+details,section{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tab);padding:10px 14px;margin:10px 0;overflow-x:auto}
+summary{cursor:pointer;font-weight:600}
+button,select,input{font:inherit;padding:8px;margin:4px 0;max-width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button{background:var(--tab);color:var(--on);border:0;cursor:pointer}
+.k{color:var(--mute);font-size:.85em}.o{margin-left:12px}label{display:block;margin:6px 0}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px dashed var(--line)}
+mark{background:#ffe066;color:#17231f;cursor:pointer}
+details.unread{border-left-color:#d9480f}
+details.unread>summary::after{content:" ● chưa mở";color:#d9480f;font-size:.85em}
+details.noted>summary::before{content:"✎ "}
+#hl{position:fixed;right:12px;bottom:env(safe-area-inset-bottom,0px);margin-bottom:12px}
+</style></head><body><main>
+<h1>Bàn chơi thử</h1>
+<p>Chọn file spec.md đã hoàn chỉnh. File chỉ được đọc trên máy bạn, và phần đáp án không hiện ra khi chơi.</p>
+<input type="file" id="f" accept=".md,.txt">
+<div id="app"></div>
+<button id="hl" hidden>Tô vàng đoạn đã chọn</button>
+</main>
+<script>
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=s=>String(s??'').toLowerCase();
+let cache,pad,C,docs,stage,opened,log,wrong,hintCount,done;
+
+document.getElementById('f').onchange=async e=>{
+  app.innerHTML='';
+  try{
+    const t=await e.target.files[0].text();
+    const c2=t.match(/^##\s*C2\b[\s\S]*?```json\s*([\s\S]*?)```/m);
+    if(!c2)throw Error('Không thấy khối json ở mục "## C2".');
+    C=JSON.parse(c2[1]);docs={};
+    for(const m of t.matchAll(/^###\s*(EV\d+)[^\n]*\n(?:(?!^###)[\s\S])*?```json\s*([\s\S]*?)```/gm)){
+      try{docs[key(m[1])]=JSON.parse(m[2])}catch(x){docs[key(m[1])]={loi_json:x.message}}
+    }
+    cache=new Map();pad=document.createElement('textarea');pad.rows=3;pad.placeholder='Sổ tay chung: nghi vấn, mốc giờ...';hl.hidden=false;
+    stage=0;opened=[];log=[];wrong=0;hintCount=0;render();
+  }catch(x){app.innerHTML='<section>Không đọc được file: '+esc(x.message)+'</section>'}
+};
+
+const SKIP=['template','src','mau','assets','id'];
+function view(v){
+  if(v===null||v===undefined||v==='')return'';
+  if(typeof v!=='object')return esc(v).replace(/\n/g,'<br>');
+  if(Array.isArray(v))return v.map(x=>'<div class="o">'+view(x)+'</div>').join('');
+  return Object.entries(v).filter(([k])=>!SKIP.includes(k)).map(([k,x])=>'<div><span class="k">'+esc(k)+':</span> '+view(x)+'</div>').join('');
+}
+const name=p=>p.displayName||p.name||p.fullName||p.title||p.id;
+const suspects=()=>(C.people||[]).filter(p=>p.suspect!==false&&!p.victim&&p.role!=='victim'&&(p.stage||0)<=stage);
+const docKey=e=>key((e.data?.source||'').match(/(EV\d+)\.json/i)?.[1]||e.id);
+const folder=id=>(C.folders||[]).find(f=>f.id===id)||{};
+const visible=()=>(C.evidence||[]).filter(e=>e.type!=='character'&&(e.stage||0)<=stage&&(!folder(e.folder).password||opened.includes(e.folder)));
+const opts=(list,label)=>'<option value="">Chọn…</option>'+list.map(x=>'<option value="'+esc(x.id)+'">'+esc(label(x))+'</option>').join('');
+const evLabel=e=>String(e.id).toUpperCase()+' '+(e.title||'');
+
+function render(){
+  const s=C.stages[stage];
+  if(!s)return finish();
+  done=new Set();
+  let h='<h2>Stage '+stage+': '+esc(s.title)+'</h2>';
+  if(stage===0)h+='<section>'+view(C.public?.publicBriefing)+view(C.intro)+'</section>';
+  h+='<section>'+view(s.leadIn)+'</section><details><summary>Nhân vật</summary>'+(C.people||[]).filter(p=>(p.stage||0)<=stage).map(p=>'<div>'+esc(name(p))+(p.age?', '+esc(p.age)+' tuổi':'')+'</div>').join('')+'</details><div id="pad"></div><p class="k" id="left" role="status"></p><div id="docs"></div>';
+  h+=(C.folders||[]).filter(f=>f.password&&(f.stage||0)<=stage&&!opened.includes(f.id)).map(f=>'<section><b>'+esc(f.title)+'</b><div>'+esc(f.description)+'</div><div class="k">'+esc(f.passwordHint)+'</div><input data-pw="'+esc(f.id)+'" aria-label="Mật khẩu"> <button data-open="'+esc(f.id)+'">Mở khóa</button></section>').join('');
+  h+='<section><b>Trước khi trả lời: bạn đang nghi ai nhất?</b><br><select id="who">'+opts(suspects(),name)+'</select> <select id="sure"><option>30%</option><option>50%</option><option>70%</option><option>90%</option></select> <button id="lock">Ghi lại và xem câu hỏi</button></section><div id="tasks" hidden></div>';
+  app.innerHTML=h;document.getElementById('pad').appendChild(pad);showDocs();
+  document.getElementById('lock').onclick=ev=>{
+    const w=document.getElementById('who');
+    if(!w.value)return;
+    log.push('Stage '+stage+': nghi '+w.selectedOptions[0].text+' ('+document.getElementById('sure').value+')');
+    ev.target.disabled=true;document.getElementById('tasks').hidden=false;
+  };
+  app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.open,i=app.querySelector('[data-pw="'+id+'"]');
+    if(key(i.value.trim())!==key(folder(id).password)){b.textContent='Sai mật khẩu, thử lại';return}
+    opened.push(id);b.parentElement.innerHTML='Đã mở '+esc(folder(id).title);showDocs();fillEv();
+  });
+  (s.tasks||[]).forEach(addTask);
+}
+function showDocs(){
+  const box=document.getElementById('docs');
+  for(const e of visible()){
+    let d=cache.get(e.id);
+    if(!d){
+      d=document.createElement('details');d.className='unread';
+      d.innerHTML='<summary>'+esc(evLabel(e))+'</summary><div class="body">'+view(docs[docKey(e)]||'Chưa tìm thấy nội dung trong phần B.')+'</div><textarea rows="2" placeholder="Ghi chú cho tài liệu này"></textarea>';
+      d.ontoggle=()=>{if(d.open){d.classList.remove('unread');count()}};
+      d.querySelector('textarea').oninput=ev=>d.classList.toggle('noted',!!ev.target.value.trim());
+      cache.set(e.id,d);
+    }
+    box.appendChild(d);
+  }
+  count();
+}
+function count(){
+  const el=document.getElementById('left');
+  if(el)el.textContent='Còn '+app.querySelectorAll('#docs>.unread').length+' tài liệu chưa mở.';
+}
+const hl=document.getElementById('hl');
+hl.onpointerdown=e=>e.preventDefault();
+hl.onclick=()=>{
+  const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+  const r=sel.getRangeAt(0),nodes=[];
+  app.querySelectorAll('.body').forEach(body=>{
+    const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
+    while(w.nextNode())if(r.intersectsNode(w.currentNode))nodes.push(w.currentNode);
+  });
+  const parts=nodes.map(n=>[n,n===r.startContainer?r.startOffset:0,n===r.endContainer?r.endOffset:n.length]);
+  for(const [n,s,e] of parts){
+    if(s>=e||n.parentElement.tagName==='MARK')continue;
+    const x=document.createRange();x.setStart(n,s);x.setEnd(n,e);
+    x.surroundContents(document.createElement('mark'));
+  }
+  sel.removeAllRanges();
+};
+app.addEventListener('click',e=>{if(e.target.tagName==='MARK')e.target.replaceWith(...e.target.childNodes)});
+function fillEv(){app.querySelectorAll('.ev').forEach(s=>{const v=s.value;s.innerHTML=opts(visible(),evLabel);s.value=v})}
+
+function addTask(t,n){
+  const box=document.createElement('section');
+  const type=t.statements?'confront':(t.submitEvidence||t.suspectAnswer)?'submit':t.type==='person'?'person':'choice';
+  let h='<b>'+esc(t.question||t.prompt||t.title||t.text||'Câu '+(n+1))+'</b>';
+  if(type==='confront')h+=t.statements.map((x,i)=>'<label><input type="radio" name="st'+n+'" value="'+i+'"> '+esc(x.text)+' <span class="k">'+esc(x.source)+'</span></label>').join('')+'Chứng cứ bác bỏ:<br><select class="ev"></select>';
+  else if(type==='submit')h+='<br>'+(t.suspectAnswer?'Hung thủ: <select class="p">'+opts(suspects(),name)+'</select><br>':'')+'Chứng cứ chốt: <select class="ev"></select>';
+  else h+='<br><select class="p">'+(type==='person'?opts(suspects(),name):opts((t.options||[]).map((o,i)=>typeof o==='string'?{id:o,label:o}:o),o=>o.label||o.text||o.title||o.id))+'</select>';
+  box.innerHTML=h+'<br><button class="go">Trả lời</button> <button class="hint">Xin gợi ý</button><div class="msg" role="status"></div>';
+  document.getElementById('tasks').appendChild(box);fillEv();
+  const msg=box.querySelector('.msg');let used=0;
+  const chosen=()=>box.querySelector('input:checked');
+  box.querySelector('.hint').onclick=()=>{
+    const src=type==='confront'?(t.statements[chosen()?.value]?.hints||t.hints):t.hints;
+    if(!src){msg.textContent=type==='confront'?'Chọn một lời khai để xem gợi ý.':'Không có gợi ý.';return}
+    msg.textContent=src[Math.min(used,src.length-1)];used++;hintCount++;
+  };
+  box.querySelector('.go').onclick=ev=>{
+    const p=box.querySelector('.p')?.value,e=key(box.querySelector('.ev')?.value);
+    let ok,st=t;
+    const inList=(a,v)=>[].concat(a??[]).map(key).includes(v);
+    if(type==='confront'){st=t.statements[chosen()?.value];if(!st||!e){msg.textContent='Chọn lời khai và chứng cứ.';return}ok=inList(st.answer,e)}
+    else if(type==='submit'){ok=inList(t.submitEvidence?.ids,e)&&(!t.suspectAnswer||inList(t.suspectAnswer,key(p)))}
+    else{const a=t.answer??t.options?.find(o=>o.correct)?.id;if(a===undefined){msg.textContent='Task này không có trường đáp án đọc được, hãy kiểm tra C2.';return}ok=inList(a,key(p))}
+    if(!ok){wrong++;msg.textContent=st.wrongMessage||t.wrongMessage||C.stages[stage].wrongMessage||'Chưa đúng.';return}
+    msg.textContent='Đúng. '+(st.explain||t.explain||'');ev.target.disabled=true;done.add(n);
+    const s=C.stages[stage];
+    if(done.size===s.tasks.length){
+      const b=document.createElement('section');
+      b.innerHTML=view(s.outro)+view(s.explain)+'<button>Đi tiếp</button>';
+      b.querySelector('button').onclick=()=>{stage++;render();scrollTo(0,0)};
+      document.getElementById('tasks').appendChild(b);
+    }
+  };
+}
+function finish(){
+  hl.hidden=true;app.innerHTML='<h2>Kết thúc</h2><section><b>Nhật ký nghi ngờ</b>'+view(log)+'<div>Số lần sai: '+wrong+'. Số gợi ý đã xem: '+hintCount+'.</div></section><section><b>Sổ tay và ghi chú của bạn</b>'+view([pad.value,...[...cache.values()].filter(d=>d.querySelector('textarea').value.trim()).map(d=>d.querySelector('summary').textContent+': '+d.querySelector('textarea').value)])+'</section>'+(C.ending||[]).map(x=>'<section><b>'+esc(x.title)+'</b><div>'+view(x.text)+'</div></section>').join('');
+}
+</script></body></html>

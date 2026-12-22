@@ -1,0 +1,60 @@
+{
+  "id": "EV005",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH NINH BÌNH",
+      "CÔNG AN XÃ VÂN LÃNG"
+    ],
+    "no": "BB-LK-03/VL",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Trình bày của con trai trưởng nạn nhân · Lần 1",
+    "start": "08:30 ngày 23/11/2026",
+    "place": "Gian nhà ngoài · Nhà bà Đỗ Thị Tần",
+    "officer": "Điều tra viên Lê Quốc Thắng",
+    "person": {
+      "code": "NV03",
+      "name": "Trần Văn Dũng",
+      "born": "1978 (48 tuổi)",
+      "job": "Thợ xây",
+      "address": "Thôn Đông Trại, xã Vân Lãng, tỉnh Ninh Bình",
+      "role": "Con trưởng của nạn nhân, chồng chị Nguyễn Thị Liên · SĐT: 0900 000 003"
+    },
+    "opening": "Cán bộ cứ hỏi. Nhà đang bối rối, tôi là anh cả còn phải lo hậu sự, hỏi gọn cho tôi.",
+    "pages": [
+      [
+        {
+          "q": "Tối qua anh ở đâu?",
+          "a": "Tôi ở nhà ngoài cả tối. Đi trát cả ngày, ăn xong là rã người, pha ấm chè ngồi đấy thôi."
+        },
+        {
+          "q": "Vợ anh ở đâu trong thời gian đó?",
+          "a": "Nhà tôi ở dưới bếp ninh xương. Mùi xương thơm lên tận trên này. Đến chừng mười giờ đài bên buồng mẹ kêu, tôi có nói một câu là mẹ còn thức."
+        },
+        {
+          "q": "Anh có thấy chú Khang đi không?",
+          "a": "Thấy. Nó dắt xe phóng ra ngõ, gọi cũng không quay đầu. Tính nó thế, nóng lên là đi."
+        }
+      ],
+      [
+        {
+          "q": "Bờ ao đất còn mới, gia đình vừa sửa à?",
+          "a": "Tháng trước tôi gọi một xe đất đỏ. Nửa đổ kè ao, nửa còn lại tôi thuê công nông chở lên Gò Son đắp lại mộ cho ông cụ. Mưa xuống là nhão, đi đâu cũng dính."
+        },
+        {
+          "q": "Sáng nay nhà định bàn việc gì?",
+          "a": "Bàn chuyện bán đất. Hẹn tám giờ. Mẹ chưa quyết, anh em mỗi người một ý."
+        },
+        {
+          "q": "Đã có ai đặt tiền mua chưa?",
+          "a": "Người hỏi thì có. Còn chuyện đất chưa ai đưa tôi đồng nào. Đất của mẹ, mẹ chưa ký thì ai dám."
+        },
+        {
+          "q": "Bà cụ đi lại ban đêm thế nào?",
+          "a": "Lưng còng rồi nhưng đi vẫn được. Trăng sáng thế cụ chả cần đèn."
+        }
+      ]
+    ],
+    "closing": "Đúng như tôi khai. Tôi ký để còn đi báo họ hàng."
+  }
+}

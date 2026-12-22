@@ -1,0 +1,58 @@
+{
+  "id": "EV007",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH NINH BÌNH",
+      "CÔNG AN XÃ VÂN LÃNG"
+    ],
+    "no": "BB-LK-05/VL",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Trình bày của con trai út nạn nhân · Lần 1",
+    "start": "10:00 ngày 23/11/2026",
+    "place": "Gian nhà ngoài · Nhà bà Đỗ Thị Tần",
+    "officer": "Điều tra viên Lê Quốc Thắng",
+    "person": {
+      "code": "NV05",
+      "name": "Trần Văn Khang",
+      "born": "1994 (32 tuổi)",
+      "job": "Công nhân tại Bắc Ninh",
+      "address": "Trọ tại Bắc Ninh; quê thôn Đông Trại, xã Vân Lãng",
+      "role": "Con trai út của nạn nhân · SĐT: 0900 000 005"
+    },
+    "opening": "Hỏi gì thì hỏi. Mẹ tôi mất rồi.",
+    "pages": [
+      [
+        {
+          "q": "Tối qua anh và bà cụ nói chuyện gì?",
+          "a": "Chuyện đất. Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng. Mỗi người một ý thôi."
+        },
+        {
+          "q": "Rời nhà xong anh đi đâu?",
+          "a": "Tôi đi thẳng sang nhà bạn, không quay lại. Ngủ luôn bên đấy. Sáng nghe tin mới về."
+        },
+        {
+          "q": "Giày anh dính bùn đỏ, ở đâu ra?",
+          "a": "Bùn đó sáng nay mới dính vào giày tôi. Lúc chạy vào, người đông, giẫm cả lên bờ."
+        }
+      ],
+      [
+        {
+          "q": "Bà cụ thường ra ao thế nào?",
+          "a": "Tối nào cũng ra khoắng chân. Mẹ tôi đi dép kiểu gì ấy, đến nơi là đá mỗi nơi một chiếc. Tôi nhặt hộ từ bé, nói mãi không chừa."
+        },
+        {
+          "q": "Cái đài trong buồng bà cụ dùng thế nào?",
+          "a": "Tôi mua, tôi nạp chèo vào thẻ cho mẹ. Mẹ chỉ biết bật, tắt, vặn to vặn nhỏ. Cái nút gạt sang đài thì mẹ không biết gạt, cũng chẳng bao giờ đụng."
+        },
+        {
+          "q": "Anh còn gì muốn nói không?",
+          "a": "Không. Đất cát giờ tôi chẳng thiết. Các anh chị muốn làm gì thì làm."
+        }
+      ]
+    ],
+    "closing": "Tôi ký. Xong rồi cho tôi vào với mẹ."
+  }
+}
+
+

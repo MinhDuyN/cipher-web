@@ -1,0 +1,66 @@
+{
+  "id": "EV014",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Điện thoại cá nhân · Trần Văn Dũng",
+    "sec": "SIM di động · 0900 000 003",
+    "call": [
+      [
+        "07:05",
+        "in",
+        "Chủ nhà xóm Trại (công trình)",
+        "01:12"
+      ],
+      [
+        "11:48",
+        "out",
+        "0900 000 002 · Nguyễn Thị Liên",
+        "00:21"
+      ],
+      [
+        "16:30",
+        "missed",
+        "Cửa hàng vật liệu Tám Hòa",
+        ""
+      ],
+      [
+        "20:55",
+        "in",
+        "anh Lộc đất",
+        "00:18"
+      ]
+    ],
+    "sms": [
+      [
+        "09:15",
+        "22/11/2026 · Cửa hàng vật liệu Tám Hòa",
+        "Mai anh qua thanh toán nốt 20 bao xi nhé."
+      ],
+      [
+        "18:40",
+        "22/11/2026 · anh Lộc đất",
+        "Tối tôi qua, mang đủ như đã nói. Chú thu xếp ra gặp."
+      ],
+      [
+        "18:44",
+        "22/11/2026 · Gửi: anh Lộc đất",
+        "Đừng vào nhà. Đến thì nhắn em."
+      ],
+      [
+        "20:57",
+        "22/11/2026 · anh Lộc đất",
+        "Tôi đứng cổng vườn rồi."
+      ],
+      [
+        "22:22",
+        "22/11/2026 · anh Lộc đất",
+        "Chú nhận đủ 150.000.000đ rồi đấy. 8h mai cụ không ký thì chú đền gấp đôi đúng như giấy."
+      ],
+      [
+        "22:25",
+        "22/11/2026 · Gửi: anh Lộc đất",
+        "Em biết rồi. Anh đừng gọi, mai em nói với cụ."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "EV003",
+  "mau": "mau-so-do-mat-bang",
+  "data": {
+    "plan": {
+      "title": "SƠ ĐỒ NHÀ CỤ TẦN",
+      "code": "SK-01",
+      "by": "Tổ điều tra",
+      "date": "23/11/2026",
+      "size": [12, 10],
+      "rooms": [
+        { "name": "Vườn sau", "x": 3.6, "y": 0.2, "w": 7.4, "h": 2.7, "fill": "#edf0df" },
+        { "name": "Cầu ao", "x": 8.6, "y": 0.6, "w": 2, "h": 1.2, "fill": "#dceaf0" },
+        { "name": "Buồng sau · Hoa và Bi", "x": 4.7, "y": 2.1, "w": 2.3, "h": 1 },
+        { "name": "Buồng anh Dũng", "x": 2.3, "y": 3.1, "w": 2.4, "h": 2.1 },
+        { "name": "Nhà ngoài", "x": 4.7, "y": 3.1, "w": 2.3, "h": 2.1 },
+        { "name": "Buồng bà Tần", "x": 7, "y": 3.1, "w": 2.3, "h": 2.1 },
+        { "name": "Sân gạch", "x": 2.3, "y": 5.3, "w": 7, "h": 1.6, "fill": "#eee8dd" },
+        { "name": "Bếp", "x": 0.2, "y": 5, "w": 2, "h": 1.9 },
+        { "name": "Nhà bà Nhài", "x": 9.7, "y": 3.2, "w": 2, "h": 1.9 },
+        { "name": "Đường đê", "x": 4.3, "y": 8.5, "w": 4.2, "h": 0.8, "fill": "#ece8df" },
+        { "name": "Gò Son", "x": 9, "y": 8.5, "w": 2.5, "h": 0.8, "fill": "#e8e4dc" }
+      ],
+      "walls": [
+        { "from": [2.3, 3.1], "to": [9.3, 3.1] },
+        { "from": [2.3, 3.1], "to": [2.3, 6.9] },
+        { "from": [9.3, 3.1], "to": [9.3, 6.9] },
+        { "from": [2.3, 6.9], "to": [9.3, 6.9] },
+        { "from": [4.7, 3.1], "to": [4.7, 5.2], "type": "partition" },
+        { "from": [7, 3.1], "to": [7, 5.2], "type": "partition" },
+        { "from": [4.7, 2.1], "to": [7, 2.1], "type": "partition" },
+        { "from": [4.7, 2.1], "to": [4.7, 3.1], "type": "partition" },
+        { "from": [7, 2.1], "to": [7, 3.1], "type": "partition" }
+      ],
+      "doors": [
+        { "id": "Cửa chính", "from": [5.3, 5.2], "to": [6.2, 5.2], "kind": "main", "state": "open" },
+        { "id": "Cửa buồng cụ", "from": [7, 4], "to": [7, 4.8], "kind": "side", "state": "closed" },
+        { "id": "Cổng vườn", "from": [10.8, 7.4], "to": [11.5, 7.4], "kind": "side", "state": "open" }
+      ],
+      "windows": [
+        { "id": "Cửa sổ buồng cụ", "from": [7.5, 3.1], "to": [8.5, 3.1], "state": "trông ra vườn" }
+      ],
+      "furniture": [
+        { "name": "Giường", "x": 7.5, "y": 3.5, "w": 1.3, "h": 0.8 },
+        { "name": "Tủ", "x": 7.3, "y": 4.5, "w": 0.5, "h": 0.35 },
+        { "name": "Cơi trầu · đài", "x": 5.1, "y": 3.35, "w": 1.4, "h": 0.35 },
+        { "name": "Dây phơi", "x": 0.6, "y": 3.2, "w": 1.4, "h": 0.25 }
+      ],
+      "cameras": [
+        { "id": "CAM 01", "at": [1.1, 8], "angle": -8, "fov": 48, "range": 3 }
+      ],
+      "sensors": [],
+      "paths": [
+        { "label": "Lối ra cổng chính", "points": [[5.7, 5.7], [5.7, 7.8], [4.8, 8.4]] },
+        { "label": "Ra đường đê", "points": [[9.5, 1.8], [10.9, 2.8], [11.1, 7.3], [8.4, 8.7]] }
+      ],
+      "measures": [],
+      "annotations": [
+        { "at": [0.3, 7.55], "text": "Đầu ngõ" },
+        { "at": [3.25, 7.7], "text": "Cổng chính" }
+      ],
+      "notes": [
+        "Vẽ phác họa theo mô tả trong hồ sơ, không theo tỷ lệ.",
+        "Lối từ nhà ra cầu ao và lối vườn ra đường đê không đi qua tầm quay camera đầu ngõ."
+      ]
+    }
+  }
+}

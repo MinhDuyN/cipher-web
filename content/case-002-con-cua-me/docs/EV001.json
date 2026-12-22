@@ -1,0 +1,138 @@
+{
+  "id": "EV001",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CƠ QUAN CSĐT CÔNG AN TỈNH NINH BÌNH",
+            "PHÒNG KỸ THUẬT HÌNH SỰ",
+            "Số: 27/BB-KN"
+          ],
+          "date": "Vân Lãng, ngày 23/11/2026"
+        },
+        {
+          "t": "title",
+          "text": "BIÊN BẢN KHÁM NGHIỆM SƠ BỘ",
+          "sub": "Hiện trường và tử thi · Từ 06:00 đến 06:30 ngày 23/11/2026"
+        },
+        {
+          "t": "h",
+          "text": "1. Người chết"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Hạng mục",
+              "Ghi nhận"
+            ],
+            [
+              "Họ tên",
+              "Đỗ Thị Tần, sinh năm 1954 (72 tuổi)"
+            ],
+            [
+              "Nghề nghiệp, quan hệ",
+              "Làm ruộng, đã nghỉ; chủ nhà, mẹ của Trần Văn Dũng, Trần Thị Hoa, Trần Văn Khang"
+            ],
+            [
+              "Số điện thoại",
+              "0900 000 001"
+            ],
+            [
+              "Người phát hiện",
+              "Bà Phạm Thị Nhài, hàng xóm, lúc 05:15"
+            ],
+            [
+              "Vị trí",
+              "Dưới nước, sát chân cầu ao sau nhà"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "2. Trang phục và dấu vết trên thân thể"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Hạng mục",
+              "Ghi nhận"
+            ],
+            [
+              "Trang phục",
+              "Áo len tím cổ tim; quần vải nâu gụ cạp chun; chân không"
+            ],
+            [
+              "Vùng đầu",
+              "Một vết tụ máu, rách da vùng chẩm"
+            ],
+            [
+              "Cổ tay trái",
+              "Đám bầm tím mặt trong và mặt ngoài cổ tay"
+            ],
+            [
+              "Đường thở",
+              "Có bọt, lẫn nước và cánh bèo"
+            ],
+            [
+              "Thời gian tử vong",
+              "Chờ kết luận giám định"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "3. Hiện trường và đồ vật"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Hạng mục",
+              "Ghi nhận"
+            ],
+            [
+              "Cầu ao",
+              "Bậc gạch ướt sương; trên bậc còn đôi dép nhựa nâu"
+            ],
+            [
+              "Bờ ao",
+              "Kè đắp đất đỏ, mặt kè có rắc trấu; mặt ao phủ bèo tấm"
+            ],
+            [
+              "Đài trong buồng",
+              "Đang bật; cần gạt ở nấc FM; khe cắm có thẻ nhớ"
+            ],
+            [
+              "Thẻ nhớ trong đài",
+              "Kiểm tra nhanh: toàn bộ tệp âm thanh là các vở và trích đoạn chèo"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "4. Ghi nhận khác"
+        },
+        {
+          "t": "p",
+          "text": "Trong lúc khám nghiệm, anh Trần Văn Khang, sinh năm 1994 (32 tuổi), công nhân, con út của bà Tần, SĐT 0900 000 005, từ ngoài về đến nhà. Đôi giày thể thao trắng anh đang đi có bùn đất màu đỏ đã khô bám ở đế và mũi giày."
+        },
+        {
+          "t": "p",
+          "text": "Gia đình trình bày nghi bà cụ ra ao rửa chân rồi trượt ngã. Cơ quan điều tra chưa kết luận về nguyên nhân và hoàn cảnh tử vong."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Cán bộ khám nghiệm: Giám định viên Đinh Thị Mai",
+            "Chủ trì: Điều tra viên Lê Quốc Thắng"
+          ]
+        }
+      ]
+    ]
+  }
+}

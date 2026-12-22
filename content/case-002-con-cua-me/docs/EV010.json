@@ -1,0 +1,94 @@
+{
+  "id": "EV010",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "app": "Camera cửa hàng tạp hóa đầu ngõ · Đầu ghi DVR",
+    "blocks": [
+      {
+        "t": "frame",
+        "cam": "CAM 01 · Đầu ngõ",
+        "time": "22/11/2026 20:52",
+        "src": "images/case-002-con-cua-me_EV010_01.png",
+        "corner": "Xe máy từ trong ngõ phóng ra; người lái mặc áo gió xám, quần sẫm màu, giày trắng."
+      },
+      {
+        "t": "frame",
+        "cam": "CAM 01 · Đầu ngõ",
+        "time": "22/11/2026 21:34",
+        "src": "images/case-002-con-cua-me_EV010_02.png",
+        "corner": "Xe máy chở hai người đàn ông đi về phía đường đê; người ngồi sau mặc áo gió xám, quần màu rêu, dép quai hậu."
+      },
+      {
+        "t": "frame",
+        "cam": "CAM 01 · Đầu ngõ",
+        "time": "22/11/2026 22:27",
+        "src": "images/case-002-con-cua-me_EV010_03.png",
+        "corner": "Một người đàn ông mặc áo gió xám đi bộ vào ngõ; nửa thân dưới khuất sau chồng két nước ngọt."
+      },
+      {
+        "t": "frame",
+        "cam": "CAM 01 · Đầu ngõ",
+        "time": "22/11/2026 22:36",
+        "src": "images/case-002-con-cua-me_EV010_04.png",
+        "corner": "Người đàn ông mặt dài, tóc rẽ ngôi, đeo khuyên tai trái, áo gió xám, giày trắng dừng dưới đèn."
+      },
+      {
+        "t": "log",
+        "title": "Bảng mốc chuyển động",
+        "rows": [
+          [
+            "20:14:09",
+            "Phụ nữ đi bộ vào cửa hàng, cầm chai",
+            "Rời đi sau 3 phút"
+          ],
+          [
+            "20:41:30",
+            "Hai trẻ em đi một xe đạp qua ngõ",
+            "Hướng vào trong"
+          ],
+          [
+            "20:52:17",
+            "Xe máy, một người, áo gió xám, giày trắng",
+            "Ra khỏi ngõ, đi nhanh"
+          ],
+          [
+            "21:12:44",
+            "Xe máy chở hai sọt rau",
+            "Đi ngang đường đê"
+          ],
+          [
+            "21:34:05",
+            "Xe máy, hai người đàn ông",
+            "Ra đường đê"
+          ],
+          [
+            "21:58:21",
+            "Người mặc áo mưa mỏng dắt chó",
+            "Đi ngang, không vào ngõ"
+          ],
+          [
+            "22:06:50",
+            "Chủ quán kéo nửa cửa sắt",
+            "Đèn hiên vẫn bật"
+          ],
+          [
+            "22:27:13",
+            "Một người đi bộ, áo gió xám",
+            "Vào ngõ"
+          ],
+          [
+            "22:36:02",
+            "Một người đi bộ, áo gió xám, giày trắng",
+            "Đến đầu ngõ, đứng lại"
+          ],
+          [
+            "22:38:40",
+            "Người lúc 22:36 quay lưng",
+            "Đi ra, không vào sâu trong ngõ"
+          ]
+        ],
+        "note": "Camera không ghi âm, chỉ quay đoạn đầu ngõ. Đồng hồ đầu ghi khớp giờ điện thoại lúc trích xuất."
+      }
+    ]
+  }
+}

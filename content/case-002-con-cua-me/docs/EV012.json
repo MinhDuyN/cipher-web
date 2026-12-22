@@ -1,0 +1,42 @@
+{
+  "id": "EV012",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#1c2b45",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "1"
+          },
+          {
+            "t": "text",
+            "text": "Các con,"
+          },
+          {
+            "t": "text",
+            "text": "Mẹ già rồi, đêm nằm hay nghĩ. Mẹ viết ra đây, mai kia khỏi người nọ bảo mẹ nói thế này, người kia bảo mẹ nói thế khác."
+          },
+          {
+            "t": "text",
+            "text": "Cái nhà ba gian với đất thổ cư, mẹ để cho thằng Khang. Nó chưa có chỗ chui ra chui vào. Nhà để thờ bố chúng mày, không được bán."
+          },
+          {
+            "t": "text",
+            "text": "Thằng Dũng là anh, có tay nghề, đừng tị với em. Cái Hoa đi xa, giỗ bố nhớ về."
+          },
+          {
+            "t": "i",
+            "text": "Giấy tờ mẹ cất trong tráp. Số tráp là ngày mẹ có thêm đứa con gái."
+          },
+          {
+            "t": "text",
+            "text": "Còn mảnh vườn sau với cuốn sổ tiết kiệm, mẹ"
+          }
+        ]
+      }
+    ]
+  }
+}

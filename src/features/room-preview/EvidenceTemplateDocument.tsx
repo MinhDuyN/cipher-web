@@ -347,6 +347,132 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
+function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
+  const plan = data?.plan ?? data;
+  const [layers, setLayers] = useState({ cameras: true, furniture: true, paths: true, details: true });
+  const size = Array.isArray(plan?.size) && plan.size.length === 2 ? plan.size : [12, 9];
+  const width = Number(size[0]) || 12;
+  const height = Number(size[1]) || 9;
+  const point = (value: any) => Array.isArray(value) ? value : [0, 0];
+  const line = (from: any, to: any, className: string) => {
+    const [x1, y1] = point(from);
+    const [x2, y2] = point(to);
+    return <line x1={x1} y1={y1} x2={x2} y2={y2} className={className} />;
+  };
+  const cameraSector = (camera: any) => {
+    const [x, y] = point(camera.at);
+    const angle = Number(camera.angle ?? 0);
+    const fov = Math.min(150, Math.max(10, Number(camera.fov ?? 50)));
+    const range = Math.min(Math.max(width, height) * 1.4, Number(camera.range ?? 3));
+    const start = ((angle - fov / 2) * Math.PI) / 180;
+    const end = ((angle + fov / 2) * Math.PI) / 180;
+    const samples = Array.from({ length: 13 }, (_, index) => {
+      const current = start + ((end - start) * index) / 12;
+      return `${x + Math.cos(current) * range},${y + Math.sin(current) * range}`;
+    });
+    return `${x},${y} ${samples.join(' ')}`;
+  };
+  const toggle = (key: keyof typeof layers) =>
+    setLayers((current) => ({ ...current, [key]: !current[key] }));
+
+  return (
+    <section
+      className="rounded-[2px] border border-[#c9c7bd] bg-[#f7f6f1] p-3 text-[#1c2430] shadow-[0_16px_42px_rgba(0,0,0,0.48)] sm:p-4"
+      style={{ fontFamily: 'var(--font-sans)' }}
+      aria-label="Sơ đồ mặt bằng"
+    >
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-2 border-[#1c2430] px-3 py-2 text-xs">
+        <strong className="font-bold uppercase">{ht(plan?.title ?? 'Sơ đồ mặt bằng')}</strong>
+        <span>{ht([plan?.code, plan?.by, plan?.date].filter(Boolean).join(' · '))}</span>
+      </header>
+      <div className="my-2 flex flex-wrap gap-1.5 text-[11px]">
+        {([
+          ['cameras', 'Vùng camera'],
+          ['furniture', 'Nội thất'],
+          ['paths', 'Lối đi'],
+          ['details', 'Cửa, cửa sổ & chú thích'],
+        ] as const).map(([key, label]) => (
+          <label key={key} className="flex cursor-pointer items-center gap-1 border border-[#9aa3ad] bg-white px-2 py-1">
+            <input type="checkbox" checked={layers[key]} onChange={() => toggle(key)} />
+            {label}
+          </label>
+        ))}
+      </div>
+      <div className="overflow-auto border border-[#c9c7bd] bg-white">
+        <svg
+          viewBox={`-0.5 -0.5 ${width + 1} ${height + 1}`}
+          className="block h-auto min-w-[560px] w-full"
+          role="img"
+          aria-label={plan?.title ?? 'Sơ đồ mặt bằng'}
+        >
+          <defs>
+            <marker id="floorplan-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0 0L10 5L0 10z" fill="#1d5fa8" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width={width} height={height} fill="#fff" />
+          {(plan?.rooms ?? []).map((room: any, index: number) => (
+            <g key={`room-${index}`}>
+              <rect x={room.x} y={room.y} width={room.w} height={room.h} fill={room.fill ?? '#f2f0e8'} stroke="#b8b4a9" strokeWidth="0.035" />
+              <text x={room.x + room.w / 2} y={room.y + room.h / 2} textAnchor="middle" dominantBaseline="middle" className="fill-[#1c2430] text-[0.2px] font-semibold">{room.name}</text>
+            </g>
+          ))}
+          {(layers.cameras ? plan?.cameras ?? [] : []).map((camera: any, index: number) => (
+            <polygon key={`camera-field-${index}`} points={cameraSector(camera)} fill="#e8a317" fillOpacity=".16" stroke="#b87d00" strokeWidth=".025" />
+          ))}
+          {(layers.furniture ? plan?.furniture ?? [] : []).map((item: any, index: number) => (
+            <g key={`furniture-${index}`}>
+              <rect x={item.x} y={item.y} width={item.w} height={item.h} fill="#dedbd2" stroke="#6b675c" strokeWidth=".025" />
+              <text x={item.x + item.w / 2} y={item.y + item.h / 2} textAnchor="middle" dominantBaseline="middle" className="fill-[#1c2430] text-[0.16px]">{item.name}</text>
+            </g>
+          ))}
+          {(plan?.walls ?? []).map((wall: any, index: number) => (
+            <g key={`wall-${index}`}>{line(wall.from, wall.to, wall.type === 'partition' ? 'stroke-[#4d463c] stroke-[0.07]' : 'stroke-[#1c2430] stroke-[0.13]')}</g>
+          ))}
+          {(layers.details ? plan?.windows ?? [] : []).map((window: any, index: number) => (
+            <g key={`window-${index}`}>{line(window.from, window.to, 'stroke-[#2b86c5] stroke-[0.11]')}<text x={point(window.from)[0]} y={point(window.from)[1] - .12} className="fill-[#1c2430] text-[0.16px]">{window.id}</text></g>
+          ))}
+          {(layers.details ? plan?.doors ?? [] : []).map((door: any, index: number) => (
+            <g key={`door-${index}`}>{line(door.from, door.to, door.kind === 'main' ? 'stroke-[#8a2f1d] stroke-[0.1]' : 'stroke-[#5b4a3a] stroke-[0.08]')}<text x={(point(door.from)[0] + point(door.to)[0]) / 2} y={(point(door.from)[1] + point(door.to)[1]) / 2 - .12} className="fill-[#1c2430] text-[0.16px]">{door.id}</text></g>
+          ))}
+          {(layers.cameras ? plan?.cameras ?? [] : []).map((camera: any, index: number) => {
+            const [x, y] = point(camera.at);
+            return <g key={`camera-${index}`}><circle cx={x} cy={y} r=".1" fill="#b87d00" /><text x={x} y={y - .18} textAnchor="middle" className="fill-[#1c2430] text-[0.16px] font-semibold">{camera.id}</text></g>;
+          })}
+          {(layers.details ? plan?.sensors ?? [] : []).map((sensor: any, index: number) => {
+            const [x, y] = point(sensor.at);
+            return <g key={`sensor-${index}`}><rect x={x - .07} y={y - .07} width=".14" height=".14" fill="#7a3fa0" /><text x={x + .18} y={y + .05} className="fill-[#1c2430] text-[0.16px]">{sensor.id}</text></g>;
+          })}
+          {(layers.paths ? plan?.paths ?? [] : []).map((path: any, index: number) => (
+            <g key={`path-${index}`}>
+              <polyline points={(path.points ?? []).map((item: any) => point(item).join(',')).join(' ')} fill="none" stroke="#1d5fa8" strokeWidth=".045" strokeDasharray=".16 .1" markerEnd="url(#floorplan-arrow)" />
+              {path.points?.length > 0 && <text x={point(path.points[0])[0]} y={point(path.points[0])[1] - .18} className="fill-[#174f8e] text-[0.16px] font-semibold">{path.label}</text>}
+            </g>
+          ))}
+          {(plan?.measures ?? []).map((measure: any, index: number) => (
+            <g key={`measure-${index}`}>
+              {line(measure.from, measure.to, 'stroke-[#1c2430] stroke-[0.025]')}
+              <text x={(point(measure.from)[0] + point(measure.to)[0]) / 2} y={(point(measure.from)[1] + point(measure.to)[1]) / 2 - .08} textAnchor="middle" className="fill-[#1c2430] text-[0.15px]">{measure.label ?? ''}</text>
+            </g>
+          ))}
+          {(layers.details ? plan?.annotations ?? [] : []).map((annotation: any, index: number) => {
+            const [x, y] = point(annotation.at);
+            return <text key={`annotation-${index}`} x={x} y={y} className="fill-[#1c2430] text-[0.2px] font-semibold">{annotation.text}</text>;
+          })}
+        </svg>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#485363]">
+        <span>▬ Tường</span><span>▬ Cửa chính</span><span className="text-[#2b86c5]">▬ Cửa sổ</span><span className="text-[#b87d00]">● Camera</span><span className="text-[#7a3fa0]">■ Cảm biến</span>
+      </div>
+      {(plan?.notes?.length ?? 0) > 0 && <p className="mt-2 border-t border-[#d2cfc5] pt-2 text-[11px] leading-relaxed text-[#526071]">{plan.notes.map((note: string) => String(note)).join(' ')}</p>}
+      <footer className="mt-3 flex items-center justify-between border-t border-[#cec7b8] pt-2 text-[10px] text-[#5c5850]">
+        <span className="italic">Hồ sơ lưu trữ · {docCode ?? plan?.code ?? 'EV003'}</span>
+        <span>Sơ đồ phác họa · Không theo tỷ lệ</span>
+      </footer>
+    </section>
+  );
+}
+
 function Photo({ data, assetUrl }: { data: any; assetUrl?: string | null }) {
   const photo = data?.p ?? data;
   const tags = Array.isArray(photo?.tags) ? photo.tags : [];
@@ -1634,6 +1760,9 @@ export function EvidenceTemplateDocument({
     }
     if (item.template === 'mau-email') {
       return <EmailDocument data={data} activePage={activePage} />;
+    }
+    if (item.template === 'mau-so-do-mat-bang') {
+      return <FloorPlan data={data.data?.plan ?? data.plan} docCode={data.id ?? item.code} />;
     }
 
     const rawPages: unknown[] = data.data?.pages ?? data.pages ?? [];

@@ -1,0 +1,101 @@
+{
+  "id": "EV015",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Zalo · Bố Bi",
+      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004)",
+      "me": "Trần Thị Hoa",
+      "clock": "10:05",
+      "battery": "54%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Chủ Nhật, 22/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Hai mẹ con ăn cơm chưa",
+          "time": "19:40"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Ăn rồi. Vừa xong thì cậu út với bà cãi nhau ầm nhà",
+          "time": "20:48"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Lại đất à",
+          "time": "20:50"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chứ gì nữa. Em chỉ sợ mai bà chia hết cho mấy ông anh, cái sổ tiết kiệm cũng chả đến lượt",
+          "time": "21:22"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Kệ bà. Mà này, 18/12 này anh chị tròn 15 năm, mẹ bảo làm mâm cơm, mình có về được không",
+          "time": "21:24"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Để tính. Đang rối đây",
+          "time": "21:25",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Bà ra sau rồi. Em vào buồng mẹ tìm xem sổ để đâu",
+          "time": "21:41"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Đừng em. Bà biết thì chết",
+          "time": "21:42"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tủ toàn quần áo với bánh kẹo. Dưới gầm giường có cái tráp gỗ, khóa số, chịu",
+          "time": "21:44",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Ngoài ao vừa ùm một cái, giật cả mình. Chắc cá quẫy",
+          "time": "21:46",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ra đi cho anh nhờ",
+          "time": "21:47"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Đài tắt, mẹ chưa vào. Thôi em ra đây, không thấy gì cả",
+          "time": "21:55",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ngủ đi. Đừng nghĩ nữa",
+          "time": "21:57"
+        }
+      ]
+    }
+  }
+}

@@ -18,8 +18,9 @@ Danh sách dưới đây khớp các nhánh `item.template` riêng trong [Eviden
 | `mau-sao-ke-ngan-hang` | `st.{bank,title,open,rows}`; mỗi row là `[thời_gian,nội_dung,số_tiền]` (số âm là ghi nợ). `bankSub`, `sub`, `no`, `info`, `stamp`, `note` tùy chọn. |
 | `mau-thu-tay-so-ghi-chep` | `pages[]`, mỗi trang có `blocks[]`; block cần `text`, có thể thêm `t`, `x`, `y`. `t` hỗ trợ `dt`, `sg`, `s`, `i`, `blot`; `paper` (`ruled`, `plain`, `sticky`) và `ink` tùy chọn. |
 | `mau-email` | `m.{mails[]}`; mỗi thư cần `subject`, `body[]`. `app`, `from`, `to`, `cc`, `bcc`, `date`, `flag`, `quote`, `att` tùy chọn. |
+| `mau-so-do-mat-bang` | `plan.{title,size,rooms,walls,doors,windows,furniture,cameras,sensors,paths,measures,annotations,notes}` trong `data.plan`; sơ đồ phác họa theo tọa độ tương đối, không yêu cầu kích thước chính xác. |
 
-`mau-giay-to-co-quan`, `mau-don-thuoc-benh-an` và các template còn lại trong `content/mau/` chưa có nhánh riêng sẽ dùng generic renderer (`data.pages`). `pnpm validate:cases` cảnh báo các template này để nhắc tác giả, không phải lỗi làm lệnh thất bại.
+`mau-giay-to-co-quan`, `mau-don-thuoc-benh-an` và các template còn lại trong `content/mau/` chưa có nhánh riêng sẽ dùng generic renderer (`data.pages`). `mau-so-do-mat-bang` có renderer riêng và nhận `data.plan`. `pnpm validate:cases` cảnh báo các template chưa có renderer riêng để nhắc tác giả, không phải lỗi làm lệnh thất bại.
 
 ## Bộ mẫu tham khảo (`content/case-mau/`) vs Case runtime
 

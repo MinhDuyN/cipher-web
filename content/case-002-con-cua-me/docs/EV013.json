@@ -1,0 +1,119 @@
+{
+  "id": "EV013",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Zalo · Ngân",
+      "sub": "Trích xuất từ điện thoại Trần Văn Khang (0900 000 005)",
+      "me": "Trần Văn Khang",
+      "clock": "10:20",
+      "battery": "31%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Chủ Nhật, 22/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Anh về đến nhà chưa? Nói với mẹ chuyện kia chưa",
+          "time": "18:12"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Rồi. Chưa nói. Ăn cơm xong đã",
+          "time": "18:30"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Anh định giấu vụ công ty cắt hợp đồng đến bao giờ",
+          "time": "18:31"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Đừng nhắc. Cả nhà tưởng anh xin nghỉ phép",
+          "time": "18:33",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Hỏng rồi em",
+          "time": "21:09"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh bảo bán đất chia cho anh một ít làm vốn. Mẹ bảo không",
+          "time": "21:10"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh điên lên. Anh bảo mẹ giữ đất để mang theo xuống lỗ à",
+          "time": "21:11"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Trời ơi Khang",
+          "time": "21:13"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Anh nói thế mà nói được à. Quay lại xin lỗi mẹ đi",
+          "time": "21:14"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Mặt mũi nào",
+          "time": "21:20",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Thế giờ anh ở đâu",
+          "time": "21:38"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "đang ngồi với bố",
+          "time": "21:41",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ừ. Ngồi cho nguội đi. Lạnh thì mặc áo vào",
+          "time": "21:44"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "đèn phòng mẹ còn sáng, đài đang hát",
+          "time": "22:38"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Thì vào đi anh",
+          "time": "22:39"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Thôi. Mẹ đang nghe đài, vào lại cãi. Mai tính",
+          "time": "22:41",
+          "st": "Đã xem"
+        }
+      ]
+    }
+  }
+}

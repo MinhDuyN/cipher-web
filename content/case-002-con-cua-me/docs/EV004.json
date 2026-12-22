@@ -1,0 +1,60 @@
+{
+  "id": "EV004",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH NINH BÌNH",
+      "CÔNG AN XÃ VÂN LÃNG"
+    ],
+    "no": "BB-LK-02/VL",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Trần trình của con dâu nạn nhân · Lần 1",
+    "start": "07:40 ngày 23/11/2026",
+    "place": "Gian nhà ngoài · Nhà bà Đỗ Thị Tần",
+    "officer": "Điều tra viên Lê Quốc Thắng",
+    "person": {
+      "code": "NV02",
+      "name": "Nguyễn Thị Liên",
+      "born": "1986 (40 tuổi)",
+      "job": "Làm ruộng, nhận nấu cỗ thuê",
+      "address": "Thôn Đông Trại, xã Vân Lãng, tỉnh Ninh Bình",
+      "role": "Con dâu trưởng của nạn nhân, sống cùng nhà · SĐT: 0900 000 002"
+    },
+    "opening": "Tôi xin khai đúng những gì tôi biết. Đêm qua tôi không chợp mắt được mấy, có gì lộn xộn mong cán bộ hỏi lại.",
+    "pages": [
+      [
+        {
+          "q": "Tối qua gia đình ăn uống, sinh hoạt thế nào?",
+          "a": "Bảy giờ cả nhà ăn cơm ở nhà ngoài. Cơm tôi nấu. Xong bữa thì mẹ với chú Khang nói chuyện đất cát, to tiếng lắm. Chú ấy nói một câu tôi đứng ngoài sân nghe còn lạnh cả người, xin phép tôi không nhắc lại, người nhà với nhau."
+        },
+        {
+          "q": "Sau đó chị làm gì?",
+          "a": "Chú Khang phóng xe đi rồi tôi dọn mâm. Chín giờ mười lăm tôi mang thuốc vào buồng cho mẹ, đấy là việc tối nào tôi cũng làm, chẳng ai phải nhắc. Xong tôi xuống bếp."
+        },
+        {
+          "q": "Chị ở bếp đến mấy giờ?",
+          "a": "Tôi ninh nồi xương cho đám cỗ người ta đặt, từ chín rưỡi kém đến tận mười rưỡi mới bắc xuống. Lửa củi, bỏ đi là trào với khê ngay."
+        }
+      ],
+      [
+        {
+          "q": "Chị có biết bà cụ ra ao lúc nào không?",
+          "a": "Không. Sau bữa cơm tôi không ra phía cầu ao. Mẹ có thói quen rửa chân trước khi đi nằm, tôi dặn mãi là tối thì múc nước vào mà rửa, cụ có nghe đâu."
+        },
+        {
+          "q": "Lần cuối chị biết bà còn thức là khi nào?",
+          "a": "Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức. Thế là tôi yên bụng, cứ ngồi canh nồi."
+        },
+        {
+          "q": "Tối qua chị có giặt giũ gì không?",
+          "a": "Quần áo tôi giặt phơi xong từ trước bữa cơm. Tối còn bụng dạ nào mà giặt."
+        },
+        {
+          "q": "Những người khác trong nhà ở đâu?",
+          "a": "Cô Hoa bảo mệt, vào buồng sau nằm với con bé. Nhà tôi thì ở trên nhà ngoài. Chú út đi từ lúc cãi nhau, sáng nay mới thấy mặt."
+        }
+      ]
+    ],
+    "closing": "Tôi đã nghe đọc lại, đúng như tôi nói. Tôi chỉ xin cán bộ làm nhanh cho mẹ tôi được mồ yên mả đẹp."
+  }
+}

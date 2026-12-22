@@ -8,7 +8,13 @@ import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
   BoardEvidenceCard,
+  getNaturalPinRotation,
 } from '@/features/room-preview/BoardEvidenceCard';
+import {
+  LockedChestBoardCard,
+  type BoardPosition,
+  type LockedBoardFolder,
+} from '@/features/room-preview/LockedChestBoardCard';
 import type {
   SessionBoardConnection,
   SessionEvidenceState,
@@ -17,7 +23,9 @@ import type {
 import type { RoomSettings } from '@/types/roomPreview';
 
 interface EvidenceBoardProps {
+  sessionId: string;
   pinnedItems: readonly UnlockedPlayerEvidenceDTO[];
+  lockedFolders: readonly LockedBoardFolder[];
   evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
   connections: readonly SessionBoardConnection[];
   selectedEvidenceId: string | null;
@@ -26,6 +34,7 @@ interface EvidenceBoardProps {
   onSelectEvidence: (id: string | null) => void;
   onMoveEvidence: (id: string, x: number, y: number) => void;
   onOpenViewer: (id: string) => void;
+  onOpenLockedFolder: (id: string) => void;
   onAddConnection: (fromId: string, toId: string) => 'created' | 'duplicate' | 'self';
   onEditConnection: (connectionId: string) => void;
 }
@@ -35,7 +44,9 @@ const MAX_ZOOM = 1.75;
 const DRAG_THRESHOLD_PX = 4;
 
 export function EvidenceBoard({
+  sessionId,
   pinnedItems,
+  lockedFolders,
   evidenceStates,
   connections,
   selectedEvidenceId,
@@ -44,6 +55,7 @@ export function EvidenceBoard({
   onSelectEvidence,
   onMoveEvidence,
   onOpenViewer,
+  onOpenLockedFolder,
   onAddConnection,
   onEditConnection,
 }: EvidenceBoardProps) {
@@ -54,6 +66,36 @@ export function EvidenceBoard({
   const [linkSourceId, setLinkSourceId] = useState<string | null>(null);
   const [feedbackNotice, setFeedbackNotice] = useState<string | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
+  const [lockedFolderPositions, setLockedFolderPositions] = useState<Record<string, BoardPosition>>(() => {
+    if (typeof window === 'undefined') return {};
+    try {
+      const raw = window.localStorage.getItem(`room-preview:locked-folder-positions:${sessionId}`);
+      if (!raw) return {};
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+      return parsed as Record<string, BoardPosition>;
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        `room-preview:locked-folder-positions:${sessionId}`,
+        JSON.stringify(lockedFolderPositions),
+      );
+    } catch {
+      // The board still works for this visit when browser storage is unavailable.
+    }
+  }, [lockedFolderPositions, sessionId]);
+
+  const getLockedFolderPosition = (folderId: string, index: number): BoardPosition =>
+    lockedFolderPositions[folderId] ?? { x: 800 + index * 310, y: 620 };
+
+  const handleMoveLockedFolder = useCallback((folderId: string, position: BoardPosition) => {
+    setLockedFolderPositions((current) => ({ ...current, [folderId]: position }));
+  }, []);
 
   const zoomRef = useRef(zoom);
   const panRef = useRef(pan);
@@ -231,7 +273,7 @@ export function EvidenceBoard({
 
       const cardEl = e.currentTarget;
       const rotation = showPinRotationRef.current
-        ? cardState.boardPosition.rotation
+        ? getNaturalPinRotation(cardState.boardPosition.rotation, cardId)
         : 0;
       onSelectEvidenceRef.current(cardId);
       dragStateRef.current = {
@@ -482,6 +524,17 @@ export function EvidenceBoard({
             />
           );
         })}
+
+        {lockedFolders.map((folder, index) => (
+          <LockedChestBoardCard
+            key={folder.id}
+            folder={folder}
+            position={getLockedFolderPosition(folder.id, index)}
+            zoom={zoom}
+            onMove={handleMoveLockedFolder}
+            onOpen={onOpenLockedFolder}
+          />
+        ))}
       </div>
 
       {/* Empty state */}

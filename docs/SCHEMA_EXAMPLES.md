@@ -292,7 +292,7 @@ Ví dụ dưới đây giữ nguyên 100% tên field và schema thật từ `con
 
 ### Generic (10) — dựng qua `data.pages`
 
-Các mẫu dưới đây dùng generic renderer (`data.pages`), gồm mảng các trang, mỗi trang là mảng các block `letterhead`, `title`, `h`, `p`, `table`, `sign`. Không cần media đính kèm.
+Các mẫu tài liệu generic dưới đây dùng `data.pages`, gồm mảng các trang, mỗi trang là mảng các block `letterhead`, `title`, `h`, `p`, `table`, `sign`. Riêng `mau-so-do-mat-bang` dùng `data.plan` để dựng sơ đồ; không cần media đính kèm.
 
 **`mau-don-thuoc-benh-an`** · `type: "document"` · wrapper `data.pages` (`content/case-mau/docs/EV012.json`).
 
@@ -324,10 +324,10 @@ Các mẫu dưới đây dùng generic renderer (`data.pages`), gồm mảng cá
 {"id":"EV016","mau":"mau-lich-ghi-chu","data":{"pages":[[{"t":"title","text":"LỊCH HẸN & GHI CHÚ"},{"t":"table","rows":[["Ngày / giờ","Sự kiện","Địa điểm","Ghi chú"],["22/11 22:00","Kiểm tra kho dự phòng","Cửa D02","Đã dời từ 19:30"]]}]]}}
 ```
 
-**`mau-so-do-mat-bang`** · `type: "document"` · wrapper `data.pages`.
+**`mau-so-do-mat-bang`** · `type: "document"` · sơ đồ tương tác trong `data.plan`.
 
 ```json
-{"id":"EV017","mau":"mau-so-do-mat-bang","data":{"pages":[[{"t":"title","text":"SƠ ĐỒ MẶT BẰNG PHÒNG MÁY P02"},{"t":"p","text":"Bố trí từ Đông sang Tây: Cửa dịch vụ D02 → Hành lang có Camera C02 → Phòng máy P02 (vùng khuất góc camera)."},{"t":"table","rows":[["Khu vực","Đặc điểm giám sát"],["Hành lang D02","Trong tầm quét trực tiếp của Camera C02"],["Phòng máy P02","Cửa khóa thẻ từ KX-4, bên trong không lắp camera"]]}]]}}
+{"id":"EV017","mau":"mau-so-do-mat-bang","data":{"plan":{"title":"SƠ ĐỒ MẶT BẰNG PHÒNG MÁY P02","code":"SD-01","by":"Tổ điều tra (hư cấu)","date":"23/11/2026","size":[10,7],"rooms":[{"name":"Hành lang D02","x":0,"y":0,"w":4,"h":2},{"name":"Phòng máy P02","x":4,"y":0,"w":4,"h":5}],"walls":[{"from":[0,0],"to":[8,0]},{"from":[8,0],"to":[8,5]}],"doors":[{"id":"D02","from":[4,2],"to":[4,3],"kind":"side","state":"closed"}],"windows":[],"furniture":[],"cameras":[{"id":"C02","at":[1,1],"angle":0,"fov":55,"range":4}],"sensors":[],"paths":[{"label":"Hành lang tới P02","points":[[1,1],[3,1],[4,2.5]]}],"measures":[],"annotations":[],"notes":["Hành lang D02 nằm trong tầm quét trực tiếp của Camera C02.","Phòng máy P02 không có camera."]}}}
 ```
 
 **`mau-thuoc-tinh-tep`** · `type: "document"` · wrapper `data.pages`.

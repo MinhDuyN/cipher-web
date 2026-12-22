@@ -47,6 +47,13 @@ const CATEGORY_ICON: Record<EvidenceCategory, typeof FileText> = {
   other: Tag,
 };
 
+export function getNaturalPinRotation(rotation: number, evidenceId: string): number {
+  if (Math.abs(rotation) >= 2) return rotation;
+  if (rotation !== 0) return Math.sign(rotation) * 2;
+  const checksum = [...evidenceId].reduce((sum, character) => sum + character.charCodeAt(0), 0);
+  return checksum % 2 === 0 ? -2 : 2;
+}
+
 export const BOARD_CARD_WIDTH = 272;
 export const BOARD_CARD_HEIGHT = 328;
 export const BOARD_CHARACTER_CARD_HEIGHT = 282;
@@ -123,7 +130,7 @@ function BoardEvidenceCardInner({
       style={{
         width: `${BOARD_CARD_WIDTH}px`,
         height: `${isCharacter ? BOARD_CHARACTER_CARD_HEIGHT : BOARD_CARD_HEIGHT}px`,
-        transform: `translate3d(${sessionState.boardPosition.x}px, ${sessionState.boardPosition.y}px, 0) rotate(${showPinRotation ? sessionState.boardPosition.rotation : 0}deg)`,
+        transform: `translate3d(${sessionState.boardPosition.x}px, ${sessionState.boardPosition.y}px, 0) rotate(${showPinRotation ? getNaturalPinRotation(sessionState.boardPosition.rotation, item.id) : 0}deg)`,
         willChange: 'transform',
       }}
       className={[
