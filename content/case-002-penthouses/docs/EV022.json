@@ -1,0 +1,46 @@
+{
+  "id": "EV022",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CƠ QUAN CSĐT KHU VỰC BÌNH THẠNH (HƯ CẤU)",
+            "BỘ PHẬN KỸ THUẬT HÌNH SỰ",
+            "Số: 28/GĐ-2026"
+          ],
+          "date": "TP.HCM, ngày 10/07/2026"
+        },
+        {
+          "t": "title",
+          "text": "BIÊN BẢN GIÁM ĐỊNH PHONG BÌ THUỐC",
+          "sub": "Kết quả bổ sung về dấu vết tiếp xúc và thao tác mở dán"
+        },
+        {
+          "t": "p",
+          "text": "Phong bì thuốc thu tại phòng làm việc có hai lớp keo. Lớp keo mới nằm chồng lên đường dán cũ, được miết bằng vật có bản rộng nhỏ. Mẫu vân tay một phần trên lớp keo mới phù hợp với mẫu đối chiếu của Phạm Bảo Trân."
+        },
+        {
+          "t": "table",
+          "rows": [
+            ["Hạng mục giám định", "Kết quả"],
+            ["Vân tay trên lớp keo mới", "Phù hợp với mẫu đối chiếu của Phạm Bảo Trân ở các điểm đặc trưng đủ kết luận"],
+            ["Sợi vải trong mép phong bì", "Sợi tổng hợp màu xanh nhạt, phù hợp với cardigan thu từ Phạm Bảo Trân"],
+            ["Đường cắt trên vỉ thuốc", "Có cùng độ lệch và khoảng cách với lưỡi kéo bếp thu tại khu vực làm việc của Phạm Bảo Trân"],
+            ["Lớp keo cũ", "Không phát hiện dấu mới đủ kết luận của người khác"],
+            ["Kết luận", "Phong bì đã được mở, thay vật bên trong và dán lại sau đó; dấu vết trực tiếp phù hợp với Phạm Bảo Trân"]
+          ]
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Cán bộ giám định: Trần Văn Bình",
+            "Người lập biên bản: Trần Văn Bình"
+          ]
+        }
+      ]
+    ]
+  }
+}

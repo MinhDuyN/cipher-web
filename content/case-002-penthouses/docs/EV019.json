@@ -1,0 +1,26 @@
+{
+  "id": "EV019",
+  "mau": "mau-lich-ghi-chep",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "LỊCH RIÊNG VÀ GHI CHÚ BÀN LÀM VIỆC",
+          "sub": "Trích xuất từ máy tính bảng của Đỗ Khải Minh"
+        },
+        {
+          "t": "table",
+          "rows": [
+            ["Ngày / giờ", "Sự kiện", "Địa điểm", "Ghi chú"],
+            ["26/09", "Ngày nhận chìa khóa căn hộ", "Tòa Lam Phong", "Mã cũ: ngày và tháng, không ghi năm"],
+            ["08/07 19:00", "Gặp Nguyễn Quỳnh Như", "Phòng khách", "Đối soát quỹ dự án vào sáng 09/07"],
+            ["08/07 21:30", "Kiểm tra lại bản di chúc", "Phòng làm việc", "Không để bản scan trong thư mục chung"],
+            ["08/07 22:18", "Email từ tài khoản cá nhân", "Tự động gửi", "Đã hẹn giờ từ trước"],
+            ["09/07 08:30", "Đối soát khoản tạm ứng", "Văn phòng Vạn Kỳ", "Có mặt Nguyễn Quỳnh Như"]
+          ]
+        }
+      ]
+    ]
+  }
+}

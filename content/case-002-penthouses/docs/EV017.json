@@ -1,0 +1,21 @@
+{
+  "id": "EV017",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Điện thoại cá nhân · Nguyễn Quỳnh Như",
+    "sec": "SIM di động · 0900 000 003",
+    "call": [
+      ["20:17", "out", "Phan Quốc Khải · 0900 000 004", "02:14"],
+      ["20:44", "out", "Phạm Bảo Trân · 0900 000 006", "00:27"],
+      ["21:03", "missed", "Võ Thanh Duy · 0900 000 009", ""],
+      ["21:18", "in", "Phạm Bảo Trân · 0900 000 006", "00:19"],
+      ["21:53", "out", "Phạm Bảo Trân · 0900 000 006", "00:11"],
+      ["22:06", "out", "Phan Quốc Khải · 0900 000 004", "01:08"]
+    ],
+    "sms": [
+      ["18:52", "08/07/2026 · HỆ THỐNG TÒA LAM PHONG", "Xác nhận lịch tiếp khách tại tầng 24 lúc 19:00."],
+      ["21:58", "08/07/2026 · DỊCH VỤ GIAO HÀNG", "Đơn hàng gia dụng đã được giao tại sảnh phụ."],
+      ["22:18", "08/07/2026 · HỆ THỐNG THƯ NỘI BỘ", "Email đã được gửi theo lịch đặt trước từ tài khoản Đỗ Khải Minh."]
+    ]
+  }
+}

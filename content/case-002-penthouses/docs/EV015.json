@@ -1,0 +1,46 @@
+{
+  "id": "EV015",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CƠ QUAN CSĐT KHU VỰC BÌNH THẠNH (HƯ CẤU)",
+            "BỘ PHẬN KỸ THUẬT HÌNH SỰ",
+            "Số: 21/GĐ-2026"
+          ],
+          "date": "TP.HCM, ngày 09/07/2026"
+        },
+        {
+          "t": "title",
+          "text": "BÁO CÁO GIÁM ĐỊNH SƠ BỘ",
+          "sub": "Mẫu xét nghiệm và khoảng thời gian tử vong"
+        },
+        {
+          "t": "p",
+          "text": "Mẫu dịch dạ dày và mẫu máu của Đỗ Khải Minh có hoạt chất an thần thuộc nhóm thuốc được kê trong lịch điều trị. Nồng độ ghi nhận cao hơn liều định kỳ. Khoảng thời gian tử vong được ước tính từ 21:25 đến 21:45 ngày 08/07/2026."
+        },
+        {
+          "t": "table",
+          "rows": [
+            ["Hạng mục", "Kết quả sơ bộ"],
+            ["Nguyên nhân trực tiếp", "Suy hô hấp cấp sau khi dùng liều thuốc an thần cao"],
+            ["Khoảng thời gian tử vong", "21:25–21:45 ngày 08/07/2026"],
+            ["Thuốc định kỳ", "Có cùng nhóm hoạt chất nhưng nồng độ thấp hơn"],
+            ["Dấu hiệu chấn thương", "Không ghi nhận chấn thương đáng kể trên cơ thể"],
+            ["Mẫu phong bì", "Cần giám định riêng về dấu vết mở, dán lại và người tiếp xúc"]
+          ]
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Cán bộ giám định: Trần Văn Bình",
+            "Đại diện tổ kỹ thuật: Trần Văn Bình"
+          ]
+        }
+      ]
+    ]
+  }
+}

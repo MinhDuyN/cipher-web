@@ -1,0 +1,37 @@
+{
+  "id": "EV013",
+  "mau": "mau-so-do-mat-bang",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "SƠ ĐỒ MẶT BẰNG PENTHOUSE P24-02",
+          "sub": "Bản trích lục phục vụ đối chiếu tuyến di chuyển"
+        },
+        {
+          "t": "p",
+          "text": "Từ cửa thang máy riêng đi vào là phòng khách và bàn ăn. Phòng làm việc nằm về phía tây, có cửa mở ra hành lang nội bộ. Bếp và phòng giặt nằm phía đông, nối với hành lang phụ. Console nhà thông minh đặt ở vách giữa hai khu vực."
+        },
+        {
+          "t": "table",
+          "rows": [
+            ["Khu vực", "Đặc điểm không gian", "Thiết bị liên quan"],
+            ["Phòng làm việc", "Cửa mở ra hành lang nội bộ; không có camera bên trong", "Khóa điện tử và bàn làm việc"],
+            ["Bàn phòng khách", "Cách phòng làm việc khoảng 7m; nhìn được cửa hành lang", "Laptop cá nhân"],
+            ["Bếp", "Có khay thuốc và tủ vật tư gia đình", "Bàn phát thuốc"],
+            ["Phòng giặt", "Nằm sau bếp, có cửa phụ", "Kệ khăn và giỏ đồ"],
+            ["Console nhà thông minh", "Đặt tại vách hành lang phía đông", "Bộ điều khiển LP-HL-24-02"]
+          ]
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Người lập sơ đồ: Trần Văn Bình",
+            "Người xác nhận mặt bằng: Võ Thanh Duy"
+          ]
+        }
+      ]
+    ]
+  }
+}

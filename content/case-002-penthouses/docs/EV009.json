@@ -1,0 +1,46 @@
+{
+  "id": "EV009",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CƠ QUAN CSĐT KHU VỰC BÌNH THẠNH (HƯ CẤU)",
+      "ĐỘI ĐIỀU TRA TỔNG HỢP"
+    ],
+    "no": "BB-LK-09/2026",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người có mặt tại penthouse · Lần 1",
+    "start": "03:06 ngày 09/07/2026",
+    "place": "Phòng làm việc tạm thời · Tòa Lam Phong",
+    "officer": "Điều tra viên Trần Văn Bình",
+    "person": {
+      "code": "NV08",
+      "name": "Nguyễn Phúc An",
+      "born": "2002 (24 tuổi)",
+      "job": "Cộng tác viên hệ thống nhà thông minh",
+      "address": "22 Phan Văn Trị, phường 10, quận Gò Vấp",
+      "role": "Cháu ruột của nạn nhân · SĐT: 0900 000 008"
+    },
+    "opening": "Tôi chỉ đến ăn tối. Hệ thống của cậu Minh tự chạy nhiều tiến trình, không phải lần đăng nhập nào cũng do tôi tạo.",
+    "pages": [
+      [
+        {
+          "q": "Cậu ở căn hộ đến khi nào?",
+          "a": "Tôi rời khoảng 20:30. Lúc đó tôi mặc hoodie đen, đi xuống bằng thang máy khách. Tôi không quay lại vì sáng hôm sau còn có lớp."
+        },
+        {
+          "q": "Cậu có truy cập console nhà thông minh không?",
+          "a": "Không chủ động. Có thể máy tự đồng bộ với điện thoại tôi vì trước đây tôi từng cài hệ thống. Tôi không xóa hay sửa lịch sử nào."
+        },
+        {
+          "q": "Cậu có biết về bản di chúc mới không?",
+          "a": "Cậu tôi từng nói chuyện tài sản với dì Trang. Tôi không đọc giấy tờ. Tôi thấy chị Như có một tập bảng tính mở trên laptop, còn anh Khải cầm bìa hồ sơ xám."
+        },
+        {
+          "q": "Cậu có thấy phong bì thuốc không?",
+          "a": "Không. Tôi chỉ thấy bác sĩ Khang để một túi giấy trên khay bếp rồi đi."
+        }
+      ]
+    ],
+    "closing": "Người khai xác nhận lời khai được ghi đúng và ký tên."
+  }
+}

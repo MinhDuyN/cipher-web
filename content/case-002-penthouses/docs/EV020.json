@@ -1,0 +1,29 @@
+{
+  "id": "EV020",
+  "mau": "mau-sao-ke-ngan-hang",
+  "data": {
+    "bank": "Ngân hàng TMCP Lam Hà (Hư cấu)",
+    "bankSub": "Sao kê điện tử xác minh theo yêu cầu điều tra",
+    "no": "SK-VKY-0708",
+    "title": "SAO KÊ TÀI KHOẢN THANH TOÁN",
+    "sub": "Kỳ 01/07/2026 – 08/07/2026",
+    "open": 4860000000,
+    "info": [
+      ["Chủ tài khoản", "Nguyễn Quỳnh Như"],
+      ["Số tài khoản", "1900882406"],
+      ["Loại tiền", "VND"],
+      ["Số dư đầu kỳ", null]
+    ],
+    "rows": [
+      ["01/07 08:14", "Thanh toán học phí kỳ hè", -1850000],
+      ["02/07 18:22", "Phí quản lý căn hộ", -4200000],
+      ["04/07 10:12", "Công ty TNHH Dịch vụ Bách Nam · Tạm ứng thiết bị", -1200000000],
+      ["05/07 14:18", "Công ty TNHH Dịch vụ Bách Nam · Tạm ứng bổ sung", -980000000],
+      ["06/07 09:40", "Thanh toán bảo hiểm xe", -12600000],
+      ["07/07 16:44", "Công ty TNHH Kỹ thuật Minh Tín · Hoàn ứng theo đề nghị", -980000000],
+      ["08/07 12:06", "Mua đồ gia dụng", -2480000]
+    ],
+    "stamp": ["ĐÃ XÁC MINH", "BẢN SAO KÊ ĐIỆN TỬ"],
+    "note": "Ba giao dịch chuyển tới các nhà cung cấp có liên quan được đánh dấu để đối chiếu với sổ nội bộ."
+  }
+}

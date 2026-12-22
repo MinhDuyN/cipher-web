@@ -1,0 +1,46 @@
+{
+  "id": "EV008",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CƠ QUAN CSĐT KHU VỰC BÌNH THẠNH (HƯ CẤU)",
+      "ĐỘI ĐIỀU TRA TỔNG HỢP"
+    ],
+    "no": "BB-LK-08/2026",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người có mặt tại penthouse · Lần 1",
+    "start": "02:38 ngày 09/07/2026",
+    "place": "Phòng làm việc tạm thời · Tòa Lam Phong",
+    "officer": "Điều tra viên Trần Văn Bình",
+    "person": {
+      "code": "NV07",
+      "name": "Bùi Mai Anh",
+      "born": "1993 (33 tuổi)",
+      "job": "Kiến trúc sư nội thất; cư dân căn P23-01",
+      "address": "Căn P23-01, Tòa Lam Phong, 88 Nguyễn Cửu Vân, phường 17, quận Bình Thạnh",
+      "role": "Đối tác thiết kế và quen biết riêng của nạn nhân · SĐT: 0900 000 007"
+    },
+    "opening": "Tôi đến để lấy lại bản mẫu thiết kế. Chuyện riêng giữa tôi và anh Minh không liên quan tới cái chết của anh ấy.",
+    "pages": [
+      [
+        {
+          "q": "Cô đến penthouse lúc nào?",
+          "a": "Khoảng 19:35. Tôi trao đổi với anh Minh về bộ vật liệu rồi rời lúc hơn 20:00. Tôi nhớ mình quấn khăn lụa đỏ vì ngoài hành lang khá lạnh."
+        },
+        {
+          "q": "Cô có nhìn thấy bản di chúc không?",
+          "a": "Tôi thấy một tập giấy trên bàn làm việc, nhưng không đọc. Anh Minh đặt tay lên đó và bảo tôi đừng quan tâm. Tôi không lấy bất kỳ trang nào."
+        },
+        {
+          "q": "Cô có gặp Nguyễn Thùy Trang không?",
+          "a": "Có thể đã thấy chị ấy ở hành lang, mặc áo màu mận. Tôi không nói chuyện. Khi tôi đi, anh Khải vẫn đang đứng gần bàn phòng khách."
+        },
+        {
+          "q": "Cô rời bằng đường nào?",
+          "a": "Tôi đi thang máy khách xuống tầng trệt rồi về căn P23-01. Tôi không quay lại penthouse trong đêm."
+        }
+      ]
+    ],
+    "closing": "Người khai xác nhận nội dung, không bổ sung và ký tên."
+  }
+}

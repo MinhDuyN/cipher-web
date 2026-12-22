@@ -1,0 +1,38 @@
+{
+  "id": "EV021",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#1c2b45",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "08/07/2026 · 18:30"
+          },
+          {
+            "t": "text",
+            "text": "09/07 08:30 — đối soát toàn bộ khoản tạm ứng của Quỳnh Như."
+          },
+          {
+            "t": "s",
+            "text": "Nếu số 3.160.000.000đ không giải trình được, khóa quyền truy cập ngay."
+          },
+          {
+            "t": "i",
+            "text": "Bảo Trân: hồ sơ bồi hoàn 185.000.000đ có chữ ký thiếu. Như biết chuyện này."
+          },
+          {
+            "t": "text",
+            "text": "Thuốc tối nay để riêng trong phong bì trắng. Khang giao mẫu lúc 19:10."
+          },
+          {
+            "t": "sg",
+            "text": "Đỗ Khải Minh"
+          }
+        ]
+      }
+    ]
+  }
+}

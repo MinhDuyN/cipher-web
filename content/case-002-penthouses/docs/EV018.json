@@ -1,0 +1,70 @@
+{
+  "id": "EV018",
+  "mau": "mau-tin-nhan-chat",
+  "parts": [
+    {
+      "label": "Phần 1 · Trích xuất từ điện thoại Nguyễn Quỳnh Như",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Zalo · Trao đổi công việc",
+          "sub": "Ảnh chụp màn hình và trích xuất từ điện thoại Nguyễn Quỳnh Như (0900 000 003)",
+          "me": "Nguyễn Quỳnh Như",
+          "clock": "21:56",
+          "battery": "61%",
+          "blocks": [
+            {
+              "t": "day",
+              "text": "Thứ Tư, 08/07/2026"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Tối nay phần của anh Minh dùng phong bì trắng. Đừng để nguyên vỉ trong khay.",
+              "time": "20:48",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "sender": "Phạm Bảo Trân",
+              "text": "Tôi chưa hiểu. Chị muốn tôi lấy phần nào?",
+              "time": "20:49",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Mẫu mới bác sĩ vừa giao. Phần còn lại cứ để như cũ, đừng để chị Trang thấy.",
+              "time": "20:50",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "sender": "Phạm Bảo Trân",
+              "text": "Tôi làm ở bếp rồi quay lại phòng giặt như bình thường.",
+              "time": "20:51",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "sender": "Phạm Bảo Trân",
+              "text": "Xong phần trên. Tôi quay lại bếp.",
+              "time": "21:18",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Không gọi cho tôi nữa. Nếu có ai hỏi thì cứ nói tối nay chỉ làm việc trong bếp.",
+              "time": "21:53",
+              "st": "Đã xem"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

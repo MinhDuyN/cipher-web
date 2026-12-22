@@ -1,0 +1,949 @@
+{
+ "id": "case-003-suat-chieu-cuoi-cung",
+ "code": "SM-003",
+ "title": "Suất chiếu cuối cùng",
+ "place": "Rạp chiếu phim Sao Mai · đường Trần Hưng Đạo · quận Thanh Khê · thành phố Đà Nẵng (hư cấu)",
+ "public": {
+  "code": "SM_003",
+  "title": "Suất chiếu cuối cùng",
+  "subtitle": "HỒ SƠ VỤ ÁN TẠI RẠP SAO MAI",
+  "version": "4.0 · Hồ sơ điều tra",
+  "status": "available",
+  "difficulty": "advanced",
+  "locationLabel": "Thanh Khê · Đà Nẵng (hư cấu)",
+  "eraLabel": "Điều tra tài liệu hiện đại",
+  "teaser": "Chủ một rạp chiếu phim cũ được phát hiện tử vong trong phòng máy chiếu khóa kín vào đêm trước ngày rạp bị tháo dỡ.",
+  "coverCaption": "Hồ sơ điều tra Rạp Sao Mai",
+  "tags": [
+   "Chơi đơn",
+   "Suy luận chứng cứ",
+   "Hồ sơ hư cấu",
+   "Án mạng phòng khóa kín"
+  ],
+  "estimatedDuration": "90–120 phút",
+  "publicBriefing": [
+   "Rạp chiếu phim cũ Sao Mai đóng cửa sau suất chiếu cuối cùng để nhường chỗ cho một khu thương mại.",
+   "23:18 ngày 13/08/2024, chủ rạp Nguyễn Văn Lâm không trả lời. Ông được tìm thấy đã chết trong phòng máy cũ, cửa gạt chốt bên trong, khi phim dưới khán phòng vẫn đang chạy.",
+   "Trên bàn là một cuống vé đề ngày 14/08/2004, đúng ngày rạp từng cháy và một nhân viên trẻ thiệt mạng.",
+   "Nhiều người có mặt đêm đó đều có lý do để giấu một phần lịch trình."
+  ],
+  "investigationScope": [
+   "4 chặng điều tra nối tiếp.",
+   "7 nhân vật liên quan cần đối chiếu.",
+   "26 tài liệu gồm lời khai, camera, nhật ký, tin nhắn, sơ đồ và hồ sơ giám định."
+  ],
+  "publicCharacters": [
+   {
+    "id": "char-nv01",
+    "code": "NV01",
+    "displayName": "Nguyễn Văn Lâm",
+    "publicRole": "Nạn nhân · Chủ Rạp Sao Mai",
+    "publicNote": "67 tuổi",
+    "assetNote": "Chân dung Nguyễn Văn Lâm",
+    "isCanonPendingSync": false
+   },
+   {
+    "id": "char-nv02",
+    "code": "NV02",
+    "displayName": "Nguyễn Minh Thư",
+    "publicRole": "Con gái nạn nhân · Phụ trách sổ sách",
+    "publicNote": "34 tuổi",
+    "assetNote": "Chân dung Nguyễn Minh Thư",
+    "isCanonPendingSync": false
+   },
+   {
+    "id": "char-nv03",
+    "code": "NV03",
+    "displayName": "Trần Quốc Khải",
+    "publicRole": "Nhân viên máy chiếu cũ",
+    "publicNote": "46 tuổi",
+    "assetNote": "Chân dung Trần Quốc Khải",
+    "isCanonPendingSync": false
+   },
+   {
+    "id": "char-nv04",
+    "code": "NV04",
+    "displayName": "Lê Hoài Nam",
+    "publicRole": "Nhà báo điều tra tự do",
+    "publicNote": "41 tuổi",
+    "assetNote": "Chân dung Lê Hoài Nam",
+    "isCanonPendingSync": false
+   },
+   {
+    "id": "char-nv05",
+    "code": "NV05",
+    "displayName": "Phạm Đức Hùng",
+    "publicRole": "Đại diện bên mua rạp",
+    "publicNote": "52 tuổi",
+    "assetNote": "Chân dung Phạm Đức Hùng",
+    "isCanonPendingSync": false
+   },
+   {
+    "id": "char-nv06",
+    "code": "NV06",
+    "displayName": "Vũ Thị Mai",
+    "publicRole": "Nhân viên bán vé và thu ngân",
+    "publicNote": "29 tuổi",
+    "assetNote": "Chân dung Vũ Thị Mai",
+    "isCanonPendingSync": false
+   },
+   {
+    "id": "char-nv07",
+    "code": "NV07",
+    "displayName": "Đỗ Thanh Bình",
+    "publicRole": "Điều tra viên thụ lý",
+    "publicNote": "38 tuổi",
+    "assetNote": "Chân dung Đỗ Thanh Bình",
+    "isCanonPendingSync": false
+   }
+  ],
+  "playModesNotice": {
+   "supportedNow": "Có thể chơi ngay · Chơi đơn",
+   "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
+   "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
+  },
+  "canonNotice": "Toàn bộ nhân vật, tổ chức và địa danh trong hồ sơ này hoàn toàn hư cấu."
+ },
+ "startScore": 1000,
+ "penalty": {
+  "wrong": 150,
+  "wrongEvidence": 75,
+  "hint": 50
+ },
+ "intro": [
+  {
+   "speaker": "Điều tra viên Đỗ Thanh Bình",
+   "text": "Một người chết sau cánh cửa gạt chốt, giữa lúc phim vẫn chiếu. Đừng tin điều gì chỉ vì nhiều người cùng nhìn thấy."
+  }
+ ],
+ "people": [
+  {
+   "id": "nv01",
+   "name": "Nguyễn Văn Lâm",
+   "role": "Nạn nhân · Chủ Rạp Sao Mai",
+   "victim": true,
+   "suspect": false,
+   "stage": 0
+  },
+  {
+   "id": "nv02",
+   "name": "Nguyễn Minh Thư",
+   "role": "Con gái nạn nhân · Phụ trách sổ sách và tài sản thanh lý",
+   "suspect": true,
+   "stage": 0
+  },
+  {
+   "id": "nv03",
+   "name": "Trần Quốc Khải",
+   "role": "Nhân viên máy chiếu cũ",
+   "suspect": true,
+   "stage": 0
+  },
+  {
+   "id": "nv04",
+   "name": "Lê Hoài Nam",
+   "role": "Nhà báo điều tra tự do",
+   "suspect": true,
+   "stage": 0
+  },
+  {
+   "id": "nv05",
+   "name": "Phạm Đức Hùng",
+   "role": "Đại diện Công ty Phú Thành · Bên mua rạp",
+   "suspect": true,
+   "stage": 0
+  },
+  {
+   "id": "nv06",
+   "name": "Vũ Thị Mai",
+   "role": "Nhân viên bán vé và thu ngân · Người phát hiện sự việc",
+   "suspect": true,
+   "stage": 0
+  },
+  {
+   "id": "nv07",
+   "name": "Đỗ Thanh Bình",
+   "role": "Điều tra viên thụ lý · Nhân chứng nghiệp vụ",
+   "suspect": false,
+   "stage": 0
+  }
+ ],
+ "folders": [
+  {
+   "id": "characters",
+   "code": "NV",
+   "title": "Hồ sơ nhân vật"
+  },
+  {
+   "id": "initial",
+   "code": "HS-01",
+   "title": "Hiện trường và lời khai ban đầu",
+   "description": "Nhóm hồ sơ mở sẵn gồm lời khai lần đầu, dữ liệu camera, sơ đồ, nhật ký cửa và tài liệu giao dịch của đêm xảy ra vụ việc."
+  },
+  {
+   "id": "investigation",
+   "code": "HS-02",
+   "title": "Xác minh bổ sung",
+   "description": "Tài liệu xác minh mở dần theo từng chặng."
+  },
+  {
+   "id": "archive",
+   "code": "HS-03",
+   "title": "Két hồ sơ cũ",
+   "description": "Két sắt sau tủ lịch chiếu trong phòng làm việc của Nguyễn Văn Lâm.",
+   "password": "0723",
+   "passwordHint": "4 chữ số. Thói quen của ông Lâm: ghế trước, cuộn sau."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "char-nv01",
+   "code": "NV01",
+   "folder": "characters",
+   "stage": 0,
+   "type": "character",
+   "title": "Nguyễn Văn Lâm · Nạn nhân",
+   "summary": "67 tuổi",
+   "documentTypeLabel": "Ảnh nhân vật · Nguyễn Văn Lâm",
+   "timestampLabel": "Hồ sơ nhân vật",
+   "contentMarkdown": "Nguyễn Văn Lâm · 67 tuổi",
+   "assets": []
+  },
+  {
+   "id": "char-nv02",
+   "code": "NV02",
+   "folder": "characters",
+   "stage": 0,
+   "type": "character",
+   "title": "Nguyễn Minh Thư",
+   "summary": "34 tuổi",
+   "documentTypeLabel": "Ảnh nhân vật · Nguyễn Minh Thư",
+   "timestampLabel": "Hồ sơ nhân vật",
+   "contentMarkdown": "Nguyễn Minh Thư · 34 tuổi",
+   "assets": []
+  },
+  {
+   "id": "char-nv03",
+   "code": "NV03",
+   "folder": "characters",
+   "stage": 0,
+   "type": "character",
+   "title": "Trần Quốc Khải",
+   "summary": "46 tuổi",
+   "documentTypeLabel": "Ảnh nhân vật · Trần Quốc Khải",
+   "timestampLabel": "Hồ sơ nhân vật",
+   "contentMarkdown": "Trần Quốc Khải · 46 tuổi",
+   "assets": []
+  },
+  {
+   "id": "char-nv04",
+   "code": "NV04",
+   "folder": "characters",
+   "stage": 0,
+   "type": "character",
+   "title": "Lê Hoài Nam",
+   "summary": "41 tuổi",
+   "documentTypeLabel": "Ảnh nhân vật · Lê Hoài Nam",
+   "timestampLabel": "Hồ sơ nhân vật",
+   "contentMarkdown": "Lê Hoài Nam · 41 tuổi",
+   "assets": []
+  },
+  {
+   "id": "char-nv05",
+   "code": "NV05",
+   "folder": "characters",
+   "stage": 0,
+   "type": "character",
+   "title": "Phạm Đức Hùng",
+   "summary": "52 tuổi",
+   "documentTypeLabel": "Ảnh nhân vật · Phạm Đức Hùng",
+   "timestampLabel": "Hồ sơ nhân vật",
+   "contentMarkdown": "Phạm Đức Hùng · 52 tuổi",
+   "assets": []
+  },
+  {
+   "id": "char-nv06",
+   "code": "NV06",
+   "folder": "characters",
+   "stage": 0,
+   "type": "character",
+   "title": "Vũ Thị Mai",
+   "summary": "29 tuổi",
+   "documentTypeLabel": "Ảnh nhân vật · Vũ Thị Mai",
+   "timestampLabel": "Hồ sơ nhân vật",
+   "contentMarkdown": "Vũ Thị Mai · 29 tuổi",
+   "assets": []
+  },
+  {
+   "id": "char-nv07",
+   "code": "NV07",
+   "folder": "characters",
+   "stage": 0,
+   "type": "character",
+   "title": "Đỗ Thanh Bình",
+   "summary": "38 tuổi",
+   "documentTypeLabel": "Ảnh nhân vật · Đỗ Thanh Bình",
+   "timestampLabel": "Hồ sơ nhân vật",
+   "contentMarkdown": "Đỗ Thanh Bình · 38 tuổi",
+   "assets": []
+  },
+  {
+   "id": "ev001",
+   "code": "EV001",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-giay-to-co-quan",
+   "title": "Hồ sơ giao dịch và kiểm kê tài sản",
+   "summary": "Hồ sơ giao dịch và kiểm kê tài sản.",
+   "documentTypeLabel": "Hồ sơ giao dịch và kiểm kê tài sản",
+   "timestampLabel": "14/08/2024",
+   "contentMarkdown": "Hồ sơ giao dịch và kiểm kê tài sản.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV001.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev002",
+   "code": "EV002",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-bien-ban-loi-khai",
+   "title": "Lời khai · Nguyễn Minh Thư",
+   "summary": "Lời khai · Nguyễn Minh Thư.",
+   "documentTypeLabel": "Lời khai · Nguyễn Minh Thư",
+   "timestampLabel": "14/08/2024 00:20",
+   "contentMarkdown": "Lời khai · Nguyễn Minh Thư.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV002.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev003",
+   "code": "EV003",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-bien-ban-loi-khai",
+   "title": "Lời khai · Trần Quốc Khải",
+   "summary": "Lời khai · Trần Quốc Khải.",
+   "documentTypeLabel": "Lời khai · Trần Quốc Khải",
+   "timestampLabel": "14/08/2024 00:55",
+   "contentMarkdown": "Lời khai · Trần Quốc Khải.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV003.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev004",
+   "code": "EV004",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-bien-ban-loi-khai",
+   "title": "Lời khai · Lê Hoài Nam",
+   "summary": "Lời khai · Lê Hoài Nam.",
+   "documentTypeLabel": "Lời khai · Lê Hoài Nam",
+   "timestampLabel": "14/08/2024 01:30",
+   "contentMarkdown": "Lời khai · Lê Hoài Nam.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV004.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev005",
+   "code": "EV005",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-bien-ban-loi-khai",
+   "title": "Lời khai · Phạm Đức Hùng",
+   "summary": "Lời khai · Phạm Đức Hùng.",
+   "documentTypeLabel": "Lời khai · Phạm Đức Hùng",
+   "timestampLabel": "14/08/2024 02:15",
+   "contentMarkdown": "Lời khai · Phạm Đức Hùng.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV005.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev006",
+   "code": "EV006",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-bien-ban-loi-khai",
+   "title": "Lời khai · Vũ Thị Mai",
+   "summary": "Lời khai · Vũ Thị Mai.",
+   "documentTypeLabel": "Lời khai · Vũ Thị Mai",
+   "timestampLabel": "14/08/2024 03:00",
+   "contentMarkdown": "Lời khai · Vũ Thị Mai.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV006.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev007",
+   "code": "EV007",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-cuoc-goi-sms",
+   "title": "Trích xuất điện thoại nạn nhân",
+   "summary": "Trích xuất điện thoại nạn nhân.",
+   "documentTypeLabel": "Trích xuất điện thoại nạn nhân",
+   "timestampLabel": "14/08/2024",
+   "contentMarkdown": "Trích xuất điện thoại nạn nhân.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV007.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev008",
+   "code": "EV008",
+   "folder": "initial",
+   "stage": 0,
+   "type": "camera",
+   "template": "mau-camera-giam-sat",
+   "title": "Camera phòng chiếu B",
+   "summary": "Camera phòng chiếu B.",
+   "documentTypeLabel": "Camera phòng chiếu B",
+   "timestampLabel": "13/08/2024 22:20–23:15",
+   "contentMarkdown": "Camera phòng chiếu B.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV008.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev009",
+   "code": "EV009",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-so-do-mat-bang",
+   "title": "Sơ đồ rạp",
+   "summary": "Sơ đồ rạp.",
+   "documentTypeLabel": "Sơ đồ rạp",
+   "timestampLabel": "14/08/2024",
+   "contentMarkdown": "Sơ đồ rạp.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV009.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev010",
+   "code": "EV010",
+   "folder": "initial",
+   "stage": 0,
+   "type": "chat",
+   "template": "mau-tin-nhan-chat",
+   "title": "Messenger của Lê Hoài Nam",
+   "summary": "Messenger của Lê Hoài Nam.",
+   "documentTypeLabel": "Messenger của Lê Hoài Nam",
+   "timestampLabel": "13/08/2024 20:42–23:07",
+   "contentMarkdown": "Messenger của Lê Hoài Nam.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV010.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev011",
+   "code": "EV011",
+   "folder": "initial",
+   "stage": 0,
+   "type": "log",
+   "template": "mau-nhat-ky-he-thong",
+   "title": "Nhật ký cửa",
+   "summary": "Nhật ký cửa.",
+   "documentTypeLabel": "Nhật ký cửa",
+   "timestampLabel": "13/08/2024 21:05–23:09",
+   "contentMarkdown": "Nhật ký cửa.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV011.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev012",
+   "code": "EV012",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-email",
+   "title": "Email Lâm và Hùng",
+   "summary": "Email Lâm và Hùng.",
+   "documentTypeLabel": "Email Lâm và Hùng",
+   "timestampLabel": "13/08/2024 17:20–21:58",
+   "contentMarkdown": "Email Lâm và Hùng.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV012.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev013",
+   "code": "EV013",
+   "folder": "initial",
+   "stage": 0,
+   "type": "photo",
+   "template": "mau-anh-hien-truong",
+   "title": "Ảnh hiện trường phòng máy cũ",
+   "summary": "Ảnh hiện trường phòng máy cũ.",
+   "documentTypeLabel": "Ảnh hiện trường phòng máy cũ",
+   "timestampLabel": "14/08/2024 01:10",
+   "contentMarkdown": "Ảnh hiện trường phòng máy cũ.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV013.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev014",
+   "code": "EV014",
+   "folder": "initial",
+   "stage": 0,
+   "type": "document",
+   "template": "mau-giay-to-co-quan",
+   "title": "Biên bản khám nghiệm",
+   "summary": "Biên bản khám nghiệm.",
+   "documentTypeLabel": "Biên bản khám nghiệm",
+   "timestampLabel": "14/08/2024 01:10",
+   "contentMarkdown": "Biên bản khám nghiệm.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV014.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev015",
+   "code": "EV015",
+   "folder": "initial",
+   "stage": 0,
+   "type": "camera",
+   "template": "mau-camera-giam-sat",
+   "title": "Camera quầy vé và bãi xe",
+   "summary": "Camera quầy vé và bãi xe.",
+   "documentTypeLabel": "Camera quầy vé và bãi xe",
+   "timestampLabel": "13/08/2024 22:51–23:04",
+   "contentMarkdown": "Camera quầy vé và bãi xe.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV015.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev016",
+   "code": "EV016",
+   "folder": "investigation",
+   "stage": 0,
+   "type": "camera",
+   "template": "mau-camera-giam-sat",
+   "title": "Camera hành trình xe ông Hùng",
+   "summary": "Camera hành trình xe ông Hùng.",
+   "documentTypeLabel": "Camera hành trình xe ông Hùng",
+   "timestampLabel": "13/08/2024 22:52–23:06",
+   "contentMarkdown": "Camera hành trình xe ông Hùng.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV016.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev017",
+   "code": "EV017",
+   "folder": "investigation",
+   "stage": 1,
+   "type": "camera",
+   "template": "mau-camera-giam-sat",
+   "title": "Camera cửa hàng tiện lợi",
+   "summary": "Camera cửa hàng tiện lợi.",
+   "documentTypeLabel": "Camera cửa hàng tiện lợi",
+   "timestampLabel": "13/08/2024 22:49–23:07",
+   "contentMarkdown": "Camera cửa hàng tiện lợi.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV017.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev018",
+   "code": "EV018",
+   "folder": "investigation",
+   "stage": 1,
+   "type": "log",
+   "template": "mau-nhat-ky-he-thong",
+   "title": "Cuộc gọi video của Mai",
+   "summary": "Cuộc gọi video của Mai.",
+   "documentTypeLabel": "Cuộc gọi video của Mai",
+   "timestampLabel": "13/08/2024 22:52–23:03",
+   "contentMarkdown": "Cuộc gọi video của Mai.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV018.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev019",
+   "code": "EV019",
+   "folder": "investigation",
+   "stage": 1,
+   "type": "document",
+   "template": "mau-giay-to-co-quan",
+   "title": "Thực nghiệm chốt cửa",
+   "summary": "Thực nghiệm chốt cửa.",
+   "documentTypeLabel": "Thực nghiệm chốt cửa",
+   "timestampLabel": "14/08/2024",
+   "contentMarkdown": "Thực nghiệm chốt cửa.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV019.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev020",
+   "code": "EV020",
+   "folder": "investigation",
+   "stage": 1,
+   "type": "document",
+   "template": "mau-giay-to-co-quan",
+   "title": "Kiểm tra buồng chiếu B",
+   "summary": "Kiểm tra buồng chiếu B.",
+   "documentTypeLabel": "Kiểm tra buồng chiếu B",
+   "timestampLabel": "14/08/2024",
+   "contentMarkdown": "Kiểm tra buồng chiếu B.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV020.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev021",
+   "code": "EV021",
+   "folder": "investigation",
+   "stage": 1,
+   "type": "document",
+   "template": "mau-thu-tay-so-ghi-chep",
+   "title": "Sổ vận hành của Trần Quốc Khải",
+   "summary": "Sổ vận hành của Trần Quốc Khải.",
+   "documentTypeLabel": "Sổ vận hành của Trần Quốc Khải",
+   "timestampLabel": "13/08/2024",
+   "contentMarkdown": "Sổ vận hành của Trần Quốc Khải.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV021.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev022",
+   "code": "EV022",
+   "folder": "investigation",
+   "stage": 3,
+   "type": "log",
+   "template": "mau-nhat-ky-he-thong",
+   "title": "Ảnh trong máy ảnh của Nam",
+   "summary": "Ảnh trong máy ảnh của Nam.",
+   "documentTypeLabel": "Ảnh trong máy ảnh của Nam",
+   "timestampLabel": "13/08/2024 22:52–23:06",
+   "contentMarkdown": "Ảnh trong máy ảnh của Nam.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV022.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev023",
+   "code": "EV023",
+   "folder": "investigation",
+   "stage": 2,
+   "type": "document",
+   "template": "mau-bien-ban-loi-khai",
+   "title": "Lời khai bổ sung · Trần Quốc Khải",
+   "summary": "Lời khai bổ sung · Trần Quốc Khải.",
+   "documentTypeLabel": "Lời khai bổ sung · Trần Quốc Khải",
+   "timestampLabel": "14/08/2024 10:00",
+   "contentMarkdown": "Lời khai bổ sung · Trần Quốc Khải.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV023.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev024",
+   "code": "EV024",
+   "folder": "investigation",
+   "stage": 3,
+   "type": "document",
+   "template": "mau-giay-to-co-quan",
+   "title": "Kết luận giám định bổ sung",
+   "summary": "Kết luận giám định bổ sung.",
+   "documentTypeLabel": "Kết luận giám định bổ sung",
+   "timestampLabel": "15/08/2024",
+   "contentMarkdown": "Kết luận giám định bổ sung.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV024.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev025",
+   "code": "EV025",
+   "folder": "archive",
+   "stage": 2,
+   "type": "document",
+   "template": "mau-thu-tay-so-ghi-chep",
+   "title": "Ghi chép riêng của ông Lâm",
+   "summary": "Ghi chép riêng của ông Lâm.",
+   "documentTypeLabel": "Ghi chép riêng của ông Lâm",
+   "timestampLabel": "11–13/08/2024",
+   "contentMarkdown": "Ghi chép riêng của ông Lâm.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV025.json"
+   },
+   "assets": []
+  },
+  {
+   "id": "ev026",
+   "code": "EV026",
+   "folder": "archive",
+   "stage": 2,
+   "type": "document",
+   "template": "mau-giay-to-co-quan",
+   "title": "Giấy tờ năm 2004 trong két",
+   "summary": "Giấy tờ năm 2004 trong két.",
+   "documentTypeLabel": "Giấy tờ năm 2004 trong két",
+   "timestampLabel": "2004",
+   "contentMarkdown": "Giấy tờ năm 2004 trong két.",
+   "data": {
+    "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV026.json"
+   },
+   "assets": []
+  }
+ ],
+ "stages": [
+  {
+   "id": "ST00",
+   "title": "Chặng 1 · Nửa tờ giấy",
+   "leadIn": "Một người chết sau cánh cửa gạt chốt. Cạnh ông là nửa tờ hợp đồng mang tên công ty đang muốn mua rạp.\n\nSổ tay điều tra (tự suy luận, không phải nộp):\n• Ai đã không ở nơi họ nói?\n• Ông Lâm có thật tự ngã trong phòng khóa không?\n• Lời khai nào đang được một nguồn độc lập ủng hộ?",
+   "outro": "Ông Hùng nói dối, nhưng ông ở ngoài xe. Trong rạp còn một người quẹt thẻ ra cửa lúc 22:47 và một người tự viết “22g50”. Riêng người chiếu phim có cả khán phòng làm chứng.",
+   "explain": "Vật của một người ở hiện trường chưa có nghĩa người đó đã ở hiện trường.",
+   "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+   "tasks": [
+    {
+     "id": "st0-half",
+     "type": "choice",
+     "question": "Nửa tờ phụ lục cạnh xác đến phòng máy cũ bằng cách nào?",
+     "options": [
+      {
+       "id": "hung",
+       "label": "Ông Hùng đánh rơi khi gây án."
+      },
+      {
+       "id": "lam",
+       "label": "Ông Lâm tự mang theo nửa mình giữ."
+      },
+      {
+       "id": "proxy",
+       "label": "Ông Hùng nhờ người khác mang lên đặt lại."
+      },
+      {
+       "id": "thu",
+       "label": "Thư lấy từ phòng làm việc rồi mang lên."
+      }
+     ],
+     "answer": "lam",
+     "explain": "Hai người xé đôi phụ lục lúc 22:20. Nửa của ông Hùng vẫn ở trong tay ông ngoài bãi xe và ghép đúng mép rách với nửa ở hiện trường.",
+     "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+     "hints": [
+      "Một tờ giấy bị xé thì có hai nửa. Nửa còn lại ở đâu?",
+      "Có người nghe tiếng giấy rách từ trước giờ tử vong.",
+      "Xem ghi hình bên trong xe của ông Hùng."
+     ],
+     "submitEvidence": {
+      "ids": [
+       "ev016"
+      ],
+      "min": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ST01",
+   "title": "Chặng 2 · Điều màn ảnh nói",
+   "leadIn": "Phim chưa đứt giây nào, nên ai cũng tin người chiếu phim ở trong buồng. Hãy tìm xem lời nào không đứng được trước chính màn ảnh.\n\nSổ tay điều tra (tự suy luận, không phải nộp):\n• Thư và Mai ở đâu trong giờ tử vong?\n• Cửa phòng máy cũ có thể bị khóa từ ngoài không?\n• Có bao nhiêu người viết giờ kiểu “22g50”?\n• Nhật ký cửa cho phép kết luận gì, và không cho phép kết luận gì?",
+   "outro": "Ngoại phạm chắc nhất đã sụp. Trần Quốc Khải không chối việc nối phim, nhưng khai rằng mình chỉ xuống khán phòng ngồi.",
+   "explain": "Rời buồng chưa có nghĩa là giết người.",
+   "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+   "tasks": [
+    {
+     "id": "st1-screen",
+     "type": "choice",
+     "question": "Lúc 22:50, lời khai của ai bị chính màn ảnh phản lại, và điều gì thật sự đã xảy ra? Nộp HAI chứng cứ.",
+     "options": [
+      {
+       "id": "late",
+       "label": "Người đó rời rạp muộn hơn giờ đã khai."
+      },
+      {
+       "id": "inside",
+       "label": "Người đó ở trong rạp, không ở ngoài."
+      },
+      {
+       "id": "joined",
+       "label": "Người đó không làm thao tác đã khai; phim được chuẩn bị để tự chạy tiếp."
+      },
+      {
+       "id": "longer",
+       "label": "Người đó vắng vị trí lâu hơn đã khai."
+      }
+     ],
+     "answer": "joined",
+     "explain": "Theo lịch, 22:55 phải là máy 1 (hình sạch) và 23:15 phải là máy 2 (có vệt). Thực tế ngược lại, và trong buồng còn dải phim nối dài gấp đôi.",
+     "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+     "hints": [
+      "Mở lại thứ bạn đã xem từ đầu: các khung hình có giống hệt nhau không?",
+      "Lập bảng: giờ, máy đáng lẽ đang chạy, hình thực tế.",
+      "Một chứng cứ cho thấy điều đã xảy ra, một chứng cứ cho thấy nó được chuẩn bị ra sao."
+     ],
+     "submitEvidence": {
+      "ids": [
+       "ev008",
+       "ev020"
+      ],
+      "min": 2
+     },
+     "suspectAnswer": "nv03"
+    }
+   ]
+  },
+  {
+   "id": "ST02",
+   "title": "Chặng 3 · Ghế F07",
+   "leadIn": "Khải khai mình ngồi ghế F07. Két của ông Lâm có thể mở, và trong đó không chỉ có giấy tờ cũ.\n\nSổ tay điều tra (tự suy luận, không phải nộp):\n• “Nó” trong ghi chép của ông Lâm là ai? Hãy thử ít nhất hai người.\n• Ai có mặt đêm đó liên quan đến người trực năm 2004?\n• Lời khai mới của Khải khớp với những giờ nào, và không khớp với giờ nào?",
+   "outro": "Chiếc bóng chỉ là áo và mũ. Khải không có ngoại phạm, nhưng chưa có gì đặt anh ta vào phòng máy cũ. Nam vẫn ở cạnh cầu thang phụ, và dòng “nó nghe hết” vẫn chưa có tên.",
+   "explain": "Không có ngoại phạm chưa phải là bằng chứng phạm tội.",
+   "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+   "tasks": [
+    {
+     "id": "st2-seat",
+     "type": "choice",
+     "question": "Ai ngồi ghế F07 trong giờ ông Lâm tử vong?",
+     "options": [
+      {
+       "id": "khai",
+       "label": "Trần Quốc Khải, đúng như lời khai mới."
+      },
+      {
+       "id": "none",
+       "label": "Không ai cả: đó là đồ vật được dựng thành hình người."
+      },
+      {
+       "id": "nam",
+       "label": "Lê Hoài Nam, sau khi lẻn vào rạp."
+      },
+      {
+       "id": "guest",
+       "label": "Một khách xem suất cuối."
+      }
+     ],
+     "answer": "none",
+     "explain": "Khải nói đã rời ghế lúc 23:05 để về buồng, nhưng 23:15 cái bóng vẫn ngồi nguyên tư thế.",
+     "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+     "hints": [
+      "So lời khai mới với từng mốc giờ.",
+      "Sau 23:05, chiếc ghế trông thế nào?",
+      "Bạn đã có chứng cứ này từ chặng 1."
+     ],
+     "submitEvidence": {
+      "ids": [
+       "ev008"
+      ],
+      "min": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ST03",
+   "title": "Chặng 4 · Lời chưa kịp nói",
+   "leadIn": "Đã đến lúc khép hồ sơ. Một kết luận đúng phải giải thích được cái chết, cánh cửa và chiếc cuống vé.\n\nSổ tay điều tra (tự suy luận, không phải nộp):\n• Nam làm gì trong giờ tử vong?\n• Vì sao hung thủ biết mà hẹn, và vì sao ông Lâm đến?\n• Còn điều nào bạn đã tin ở chặng trước cần sửa lại?",
+   "outro": "Cuống vé không phải lời nhắn của hung thủ. Đó là lời xin lỗi ông Lâm chưa kịp nói.",
+   "explain": "Khải dựng ba lớp che: phim tự chạy, cửa buồng không gài và chiếc bóng ở F07.",
+   "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+   "tasks": [
+    {
+     "id": "st3-conclusion",
+     "type": "choice",
+     "question": "Ai giết ông Lâm? Cánh cửa được khóa thế nào và ai đặt cuống vé? Nộp HAI chứng cứ: một đặt hung thủ vào hiện trường, một giải thích cuống vé.",
+     "options": [
+      {
+       "id": "a",
+       "label": "Kéo chốt từ ngoài bằng cước; hung thủ đặt cuống vé để báo thù."
+      },
+      {
+       "id": "b",
+       "label": "Kéo chốt từ ngoài bằng cước; ông Lâm tự đặt cuống vé để mở lời thú nhận."
+      },
+      {
+       "id": "c",
+       "label": "Ông Lâm tự gạt chốt; ông đặt cuống vé trước khi ngã."
+      },
+      {
+       "id": "d",
+       "label": "Khóa bằng chìa dự phòng; hung thủ đặt cuống vé để đánh lạc hướng."
+      }
+     ],
+     "answer": "b",
+     "explain": "Vân tay, SIM hẹn gặp và phong bì dính máu chỉ về Khải. Cuống vé là của ông Lâm giữ hai mươi năm, ông đặt lên bàn để mở lời.",
+     "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
+     "hints": [
+      "Thứ gì rời phòng máy cũ cùng hung thủ?",
+      "Trước đêm đó, ai giữ cuống vé?",
+      "Đọc kết luận giám định bổ sung và ghi chép trong két."
+     ],
+     "submitEvidence": {
+      "ids": [
+       "ev024",
+       "ev025"
+      ],
+      "min": 2
+     },
+     "suspectAnswer": "nv03"
+    }
+   ]
+  }
+ ],
+ "ending": [
+  {
+   "title": "Tái dựng diễn biến",
+   "text": "Khải nối cuộn 4 với cuộn 5, chèn mảnh phim vào khóa cửa buồng, 22:30 cho máy 2 chạy, 22:31 dùng SIM lạ hẹn ông Lâm. Anh dựng áo và mũ dự phòng lên ghế F07 (thu lại khi rạp nhốn nháo sau 23:18), lấy tay quay và cước ở kho chung. 22:50 gặp ông Lâm; khoảng 22:55 đánh ông một cú. Anh lấy phong bì, kéo chốt từ ngoài bằng cước dính băng để giống một cú ngã trong phòng kín, lau tay quay và về buồng kịp chuyển cuộn 6 lúc 23:10."
+  },
+  {
+   "title": "Cuống vé",
+   "text": "Ông Lâm đặt nó lên bàn để mở lời thú nhận. Khải nhận ra vé của em nhưng không dám cầm đi."
+  },
+  {
+   "title": "Sự thật năm 2004",
+   "text": "Ông Lâm cho cất dung môi và thùng xốp trong kho phim mà không báo người trực, sau đó để Trần Ngọc Hương mang tiếng bất cẩn và giữ phần lớn tiền bồi thường."
+  },
+  {
+   "title": "Những lời nói dối khác",
+   "text": "Thư ký gia hạn khoản vay ở cửa hàng đối diện. Nam lẻn vào chụp sổ. Mai gọi mẹ mượn tiền bù két. Hùng ngồi trong xe báo công ty và xé nửa phụ lục của mình."
+  },
+  {
+   "title": "Phân định vai trò",
+   "text": "Trần Quốc Khải gây án một mình. Phong bì anh lấy đi chỉ là bản sao; sổ gốc vẫn nằm trong két."
+  }
+ ]
+}

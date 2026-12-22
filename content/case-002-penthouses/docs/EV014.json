@@ -1,0 +1,35 @@
+{
+  "id": "EV014",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh hiện trường · Phòng làm việc P24-02",
+    "src": "images/case-002-penthouses_EV014_01.png",
+    "time": "08/07/2026 23:24",
+    "tags": [
+      {
+        "n": 1,
+        "x": 63,
+        "y": 57,
+        "label": "Đường dán phía sau phong bì thuốc có một đoạn bóng hơn phần còn lại"
+      },
+      {
+        "n": 2,
+        "x": 46,
+        "y": 38,
+        "label": "Lá thư đánh máy nằm dưới một chiếc bút bạc, góc dưới bị gấp"
+      },
+      {
+        "n": 3,
+        "x": 29,
+        "y": 71,
+        "label": "Tập di chúc chỉ còn hai trang, mép cuối có đường rách không đều"
+      },
+      {
+        "n": 4,
+        "x": 77,
+        "y": 76,
+        "label": "Một mẩu biên nhận mua thực phẩm được gấp đôi đặt cạnh khay hồ sơ"
+      }
+    ]
+  }
+}
