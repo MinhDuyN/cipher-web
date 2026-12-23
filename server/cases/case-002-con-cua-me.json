@@ -94,6 +94,16 @@
         "publicNote": "70 tuổi",
         "assetNote": "Chân dung Phạm Thị Nhài",
         "isCanonPendingSync": false
+      },
+      {
+        "id": "nv08",
+        "code": "NV08",
+        "displayName": "Lê Quốc Thắng",
+        "publicRole": "Cán bộ điều tra",
+        "publicNote": "Cán bộ điều tra",
+        "assetNote": "Chân dung cán bộ điều tra · Lê Quốc Thắng",
+        "portraitAssetUrl": "/thamtu.jpg",
+        "isCanonPendingSync": false
       }
     ],
     "playModesNotice": {
@@ -169,7 +179,8 @@
       "role": "Hàng xóm, bạn thân của cụ Tần",
       "suspect": false,
       "stage": 0
-    }
+    },
+    { "id": "nv08", "name": "Lê Quốc Thắng", "role": "Cán bộ điều tra", "suspect": false, "stage": 0 }
   ],
   "folders": [
     {
@@ -598,7 +609,8 @@
       "timestampLabel": "Không ghi ngày",
       "contentMarkdown": "Tờ giấy được cất trong chiếc tráp khóa số.",
       "assets": []
-    }
+    },
+    { "id": "char-nv08", "code": "NV08", "folder": "characters", "stage": 0, "type": "character", "title": "Lê Quốc Thắng · Cán bộ điều tra", "summary": "Cán bộ điều tra", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Lê Quốc Thắng · Cán bộ điều tra", "assets": [] }
   ],
   "stages": [
     {
@@ -1019,7 +1031,3 @@
     }
   ]
 }
-
-
-
-

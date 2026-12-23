@@ -32,6 +32,7 @@ export function PublicCharactersSection({ characters }: PublicCharactersSectionP
               label={character.assetNote}
               badgeLabel="Chân dung sẽ được cập nhật"
               variant="portrait"
+              overlayLabel={character.publicRole === 'Cán bộ điều tra' ? 'CÁN BỘ ĐIỀU TRA' : undefined}
               assetUrl={
                 (character.portraitAsset
                   ? getValidatedAssetDeliveryUrl(character.portraitAsset)

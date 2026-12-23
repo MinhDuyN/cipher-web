@@ -1,0 +1,67 @@
+{
+  "id": "EV014",
+  "mau": "mau-don-thuoc-benh-an",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "PHÒNG KHÁM CHUYÊN KHOA MẮT TÂM QUANG",
+          "sub": "Tóm tắt hồ sơ điều trị · Mã BN TQ-05817"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Người bệnh",
+              "Tạ Văn Khương · sinh năm 1959"
+            ],
+            [
+              "Chẩn đoán",
+              "Đục thủy tinh thể hai mắt, mắt phải nặng hơn"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Diễn tiến"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Ngày",
+              "Ghi nhận"
+            ],
+            [
+              "10/11/2026",
+              "Thị lực mắt phải: đếm ngón tay 1,5 m. Mắt trái: 1/10. Hẹn mổ mắt phải."
+            ],
+            [
+              "08/12/2026",
+              "Phẫu thuật thay thủy tinh thể mắt phải. Che mắt, nhỏ thuốc."
+            ],
+            [
+              "12/12/2026 16:30",
+              "Tái khám. Bỏ che mắt. Mắt phải có kính: 7/10. Cấp kính mới."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Dặn dò"
+        },
+        {
+          "t": "p",
+          "text": "Nhỏ thuốc ngày 4 lần. Tránh để nước bẩn vào mắt. Tái khám sau 2 tuần."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Bác sĩ điều trị: Huỳnh Thị Bảo Ngọc"
+          ]
+        }
+      ]
+    ]
+  }
+}

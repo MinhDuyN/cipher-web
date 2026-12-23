@@ -1,0 +1,46 @@
+{
+  "id": "EV013",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+      "TỔ ĐIỀU TRA VỤ VIỆC TẠI PHƯỜNG SA ĐÉC"
+    ],
+    "no": "BB-LK-07",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Chủ nhà đám giỗ · Lần 1",
+    "start": "15:50 ngày 13/12/2026",
+    "place": "Nhà ông Trương Văn Lợi",
+    "officer": "Điều tra viên Nguyễn Hoàng Duy",
+    "person": {
+      "code": "NV08",
+      "name": "Trương Văn Lợi",
+      "born": "1956 (70 tuổi)",
+      "job": "Nghỉ làm vườn",
+      "address": "Nhà cách Vườn mai Tạ Gia khoảng 350 m theo lối bờ mương",
+      "role": "Hàng xóm · SĐT: 0900 000 008"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Ông Thịnh dự giỗ nhà ông ra sao?",
+          "a": "Thằng Út qua hồi sáu giờ, mặc cái sơ mi nâu. Nó thuận tay trái nên tui xếp ngồi đầu bàn bên trái cho khỏi đụng cùi chỏ. Nó chạy chiếc Wave đen qua, dựng sau hè tui chỗ đầu lối bờ mương, cạnh chiếc y chang của thằng con tui."
+        },
+        {
+          "q": "Ông ấy có chụp hình trong bữa giỗ không?",
+          "a": "Có. Mới bưng nồi lẩu lên là nó giơ máy tự chụp với mâm, biểu khoan gắp để chụp cho đẹp."
+        },
+        {
+          "q": "Ông Thịnh có rời bàn lúc nào không?",
+          "a": "Có lúc nó đi ra phía sau, nói gọi điện. Tui lo tiếp khách, không coi đồng hồ. Hơn mười giờ nó xin tui cái khăn lau đầu."
+        },
+        {
+          "q": "Ông biết gì về vườn của ông Thịnh và cậu Phúc?",
+          "a": "Hồi trước tui dẹp lu, bể miệng hai cái, cho thằng Út một, cho thằng Phúc một đem về cho má nó trồng súng."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng lời mình trình bày và ký tên."
+  }
+}

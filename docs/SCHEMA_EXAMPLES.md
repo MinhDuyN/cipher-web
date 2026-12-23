@@ -369,7 +369,7 @@ Các mẫu tài liệu generic dưới đây dùng `data.pages`, gồm mảng c�
 
 ## MỤC D — Quy ước đặt tên file media và ID
 
-- **Case ID:** chữ thường, số và dấu `-` (ví dụ `case-mau` hoặc `case-002-chuyen-tau-dem`). Phải khớp nhau ở 3 nơi: `id` trong `server/cases/<case-id>.json`, tên thư mục `content/<case-id>/`, và tiền tố tên mọi file media `<case-id>_...`.
+- **Case ID:** chữ thường, số và dấu `-` (ví dụ `case-mau` hoặc `case-002-con-cua-me`). Phải khớp nhau ở 3 nơi: `id` trong `server/cases/<case-id>.json`, tên thư mục `content/<case-id>/`, và tiền tố tên mọi file media `<case-id>_...`.
 - **ID nội bộ vs Mã hiển thị:**
   - Nhân vật: `people[].id` là `nv01`, `nv02`...; thẻ ảnh trong `evidence[]` có `id: "char-nv01"`, `code: "NV01"`.
   - Chứng cứ: `evidence[].id` là `ev001`, `ev002`...; `evidence[].code` là `EV001`, `EV002`...

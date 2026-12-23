@@ -1,0 +1,46 @@
+{
+  "id": "EV024",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Điện thoại cá nhân · Tạ Văn Khương",
+    "sec": "SIM di động · 0900 000 001",
+    "call": [
+      [
+        "12/12 09:05",
+        "in",
+        "Dương Thị Mười · 0900 000 007",
+        "0:52"
+      ],
+      [
+        "12/12 17:48",
+        "out",
+        "Tạ Thị Ngọc Hân · 0900 000 002",
+        "6:14"
+      ],
+      [
+        "12/12 20:57",
+        "out",
+        "Tạ Minh Quân · 0900 000 003",
+        "Không bắt máy"
+      ],
+      [
+        "12/12 21:12",
+        "out",
+        "Đoàn Văn Thịnh · 0900 000 005",
+        "1:48"
+      ]
+    ],
+    "sms": [
+      [
+        "08:00",
+        "12/12/2026 · PK MẮT TÂM QUANG",
+        "Nhắc lịch: ông Tạ Văn Khương tái khám lúc 16:30 hôm nay."
+      ],
+      [
+        "10:22",
+        "12/12/2026 · NHÀ MẠNG",
+        "Gói cước của quý khách còn hiệu lực đến 28/12/2026."
+      ]
+    ]
+  }
+}

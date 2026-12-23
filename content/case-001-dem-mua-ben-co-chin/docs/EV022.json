@@ -1,0 +1,156 @@
+{
+  "id": "EV022",
+  "mau": "mau-hoa-don-bien-nhan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "TRẠM XĂNG DẦU PHÚ THUẬN",
+          "sub": "Phiếu bán lẻ PT-77310"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Nội dung",
+              "Ghi trên chứng từ"
+            ],
+            [
+              "Thời gian",
+              "12/12/2026 21:36"
+            ],
+            [
+              "Mặt hàng",
+              "Dầu DO"
+            ],
+            [
+              "Thành tiền",
+              "800.000đ"
+            ],
+            [
+              "Thanh toán QR",
+              "TẠ MINH QUÂN"
+            ],
+            [
+              "Cán bộ thu thập ghi bên lề",
+              "Trạm cách Vườn mai Tạ Gia khoảng 14 km"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "t": "title",
+          "text": "QUÁN CÀ PHÊ BỜ KÈ",
+          "sub": "Phiếu tính tiền BK-0442"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Nội dung",
+              "Ghi trên chứng từ"
+            ],
+            [
+              "Giờ vào",
+              "20:40"
+            ],
+            [
+              "Giờ thanh toán",
+              "12/12/2026 21:41"
+            ],
+            [
+              "Món",
+              "2 cà phê sữa, 1 trà nóng"
+            ],
+            [
+              "Thành tiền",
+              "65.000đ"
+            ],
+            [
+              "Thanh toán QR",
+              "NGÔ BÍCH LIÊN"
+            ],
+            [
+              "Cán bộ thu thập ghi bên lề",
+              "Quán cách Vườn mai Tạ Gia khoảng 400 m"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "t": "title",
+          "text": "CHÁO VỊT BẢY NHỎ",
+          "sub": "Biên nhận số 0961"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Nội dung",
+              "Ghi trên chứng từ"
+            ],
+            [
+              "Thời gian",
+              "12/12/2026 21:42"
+            ],
+            [
+              "Món",
+              "1 tô cháo, 1 dĩa gỏi vịt"
+            ],
+            [
+              "Thành tiền",
+              "55.000đ"
+            ],
+            [
+              "Thanh toán QR",
+              "LÊ HOÀNG PHÚC"
+            ],
+            [
+              "Cán bộ thu thập ghi bên lề",
+              "Quán cách Vườn mai Tạ Gia khoảng 6 km"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "t": "title",
+          "text": "NHÀ THUỐC AN HÒA PHÁT",
+          "sub": "Hóa đơn AHP-12873"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Nội dung",
+              "Ghi trên chứng từ"
+            ],
+            [
+              "Thời gian",
+              "12/12/2026 21:47"
+            ],
+            [
+              "Mặt hàng",
+              "Thuốc hạ sốt trẻ em, miếng dán hạ sốt"
+            ],
+            [
+              "Thành tiền",
+              "92.000đ"
+            ],
+            [
+              "Thanh toán QR",
+              "TẠ THỊ NGỌC HÂN"
+            ],
+            [
+              "Cán bộ thu thập ghi bên lề",
+              "Nhà thuốc cách Vườn mai Tạ Gia khoảng 5 km"
+            ]
+          ]
+        }
+      ]
+    ]
+  }
+}

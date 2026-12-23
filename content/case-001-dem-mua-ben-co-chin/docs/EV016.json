@@ -1,0 +1,135 @@
+{
+  "id": "EV016",
+  "mau": "mau-tin-nhan-chat",
+  "parts": [
+    {
+      "label": "Phần 1 · Trích xuất từ điện thoại Lê Hoàng Phúc",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Zalo · Hậu Cành Chiết",
+          "sub": "Ảnh chụp màn hình Zalo từ điện thoại Lê Hoàng Phúc (0900 000 004)",
+          "me": "Lê Hoàng Phúc",
+          "clock": "09:12",
+          "battery": "41%",
+          "blocks": [
+            {
+              "t": "day",
+              "text": "Thứ Bảy, 12/12/2026"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Tối nay có hàng không em, mai anh đi Chợ Lách sớm",
+              "time": "19:02"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Có. Mưa càng dễ, ổng ngủ sớm",
+              "time": "19:05",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "cắt được rồi anh",
+              "time": "21:20",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "mà lạ lắm, chỗ mối ghép còn xanh lè. cây mấy chục năm gì mà vậy?",
+              "time": "21:20",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Chụp anh coi",
+              "time": "21:22"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "tối thui, mai coi",
+              "time": "21:23",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "có đèn trong nhà, em dông đây",
+              "time": "21:29",
+              "st": "Đã xem"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Phần 2 · Trích xuất từ điện thoại Võ Đăng Khoa, chồng chị Tạ Thị Ngọc Hân",
+      "mau": "mau-tin-nhan-chat",
+      "data": {
+        "chat": {
+          "title": "Zalo · Vợ",
+          "sub": "Ảnh chụp màn hình Zalo từ điện thoại Võ Đăng Khoa",
+          "me": "Võ Đăng Khoa",
+          "clock": "22:40",
+          "battery": "63%",
+          "blocks": [
+            {
+              "t": "day",
+              "text": "Thứ Bảy, 12/12/2026"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Con bớt nóng chưa em",
+              "time": "21:30",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Đỡ rồi, nó ngủ. Em chạy đi mua thuốc",
+              "time": "21:33"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Em ghé lấy được sổ đỏ rồi, đi lối hông",
+              "time": "22:27"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Bơm bên vườn đang chạy, chắc ba tưới. Em không dám vô chào",
+              "time": "22:27"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Sau hè có chiếc Wave đen dựng tắt đèn, chắc khách của ba",
+              "time": "22:28"
+            },
+            {
+              "t": "msg",
+              "from": "me",
+              "text": "Sao em không nói với ba một tiếng",
+              "time": "22:30",
+              "st": "Đã xem"
+            },
+            {
+              "t": "msg",
+              "from": "them",
+              "text": "Nói là ba không cho vay đâu. Bữa trước em tính mở máy ba coi ba có hứa gì với anh Quân không, mà ba đổi mã máy thành ngày rước cổ, đủ sáu số, em chịu",
+              "time": "22:32"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

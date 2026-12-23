@@ -1,0 +1,113 @@
+{
+  "id": "EV012",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "Tủ điện thông minh vườn · Nhật ký vận hành",
+    "device": "Bộ điều khiển trụ bơm và đèn vườn",
+    "range": "11/12/2026 00:00 – 13/12/2026 06:30",
+    "cards": [
+      [
+        "Thiết bị",
+        "Bơm tưới, đèn vườn"
+      ],
+      [
+        "Lịch bơm đang lưu",
+        "06:00 – 06:20 hằng ngày"
+      ],
+      [
+        "Cách điều khiển",
+        "Hẹn giờ, nút tại trụ, ứng dụng"
+      ]
+    ],
+    "filter": [
+      "Tất cả thiết bị"
+    ],
+    "rows": [
+      [
+        "11/12 06:00",
+        "Bơm tưới",
+        "Lịch hẹn",
+        "Bật",
+        "ok"
+      ],
+      [
+        "11/12 06:20",
+        "Bơm tưới",
+        "Lịch hẹn",
+        "Tắt",
+        "ok"
+      ],
+      [
+        "11/12 18:00",
+        "Đèn vườn",
+        "Lịch hẹn",
+        "Bật",
+        "ok"
+      ],
+      [
+        "11/12 22:00",
+        "Đèn vườn",
+        "Lịch hẹn",
+        "Tắt",
+        "ok"
+      ],
+      [
+        "12/12 06:00",
+        "Bơm tưới",
+        "Lịch hẹn",
+        "Bật",
+        "ok"
+      ],
+      [
+        "12/12 06:20",
+        "Bơm tưới",
+        "Lịch hẹn",
+        "Tắt",
+        "ok"
+      ],
+      [
+        "12/12 15:10",
+        "Bơm tưới",
+        "Nút tại trụ",
+        "Bật",
+        "ok"
+      ],
+      [
+        "12/12 15:14",
+        "Bơm tưới",
+        "Nút tại trụ",
+        "Tắt",
+        "ok"
+      ],
+      [
+        "12/12 18:00",
+        "Đèn vườn",
+        "Lịch hẹn",
+        "Bật",
+        "ok"
+      ],
+      [
+        "12/12 21:58",
+        "Bơm tưới",
+        "Nút tại trụ",
+        "Bật",
+        "ok"
+      ],
+      [
+        "12/12 22:00",
+        "Đèn vườn",
+        "Lịch hẹn",
+        "Tắt",
+        "ok"
+      ],
+      [
+        "13/12 05:50",
+        "Bơm tưới",
+        "Nút tại trụ",
+        "Tắt",
+        "ok"
+      ]
+    ],
+    "foot": "Giờ thiết bị đồng bộ qua mạng, múi giờ GMT+7."
+  }
+}

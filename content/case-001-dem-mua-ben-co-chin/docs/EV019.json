@@ -1,0 +1,35 @@
+{
+  "id": "EV019",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh người bán gửi cho chị Ngô Bích Liên · Trích từ cuộc trò chuyện “Vườn Cội Nguồn”",
+    "src": "images/case-001-dem-mua-ben-co-chin_EV019_01.png",
+    "time": "Nhận lúc 10/12/2026 07:48",
+    "tags": [
+      {
+        "n": 1,
+        "x": 46,
+        "y": 66,
+        "label": "Mảnh sứ men lam nằm trong kẽ rễ ở gốc cây"
+      },
+      {
+        "n": 2,
+        "x": 50,
+        "y": 8,
+        "label": "Phía trên là mái che bằng lưới đen"
+      },
+      {
+        "n": 3,
+        "x": 83,
+        "y": 58,
+        "label": "Chiếc lu da bò sứt một mảng ở miệng"
+      },
+      {
+        "n": 4,
+        "x": 14,
+        "y": 80,
+        "label": "Bình xịt thuốc và cuộn dây kẽm uốn cành đặt trên nền đất"
+      }
+    ]
+  }
+}

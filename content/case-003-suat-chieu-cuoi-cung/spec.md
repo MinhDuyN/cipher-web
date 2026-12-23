@@ -23,7 +23,7 @@
 - **Nửa phụ lục:** ông Lâm và Hùng xé đôi khi cãi nhau lúc khoảng 22:20; mỗi người giữ một nửa.
 - **Cửa buồng chiếu:** Khải chèn mảnh phim dẫn vào hốc khóa nên quay lại không phải quẹt thẻ; nhật ký chỉ còn lượt 21:05.
 - **Khán giả:** suất cuối chỉ có sáu khách, ngồi các hàng cuối, không ai để ý người đội mũ.
-- **Sai sót của Khải:** để sót mảnh băng (có vân tay) ở cước; giấu phong bì và điện thoại SIM lạ trong buồng; mảnh phim còn kẹt trong hốc khóa; bóng F07 vẫn ngồi đó sau giờ anh nói đã về.
+- **Sai sót của Khải:** để sót mảnh băng dính băng ở cước; giấu phong bì và điện thoại SIM lạ trong buồng; mảnh phim còn kẹt trong hốc khóa; bóng F07 vẫn ngồi đó sau giờ anh nói đã về.
 
 ## A3. Bảng nhân vật [PUBLIC trừ cột động cơ và sự thật]
 
@@ -100,7 +100,7 @@ Sổ tay điều tra (tự suy luận, không phải nộp):
 - Ông Lâm có thật tự ngã trong phòng khóa không?
 - Lời khai nào đang được một nguồn độc lập ủng hộ?
 
-**Câu chấm điểm** `st0-half`: Nửa tờ phụ lục cạnh xác đến phòng máy cũ bằng cách nào?
+**Câu chấm điểm** `st0-half`: Nửa tờ phụ lục dưới sàn phòng máy cũ cho phép kết luận điều gì?
 - `hung`: Ông Hùng đánh rơi khi gây án.
 - `lam`: Ông Lâm tự mang theo nửa mình giữ.
 - `proxy`: Ông Hùng nhờ người khác mang lên đặt lại.
@@ -108,7 +108,7 @@ Sổ tay điều tra (tự suy luận, không phải nộp):
 
 ### Chặng 2 · Điều màn ảnh nói
 
-Phim chưa đứt giây nào, nên ai cũng tin người chiếu phim ở trong buồng. Hãy tìm xem lời nào không đứng được trước chính màn ảnh.
+Có một lời khai không đứng được trước thứ mà cả khán phòng đều nhìn thấy nhưng không ai để ý.
 
 Sổ tay điều tra (tự suy luận, không phải nộp):
 - Thư và Mai ở đâu trong giờ tử vong?
@@ -116,7 +116,7 @@ Sổ tay điều tra (tự suy luận, không phải nộp):
 - Có bao nhiêu người viết giờ kiểu “22g50”?
 - Nhật ký cửa cho phép kết luận gì, và không cho phép kết luận gì?
 
-**Câu chấm điểm** `st1-screen`: Lúc 22:50, lời khai của ai bị chính màn ảnh phản lại, và điều gì thật sự đã xảy ra? Nộp HAI chứng cứ.
+**Câu chấm điểm** `st1-screen`: Đó là lời khai của ai, và điều gì thật sự đã xảy ra? Nộp HAI chứng cứ.
 - `late`: Người đó rời rạp muộn hơn giờ đã khai.
 - `inside`: Người đó ở trong rạp, không ở ngoài.
 - `joined`: Người đó không làm thao tác đã khai; phim được chuẩn bị để tự chạy tiếp.
@@ -131,7 +131,7 @@ Sổ tay điều tra (tự suy luận, không phải nộp):
 - Ai có mặt đêm đó liên quan đến người trực năm 2004?
 - Lời khai mới của Khải khớp với những giờ nào, và không khớp với giờ nào?
 
-**Câu chấm điểm** `st2-seat`: Ai ngồi ghế F07 trong giờ ông Lâm tử vong?
+**Câu chấm điểm** `st2-seat`: Đối chiếu lời khai bổ sung: điều gì đúng về ghế F07 trong đêm đó?
 - `khai`: Trần Quốc Khải, đúng như lời khai mới.
 - `none`: Không ai cả: đó là đồ vật được dựng thành hình người.
 - `nam`: Lê Hoài Nam, sau khi lẻn vào rạp.
@@ -159,7 +159,7 @@ Sổ tay điều tra (tự suy luận, không phải nộp):
 | 1 | st0-half | lam | — | EV016 | Hai người xé đôi phụ lục lúc 22:20. Nửa của ông Hùng vẫn ở trong tay ông ngoài bãi xe và ghép đúng mép rách với nửa ở hiện trường. |
 | 2 | st1-screen | joined | NV03 | EV008 + EV020 | Theo lịch, 22:55 phải là máy 1 (hình sạch) và 23:15 phải là máy 2 (có vệt). Thực tế ngược lại, và trong buồng còn dải phim nối dài gấp đôi. |
 | 3 | st2-seat | none | — | EV008 | Khải nói đã rời ghế lúc 23:05 để về buồng, nhưng 23:15 cái bóng vẫn ngồi nguyên tư thế. |
-| 4 | st3-conclusion | b | NV03 | EV024 + EV025 | Vân tay, SIM hẹn gặp và phong bì dính máu chỉ về Khải. Cuống vé là của ông Lâm giữ hai mươi năm, ông đặt lên bàn để mở lời. |
+| 4 | st3-conclusion | b | NV03 | EV024 + EV025 | SIM hẹn gặp, phong bì dính máu, áo mũ và cuộn băng nối dẫn về Khải. Cuống vé là của ông Lâm giữ hai mươi năm, ông đặt lên bàn để mở lời. |
 
 Mật khẩu két: `0723` (EV006: ghế trước, cuộn sau; EV002: ghế F07; EV001: cuộn 23).
 
@@ -297,7 +297,7 @@ Mật khẩu két: `0723` (EV006: ghế trước, cuộn sau; EV002: ghế F07; 
 
 ### EV025 — file: content/case-003-suat-chieu-cuoi-cung/docs/EV025.json
 ```json
-{"id":"EV025","mau":"mau-thu-tay-so-ghi-chep","data":{"pages":[{"paper":"plain","ink":"#202020","blocks":[{"t":"dt","text":"Ghi chép riêng · 11/08/2024"},{"t":"text","text":"Lúc tôi nói với Hùng nhận đủ tiền sẽ đốt sổ kho, có đứa đứng ngay ngoài cửa. Nó nghe hết."}]},{"paper":"plain","ink":"#202020","blocks":[{"t":"dt","text":"13/08/2024, trước suất cuối"},{"t":"text","text":"Thế nào nó cũng hẹn. Tôi sẽ mang bản sao trong phong bì, bản gốc nằm lại trong két."},{"t":"i","text":"Cuống vé của con Hương tôi giữ trong ví hai mươi năm. Tối nay gặp nó, tôi đặt lên bàn trước rồi mới dám nói."},{"t":"sg","text":"Lâm"}]}]}}
+{"id":"EV025","mau":"mau-thu-tay-so-ghi-chep","data":{"pages":[{"paper":"plain","ink":"#202020","blocks":[{"t":"dt","text":"Ghi chép riêng · 11/08/2024"},{"t":"text","text":"Lúc tôi nói với Hùng nhận đủ tiền sẽ đốt sổ kho, có đứa đứng ngay ngoài cửa. Nó nghe hết."}]},{"paper":"plain","ink":"#202020","blocks":[{"t":"dt","text":"13/08/2024, trước suất cuối"},{"t":"text","text":"Thế nào nó cũng hẹn. Tôi sẽ mang bản sao trong phong bì, bản gốc nằm lại trong két."},{"t":"i","text":"Cuống vé của con Hương tôi giữ trong ví hai mươi năm. Tối nay phải đưa nó ra trước, không thì tôi không mở miệng được."},{"t":"sg","text":"Lâm"}]}]}}
 ```
 
 ### EV026 — file: content/case-003-suat-chieu-cuoi-cung/docs/EV026.json
@@ -1052,23 +1052,23 @@ Mật khẩu két: `0723` (EV006: ghế trước, cuộn sau; EV002: ghế F07; 
     {
      "id": "st0-half",
      "type": "choice",
-     "question": "Nửa tờ phụ lục cạnh xác đến phòng máy cũ bằng cách nào?",
+     "question": "Nửa tờ phụ lục dưới sàn phòng máy cũ cho phép kết luận điều gì?",
      "options": [
       {
        "id": "hung",
-       "label": "Ông Hùng đánh rơi khi gây án."
+       "label": "Ông Hùng đã có mặt trong phòng vào lúc ông Lâm gặp nạn."
       },
       {
        "id": "lam",
-       "label": "Ông Lâm tự mang theo nửa mình giữ."
+       "label": "Đó là phần ông Lâm giữ và mang theo khi lên tầng hai."
       },
       {
        "id": "proxy",
-       "label": "Ông Hùng nhờ người khác mang lên đặt lại."
+       "label": "Nó được gửi lên phòng từ trước để làm cớ hẹn ông Lâm."
       },
       {
        "id": "thu",
-       "label": "Thư lấy từ phòng làm việc rồi mang lên."
+       "label": "Có người lấy nó từ phòng làm việc để hướng nghi ngờ sang bên mua."
       }
      ],
      "answer": "lam",
@@ -1090,8 +1090,8 @@ Mật khẩu két: `0723` (EV006: ghế trước, cuộn sau; EV002: ghế F07; 
   },
   {
    "id": "ST01",
-   "title": "Chặng 2 · Điều màn ảnh nói",
-   "leadIn": "Phim chưa đứt giây nào, nên ai cũng tin người chiếu phim ở trong buồng. Hãy tìm xem lời nào không đứng được trước chính màn ảnh.\n\nSổ tay điều tra (tự suy luận, không phải nộp):\n• Thư và Mai ở đâu trong giờ tử vong?\n• Cửa phòng máy cũ có thể bị khóa từ ngoài không?\n• Có bao nhiêu người viết giờ kiểu “22g50”?\n• Nhật ký cửa cho phép kết luận gì, và không cho phép kết luận gì?",
+   "title": "Chặng 2 · Đêm chiếu không đứt đoạn",
+   "leadIn": "Có một lời khai không đứng được trước thứ mà cả khán phòng đều nhìn thấy nhưng không ai để ý.\n\nSổ tay điều tra (tự suy luận, không phải nộp):\n• Thư và Mai ở đâu trong giờ tử vong?\n• Cửa phòng máy cũ có thể bị khóa từ ngoài không?\n• Có bao nhiêu người viết giờ kiểu “22g50”?\n• Nhật ký cửa cho phép kết luận gì, và không cho phép kết luận gì?",
    "outro": "Ngoại phạm chắc nhất đã sụp. Trần Quốc Khải không chối việc nối phim, nhưng khai rằng mình chỉ xuống khán phòng ngồi.",
    "explain": "Rời buồng chưa có nghĩa là giết người.",
    "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
@@ -1099,23 +1099,23 @@ Mật khẩu két: `0723` (EV006: ghế trước, cuộn sau; EV002: ghế F07; 
     {
      "id": "st1-screen",
      "type": "choice",
-     "question": "Lúc 22:50, lời khai của ai bị chính màn ảnh phản lại, và điều gì thật sự đã xảy ra? Nộp HAI chứng cứ.",
+     "question": "Đó là lời khai của ai, và điều gì thật sự đã xảy ra? Nộp HAI chứng cứ.",
      "options": [
       {
        "id": "late",
-       "label": "Người đó rời rạp muộn hơn giờ đã khai."
+       "label": "Người đó rời rạp muộn hơn nhiều so với giờ đã khai."
       },
       {
        "id": "inside",
-       "label": "Người đó ở trong rạp, không ở ngoài."
+       "label": "Người đó ở trong rạp suốt khoảng thời gian khai là ở ngoài."
       },
       {
        "id": "joined",
-       "label": "Người đó không làm thao tác đã khai; phim được chuẩn bị để tự chạy tiếp."
+       "label": "Việc người đó khai đã làm không hề được thực hiện bằng tay."
       },
       {
        "id": "longer",
-       "label": "Người đó vắng vị trí lâu hơn đã khai."
+       "label": "Người đó có làm việc đã khai, nhưng làm sớm hơn giờ đã kể."
       }
      ],
      "answer": "joined",
@@ -1148,23 +1148,23 @@ Mật khẩu két: `0723` (EV006: ghế trước, cuộn sau; EV002: ghế F07; 
     {
      "id": "st2-seat",
      "type": "choice",
-     "question": "Ai ngồi ghế F07 trong giờ ông Lâm tử vong?",
+     "question": "Đối chiếu lời khai bổ sung: điều gì đúng về ghế F07 trong đêm đó?",
      "options": [
       {
        "id": "khai",
-       "label": "Trần Quốc Khải, đúng như lời khai mới."
+       "label": "Khải ngồi ở đó liên tục, đúng khoảng giờ anh ta vừa khai."
       },
       {
        "id": "none",
-       "label": "Không ai cả: đó là đồ vật được dựng thành hình người."
+       "label": "Suốt thời gian đó, ở ghế ấy không hề có người nào ngồi."
       },
       {
        "id": "nam",
-       "label": "Lê Hoài Nam, sau khi lẻn vào rạp."
+       "label": "Khải ngồi ở đó lúc đầu, về sau một người khác thế chỗ."
       },
       {
        "id": "guest",
-       "label": "Một khách xem suất cuối."
+       "label": "Người ngồi ở đó là một khách xem, Khải nhận là mình."
       }
      ],
      "answer": "none",
@@ -1195,27 +1195,27 @@ Mật khẩu két: `0723` (EV006: ghế trước, cuộn sau; EV002: ghế F07; 
     {
      "id": "st3-conclusion",
      "type": "choice",
-     "question": "Ai giết ông Lâm? Cánh cửa được khóa thế nào và ai đặt cuống vé? Nộp HAI chứng cứ: một đặt hung thủ vào hiện trường, một giải thích cuống vé.",
+     "question": "Ai giết ông Lâm, và hai chi tiết cửa chốt, cuống vé được giải thích thế nào? Nộp HAI chứng cứ.",
      "options": [
       {
        "id": "a",
-       "label": "Kéo chốt từ ngoài bằng cước; hung thủ đặt cuống vé để báo thù."
+       "label": "Chốt được kéo từ ngoài; hung thủ đặt cuống vé để nhắn lại."
       },
       {
        "id": "b",
-       "label": "Kéo chốt từ ngoài bằng cước; ông Lâm tự đặt cuống vé để mở lời thú nhận."
+       "label": "Chốt được kéo từ ngoài; ông Lâm đã tự đặt cuống vé."
       },
       {
        "id": "c",
-       "label": "Ông Lâm tự gạt chốt; ông đặt cuống vé trước khi ngã."
+       "label": "Ông Lâm tự gạt chốt sau khi bị đánh; ông tự đặt cuống vé."
       },
       {
        "id": "d",
-       "label": "Khóa bằng chìa dự phòng; hung thủ đặt cuống vé để đánh lạc hướng."
+       "label": "Ông Lâm tự gạt chốt sau khi bị đánh; hung thủ đặt vé từ trước."
       }
      ],
      "answer": "b",
-     "explain": "Vân tay, SIM hẹn gặp và phong bì dính máu chỉ về Khải. Cuống vé là của ông Lâm giữ hai mươi năm, ông đặt lên bàn để mở lời.",
+     "explain": "SIM hẹn gặp, phong bì dính máu, áo mũ và cuộn băng nối dẫn về Khải. Cuống vé là của ông Lâm giữ hai mươi năm, ông đặt lên bàn để mở lời.",
      "wrongMessage": "Chưa đúng. Hãy xem lại cả kết luận lẫn chứng cứ.",
      "hints": [
       "Thứ gì rời phòng máy cũ cùng hung thủ?",

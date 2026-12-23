@@ -187,6 +187,11 @@ function BoardEvidenceCardInner({
                   NẠN NHÂN
                 </span>
               )}
+              {characterMeta.role === 'Cán bộ điều tra' && (
+                <span className="pointer-events-none absolute top-2 left-2 border border-[#1a1917] bg-[#f4efe4]/95 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-wide text-[#1a1917] shadow-sm">
+                  CÁN BỘ ĐIỀU TRA
+                </span>
+              )}
             </div>
           </div>
 

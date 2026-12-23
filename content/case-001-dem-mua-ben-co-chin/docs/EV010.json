@@ -1,0 +1,46 @@
+{
+  "id": "EV010",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+      "TỔ ĐIỀU TRA VỤ VIỆC TẠI PHƯỜNG SA ĐÉC"
+    ],
+    "no": "BB-LK-05",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người hỏi mua cây · Lần 1",
+    "start": "14:40 ngày 13/12/2026",
+    "place": "Trụ sở làm việc của tổ điều tra, phường Sa Đéc",
+    "officer": "Điều tra viên Nguyễn Hoàng Duy",
+    "person": {
+      "code": "NV06",
+      "name": "Ngô Bích Liên",
+      "born": "1982 (44 tuổi)",
+      "job": "Thương lái mai kiểng",
+      "address": "Đang tạm trú tại một nhà nghỉ ở phường Cao Lãnh",
+      "role": "Khách hỏi mua cây của nạn nhân · SĐT: 0900 000 006"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Chị quen ông Khương thế nào?",
+          "a": "Dân buôn mai miền Tây ai không nghe cây chín chi của ổng. Tui ghé coi vài lần, pha trà mời thì ổng uống, nói tới bán thì ổng đứng dậy."
+        },
+        {
+          "q": "Chị đã đặt cọc hay thỏa thuận mua chưa?",
+          "a": "Tui mới coi cây, chưa cọc gì hết. Cây của người ta chưa chịu bán, tui cọc cho ai?"
+        },
+        {
+          "q": "Tối 12/12 chị ở đâu?",
+          "a": "Ở nhà nghỉ bên Cao Lãnh. Mưa gió vậy tui qua Sa Đéc làm chi."
+        },
+        {
+          "q": "Lần gần nhất chị thấy cây là khi nào?",
+          "a": "Đầu tháng mười một, trước khi ổng đem đi dưỡng. Cây đó nhìn một lần là nhớ cái dáng."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng lời mình trình bày và ký tên."
+  }
+}

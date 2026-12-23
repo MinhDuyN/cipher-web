@@ -1,0 +1,89 @@
+{
+  "id": "EV004",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "app": "Trích xuất camera · Cổng trước và đầu hẻm",
+    "blocks": [
+      {
+        "t": "frame",
+        "cam": "C1 · Cổng trước",
+        "time": "12/12/2026 20:22",
+        "src": "images/case-001-dem-mua-ben-co-chin_EV004_01.png",
+        "corner": "Xe bán tải trắng đỗ sát cổng. Người mặc sơ mi sáng màu che đầu chạy vào."
+      },
+      {
+        "t": "frame",
+        "cam": "C1 · Cổng trước",
+        "time": "12/12/2026 20:55",
+        "src": "images/case-001-dem-mua-ben-co-chin_EV004_02.png",
+        "corner": "Người mặc áo mưa xanh, cổ tay áo có vạch sáng, lên xe bán tải trắng."
+      },
+      {
+        "t": "frame",
+        "cam": "C2 · Đầu hẻm",
+        "time": "12/12/2026 21:05",
+        "src": "images/case-001-dem-mua-ben-co-chin_EV004_03.png",
+        "corner": "Xe máy màu đỏ có hình dán con trâu chạy vào. Người lái mặc áo mưa xanh, kẹp một bao dẹt."
+      },
+      {
+        "t": "frame",
+        "cam": "C2 · Đầu hẻm",
+        "time": "12/12/2026 21:31",
+        "src": "images/case-001-dem-mua-ben-co-chin_EV004_04.png",
+        "corner": "Xe máy màu đỏ chạy ra. Bao buộc sau yên đã căng."
+      },
+      {
+        "t": "log",
+        "title": "Bảng mốc chuyển động hai camera",
+        "rows": [
+          [
+            "19:52:10",
+            "C2 · Người đi bộ xách bịch đá vào hẻm",
+            "Trời chưa mưa"
+          ],
+          [
+            "20:22:04",
+            "C1 · Bán tải trắng dừng trước cổng",
+            ""
+          ],
+          [
+            "20:31:47",
+            "C2 · Hai người che chung dù đi ra",
+            ""
+          ],
+          [
+            "20:47:19",
+            "C2 · Xe đạp chở thùng xốp đi vào",
+            ""
+          ],
+          [
+            "20:55:33",
+            "C1 · Bán tải trắng rời cổng",
+            ""
+          ],
+          [
+            "21:05:12",
+            "C2 · Xe máy đỏ vào hẻm",
+            ""
+          ],
+          [
+            "21:18:40",
+            "C2 · Chó chạy ngang",
+            ""
+          ],
+          [
+            "21:31:06",
+            "C2 · Xe máy đỏ ra khỏi hẻm",
+            ""
+          ],
+          [
+            "21:50:22",
+            "C2 · Xe máy đen chở hai thùng đi ngang đầu hẻm",
+            "Không rẽ vào"
+          ]
+        ],
+        "note": "Hai camera không ghi âm, không nhìn thấy lối hông và lối bờ mương."
+      }
+    ]
+  }
+}

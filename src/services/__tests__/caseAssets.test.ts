@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe('dynamic case image resolution', () => {
-  it('resolves every runtime case-002-chuyen-tau-dem and reference case-mau asset accurately', () => {
+  it('resolves every runtime case-002-con-cua-me and reference case-mau asset accurately', () => {
     const contentDir = join(import.meta.dirname, '..', '..', '..', 'content');
     const caseDataPath = join(
       import.meta.dirname,
@@ -38,34 +38,35 @@ describe('dynamic case image resolution', () => {
       '..',
       'server',
       'cases',
-      'case-002-chuyen-tau-dem.json',
+      'case-002-con-cua-me.json',
     );
-    const runtimeAssets = listCaseAssets(contentDir, 'case-002-chuyen-tau-dem');
+    const runtimeAssets = listCaseAssets(contentDir, 'case-002-con-cua-me');
 
-    expect(runtimeAssets).toHaveLength(23);
-    for (const code of ['NV01', 'NV02', 'NV03', 'NV04', 'NV05', 'NV06', 'NV07', 'NV08', 'NV09']) {
+    expect(runtimeAssets).toHaveLength(18);
+    for (const code of ['NV01', 'NV02', 'NV03', 'NV04', 'NV05', 'NV06', 'NV07']) {
       expect(
-        getCaseAssetsForCode(contentDir, 'case-002-chuyen-tau-dem', code).map(
+        getCaseAssetsForCode(contentDir, 'case-002-con-cua-me', code).map(
           asset => asset.filename,
         ),
-      ).toEqual([`case-002-chuyen-tau-dem_${code}_01.jpg`]);
+      ).toEqual([`case-002-con-cua-me_${code}_01.jpg`]);
     }
-    expect(getCaseAssetsForCode(contentDir, 'case-002-chuyen-tau-dem', 'NV01')[0]?.assetId).toBe(
+    expect(getCaseAssetsForCode(contentDir, 'case-002-con-cua-me', 'NV01')[0]?.assetId).toBe(
       'nv1-1',
     );
     expect(
-      getCaseAssetsForCode(contentDir, 'case-002-chuyen-tau-dem', 'EV002').map(
+      getCaseAssetsForCode(contentDir, 'case-002-con-cua-me', 'EV002').map(
         asset => asset.filename,
       ),
-    ).toEqual(['case-002-chuyen-tau-dem_EV002_01.png']);
+    ).toEqual(['case-002-con-cua-me_EV002_01.png']);
     expect(
-      getCaseAssetsForCode(contentDir, 'case-002-chuyen-tau-dem', 'EV009').map(
+      getCaseAssetsForCode(contentDir, 'case-002-con-cua-me', 'EV010').map(
         asset => asset.filename,
       ),
     ).toEqual([
-      'case-002-chuyen-tau-dem_EV009_01.png',
-      'case-002-chuyen-tau-dem_EV009_02.png',
-      'case-002-chuyen-tau-dem_EV009_03.png',
+      'case-002-con-cua-me_EV010_01.png',
+      'case-002-con-cua-me_EV010_02.png',
+      'case-002-con-cua-me_EV010_03.png',
+      'case-002-con-cua-me_EV010_04.png',
     ]);
     expect(runtimeAssets.some(asset => asset.code === 'cover')).toBe(true);
     expect(runtimeAssets.some(asset => asset.code === 'transition')).toBe(true);
@@ -73,17 +74,17 @@ describe('dynamic case image resolution', () => {
 
     const caseData = JSON.parse(readFileSync(caseDataPath, 'utf8'));
     const cameraEvidence = caseData.evidence.find(
-      (item: { code: string }) => item.code === 'EV009',
+      (item: { code: string }) => item.code === 'EV010',
     );
     expect(cameraEvidence).toMatchObject({
-      folder: 'train-ops',
+      folder: 'hs01',
       stage: 0,
       template: 'mau-camera-giam-sat',
-      data: { source: 'content/case-002-chuyen-tau-dem/docs/EV009.json' },
+      data: { source: 'content/case-002-con-cua-me/docs/EV010.json' },
     });
     expect(
-      getCaseAssetsForCode(contentDir, 'case-002-chuyen-tau-dem', cameraEvidence.code),
-    ).toHaveLength(3);
+      getCaseAssetsForCode(contentDir, 'case-002-con-cua-me', cameraEvidence.code),
+    ).toHaveLength(4);
 
     // Also verify reference fixture content/case-mau assets & audio
     const sampleAssets = listCaseAssets(contentDir, 'case-mau');

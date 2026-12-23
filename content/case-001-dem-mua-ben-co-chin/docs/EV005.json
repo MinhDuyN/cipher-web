@@ -1,0 +1,29 @@
+{
+  "id": "EV005",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh lồng khung trên vách nhà · Ông bà Khương bên Cô Chín, Tết 2019",
+    "src": "images/case-001-dem-mua-ben-co-chin_EV005_01.png",
+    "time": "Tết Kỷ Hợi 2019",
+    "tags": [
+      {
+        "n": 1,
+        "x": 50,
+        "y": 68,
+        "label": "Mảnh sứ men lam kẹt giữa hai rễ ở gốc phía nam"
+      },
+      {
+        "n": 2,
+        "x": 30,
+        "y": 42,
+        "label": "Người phụ nữ cầm bình tưới nhỏ, đứng sát chậu"
+      },
+      {
+        "n": 3,
+        "x": 76,
+        "y": 18,
+        "label": "Dải giấy đỏ ngày Tết treo trên cành"
+      }
+    ]
+  }
+}

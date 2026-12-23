@@ -10,6 +10,7 @@ interface DocumentaryPlaceholderProps {
   sealed?: boolean;
   assetUrl?: string;
   minimalOverlay?: boolean;
+  overlayLabel?: string;
 }
 
 const VARIANT_CLASSES: Record<NonNullable<DocumentaryPlaceholderProps['variant']>, string> = {
@@ -31,6 +32,7 @@ export function DocumentaryPlaceholder({
   sealed = false,
   assetUrl,
   minimalOverlay = false,
+  overlayLabel,
 }: DocumentaryPlaceholderProps) {
   const [failedAssetUrl, setFailedAssetUrl] = useState<string | null>(null);
   const hasAsset = Boolean(assetUrl && failedAssetUrl !== assetUrl);
@@ -63,6 +65,11 @@ export function DocumentaryPlaceholder({
           className="absolute inset-0 z-0 h-full w-full object-cover"
           onError={() => setFailedAssetUrl(assetUrl ?? null)}
         />
+      )}
+      {hasAsset && overlayLabel && (
+        <span className="absolute top-3 left-3 z-20 border border-[#1a1917] bg-[#f4efe4]/95 px-2 py-1 font-mono text-[10px] font-bold tracking-wider text-[#1a1917]">
+          {overlayLabel}
+        </span>
       )}
       {!minimalOverlay && (
         <>

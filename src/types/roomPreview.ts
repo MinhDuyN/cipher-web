@@ -64,6 +64,7 @@ export interface RoomSettings {
   showGrid: boolean;
   showConnections: boolean;
   showPinRotation: boolean;
+  bgmVolume: number;
 }
 
 export type ActiveRoomPanel = 'mission' | 'library' | 'operations' | null;

@@ -1,0 +1,34 @@
+{
+  "id": "EV020",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Zalo · Nhóm Xóm Rạch Mai",
+      "sub": "Trích xuất nhóm Zalo từ điện thoại Đoàn Văn Thịnh (0900 000 005)",
+      "me": "Đoàn Văn Thịnh",
+      "clock": "22:04",
+      "battery": "48%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Thứ Bảy, 12/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tui còn ngồi đây nghen, lẩu mới bưng lên.",
+          "time": "22:03",
+          "attachmentEvidenceId": "ev020",
+          "st": "Đã gửi"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Thành viên nhóm",
+          "text": "Thấy rồi, mưa vậy chắc mọi người còn ngồi trong hiên.",
+          "time": "22:04"
+        }
+      ]
+    }
+  }
+}

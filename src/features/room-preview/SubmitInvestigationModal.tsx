@@ -177,7 +177,7 @@ export function SubmitInvestigationModal({
               {/* 1. Suspect / Target selection */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  1. Chọn đối tượng nghi vấn
+                  Hướng nghi vấn ban đầu · có thể đổi sau khi đối chiếu chứng cứ
                 </p>
                 <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
                   {suspectOptions.map((suspect) => {
@@ -218,7 +218,7 @@ export function SubmitInvestigationModal({
               {/* 2. Supporting evidence cards */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  2. Chọn chứng cứ hỗ trợ ({selectedEvidenceIds.length} đã chọn)
+                  Chứng cứ nâng đỡ kết luận ({selectedEvidenceIds.length} đã chọn)
                 </p>
                 <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
                   {supportingEvidence.map((item) => {
@@ -263,7 +263,7 @@ export function SubmitInvestigationModal({
               {/* 3. Structured relationship / conclusion selection */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  3. Chọn mối liên hệ / kết luận
+                  Cách giải thích khớp với chứng cứ
                 </p>
                 <div className="mt-2.5 space-y-2">
                   {conclusionOptions.map((option) => {

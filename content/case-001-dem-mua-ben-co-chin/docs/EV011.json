@@ -1,0 +1,52 @@
+{
+  "id": "EV011",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+      "TỔ ĐIỀU TRA VỤ VIỆC TẠI PHƯỜNG SA ĐÉC"
+    ],
+    "no": "BB-LK-06",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người làm chứng · Lần 1",
+    "start": "08:20 ngày 13/12/2026",
+    "place": "Quán nước đầu hẻm",
+    "officer": "Điều tra viên Nguyễn Hoàng Duy",
+    "person": {
+      "code": "NV07",
+      "name": "Dương Thị Mười",
+      "born": "1965 (61 tuổi)",
+      "job": "Bán quán nước đầu hẻm",
+      "address": "Đầu hẻm vào Vườn mai Tạ Gia",
+      "role": "Hàng xóm · SĐT: 0900 000 007"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Tối qua bà thấy gì?",
+          "a": "Tám giờ hơn là mưa nặng hột rồi. Cái xe bán tải trắng của thằng Quân đậu ngay cổng, gần chín giờ mới đi."
+        },
+        {
+          "q": "Sau đó còn ai vô hẻm?",
+          "a": "Chiếc xe đỏ dán hình con trâu chạy vô hồi hơn chín giờ. Cả xóm có một chiếc đó, của thằng nhỏ làm cho ông Sáu."
+        },
+        {
+          "q": "Bà có đi đâu trong tối đó không?",
+          "a": "Tui qua quán Bờ Kè mua thêm đá, thấy một cô mặc áo mưa tím ngồi coi điện thoại, kính gọng vàng. Cổ có tới coi mai mấy lần."
+        },
+        {
+          "q": "Còn xe nào khác bà để ý?",
+          "a": "Thằng con ông Năm Lợi chạy xe đen chở đồ giỗ qua lại suốt, tui không đếm."
+        }
+      ],
+      [
+        {
+          "q": "Ông Thịnh với ông Khương thân nhau không?",
+          "a": "Thân. Chị Nhàn vợ ổng nấu canh chua là bưng qua. Ổng kêu cây mai của ông Sáu bằng “cổ”, như kêu người ta vậy."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng lời mình trình bày và ký tên."
+  }
+}

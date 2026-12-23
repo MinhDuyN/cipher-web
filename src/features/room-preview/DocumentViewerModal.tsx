@@ -647,6 +647,11 @@ export function DocumentViewerModal({
                       NẠN NHÂN
                     </span>
                   )}
+                  {characterMeta.role === 'Cán bộ điều tra' && (
+                    <span className="pointer-events-none absolute top-3 left-3 border border-[#1a1917] bg-[#f4efe4]/95 px-2 py-1 font-mono text-[10px] font-bold tracking-wide text-[#1a1917]">
+                      CÁN BỘ ĐIỀU TRA
+                    </span>
+                  )}
                 </div>
                 <figcaption className="pt-3.5 px-0.5 text-left font-mono text-[13.5px] font-semibold tracking-tight text-[#1a1917]">
                   {characterMeta.polaroidCaption}

@@ -1,0 +1,35 @@
+{
+  "id": "EV002",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh hiện trường · Gốc mai Cô Chín và bờ mương",
+    "src": "images/case-001-dem-mua-ben-co-chin_EV002_01.png",
+    "time": "13/12/2026 06:40",
+    "tags": [
+      {
+        "n": 1,
+        "x": 24,
+        "y": 70,
+        "label": "Kính lúp cán gỗ và đèn pin đã tắt nằm trên vành chậu"
+      },
+      {
+        "n": 2,
+        "x": 47,
+        "y": 63,
+        "label": "Gốc phía nam: đất mới bị bới, đoạn rễ lộ ra trơn nhẵn, không có vật gì kẹt trong rễ"
+      },
+      {
+        "n": 3,
+        "x": 82,
+        "y": 44,
+        "label": "Vòi tưới còn cuộn gọn trên giá"
+      },
+      {
+        "n": 4,
+        "x": 61,
+        "y": 24,
+        "label": "Một mặt cắt cành còn mới ở phía sau tán cây"
+      }
+    ]
+  }
+}

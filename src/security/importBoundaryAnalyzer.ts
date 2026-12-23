@@ -151,6 +151,7 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/services/asyncTypes.ts',
   'src/services/caseRepository.ts',
   'src/services/playerSessionRepository.ts',
+  'src/services/roomAudio.ts',
 
   // Player-safe domain & UI types (zero Owner-only symbols)
   'src/types/case.ts',

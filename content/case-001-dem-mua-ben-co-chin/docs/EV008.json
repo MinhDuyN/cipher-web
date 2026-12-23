@@ -1,0 +1,46 @@
+{
+  "id": "EV008",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+      "TỔ ĐIỀU TRA VỤ VIỆC TẠI PHƯỜNG SA ĐÉC"
+    ],
+    "no": "BB-LK-03",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Con trai nạn nhân · Lần 1",
+    "start": "10:30 ngày 13/12/2026",
+    "place": "Nhà chính Vườn mai Tạ Gia, phường Sa Đéc",
+    "officer": "Điều tra viên Nguyễn Hoàng Duy",
+    "person": {
+      "code": "NV03",
+      "name": "Tạ Minh Quân",
+      "born": "1988 (38 tuổi)",
+      "job": "Chủ kho phân bón",
+      "address": "Kho và nhà ở tại phường Cao Lãnh",
+      "role": "Con trai nạn nhân · SĐT: 0900 000 003"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Tối 12/12 anh ở đâu?",
+          "a": "Tối đó tôi ở kho Cao Lãnh, không về nhà ba. Cuối năm hàng về dồn dập, tôi kiểm tới khuya."
+        },
+        {
+          "q": "Ông Khương có gọi cho anh không?",
+          "a": "Sáng ra mới thấy cuộc gọi nhỡ của ba. Cái đồng hồ thông minh đeo tay trái rung mà tôi không để ý."
+        },
+        {
+          "q": "Giữa anh và ông Khương có bất đồng về cây mai không?",
+          "a": "Có bàn. Cây đó người ta trả giá cao, ba già rồi, giữ làm chi cho cực. Tôi chỉ bàn với ba, chưa nhận tiền hay hứa giao cây cho ai."
+        },
+        {
+          "q": "Anh thấy ai đáng lưu ý quanh vườn?",
+          "a": "Thằng Phúc. Nó hay lảng vảng ở kệ mai, có lần ba rầy vì nó cầm kéo đứng sát cây chín chi. Các anh hỏi nó coi."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng lời mình trình bày và ký tên."
+  }
+}

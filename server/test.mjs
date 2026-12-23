@@ -280,49 +280,48 @@ test('bộ mẫu content/case-mau mở đúng chứng cứ theo stage, password,
   assert.equal(view(c, s).ending[0].title, c.ending[0].title);
 });
 
-test('case runtime duy nhất case-002-chuyen-tau-dem không chứa case-mau và chơi thông suốt từ đầu đến kết luận', () => {
+test('case case-002-con-cua-me không chứa case-mau và chơi thông suốt từ đầu đến kết luận', () => {
   const casesDirectory = resolve(fileURLToPath(new URL('./cases', import.meta.url)));
   const runtimeCases = loadCases(casesDirectory);
-  assert.deepEqual([...runtimeCases.keys()], ['case-002-chuyen-tau-dem']);
   assert.equal(runtimeCases.has('case-mau'), false);
 
-  const c = runtimeCases.get('case-002-chuyen-tau-dem');
+  const c = runtimeCases.get('case-002-con-cua-me');
   assert.equal(isCaseAvailable(c), true);
   const s = newState(c);
-  assert.doesNotMatch(JSON.stringify(view(c, s)), /"answer"|"submitEvidence"|"explain"|05492607/);
+  assert.doesNotMatch(JSON.stringify(view(c, s)), /"answer"|"submitEvidence"|"explain"|1812/);
 
-  for (const fid of ['characters', 'initial', 'train-ops', 'passengers']) {
-    a.open(c, s, { folderId: fid });
-  }
-  assert.equal(a.answer(c, s, { taskId: 'm1-cause', choice: 'staged-asphyxia' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm1-target', choice: 'pl07b' }).stageCleared, 0);
+  a.open(c, s, { folderId: 'characters' });
+  a.open(c, s, { folderId: 'hs01' });
+  assert.equal(a.answer(c, s, { taskId: 't0-1', choice: 'dong-do' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't0-2', statement: 1, evidenceId: 'ev008' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't0-2', statement: 2, evidenceId: 'ev010' }).correct, true);
+  assert.equal(
+    a.answer(c, s, { taskId: 't0-2', statement: 3, evidenceId: 'ev001' }).stageCleared,
+    0,
+  );
 
-  a.open(c, s, { folderId: 'train-ops' });
-  a.open(c, s, { folderId: 'passengers' });
-  assert.equal(a.answer(c, s, { taskId: 'm2-confront-nv05', statement: 1, evidenceId: 'ev009' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm2-confront-nv05', statement: 2, evidenceId: 'ev010' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm2-clock-offset', choice: 'time-0133' }).stageCleared, 1);
+  a.open(c, s, { folderId: 'hs02' });
+  assert.equal(a.answer(c, s, { taskId: 't1-1', choice: 'phan-dau' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't1-2', statement: 1, evidenceId: 'ev015' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't1-2', statement: 2, evidenceId: 'ev015' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't1-3', statement: 1, evidenceId: 'ev014' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't1-3', statement: 2, evidenceId: 'ev014' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't1-4', choice: 'nv03' }).stageCleared, 1);
 
-  assert.equal(a.answer(c, s, { taskId: 'm3-confront-nv02', statement: 1, evidenceId: 'ev015' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm3-confront-nv04', statement: 1, evidenceId: 'ev015' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm3-confront-nv07', statement: 1, evidenceId: 'ev017' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm3-confront-nv07', statement: 2, evidenceId: 'ev012' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm3-confront-nv03', statement: 1, evidenceId: 'ev015' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm3-elimination', choice: 'elim-nv06' }).correct, true);
-
-  a.unlock(c, s, { folderId: 'sealed', password: '05492607' });
-  a.open(c, s, { folderId: 'sealed' });
-  assert.equal(a.answer(c, s, { taskId: 'm3-sealed-motive', choice: 'motive-nv06' }).stageCleared, 2);
-
-  a.open(c, s, { folderId: 'forensics' });
-  assert.equal(a.answer(c, s, { taskId: 'm4-confront-nv06', statement: 1, evidenceId: 'ev018' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 'm4-confront-nv06', statement: 2, evidenceId: 'ev020' }).correct, true);
+  a.open(c, s, { folderId: 'hs03' });
+  a.unlock(c, s, { folderId: 'hs04', password: '1812' });
+  a.open(c, s, { folderId: 'hs04' });
+  assert.equal(a.answer(c, s, { taskId: 't2-1', choice: 'sau-nga' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 1, evidenceId: 'ev016' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 2, evidenceId: 'ev017' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 3, evidenceId: 'ev017' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't2-3', choice: 'khong-duoc-phan' }).correct, true);
   assert.equal(
     a.submit(c, s, {
-      taskId: 'm4-conclusion',
-      choice: 'concl-nv06',
-      suspectId: 'nv06',
-      evidenceIds: ['ev020', 'ev021'],
+      taskId: 't2-4',
+      choice: 'to-giay',
+      suspectId: 'nv02',
+      evidenceIds: ['ev017'],
     }).correct,
     true,
   );

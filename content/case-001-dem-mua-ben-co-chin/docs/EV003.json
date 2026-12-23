@@ -1,0 +1,213 @@
+{
+  "id": "EV003",
+  "mau": "mau-so-do-mat-bang",
+  "data": {
+    "plan": {
+      "title": "SƠ ĐỒ VƯỜN MAI TẠ GIA VÀ KHU LÂN CẬN",
+      "code": "SD-01",
+      "by": "Tổ điều tra (hư cấu)",
+      "date": "13/12/2026",
+      "size": [
+        30,
+        20
+      ],
+      "rooms": [
+        {
+          "name": "Nhà chính ông Tạ Văn Khương",
+          "x": 2,
+          "y": 10,
+          "w": 8,
+          "h": 6
+        },
+        {
+          "name": "Sân trước",
+          "x": 2,
+          "y": 16,
+          "w": 8,
+          "h": 4
+        },
+        {
+          "name": "Vườn mai",
+          "x": 10,
+          "y": 7,
+          "w": 11,
+          "h": 11
+        },
+        {
+          "name": "Kệ Cô Chín",
+          "x": 16,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "name": "Trụ bơm",
+          "x": 19,
+          "y": 8,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "name": "Mương nước",
+          "x": 10,
+          "y": 5,
+          "w": 20,
+          "h": 2
+        },
+        {
+          "name": "Vườn kiểng ông Đoàn Văn Thịnh (mái lưới đen)",
+          "x": 22,
+          "y": 7,
+          "w": 8,
+          "h": 8
+        },
+        {
+          "name": "Quán nước đầu hẻm",
+          "x": 2,
+          "y": 1,
+          "w": 6,
+          "h": 3
+        }
+      ],
+      "walls": [
+        {
+          "from": [
+            2,
+            20
+          ],
+          "to": [
+            21,
+            20
+          ]
+        },
+        {
+          "from": [
+            21,
+            10
+          ],
+          "to": [
+            21,
+            18
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "id": "Cổng trước",
+          "from": [
+            5,
+            20
+          ],
+          "to": [
+            7,
+            20
+          ],
+          "kind": "side",
+          "state": "closed"
+        },
+        {
+          "id": "Lối hông",
+          "from": [
+            2,
+            11
+          ],
+          "to": [
+            2,
+            12
+          ],
+          "kind": "side",
+          "state": "closed"
+        }
+      ],
+      "windows": [],
+      "furniture": [],
+      "cameras": [
+        {
+          "id": "C1",
+          "at": [
+            8,
+            19
+          ],
+          "angle": 120,
+          "fov": 60,
+          "range": 5
+        },
+        {
+          "id": "C2",
+          "at": [
+            7,
+            3
+          ],
+          "angle": 0,
+          "fov": 60,
+          "range": 5
+        }
+      ],
+      "sensors": [],
+      "paths": [
+        {
+          "label": "Hẻm vào vườn, qua quán nước, tới lối sau",
+          "points": [
+            [
+              0,
+              4.5
+            ],
+            [
+              9,
+              4.5
+            ],
+            [
+              11,
+              7
+            ],
+            [
+              15,
+              9
+            ]
+          ]
+        },
+        {
+          "label": "Lối hông",
+          "points": [
+            [
+              0,
+              11.5
+            ],
+            [
+              2,
+              11.5
+            ],
+            [
+              10,
+              11.5
+            ]
+          ]
+        },
+        {
+          "label": "Lối bờ mương đi nhà ông Trương Văn Lợi, khoảng 350 m",
+          "points": [
+            [
+              18,
+              7
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              30,
+              6
+            ]
+          ]
+        }
+      ],
+      "measures": [],
+      "annotations": [],
+      "notes": [
+        "C1 là camera gắn ở cổng trước, C2 là camera của quán nước đầu hẻm.",
+        "Lối hông và lối bờ mương nằm ngoài tầm quét của hai camera.",
+        "Sơ đồ phác họa, không theo tỷ lệ chính xác."
+      ]
+    }
+  }
+}

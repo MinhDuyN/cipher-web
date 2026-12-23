@@ -1,0 +1,46 @@
+{
+  "id": "EV009",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+      "TỔ ĐIỀU TRA VỤ VIỆC TẠI PHƯỜNG SA ĐÉC"
+    ],
+    "no": "BB-LK-04",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Thợ học việc · Lần 1",
+    "start": "13:15 ngày 13/12/2026",
+    "place": "Nhà chính Vườn mai Tạ Gia, phường Sa Đéc",
+    "officer": "Điều tra viên Nguyễn Hoàng Duy",
+    "person": {
+      "code": "NV04",
+      "name": "Lê Hoàng Phúc",
+      "born": "1999 (27 tuổi)",
+      "job": "Thợ học uốn, chăm mai",
+      "address": "Phòng trọ cách vườn khoảng 6 km; mẹ là bà Phan Thị Nết",
+      "role": "Người làm công cho nạn nhân · SĐT: 0900 000 004"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Hôm 12/12 em làm tới mấy giờ, sau đó ở đâu?",
+          "a": "Em về từ năm rưỡi, tối nằm ở phòng trọ. Trời mưa em coi điện thoại rồi ngủ."
+        },
+        {
+          "q": "Ông Khương có hay tưới cây buổi tối không?",
+          "a": "Không đâu chú. Tháng Chạp là chú Sáu cấm tưới chiều tối, sợ hư nụ. Em lỡ xách vòi lúc bốn giờ còn bị la."
+        },
+        {
+          "q": "Cây mai cạnh mương từng được đưa đi đâu?",
+          "a": "Cổ qua vườn chú Út trị nấm. Bữa khiêng qua, em với chú đặt cổ cạnh cái lu sứt miệng, chỗ đó mát."
+        },
+        {
+          "q": "Em có áo mưa loại nào?",
+          "a": "Cái của Chi hội phát, màu xanh, cổ tay có vạch phản quang. Chú Sáu, chú Út với em mỗi người một cái."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng lời mình trình bày và ký tên."
+  }
+}

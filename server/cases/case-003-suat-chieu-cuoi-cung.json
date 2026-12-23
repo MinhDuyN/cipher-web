@@ -96,7 +96,17 @@
     "assetNote": "Chân dung Đỗ Thanh Bình",
     "isCanonPendingSync": false
    }
-  ],
+  ,
+      {
+        "id": "nv08",
+        "code": "NV08",
+        "displayName": "Đỗ Thanh Bình",
+        "publicRole": "Cán bộ điều tra",
+        "publicNote": "Cán bộ điều tra",
+        "assetNote": "Chân dung cán bộ điều tra · Đỗ Thanh Bình",
+        "portraitAssetUrl": "/thamtu.jpg",
+        "isCanonPendingSync": false
+      }],
   "playModesNotice": {
    "supportedNow": "Có thể chơi ngay · Chơi đơn",
    "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
@@ -166,8 +176,9 @@
    "role": "Điều tra viên thụ lý · Nhân chứng nghiệp vụ",
    "suspect": false,
    "stage": 0
-  }
- ],
+  },
+    { "id": "nv08", "name": "Đỗ Thanh Bình", "role": "Cán bộ điều tra", "suspect": false, "stage": 0 }
+  ],
  "folders": [
   {
    "id": "characters",
@@ -728,8 +739,9 @@
     "source": "content/case-003-suat-chieu-cuoi-cung/docs/EV026.json"
    },
    "assets": []
-  }
- ],
+  },
+    { "id": "char-nv08", "code": "NV08", "folder": "characters", "stage": 0, "type": "character", "title": "Đỗ Thanh Bình · Cán bộ điều tra", "summary": "Cán bộ điều tra", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Đỗ Thanh Bình · Cán bộ điều tra", "assets": [] }
+  ],
  "stages": [
   {
    "id": "ST00",

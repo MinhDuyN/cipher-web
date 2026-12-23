@@ -1,0 +1,1100 @@
+{
+  "id": "case-001-dem-mua-ben-co-chin",
+  "code": "CASE-001",
+  "title": "Đêm Mưa Bên Cô Chín",
+  "place": "Vườn mai Tạ Gia · Phường Sa Đéc, tỉnh Đồng Tháp (hư cấu)",
+  "public": {
+    "code": "CASE_001",
+    "title": "Đêm Mưa Bên Cô Chín",
+    "subtitle": "HỒ SƠ ĐIỀU TRA LÀNG HOA",
+    "version": "1.0 · Đã phát hành",
+    "status": "available",
+    "difficulty": "standard",
+    "locationLabel": "Sa Đéc · Đồng Tháp",
+    "eraLabel": "Điều tra tài liệu hiện đại",
+    "teaser": "Một chủ vườn mai được phát hiện đã chết dưới mương sau đêm mưa, máy bơm vẫn đang chạy.",
+    "coverCaption": "Kệ mai bên bờ mương trong đêm mưa",
+    "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
+    "featured": false,
+    "tags": [
+      "Chơi đơn",
+      "Suy luận chứng cứ",
+      "Hồ sơ hư cấu"
+    ],
+    "estimatedDuration": "60–90 phút",
+    "publicBriefing": [
+      "Sáu giờ kém hai mươi sáng 13/12/2026, ông Tạ Văn Khương, 67 tuổi, được phát hiện đã chết dưới con mương cạnh kệ đặt “Cô Chín”, cây mai chín chi mà cả làng hoa đều biết tiếng. Máy bơm tưới vẫn đang chạy. Người quen cho rằng ông ra tưới cây trong đêm mưa rồi trượt chân.",
+      "Đêm đó có nhiều người ở quanh vườn hơn số người chịu nhận.",
+      "Ông Khương ra bên Cô Chín trong đêm mưa để tưới cây, hay để làm một việc khác?"
+    ],
+    "investigationScope": [
+      "3 chặng điều tra nối tiếp.",
+      "8 nhân vật liên quan cần đối chiếu.",
+      "24 tài liệu, có một thư mục khóa."
+    ],
+    "publicCharacters": [
+      {
+        "id": "nv01",
+        "code": "NV01",
+        "displayName": "Tạ Văn Khương",
+        "publicRole": "Nạn nhân · Chủ Vườn mai Tạ Gia",
+        "publicNote": "67 tuổi",
+        "assetNote": "Chân dung Tạ Văn Khương",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Tạ Thị Ngọc Hân",
+        "publicRole": "Con gái nạn nhân",
+        "publicNote": "34 tuổi",
+        "assetNote": "Chân dung Tạ Thị Ngọc Hân",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv03",
+        "code": "NV03",
+        "displayName": "Tạ Minh Quân",
+        "publicRole": "Con trai nạn nhân",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Tạ Minh Quân",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv04",
+        "code": "NV04",
+        "displayName": "Lê Hoàng Phúc",
+        "publicRole": "Thợ học việc tại vườn",
+        "publicNote": "27 tuổi",
+        "assetNote": "Chân dung Lê Hoàng Phúc",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv05",
+        "code": "NV05",
+        "displayName": "Đoàn Văn Thịnh",
+        "publicRole": "Chủ vườn kiểng kế bên · Người báo tin",
+        "publicNote": "55 tuổi",
+        "assetNote": "Chân dung Đoàn Văn Thịnh",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv06",
+        "code": "NV06",
+        "displayName": "Ngô Bích Liên",
+        "publicRole": "Thương lái hỏi mua cây",
+        "publicNote": "44 tuổi",
+        "assetNote": "Chân dung Ngô Bích Liên",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv07",
+        "code": "NV07",
+        "displayName": "Dương Thị Mười",
+        "publicRole": "Người làm chứng · Bán quán đầu hẻm",
+        "publicNote": "61 tuổi",
+        "assetNote": "Chân dung Dương Thị Mười",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv08",
+        "code": "NV08",
+        "displayName": "Trương Văn Lợi",
+        "publicRole": "Người làm chứng · Chủ nhà đám giỗ",
+        "publicNote": "70 tuổi",
+        "assetNote": "Chân dung Trương Văn Lợi",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv09",
+        "code": "NV09",
+        "displayName": "Nguyễn Hoàng Duy",
+        "publicRole": "Cán bộ điều tra",
+        "publicNote": "Cán bộ điều tra",
+        "assetNote": "Chân dung cán bộ điều tra · Nguyễn Hoàng Duy",
+        "portraitAssetUrl": "/thamtu.jpg",
+        "isCanonPendingSync": false
+      }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Có thể chơi ngay · Chơi đơn",
+      "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
+      "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
+    },
+    "canonNotice": "Nhân vật, cơ sở kinh doanh và sự việc trong hồ sơ này là hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": {
+    "wrong": 150,
+    "wrongEvidence": 75,
+    "hint": 50
+  },
+  "intro": [
+    {
+      "speaker": "Điều tra viên Nguyễn Hoàng Duy",
+      "text": "Ông Tạ Văn Khương được phát hiện dưới mương cạnh kệ mai sáng 13/12/2026. Người quen bảo ông trượt chân khi tưới cây. Tôi muốn anh chị đọc hết lời khai rồi đối chiếu với những gì không biết nói dối."
+    }
+  ],
+  "people": [
+    {
+      "id": "nv01",
+      "name": "Tạ Văn Khương",
+      "role": "Nạn nhân · Chủ Vườn mai Tạ Gia",
+      "victim": true,
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv02",
+      "name": "Tạ Thị Ngọc Hân",
+      "role": "Con gái nạn nhân",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv03",
+      "name": "Tạ Minh Quân",
+      "role": "Con trai nạn nhân",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv04",
+      "name": "Lê Hoàng Phúc",
+      "role": "Thợ học việc tại vườn",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv05",
+      "name": "Đoàn Văn Thịnh",
+      "role": "Chủ vườn kiểng kế bên · Người báo tin",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv06",
+      "name": "Ngô Bích Liên",
+      "role": "Thương lái hỏi mua cây",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv07",
+      "name": "Dương Thị Mười",
+      "role": "Người làm chứng · Bán quán đầu hẻm",
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv08",
+      "name": "Trương Văn Lợi",
+      "role": "Người làm chứng · Chủ nhà đám giỗ",
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv09",
+      "name": "Nguyễn Hoàng Duy",
+      "role": "Cán bộ điều tra",
+      "suspect": false,
+      "stage": 0
+    }
+  ],
+  "folders": [
+    {
+      "id": "characters",
+      "code": "NV",
+      "title": "Hồ sơ nhân vật"
+    },
+    {
+      "id": "hien-truong",
+      "code": "HS-01",
+      "title": "Hiện trường"
+    },
+    {
+      "id": "loi-khai",
+      "code": "HS-02",
+      "title": "Lời khai ban đầu"
+    },
+    {
+      "id": "du-lieu",
+      "code": "HS-03",
+      "title": "Dữ liệu thiết bị"
+    },
+    {
+      "id": "so-tin-nhan",
+      "code": "HS-04",
+      "title": "Sổ tay, y bạ, tin nhắn"
+    },
+    {
+      "id": "xac-minh",
+      "code": "HS-05",
+      "title": "Xác minh bổ sung"
+    },
+    {
+      "id": "may-vot",
+      "code": "HS-06",
+      "title": "Vật vớt từ bùn",
+      "description": "Chiếc điện thoại chống nước của ông Khương, vớt dưới mương, còn pin nhưng đã khóa.",
+      "passwordHint": "6 chữ số, DDMMYY. Một ngày ông Khương không bao giờ quên.",
+      "password": "140392"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "char-nv01",
+      "code": "NV01",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Tạ Văn Khương · Nạn nhân",
+      "summary": "67 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "67 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv02",
+      "code": "NV02",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Tạ Thị Ngọc Hân",
+      "summary": "34 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "34 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv03",
+      "code": "NV03",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Tạ Minh Quân",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv04",
+      "code": "NV04",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Lê Hoàng Phúc",
+      "summary": "27 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "27 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv05",
+      "code": "NV05",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Đoàn Văn Thịnh",
+      "summary": "55 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "55 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv06",
+      "code": "NV06",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Ngô Bích Liên",
+      "summary": "44 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "44 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv07",
+      "code": "NV07",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Dương Thị Mười",
+      "summary": "61 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "61 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv08",
+      "code": "NV08",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trương Văn Lợi",
+      "summary": "70 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "70 tuổi",
+      "assets": []
+    },
+    {
+      "id": "ev001",
+      "code": "EV001",
+      "folder": "hien-truong",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản khám nghiệm hiện trường và tử thi",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV001.json"
+      },
+      "summary": "Ghi nhận sơ bộ về nạn nhân, thời tiết và vật thu giữ.",
+      "documentTypeLabel": "Biên bản khám nghiệm",
+      "timestampLabel": "13/12/2026",
+      "contentMarkdown": "Ghi nhận sơ bộ về nạn nhân, thời tiết và vật thu giữ.",
+      "assets": []
+    },
+    {
+      "id": "ev002",
+      "code": "EV002",
+      "folder": "hien-truong",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh hiện trường · Gốc mai và bờ mương",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV002.json"
+      },
+      "summary": "Khu vực kệ mai và bờ mương vào buổi sáng.",
+      "documentTypeLabel": "Ảnh hiện trường",
+      "timestampLabel": "13/12/2026 06:40",
+      "contentMarkdown": "Khu vực kệ mai và bờ mương vào buổi sáng.",
+      "assets": []
+    },
+    {
+      "id": "ev003",
+      "code": "EV003",
+      "folder": "hien-truong",
+      "stage": 0,
+      "type": "document",
+      "title": "Sơ đồ vườn mai và khu lân cận",
+      "template": "mau-so-do-mat-bang",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV003.json"
+      },
+      "summary": "Lối đi, camera và các khu vực quanh vườn.",
+      "documentTypeLabel": "Sơ đồ mặt bằng",
+      "timestampLabel": "13/12/2026",
+      "contentMarkdown": "Lối đi, camera và các khu vực quanh vườn.",
+      "assets": []
+    },
+    {
+      "id": "ev004",
+      "code": "EV004",
+      "folder": "du-lieu",
+      "stage": 0,
+      "type": "camera",
+      "title": "Camera cổng trước và đầu hẻm",
+      "template": "mau-camera-giam-sat",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV004.json"
+      },
+      "summary": "Người và xe qua hai điểm ghi hình trong tối 12/12.",
+      "documentTypeLabel": "Trích xuất camera",
+      "timestampLabel": "12/12/2026 19:52 – 21:50",
+      "contentMarkdown": "Người và xe qua hai điểm ghi hình trong tối 12/12.",
+      "assets": []
+    },
+    {
+      "id": "ev005",
+      "code": "EV005",
+      "folder": "hien-truong",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh lồng khung trên vách nhà",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV005.json"
+      },
+      "summary": "Ông bà Khương chụp cùng cây mai.",
+      "documentTypeLabel": "Ảnh gia đình",
+      "timestampLabel": "Tết 2019",
+      "contentMarkdown": "Ông bà Khương chụp cùng cây mai.",
+      "assets": []
+    },
+    {
+      "id": "ev006",
+      "code": "EV006",
+      "folder": "loi-khai",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản lời khai · Đoàn Văn Thịnh",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV006.json"
+      },
+      "summary": "Lời khai của người báo tin.",
+      "documentTypeLabel": "Biên bản lời khai · Đoàn Văn Thịnh",
+      "timestampLabel": "13/12/2026 07:30",
+      "contentMarkdown": "Lời khai của người báo tin.",
+      "assets": []
+    },
+    {
+      "id": "ev007",
+      "code": "EV007",
+      "folder": "loi-khai",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản lời khai · Tạ Thị Ngọc Hân",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV007.json"
+      },
+      "summary": "Lời khai của con gái nạn nhân.",
+      "documentTypeLabel": "Biên bản lời khai · Tạ Thị Ngọc Hân",
+      "timestampLabel": "13/12/2026 09:10",
+      "contentMarkdown": "Lời khai của con gái nạn nhân.",
+      "assets": []
+    },
+    {
+      "id": "ev008",
+      "code": "EV008",
+      "folder": "loi-khai",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản lời khai · Tạ Minh Quân",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV008.json"
+      },
+      "summary": "Lời khai của con trai nạn nhân.",
+      "documentTypeLabel": "Biên bản lời khai · Tạ Minh Quân",
+      "timestampLabel": "13/12/2026 10:30",
+      "contentMarkdown": "Lời khai của con trai nạn nhân.",
+      "assets": []
+    },
+    {
+      "id": "ev009",
+      "code": "EV009",
+      "folder": "loi-khai",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản lời khai · Lê Hoàng Phúc",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV009.json"
+      },
+      "summary": "Lời khai của thợ học việc.",
+      "documentTypeLabel": "Biên bản lời khai · Lê Hoàng Phúc",
+      "timestampLabel": "13/12/2026 13:15",
+      "contentMarkdown": "Lời khai của thợ học việc.",
+      "assets": []
+    },
+    {
+      "id": "ev010",
+      "code": "EV010",
+      "folder": "loi-khai",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản lời khai · Ngô Bích Liên",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV010.json"
+      },
+      "summary": "Lời khai của người hỏi mua cây.",
+      "documentTypeLabel": "Biên bản lời khai · Ngô Bích Liên",
+      "timestampLabel": "13/12/2026 14:40",
+      "contentMarkdown": "Lời khai của người hỏi mua cây.",
+      "assets": []
+    },
+    {
+      "id": "ev011",
+      "code": "EV011",
+      "folder": "loi-khai",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản lời khai · Dương Thị Mười",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV011.json"
+      },
+      "summary": "Những gì người bán quán đầu hẻm nhìn thấy.",
+      "documentTypeLabel": "Biên bản lời khai · Dương Thị Mười",
+      "timestampLabel": "13/12/2026 08:20",
+      "contentMarkdown": "Những gì người bán quán đầu hẻm nhìn thấy.",
+      "assets": []
+    },
+    {
+      "id": "ev012",
+      "code": "EV012",
+      "folder": "du-lieu",
+      "stage": 0,
+      "type": "log",
+      "title": "Nhật ký trụ bơm và đèn vườn",
+      "template": "mau-nhat-ky-he-thong",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV012.json"
+      },
+      "summary": "Lịch sử vận hành thiết bị trong vườn.",
+      "documentTypeLabel": "Nhật ký thiết bị",
+      "timestampLabel": "11/12 – 13/12/2026",
+      "contentMarkdown": "Lịch sử vận hành thiết bị trong vườn.",
+      "assets": []
+    },
+    {
+      "id": "ev013",
+      "code": "EV013",
+      "folder": "loi-khai",
+      "stage": 0,
+      "type": "document",
+      "title": "Biên bản lời khai · Trương Văn Lợi",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV013.json"
+      },
+      "summary": "Lời khai của chủ nhà đám giỗ.",
+      "documentTypeLabel": "Biên bản lời khai · Trương Văn Lợi",
+      "timestampLabel": "13/12/2026 15:50",
+      "contentMarkdown": "Lời khai của chủ nhà đám giỗ.",
+      "assets": []
+    },
+    {
+      "id": "ev014",
+      "code": "EV014",
+      "folder": "so-tin-nhan",
+      "stage": 1,
+      "type": "document",
+      "title": "Tóm tắt hồ sơ khám mắt của ông Khương",
+      "template": "mau-don-thuoc-benh-an",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV014.json"
+      },
+      "summary": "Quá trình điều trị mắt của nạn nhân.",
+      "documentTypeLabel": "Hồ sơ khám bệnh",
+      "timestampLabel": "10/11 – 12/12/2026",
+      "contentMarkdown": "Quá trình điều trị mắt của nạn nhân.",
+      "assets": []
+    },
+    {
+      "id": "ev015",
+      "code": "EV015",
+      "folder": "so-tin-nhan",
+      "stage": 1,
+      "type": "document",
+      "title": "Sổ chăm mai của ông Khương",
+      "template": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV015.json"
+      },
+      "summary": "Ghi chép viết tay về cây và chuyện nhà.",
+      "documentTypeLabel": "Sổ ghi chép",
+      "timestampLabel": "Nhiều thời điểm",
+      "contentMarkdown": "Ghi chép viết tay về cây và chuyện nhà.",
+      "assets": []
+    },
+    {
+      "id": "ev016",
+      "code": "EV016",
+      "folder": "so-tin-nhan",
+      "stage": 1,
+      "type": "chat",
+      "title": "Trích xuất Zalo từ hai điện thoại",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV016.json"
+      },
+      "summary": "Hai cuộc trò chuyện trong tối 12/12.",
+      "documentTypeLabel": "Ảnh chụp màn hình Zalo",
+      "timestampLabel": "12/12/2026",
+      "contentMarkdown": "Hai cuộc trò chuyện trong tối 12/12.",
+      "assets": []
+    },
+    {
+      "id": "ev017",
+      "code": "EV017",
+      "folder": "so-tin-nhan",
+      "stage": 1,
+      "type": "chat",
+      "title": "Zalo giữa Ngô Bích Liên và Tạ Minh Quân",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV017.json"
+      },
+      "summary": "Trích xuất từ điện thoại Ngô Bích Liên.",
+      "documentTypeLabel": "Ảnh chụp màn hình Zalo",
+      "timestampLabel": "22/11 – 12/12/2026",
+      "contentMarkdown": "Trích xuất từ điện thoại Ngô Bích Liên.",
+      "assets": []
+    },
+    {
+      "id": "ev018",
+      "code": "EV018",
+      "folder": "xac-minh",
+      "stage": 2,
+      "type": "chat",
+      "title": "Zalo với tài khoản “Vườn Cội Nguồn”",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV018.json"
+      },
+      "summary": "Trích xuất từ điện thoại Ngô Bích Liên.",
+      "documentTypeLabel": "Ảnh chụp màn hình Zalo",
+      "timestampLabel": "08/12 – 10/12/2026",
+      "contentMarkdown": "Trích xuất từ điện thoại Ngô Bích Liên.",
+      "assets": []
+    },
+    {
+      "id": "ev019",
+      "code": "EV019",
+      "folder": "xac-minh",
+      "stage": 2,
+      "type": "photo",
+      "title": "Ảnh người bán gửi qua Zalo",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV019.json"
+      },
+      "summary": "Tấm ảnh nhận được trong cuộc trò chuyện.",
+      "documentTypeLabel": "Ảnh đính kèm",
+      "timestampLabel": "10/12/2026 07:48",
+      "contentMarkdown": "Tấm ảnh nhận được trong cuộc trò chuyện.",
+      "assets": []
+    },
+    {
+      "id": "ev020",
+      "code": "EV020",
+      "folder": "xac-minh",
+      "stage": 2,
+      "type": "chat",
+      "title": "Ảnh mâm giỗ gửi lên nhóm xóm",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV020.json"
+      },
+      "summary": "Ảnh chụp tại đám giỗ nhà ông Trương Văn Lợi.",
+      "documentTypeLabel": "Tin nhắn nhóm Zalo · Ảnh mâm giỗ",
+      "timestampLabel": "12/12/2026 22:03",
+      "contentMarkdown": "Ảnh chụp tại đám giỗ nhà ông Trương Văn Lợi.",
+      "assets": []
+    },
+    {
+      "id": "ev021",
+      "code": "EV021",
+      "folder": "xac-minh",
+      "stage": 2,
+      "type": "document",
+      "title": "Thuộc tính tệp ảnh mâm giỗ",
+      "template": "mau-thuoc-tinh-tep",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV021.json"
+      },
+      "summary": "Thông tin trích từ tệp gốc.",
+      "documentTypeLabel": "Giám định tệp",
+      "timestampLabel": "12/12/2026",
+      "contentMarkdown": "Thông tin trích từ tệp gốc.",
+      "assets": []
+    },
+    {
+      "id": "ev022",
+      "code": "EV022",
+      "folder": "xac-minh",
+      "stage": 2,
+      "type": "document",
+      "title": "Biên nhận thu thập trong tối 12/12",
+      "template": "mau-hoa-don-bien-nhan",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV022.json"
+      },
+      "summary": "Bốn biên nhận từ bốn điểm bán.",
+      "documentTypeLabel": "Chứng từ thanh toán",
+      "timestampLabel": "12/12/2026",
+      "contentMarkdown": "Bốn biên nhận từ bốn điểm bán.",
+      "assets": []
+    },
+    {
+      "id": "ev023",
+      "code": "EV023",
+      "folder": "may-vot",
+      "stage": 2,
+      "type": "photo",
+      "title": "Ảnh cuối cùng trong điện thoại",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV023.json"
+      },
+      "summary": "Tấm ảnh mới nhất trong máy.",
+      "documentTypeLabel": "Ảnh trong điện thoại · Tạ Văn Khương",
+      "timestampLabel": "12/12/2026 21:41",
+      "contentMarkdown": "Tấm ảnh mới nhất trong máy.",
+      "assets": []
+    },
+    {
+      "id": "ev024",
+      "code": "EV024",
+      "folder": "may-vot",
+      "stage": 2,
+      "type": "document",
+      "title": "Nhật ký cuộc gọi và SMS",
+      "template": "mau-cuoc-goi-sms",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV024.json"
+      },
+      "summary": "Cuộc gọi và tin nhắn trong ngày.",
+      "documentTypeLabel": "Nhật ký điện thoại · Tạ Văn Khương",
+      "timestampLabel": "12/12/2026",
+      "contentMarkdown": "Cuộc gọi và tin nhắn trong ngày.",
+      "assets": []
+    },
+    {
+      "id": "char-nv09",
+      "code": "NV09",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Nguyễn Hoàng Duy · Cán bộ điều tra",
+      "summary": "Cán bộ điều tra",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Nguyễn Hoàng Duy · Cán bộ điều tra",
+      "assets": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "CH01",
+      "title": "Chặng 1 · Đêm mưa",
+      "leadIn": "Người ta nói ông Sáu ra tưới mai rồi trượt chân. Trước khi tin, hãy xem đêm đó ông thật sự làm gì và ai đã ở gần.",
+      "tasks": [
+        {
+          "id": "t1-bom",
+          "type": "choice",
+          "question": "Việc máy bơm chạy đêm đó nên được hiểu thế nào?",
+          "options": [
+            {
+              "id": "tu-tuoi",
+              "label": "Ông Khương mở bơm để tưới gốc mai trước khi trượt chân."
+            },
+            {
+              "id": "dan-canh",
+              "label": "Có người mở bơm để dựng cảnh ông đang tưới cây."
+            },
+            {
+              "id": "hen-gio",
+              "label": "Bơm tự chạy theo lịch hẹn đã cài sẵn trong tủ điện."
+            },
+            {
+              "id": "phuc-tuoi",
+              "label": "Anh Phúc mở bơm khi ở lại tưới kệ mai phía sau."
+            }
+          ],
+          "answer": "dan-canh",
+          "hints": [
+            "Hãy xét xem những thứ quanh gốc cây cho thấy ông đang làm việc gì, và việc đó có cần nước không.",
+            "Đối chiếu ảnh chụp gốc cây buổi sáng với cách trụ bơm được bật lúc gần 22:00."
+          ],
+          "explain": "Vòi vẫn cuộn trên giá, ông đang soi và bới gốc, còn bơm được bật bằng nút tại trụ. Cảnh tưới đêm là cảnh được sắp đặt.",
+          "wrongMessage": "Đọc lại xem bơm được điều khiển bằng cách nào, rồi so với đồ vật còn lại bên gốc cây và thói quen tưới của ông."
+        },
+        {
+          "id": "t2-quan",
+          "type": "confront",
+          "question": "Lời khai nào của Tạ Minh Quân không đứng được trước dữ liệu?",
+          "person": "nv03",
+          "statements": [
+            {
+              "text": "Tối đó tôi ở kho Cao Lãnh, không về nhà ba.",
+              "source": "EV008 · Biên bản ghi lời khai Tạ Minh Quân",
+              "answer": [
+                "ev004",
+                "ev011"
+              ],
+              "hints": [
+                "Để ý loại xe đỗ trước cổng và ai nhận ra chiếc xe đó.",
+                "Đối chiếu khung hình cổng trước với lời khai của người bán quán."
+              ],
+              "explain": "Chiếc bán tải trắng ở cổng từ 20:22 đến gần 21:00 là xe của Tạ Minh Quân.",
+              "wrongMessage": "Đọc lại các lời khai có nhắc tới xe cộ, rồi so với hình ghi ở cổng."
+            }
+          ],
+          "hints": [
+            "Kiểm tra xem tối đó có phương tiện nào của người trong nhà xuất hiện trước cổng.",
+            "So khung giờ từ 20:00 đến 21:00 giữa camera và lời người ở đầu hẻm."
+          ],
+          "explain": "Tạ Minh Quân đã có mặt tại vườn trong tối 12/12 dù khai ở Cao Lãnh.",
+          "wrongMessage": "Hãy tìm người hoặc thiết bị nhìn thấy cổng nhà trong buổi tối."
+        },
+        {
+          "id": "t3-phuc",
+          "type": "confront",
+          "question": "Lời khai nào của Lê Hoàng Phúc không đứng được trước dữ liệu?",
+          "person": "nv04",
+          "statements": [
+            {
+              "text": "Em về từ năm rưỡi, tối nằm ở phòng trọ.",
+              "source": "EV009 · Biên bản ghi lời khai Lê Hoàng Phúc",
+              "answer": [
+                "ev004",
+                "ev011"
+              ],
+              "hints": [
+                "Tìm xem cả xóm ai đi chiếc xe có hình dán dễ nhớ.",
+                "So khung hình đầu hẻm lúc 21:05 với lời khai của bà Mười."
+              ],
+              "explain": "Chiếc xe đỏ dán hình con trâu vào hẻm lúc 21:05 và ra lúc 21:31.",
+              "wrongMessage": "Đọc kỹ mô tả xe trong lời khai nhân chứng, rồi xem lại camera đầu hẻm."
+            }
+          ],
+          "hints": [
+            "Camera không cho thấy mặt, nhưng phương tiện có thể có dấu riêng.",
+            "Đối chiếu khung hình đầu hẻm sau 21:00 với lời kể về xe của người trong xóm."
+          ],
+          "explain": "Lê Hoàng Phúc đã quay lại lúc hơn 21:00 và ra về với một cái bao căng.",
+          "wrongMessage": "Hãy tìm chi tiết nhận dạng phương tiện mà một người khác đã kể."
+        }
+      ],
+      "outro": "Ông không ra đó để tưới, và ít nhất hai người đã giấu việc quay lại. Một người ra về với cái bao căng. Trong đó có gì?",
+      "explain": "Máy bơm được bật tại chỗ để tạo cảnh tưới đêm. Tạ Minh Quân và Lê Hoàng Phúc đều khai sai về tối 12/12.",
+      "wrongMessage": "Tách riêng hai việc: ông Khương làm gì bên gốc cây, và ai có mặt. Đối chiếu lời khai với hình ghi và nhật ký thiết bị."
+    },
+    {
+      "id": "CH02",
+      "title": "Chặng 2 · Gốc rễ",
+      "leadIn": "Cái bao của Phúc và cuốn sổ của ông Sáu cùng dẫn về một chỗ: chính cây mai.",
+      "tasks": [
+        {
+          "id": "t4-bao",
+          "type": "choice",
+          "question": "Lê Hoàng Phúc quay lại vườn để làm gì?",
+          "options": [
+            {
+              "id": "giao-cay",
+              "label": "Đem cây ra giao cho người đã đặt tiền cọc."
+            },
+            {
+              "id": "cat-canh",
+              "label": "Cắt một cành mai để đem bán cho người ngoài."
+            },
+            {
+              "id": "tuoi-cay",
+              "label": "Mở bơm tưới cho kệ mai nằm phía sau vườn."
+            },
+            {
+              "id": "don-khach",
+              "label": "Đón thương lái vào xem cây qua lối phía sau."
+            }
+          ],
+          "answer": "cat-canh",
+          "hints": [
+            "Hãy xem cái bao thay đổi thế nào giữa lúc vào và lúc ra.",
+            "Ghép hai khung hình đầu hẻm với tin nhắn gửi đi trong khoảng 21:00 đến 21:30."
+          ],
+          "explain": "Lê Hoàng Phúc lén cắt một cành để bán. Chính cành đó để lộ một mối ghép còn rất mới.",
+          "wrongMessage": "Đọc lại những gì được gửi đi trong lúc người này đang ở vườn."
+        },
+        {
+          "id": "t5-goc",
+          "type": "choice",
+          "question": "Vì sao đến tối 12/12 ông Khương mới bới gốc Cô Chín?",
+          "options": [
+            {
+              "id": "nhin-ro",
+              "label": "Ông vừa nhìn rõ lại và ngờ cây này không phải cây cũ."
+            },
+            {
+              "id": "giau-cay",
+              "label": "Ông muốn dời cây đi giấu trước khi anh Quân đem bán."
+            },
+            {
+              "id": "nam-re",
+              "label": "Ông thấy nấm rễ tái phát sau đợt gửi cây đi chữa trị."
+            },
+            {
+              "id": "mat-canh",
+              "label": "Ông phát hiện mất cành và tìm dấu vết của kẻ cắt trộm."
+            }
+          ],
+          "answer": "nhin-ro",
+          "hints": [
+            "Hãy hỏi: hôm đó có gì ở ông đã khác so với những ngày trước, và ông tìm thứ gì ở gốc.",
+            "Đối chiếu hồ sơ khám bệnh với sổ chăm mai, rồi so hai tấm ảnh chụp gốc cây ở hai thời điểm."
+          ],
+          "explain": "Chiều 12/12 ông mới nhìn rõ lại. Gốc cây không còn mảnh chén mà rễ cây cũ đã ôm, nghĩa là cây đã bị thay.",
+          "wrongMessage": "Xem lại ông nhìn được đến đâu vào từng thời điểm, và gốc cây xưa có gì đặc biệt."
+        },
+        {
+          "id": "t6-quan",
+          "type": "confront",
+          "question": "Lời khai nào của Tạ Minh Quân về việc bán cây là không đúng?",
+          "person": "nv03",
+          "statements": [
+            {
+              "text": "Tôi chỉ bàn với ba, chưa nhận tiền hay hứa giao cây cho ai.",
+              "source": "EV008 · Biên bản ghi lời khai Tạ Minh Quân",
+              "answer": [
+                "ev017"
+              ],
+              "hints": [
+                "Tìm dấu hiệu tiền đã được chuyển trước khi có sự việc.",
+                "Xem tin nhắn ngày 22/11 và 09/12 giữa người bán và người mua."
+              ],
+              "explain": "Đã có tiền cọc và lời dặn đừng để ông Khương coi kỹ cây.",
+              "wrongMessage": "Lời khai của người mua chưa chắc đúng. Hãy xem trao đổi riêng giữa hai người."
+            }
+          ],
+          "hints": [
+            "Kiểm tra xem việc bán cây đã đi xa hơn mức bàn bạc hay chưa.",
+            "Đọc cuộc trò chuyện của người hỏi mua từ ngày 22/11."
+          ],
+          "explain": "Tạ Minh Quân đã nhận cọc 200.000.000đ và hẹn giao cây.",
+          "wrongMessage": "Hãy tìm trao đổi giữa hai bên mua bán, không chỉ lời mỗi bên tự khai."
+        }
+      ],
+      "outro": "Thứ ông Sáu soi đêm đó không còn là Cô Chín. Có người hứa giao cây và dặn đừng để ông coi kỹ. Vậy cây thật đang ở trong tay ai?",
+      "explain": "Lê Hoàng Phúc nói dối vì cắt trộm cành. Cây trong chậu đã bị thay, còn Tạ Minh Quân giấu việc nhận cọc.",
+      "wrongMessage": "Đặt các mốc khám mắt, gửi cây và trả cây lên cùng một trục thời gian, rồi đọc lại tin nhắn."
+    },
+    {
+      "id": "CH03",
+      "title": "Chặng 3 · Người ngồi mâm giỗ",
+      "leadIn": "Có thêm một người đang rao bán. Đừng chỉ hỏi ai nói mình ở đâu, hãy hỏi bằng chứng của họ được tạo ra lúc nào.",
+      "tasks": [
+        {
+          "id": "t7-coinguon",
+          "type": "person",
+          "question": "Ai đứng sau tài khoản “Vườn Cội Nguồn”?",
+          "answer": "nv05",
+          "hints": [
+            "Người bán giấu tên, nhưng cách gọi cây, nơi chụp ảnh và nơi nhận tiền đều để lại dấu.",
+            "So nền tấm ảnh được gửi với lời kể về những cái lu và sơ đồ khu vườn bên, rồi xét tên tài khoản bị che."
+          ],
+          "explain": "Mái lưới đen, cái lu sứt, tên người nhận tiền và cách gọi “cổ” cùng hội tụ về Đoàn Văn Thịnh.",
+          "wrongMessage": "Đừng dựa vào một dấu duy nhất. Tìm người khớp cùng lúc nơi chụp, tên tài khoản và cách gọi cây."
+        },
+        {
+          "id": "t8-thinh",
+          "type": "confront",
+          "question": "Đối chất ba lời khai của Đoàn Văn Thịnh.",
+          "person": "nv05",
+          "statements": [
+            {
+              "text": "Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó.",
+              "source": "EV006 · Biên bản ghi lời khai Đoàn Văn Thịnh",
+              "answer": [
+                "ev020",
+                "ev021"
+              ],
+              "hints": [
+                "Giờ gửi một tấm ảnh chưa chắc là giờ chụp nó.",
+                "So cảnh sân trong ảnh với giờ bắt đầu mưa, hoặc xem thuộc tính tệp gốc."
+              ],
+              "explain": "Ảnh được chụp lúc 19:48, trước cơn mưa, rồi mới gửi lúc 22:03.",
+              "wrongMessage": "Xem lại tấm ảnh được tạo ra khi nào, không phải được gửi khi nào."
+            },
+            {
+              "text": "Từ chiều anh Sáu không gọi cho tui cuộc nào.",
+              "source": "EV006 · Biên bản ghi lời khai Đoàn Văn Thịnh",
+              "answer": [
+                "ev024"
+              ],
+              "hints": [
+                "Máy của người gọi giữ lại dấu vết của cuộc gọi.",
+                "Xem các cuộc gọi đi sau 21:00 trong điện thoại của nạn nhân."
+              ],
+              "explain": "Ông Khương đã gọi cho Đoàn Văn Thịnh lúc 21:12, nói chuyện 1 phút 48 giây.",
+              "wrongMessage": "Hãy tìm dữ liệu từ phía ông Khương."
+            },
+            {
+              "text": "Tui trả đúng cổ về, nguyên vẹn như bữa chở đi.",
+              "source": "EV006 · Biên bản ghi lời khai Đoàn Văn Thịnh",
+              "answer": [
+                "ev002",
+                "ev005",
+                "ev019",
+                "ev023"
+              ],
+              "hints": [
+                "Cây cũ có một dấu riêng mà cây giống hình dáng không có.",
+                "So phần rễ phía nam trong ảnh xưa với ảnh sau ngày cây được trả."
+              ],
+              "explain": "Cây trong chậu thiếu mảnh chén, còn mảnh chén lại nằm trong ảnh cây được rao bán.",
+              "wrongMessage": "Nhìn vào gốc và rễ, đừng đếm số chi."
+            }
+          ],
+          "hints": [
+            "Với mỗi câu, tìm dữ liệu được tạo ra độc lập với lời của ông.",
+            "Chú ý giờ tạo tệp, máy của nạn nhân và hình dáng gốc cây."
+          ],
+          "explain": "Cả ba điểm tựa trong lời khai đều không đứng được: tấm ảnh, cuộc gọi và cái cây đã trả.",
+          "wrongMessage": "Mỗi câu cần một chứng cứ bác đúng nội dung của câu đó."
+        },
+        {
+          "id": "t9-ketluan",
+          "type": "choice",
+          "question": "Đêm đó chuyện gì đã xảy ra bên gốc mai? Chọn kết luận, người gây ra và một chứng cứ quyết định.",
+          "options": [
+            {
+              "id": "ban-cay",
+              "label": "Cãi nhau vì bán cây, xô ông ngã rồi dựng cảnh tai nạn."
+            },
+            {
+              "id": "cat-canh",
+              "label": "Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che dấu."
+            },
+            {
+              "id": "trao-cay",
+              "label": "Bị phát hiện tráo cây, xô ông ngã rồi dựng cảnh tưới đêm."
+            },
+            {
+              "id": "tien-coc",
+              "label": "Giằng co vì tiền cọc, xô ông ngã rồi quay về quán ngồi."
+            }
+          ],
+          "answer": "trao-cay",
+          "suspectAnswer": "nv05",
+          "submitEvidence": {
+            "ids": [
+              "ev023"
+            ],
+            "min": 1
+          },
+          "hints": [
+            "Xác định ai đứng sát ông lúc cuối, rồi mới suy ra vì sao. Một đặc điểm trên người có thể khớp nhiều hơn một người.",
+            "So cổ tay trong tấm ảnh cuối với thói quen đeo đồng hồ của từng người, rồi loại theo giờ quanh 21:41."
+          ],
+          "explain": "Đoàn Văn Thịnh là người cầm đèn đứng cạnh ông Khương ngay trước khi ông chết. Việc tráo cây bị phát hiện, và cảnh tưới đêm được dựng sau đó.",
+          "wrongMessage": "Kiểm tra lại người bạn chọn có khớp cả đặc điểm trong ảnh lẫn khung giờ không, và chứng cứ nộp có ghi lại người đó ở sát nạn nhân không."
+        }
+      ],
+      "outro": "Người trông hộ cây đã trả về một cây khác. Khi ông Sáu nhìn rõ và nhận ra, người cầm đèn rọi cho ông đã ra tay.",
+      "explain": "Tấm ảnh mâm giỗ là ảnh cũ. Đoàn Văn Thịnh đã rời bàn, có mặt bên gốc mai và dựng cảnh tưới đêm.",
+      "wrongMessage": "Với từng bằng chứng, hỏi nó được tạo lúc nào và ai tạo, rồi ghép người bán cây với người có mặt lúc cuối."
+    }
+  ],
+  "ending": [
+    {
+      "title": "Tái dựng diễn biến",
+      "text": "Từ 14/11 đến 05/12, Cô Chín được đưa sang vườn Đoàn Văn Thịnh dưỡng nấm rễ (sổ chăm mai). Ngày 28/11 ông Khương định qua thăm thì Thịnh can. Cây trả về đúng cái chậu cũ, lúc mắt ông gần như không nhìn rõ. Ngày 08/12 ông mổ mắt, cùng ngày tài khoản “Vườn Cội Nguồn” bắt đầu rao “em gái cổ”. Chiều 12/12 ông tái khám và nhìn rõ lại.\n\nĐoàn Văn Thịnh chụp mâm giỗ lúc 19:48, khi sân còn khô. Trời mưa từ khoảng 20:05. Tạ Minh Quân về vườn lúc 20:22 và đi lúc 20:55. Lê Hoàng Phúc vào hẻm lúc 21:05 và ra lúc 21:31. Lúc 21:12 ông Khương gọi Thịnh. Thịnh rời bàn giỗ, đi sang vườn. Lúc 21:41 ông chụp gốc cây, trong ảnh có tay áo mưa xanh và cổ tay phải đeo đồng hồ của người đang cầm đèn. Ngay sau đó ông bị xô, gáy va bờ kè và ngạt nước dưới mương. Lúc 21:58 bơm được bật tại trụ. Lúc 22:03 tấm ảnh cũ được gửi lên nhóm xóm. Hơn 22 giờ Thịnh quay lại bàn và xin khăn lau đầu. 05:40 hôm sau, chính ông báo tin."
+    },
+    {
+      "title": "Vai trò từng người",
+      "text": "Đoàn Văn Thịnh là người duy nhất tráo cây, rao bán cây thật, gây ra cái chết và dựng cảnh tai nạn. Vườn sắp bị giải tỏa và ông cần tiền dời vườn. Hồ sơ không cho thấy đồng phạm hay người biết trước.\n\nVợ ông, bà Phan Thị Nhàn, đứng tên được che một phần ở nơi nhận cọc; không có chứng cứ bà biết chuyện. Tạ Minh Quân và Ngô Bích Liên mua bán lén một cây mà chủ chưa đồng ý, nhưng không tham gia tráo cây hay gây ra cái chết. Bà Dương Thị Mười và ông Trương Văn Lợi là người làm chứng."
+    },
+    {
+      "title": "Bốn lời nói dối khác",
+      "text": "Tạ Minh Quân giấu khoản cọc 200.000.000đ nên chối việc về nhà. Anh rời cổng lúc 20:55, đổ dầu cách vườn khoảng 14 km lúc 21:36, và đeo đồng hồ ở tay trái.\n\nLê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới phía sau tán cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.\n\nNgô Bích Liên giấu việc đã cọc và còn hỏi mua ở một mối khác. Chị trả tiền tại quán Bờ Kè lúc 21:41; tay áo trong ảnh cuối không phải áo mưa tím của chị.\n\nTạ Thị Ngọc Hân giấu việc về lấy sổ đỏ để vay tiền. Chị mua thuốc cho con lúc 21:47, cách vườn khoảng 5 km, rồi mới đến khi bơm đã chạy."
+    },
+    {
+      "title": "Những dấu còn lại",
+      "text": "Mảnh chén men lam của vợ ông Khương là dấu phân biệt cây thật với cây thế. Cách gọi “cổ”, cái lu sứt và mái lưới đen đưa người bán giấu mặt về đúng khu vườn bên. Chiếc xe đen đi ngang đầu hẻm lúc 21:50 không rẽ vào; con trai ông Lợi cũng chạy xe đen chở đồ giỗ suốt tối. Chiếc Wave đen mà Ngọc Hân thấy sau hè lúc ông Thịnh đang ở vườn khớp với chiếc xe ông Lợi kể ông Thịnh chạy qua đám giỗ. Con trai ông Lợi cũng có chiếc y hệt, nên chiếc xe tự nó không chỉ ra ai."
+    }
+  ]
+}

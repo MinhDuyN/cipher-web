@@ -1,0 +1,46 @@
+{
+  "id": "EV007",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+      "TỔ ĐIỀU TRA VỤ VIỆC TẠI PHƯỜNG SA ĐÉC"
+    ],
+    "no": "BB-LK-02",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Con gái nạn nhân · Lần 1",
+    "start": "09:10 ngày 13/12/2026",
+    "place": "Nhà chính Vườn mai Tạ Gia, phường Sa Đéc",
+    "officer": "Điều tra viên Nguyễn Hoàng Duy",
+    "person": {
+      "code": "NV02",
+      "name": "Tạ Thị Ngọc Hân",
+      "born": "14/02/1992 (34 tuổi)",
+      "job": "Kế toán cửa hàng vật tư nông nghiệp",
+      "address": "Phường Sa Đéc, cách vườn khoảng 5 km",
+      "role": "Con gái nạn nhân · SĐT: 0900 000 002"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Tối 12/12 chị ở đâu?",
+          "a": "Em ở nhà trông con cả tối. Bé hâm hấp sốt, chồng em đi công trình xa, em đâu bỏ đi đâu được."
+        },
+        {
+          "q": "Lần cuối chị nói chuyện với ông Khương là khi nào?",
+          "a": "Chiều hôm đó ba gọi khoe đi khám mắt về, nói đeo kính vô thấy rõ từng cái lá. Ba vui lắm."
+        },
+        {
+          "q": "Sinh hoạt thường ngày của ông thế nào?",
+          "a": "Ăn cơm sớm, ra vườn một vòng rồi ngủ. Từ ngày má mất, ba ra ngồi cạnh cây chín chi nhiều hơn ngồi trong nhà."
+        },
+        {
+          "q": "Những ai hay ra vào vườn?",
+          "a": "Chú Út bên cạnh, thằng Phúc phụ việc. Thằng nhỏ đó đeo đồng hồ tay phải, tưới mà cứ coi giờ, ba la hoài. Anh Quân thì lâu lâu mới về."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng lời mình trình bày và ký tên."
+  }
+}

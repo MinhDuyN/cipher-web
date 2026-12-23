@@ -1,0 +1,90 @@
+{
+  "id": "EV017",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Zalo · Tạ Minh Quân",
+      "sub": "Ảnh chụp màn hình Zalo từ điện thoại Ngô Bích Liên (0900 000 006)",
+      "me": "Ngô Bích Liên",
+      "clock": "16:05",
+      "battery": "57%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "22/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị chuyển cọc 200.000.000đ rồi nghen, em kiểm đi",
+          "time": "10:14",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Nhận đủ. Ba tôi để tôi lo",
+          "time": "10:31"
+        },
+        {
+          "t": "day",
+          "text": "28/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chừng nào chị đem xe tới được? Để trong vườn ổng khó lấy lắm",
+          "time": "08:40",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Cổ đang gửi ngoài, tiện lắm. Chờ tôi canh ngày",
+          "time": "09:02"
+        },
+        {
+          "t": "day",
+          "text": "09/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Cây về nhà lại rồi hả? Em nói tiện mà",
+          "time": "19:11",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Về sớm quá. Thôi đợi trước Tết, lúc đó chị tới, đừng để ổng coi kỹ",
+          "time": "19:25"
+        },
+        {
+          "t": "day",
+          "text": "12/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị tới Bờ Kè rồi",
+          "time": "20:40",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Chị cứ ngồi đó. Ổng không chịu ký. Giờ tôi chạy về Cao Lãnh, mai nói",
+          "time": "21:00"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Cọc của chị đâu có giỡn được em",
+          "time": "21:03",
+          "st": "Đã gửi"
+        }
+      ]
+    }
+  }
+}

@@ -219,3 +219,8 @@
     animation: none;
   }
 }
+@keyframes passcode-shake {
+  0%, 100% { transform: translateX(0); }
+  18%, 54%, 82% { transform: translateX(-7px); }
+  36%, 70%, 94% { transform: translateX(7px); }
+}

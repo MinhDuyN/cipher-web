@@ -414,7 +414,7 @@ function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
           {(plan?.rooms ?? []).map((room: any, index: number) => (
             <g key={`room-${index}`}>
               <rect x={room.x} y={room.y} width={room.w} height={room.h} fill={room.fill ?? '#f2f0e8'} stroke="#b8b4a9" strokeWidth="0.035" />
-              <text x={room.x + room.w / 2} y={room.y + room.h / 2} textAnchor="middle" dominantBaseline="middle" className="fill-[#1c2430] text-[0.2px] font-semibold">{room.name}</text>
+              <text x={room.x + room.w / 2} y={room.y + room.h / 2} textAnchor="middle" dominantBaseline="middle" fontSize=".28" className="fill-[#1c2430] font-semibold">{room.name}</text>
             </g>
           ))}
           {(layers.cameras ? plan?.cameras ?? [] : []).map((camera: any, index: number) => (
@@ -423,41 +423,41 @@ function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
           {(layers.furniture ? plan?.furniture ?? [] : []).map((item: any, index: number) => (
             <g key={`furniture-${index}`}>
               <rect x={item.x} y={item.y} width={item.w} height={item.h} fill="#dedbd2" stroke="#6b675c" strokeWidth=".025" />
-              <text x={item.x + item.w / 2} y={item.y + item.h / 2} textAnchor="middle" dominantBaseline="middle" className="fill-[#1c2430] text-[0.16px]">{item.name}</text>
+              <text x={item.x + item.w / 2} y={item.y + item.h / 2} textAnchor="middle" dominantBaseline="middle" fontSize=".22" className="fill-[#1c2430]">{item.name}</text>
             </g>
           ))}
           {(plan?.walls ?? []).map((wall: any, index: number) => (
             <g key={`wall-${index}`}>{line(wall.from, wall.to, wall.type === 'partition' ? 'stroke-[#4d463c] stroke-[0.07]' : 'stroke-[#1c2430] stroke-[0.13]')}</g>
           ))}
           {(layers.details ? plan?.windows ?? [] : []).map((window: any, index: number) => (
-            <g key={`window-${index}`}>{line(window.from, window.to, 'stroke-[#2b86c5] stroke-[0.11]')}<text x={point(window.from)[0]} y={point(window.from)[1] - .12} className="fill-[#1c2430] text-[0.16px]">{window.id}</text></g>
+            <g key={`window-${index}`}>{line(window.from, window.to, 'stroke-[#2b86c5] stroke-[0.11]')}<text x={point(window.from)[0]} y={point(window.from)[1] - .12} fontSize=".22" className="fill-[#1c2430]">{window.id}</text></g>
           ))}
           {(layers.details ? plan?.doors ?? [] : []).map((door: any, index: number) => (
-            <g key={`door-${index}`}>{line(door.from, door.to, door.kind === 'main' ? 'stroke-[#8a2f1d] stroke-[0.1]' : 'stroke-[#5b4a3a] stroke-[0.08]')}<text x={(point(door.from)[0] + point(door.to)[0]) / 2} y={(point(door.from)[1] + point(door.to)[1]) / 2 - .12} className="fill-[#1c2430] text-[0.16px]">{door.id}</text></g>
+            <g key={`door-${index}`}>{line(door.from, door.to, door.kind === 'main' ? 'stroke-[#8a2f1d] stroke-[0.1]' : 'stroke-[#5b4a3a] stroke-[0.08]')}<text x={(point(door.from)[0] + point(door.to)[0]) / 2} y={(point(door.from)[1] + point(door.to)[1]) / 2 - .12} fontSize=".22" className="fill-[#1c2430]">{door.id}</text></g>
           ))}
           {(layers.cameras ? plan?.cameras ?? [] : []).map((camera: any, index: number) => {
             const [x, y] = point(camera.at);
-            return <g key={`camera-${index}`}><circle cx={x} cy={y} r=".1" fill="#b87d00" /><text x={x} y={y - .18} textAnchor="middle" className="fill-[#1c2430] text-[0.16px] font-semibold">{camera.id}</text></g>;
+            return <g key={`camera-${index}`}><circle cx={x} cy={y} r=".1" fill="#b87d00" /><text x={x} y={y - .18} textAnchor="middle" fontSize=".22" className="fill-[#1c2430] font-semibold">{camera.id}</text></g>;
           })}
           {(layers.details ? plan?.sensors ?? [] : []).map((sensor: any, index: number) => {
             const [x, y] = point(sensor.at);
-            return <g key={`sensor-${index}`}><rect x={x - .07} y={y - .07} width=".14" height=".14" fill="#7a3fa0" /><text x={x + .18} y={y + .05} className="fill-[#1c2430] text-[0.16px]">{sensor.id}</text></g>;
+            return <g key={`sensor-${index}`}><rect x={x - .07} y={y - .07} width=".14" height=".14" fill="#7a3fa0" /><text x={x + .18} y={y + .05} fontSize=".22" className="fill-[#1c2430]">{sensor.id}</text></g>;
           })}
           {(layers.paths ? plan?.paths ?? [] : []).map((path: any, index: number) => (
             <g key={`path-${index}`}>
               <polyline points={(path.points ?? []).map((item: any) => point(item).join(',')).join(' ')} fill="none" stroke="#1d5fa8" strokeWidth=".045" strokeDasharray=".16 .1" markerEnd="url(#floorplan-arrow)" />
-              {path.points?.length > 0 && <text x={point(path.points[0])[0]} y={point(path.points[0])[1] - .18} className="fill-[#174f8e] text-[0.16px] font-semibold">{path.label}</text>}
+              {path.points?.length > 0 && <text x={point(path.points[0])[0]} y={point(path.points[0])[1] - .18} fontSize=".22" className="fill-[#174f8e] font-semibold">{path.label}</text>}
             </g>
           ))}
           {(plan?.measures ?? []).map((measure: any, index: number) => (
             <g key={`measure-${index}`}>
               {line(measure.from, measure.to, 'stroke-[#1c2430] stroke-[0.025]')}
-              <text x={(point(measure.from)[0] + point(measure.to)[0]) / 2} y={(point(measure.from)[1] + point(measure.to)[1]) / 2 - .08} textAnchor="middle" className="fill-[#1c2430] text-[0.15px]">{measure.label ?? ''}</text>
+              <text x={(point(measure.from)[0] + point(measure.to)[0]) / 2} y={(point(measure.from)[1] + point(measure.to)[1]) / 2 - .08} textAnchor="middle" fontSize=".2" className="fill-[#1c2430]">{measure.label ?? ''}</text>
             </g>
           ))}
           {(layers.details ? plan?.annotations ?? [] : []).map((annotation: any, index: number) => {
             const [x, y] = point(annotation.at);
-            return <text key={`annotation-${index}`} x={x} y={y} className="fill-[#1c2430] text-[0.2px] font-semibold">{annotation.text}</text>;
+            return <text key={`annotation-${index}`} x={x} y={y} fontSize=".26" className="fill-[#1c2430] font-semibold">{annotation.text}</text>;
           })}
         </svg>
       </div>
@@ -532,7 +532,7 @@ function Photo({ data, assetUrl }: { data: any; assetUrl?: string | null }) {
   );
 }
 
-function Chat({ data, activePage }: { data: any; activePage?: number | null }) {
+function Chat({ data, activePage, assets }: { data: any; activePage?: number | null; assets: readonly PlayerAssetRef[] }) {
   const allParts: any[] = Array.isArray(data?.parts)
     ? data.parts
     : Array.isArray(data?.data?.parts)
@@ -656,7 +656,21 @@ function Chat({ data, activePage }: { data: any; activePage?: number | null }) {
                           {ht(block.sender)}
                         </div>
                       )}
-                      <div className="leading-relaxed">{ht(block.text)}</div>
+                      {block.text !== '[Hình ảnh]' && (
+                        <div className="leading-relaxed">{ht(block.text)}</div>
+                      )}
+                      {block.attachmentEvidenceId && assets[0] && (
+                        <AssetImage
+                          src={getValidatedAssetDeliveryUrl(assets[0])}
+                          alt="Ảnh được gửi trong tin nhắn Zalo"
+                          className="mt-2 max-h-[360px] max-w-full rounded-lg border border-[#cbd5e1] object-contain"
+                          fallback={
+                            <div className="mt-2 flex h-36 w-56 items-center justify-center rounded-lg border border-[#cbd5e1] bg-[#dbe4ee] text-xs text-[#526071]">
+                              Ảnh đính kèm không khả dụng
+                            </div>
+                          }
+                        />
+                      )}
                       <div className="mt-1.5 flex items-center justify-end gap-1 font-mono text-[10.5px] text-[#526071]">
                         <span>{ht(block.time)}</span>
                         {block.st && <span>· {block.st}</span>}
@@ -1744,7 +1758,7 @@ export function EvidenceTemplateDocument({
       );
     }
     if (item.template === 'mau-tin-nhan-chat') {
-      return <Chat data={data} activePage={activePage} />;
+      return <Chat data={data} activePage={activePage} assets={item.assets ?? []} />;
     }
     if (item.template === 'mau-cuoc-goi-sms') {
       return <SmsLog data={data.data ?? data} />;

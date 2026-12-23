@@ -1,0 +1,73 @@
+{
+  "id": "EV021",
+  "mau": "mau-thuoc-tinh-tep",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "THUỘC TÍNH TỆP ẢNH",
+          "sub": "Trích từ tệp gốc trong điện thoại ông Đoàn Văn Thịnh (0900 000 005)"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Thuộc tính",
+              "Giá trị"
+            ],
+            [
+              "Tên tệp",
+              "IMG_20261212_194806.jpg"
+            ],
+            [
+              "Thời gian chụp",
+              "12/12/2026 19:48:06"
+            ],
+            [
+              "Thời gian sửa đổi",
+              "12/12/2026 19:48:06"
+            ],
+            [
+              "Thư mục",
+              "DCIM/Camera"
+            ],
+            [
+              "Camera sử dụng",
+              "Camera trước"
+            ],
+            [
+              "Kích thước",
+              "3024 × 4032 · 2,6 MB"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Lịch sử chia sẻ trên thiết bị"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Thời điểm",
+              "Thao tác",
+              "Nơi nhận"
+            ],
+            [
+              "12/12/2026 22:03:17",
+              "Gửi ảnh",
+              "Nhóm Zalo “Xóm Rạch Mai”"
+            ]
+          ]
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Cán bộ trích xuất: Trần Quốc Vinh"
+          ]
+        }
+      ]
+    ]
+  }
+}

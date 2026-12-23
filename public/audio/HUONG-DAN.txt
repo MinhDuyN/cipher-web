@@ -1,0 +1,19 @@
+Thu muc am thanh cho phong choi Cipher Web
+========================================
+
+Hay copy 2 tep am thanh (.mp3) cua ban vao dung thu muc nay (public/audio/)
+va dat ten chinh xac nhu sau:
+
+1. bgm-board.mp3
+   - Nhac nen / am thanh nen khi dang o trong ban choi.
+   - Se tu dong phat lap lai (loop) lien tuc khi het bai.
+   - Nguoi choi co the keo thanh chinh am luong trong nut Cai dat (bieu tuong banh rang).
+
+2. sfx-paper.mp3
+   - Am thanh hieu ung (vi du: tieng giay mo ra / lat giay).
+   - Se phat khi nhan mo tai lieu chung cu, bang nhiem vu, thu vien chung cu,
+     so tay tham tu, ho so khoa, cua so tra loi hoac qua trang cot truyen.
+
+Luu y:
+- Neu chua co tep nao, web van chay binh thuong (khong bao loi).
+- Sau khi copy tep vao, tai lai trang trinh duyet (F5 / Ctrl+Shift+R) la nghe duoc.

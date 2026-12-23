@@ -1,0 +1,35 @@
+{
+  "id": "EV023",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh cuối cùng trong điện thoại ông Tạ Văn Khương",
+    "src": "images/case-001-dem-mua-ben-co-chin_EV023_01.png",
+    "time": "12/12/2026 21:41 · Có đèn flash",
+    "tags": [
+      {
+        "n": 1,
+        "x": 45,
+        "y": 64,
+        "label": "Đoạn rễ ở gốc phía nam trơn nhẵn, không có vật gì kẹt trong rễ"
+      },
+      {
+        "n": 2,
+        "x": 82,
+        "y": 30,
+        "label": "Tay áo xanh ướt nước, cổ tay áo có vạch phản quang"
+      },
+      {
+        "n": 3,
+        "x": 77,
+        "y": 39,
+        "label": "Cổ tay phải đeo đồng hồ dây đen, bàn tay cầm đèn pin"
+      },
+      {
+        "n": 4,
+        "x": 18,
+        "y": 74,
+        "label": "Kính lúp cán gỗ đặt trên vành chậu"
+      }
+    ]
+  }
+}

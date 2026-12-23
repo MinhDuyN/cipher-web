@@ -16,6 +16,7 @@ import {
 import { ExitSessionDialog } from '@/features/room-preview/ExitSessionDialog';
 import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
 import { PasswordDigitRoller } from '@/features/room-preview/PasswordDigitRoller';
+import { PhonePasscodeInput } from '@/features/room-preview/PhonePasscodeInput';
 import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
@@ -27,6 +28,7 @@ import { SubmitInvestigationModal } from '@/features/room-preview/SubmitInvestig
 import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
+import { EndingSequence } from '@/features/room-preview/EndingSequence';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
@@ -35,6 +37,15 @@ import {
   type PlayerSessionBundle,
 } from '@/services/playerSessionRepository';
 import { playerSessionRepository } from '@/services/playerSessionRepository';
+import {
+  loadBgmVolume,
+  playPaperSound,
+  resumeBgmIfBlocked,
+  saveBgmVolume,
+  setBgmVolume,
+  startBgm,
+  stopBgm,
+} from '@/services/roomAudio';
 import type {
   PlayerEvidenceDTO,
   MissionSubmissionRequest,
@@ -329,11 +340,12 @@ function RoomPreviewWorkspace({
   const [highlightsByEvidence, setHighlightsByEvidence] = useState<
     Record<string, string[]>
   >(() => loadCaseHighlightsMap(initialBundle.session.caseId));
-  const [settings, setSettings] = useState<RoomSettings>({
+  const [settings, setSettings] = useState<RoomSettings>(() => ({
     showGrid: true,
     showConnections: true,
     showPinRotation: true,
-  });
+    bgmVolume: loadBgmVolume(),
+  }));
 
   const isMountedRef = useRef(true);
   const boardOpSeqRef = useRef(0);
@@ -349,6 +361,27 @@ function RoomPreviewWorkspace({
       isMountedRef.current = false;
     };
   }, []);
+
+  useEffect(() => {
+    startBgm(settings.bgmVolume);
+    const handleFirstGesture = () => {
+      resumeBgmIfBlocked();
+    };
+    window.addEventListener('pointerdown', handleFirstGesture);
+    window.addEventListener('keydown', handleFirstGesture);
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+      stopBgm();
+    };
+    // Start/stop BGM once per room mount; volume updates are handled below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    setBgmVolume(settings.bgmVolume);
+    saveBgmVolume(settings.bgmVolume);
+  }, [settings.bgmVolume]);
 
   useEffect(() => {
     observedPasswordFolderIdsRef.current.clear();
@@ -575,6 +608,7 @@ function RoomPreviewWorkspace({
         : null,
     [activePasswordFolderId, bundle.passwordFolders],
   );
+  const passwordDigitLength = Number(/(\d+)\s*chữ số/i.exec(activePasswordFolder?.passwordHint ?? '')?.[1]) || 6;
   const usesRotatingChestLock = isConCuaMeCase && activePasswordFolder?.code === 'HS-04';
 
   const handleClosePasswordModal = () => {
@@ -584,6 +618,7 @@ function RoomPreviewWorkspace({
   };
 
   const handleOpenPasswordFolder = (folderId: string) => {
+    playPaperSound();
     const folder = bundle.passwordFolders.find((item) => item.id === folderId);
     setFolderPassword(
       isConCuaMeCase && folder?.code === 'HS-04' ? '0000' : '',
@@ -607,6 +642,7 @@ function RoomPreviewWorkspace({
       setActivePasswordFolderId(null);
       applyUpdatedBundle(updatedBundle);
     } catch (error) {
+      if (!usesRotatingChestLock) setFolderPassword('');
       setFolderPasswordError(
         error instanceof Error ? error.message : 'Không thể xác thực mật khẩu.',
       );
@@ -647,6 +683,7 @@ function RoomPreviewWorkspace({
   };
 
   const handleContinueStory = () => {
+    playPaperSound();
     try {
       if (activeStory?.kind === 'intro') {
         const hasOpeningTransition = Boolean(
@@ -859,6 +896,9 @@ function RoomPreviewWorkspace({
 
   const handleTogglePanel = (panel: Exclude<ActiveRoomPanel, null>) => {
     setSettingsOpen(false);
+    if (activePanel !== panel) {
+      playPaperSound();
+    }
     setActivePanel((prev) => (prev === panel ? null : panel));
   };
 
@@ -1008,6 +1048,7 @@ function RoomPreviewWorkspace({
     const target = displayEvidenceItems.find((item) => item.id === id);
     if (!target) return;
 
+    playPaperSound();
     commitBoardState((prev) =>
       updateBoardEvidenceStatus(prev, id, 'PINNED', new Date().toISOString()),
     );
@@ -1134,6 +1175,7 @@ function RoomPreviewWorkspace({
         onReopenFullscreenGuide={() => setShowFullscreenGuide(true)}
         onOpenSubmit={() => {
           setSettingsOpen(false);
+          playPaperSound();
           const task = bundle.gameFlow?.task;
           if (task?.requiresPassword && !task.passwordUnlocked) {
             setTaskModalOpen(true);
@@ -1154,6 +1196,9 @@ function RoomPreviewWorkspace({
         notebookCount={detectiveNotes.length}
         onToggleNotebook={() => {
           setSettingsOpen(false);
+          if (!notebookOpen) {
+            playPaperSound();
+          }
           setNotebookOpen((prev) => !prev);
         }}
       />
@@ -1167,49 +1212,17 @@ function RoomPreviewWorkspace({
             {boardSyncWarning}
           </div>
         )}
-        {!activeStory && !isConCuaMeCase && bundle.passwordFolders.length > 0 && (
-          <div className="absolute top-4 left-4 z-30 flex flex-col gap-2">
-            {bundle.passwordFolders.map((folder) => {
-              const isNew = newPasswordFolderIds.has(folder.id);
-              return (
-                <button
-                  key={folder.id}
-                  type="button"
-                  aria-label={`${isNew ? 'Hồ sơ khóa mới xuất hiện. ' : ''}${folder.code}, ${folder.title}. Nhấn để nhập mật khẩu.`}
-                  onClick={() => {
-                    handleOpenPasswordFolder(folder.id);
-                  }}
-                  className={`group relative flex max-w-xs items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-left shadow-xl backdrop-blur-md transition-[background-color,border-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-slate-panel ${
-                    isNew
-                      ? 'border-amber-300 bg-[#3B2B12]/95 ring-2 ring-amber-300/80 shadow-[0_0_28px_rgba(251,191,36,0.48)] animate-pulse'
-                      : 'border-brass/70 bg-charcoal/95 hover:border-brass'
-                  }`}
-                >
-                  <span className="mt-0.5 text-sm leading-none" aria-hidden="true">
-                    🔒
-                  </span>
-                  <span className="min-w-0">
-                    <span className={`block font-mono text-[10px] font-semibold tracking-wider uppercase ${isNew ? 'text-amber-200' : 'text-brass-soft'}`}>
-                      {isNew ? `${folder.code} · MỚI · HỒ SƠ KHÓA` : `${folder.code} · Hồ sơ khóa mật khẩu`}
-                    </span>
-                    <span className="mt-0.5 block truncate text-xs font-medium text-ink-primary">
-                      {folder.title}
-                    </span>
-                    <span className={`mt-1 block text-[11px] ${isNew ? 'font-semibold text-amber-100' : 'text-ink-muted group-hover:text-ink-secondary'}`}>
-                      {isNew
-                        ? 'Hồ sơ mới có thể mở. Hãy suy luận mật khẩu từ chứng cứ, rồi nhấn vào đây.'
-                        : 'Nhấn để nhập mật khẩu khi đã tìm ra.'}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
         <EvidenceBoard
           sessionId={session.id}
           pinnedItems={pinnedItems}
-          lockedFolders={isConCuaMeCase && !activeStory ? bundle.passwordFolders : []}
+          lockedFolders={
+            !activeStory
+              ? bundle.passwordFolders.map((folder) => ({
+                  ...folder,
+                  isNew: newPasswordFolderIds.has(folder.id),
+                }))
+              : []
+          }
           evidenceStates={boardState.evidenceStates}
           connections={boardState.connections}
           selectedEvidenceId={selectedEvidenceId}
@@ -1426,14 +1439,14 @@ function RoomPreviewWorkspace({
             {usesRotatingChestLock ? (
               <PasswordDigitRoller value={folderPassword} onChange={setFolderPassword} />
             ) : (
-              <input
-                id="folder-password"
-                type="password"
-                autoComplete="off"
-                autoFocus
+              <PhonePasscodeInput
                 value={folderPassword}
-                onChange={(event) => setFolderPassword(event.target.value)}
-                className="mt-2 w-full rounded border border-hairline-strong bg-obsidian px-3 py-2 text-sm text-ink-primary focus:border-brass focus:outline-none"
+                onChange={(value) => {
+                  setFolderPassword(value);
+                  if (folderPasswordError) setFolderPasswordError(null);
+                }}
+                length={passwordDigitLength}
+                hasError={Boolean(folderPasswordError)}
               />
             )}
             {folderPasswordError && (
@@ -1451,7 +1464,7 @@ function RoomPreviewWorkspace({
               </button>
               <button
                 type="submit"
-                disabled={!folderPassword.trim() || isUnlockingFolder}
+              disabled={folderPassword.length < (usesRotatingChestLock ? 4 : passwordDigitLength) || isUnlockingFolder}
                 className="flex-1 rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
@@ -1518,13 +1531,10 @@ function RoomPreviewWorkspace({
       )}
 
       {activeStory?.kind === 'ending' && bundle.gameFlow && (
-        <NarrativeOverlay
-          eyebrow="Điều tra đã hoàn tất"
-          title={bundle.gameFlow.ending?.[0]?.title ?? 'Kết thúc vụ án'}
-          entries={(bundle.gameFlow.ending ?? []).map((entry) => ({ text: entry.text }))}
+        <EndingSequence
+          entries={bundle.gameFlow.ending ?? []}
           asset={bundle.gameFlow.uiAssets.ending[0]}
-          continueLabel="Nhấn bất cứ đâu để đóng phần kết"
-          onContinue={handleContinueStory}
+          onFinish={handleContinueStory}
         />
       )}
       {correctFeedbackVisible && <AnswerFeedbackStamp tone="correct" />}

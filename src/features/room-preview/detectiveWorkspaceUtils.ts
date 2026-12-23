@@ -2,6 +2,7 @@ import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 
 export interface CharacterPortraitMeta {
   readonly name: string;
+  readonly role: string | null;
   readonly age: string | null;
   readonly isVictim: boolean;
   readonly polaroidCaption: string;
@@ -19,6 +20,7 @@ export function extractCharacterPortraitMeta(
     .map((part) => part.trim())
     .filter(Boolean);
   const rawName = (rawSegments[0] ?? item.title).replace(/\(\s*\d{1,3}\s*tuổi\s*\)/i, '').trim();
+  const role = rawSegments.slice(1).find((segment) => !/^nạn nhân$/i.test(segment)) ?? null;
   const isVictim =
     Boolean(item.isVictim) ||
     rawSegments.some((seg) => /^nạn nhân$/i.test(seg)) ||
@@ -42,6 +44,7 @@ export function extractCharacterPortraitMeta(
 
   return {
     name: rawName,
+    role,
     age,
     isVictim,
     polaroidCaption: captionParts.join(' · '),

@@ -55,6 +55,10 @@ const publicAssetRef = (asset, category, altText) => ({
   expiresAt: null,
   altText,
 });
+const detectiveAssetRef = (caseId, altText) => ({
+  assetId: 'detective-portrait', category: 'character', deliveryType: 'public_static',
+  deliveryUrl: `/api/assets/public/${caseId}/detective-portrait`, expiresAt: null, altText,
+});
 const privateAssetRef = (asset, sessionId, category, altText) => {
   const expires = Date.now() + 15 * 60 * 1000;
   const token = createHmac('sha256', assetSigningSecret)
@@ -76,12 +80,14 @@ const publicCase = c => {
     const portrait = getCaseAssetsForCode(content, c.id, character.code)[0];
     const portraitRef = portrait
       ? publicAssetRef(portrait, 'character', character.assetNote ?? character.displayName)
-      : null;
+      : character.publicRole === 'Cán bộ điều tra'
+        ? detectiveAssetRef(c.id, character.assetNote ?? character.displayName)
+        : null;
     return {
       ...character,
       portraitAssetId: portrait?.assetId ?? null,
       portraitAsset: portraitRef,
-      portraitAssetUrl: portraitRef?.deliveryUrl ?? null,
+      portraitAssetUrl: portraitRef?.deliveryUrl ?? character.portraitAssetUrl ?? null,
     };
   });
   return {
@@ -104,8 +110,28 @@ const publicCase = c => {
 };
 const hydrateEvidence = (e, c, sessionId) => {
   const source = e.data?.source;
+  let templateData;
+  if (source) {
+    try {
+      templateData = JSON.parse(readFileSync(resolve(content, '..', source), 'utf8'));
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  const attachmentEvidenceIds = [];
+  const collectAttachments = value => {
+    if (!value || typeof value !== 'object') return;
+    if (Array.isArray(value)) return value.forEach(collectAttachments);
+    if (typeof value.attachmentEvidenceId === 'string') attachmentEvidenceIds.push(value.attachmentEvidenceId);
+    Object.values(value).forEach(collectAttachments);
+  };
+  collectAttachments(templateData);
   const imageAssets = getCaseAssetsForCode(content, c.id, e.code);
   const mediaAssets = getCaseMediaAssetsForCode(content, c.id, e.code);
+  const attachmentAssets = attachmentEvidenceIds.flatMap(id => {
+    const linkedEvidence = c.evidence.find(item => item.id === id);
+    return linkedEvidence ? getCaseAssetsForCode(content, c.id, linkedEvidence.code) : [];
+  });
   const caseAssets = [...imageAssets, ...mediaAssets];
   const imageCategory = e.type === 'character' ? 'character' : e.type === 'photo' || e.type === 'camera' ? 'scene' : 'evidence';
   const person = e.type === 'character'
@@ -121,19 +147,18 @@ const hydrateEvidence = (e, c, sessionId) => {
       ? publicAssetRef(asset, assetCategory, `${e.title}${assetsLabel(index, caseAssets.length)}`)
       : privateAssetRef(asset, sessionId, assetCategory, `${e.title}${assetsLabel(index, caseAssets.length)}`);
   });
-  if (!source) return { ...e, assets, ...(person ? { isVictim: Boolean(person.victim) } : {}) };
-  try {
-    const file = resolve(content, '..', source);
-    return {
-      ...e,
-      assets,
-      ...(person ? { isVictim: Boolean(person.victim) } : {}),
-      templateData: JSON.parse(readFileSync(file, 'utf8')),
-    };
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    return { ...e, assets, ...(person ? { isVictim: Boolean(person.victim) } : {}) };
+  attachmentAssets.forEach((asset, index) => {
+    assets.push(privateAssetRef(asset, sessionId, 'scene', `${e.title} · ảnh đính kèm ${index + 1}`));
+  });
+  if (person?.role === 'Cán bộ điều tra' && assets.length === 0) {
+    assets.push(detectiveAssetRef(c.id, e.title));
   }
+  return {
+    ...e,
+    assets,
+    ...(person ? { isVictim: Boolean(person.victim) } : {}),
+    ...(templateData ? { templateData } : {}),
+  };
 };
 const assetsLabel = (index, count) => count > 1 ? ` · ảnh ${index + 1}` : '';
 const caseUiAssets = c => ({
@@ -211,6 +236,13 @@ createServer(async (req, res) => {
 
     if (root === 'api' && a === 'assets' && id === 'public' && action && assetId && req.method === 'GET') {
       const c = cases.get(action);
+      if (c && released(c) && assetId === 'detective-portrait' &&
+          c.public?.publicCharacters?.some(character => character.publicRole === 'Cán bộ điều tra')) {
+        const sharedImage = resolve(dir, '..', 'public', 'thamtu.jpg');
+        if (existsSync(sharedImage)) {
+          return deliverAsset(req, res, { filePath: sharedImage, extension: '.jpg' });
+        }
+      }
       const publicCharacterCodes = c?.public?.publicCharacters?.map(character => character.code) ?? [];
       const asset = c && released(c)
         ? getPublicCaseAsset(content, c.id, assetId, publicCharacterCodes)

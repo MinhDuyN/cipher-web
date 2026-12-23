@@ -1,0 +1,64 @@
+{
+  "id": "EV015",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#1c2b45",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "Chuyện cũ, chép lại kẻo quên"
+          },
+          {
+            "t": "text",
+            "text": "14/03 · Rước cổ về, đúng bữa cúng đầy tháng con Hân. Má nó nói nhà thêm một đứa con gái."
+          },
+          {
+            "t": "text",
+            "text": "Cái chén kiểu của bả bể, tui lấy một mảnh nhét dưới chi thứ ba, phía nam. Giờ rễ ôm cứng rồi. Ai thay đất nhớ đừng cạy."
+          },
+          {
+            "t": "i",
+            "text": "Chín chi, chi nào cũng phải thở."
+          }
+        ]
+      },
+      {
+        "paper": "ruled",
+        "ink": "#1c2b45",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "Tháng 11 – 12/2026"
+          },
+          {
+            "t": "text",
+            "text": "10/11 · Đi khám mắt. Coi lá thấy một cục xanh."
+          },
+          {
+            "t": "text",
+            "text": "14/11 · Cổ có nấm rễ. Út với thằng Phúc khiêng qua vườn Út dưỡng. Thằng Quân trả tiền xe."
+          },
+          {
+            "t": "s",
+            "text": "28/11 qua thăm cổ."
+          },
+          {
+            "t": "text",
+            "text": "Út nói thôi anh ở nhà, mưa trơn, mắt vậy đi không tiện."
+          },
+          {
+            "t": "text",
+            "text": "05/12 · Cổ về. Mắt mờ quá, rờ đủ chín chi, đúng cái chậu cũ. Cám ơn Út."
+          },
+          {
+            "t": "sg",
+            "text": "Sáu Khương"
+          }
+        ]
+      }
+    ]
+  }
+}

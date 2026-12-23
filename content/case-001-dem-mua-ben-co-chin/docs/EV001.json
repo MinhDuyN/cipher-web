@@ -1,0 +1,123 @@
+{
+  "id": "EV001",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+            "PHÒNG KỸ THUẬT HÌNH SỰ",
+            "Số: 214/BB-KNHT"
+          ],
+          "date": "Đồng Tháp, ngày 13/12/2026"
+        },
+        {
+          "t": "title",
+          "text": "BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG VÀ TỬ THI",
+          "sub": "Bản trích lục sơ bộ"
+        },
+        {
+          "t": "h",
+          "text": "I. Thông tin chung"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Hạng mục",
+              "Ghi nhận"
+            ],
+            [
+              "Nạn nhân",
+              "Ông Tạ Văn Khương, sinh năm 1959 (67 tuổi), chủ Vườn mai Tạ Gia"
+            ],
+            [
+              "Số điện thoại",
+              "0900 000 001"
+            ],
+            [
+              "Tin báo",
+              "05:50 ngày 13/12/2026, do ông Đoàn Văn Thịnh gọi"
+            ],
+            [
+              "Vị trí",
+              "Dưới mương, sát bờ kè cạnh kệ đặt cây mai “Cô Chín”"
+            ],
+            [
+              "Trang phục",
+              "Áo thun xám cổ tròn ngắn tay, quần lửng nâu, không mặc áo mưa"
+            ],
+            [
+              "Vật trên người, gần người",
+              "Kính gọng nâu còn mới; một chiếc dép nhựa xanh rêu trên bờ"
+            ],
+            [
+              "Thời tiết đêm 12/12",
+              "Mưa từ khoảng 20:05, tạnh khoảng 22:30"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "II. Dấu vết trên tử thi"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Vị trí",
+              "Mô tả"
+            ],
+            [
+              "Vùng gáy",
+              "Tụ máu dạng vệt dài, phù hợp va vào cạnh cứng"
+            ],
+            [
+              "Đường hô hấp",
+              "Có nước và bùn, dấu hiệu ngạt nước"
+            ],
+            [
+              "Móng tay hai bên",
+              "Bám đất thịt màu nâu sẫm, giống đất trong chậu cây"
+            ],
+            [
+              "Hai đầu gối",
+              "Dính đất, hằn vết tì"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "III. Nhận định sơ bộ"
+        },
+        {
+          "t": "p",
+          "text": "Thời điểm tử vong ước tính trong khoảng 20:45 đến 22:15 ngày 12/12/2026. Chưa đủ cơ sở kết luận vết va đập do tự ngã hay do tác động của người khác."
+        },
+        {
+          "t": "p",
+          "text": "Vớt dưới mương một điện thoại loại chống nước của nạn nhân. Máy còn hoạt động, khóa bằng mã 6 chữ số, đã niêm phong chờ mở."
+        }
+      ],
+      [
+        {
+          "t": "h",
+          "text": "Ghi nhận khi đến nơi"
+        },
+        {
+          "t": "p",
+          "text": "Máy bơm tưới đã được người báo tin tắt trước khi lực lượng chức năng có mặt."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Cán bộ khám nghiệm: Trần Quốc Vinh",
+            "Điều tra viên Nguyễn Hoàng Duy"
+          ]
+        }
+      ]
+    ]
+  }
+}

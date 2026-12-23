@@ -1,0 +1,75 @@
+{
+  "id": "EV018",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Zalo · Vườn Cội Nguồn",
+      "sub": "Ảnh chụp màn hình Zalo từ điện thoại Ngô Bích Liên (0900 000 006)",
+      "me": "Ngô Bích Liên",
+      "clock": "16:11",
+      "battery": "55%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "08/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Nghe chị đang kiếm mai lão. Tui có em gái cổ, cùng lứa, chín chi đủ",
+          "time": "20:15"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Cổ nào? Cổ của ông Sáu hả",
+          "time": "20:20",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Chị coi hình rồi khỏi hỏi",
+          "time": "20:22"
+        },
+        {
+          "t": "day",
+          "text": "10/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "[Hình ảnh]",
+          "attachmentEvidenceId": "ev019",
+          "time": "07:48"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Giống dữ vậy. Giá sao anh",
+          "time": "07:55",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "900 triệu. Cọc 50. Tui cần tiền dời vườn, không kèo nhèo",
+          "time": "08:03"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "[Biên lai] Chuyển thành công 50.000.000đ · Người nhận: PHAN THI N***",
+          "time": "11:30",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Nhận rồi. Qua rằm tui giao. Đừng đem chuyện này nói với ai bên Sa Đéc",
+          "time": "11:42"
+        }
+      ]
+    }
+  }
+}

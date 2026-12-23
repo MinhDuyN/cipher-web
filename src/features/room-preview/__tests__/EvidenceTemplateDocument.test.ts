@@ -184,9 +184,9 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(medicalMarkup).toContain('PHIẾU KHÁM SỨC KHỎE ĐỊNH KỲ');
   });
 
-  it('distinguishes regular SMS logs from Zalo phone screenshots and shows which character device captured each Zalo screenshot', () => {
-    const caseDir = join(import.meta.dirname, '../../../../content/case-002-chuyen-tau-dem/docs');
-    const smsDoc = JSON.parse(readFileSync(join(caseDir, 'EV010.json'), 'utf8'));
+  it('distinguishes regular SMS logs from Zalo screenshots and identifies the captured device', () => {
+    const caseDir = join(import.meta.dirname, '../../../../content/case-002-con-cua-me/docs');
+    const smsDoc = JSON.parse(readFileSync(join(caseDir, 'EV014.json'), 'utf8'));
     const zaloDoc = JSON.parse(readFileSync(join(caseDir, 'EV015.json'), 'utf8'));
 
     const smsMarkup = renderToStaticMarkup(
@@ -203,9 +203,7 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(smsMarkup).toContain('Tin nhắn SMS');
     expect(smsMarkup).not.toContain('Zalo');
 
-    expect(zaloMarkup).toContain('Chụp màn hình từ máy: Vũ Hoàng Sơn');
-    expect(zaloMarkup).toContain('Chụp màn hình từ máy: Ngô Minh Triết');
-    expect(zaloMarkup).toContain('Chụp màn hình từ máy: Phan Thanh Thảo');
-    expect(zaloMarkup).toContain('Trần Quốc Bách');
+    expect(zaloMarkup).toContain('Ảnh chụp màn hình từ điện thoại Trần Thị Hoa');
+    expect(zaloMarkup).toContain('Bà ra sau rồi');
   });
 });

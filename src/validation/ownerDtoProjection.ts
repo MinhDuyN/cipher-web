@@ -95,6 +95,7 @@ const PUBLISHED_CHARACTER_ALLOWLIST = [
   'publicRole',
   'publicNote',
   'portraitAssetId',
+  'portraitAssetUrl',
 ] as const;
 
 const PUBLISHED_CASE_DETAIL_ALLOWLIST = [
@@ -151,6 +152,7 @@ export interface PublishedPublicCharacterDTO {
   readonly publicRole: string;
   readonly publicNote: string;
   readonly portraitAssetId: string | null;
+  readonly portraitAssetUrl?: string | null;
 }
 
 /**
@@ -340,6 +342,9 @@ export function validatePlayerCharacterProjection(
     );
     if (!portraitCheck.valid) issues.push(...portraitCheck.issues);
   }
+  if (value.portraitAssetUrl !== undefined && value.portraitAssetUrl !== null && value.portraitAssetUrl !== '/thamtu.jpg') {
+    issues.push(createIssue('UNSAFE_CHARACTER_ASSET_URL', 'error', joinPath(path, 'portraitAssetUrl'), 'Only the shared detective portrait is allowed as a static character image.'));
+  }
 
   if (hasErrors(issues)) {
     return validationFailure(issues);
@@ -356,6 +361,7 @@ export function validatePlayerCharacterProjection(
     publicNote: value.publicNote as string,
     portraitAssetId:
       typeof value.portraitAssetId === 'string' ? value.portraitAssetId : null,
+    ...(value.portraitAssetUrl === '/thamtu.jpg' ? { portraitAssetUrl: value.portraitAssetUrl } : {}),
   });
 }
 

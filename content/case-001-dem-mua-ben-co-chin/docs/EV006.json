@@ -1,0 +1,56 @@
+{
+  "id": "EV006",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TỈNH ĐỒNG THÁP (HỒ SƠ HƯ CẤU)",
+      "TỔ ĐIỀU TRA VỤ VIỆC TẠI PHƯỜNG SA ĐÉC"
+    ],
+    "no": "BB-LK-01",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người báo tin · Lần 1",
+    "start": "07:30 ngày 13/12/2026",
+    "place": "Nhà chính Vườn mai Tạ Gia, phường Sa Đéc",
+    "officer": "Điều tra viên Nguyễn Hoàng Duy",
+    "person": {
+      "code": "NV05",
+      "name": "Đoàn Văn Thịnh",
+      "born": "1971 (55 tuổi)",
+      "job": "Chủ vườn kiểng, Thư ký Chi hội Sinh vật cảnh",
+      "address": "Vườn kiểng sát vách Vườn mai Tạ Gia",
+      "role": "Bạn vườn lâu năm của nạn nhân · Người phát hiện · SĐT: 0900 000 005"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Ông phát hiện ông Khương trong trường hợp nào?",
+          "a": "Hồi năm giờ rưỡi hơn tui nghe máy bơm bên ảnh còn nổ. Bên đó bảy năm nay sáu giờ mới tưới, nên tui lội qua. Năm giờ bốn mươi thì thấy ảnh dưới mương. Tui tắt bơm rồi gọi công an."
+        },
+        {
+          "q": "Tối 12/12 ông ở đâu?",
+          "a": "Đám giỗ bên nhà anh Năm Lợi. Tui qua hồi sáu giờ chiều, tới hơn mười một giờ mới về. Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó."
+        },
+        {
+          "q": "Tối đó ông Khương có liên lạc với ông không?",
+          "a": "Từ chiều anh Sáu không gọi cho tui cuộc nào. Phải chi ảnh kêu một tiếng thì tui qua rồi."
+        },
+        {
+          "q": "Cây mai cạnh chỗ ông ấy nằm có gì đáng chú ý?",
+          "a": "Cổ đó. Hồi giữa tháng mười một cổ bị nấm rễ, ảnh gởi tui dưỡng ba tuần. Tui trả đúng cổ về, nguyên vẹn như bữa chở đi."
+        }
+      ],
+      [
+        {
+          "q": "Gần đây ông Khương có mâu thuẫn với ai không?",
+          "a": "Tui không muốn nói chuyện nhà người ta. Mà thằng Quân mấy tháng nay về là bàn chuyện bán cây, có bữa cha con lớn tiếng, tui ở bên này nghe."
+        },
+        {
+          "q": "Gia đình và công việc của ông hiện ra sao?",
+          "a": "Vợ tui là Phan Thị Nhàn, ở nhà phụ tui chăm kiểng. Vườn tui sang năm vô diện giải tỏa làm đường, đang rầu chưa biết dời đi đâu."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng lời mình trình bày và ký tên."
+  }
+}
