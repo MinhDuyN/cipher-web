@@ -99,18 +99,21 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/App.tsx',
   'src/routes/AppRouter.tsx',
   'src/layouts/SiteLayout.tsx',
+  'src/components/RouteErrorBoundary.tsx',
 
   // Pages
   'src/pages/HomePage.tsx',
   'src/pages/CataloguePage.tsx',
   'src/pages/CaseDetailPage.tsx',
   'src/pages/RoomPreviewPage.tsx',
+  'src/pages/RoomPreviewRedirect.tsx',
   'src/pages/NotFoundPage.tsx',
 
   // Shared UI & layout components
   'src/components/layout/Header.tsx',
   'src/components/layout/Footer.tsx',
   'src/components/brand/CipherLogo.tsx',
+  'src/components/ui/AssetImage.tsx',
   'src/components/ui/DocumentaryPlaceholder.tsx',
   'src/components/ui/SectionHeader.tsx',
   'src/components/ui/StatusBadge.tsx',
@@ -126,18 +129,31 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/features/case-detail/CaseBriefSection.tsx',
   'src/features/case-detail/PublicCharactersSection.tsx',
   'src/features/case-detail/InvestigationStartPanel.tsx',
+  'src/features/room-preview/AnswerFeedbackStamp.tsx',
   'src/features/room-preview/BasicOperationsPanel.tsx',
   'src/features/room-preview/BoardEvidenceCard.tsx',
   'src/features/room-preview/CommandBar.tsx',
   'src/features/room-preview/ConnectionEditorModal.tsx',
+  'src/features/room-preview/DetectiveNotebookModal.tsx',
   'src/features/room-preview/DocumentViewerModal.tsx',
+  'src/features/room-preview/EndingSequence.tsx',
   'src/features/room-preview/EvidenceTemplateDocument.tsx',
   'src/features/room-preview/EvidenceBoard.tsx',
   'src/features/room-preview/EvidenceLibraryPanel.tsx',
+  'src/features/room-preview/ExitSessionDialog.tsx',
   'src/features/room-preview/FullscreenOnboardingBanner.tsx',
+  'src/features/room-preview/GameLoadingOverlay.tsx',
+  'src/features/room-preview/GameStartMenu.tsx',
+  'src/features/room-preview/LockedChestBoardCard.tsx',
+  'src/features/room-preview/MissionAnswerModal.tsx',
   'src/features/room-preview/MissionPanel.tsx',
+  'src/features/room-preview/NarrativeOverlay.tsx',
+  'src/features/room-preview/PasswordDigitRoller.tsx',
+  'src/features/room-preview/PhonePasscodeInput.tsx',
   'src/features/room-preview/SettingsPopover.tsx',
   'src/features/room-preview/SubmitInvestigationModal.tsx',
+  'src/features/room-preview/TaskHintSection.tsx',
+  'src/features/room-preview/detectiveWorkspaceUtils.ts',
 
   // Hooks, constants & public preview data
   'src/hooks/useAsyncMutation.ts',
@@ -150,6 +166,8 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   // Player services & async boundary
   'src/services/asyncTypes.ts',
   'src/services/caseRepository.ts',
+  'src/services/gameApi.ts',
+  'src/services/lastPlayedCase.ts',
   'src/services/playerSessionRepository.ts',
   'src/services/roomAudio.ts',
 
@@ -2140,7 +2158,8 @@ export function validateBuildEntryPoints(
 
   // 3. Reject any unregistered HTML files discovered in the workspace
   for (const discoveredHtml of input.htmlFiles.keys()) {
-    if (discoveredHtml.startsWith('content/mau/')) continue;
+    // Tài liệu cho người viết case, mở trực tiếp từ đĩa, không nằm trong bản build.
+    if (/^(?:content\/mau|docs)\//.test(discoveredHtml)) continue;
     if (!(discoveredHtml in registry.htmlInputs)) {
       addEntryViolation({
         violationType: 'UNREGISTERED_HTML_INPUT',
