@@ -110,7 +110,7 @@ Dựng: folder hs01, chặng 1, bốn phần. Cán bộ hỏi cả bốn phần:
 **Mở đầu:** Mấy anh cần gì cứ hỏi tôi. Việc trong thôn xưa giờ tôi vẫn đứng ra lo.
 
 **Hỏi:** Ông với cô Nguyệt làm việc chung lâu chưa?
-**Đáp:** Lâu. Tôi với cô giáo đặt viên đá đầu tiên hôm 18 tháng 2 năm 2024. Hồi đó có hai người cầm cái bay, ai cũng cười. Giờ cổng xong rồi thì cô lại… Thôi.
+**Đáp:** Gần ba năm. Tôi với cô giáo đặt viên đá đầu tiên hôm mười tám tháng hai, mới ăn Tết xong. Hồi đó có hai người cầm cái bay, ai cũng cười. Giờ cổng xong rồi thì cô lại… Thôi.
 
 **Hỏi:** Tối nay họp hành ra sao?
 **Đáp:** Bảy giờ vô họp, bàn chuyện cắt băng. Ghế thiếu, loa thì rè. Chừng bảy giờ hai mươi thằng Kiên ghé vô đòi tiền chở cát. Cô giáo nói có hóa đơn cô mới chi. Nó lớn tiếng, nói tiền có phải của cô đâu, rồi đi. Cả phòng nghe chứ không riêng tôi.
@@ -122,10 +122,10 @@ Dựng: folder hs01, chặng 1, bốn phần. Cán bộ hỏi cả bốn phần:
 **Đáp:** Con Diệu gọi, chín giờ kém năm. Tôi lấy xe tôi chạy lên, tới nơi chín giờ hai phút. Tôi kêu bà con lùi ra, đừng có giẫm bậy.
 
 **Hỏi:** Ở đó ông thấy những gì?
-**Đáp:** Tối, có cây đèn pin thôi. Cô giáo nằm đó, xe cấp cứu tới đưa đi. Cái dép còn lại. Rồi tôi thấy mảnh gương xe thằng Toản rớt ngay đó.
+**Đáp:** Tối, có cây đèn pin thôi. Cô giáo nằm đó, xe cấp cứu tới đưa đi. Cái dép còn lại. Rồi tôi thấy có mảnh gương rớt ngay đó.
 
-**Hỏi:** Gương xe thì cái nào chẳng giống cái nào?
-**Đáp:** Người khác thì vậy. Tôi sửa xe cho cả thôn. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Tôi nói cái tôi thấy, chứ tôi không nói gì cháu nó.
+**Hỏi:** Ông có nhận ra gương xe của ai không?
+**Đáp:** Tôi sửa xe cho cả thôn, dòm là biết. Của thằng Toản. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Mà chắc có gì đó thôi, anh hỏi nó coi.
 
 **Hỏi:** Anh Toản có mặt ở đó không?
 **Đáp:** Có, mà trễ. Chín giờ mười lăm nó mới lên tới, thở không ra hơi. Người ta hỏi nãy giờ ở đâu, nó dòm vợ rồi mới trả lời. Chắc nó hoảng.
@@ -230,7 +230,7 @@ Dựng: folder hs01, chặng 1, bốn phần. Cán bộ hỏi cả bốn phần:
 **Đáp:** Chè. Chè của xưởng chứ chè ai. Giấy tờ ở xưởng có đủ, anh hỏi ở trển.
 
 **Hỏi:** Ngoài xe tải, tối nay anh có đi xe nào khác không?
-**Đáp:** Không. Xe máy em gửi chỗ ông Sửu làm thắng hồi gần sáu giờ. Tối nay em chỉ có xe tải.
+**Đáp:** Không. Xe máy em gửi ngoài tiệm ông Sửu từ hồi gần sáu giờ. Tối nay em chỉ có xe tải.
 
 **Hỏi:** Ở xưởng anh gặp ai?
 **Đáp:** Mấy đứa trực cân, bảo vệ. Em ở đó tới mười giờ. Về tới nhà, mì chưa kịp chín là mấy anh gọi.
@@ -395,7 +395,7 @@ Dựng: folder hs01, chặng 2. Ảnh `case-003-doc-che_EV007_01`, cùng góc v�
 Chú thích trên ảnh:
 
 1. Dép quai hậu nâu
-2. Mặt nhựa bên phải chiếc dép, có hai lá chè khô
+2. Hai lá chè khô
 3. Cọc tiêu sơn trắng ở mép đường
 4. Vỏ hộp sữa bạc màu trong cỏ
 
@@ -422,7 +422,7 @@ Dựng: folder hs01, chặng 2, ba phần. Cán bộ hỏi: Hồ Quang Lâm.
 **Đáp:** Có cái máy cắt cỏ của xưởng, với chiếc xe máy thằng Kiên. Xe của thằng Kiên dựng yên trong tiệm từ chiều tới sáng. Tôi hẹn sáng nay làm thắng cho nó mà giờ này bụng dạ nào.
 
 **Hỏi:** Đồ khách gửi thì ông trông coi thế nào?
-**Đáp:** Thì khóa cửa. Chìa khóa xe tôi giữ, thằng Kiên đưa có một chìa, tôi bỏ túi áo cho chắc. Để trên bàn lẫn với ốc vít là kiếm cả buổi.
+**Đáp:** Thì treo cái phiếu, dựng vô góc. Thằng Kiên đưa có một chìa, tôi giữ. Để trên bàn lẫn với ốc vít là kiếm cả buổi.
 
 **Hỏi:** Từ lúc tan họp tới lúc lên dốc, ông làm những gì?
 **Đáp:** Thì tôi kể rồi, tôi với cái bảng thôi. Sơn nó lâu khô, trời thì ẩm. Rồi con Diệu gọi, tôi đi.

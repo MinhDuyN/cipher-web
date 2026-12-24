@@ -146,7 +146,7 @@ Tư cách tham gia, liên hệ: Trưởng ban xây cổng, làm chung ban với 
 *Mấy anh cần gì cứ hỏi tôi. Việc trong thôn xưa giờ tôi vẫn đứng ra lo.*
 
 **Hỏi:** Ông với cô Nguyệt làm việc chung lâu chưa?  
-**Đáp:** Lâu. Tôi với cô giáo đặt viên đá đầu tiên hôm 18 tháng 2 năm 2024. Hồi đó có hai người cầm cái bay, ai cũng cười. Giờ cổng xong rồi thì cô lại… Thôi.
+**Đáp:** Gần ba năm. Tôi với cô giáo đặt viên đá đầu tiên hôm mười tám tháng hai, mới ăn Tết xong. Hồi đó có hai người cầm cái bay, ai cũng cười. Giờ cổng xong rồi thì cô lại… Thôi.
 
 **Hỏi:** Tối nay họp hành ra sao?  
 **Đáp:** Bảy giờ vô họp, bàn chuyện cắt băng. Ghế thiếu, loa thì rè. Chừng bảy giờ hai mươi thằng Kiên ghé vô đòi tiền chở cát. Cô giáo nói có hóa đơn cô mới chi. Nó lớn tiếng, nói tiền có phải của cô đâu, rồi đi. Cả phòng nghe chứ không riêng tôi.
@@ -158,10 +158,10 @@ Tư cách tham gia, liên hệ: Trưởng ban xây cổng, làm chung ban với 
 **Đáp:** Con Diệu gọi, chín giờ kém năm. Tôi lấy xe tôi chạy lên, tới nơi chín giờ hai phút. Tôi kêu bà con lùi ra, đừng có giẫm bậy.
 
 **Hỏi:** Ở đó ông thấy những gì?  
-**Đáp:** Tối, có cây đèn pin thôi. Cô giáo nằm đó, xe cấp cứu tới đưa đi. Cái dép còn lại. Rồi tôi thấy mảnh gương xe thằng Toản rớt ngay đó.
+**Đáp:** Tối, có cây đèn pin thôi. Cô giáo nằm đó, xe cấp cứu tới đưa đi. Cái dép còn lại. Rồi tôi thấy có mảnh gương rớt ngay đó.
 
-**Hỏi:** Gương xe thì cái nào chẳng giống cái nào?  
-**Đáp:** Người khác thì vậy. Tôi sửa xe cho cả thôn. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Tôi nói cái tôi thấy, chứ tôi không nói gì cháu nó.
+**Hỏi:** Ông có nhận ra gương xe của ai không?  
+**Đáp:** Tôi sửa xe cho cả thôn, dòm là biết. Của thằng Toản. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Mà chắc có gì đó thôi, anh hỏi nó coi.
 
 **Hỏi:** Anh Toản có mặt ở đó không?  
 **Đáp:** Có, mà trễ. Chín giờ mười lăm nó mới lên tới, thở không ra hơi. Người ta hỏi nãy giờ ở đâu, nó dòm vợ rồi mới trả lời. Chắc nó hoảng.
@@ -281,7 +281,7 @@ Tư cách tham gia, liên hệ: Quen qua việc xây cổng, đang chờ cô Ngu
 **Đáp:** Chè. Chè của xưởng chứ chè ai. Giấy tờ ở xưởng có đủ, anh hỏi ở trển.
 
 **Hỏi:** Ngoài xe tải, tối nay anh có đi xe nào khác không?  
-**Đáp:** Không. Xe máy em gửi chỗ ông Sửu làm thắng hồi gần sáu giờ. Tối nay em chỉ có xe tải.
+**Đáp:** Không. Xe máy em gửi ngoài tiệm ông Sửu từ hồi gần sáu giờ. Tối nay em chỉ có xe tải.
 
 **Hỏi:** Ở xưởng anh gặp ai?  
 **Đáp:** Mấy đứa trực cân, bảo vệ. Em ở đó tới mười giờ. Về tới nhà, mì chưa kịp chín là mấy anh gọi.

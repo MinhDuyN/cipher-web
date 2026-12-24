@@ -76,7 +76,7 @@ Cán bộ điều tra không tính trong danh sách này. Mỗi người chỉ c
 - **Muốn gì:** lấy 12 triệu tiền chở cát.
 - **Sợ lộ gì:** anh chở kèm chè cho mối ngoài trên xe của xưởng. Lộ ra là mất việc.
 - **Hôm đó:** 17:40 gửi xe máy ở tiệm ông Sửu, giao luôn chìa khóa, rồi đi lấy xe tải. 19:20 cãi cô Nguyệt ở nhà văn hóa. Sau đó ghé bốc hàng của mối ngoài. Khoảng 20:15 chạy qua dốc. 20:29 xe tải lên cân ở xưởng, cách dốc 9 km. Ở xưởng tới 22:00.
-- **Lời khai:** "Em cãi xong là chạy thẳng về xưởng." Anh giấu quãng ghé bốc hàng. Anh cũng nói: "Xe máy em gửi chỗ ông Sửu làm thắng, tối đó em chỉ có xe tải."
+- **Lời khai:** "Em cãi xong là chạy thẳng về xưởng." Anh giấu quãng ghé bốc hàng. Anh cũng nói: "Xe máy em gửi ngoài tiệm ông Sửu, tối đó em chỉ có xe tải."
 - **Xưng hô:** xưng "em" với cán bộ và cô Nguyệt, gọi "cô Nguyệt", "ông Sửu". Nói nhanh, hay gắt.
 - **Ngoại hình:** cao 1m68, đậm người, đầu đinh, ria mép thưa.
 - **Trang phục:** áo thun đen, áo ghi lê nhiều túi màu kaki, quần rằn ri, dép tổ ong.
@@ -87,7 +87,7 @@ Cán bộ điều tra không tính trong danh sách này. Mỗi người chỉ c
 - **Muốn gì:** giữ tên ở dòng đầu tấm bia, và giấu chuyện con trai vỡ nợ.
 - **Sợ lộ gì:** đã lấy 86 triệu của quỹ.
 - **Hôm đó:** 16:10 thay nhớt cho Toản. 17:40 nhận xe của Kiên. 19:00 họp. 20:10 về tiệm. 20:24 nghe cô Nguyệt gọi. Khoảng 20:29 lấy xe của Kiên đi, 20:34 tông cô, 20:39 về tiệm. 20:55 nghe Diệu gọi. 21:02 có mặt ở dốc.
-- **Lời khai:** "Tôi ở tiệm sơn lại cái bảng cho lễ sáng mai, con Diệu gọi mới chạy lên. Tôi thấy mảnh gương xe thằng Toản rớt ngay đó. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe."
+- **Lời khai:** "Tôi ở tiệm sơn lại cái bảng cho lễ sáng mai, con Diệu gọi mới chạy lên. Tôi thấy có mảnh gương rớt ngay đó, của thằng Toản. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe."
 - **Xưng hô:** xưng "tôi" với cán bộ, xưng "chú" với Toản và Diệu, gọi cô Nguyệt là "cô giáo". Nói chậm, hay nhận việc về mình.
 - **Ngoại hình:** cao 1m65, vai rộng, tóc muối tiêu, bàn tay dính dầu nhớt.
 - **Trang phục:** áo sơ mi xám dài tay, áo khoác kaki nâu, quần tây đen, giày bata xanh lính.

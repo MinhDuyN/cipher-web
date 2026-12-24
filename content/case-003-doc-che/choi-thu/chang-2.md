@@ -20,7 +20,7 @@ Thời điểm chụp: 14/11/2026 20:54
 Ghi chú đánh số trên ảnh:
 
 1. Dép quai hậu nâu
-2. Mặt nhựa bên phải chiếc dép, có hai lá chè khô
+2. Hai lá chè khô
 3. Cọc tiêu sơn trắng ở mép đường
 4. Vỏ hộp sữa bạc màu trong cỏ
 
@@ -55,7 +55,7 @@ Tư cách tham gia, liên hệ: Trưởng ban xây cổng · SĐT: 0900 000 005
 **Đáp:** Có cái máy cắt cỏ của xưởng, với chiếc xe máy thằng Kiên. Xe của thằng Kiên dựng yên trong tiệm từ chiều tới sáng. Tôi hẹn sáng nay làm thắng cho nó mà giờ này bụng dạ nào.
 
 **Hỏi:** Đồ khách gửi thì ông trông coi thế nào?  
-**Đáp:** Thì khóa cửa. Chìa khóa xe tôi giữ, thằng Kiên đưa có một chìa, tôi bỏ túi áo cho chắc. Để trên bàn lẫn với ốc vít là kiếm cả buổi.
+**Đáp:** Thì treo cái phiếu, dựng vô góc. Thằng Kiên đưa có một chìa, tôi giữ. Để trên bàn lẫn với ốc vít là kiếm cả buổi.
 
 **Hỏi:** Từ lúc tan họp tới lúc lên dốc, ông làm những gì?  
 **Đáp:** Thì tôi kể rồi, tôi với cái bảng thôi. Sơn nó lâu khô, trời thì ẩm. Rồi con Diệu gọi, tôi đi.

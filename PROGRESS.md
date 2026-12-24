@@ -17,7 +17,7 @@ Quy tắc: xong mỗi giai đoạn thì dừng, chờ chủ dự án duyệt. Tr
 
 1. Chủ dự án duyệt `content/case-003-doc-che/spec.md` (agent tạm duyệt thay để chạy tiếp) và tạo ảnh theo `content/case-003-doc-che/anh.md`, lưu vào `content/case-003-doc-che/images/`.
 2. Có ảnh thì chạy bước 9 và 10 trong `docs/tao-case.html` với Case ID `case-003-doc-che`.
-3. Tùy chọn: 6 chỗ nên sửa trong `content/case-003-doc-che/choi-thu/so-ket-qua.md`.
+3. Tùy chọn: 5 góp ý nhỏ còn lại trong `content/case-003-doc-che/choi-thu/so-ket-qua.md`.
 
 ## Kết quả lệnh (24/12/2026, Node 24.15, pnpm 11.5)
 
@@ -55,7 +55,7 @@ Quy tắc: xong mỗi giai đoạn thì dừng, chờ chủ dự án duyệt. Tr
 ## Giai đoạn 4 đã làm
 
 - Case `case-003-doc-che` "Mảnh gương bên dốc chè": 10 tài liệu, 2 chặng × 5 câu, một folder khóa số xoay. Mỗi bước chạy bằng một agent mới với đúng prompt trong HTML.
-- Chơi thử mù 2 lần. Lần 1 lộ một câu khai có thể hiểu là thật, đã sửa. Lần 2 đúng 10/10, mở được khóa, bước 7 kết luận đạt.
+- Chơi thử mù 3 lần. Lần 1 lộ một câu khai có thể hiểu là thật, đã sửa. Lần 2 đúng 10/10, mở được khóa, bước 7 kết luận đạt. Sau đó sửa 6 chỗ "nên sửa" theo yêu cầu chủ dự án (EV002, EV007, EV008, màn kết) và chơi mù lần 3: vẫn đúng 10/10, đạt.
 - Chơi trọn trên bản build ở 375x812 (có một lần sai, một gợi ý, tải lại trang) và qua API cả 3 case, không lộ đáp án.
 - Thử với ảnh giả ở bản sao ngoài dự án: validate qua, chân dung, ảnh hiện trường, ảnh mở đầu và chuyển cảnh hiện đúng.
 - Sửa giao diện: nhật ký cuộc gọi không bị ép cột trên điện thoại, chữ ký không tên không lặp "(đã ký)".

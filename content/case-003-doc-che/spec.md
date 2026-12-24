@@ -354,7 +354,7 @@ Vì sao phương án C sai: vệt bánh trong EV001 cho thấy xe vòng lại r�
 | Mảnh ghép | Nằm ở | Chặng | Nội dung |
 |---|---|---|---|
 | Quy tắc | EV003 | 1 | Ghi chú bên lề: "Sổ họp cất tủ sắt. Số khóa là ngày đặt viên đá đầu tiên, khỏi sợ quên." |
-| Con số | EV002, lời ông Sửu | 1 | "Tôi với cô giáo đặt viên đá đầu tiên hôm 18 tháng 2 năm 2024." |
+| Con số | EV002, lời ông Sửu | 1 | "Tôi với cô giáo đặt viên đá đầu tiên hôm mười tám tháng hai, mới ăn Tết xong." |
 
 Cả hai mảnh nằm ngoài folder khóa và mở từ chặng 1. Các ngày dễ thử nhầm là 02/10 (ngày chi tiền) và 15/11 (ngày cắt băng). Chính ông Sửu vô tình cho người chơi con số để mở cuốn sổ nói về ông.
 

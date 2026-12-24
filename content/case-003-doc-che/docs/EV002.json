@@ -28,7 +28,7 @@
           [
             {
               "q": "Ông với cô Nguyệt làm việc chung lâu chưa?",
-              "a": "Lâu. Tôi với cô giáo đặt viên đá đầu tiên hôm 18 tháng 2 năm 2024. Hồi đó có hai người cầm cái bay, ai cũng cười. Giờ cổng xong rồi thì cô lại… Thôi."
+              "a": "Gần ba năm. Tôi với cô giáo đặt viên đá đầu tiên hôm mười tám tháng hai, mới ăn Tết xong. Hồi đó có hai người cầm cái bay, ai cũng cười. Giờ cổng xong rồi thì cô lại… Thôi."
             },
             {
               "q": "Tối nay họp hành ra sao?",
@@ -46,11 +46,11 @@
           [
             {
               "q": "Ở đó ông thấy những gì?",
-              "a": "Tối, có cây đèn pin thôi. Cô giáo nằm đó, xe cấp cứu tới đưa đi. Cái dép còn lại. Rồi tôi thấy mảnh gương xe thằng Toản rớt ngay đó."
+              "a": "Tối, có cây đèn pin thôi. Cô giáo nằm đó, xe cấp cứu tới đưa đi. Cái dép còn lại. Rồi tôi thấy có mảnh gương rớt ngay đó."
             },
             {
-              "q": "Gương xe thì cái nào chẳng giống cái nào?",
-              "a": "Người khác thì vậy. Tôi sửa xe cho cả thôn. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Tôi nói cái tôi thấy, chứ tôi không nói gì cháu nó."
+              "q": "Ông có nhận ra gương xe của ai không?",
+              "a": "Tôi sửa xe cho cả thôn, dòm là biết. Của thằng Toản. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Mà chắc có gì đó thôi, anh hỏi nó coi."
             },
             {
               "q": "Anh Toản có mặt ở đó không?",
@@ -227,7 +227,7 @@
           [
             {
               "q": "Ngoài xe tải, tối nay anh có đi xe nào khác không?",
-              "a": "Không. Xe máy em gửi chỗ ông Sửu làm thắng hồi gần sáu giờ. Tối nay em chỉ có xe tải."
+              "a": "Không. Xe máy em gửi ngoài tiệm ông Sửu từ hồi gần sáu giờ. Tối nay em chỉ có xe tải."
             },
             {
               "q": "Ở xưởng anh gặp ai?",

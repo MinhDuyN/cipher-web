@@ -2,30 +2,32 @@
 
 **Kết luận: ĐẠT.** 10/10 câu đúng, mở đúng folder khóa, không có lỗi bắt buộc sửa. Không phải quay về bước nào.
 
+Lần chơi thử này diễn ra sau khi đã sửa 6 mục "Nên sửa" của lần trước.
+
 ## Bảng so
 
 "Không" ở cột cần sửa nghĩa là không có lỗi. Các góp ý nằm ở mục "Nên sửa".
 
 | Câu | Đáp án đúng | Người chơi trả lời | Kết quả | Nguyên nhân, nhận xét | Cần sửa ở |
 |---|---|---|---|---|---|
-| Chặng 1, câu 1 (T0-1) | B. Xe máy vòng lại rồi tông thẳng | B | Đúng | EV001 mục 2 và 3 loại được cả A, C, D. Không phải đoán | Không |
-| Chặng 1, câu 2 (T0-2) | EV004 hoặc EV001 | EV004 | Đúng | Người chơi thấy EV001 cũng có lý. Game đã nhận cả hai nên không tính lỗi | Không |
-| Chặng 1, câu 3 (T0-3) | C. Đã ở quá xa dốc, dù khai chưa đúng | C | Đúng | "Tin 20:26 do chính cô gửi" chỉ là dè dặt, hồ sơ không có dấu hiệu ngược lại. Không phương án nào khác hợp lý | Không |
-| Chặng 1, câu 4 (T0-4) | EV005 | EV005 | Đúng | Ai chạy 28 km cũng bác được câu "xe dựng trong nhà". EV001 không bác được, vì mảnh gương có thể bị mang tới; người chơi tự nêu đúng lý do này | Không |
-| Chặng 1, câu 5 (T0-5) | NV02 Trịnh Bá Toản | Trịnh Bá Toản | Đúng | Chưa đối chiếu vết vỡ, nhưng băng keo đỏ, gương trái mới và lời ông Sửu cùng chỉ một xe. Không có đáp án khác | Không |
-| Chặng 2, folder khóa HS-03 | 1802 | 1802 | Đúng | Ghép EV003 với EV002 | Không |
+| Chặng 1, câu 1 (T0-1) | B. Xe máy vòng lại rồi tông thẳng | B | Đúng | EV001 mục 2 và 3 loại được A, C, D. Không phải đoán | Không |
+| Chặng 1, câu 2 (T0-2) | EV004 hoặc EV001 | EV004 | Đúng | Người chơi thấy EV001 cũng bác được. Game nhận cả hai nên không tính lỗi. Chỗ "phải hiểu 6 bao là do Kiên dừng bốc" có giấy buộc bao ghi rõ xe số 4, 19:50, ở bìa vườn | Không |
+| Chặng 1, câu 3 (T0-3) | C. Đã ở quá xa dốc, dù khai chưa đúng | C | Đúng | "Tin 20:26 do chính cô gửi" chỉ là dè dặt, hồ sơ không có dấu hiệu ngược lại | Không |
+| Chặng 1, câu 4 (T0-4) | EV005 | EV005 | Đúng | EV001 chỉ gợi ý, vì mảnh gương có thể bị mang tới, không chứng minh cả chiếc xe đã đi. Câu báo sai đã nói điều này. Việc 28 km có thể đi sau tối 14/11 không có căn cứ nào trong hồ sơ | Không |
+| Chặng 1, câu 5 (T0-5) | NV02 Trịnh Bá Toản | Trịnh Bá Toản | Đúng | Băng keo đỏ, gương trái mới và lời ông Sửu cùng chỉ một xe | Không |
+| Chặng 2, folder khóa HS-03 | 1802 | 1802 | Đúng | Ghép EV003 với EV002. Viết ngày bằng chữ vẫn giải được | Không |
 | Chặng 2, câu 1 (T1-1) | B. Ra thị trấn cầm nhẫn rồi về | B | Đúng | A là 3 km, C là 31 km, D là 21 km. Chỉ B ra 28 km | Không |
-| Chặng 2, câu 2 (T1-2) | C. Sau ảnh của Diệu, trước 21:40 | C | Đúng | Giờ ảnh khớp với cuộc gọi cấp cứu lúc 20:52. Không có phương án khác | Không |
-| Chặng 2, câu 3 (T1-3) | NV05 Lưu Văn Sửu | Lưu Văn Sửu | Đúng | Không nơi nào ghi thẳng T.B. là trưởng ban, nhưng suy ra được: T.B. phát biểu khai mạc, ông Sửu nói "bài phát biểu khai mạc của tôi". Toản bị loại trong EV010 | Không |
-| Chặng 2, câu 4, ý 1 (T1-4) | EV006 | EV006 | Đúng | EV005 chỉ cho biết gương mới, không cho biết ngày thay, nên không bác được | Không |
-| Chặng 2, câu 4, ý 2 (T1-4) | EV009 | EV009 | Đúng | EV008 không cho biết là xe nào, nên không bác được | Không |
-| Chặng 2, câu 5 (T1-5) | B, NV05, nộp EV009 | B, Lưu Văn Sửu, EV009 | Đúng | Phương án C bị bác bằng vệt vòng lại, bố thắng còn ăn và mảnh gương được mang tới. Ba điều người chơi còn đoán không cần để chọn đáp án | Không |
+| Chặng 2, câu 2 (T1-2) | C. Sau ảnh của Diệu, trước 21:40 | C | Đúng | Cọc tiêu và vỏ hộp sữa cho biết hai ảnh chụp cùng một chỗ. Bỏ bớt chữ ở ghi chú số 2 vẫn giải được | Không |
+| Chặng 2, câu 3 (T1-3) | NV05 Lưu Văn Sửu | Lưu Văn Sửu | Đúng | EV010 tách T.B. khỏi Toản, EV002 có "bài phát biểu khai mạc của tôi". Suy ra được, không phải đoán. Toản chỉ hợp lý khi chưa mở tủ | Không |
+| Chặng 2, câu 4, ý 1 (T1-4) | EV006 | EV006 | Đúng | EV005 cho biết gương mới nhưng không cho biết ngày thay, nên không bác được | Không |
+| Chặng 2, câu 4, ý 2 (T1-4) | EV009 | EV009 | Đúng | Dư đúng 3 km, không có tài liệu nào khác thay được | Không |
+| Chặng 2, câu 5 (T1-5) | B, NV05, nộp EV009 | B, Lưu Văn Sửu, EV009 | Đúng | Phương án C bị bác bằng vệt xe vòng lại, bố thắng còn ăn và mảnh gương được mang tới. Nội dung cuộc gọi 20:24 còn phải đoán, nhưng không cần để chọn đáp án | Không |
 
-File `docs/EVxxx.json` phải sửa theo: không có.
+File `docs/EVxxx.json` bắt buộc sửa: không có.
 
 ## Biết hung thủ từ chặng nào
 
-Cuối chặng 1 người chơi nghi ông Sửu ở mức "vừa". Tới EV008 và EV009 ở chặng 2 mới chắc. Vậy không phải lỗi, chỉ ghi vào "Nên sửa".
+Cuối chặng 1, người chơi nghiêng về ông Sửu ở mức "vừa". Tới EV006 và EV009 ở chặng 2 mới chắc. Vậy không phải lỗi, chỉ ghi vào "Nên sửa".
 
 ## Danh sách lỗi
 
@@ -33,64 +35,55 @@ Không có.
 
 ## Nên sửa (không bắt buộc)
 
-### 1. Ông Sửu lộ hơi sớm: lời Kiên nhắc "làm thắng"
+### 1. Ông Sửu vẫn bị nghi từ chặng 1
 
-Đặt cạnh "không có vệt phanh", chi tiết này kéo nghi ngờ sang tiệm ông Sửu ngay chặng 1. EV008 và EV009 vẫn nói chuyện thắng ở chặng 2.
+Ông kể Toản "dòm vợ rồi mới trả lời", nghe như cố hướng nghi ngờ sang Toản. Giữ lại việc nhận ra gương và việc Kiên gửi xe ở tiệm, vì hai chi tiết này cần cho công bằng.
 
-- **Sửa ở:** `truyen.md` (lời khai của Kiên), `tai-lieu.md` (EV002 phần 4), `docs/EV002.json`
-- **Câu cũ (EV002):** "Không. Xe máy em gửi chỗ ông Sửu làm thắng hồi gần sáu giờ. Tối nay em chỉ có xe tải."
-- **Câu thay (EV002):** "Không. Xe máy em gửi ngoài tiệm ông Sửu từ hồi gần sáu giờ. Tối nay em chỉ có xe tải."
-- **Câu thay (truyen.md):** "Xe máy em gửi ngoài tiệm ông Sửu, tối đó em chỉ có xe tải."
+- **Sửa ở:** `tai-lieu.md` (EV002 phần 1), `docs/EV002.json`
+- **Câu cũ:** "Có, mà trễ. Chín giờ mười lăm nó mới lên tới, thở không ra hơi. Người ta hỏi nãy giờ ở đâu, nó dòm vợ rồi mới trả lời. Chắc nó hoảng."
+- **Câu thay:** "Có, mà trễ. Chín giờ mười lăm nó mới lên tới, thở không ra hơi. Người ta hỏi nãy giờ ở đâu, nó nói ở nhà."
 
-### 2. Ông Sửu tự chỉ thẳng Toản, câu cuối nghe giả
+### 2. Câu "Đi đâu tôi cũng bấm khóa cửa" không khớp câu hỏi
 
-Để cán bộ hỏi rồi ông mới nói. Câu đối chất giữ nguyên từng chữ.
-
-- **Sửa ở:** `truyen.md` (lời khai của ông Sửu), `tai-lieu.md` (EV002 phần 1), `docs/EV002.json`
-- **Câu cũ:** "Rồi tôi thấy mảnh gương xe thằng Toản rớt ngay đó."
-- **Câu thay:** "Rồi tôi thấy có mảnh gương rớt ngay đó."
-- **Câu hỏi cũ:** "Gương xe thì cái nào chẳng giống cái nào?"
-- **Câu hỏi thay:** "Ông có nhận ra gương xe của ai không?"
-- **Câu đáp cũ:** "Người khác thì vậy. Tôi sửa xe cho cả thôn. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Tôi nói cái tôi thấy, chứ tôi không nói gì cháu nó."
-- **Câu đáp thay:** "Tôi sửa xe cho cả thôn, dòm là biết. Của thằng Toản. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Mà chắc có gì đó thôi, anh hỏi nó coi."
-- **Câu thay (truyen.md):** đổi "Tôi thấy mảnh gương xe thằng Toản rớt ngay đó." thành "Tôi thấy có mảnh gương rớt ngay đó, của thằng Toản."
-
-### 3. Ngày đặt viên đá nghe gượng
-
-- **Sửa ở:** `spec.md` (mục 6, bảng mảnh ghép), `tai-lieu.md` (EV002 phần 1), `docs/EV002.json`
-- **Câu cũ:** "Lâu. Tôi với cô giáo đặt viên đá đầu tiên hôm 18 tháng 2 năm 2024."
-- **Câu thay:** "Gần ba năm. Tôi với cô giáo đặt viên đá đầu tiên hôm mười tám tháng hai, mới ăn Tết xong."
-- Mật khẩu 1802 không đổi.
-
-### 4. Ông Sửu tự đóng hết đường thoát về chìa khóa
-
-Vẫn phải giữ ý "chỉ có một chìa, ông giữ", vì T1-5 cần.
+Vẫn phải giữ ý tiệm khóa cửa, vì cần để loại Diệu.
 
 - **Sửa ở:** `tai-lieu.md` (EV008 phần 1), `docs/EV008.json`
-- **Câu cũ:** "Thì khóa cửa. Chìa khóa xe tôi giữ, thằng Kiên đưa có một chìa, tôi bỏ túi áo cho chắc. Để trên bàn lẫn với ốc vít là kiếm cả buổi."
-- **Câu thay:** "Thì treo cái phiếu, dựng vô góc. Thằng Kiên đưa có một chìa, tôi giữ. Để trên bàn lẫn với ốc vít là kiếm cả buổi."
+- **Câu hỏi cũ:** "Tối qua trong tiệm có ai ra vô không?"
+- **Câu hỏi thay:** "Tối qua trong tiệm có ai ra vô không? Lúc ông đi thì cửa nẻo để sao?"
+- **Câu đáp cũ:** "Có mình tôi. Đi đâu tôi cũng bấm khóa cửa, đồ nghề mà mất là khỏi làm ăn."
+- **Câu đáp thay:** "Có mình tôi. Lúc đi họp với lúc lên dốc tôi đều khóa cửa, đồ nghề mà mất là khỏi làm ăn."
 
-### 5. Ghi chú số 2 của EV007 chỉ đúng vào chỗ trống
+### 3. Cán bộ không hỏi ông Sửu về cuộc gọi 20:24
 
-Phần mô tả ảnh vẫn nói bên phải dép là mặt nhựa trống, nên T1-2 vẫn giải được.
+Ông khai lúc 09:00, còn nhật ký không ghi giờ nhận, nên người chơi thấy thiếu. Chỉ cần ghi rõ nhật ký về sau.
 
-- **Sửa ở:** `tai-lieu.md` (EV007), `docs/EV007.json` (nhãn của `n: 2`)
-- **Câu cũ:** "Mặt nhựa bên phải chiếc dép, có hai lá chè khô"
-- **Câu thay:** "Hai lá chè khô"
+- **Sửa ở:** `spec.md` (mục 3, thêm dòng "15:00 · Nhà mạng gửi nhật ký cuộc gọi · EV008"), `tai-lieu.md` (EV008 phần 3), `docs/EV008.json` (`title`)
+- **Câu cũ:** "Số máy của cô Trịnh Thị Nguyệt, nhà mạng cung cấp"
+- **Câu thay:** "Số máy của cô Trịnh Thị Nguyệt, nhà mạng gửi lúc 15:00 ngày 15/11/2026"
 
-### 6. Phần kết kể nội dung cuộc gọi 20:24 mà không nói nguồn
+### 4. Vết hằn ở lòng tay phải chưa được giải thích
 
-Người chơi hỏi hai người đã nói gì và vì sao ông Sửu biết cô ở đầu dốc.
+Đây là dấu cô giữ chặt cái túi. Phần kết nên nói ra.
 
 - **Sửa ở:** JSON (`ending`, mục "Tái dựng đêm 14/11")
-- **Câu cũ:** "20:24, cô gọi ông (EV008), bảo ông sáng mai tự đứng lên nói trước."
-- **Câu thay:** "20:24, cô gọi ông (EV008). Sau này ông khai cô bảo ông sáng mai tự đứng lên nói trước, và nói cô sắp đi bộ về."
+- **Câu cũ:** "Khoảng 20:34, ông giật túi không được và bị cô nhận ra."
+- **Câu thay:** "Khoảng 20:34, ông giật túi. Cô giữ chặt tới mức quai túi hằn vào lòng tay phải (EV001), rồi nhận ra ông."
 
-### Góp ý không nên làm theo
+### 5. Ba câu hỏi nói hơi nhiều
 
-- Không ghi gương cũ của Toản vào thùng đồ thải trong EV009. Khi đó EV009 cũng bác được câu về cái gương, và T1-4 ý 1 sẽ có hai đáp án hợp lý.
-- Giữ nguyên "14 km, ngược hướng với dốc" trong EV006. Thiếu câu này thì không tính được 31 km để loại phương án C của T1-1.
+Sửa cả `spec.md` (mục 5) và JSON.
+
+| Câu | Câu cũ | Câu thay |
+|---|---|---|
+| T0-3, phương án C | "Anh đã ở quá xa dốc, dù lời khai chưa đúng." | "Anh đã ở quá xa dốc, xe đang lên cân ở xưởng." |
+| T1-1, câu hỏi | "Xe Toản đã chạy 28 km tối đó theo đường nào?" | "Tối 14/11, xe Toản đã chạy theo đường nào?" |
+| T1-2, câu hỏi | "Mảnh gương xuất hiện cạnh chiếc dép vào lúc nào?" | "Mảnh gương nằm cạnh chiếc dép từ lúc nào?" |
+
+### Góp ý không cần làm theo
+
+- T1-4 chỉ đối chất ông Sửu nên T1-5 dễ đoán người. Đây là cách dẫn tới kết luận. T1-5 vẫn đòi đúng diễn biến và đúng chứng cứ.
+- Người không mở được tủ sẽ khó giải T.B. Gợi ý của T1-3 đã chỉ tới folder khóa.
 
 ## Bước tiếp theo
 
-Đạt, không phải quay về bước nào. Nếu chọn làm mục 1 hoặc 2 thì bắt đầu từ bước 1 (truyện), rồi sửa tiếp các file đã ghi và chơi thử lại.
+Đạt, không phải quay về bước nào, có thể làm ảnh. Nếu chọn làm phần "Nên sửa" thì mục 3 và 5 bắt đầu từ bước 2, mục 1 và 2 từ bước 3, mục 4 từ bước 4, rồi chơi thử lại.
