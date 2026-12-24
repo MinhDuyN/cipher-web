@@ -88,6 +88,7 @@ describe('server session asset mapping', () => {
         passwordUnlocked: false,
         requiresEvidence: false,
         minEvidence: 0,
+        requiresSuspect: false,
         hints: [],
         hintsLeft: 1,
       },

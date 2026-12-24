@@ -60,6 +60,7 @@ export interface PlayerTaskView {
   readonly passwordUnlocked: boolean;
   readonly requiresEvidence: boolean;
   readonly minEvidence: number;
+  readonly requiresSuspect: boolean;
   readonly hints: readonly string[];
   readonly hintsLeft: number;
 }
@@ -914,7 +915,7 @@ export function mapServerViewToPlayerSessionBundle(
   const suspectOptions = v.people
     .filter(person => !person.victim && person.suspect !== false)
     .map(person => ({ id: person.id, code: person.id.toUpperCase(), label: person.name, roleNote: person.role }));
-  const conclusionOptions = (v.task?.options ?? []).map(option => ({ id: option.id, code: option.id, label: option.label, description: 'Lựa chọn kết luận điều tra' }));
+  const conclusionOptions = (v.task?.options ?? []).map((option, index) => ({ id: option.id, code: String.fromCharCode(65 + index), label: option.label, description: '' }));
   return {
     session: {
       id: sessionId,
@@ -964,6 +965,7 @@ export function mapServerViewToPlayerSessionBundle(
             passwordUnlocked: v.task.passwordUnlocked,
             requiresEvidence: v.task.requiresEvidence,
             minEvidence: v.task.minEvidence,
+            requiresSuspect: v.task.requiresSuspect,
             hints: v.task.hints,
             hintsLeft: v.task.hintsLeft,
           }

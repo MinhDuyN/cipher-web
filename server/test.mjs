@@ -362,3 +362,17 @@ test('phân giải đủ media audio riêng tư và giữ kín nhân vật ở s
   assert.equal(getPublicCaseAsset(contentDir, c.id, 'nv6-1', publicCharacterCodes), null);
   assert.equal(getPublicCaseAsset(contentDir, c.id, 'ev11-1', publicCharacterCodes), null);
 });
+
+test('view báo số chứng cứ cần nộp và có hỏi nghi phạm không, không lộ đáp án', () => {
+  const c = createSupplementEngineFixture();
+  const task = c.stages[0].tasks[0];
+  assert.equal(view(c, newState(c)).task.requiresSuspect, false);
+  assert.equal(view(c, newState(c)).task.minEvidence, 0);
+
+  task.suspectAnswer = 'nam';
+  task.submitEvidence = { ids: ['s1'], min: 1 };
+  const shown = view(c, newState(c)).task;
+  assert.equal(shown.requiresSuspect, true);
+  assert.equal(shown.minEvidence, 1);
+  assert.doesNotMatch(JSON.stringify(shown), /suspectAnswer|submitEvidence|"s1"/);
+});

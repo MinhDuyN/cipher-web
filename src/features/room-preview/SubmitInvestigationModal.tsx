@@ -10,14 +10,15 @@ import {
   X,
 } from 'lucide-react';
 import { useAsyncMutation } from '@/hooks/useAsyncMutation';
+import { TaskHintSection } from '@/features/room-preview/TaskHintSection';
 import type {
   MissionSubmissionRequest,
-  SessionEvidenceState,
   UnlockedPlayerEvidenceDTO,
 } from '@/types/domain';
 import type {
   PlayerMissionSubmissionResult,
   PlayerSessionBundle,
+  PlayerTaskView,
 } from '@/services/playerSessionRepository';
 import type {
   PreviewConclusionOption,
@@ -27,12 +28,11 @@ import type {
 interface SubmitInvestigationModalProps {
   sessionId: string;
   caseVersionId: string;
-  missionId: string;
+  task: PlayerTaskView;
   unlockedEvidence: readonly UnlockedPlayerEvidenceDTO[];
-  evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
   suspectOptions: readonly PreviewSuspectOption[];
   conclusionOptions: readonly PreviewConclusionOption[];
-  minEvidence: number;
+  onRequestHint: () => Promise<void>;
   onSubmitInvestigation: (
     request: MissionSubmissionRequest,
     signal: AbortSignal,
@@ -44,30 +44,21 @@ interface SubmitInvestigationModalProps {
 export function SubmitInvestigationModal({
   sessionId,
   caseVersionId,
-  missionId,
+  task,
   unlockedEvidence,
-  evidenceStates,
   suspectOptions,
   conclusionOptions,
-  minEvidence,
+  onRequestHint,
   onSubmitInvestigation,
   onCorrectComplete,
   onClose,
 }: SubmitInvestigationModalProps) {
   const supportingEvidence = unlockedEvidence.filter((item) => item.category !== 'character');
+  const requiredEvidence = task.minEvidence;
   const [step, setStep] = useState<'select' | 'review' | 'confirmed' | 'needs_revision'>('select');
-  const [selectedSuspectId, setSelectedSuspectId] = useState<string>(
-    suspectOptions[0]?.id ?? '',
-  );
-  const [selectedEvidenceIds, setSelectedEvidenceIds] = useState<string[]>(() =>
-    supportingEvidence
-      .filter((item) => (evidenceStates[item.id]?.status ?? item.status) === 'PINNED')
-      .slice(0, 2)
-      .map((item) => item.id),
-  );
-  const [selectedConclusionId, setSelectedConclusionId] = useState<string>(
-    conclusionOptions[0]?.id ?? '',
-  );
+  const [selectedSuspectId, setSelectedSuspectId] = useState('');
+  const [selectedEvidenceIds, setSelectedEvidenceIds] = useState<string[]>([]);
+  const [selectedConclusionId, setSelectedConclusionId] = useState('');
   const [optionalNote, setOptionalNote] = useState('');
   const [submissionResult, setSubmissionResult] =
     useState<PlayerMissionSubmissionResult | null>(null);
@@ -96,7 +87,7 @@ export function SubmitInvestigationModal({
       clientRequestId: clientRequestIdRef.current,
       sessionId,
       caseVersionId,
-      missionId,
+      missionId: task.id,
       suspectId: selectedSuspectId,
       conclusionId: selectedConclusionId,
       evidenceIds: selectedEvidenceIds,
@@ -112,9 +103,11 @@ export function SubmitInvestigationModal({
     setSelectedEvidenceIds((prev) =>
       prev.includes(id)
         ? prev.filter((item) => item !== id)
-        : prev.length < 2
-          ? [...prev, id]
-          : prev,
+        : requiredEvidence === 1
+          ? [id]
+          : prev.length < requiredEvidence
+            ? [...prev, id]
+            : prev,
     );
   };
 
@@ -129,10 +122,9 @@ export function SubmitInvestigationModal({
   );
 
   const canProceedToReview =
-    Boolean(selectedSuspectId) &&
-    Boolean(selectedConclusionId) &&
-    selectedEvidenceIds.length >= minEvidence &&
-    selectedEvidenceIds.length <= 2;
+    (!task.requiresSuspect || Boolean(selectedSuspectId)) &&
+    (conclusionOptions.length === 0 || Boolean(selectedConclusionId)) &&
+    selectedEvidenceIds.length === requiredEvidence;
 
   return (
     <div
@@ -174,10 +166,15 @@ export function SubmitInvestigationModal({
         <div className="flex-1 space-y-6 overflow-y-auto p-5 sm:p-6">
           {step === 'select' && (
             <>
-              {/* 1. Suspect / Target selection */}
+              <p className="font-serif text-base leading-relaxed text-ink-primary">
+                {task.question}
+              </p>
+
+              {/* Suspect selection, only when the task asks for one */}
+              {task.requiresSuspect && (
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  Hướng nghi vấn ban đầu · có thể đổi sau khi đối chiếu chứng cứ
+                  Người chịu trách nhiệm · chọn 1
                 </p>
                 <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
                   {suspectOptions.map((suspect) => {
@@ -214,11 +211,12 @@ export function SubmitInvestigationModal({
                   })}
                 </div>
               </section>
+              )}
 
-              {/* 2. Supporting evidence cards */}
+              {/* Supporting evidence cards */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  Chứng cứ nâng đỡ kết luận ({selectedEvidenceIds.length} đã chọn)
+                  Chứng cứ quyết định · chọn {requiredEvidence} (đã chọn {selectedEvidenceIds.length})
                 </p>
                 <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
                   {supportingEvidence.map((item) => {
@@ -253,17 +251,13 @@ export function SubmitInvestigationModal({
                     );
                   })}
                 </div>
-                {selectedEvidenceIds.length === 0 && (
-                  <p className="mt-2 text-xs text-[#E08A8A]">
-                    Vui lòng chọn ít nhất 1 chứng cứ hỗ trợ để tiếp tục rà soát.
-                  </p>
-                )}
               </section>
 
-              {/* 3. Structured relationship / conclusion selection */}
+              {/* Conclusion selection */}
+              {conclusionOptions.length > 0 && (
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  Cách giải thích khớp với chứng cứ
+                  Kết luận · chọn 1
                 </p>
                 <div className="mt-2.5 space-y-2">
                   {conclusionOptions.map((option) => {
@@ -288,9 +282,6 @@ export function SubmitInvestigationModal({
                           <p className="mt-0.5 text-xs font-semibold text-ink-primary">
                             {option.label}
                           </p>
-                          <p className="mt-1 text-xs text-ink-secondary">
-                            {option.description}
-                          </p>
                         </div>
                         {isSelected ? (
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brass-soft" />
@@ -302,14 +293,21 @@ export function SubmitInvestigationModal({
                   })}
                 </div>
               </section>
+              )}
 
-              {/* 4. Optional note */}
+              <TaskHintSection
+                hints={task.hints}
+                hintsLeft={task.hintsLeft}
+                onRequestHint={onRequestHint}
+              />
+
+              {/* Optional note */}
               <section>
                 <label
                   htmlFor="preview-optional-note"
                   className="block font-mono text-xs font-semibold tracking-[0.14em] text-ink-secondary uppercase"
                 >
-                  4. Ghi chú lập luận bổ sung (Không bắt buộc)
+                  Ghi chú lập luận bổ sung (Không bắt buộc)
                 </label>
                 <textarea
                   id="preview-optional-note"
@@ -330,25 +328,29 @@ export function SubmitInvestigationModal({
               </div>
 
               <dl className="space-y-4 rounded-md border border-hairline-strong bg-obsidian/80 p-5 text-xs">
-                <div>
-                  <dt className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                    Đối tượng nghi vấn đã chọn
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-ink-primary">
-                    {selectedSuspect?.code} — {selectedSuspect?.label}
-                  </dd>
-                </div>
+                {selectedSuspect && (
+                  <div>
+                    <dt className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                      Người chịu trách nhiệm đã chọn
+                    </dt>
+                    <dd className="mt-1 text-sm font-semibold text-ink-primary">
+                      {selectedSuspect.label}
+                    </dd>
+                  </div>
+                )}
 
-                <div className="border-t border-hairline pt-3">
-                  <dt className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                    Mối liên hệ / kết luận đã chọn
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold text-ink-primary">
-                    {selectedConclusion?.code} — {selectedConclusion?.label}
-                  </dd>
-                </div>
+                {selectedConclusion && (
+                  <div className="border-t border-hairline pt-3 first:border-t-0 first:pt-0">
+                    <dt className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                      Kết luận đã chọn
+                    </dt>
+                    <dd className="mt-1 text-sm font-semibold text-ink-primary">
+                      {selectedConclusion.code} — {selectedConclusion.label}
+                    </dd>
+                  </div>
+                )}
 
-                <div className="border-t border-hairline pt-3">
+                <div className="border-t border-hairline pt-3 first:border-t-0 first:pt-0">
                   <dt className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                     Chứng cứ hỗ trợ ({selectedEvidenceItems.length})
                   </dt>

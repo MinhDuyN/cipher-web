@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { CheckCircle2, Lightbulb, Send, Trophy, X } from 'lucide-react';
+import { CheckCircle2, Send, Trophy, X } from 'lucide-react';
 import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
+import { TaskHintSection } from '@/features/room-preview/TaskHintSection';
 import type { PlayerEvidenceDTO } from '@/types/domain';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
 
@@ -35,7 +36,6 @@ export function MissionAnswerModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [password, setPassword] = useState('');
   const [isUnlocking, setIsUnlocking] = useState(false);
-  const [isRequestingHint, setIsRequestingHint] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [verifiedExplain, setVerifiedExplain] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -112,23 +112,6 @@ export function MissionAnswerModal({
       );
     } finally {
       setIsSubmitting(false);
-    }
-  };
-
-  const handleRequestHint = async () => {
-    if (isRequestingHint || task.hintsLeft <= 0) return;
-    setIsRequestingHint(true);
-    setError(null);
-    try {
-      await onRequestHint();
-    } catch (hintError) {
-      setError(
-        hintError instanceof Error
-          ? hintError.message
-          : 'Không thể tải gợi ý. Vui lòng thử lại.',
-      );
-    } finally {
-      setIsRequestingHint(false);
     }
   };
 
@@ -301,35 +284,11 @@ export function MissionAnswerModal({
             </section>
           )}
 
-          {(task.hints.length > 0 || task.hintsLeft > 0) && (
-            <section className="rounded border border-hairline bg-obsidian/70 p-3.5">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="flex items-center gap-2 font-mono text-xs font-semibold text-brass-soft">
-                  <Lightbulb className="h-4 w-4" />
-                  Gợi ý điều tra
-                </h3>
-                <button
-                  type="button"
-                  disabled={task.hintsLeft <= 0 || isRequestingHint}
-                  onClick={() => void handleRequestHint()}
-                  className="inline-flex items-center gap-1.5 rounded border border-brass/50 px-2.5 py-1.5 text-[11px] font-semibold text-brass-soft hover:bg-brass/10 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <Lightbulb className="h-3.5 w-3.5" />
-                  {isRequestingHint ? 'Đang tải…' : `Mở gợi ý (${task.hintsLeft})`}
-                </button>
-              </div>
-              {task.hintsLeft > 0 && (
-                <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
-                  Mỗi gợi ý trừ điểm điều tra theo quy tắc của vụ án. Chỉ mở khi cần kiểm tra hướng suy luận.
-                </p>
-              )}
-              {task.hints.length > 0 && (
-                <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink-secondary">
-                  {task.hints.map((hint, index) => <li key={index}>{hint}</li>)}
-                </ul>
-              )}
-            </section>
-          )}
+          <TaskHintSection
+            hints={task.hints}
+            hintsLeft={task.hintsLeft}
+            onRequestHint={onRequestHint}
+          />
 
           {verifiedExplain && (
             <section

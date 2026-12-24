@@ -1373,12 +1373,11 @@ function RoomPreviewWorkspace({
         <SubmitInvestigationModal
           sessionId={session.id}
           caseVersionId={session.caseVersionId}
-          missionId={bundle.gameFlow.task.id}
+          task={bundle.gameFlow.task}
           unlockedEvidence={unlockedEvidence}
-          evidenceStates={boardState.evidenceStates}
           suspectOptions={bundle.suspectOptions}
           conclusionOptions={bundle.conclusionOptions}
-          minEvidence={bundle.gameFlow.task.minEvidence}
+          onRequestHint={handleRequestHint}
           onSubmitInvestigation={handleSubmitInvestigation}
           onCorrectComplete={handleFinalSubmissionComplete}
           onClose={() => setSubmitModalOpen(false)}

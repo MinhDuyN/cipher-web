@@ -92,6 +92,7 @@ export interface GameView {
     requiresPassword: boolean; passwordUnlocked: boolean;
     requiresEvidence: boolean;
     minEvidence: number;
+    requiresSuspect: boolean;
     hints: string[]; hintsLeft: number;
   };
   recaps: { title: string; outro: string; explain: string }[];

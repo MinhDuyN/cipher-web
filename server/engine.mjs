@@ -59,7 +59,9 @@ export function view(c, s) {
       requiresPassword: Boolean(t.password) || t.type === 'password',
       passwordUnlocked: Boolean(s.passwords[t.id]),
       requiresEvidence: Boolean(t.submitEvidence),
-      minEvidence: t.submitEvidence?.min ?? 0,
+      // chấm đúng y tập ids nên client phải biết cần nộp mấy chứng cứ, có hỏi nghi phạm không
+      minEvidence: t.submitEvidence?.ids?.length ?? t.submitEvidence?.min ?? 0,
+      requiresSuspect: t.suspectAnswer !== undefined,
       hints: hints.slice(0, used), hintsLeft: hints.length - used,
     },
     recaps: c.stages.slice(0, s.done ? c.stages.length : s.stage)
