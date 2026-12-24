@@ -37,6 +37,8 @@ Các trang chính: `/`, `/cases`, `/cases/:slug`, `/room-preview`.
 ```sh
 pnpm typecheck
 pnpm test
+pnpm validate:cases
+node --test server/test.mjs server/validate.test.mjs
 pnpm build
 pnpm security:check
 ```

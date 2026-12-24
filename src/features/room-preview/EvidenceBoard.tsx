@@ -3,7 +3,7 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react';
-import { Link2, Maximize2, Minus, Plus, X } from 'lucide-react';
+import { Link2, Lock, Maximize2, Minus, Plus, X } from 'lucide-react';
 import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
@@ -604,7 +604,7 @@ export function EvidenceBoard({
         <div
           data-board-hud="true"
           role="status"
-          className="absolute top-3 left-1/2 z-30 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#D26464]/70 bg-charcoal/95 px-4 py-1.5 text-xs text-ink-primary shadow-xl backdrop-blur-md"
+          className="absolute bottom-20 left-1/2 z-30 sm:top-3 sm:bottom-auto flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#D26464]/70 bg-charcoal/95 px-4 py-1.5 text-xs text-ink-primary shadow-xl backdrop-blur-md"
         >
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#D26464]" />
           <span className="truncate">
@@ -633,7 +633,7 @@ export function EvidenceBoard({
         <div
           data-board-hud="true"
           role="status"
-          className="absolute top-3 left-1/2 z-30 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-brass/50 bg-charcoal/95 px-4 py-1.5 text-xs text-ink-primary shadow-xl backdrop-blur-md"
+          className="absolute bottom-20 left-1/2 z-30 sm:top-3 sm:bottom-auto max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-brass/50 bg-charcoal/95 px-4 py-1.5 text-xs text-ink-primary shadow-xl backdrop-blur-md"
         >
           {feedbackNotice}
         </div>
@@ -726,6 +726,24 @@ export function EvidenceBoard({
           Nối dây
         </button>
       </div>
+
+      {/* Màn hẹp: hồ sơ khóa thường nằm ngoài khung nhìn nên cần lối mở luôn thấy được */}
+      {lockedFolders.length > 0 && (
+        <div data-board-hud="true" className="absolute right-4 bottom-4 z-30 flex flex-col gap-2 sm:hidden">
+          {lockedFolders.map((folder) => (
+            <button
+              key={folder.id}
+              type="button"
+              onClick={() => onOpenLockedFolder(folder.id)}
+              aria-label={`Mở khóa ${folder.code}, ${folder.title}`}
+              className="inline-flex items-center gap-1.5 rounded-md border border-brass/70 bg-charcoal/95 px-3 py-2.5 text-xs font-semibold text-brass-soft shadow-xl"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              {folder.code}
+            </button>
+          ))}
+        </div>
+      )}
 
       <span className="sr-only" data-card-height={BOARD_CARD_HEIGHT} />
     </div>

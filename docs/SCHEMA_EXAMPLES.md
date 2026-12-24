@@ -143,7 +143,7 @@ Ví dụ rút gọn, giữ các quan hệ field chính mà validate.mjs kiểm t
           ],
           "answer": "verified",
           "suspectAnswer": "nv02",
-          "submitEvidence": {"ids": ["ev001", "ev004"], "min": 1}
+          "submitEvidence": {"ids": ["ev001", "ev004"], "min": 2}
         }
       ],
       "outro": "Các mốc đã được đối chiếu.",
@@ -154,7 +154,7 @@ Ví dụ rút gọn, giữ các quan hệ field chính mà validate.mjs kiểm t
 }
 ~~~
 
-ID nội bộ phải duy nhất. evidence[].folder dùng folders[].id. statements[].answer và submitEvidence.ids chứa evidence[].id chữ thường; suspectAnswer và confront.person dùng people[].id. stage là chỉ số bắt đầu từ 0. validate.mjs yêu cầu people, folders, evidence, stages là array, và mỗi stage có tasks không rỗng.
+ID nội bộ phải duy nhất. evidence[].folder dùng folders[].id. statements[].answer và submitEvidence.ids chứa evidence[].id chữ thường; suspectAnswer và confront.person dùng people[].id. submitEvidence.ids có 1 hoặc 2 ID và min phải bằng số ID đó. stage là chỉ số bắt đầu từ 0. validate.mjs yêu cầu people, folders, evidence, stages là array, và mỗi stage có tasks không rỗng.
 
 ## B. JSON nguồn cho từng template
 
