@@ -397,3 +397,14 @@ test('bản build chỉ phục vụ file trong dist, không ra tới file case',
     rmSync(project, { recursive: true, force: true });
   }
 });
+
+test('hồ sơ khóa báo kiểu khóa và số chữ số, không lộ mã', () => {
+  const c = createSupplementEngineFixture();
+  c.folders[0].password = '1812';
+  assert.equal(view(c, newState(c)).folders[0].lock, 'keypad');
+  c.folders[0].lock = 'dial';
+  const folder = view(c, newState(c)).folders[0];
+  assert.equal(folder.lock, 'dial');
+  assert.equal(folder.passwordLength, 4);
+  assert.doesNotMatch(JSON.stringify(folder), /1812/);
+});

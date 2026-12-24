@@ -81,7 +81,7 @@ export interface GameView {
   people: { id: string; name: string; role: string; victim?: boolean; suspect?: boolean }[];
   folders: {
     id: string; code: string; title: string; description?: string; passwordHint?: string; sealed: number; supplement: boolean;
-    requiresPassword: boolean; passwordUnlocked: boolean;
+    requiresPassword: boolean; passwordUnlocked: boolean; passwordLength?: number; lock?: 'keypad' | 'dial';
   }[];
   evidence: Evidence[];
   progress: { viewed: number; total: number };

@@ -209,7 +209,8 @@
       "title": "Đồ của cụ · Dưới gầm giường",
       "description": "Chiếc tráp gỗ cũ cụ Tần không cho ai động vào. Khóa số còn nguyên.",
       "passwordHint": "4 chữ số (DDMM). Một ngày cả nhà đều biết, chưa chắc là ngày sinh.",
-      "password": "1812"
+      "password": "1812",
+      "lock": "dial"
     }
   ],
   "evidence": [

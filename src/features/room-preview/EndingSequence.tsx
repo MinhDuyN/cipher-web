@@ -18,6 +18,7 @@ interface EndingBeat extends EndingEntry {
 interface EndingSequenceProps {
   entries: readonly EndingEntry[];
   asset?: PublicPlayerAssetRef;
+  score: number;
   onFinish: () => void;
 }
 
@@ -56,7 +57,7 @@ function splitEndingEntry(entry: EndingEntry): string[] {
   return beats;
 }
 
-export function EndingSequence({ entries, asset, onFinish }: EndingSequenceProps) {
+export function EndingSequence({ entries, asset, score, onFinish }: EndingSequenceProps) {
   const [activeBeat, setActiveBeat] = useState(0);
   const assetUrl = asset ? getValidatedAssetDeliveryUrl(asset) : null;
   const beats = useMemo<EndingBeat[]>(
@@ -131,6 +132,17 @@ export function EndingSequence({ entries, asset, onFinish }: EndingSequenceProps
           <p className="mt-6 max-w-2xl whitespace-pre-line font-serif text-lg leading-[1.75] text-white/95 sm:mt-7 sm:text-xl sm:leading-[1.8]">
             {current.text}
           </p>
+
+          {isLastBeat && (
+            <p className="mt-9 flex items-baseline gap-3 border-t border-brass/40 pt-5 sm:mt-10">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-white/70 uppercase">
+                Điểm điều tra
+              </span>
+              <span className="font-mono text-3xl font-bold text-[#F3D08E]">
+                {score.toLocaleString('vi-VN')}
+              </span>
+            </p>
+          )}
 
           <div className="mt-9 flex flex-wrap items-center gap-3 sm:mt-10">
             {activeBeat > 0 && (

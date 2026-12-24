@@ -332,7 +332,6 @@ function RoomPreviewWorkspace({
   const [folderPassword, setFolderPassword] = useState('');
   const [folderPasswordError, setFolderPasswordError] = useState<string | null>(null);
   const [isUnlockingFolder, setIsUnlockingFolder] = useState(false);
-  const isConCuaMeCase = session.caseSlug === 'case-002-con-cua-me';
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [detectiveNotes, setDetectiveNotes] = useState<DetectiveNoteEntry[]>(() =>
     loadDetectiveNotebook(initialBundle.session.caseId),
@@ -608,8 +607,8 @@ function RoomPreviewWorkspace({
         : null,
     [activePasswordFolderId, bundle.passwordFolders],
   );
-  const passwordDigitLength = Number(/(\d+)\s*chữ số/i.exec(activePasswordFolder?.passwordHint ?? '')?.[1]) || 6;
-  const usesRotatingChestLock = isConCuaMeCase && activePasswordFolder?.code === 'HS-04';
+  const passwordDigitLength = activePasswordFolder?.passwordLength ?? 6;
+  const usesDialLock = activePasswordFolder?.lock === 'dial';
 
   const handleClosePasswordModal = () => {
     setActivePasswordFolderId(null);
@@ -620,9 +619,7 @@ function RoomPreviewWorkspace({
   const handleOpenPasswordFolder = (folderId: string) => {
     playPaperSound();
     const folder = bundle.passwordFolders.find((item) => item.id === folderId);
-    setFolderPassword(
-      isConCuaMeCase && folder?.code === 'HS-04' ? '0000' : '',
-    );
+    setFolderPassword(folder?.lock === 'dial' ? '0000' : '');
     setFolderPasswordError(null);
     setActivePasswordFolderId(folderId);
   };
@@ -642,7 +639,7 @@ function RoomPreviewWorkspace({
       setActivePasswordFolderId(null);
       applyUpdatedBundle(updatedBundle);
     } catch (error) {
-      if (!usesRotatingChestLock) setFolderPassword('');
+      if (!usesDialLock) setFolderPassword('');
       setFolderPasswordError(
         error instanceof Error ? error.message : 'Không thể xác thực mật khẩu.',
       );
@@ -1432,10 +1429,10 @@ function RoomPreviewWorkspace({
                 {activePasswordFolder.passwordHint}
               </p>
             )}
-            <label htmlFor={usesRotatingChestLock ? undefined : 'folder-password'} className="mt-4 block text-center text-xs text-ink-secondary">
-              {usesRotatingChestLock ? 'Xoay từng vòng số để đặt mã mở tráp' : 'Nhập mật khẩu để mở khóa'}
+            <label htmlFor={usesDialLock ? undefined : 'folder-password'} className="mt-4 block text-center text-xs text-ink-secondary">
+              {usesDialLock ? 'Xoay từng vòng số để đặt mã mở khóa' : 'Nhập mật khẩu để mở khóa'}
             </label>
-            {usesRotatingChestLock ? (
+            {usesDialLock ? (
               <PasswordDigitRoller value={folderPassword} onChange={setFolderPassword} />
             ) : (
               <PhonePasscodeInput
@@ -1463,7 +1460,7 @@ function RoomPreviewWorkspace({
               </button>
               <button
                 type="submit"
-              disabled={folderPassword.length < (usesRotatingChestLock ? 4 : passwordDigitLength) || isUnlockingFolder}
+              disabled={folderPassword.length < passwordDigitLength || isUnlockingFolder}
                 className="flex-1 rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
@@ -1533,6 +1530,7 @@ function RoomPreviewWorkspace({
         <EndingSequence
           entries={bundle.gameFlow.ending ?? []}
           asset={bundle.gameFlow.uiAssets.ending[0]}
+          score={bundle.gameFlow.score}
           onFinish={handleContinueStory}
         />
       )}

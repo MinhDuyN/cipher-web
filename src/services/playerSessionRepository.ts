@@ -122,6 +122,8 @@ export interface PlayerSessionBundle {
     title: string;
     description?: string;
     passwordHint?: string;
+    passwordLength?: number;
+    lock?: 'keypad' | 'dial';
   }[];
   readonly connectionLabelPresets: readonly string[];
   readonly suspectOptions: readonly PreviewSuspectOption[];
@@ -980,12 +982,14 @@ export function mapServerViewToPlayerSessionBundle(
     },
     passwordFolders: v.folders
       .filter(folder => folder.requiresPassword && !folder.passwordUnlocked)
-      .map(({ id, code, title, description, passwordHint }) => ({
+      .map(({ id, code, title, description, passwordHint, passwordLength, lock }) => ({
         id,
         code,
         title,
         ...(description ? { description } : {}),
         ...(passwordHint ? { passwordHint } : {}),
+        ...(passwordLength ? { passwordLength } : {}),
+        ...(lock ? { lock } : {}),
       })),
   };
 }

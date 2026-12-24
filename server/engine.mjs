@@ -43,6 +43,7 @@ export function view(c, s) {
         sealed,
         supplement: sealed > 0 && sealed < all.length,
         requiresPassword: Boolean(f.password),
+        ...(f.password ? { passwordLength: f.password.length, lock: f.lock ?? 'keypad' } : {}),
         passwordUnlocked: !f.password || Boolean(s.passwords[`folder:${f.id}`]),
       };
     }).filter(f => f.sealed > 0),
