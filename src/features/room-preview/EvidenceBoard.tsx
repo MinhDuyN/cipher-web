@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type {
+  KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { Link2, Lock, Maximize2, Minus, Plus, X } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
@@ -45,6 +48,8 @@ const DRAG_THRESHOLD_PX = 4;
 const NARROW_BOARD_PX = 640;
 const NARROW_BOARD_ZOOM = 0.6;
 const NARROW_BOARD_MARGIN_PX = 16;
+/** Chừa chỗ cho dây và nhãn vòng phía trên hàng thẻ đầu. */
+const NARROW_BOARD_TOP_PX = 44;
 
 /** Màn hình hẹp: thu nhỏ và đưa thẻ góc trên trái vào sát mép, thay vì chừa lề như máy tính. */
 export function getInitialBoardView(
@@ -61,10 +66,69 @@ export function getInitialBoardView(
     zoom: NARROW_BOARD_ZOOM,
     pan: {
       x: Math.round(NARROW_BOARD_MARGIN_PX - left * NARROW_BOARD_ZOOM),
-      y: Math.round(NARROW_BOARD_MARGIN_PX - top * NARROW_BOARD_ZOOM),
+      y: Math.round(NARROW_BOARD_TOP_PX - top * NARROW_BOARD_ZOOM),
     },
   };
 }
+
+interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Đổi độ phóng mà điểm `anchor` trên màn hình vẫn chỉ vào đúng chỗ cũ của bảng. */
+export function zoomAround(
+  view: { readonly zoom: number; readonly pan: Point },
+  requestedZoom: number,
+  anchor: Point,
+): { zoom: number; pan: { x: number; y: number } } {
+  const zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number(requestedZoom.toFixed(2))));
+  const ratio = zoom / view.zoom;
+  return {
+    zoom,
+    pan: {
+      x: Math.round(anchor.x - (anchor.x - view.pan.x) * ratio),
+      y: Math.round(anchor.y - (anchor.y - view.pan.y) * ratio),
+    },
+  };
+}
+
+/** Dây vòng lên trên hai ghim để không bị thẻ che hết, vì dây nằm dưới thẻ. */
+export function getThreadGeometry(from: Point, to: Point): { path: string; label: Point } {
+  const x1 = from.x + BOARD_CARD_WIDTH / 2;
+  const x2 = to.x + BOARD_CARD_WIDTH / 2;
+  const y1 = from.y + 4;
+  const y2 = to.y + 4;
+  const midX = (x1 + x2) / 2;
+  const controlY = Math.min(y1, y2) - 56;
+  const pointAt = (t: number): Point => ({
+    x: Math.round((1 - t) ** 2 * x1 + 2 * t * (1 - t) * midX + t ** 2 * x2),
+    y: Math.round((1 - t) ** 2 * y1 + 2 * t * (1 - t) * controlY + t ** 2 * y2),
+  });
+  let labelAt = 0.5;
+  if (Math.abs(y1 - y2) > BOARD_CARD_HEIGHT / 2) {
+    // Khác hàng: đặt nhãn ở khe ngay trên thẻ dưới, để không che ảnh của thẻ trên.
+    const step = y2 > y1 ? -0.01 : 0.01;
+    labelAt = y2 > y1 ? 1 : 0;
+    while (labelAt >= 0 && labelAt <= 1 && pointAt(labelAt).y > Math.max(y1, y2) - 22) labelAt += step;
+  }
+  return { path: `M ${x1} ${y1} Q ${midX} ${controlY} ${x2} ${y2}`, label: pointAt(labelAt) };
+}
+
+/** Nhiều dây về cùng một thẻ thì nhãn trùng chỗ; đẩy nhãn sau lên trên để cái nào cũng bấm được. */
+export function spreadLabels(labels: readonly Point[]): Point[] {
+  const placed: Point[] = [];
+  for (const label of labels) {
+    let { y } = label;
+    while (placed.some((other) => Math.abs(other.x - label.x) < 150 && Math.abs(other.y - y) < 30)) {
+      y -= 30;
+    }
+    placed.push({ x: label.x, y });
+  }
+  return placed;
+}
+
+const distanceBetween = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export function EvidenceBoard({
   sessionId,
@@ -154,6 +218,13 @@ export function EvidenceBoard({
 
   const justDraggedRef = useRef(false);
 
+  const touchesRef = useRef(new Map<number, Point>());
+  const pinchRef = useRef<{
+    distance: number;
+    center: Point;
+    view: { zoom: number; pan: Point };
+  } | null>(null);
+
   const pinnedItemsRef = useRef(pinnedItems);
   pinnedItemsRef.current = pinnedItems;
 
@@ -211,28 +282,13 @@ export function EvidenceBoard({
       e.preventDefault();
 
       const rect = el.getBoundingClientRect();
-      const pointerX = e.clientX - rect.left;
-      const pointerY = e.clientY - rect.top;
-
-      const currentZoom = zoomRef.current;
-      const currentPan = panRef.current;
       const step = e.deltaY > 0 ? -0.1 : 0.1;
-      const nextZoom = Math.min(
-        MAX_ZOOM,
-        Math.max(MIN_ZOOM, Number((currentZoom + step).toFixed(2))),
-      );
-
-      if (nextZoom === currentZoom) return;
-
-      // Zoom around pointer position for natural canvas navigation
-      const boardX = (pointerX - currentPan.x) / currentZoom;
-      const boardY = (pointerY - currentPan.y) / currentZoom;
-
-      setZoom(nextZoom);
-      setPan({
-        x: Math.round(pointerX - boardX * nextZoom),
-        y: Math.round(pointerY - boardY * nextZoom),
+      const next = zoomAround({ zoom: zoomRef.current, pan: panRef.current }, zoomRef.current + step, {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
       });
+      setZoom(next.zoom);
+      setPan(next.pan);
     };
 
     el.addEventListener('wheel', handleNativeWheel, { passive: false });
@@ -253,17 +309,17 @@ export function EvidenceBoard({
 
     if (linkSourceId === targetId) {
       setLinkSourceId(null);
-      setFeedbackNotice('Đã hủy chọn nguồn liên kết.');
+      setFeedbackNotice('Đã bỏ chọn thẻ thứ nhất.');
       return;
     }
 
     const result = onAddConnection(linkSourceId, targetId);
     const sourceCode = pinnedMap.get(linkSourceId)?.code ?? '';
     if (result === 'duplicate') {
-      setFeedbackNotice(`Liên kết giữa ${sourceCode} và ${targetItem.code} đã tồn tại.`);
+      setFeedbackNotice(`${sourceCode} và ${targetItem.code} đã được nối rồi.`);
     } else if (result === 'created') {
       setFeedbackNotice(
-        `Đã tạo liên kết ${sourceCode} ↔ ${targetItem.code}. Nhấp vào nhãn liên kết để chỉnh sửa.`,
+        `Đã nối ${sourceCode} ↔ ${targetItem.code}. Bấm vào nhãn của dây để sửa.`,
       );
     }
     cancelLinking();
@@ -398,15 +454,92 @@ export function EvidenceBoard({
     }
   };
 
+  /** Vị trí hai ngón tay so với khung bảng. */
+  const readPinch = () => {
+    const [a, b] = [...touchesRef.current.values()];
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!a || !b || !rect) return null;
+    return {
+      distance: Math.max(1, distanceBetween(a, b)),
+      center: { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top },
+    };
+  };
+
+  const handleTouchDownCapture = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'touch') return;
+    if (e.isPrimary) {
+      touchesRef.current.clear();
+      pinchRef.current = null;
+    }
+    touchesRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touchesRef.current.size < 2) return;
+
+    // Ngón thứ hai: thôi kéo thẻ hoặc kéo bảng, chuyển sang phóng to thu nhỏ.
+    e.stopPropagation();
+    const pinch = readPinch();
+    if (touchesRef.current.size > 2 || !pinch) return;
+    const drag = dragStateRef.current;
+    dragStateRef.current = null;
+    if (drag?.cardEl) {
+      drag.cardEl.style.zIndex = '';
+      drag.cardEl.style.transform = `translate3d(${drag.originX}px, ${drag.originY}px, 0) rotate(${drag.rotation}deg)`;
+    }
+    const pan = drag?.type === 'pan' ? { x: drag.currentX, y: drag.currentY } : panRef.current;
+    pinchRef.current = { ...pinch, view: { zoom: zoomRef.current, pan } };
+    containerRef.current?.setPointerCapture(e.pointerId);
+  };
+
+  const handleTouchMoveCapture = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!touchesRef.current.has(e.pointerId)) return;
+    touchesRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const start = pinchRef.current;
+    if (!start) return;
+    e.stopPropagation();
+    const now = readPinch();
+    if (!now) return;
+    const next = zoomAround(
+      start.view,
+      start.view.zoom * (now.distance / start.distance),
+      start.center,
+    );
+    setZoom(next.zoom);
+    setPan({
+      x: Math.round(next.pan.x + now.center.x - start.center.x),
+      y: Math.round(next.pan.y + now.center.y - start.center.y),
+    });
+  };
+
+  const handleTouchEndCapture = (e: ReactPointerEvent<HTMLDivElement>) => {
+    touchesRef.current.delete(e.pointerId);
+    if (!pinchRef.current) return;
+    if (touchesRef.current.size < 2) pinchRef.current = null;
+    // Nhấc tay sau khi chụm không được tính là bấm vào thẻ.
+    justDraggedRef.current = true;
+    window.setTimeout(() => {
+      justDraggedRef.current = false;
+    }, 100);
+  };
+
+  /** Tab tới thẻ ngoài khung nhìn làm trình duyệt cuộn khung; đổi phần cuộn đó thành dời bảng. */
+  const handleFocusScroll = () => {
+    const el = containerRef.current;
+    if (!el || (el.scrollLeft === 0 && el.scrollTop === 0)) return;
+    const { scrollLeft, scrollTop } = el;
+    el.scrollTo(0, 0);
+    // Phải dời ngay: bấm Tab tiếp trước khi vẽ lại thì trình duyệt sẽ cuộn thêm một lần nữa.
+    flushSync(() => setPan((prev) => ({ x: prev.x - scrollLeft, y: prev.y - scrollTop })));
+  };
+
   const completeOrStartLinkRef = useRef(completeOrStartLink);
   completeOrStartLinkRef.current = completeOrStartLink;
 
-  const handleCardClick = useCallback(
-    (e: ReactMouseEvent<HTMLDivElement>, id: string) => {
+  const handleCardActivate = useCallback(
+    (
+      e: ReactMouseEvent<HTMLDivElement> | ReactKeyboardEvent<HTMLDivElement>,
+      id: string,
+    ) => {
       e.stopPropagation();
       setContextMenu(null);
-
-      if (justDraggedRef.current) return;
 
       if (e.shiftKey || isLinkingRef.current) {
         completeOrStartLinkRef.current(id);
@@ -428,22 +561,48 @@ export function EvidenceBoard({
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     setContextMenu({
-      x: Math.min(e.clientX - rect.left, rect.width - 190),
-      y: Math.min(e.clientY - rect.top, rect.height - 130),
+      x: Math.min(e.clientX - rect.left, rect.width - 236),
+      y: Math.min(e.clientY - rect.top, rect.height - 148),
     });
   };
 
-  const handleZoomIn = () =>
-    setZoom((prev) => Math.min(MAX_ZOOM, Number((prev + 0.15).toFixed(2))));
+  const zoomBy = (step: number) => {
+    const el = containerRef.current;
+    const next = zoomAround({ zoom, pan }, zoom + step, {
+      x: (el?.clientWidth ?? 0) / 2,
+      y: (el?.clientHeight ?? 0) / 2,
+    });
+    setZoom(next.zoom);
+    setPan(next.pan);
+  };
 
-  const handleZoomOut = () =>
-    setZoom((prev) => Math.max(MIN_ZOOM, Number((prev - 0.15).toFixed(2))));
+  const isLinking = linkMode || linkSourceId !== null;
+  const threads = settings.showConnections
+    ? connections.flatMap((connection) => {
+        const from = evidenceStates[connection.fromEvidenceId];
+        const to = evidenceStates[connection.toEvidenceId];
+        if (!from || !to) return [];
+        if (!pinnedMap.has(connection.fromEvidenceId) || !pinnedMap.has(connection.toEvidenceId)) return [];
+        return [{ connection, ...getThreadGeometry(from.boardPosition, to.boardPosition) }];
+      })
+    : [];
+  const labelPositions = spreadLabels(threads.map(({ label }) => label));
+  // Bảng thu nhỏ thì nhãn dây phóng bù lại cho dễ đọc và dễ bấm.
+  const labelScale = Math.min(1.5, Math.max(1, 0.9 / zoom));
 
   const linkSourceItem = linkSourceId ? pinnedMap.get(linkSourceId) : null;
 
   return (
     <div
       ref={containerRef}
+      onPointerDownCapture={handleTouchDownCapture}
+      onPointerMoveCapture={handleTouchMoveCapture}
+      onPointerUpCapture={handleTouchEndCapture}
+      onPointerCancelCapture={handleTouchEndCapture}
+      onClickCapture={(e) => {
+        if (justDraggedRef.current) e.stopPropagation();
+      }}
+      onScroll={handleFocusScroll}
       onPointerDown={handleBoardPointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -452,15 +611,9 @@ export function EvidenceBoard({
       className={[
         'relative h-full w-full flex-1 overflow-hidden touch-none',
         settings.showGrid ? 'studio-board-texture' : 'studio-board-plain',
-        linkMode || linkSourceId ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing',
+        isLinking ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing',
       ].join(' ')}
     >
-      {/* Subtle board corner frame cues */}
-      <div
-        className="pointer-events-none absolute inset-3 rounded border border-white/[0.04]"
-        aria-hidden="true"
-      />
-
       {/* Transformed Evidence Board Plane */}
       <div
         ref={boardPlaneRef}
@@ -471,84 +624,32 @@ export function EvidenceBoard({
         }}
         className="relative h-[1600px] w-[2200px]"
       >
-        {/* SVG Thread Connections Layer */}
-        {settings.showConnections && (
-          <svg
-            className="pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible"
-            aria-label="Đường liên kết chứng cứ"
-          >
-            {connections.map((conn) => {
-              const fromCard = pinnedMap.get(conn.fromEvidenceId);
-              const toCard = pinnedMap.get(conn.toEvidenceId);
-              const fromState = evidenceStates[conn.fromEvidenceId];
-              const toState = evidenceStates[conn.toEvidenceId];
-              if (!fromCard || !toCard || !fromState || !toState) return null;
-
-              const x1 = fromState.boardPosition.x + BOARD_CARD_WIDTH / 2;
-              const y1 = fromState.boardPosition.y + 4;
-              const x2 = toState.boardPosition.x + BOARD_CARD_WIDTH / 2;
-              const y2 = toState.boardPosition.y + 4;
-
-              const midX = (x1 + x2) / 2;
-              const midY = (y1 + y2) / 2 + 38;
-              const labelWidth = Math.max(122, Math.min(220, conn.label.length * 7.2 + 26));
-
-              return (
-                <g
-                  key={conn.id}
-                  data-connection-hit="true"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onEditConnection(conn.id);
-                  }}
-                  onContextMenu={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    onEditConnection(conn.id);
-                  }}
-                  className="pointer-events-auto cursor-pointer group"
-                >
-                  {/* Wide transparent hit path for easy clicking */}
-                  <path
-                    d={`M ${x1} ${y1} Q ${midX} ${midY} ${x2} ${y2}`}
-                    fill="none"
-                    stroke="transparent"
-                    strokeWidth={16}
-                  />
-                  <path
-                    d={`M ${x1} ${y1} Q ${midX} ${midY} ${x2} ${y2}`}
-                    fill="none"
-                    stroke="#C55454"
-                    strokeWidth={2}
-                    strokeDasharray="6 4"
-                    className="opacity-85 transition-opacity group-hover:opacity-100"
-                  />
-                  <circle cx={x1} cy={y1} r={3.5} fill="#C69C6D" />
-                  <circle cx={x2} cy={y2} r={3.5} fill="#C69C6D" />
-                  <rect
-                    x={midX - labelWidth / 2}
-                    y={midY - 12}
-                    width={labelWidth}
-                    height={24}
-                    rx={4}
-                    fill="#141820"
-                    stroke="#465063"
-                  />
-                  <text
-                    x={midX}
-                    y={midY + 3}
-                    textAnchor="middle"
-                    fill="#E5C89F"
-                    fontSize="10.5"
-                    fontFamily="JetBrains Mono, monospace"
-                  >
-                    {conn.label}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-        )}
+        {/* Dây nằm dưới thẻ; nhãn là nút riêng nằm trên. */}
+        <svg
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+          aria-hidden="true"
+        >
+          {threads.map(({ connection, path }) => (
+            <g
+              key={connection.id}
+              data-connection-hit="true"
+              onClick={(e) => {
+                e.stopPropagation();
+                onEditConnection(connection.id);
+              }}
+              className="group pointer-events-auto cursor-pointer"
+              fill="none"
+            >
+              <path d={path} stroke="transparent" strokeWidth={24} />
+              <path d={path} stroke="#000" strokeOpacity={0.5} strokeWidth={3} transform="translate(0 3)" />
+              <path
+                d={path}
+                strokeWidth={3}
+                className="stroke-seal-hover transition-colors group-hover:stroke-danger"
+              />
+            </g>
+          ))}
+        </svg>
 
         {/* Pinned Evidence Cards */}
         {pinnedItems.map((item) => {
@@ -561,10 +662,10 @@ export function EvidenceBoard({
               sessionState={sessionState}
               isSelected={selectedEvidenceId === item.id}
               isLinkSource={linkSourceId === item.id}
-              hasLinkSource={Boolean(linkSourceId)}
+              isLinking={isLinking}
               showPinRotation={settings.showPinRotation}
               onPointerDownDrag={handleCardPointerDown}
-              onCardClick={handleCardClick}
+              onActivate={handleCardActivate}
             />
           );
         })}
@@ -579,6 +680,28 @@ export function EvidenceBoard({
             onOpen={onOpenLockedFolder}
           />
         ))}
+
+        {threads.map(({ connection }, index) => (
+          <button
+            key={connection.id}
+            type="button"
+            data-connection-hit="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              onEditConnection(connection.id);
+            }}
+            aria-label={`Sửa dây nối: ${connection.label}`}
+            style={{
+              left: labelPositions[index]?.x,
+              top: labelPositions[index]?.y,
+              transform: `translate(-50%, -50%) scale(${labelScale})`,
+            }}
+            className="absolute z-30 max-w-[220px] truncate rounded-full border border-control bg-charcoal px-3 py-0.5 text-sm leading-5 font-medium text-ink-primary shadow-card transition-colors before:absolute before:-inset-3 hover:border-brass focus-visible:z-50"
+          >
+            {/* Nhãn mặc định bắt đầu bằng "Liên kết ·"; đã có dây rồi nên chỉ cần hai mã. */}
+            {connection.label.replace(/^Liên kết · /, '')}
+          </button>
+        ))}
       </div>
 
       {/* Empty state */}
@@ -587,165 +710,120 @@ export function EvidenceBoard({
           data-board-hud="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center p-6"
         >
-          <div className="max-w-sm rounded-lg border border-hairline-strong bg-charcoal/95 p-6 text-center shadow-xl backdrop-blur-md">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-brass uppercase">
-              Bảng điều tra trống
+          <div className="max-w-sm rounded-[10px] border border-hairline-strong bg-slate-panel p-6 text-center shadow-card">
+            <p className="font-serif text-lg leading-[26px] font-semibold text-ink-primary">
+              Bảng chứng cứ đang trống
             </p>
-            <p className="mt-2 text-sm text-ink-secondary">
-              Mở <strong className="text-ink-primary">Thư viện chứng cứ</strong> ở thanh trên để
-              ghim tài liệu và hình ảnh lên bảng.
+            <p className="mt-2 text-base leading-[26px] text-ink-secondary">
+              Mở <strong className="text-ink-primary">Hồ sơ</strong> rồi mở một tài liệu để ghim lên bảng.
             </p>
           </div>
         </div>
       )}
 
-      {/* Link source selection feedback banner */}
-      {(linkSourceItem || linkMode) && (
+      {(isLinking || feedbackNotice) && (
         <div
           data-board-hud="true"
           role="status"
-          className="absolute bottom-20 left-1/2 z-30 sm:top-3 sm:bottom-auto flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#D26464]/70 bg-charcoal/95 px-4 py-1.5 text-xs text-ink-primary shadow-xl backdrop-blur-md"
+          className="absolute top-3 left-1/2 z-30 flex min-h-11 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1 rounded-[10px] border border-hairline-strong bg-slate-panel pl-4 text-sm leading-[22px] text-ink-primary shadow-card"
         >
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[#D26464]" />
-          <span className="truncate">
-            {linkSourceItem ? (
-              <>
-                <strong className="font-mono text-brass-soft">{linkSourceItem.code}</strong> ↔ chọn
-                thẻ thứ hai để nối dây
-              </>
-            ) : (
-              'Chọn thẻ đầu tiên để nối dây'
-            )}
+          <span className={isLinking ? '' : 'py-2.5 pr-4'}>
+            {linkSourceItem
+              ? `${linkSourceItem.code}: chọn thẻ thứ hai để nối dây`
+              : linkMode
+                ? 'Chọn thẻ thứ nhất để nối dây'
+                : feedbackNotice}
           </span>
-          <button
-            type="button"
-            onClick={cancelLinking}
-            className="rounded p-0.5 text-ink-muted hover:text-ink-primary"
-            aria-label="Hủy tạo liên kết"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
+          {isLinking && (
+            <Button variant="icon" onClick={cancelLinking} aria-label="Thôi nối dây">
+              <X className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          )}
         </div>
       )}
 
-      {/* Transient feedback notice */}
-      {!linkSourceItem && !linkMode && feedbackNotice && (
-        <div
-          data-board-hud="true"
-          role="status"
-          className="absolute bottom-20 left-1/2 z-30 sm:top-3 sm:bottom-auto max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-brass/50 bg-charcoal/95 px-4 py-1.5 text-xs text-ink-primary shadow-xl backdrop-blur-md"
-        >
-          {feedbackNotice}
-        </div>
-      )}
-
-      {/* Contextual Board Right-Click Menu (includes Reset View) */}
       {contextMenu && (
         <div
           data-board-hud="true"
           style={{ left: `${contextMenu.x}px`, top: `${contextMenu.y}px` }}
-          className="absolute z-40 w-48 overflow-hidden rounded-md border border-hairline-strong bg-charcoal/98 p-1 shadow-2xl backdrop-blur-md"
+          className="absolute z-40 w-56 rounded-[10px] border border-hairline-strong bg-slate-panel p-1 shadow-dialog"
           role="menu"
         >
-          <button
-            type="button"
-            role="menuitem"
-            onClick={resetView}
-            className="flex w-full items-center gap-2 rounded px-3 py-2 text-left text-xs text-ink-primary hover:bg-slate-panel"
-          >
-            <Maximize2 className="h-3.5 w-3.5 text-brass" />
-            Đặt lại góc nhìn (100%)
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              handleZoomIn();
-              setContextMenu(null);
-            }}
-            className="flex w-full items-center gap-2 rounded px-3 py-2 text-left text-xs text-ink-secondary hover:bg-slate-panel hover:text-ink-primary"
-          >
-            <Plus className="h-3.5 w-3.5 text-brass" />
-            Phóng to bảng
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              handleZoomOut();
-              setContextMenu(null);
-            }}
-            className="flex w-full items-center gap-2 rounded px-3 py-2 text-left text-xs text-ink-secondary hover:bg-slate-panel hover:text-ink-primary"
-          >
-            <Minus className="h-3.5 w-3.5 text-brass" />
-            Thu nhỏ bảng
-          </button>
-        </div>
-      )}
-
-      {/* Minimal Independent Board Zoom HUD (permanent Link & Reset buttons removed) */}
-      <div
-        data-board-hud="true"
-        className="absolute bottom-4 left-4 z-30 flex items-center gap-1 rounded-md border border-hairline-strong bg-charcoal/95 px-2 py-1 shadow-xl backdrop-blur-md"
-        aria-label="Điều khiển tỷ lệ bảng chứng cứ"
-      >
-        <button
-          type="button"
-          onClick={handleZoomOut}
-          className="rounded p-1.5 text-ink-secondary transition-colors hover:bg-slate-panel hover:text-ink-primary"
-          aria-label="Thu nhỏ bảng chứng cứ"
-          title="Thu nhỏ bảng"
-        >
-          <Minus className="h-3.5 w-3.5" />
-        </button>
-        <span className="min-w-11 text-center font-mono text-xs font-semibold text-ink-primary">
-          {Math.round(zoom * 100)}%
-        </span>
-        <button
-          type="button"
-          onClick={handleZoomIn}
-          className="rounded p-1.5 text-ink-secondary transition-colors hover:bg-slate-panel hover:text-ink-primary"
-          aria-label="Phóng to bảng chứng cứ"
-          title="Phóng to bảng"
-        >
-          <Plus className="h-3.5 w-3.5" />
-        </button>
-        {/* Màn hình cảm ứng không có phím Shift nên cần nút riêng */}
-        <button
-          type="button"
-          onClick={() => (linkMode || linkSourceId ? cancelLinking() : setLinkMode(true))}
-          aria-pressed={linkMode || linkSourceId !== null}
-          className={[
-            'hidden items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-medium pointer-coarse:inline-flex',
-            linkMode || linkSourceId
-              ? 'border-brass bg-brass text-obsidian'
-              : 'border-hairline-strong text-ink-primary',
-          ].join(' ')}
-        >
-          <Link2 className="h-3.5 w-3.5" />
-          Nối dây
-        </button>
-      </div>
-
-      {/* Màn hẹp: hồ sơ khóa thường nằm ngoài khung nhìn nên cần lối mở luôn thấy được */}
-      {lockedFolders.length > 0 && (
-        <div data-board-hud="true" className="absolute right-4 bottom-4 z-30 flex flex-col gap-2 sm:hidden">
-          {lockedFolders.map((folder) => (
+          {[
+            { label: 'Về góc nhìn ban đầu', Icon: Maximize2, run: resetView },
+            { label: 'Phóng to', Icon: Plus, run: () => zoomBy(0.15) },
+            { label: 'Thu nhỏ', Icon: Minus, run: () => zoomBy(-0.15) },
+          ].map(({ label, Icon, run }) => (
             <button
-              key={folder.id}
+              key={label}
               type="button"
-              onClick={() => onOpenLockedFolder(folder.id)}
-              aria-label={`Mở khóa ${folder.code}, ${folder.title}`}
-              className="inline-flex items-center gap-1.5 rounded-md border border-brass/70 bg-charcoal/95 px-3 py-2.5 text-xs font-semibold text-brass-soft shadow-xl"
+              role="menuitem"
+              onClick={() => {
+                run();
+                setContextMenu(null);
+              }}
+              className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-[15px] text-ink-primary hover:bg-slate-hover"
             >
-              <Lock className="h-3.5 w-3.5" />
-              {folder.code}
+              <Icon className="h-4 w-4 text-brass" aria-hidden="true" />
+              {label}
             </button>
           ))}
         </div>
       )}
 
-      <span className="sr-only" data-card-height={BOARD_CARD_HEIGHT} />
+      <div
+        data-board-hud="true"
+        role="group"
+        aria-label="Điều khiển bảng"
+        className="absolute bottom-3 left-3 z-30 flex items-center rounded-[10px] border border-hairline-strong bg-slate-panel shadow-card"
+      >
+        <Button
+          variant="icon"
+          onClick={() => zoomBy(-0.15)}
+          disabled={zoom <= MIN_ZOOM}
+          aria-label="Thu nhỏ bảng"
+        >
+          <Minus className="h-4 w-4" aria-hidden="true" />
+        </Button>
+        <span className="min-w-11 text-center font-mono text-sm font-semibold text-ink-primary">
+          {Math.round(zoom * 100)}%
+        </span>
+        <Button
+          variant="icon"
+          onClick={() => zoomBy(0.15)}
+          disabled={zoom >= MAX_ZOOM}
+          aria-label="Phóng to bảng"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+        </Button>
+        <Button
+          variant={isLinking ? 'primary' : 'ghost'}
+          className="border-l border-hairline-strong"
+          aria-pressed={isLinking}
+          onClick={() => (isLinking ? cancelLinking() : setLinkMode(true))}
+        >
+          <Link2 className="h-4 w-4" aria-hidden="true" />
+          Nối dây
+        </Button>
+      </div>
+
+      {/* Màn hẹp: hồ sơ khóa thường nằm ngoài khung nhìn nên cần lối mở luôn thấy được */}
+      {lockedFolders.length > 0 && (
+        <div data-board-hud="true" className="absolute right-3 bottom-[4.5rem] z-30 flex flex-col gap-2 sm:hidden">
+          {lockedFolders.map((folder) => (
+            <Button
+              key={folder.id}
+              variant="secondary"
+              className="bg-slate-panel! shadow-card"
+              onClick={() => onOpenLockedFolder(folder.id)}
+              aria-label={`Mở khóa ${folder.code}, ${folder.title}`}
+            >
+              <Lock className="h-4 w-4 text-brass" aria-hidden="true" />
+              {folder.code}
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -10,6 +10,8 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import type { DetectiveNoteEntry } from './detectiveWorkspaceUtils';
 
@@ -74,6 +76,18 @@ export function DetectiveNotebookModal({
   const [editContent, setEditContent] = useState('');
   const [editQuote, setEditQuote] = useState('');
 
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
+
+  const editedNote = notes.find((note) => note.id === editingId);
+  const hasUnsavedText =
+    (composerOpen && newContent.trim() !== '') ||
+    (editedNote !== undefined &&
+      (editContent !== editedNote.content || editQuote !== (editedNote.quote ?? '')));
+  const requestClose = () => {
+    if (hasUnsavedText) setConfirmingDiscard(true);
+    else onClose();
+  };
+
   const selectableEvidence = useMemo(
     () => unlockedEvidence.filter((ev) => ev.category !== 'character'),
     [unlockedEvidence],
@@ -85,18 +99,15 @@ export function DetectiveNotebookModal({
     }
   }, [spreadIndex, totalSpreads]);
 
+  const dialogRef = useDialogFocus<HTMLDivElement>(() => {
+    if (editingId && !hasUnsavedText) setEditingId(null);
+    else requestClose();
+  });
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement | null)?.tagName;
       const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-      if (event.key === 'Escape') {
-        if (editingId) {
-          setEditingId(null);
-          return;
-        }
-        onClose();
-        return;
-      }
       if (isInput) return;
       if (event.key === 'ArrowLeft') {
         setSpreadIndex((prev) => Math.max(0, prev - 1));
@@ -187,7 +198,7 @@ export function DetectiveNotebookModal({
                     ? `Mở ${note.evidenceCode}: ${note.evidenceTitle}`
                     : `Mở ${note.evidenceCode}`
                 }
-                className="inline-flex items-center gap-1 rounded-[2px] border border-[#9e2a2b]/45 bg-[#9e2a2b]/10 px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-[#9e2a2b] transition-colors hover:bg-[#9e2a2b] hover:text-white"
+                className="inline-flex items-center gap-1 rounded-[2px] border border-[#9e2a2b]/45 bg-[#9e2a2b]/10 px-1.5 py-0.5 font-mono text-xs font-bold text-[#9e2a2b] transition-colors hover:bg-[#9e2a2b] hover:text-white"
               >
                 <span>[{note.evidenceCode}]</span>
                 {note.evidenceTitle && (
@@ -201,7 +212,7 @@ export function DetectiveNotebookModal({
               </button>
             )}
             {note.createdAt && (
-              <span className="font-mono text-[10px] text-[#7c7567]">
+              <span className="font-mono text-xs text-[#7c7567]">
                 {formatNoteTime(note.createdAt)}
               </span>
             )}
@@ -212,7 +223,7 @@ export function DetectiveNotebookModal({
               <button
                 type="button"
                 onClick={() => startEditing(note)}
-                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-sans text-[11px] font-medium text-[#3b4d6b] hover:bg-[#e8e0cf] hover:text-[#111827]"
+                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-sans text-xs font-medium text-[#3b4d6b] hover:bg-[#e8e0cf] hover:text-[#111827]"
                 title="Sửa ghi chú"
               >
                 <Pencil className="h-3 w-3" />
@@ -221,7 +232,7 @@ export function DetectiveNotebookModal({
               <button
                 type="button"
                 onClick={() => onDeleteNote(note.id)}
-                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-sans text-[11px] font-medium text-[#9e2a2b] hover:bg-[#f5dcd9]"
+                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-sans text-xs font-medium text-[#9e2a2b] hover:bg-[#f5dcd9]"
                 title="Xoá ghi chú"
               >
                 <Trash2 className="h-3 w-3" />
@@ -271,7 +282,7 @@ export function DetectiveNotebookModal({
         ) : (
           <>
             {note.quote && (
-              <blockquote className="mt-1.5 rounded-[2px] border-l-[3px] border-[#eab308] bg-[#fef08a]/65 px-2.5 py-1 font-dossier text-[12.5px] italic leading-relaxed text-[#24211c]">
+              <blockquote className="mt-1.5 rounded-[2px] border-l-[3px] border-[#eab308] bg-[#fef08a]/65 px-2.5 py-1 font-dossier text-xs italic leading-relaxed text-[#24211c]">
                 “{note.quote}”
               </blockquote>
             )}
@@ -289,11 +300,15 @@ export function DetectiveNotebookModal({
 
   return (
     <div
-      className="fixed inset-0 z-[65] flex items-center justify-center bg-[#05070A]/85 p-2 backdrop-blur-md sm:p-5"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-[65] flex outline-none items-center justify-center bg-[#05070A]/85 p-2 backdrop-blur-md sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label="Sổ tay thám tử"
-      onClick={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) requestClose();
+      }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -309,7 +324,7 @@ export function DetectiveNotebookModal({
               <h2 className="font-dossier text-base font-bold tracking-wide text-[#f6efe2] sm:text-lg">
                 SỔ TAY THÁM TỬ · {caseTitle}
               </h2>
-              <p className="font-mono text-[10.5px] tracking-wider text-[#bfa888] uppercase">
+              <p className="font-mono text-xs tracking-wide text-[#bfa888] uppercase">
                 {caseCode} · {notes.length} ghi chép đã lưu · Dùng phím ← / → để lật trang
               </p>
             </div>
@@ -326,7 +341,7 @@ export function DetectiveNotebookModal({
             </button>
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               aria-label="Đóng sổ tay thám tử"
               className="rounded-md border border-[#5c4534] bg-[#332419] p-1.5 text-[#d7c6ae] transition-colors hover:text-white"
             >
@@ -373,11 +388,11 @@ export function DetectiveNotebookModal({
               style={{ fontFamily: 'var(--font-handwriting)' }}
               className="notebook-ruled-page w-full rounded border border-[#c7bea9] px-3 py-2 text-[20px] leading-[32px] text-[#183054] placeholder:text-[#888071] focus:border-[#183054] focus:outline-none"
             />
-            <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[#6e6659]">
-                Mẹo: Khi đọc EV, bạn cũng có thể bôi đen bất kỳ đoạn văn nào để bấm “Ghi chú nhanh”.
+                Mẹo: Khi đọc tài liệu, bạn cũng có thể bôi đen bất kỳ đoạn văn nào để bấm “Ghi chú”.
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setComposerOpen(false)}
@@ -434,7 +449,7 @@ export function DetectiveNotebookModal({
                 >
                   Ghi chép hiện trường & lời khai
                 </span>
-                <span className="font-mono text-[11px] text-[#7c7465]">
+                <span className="font-mono text-xs text-[#7c7465]">
                   Trang {leftPageNumber}
                 </span>
               </header>
@@ -455,13 +470,13 @@ export function DetectiveNotebookModal({
                     style={{ fontFamily: 'var(--font-handwriting)' }}
                     className="mt-1 text-[18px] text-[#928877]"
                   >
-                    Bấm “Viết ghi chú mới” hoặc bôi đen chữ trong hồ sơ EV để lưu nhanh!
+                    Bấm “Viết ghi chú mới” hoặc bôi đen chữ trong tài liệu để lưu nhanh!
                   </p>
                 </div>
               )}
             </div>
 
-            <footer className="mt-4 pt-2 text-left font-mono text-[10.5px] text-[#857d6e]">
+            <footer className="mt-4 pt-2 text-left font-mono text-xs text-[#857d6e]">
               Trang {leftPageNumber} / {totalPages}
             </footer>
           </section>
@@ -480,7 +495,7 @@ export function DetectiveNotebookModal({
                 >
                   Đối chiếu mâu thuẫn & suy luận
                 </span>
-                <span className="font-mono text-[11px] text-[#7c7465]">
+                <span className="font-mono text-xs text-[#7c7465]">
                   Trang {rightPageNumber}
                 </span>
               </header>
@@ -513,7 +528,7 @@ export function DetectiveNotebookModal({
               )}
             </div>
 
-            <footer className="mt-4 pt-2 text-right font-mono text-[10.5px] text-[#857d6e]">
+            <footer className="mt-4 pt-2 text-right font-mono text-xs text-[#857d6e]">
               Trang {rightPageNumber} / {totalPages}
             </footer>
           </section>
@@ -548,6 +563,17 @@ export function DetectiveNotebookModal({
           </button>
         </div>
       </div>
+      {confirmingDiscard && (
+        <ConfirmDialog
+          title="Bỏ phần đang viết?"
+          confirmLabel="Bỏ và đóng sổ"
+          cancelLabel="Viết tiếp"
+          onConfirm={onClose}
+          onCancel={() => setConfirmingDiscard(false)}
+        >
+          <p>Ghi chú bạn đang viết chưa được lưu vào Sổ tay.</p>
+        </ConfirmDialog>
+      )}
     </div>
   );
 }

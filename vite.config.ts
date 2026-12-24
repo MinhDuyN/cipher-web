@@ -39,6 +39,10 @@ const blockPrivateFiles = (): Plugin => ({
 export default defineConfig({
   plugins: [blockPrivateFiles(), react(), tailwindcss()],
   resolve: { alias: { '@': '/src' } },
+  build: {
+    // CSP chỉ cho font từ 'self'. Font nhỏ hơn 4 KB mà nhúng thành data: sẽ bị trình duyệt chặn.
+    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
+  },
   server: {
     fs: { allow: [...BROWSER_DIRECTORIES, 'index.html'].map((name) => resolve(root, name)) },
     proxy: {

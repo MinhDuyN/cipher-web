@@ -5,7 +5,7 @@ import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { BoardEvidenceCard } from '../BoardEvidenceCard';
 
 describe('BoardEvidenceCard dossiervn-style cards', () => {
-  it('renders a white-bordered Polaroid portrait with victim stamp and only Name + Age label', () => {
+  it('renders a white-bordered Polaroid portrait with victim stamp and name and age label', () => {
     const item: UnlockedPlayerEvidenceDTO = {
       id: 'char-nv01',
       code: 'NV01',
@@ -43,22 +43,21 @@ describe('BoardEvidenceCard dossiervn-style cards', () => {
         },
         isSelected: false,
         isLinkSource: false,
-        hasLinkSource: false,
+        isLinking: false,
         showPinRotation: false,
         onPointerDownDrag: () => undefined,
-        onCardClick: () => undefined,
+        onActivate: () => undefined,
       }),
     );
 
     expect(markup).toContain('src="/api/assets/public/case-mau/nv1-1"');
-    expect(markup).toContain('aria-label="Nạn nhân"');
     expect(markup).toContain('NẠN NHÂN');
     expect(markup).toContain('Trần Thị Mai');
     expect(markup).toContain('63 tuổi');
     expect(markup).not.toContain('chủ nhà trọ Phú Thịnh');
   });
 
-  it('renders page count badge and detached code+title paper strip on multi-page EV cards', () => {
+  it('shows the first page of the document itself, with code, title and page count', () => {
     const evItem: UnlockedPlayerEvidenceDTO = {
       id: 'ev013',
       code: 'EV013',
@@ -96,15 +95,19 @@ describe('BoardEvidenceCard dossiervn-style cards', () => {
         },
         isSelected: false,
         isLinkSource: false,
-        hasLinkSource: false,
+        isLinking: false,
         showPinRotation: false,
         onPointerDownDrag: () => undefined,
-        onCardClick: () => undefined,
+        onActivate: () => undefined,
       }),
     );
 
     expect(markup).toContain('EV013');
     expect(markup).toContain('2 tr');
     expect(markup).toContain('MỚI');
+    expect(markup).toContain('role="button" tabindex="0" aria-label="Mở EV013,');
+    expect(markup).toContain('inert=""');
+    expect(markup).toContain('Trang 1<');
+    expect(markup).not.toContain('Trang 2<');
   });
 });

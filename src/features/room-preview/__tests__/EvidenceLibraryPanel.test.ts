@@ -1,44 +1,55 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
 import type { PlayerEvidenceDTO, SessionEvidenceState } from '@/types/domain';
 import { EvidenceLibraryPanel } from '../EvidenceLibraryPanel';
 
-describe('EvidenceLibraryPanel', () => {
-  it('starts with every category collapsed', () => {
-    const markup = renderToStaticMarkup(
-      createElement(EvidenceLibraryPanel, {
-        evidenceItems: [],
-        evidenceStates: {},
-        onOpenViewer: () => undefined,
-        onTogglePin: () => undefined,
-        onClose: () => undefined,
-      }),
-    );
+const evidence = (id: string, title: string, category: string, status = 'VIEWED') =>
+  ({ id, code: id.toUpperCase(), title, category, status, summary: '', assets: [] }) as unknown as PlayerEvidenceDTO;
 
-    expect(markup.match(/aria-expanded="false"/g)).toHaveLength(EVIDENCE_CATEGORY_META.length);
+const render = (
+  evidenceItems: PlayerEvidenceDTO[],
+  evidenceStates: Record<string, SessionEvidenceState> = {},
+) =>
+  renderToStaticMarkup(
+    createElement(EvidenceLibraryPanel, {
+      evidenceItems,
+      evidenceStates,
+      onOpenViewer: () => undefined,
+      onTogglePin: () => undefined,
+      onClose: () => undefined,
+    }),
+  );
+
+describe('EvidenceLibraryPanel', () => {
+  it('lists unread documents first and hides empty categories', () => {
+    const markup = render([
+      evidence('ev001', 'Sổ trực', 'documents_records'),
+      evidence('ev002', 'Ảnh cổng sau', 'scene_photos', 'NEW'),
+    ]);
+
+    expect(markup.indexOf('Ảnh cổng sau')).toBeLessThan(markup.indexOf('Sổ trực'));
+    expect(markup).toContain('Chưa đọc (1)');
+    expect(markup).toContain('Giấy tờ &amp; biên bản (1)');
+    expect(markup).not.toContain('Tài liệu kỹ thuật');
   });
 
-  it('still counts documents that are pinned to the board', () => {
-    const item = {
-      id: 'ev001',
-      code: 'EV001',
-      title: 'Sổ trực',
-      category: 'documents_records',
-      status: 'VIEWED',
-      assets: [],
-    } as unknown as PlayerEvidenceDTO;
-    const markup = renderToStaticMarkup(
-      createElement(EvidenceLibraryPanel, {
-        evidenceItems: [item],
-        evidenceStates: { ev001: { status: 'PINNED' } as SessionEvidenceState },
-        onOpenViewer: () => undefined,
-        onTogglePin: () => undefined,
-        onClose: () => undefined,
-      }),
-    );
+  it('counts pinned documents from the session state', () => {
+    const markup = render([evidence('ev001', 'Sổ trực', 'documents_records')], {
+      ev001: { status: 'PINNED' } as SessionEvidenceState,
+    });
 
-    expect(markup).toMatch(/text-ink-secondary">1<\/span>/);
+    expect(markup).toContain('Tất cả (1)');
+    expect(markup).toContain('Đã ghim (1)');
+    expect(markup).toContain('Gỡ Sổ trực khỏi bảng');
+  });
+
+  it('only counts locked documents, without listing them', () => {
+    const markup = render([
+      { id: 'ev009', code: 'EV009', category: 'other', status: 'LOCKED', genericNotice: 'Khóa' },
+    ]);
+
+    expect(markup).toContain('Còn 1 tài liệu chưa mở.');
+    expect(markup).not.toContain('EV009');
   });
 });

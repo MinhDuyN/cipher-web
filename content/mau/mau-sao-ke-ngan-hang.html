@@ -6,13 +6,13 @@
 <title>Mẫu sao kê tài khoản ngân hàng</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--desk:#23170f;--paper:#fbfbf9;--ink:#1b1f24;--teal:#0f5c63;--red:#b3261e}
+:root{color-scheme:dark;--desk:#23170f;--paper:#f3e7ca;--ink:#1b1f24;--teal:#0f5c63;--red:#b3261e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif}
 header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
 header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
 .page{container-type:inline-size;max-width:760px;margin:22px auto;width:calc(100% - 24px)}
-.sheet{position:relative;aspect-ratio:210/297;background:var(--paper);padding:6cqw 6.5cqw;font-size:1.75cqw;line-height:1.45;box-shadow:0 2px 3px #0008,0 18px 40px #0008;overflow:hidden}
+.sheet{position:relative;aspect-ratio:210/297;background:radial-gradient(ellipse 34% 20% at 88% 7%,#96602233,#0000 72%),radial-gradient(ellipse 26% 16% at 6% 62%,#96602229,#0000 74%),radial-gradient(ellipse 40% 14% at 60% 100%,#8c561c33,#0000 76%),radial-gradient(ellipse at center,#0000 58%,#9664282e) var(--paper);padding:6cqw 6.5cqw;font-size:1.75cqw;line-height:1.45;box-shadow:0 2px 3px #0008,0 18px 40px #0008;overflow:hidden}
 .bank{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.5cqw solid var(--teal);padding-bottom:1.5cqw}
 .bank b{font-size:2.5em;color:var(--teal);letter-spacing:.02em}
 .bank span{text-align:right;font-size:.9em;color:#4b5560}
@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tx tr.sum td{font-weight:700;border-top:2px solid var(--teal);border-bottom:0}
 .note{margin-top:1.4em;font-size:.88em;color:#4b5560}
-.stamp{position:absolute;right:7cqw;bottom:7cqw;width:17cqw;aspect-ratio:1;border:.45cqw double var(--red);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--red);font-size:.85em;transform:rotate(-10deg);opacity:.75;mix-blend-mode:multiply}
+.stamp{position:absolute;right:7cqw;bottom:7cqw;padding:.6cqw 2cqw;border:.4cqw solid var(--red);border-radius:.6cqw;text-align:center;font-weight:700;color:var(--red);transform:rotate(-6deg);opacity:.86;mix-blend-mode:multiply}
 footer{position:absolute;left:6.5cqw;right:6.5cqw;bottom:3cqw;display:flex;justify-content:space-between;font-size:.8em;color:#4b5560}
 </style>
 </head>

@@ -1,6 +1,8 @@
 import { useRef } from 'react';
-import { Maximize, Maximize2, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+import { Maximize2, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 import { DEFAULT_BGM_VOLUME } from '@/services/roomAudio';
+import { Button } from '@/components/ui/Button';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import type { RoomSettings } from '@/types/roomPreview';
 
 interface SettingsPopoverProps {
@@ -8,7 +10,6 @@ interface SettingsPopoverProps {
   onChange: (next: RoomSettings) => void;
   onResetView: () => void;
   onResetBoard: () => void;
-  onReopenFullscreenGuide: () => void;
   onClose: () => void;
 }
 
@@ -17,9 +18,9 @@ export function SettingsPopover({
   onChange,
   onResetView,
   onResetBoard,
-  onReopenFullscreenGuide,
   onClose,
 }: SettingsPopoverProps) {
+  const panelRef = useDialogFocus<HTMLDivElement>(onClose);
   const lastNonZeroVolumeRef = useRef(
     settings.bgmVolume > 0 ? settings.bgmVolume : DEFAULT_BGM_VOLUME,
   );
@@ -49,25 +50,27 @@ export function SettingsPopover({
 
   return (
     <div
-      className="absolute top-14 right-3 z-50 w-76 rounded-lg border border-hairline-strong bg-charcoal/98 p-4 shadow-2xl backdrop-blur-md"
+      ref={panelRef}
+      tabIndex={-1}
+      className="absolute top-full right-3 z-50 mt-2 max-h-[calc(100dvh-10rem)] w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-[10px] border border-hairline-strong bg-slate-panel p-4 shadow-dialog outline-none"
       role="dialog"
-      aria-label="Cài đặt phòng điều tra"
+      aria-label="Cài đặt"
     >
       <div className="flex items-center justify-between border-b border-hairline pb-2.5">
-        <span className="font-mono text-xs font-semibold tracking-[0.16em] text-brass uppercase">
-          Cài đặt bảng điều tra
+        <span className="font-serif text-lg font-semibold text-ink-primary">
+          Cài đặt
         </span>
         <button
           type="button"
           onClick={onClose}
-          className="rounded p-1 text-ink-secondary transition-colors hover:bg-slate-panel hover:text-ink-primary"
+          className="-my-2 -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-secondary transition-colors hover:bg-slate-hover hover:text-ink-primary"
           aria-label="Đóng cài đặt"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="mt-3 space-y-3 text-xs">
+      <div className="mt-3 space-y-1 text-sm">
         <div className="space-y-1.5 rounded border border-hairline bg-obsidian/60 px-2.5 py-2">
           <div className="flex items-center justify-between gap-2">
             <label
@@ -89,7 +92,7 @@ export function SettingsPopover({
               </button>
               <span>Âm lượng nhạc nền</span>
             </label>
-            <span className="font-mono text-[11px] font-semibold text-brass-soft tabular-nums">
+            <span className="font-mono text-xs font-semibold text-brass-soft tabular-nums">
               {volumePercent}%
             </span>
           </div>
@@ -101,82 +104,78 @@ export function SettingsPopover({
             step={1}
             value={volumePercent}
             onChange={(e) => handleVolumeChange(Number(e.target.value))}
-            className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-panel accent-[#C69C6D]"
+            className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-panel accent-brass"
             aria-label="Thanh kéo điều chỉnh âm lượng nhạc nền"
           />
         </div>
 
-        <label className="flex cursor-pointer items-center justify-between gap-3">
-          <span className="text-ink-primary">Hiển thị lưới chấm định vị</span>
+        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+          <span className="text-ink-primary">Hiện lưới chấm</span>
           <input
             type="checkbox"
             checked={settings.showGrid}
             onChange={(e) => onChange({ ...settings, showGrid: e.target.checked })}
-            className="h-4 w-4 accent-[#C69C6D]"
+            className="h-5 w-5 accent-brass"
           />
         </label>
 
-        <label className="flex cursor-pointer items-center justify-between gap-3">
-          <span className="text-ink-primary">Hiển thị dây liên kết chứng cứ</span>
+        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+          <span className="text-ink-primary">Hiện dây nối</span>
           <input
             type="checkbox"
             checked={settings.showConnections}
             onChange={(e) =>
               onChange({ ...settings, showConnections: e.target.checked })
             }
-            className="h-4 w-4 accent-[#C69C6D]"
+            className="h-5 w-5 accent-brass"
           />
         </label>
 
-        <label className="flex cursor-pointer items-center justify-between gap-3">
-          <span className="text-ink-primary">Độ nghiêng tự nhiên của thẻ ghim</span>
+        <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+          <span className="text-ink-primary">Thẻ nghiêng tự nhiên</span>
           <input
             type="checkbox"
             checked={settings.showPinRotation}
             onChange={(e) =>
               onChange({ ...settings, showPinRotation: e.target.checked })
             }
-            className="h-4 w-4 accent-[#C69C6D]"
+            className="h-5 w-5 accent-brass"
           />
         </label>
       </div>
 
       <div className="mt-4 space-y-2 border-t border-hairline pt-3">
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           onClick={() => {
             onResetView();
             onClose();
           }}
-          className="inline-flex w-full items-center justify-center gap-2 rounded border border-hairline-strong bg-obsidian px-3 py-2 text-xs font-medium text-ink-primary transition-colors hover:border-brass/60 hover:text-brass-soft"
+          className="w-full"
         >
-          <Maximize2 className="h-3.5 w-3.5 text-brass" />
-          Đặt lại góc nhìn bảng (100%)
-        </button>
+          <Maximize2 className="h-4 w-4 text-brass" />
+          Về góc nhìn ban đầu
+        </Button>
 
-        <button
-          type="button"
-          onClick={() => {
-            onReopenFullscreenGuide();
-            onClose();
-          }}
-          className="pointer-coarse:hidden inline-flex w-full items-center justify-center gap-2 rounded border border-hairline-strong bg-obsidian px-3 py-2 text-xs font-medium text-ink-primary transition-colors hover:border-brass/60 hover:text-brass-soft"
-        >
-          <Maximize className="h-3.5 w-3.5 text-brass" />
-          Hướng dẫn toàn màn hình (F11)
-        </button>
-
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           onClick={() => {
             onResetBoard();
             onClose();
           }}
-          className="inline-flex w-full items-center justify-center gap-2 rounded border border-hairline bg-obsidian/70 px-3 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink-primary"
+          className="w-full"
         >
-          <RotateCcw className="h-3.5 w-3.5 text-brass/80" />
-          Đặt lại toàn bộ bố cục mẫu
-        </button>
+          <RotateCcw className="h-4 w-4 text-brass/80" />
+          Xếp lại bảng từ đầu…
+        </Button>
+
+        <p className="pt-1 text-sm leading-[22px] text-ink-secondary pointer-coarse:hidden">
+          Muốn bảng rộng hơn, nhấn phím{' '}
+          <kbd className="rounded-sm border border-control px-1.5 font-mono text-xs text-ink-primary">
+            F11
+          </kbd>{' '}
+          để bật hoặc tắt toàn màn hình.
+        </p>
       </div>
     </div>
   );

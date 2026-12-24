@@ -29,7 +29,7 @@ export function PhonePasscodeInput({ value, onChange, length, hasError = false }
 
   return (
     <div className={`mx-auto mt-4 w-full max-w-[270px] rounded-[24px] border px-5 py-5 transition-[border-color,box-shadow,background-color] duration-150 ${errorFlash ? 'animate-[passcode-shake_580ms_ease-in-out] border-[#f15a5a] bg-[linear-gradient(160deg,#382123,#1a1215_72%)] shadow-[0_0_24px_rgba(241,90,90,.3),inset_0_0_14px_rgba(241,90,90,.1)]' : 'border-[#515b64] bg-[linear-gradient(160deg,#20272d,#11161b_72%)] shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_16px_36px_rgba(0,0,0,.32)]'}`}>
-      <label htmlFor="folder-password" className="block text-center font-mono text-[10px] font-semibold tracking-[0.18em] text-[#c5ccd1] uppercase">
+      <label htmlFor="folder-password" className="block text-center font-mono text-xs font-semibold tracking-wide text-[#c5ccd1] uppercase">
         Mã khóa thiết bị
       </label>
       <div className="relative mt-4" onClick={() => inputRef.current?.focus()}>
@@ -37,7 +37,8 @@ export function PhonePasscodeInput({ value, onChange, length, hasError = false }
           ref={inputRef}
           id="folder-password"
           type="password"
-          inputMode="numeric"
+          // Bàn phím số đã có bên dưới; không gọi bàn phím của máy lên che mất.
+          inputMode="none"
           autoComplete="off"
           autoFocus
           maxLength={length}

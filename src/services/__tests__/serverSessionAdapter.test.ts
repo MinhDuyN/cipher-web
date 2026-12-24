@@ -53,6 +53,7 @@ describe('server session asset mapping', () => {
       done: false,
       board: {},
       stageTitle: 'Mission 1',
+      penalty: { wrong: 150, wrongEvidence: 75, hint: 50 },
       case: {
         id: 'case-password',
         code: 'PASS',
@@ -80,8 +81,8 @@ describe('server session asset mapping', () => {
         id: 'confront-01',
         type: 'confront',
         question: 'Đối chiếu lời khai',
-        index: 1,
-        count: 1,
+        index: 2,
+        count: 4,
         options: undefined,
         statement,
         requiresPassword: false,
@@ -99,6 +100,14 @@ describe('server session asset mapping', () => {
     const bundle = mapServerViewToPlayerSessionBundle(serverView);
 
     expect(bundle.gameFlow?.task?.statement).toEqual(statement);
+    expect(bundle.gameFlow?.task).toMatchObject({
+      index: 2,
+      count: 4,
+      wrongPenalty: 75,
+      hintPenalty: 50,
+    });
+    expect(bundle.caseHeader.currentStageLabel).toBe('Chặng 1/1');
+    expect(bundle.missions[0]).toMatchObject({ stageLabel: 'Chặng 1', status: 'current' });
     expect(bundle.suspectOptions.map((person) => person.id)).toEqual(['suspect-01']);
     expect(bundle.passwordFolders).toEqual([{
       id: 'folder-secret',

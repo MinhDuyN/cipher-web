@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { Dialog } from '@/components/ui/Dialog';
+import { UndoToast } from '@/components/ui/UndoToast';
 import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPanel';
 import { CommandBar } from '@/features/room-preview/CommandBar';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
@@ -15,6 +19,7 @@ import {
 } from '@/features/room-preview/detectiveWorkspaceUtils';
 import { ExitSessionDialog } from '@/features/room-preview/ExitSessionDialog';
 import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
+import { RoomMobileNav } from '@/features/room-preview/RoomMobileNav';
 import { PasswordDigitRoller } from '@/features/room-preview/PasswordDigitRoller';
 import { PhonePasscodeInput } from '@/features/room-preview/PhonePasscodeInput';
 import {
@@ -22,14 +27,18 @@ import {
   BOARD_CARD_WIDTH,
 } from '@/features/room-preview/BoardEvidenceCard';
 import { EvidenceLibraryPanel } from '@/features/room-preview/EvidenceLibraryPanel';
-import { FullscreenOnboardingBanner } from '@/features/room-preview/FullscreenOnboardingBanner';
-import { MissionAnswerModal } from '@/features/room-preview/MissionAnswerModal';
-import { SubmitInvestigationModal } from '@/features/room-preview/SubmitInvestigationModal';
+import {
+  AnswerPanel,
+  EMPTY_ANSWER_DRAFT,
+  type AnswerDraft,
+  type AnswerOutcome,
+} from '@/features/room-preview/AnswerPanel';
 import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
 import { EndingSequence } from '@/features/room-preview/EndingSequence';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
+import type { RoomEntryState } from '@/constants/caseEntry';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
 import { rememberLastPlayedCaseSlug } from '@/services/lastPlayedCase';
@@ -48,7 +57,6 @@ import {
 } from '@/services/roomAudio';
 import type {
   PlayerEvidenceDTO,
-  MissionSubmissionRequest,
   SessionBoardState,
   UnlockedPlayerEvidenceDTO,
 } from '@/types/domain';
@@ -232,9 +240,7 @@ export function RoomPreviewPage() {
         className="flex h-screen w-screen items-center justify-center bg-obsidian text-ink-primary"
         aria-live="polite"
       >
-        <p className="font-mono text-xs tracking-[0.18em] text-ink-muted uppercase">
-          Đang tải phòng điều tra...
-        </p>
+        <p className="text-base text-ink-secondary">Đang mở hồ sơ…</p>
       </div>
     );
   }
@@ -246,13 +252,9 @@ export function RoomPreviewPage() {
         role="alert"
       >
         <p className="text-sm text-ink-secondary">{roomState.error.userMessage}</p>
-        <button
-          type="button"
-          onClick={retry}
-          className="mt-5 rounded border border-brass bg-brass px-5 py-2 text-xs font-semibold text-obsidian hover:bg-brass-soft"
-        >
+        <Button onClick={retry} className="mt-5">
           Thử lại
-        </button>
+        </Button>
       </div>
     );
   }
@@ -288,6 +290,10 @@ function getInitialStory(bundle: PlayerSessionBundle): ActiveStory {
   return null;
 }
 
+/** Đã qua lời dẫn đầu tức là có thứ để chơi tiếp. Lần chơi đầu thì chưa, nên không cần menu. */
+const hasProgress = ({ gameFlow }: PlayerSessionBundle): boolean =>
+  Boolean(gameFlow?.resume.introSeen || gameFlow?.resume.pendingTransitionStage != null);
+
 function RoomPreviewWorkspace({
   initialBundle,
 }: {
@@ -296,6 +302,12 @@ function RoomPreviewWorkspace({
   const [bundle, setBundle] = useState(initialBundle);
   const { session, caseHeader, missions, evidenceItems } = bundle;
   const navigate = useNavigate();
+  const location = useLocation();
+  const [entry] = useState(() => (location.state ?? {}) as RoomEntryState);
+  // Chỉ dùng một lần: tải lại trang thì vẫn gặp menu như thường.
+  useEffect(() => {
+    if (location.state) navigate(location.pathname, { replace: true });
+  }, [location.state, location.pathname, navigate]);
 
   const [boardState, setBoardState] = useState<SessionBoardState>(
     () => initializeStartingBoardCards(initialBundle, initialBundle.boardState),
@@ -313,16 +325,25 @@ function RoomPreviewWorkspace({
   const [editingConnectionId, setEditingConnectionId] = useState<string | null>(
     null,
   );
-  const [taskModalOpen, setTaskModalOpen] = useState(false);
-  const [submitModalOpen, setSubmitModalOpen] = useState(false);
+  const [answerPanelOpen, setAnswerPanelOpen] = useState(false);
+  const [answerDraft, setAnswerDraft] = useState<{ taskKey: string; value: AnswerDraft } | null>(
+    null,
+  );
+  const [confirming, setConfirming] = useState<'new-game' | 'reset-board' | null>(() =>
+    entry.confirmNew && hasProgress(initialBundle) ? 'new-game' : null,
+  );
+  const [undo, setUndo] = useState<{ id: number; message: string; restore: () => void } | null>(
+    null,
+  );
   const [correctFeedbackVisible, setCorrectFeedbackVisible] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [activeStory, setActiveStory] = useState<ActiveStory>(() => getInitialStory(initialBundle));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [resetViewSignal, setResetViewSignal] = useState(0);
-  const [showFullscreenGuide, setShowFullscreenGuide] = useState<boolean>(true);
   const [boardSyncWarning, setBoardSyncWarning] = useState<string | null>(null);
-  const [showGameStartMenu, setShowGameStartMenu] = useState(true);
+  const [showGameStartMenu, setShowGameStartMenu] = useState(
+    () => Boolean(initialBundle.gameFlow?.lost) || (hasProgress(initialBundle) && !entry.resume),
+  );
   const [gameLost, setGameLost] = useState(Boolean(initialBundle.gameFlow?.lost));
   const [activePasswordFolderId, setActivePasswordFolderId] = useState<string | null>(null);
   const [newPasswordFolderIds, setNewPasswordFolderIds] = useState<ReadonlySet<string>>(
@@ -352,7 +373,12 @@ function RoomPreviewWorkspace({
     bundle: PlayerSessionBundle;
     done: boolean;
     stageCleared?: number;
+    showStamp: boolean;
   } | null>(null);
+  const boardStateRef = useRef(boardState);
+  useEffect(() => {
+    boardStateRef.current = boardState;
+  }, [boardState]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -478,16 +504,22 @@ function RoomPreviewWorkspace({
   };
 
   const applyUpdatedBundle = (updatedBundle: PlayerSessionBundle) => {
-    const initializedBoard = initializeStartingBoardCards(
-      updatedBundle,
-      updatedBundle.boardState,
-    );
+    // Bảng vẫn dùng được khi khung trả lời mở, nên bản đang có trên màn hình là bản mới nhất.
+    const local = boardStateRef.current;
+    const latestBoard =
+      updatedBundle.session.id === session.id
+        ? {
+            ...updatedBundle.boardState,
+            evidenceStates: { ...updatedBundle.boardState.evidenceStates, ...local.evidenceStates },
+            connections: local.connections,
+          }
+        : updatedBundle.boardState;
+    const initializedBoard = initializeStartingBoardCards(updatedBundle, latestBoard);
     setBundle(updatedBundle);
     if (updatedBundle.gameFlow?.lost) {
       setGameLost(true);
       setShowGameStartMenu(true);
-      setTaskModalOpen(false);
-      setSubmitModalOpen(false);
+      setAnswerPanelOpen(false);
       setActiveStory(null);
     }
     setBoardState(initializedBoard);
@@ -519,42 +551,69 @@ function RoomPreviewWorkspace({
       });
   };
 
-  const handleTaskSubmit = async (
-    choice: string,
-    evidenceIds: readonly string[],
-  ): Promise<{ correct: boolean; wrongMessage?: string; explain?: string }> => {
+  const handleSubmitAnswer = async (draft: AnswerDraft): Promise<AnswerOutcome> => {
     const task = bundle.gameFlow?.task;
-    if (!task || !playerSessionRepository.answerCurrentTask) {
-      throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
+    if (!task) throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
+
+    let updatedBundle: PlayerSessionBundle;
+    let confirmation: string | undefined;
+    if (task.requiresEvidence) {
+      const submission = await playerSessionRepository.submitMissionAttempt({
+        clientRequestId: `req-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        sessionId: session.id,
+        caseVersionId: session.caseVersionId,
+        missionId: task.id,
+        suspectId: draft.suspectId,
+        conclusionId: draft.choice,
+        evidenceIds: draft.evidenceIds,
+        optionalNote: draft.note,
+      });
+      updatedBundle = submission.bundle;
+      confirmation = submission.message;
+    } else {
+      if (!playerSessionRepository.answerCurrentTask) {
+        throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
+      }
+      updatedBundle = await playerSessionRepository.answerCurrentTask(
+        session.id,
+        task.id,
+        draft.choice,
+        task.type === 'confront' ? draft.evidenceIds : undefined,
+        { statement: task.statement?.index },
+      );
     }
-    const updatedBundle = await playerSessionRepository.answerCurrentTask(
-      session.id,
-      task.id,
-      choice,
-      task.requiresEvidence || task.type === 'confront' ? evidenceIds : undefined,
-      { statement: task.statement?.index },
-    );
+
     const result = updatedBundle.gameFlow?.result;
     if (!result?.correct) {
       applyUpdatedBundle(updatedBundle);
-      if (result?.lost) {
-        setGameLost(true);
-        setShowGameStartMenu(true);
-        setTaskModalOpen(false);
-        setActiveStory(null);
-      }
-      return { correct: false, wrongMessage: result?.wrongMessage };
+      return { correct: false, message: result?.wrongMessage };
     }
+    const done = Boolean(updatedBundle.gameFlow?.done);
     pendingCorrectRef.current = {
       bundle: updatedBundle,
-      done: Boolean(updatedBundle.gameFlow?.done),
+      done,
       stageCleared: result.stageCleared,
+      showStamp: !task.requiresEvidence,
     };
+    // Hết chặng thì lời giải thích nằm trong lời dẫn chuyển chặng.
     const midStageExplain =
-      result.stageCleared === undefined && !updatedBundle.gameFlow?.done
-        ? result.explain
-        : undefined;
-    return { correct: true, explain: midStageExplain };
+      result.stageCleared === undefined && !done ? result.explain : undefined;
+    return { correct: true, message: midStageExplain ?? confirmation, done };
+  };
+
+  const handleAnswerContinue = () => {
+    const pending = pendingCorrectRef.current;
+    pendingCorrectRef.current = null;
+    if (!pending) return;
+    applyUpdatedBundle(pending.bundle);
+    setCorrectFeedbackVisible(pending.showStamp);
+    setAnswerPanelOpen(false);
+    setAnswerDraft(null);
+    if (pending.done) {
+      setActiveStory({ kind: 'ending' });
+    } else if (pending.stageCleared !== undefined) {
+      setActiveStory({ kind: 'transition', stage: pending.stageCleared + 1 });
+    }
   };
 
   const handleTaskPasswordUnlock = async (password: string) => {
@@ -570,33 +629,10 @@ function RoomPreviewWorkspace({
         bundle: updatedBundle,
         done: Boolean(updatedBundle.gameFlow.done),
         stageCleared: result.stageCleared,
+        showStamp: true,
       };
     } else {
       applyUpdatedBundle(updatedBundle);
-    }
-  };
-
-  const handleSubmitInvestigation = async (
-    request: MissionSubmissionRequest,
-    signal: AbortSignal,
-  ) => {
-    const result = await playerSessionRepository.submitMissionAttempt(
-      request,
-      { signal },
-    );
-    if (!result.correct) applyUpdatedBundle(result.bundle);
-    return result;
-  };
-
-  const handleFinalSubmissionComplete = (updatedBundle: PlayerSessionBundle) => {
-    applyUpdatedBundle(updatedBundle);
-    setSubmitModalOpen(false);
-    setTaskModalOpen(false);
-    const result = updatedBundle.gameFlow?.result;
-    if (updatedBundle.gameFlow?.done) {
-      setActiveStory({ kind: 'ending' });
-    } else if (result?.stageCleared !== undefined) {
-      setActiveStory({ kind: 'transition', stage: result.stageCleared + 1 });
     }
   };
 
@@ -649,6 +685,7 @@ function RoomPreviewWorkspace({
   };
 
   const handleStartNew = async () => {
+    setConfirming(null);
     setExitDialogOpen(false);
     try {
       const freshBundle = await playerSessionRepository.startOrLoadPreviewSession(
@@ -658,12 +695,12 @@ function RoomPreviewWorkspace({
       applyUpdatedBundle(freshBundle);
       setGameLost(false);
       setShowGameStartMenu(false);
-      setSubmitModalOpen(false);
+      setAnswerPanelOpen(false);
+      setAnswerDraft(null);
+      setUndo(null);
       setActiveStory({ kind: 'intro' });
-      setTaskModalOpen(false);
       setViewerEvidenceId(null);
       setActivePanel(null);
-      setShowFullscreenGuide(true);
     } catch (error) {
       setBoardSyncWarning(
         error instanceof Error ? error.message : 'Không thể tạo phiên điều tra mới.',
@@ -679,13 +716,12 @@ function RoomPreviewWorkspace({
     applyUpdatedBundle(updatedBundle);
   };
 
+  const hasOpeningTransition = Boolean(bundle.gameFlow?.uiAssets.transitions[0]);
+
   const handleContinueStory = () => {
     playPaperSound();
     try {
       if (activeStory?.kind === 'intro') {
-        const hasOpeningTransition = Boolean(
-          bundle.gameFlow?.uiAssets.transitions[0],
-        );
         playerSessionRepository.saveSessionProgress?.(
           session.caseId,
           session.id,
@@ -714,6 +750,22 @@ function RoomPreviewWorkspace({
     }
   };
 
+  /** Bỏ qua cả lời dẫn mở đầu lẫn trang chặng 1. */
+  const handleSkipIntro = () => {
+    playPaperSound();
+    try {
+      playerSessionRepository.saveSessionProgress?.(session.caseId, session.id, {
+        introSeen: true,
+        pendingTransitionStage: null,
+      });
+    } catch (error) {
+      setBoardSyncWarning(
+        error instanceof Error ? error.message : 'Không thể lưu trạng thái câu chuyện.',
+      );
+    }
+    setActiveStory(null);
+  };
+
   const handleOpenExit = () => {
     try {
       playerSessionRepository.saveSessionProgress?.(session.caseId, session.id, {});
@@ -728,6 +780,11 @@ function RoomPreviewWorkspace({
   const unlockedEvidence = useMemo(
     () => evidenceItems.filter(isUnlockedEvidence),
     [evidenceItems],
+  );
+
+  const answerEvidence = useMemo(
+    () => unlockedEvidence.filter((item) => item.category !== 'character'),
+    [unlockedEvidence],
   );
 
   const conversationEvidenceByParent = useMemo(
@@ -748,7 +805,7 @@ function RoomPreviewWorkspace({
       ),
     [conversationEvidenceByParent],
   );
-  const displayEvidenceItems = useMemo(
+  const displayEvidenceItems = useMemo<BoardDisplayEvidence[]>(
     () => [...unlockedEvidence, ...conversationEvidenceById.values()],
     [unlockedEvidence, conversationEvidenceById],
   );
@@ -781,11 +838,6 @@ function RoomPreviewWorkspace({
     [unlockedEvidence, boardState.evidenceStates],
   );
 
-  const completedMissionsCount = useMemo(
-    () => missions.filter((m) => m.status === 'completed').length,
-    [missions],
-  );
-
   useEffect(() => {
     setDetectiveNotes(loadDetectiveNotebook(session.caseId));
     setHighlightsByEvidence(loadCaseHighlightsMap(session.caseId));
@@ -812,7 +864,14 @@ function RoomPreviewWorkspace({
     });
   };
 
+  const offerUndo = (message: string, restore: () => void) =>
+    setUndo({ id: Date.now(), message, restore });
+
   const handleClearHighlights = (evidenceId: string) => {
+    const removed = highlightsByEvidence[evidenceId] ?? [];
+    offerUndo(`Đã xóa ${removed.length} đoạn tô sáng.`, () =>
+      handleAddHighlights(evidenceId, removed),
+    );
     setHighlightsByEvidence((prev) => {
       const next = { ...prev, [evidenceId]: [] };
       saveCaseHighlightsMap(session.caseId, next);
@@ -867,6 +926,17 @@ function RoomPreviewWorkspace({
   };
 
   const handleDeleteDetectiveNote = (noteId: string) => {
+    const index = detectiveNotes.findIndex((note) => note.id === noteId);
+    const removed = detectiveNotes[index];
+    if (removed) {
+      offerUndo('Đã xóa ghi chú.', () =>
+        setDetectiveNotes((prev) => {
+          const next = [...prev.slice(0, index), removed, ...prev.slice(index)];
+          saveDetectiveNotebook(session.caseId, next);
+          return next;
+        }),
+      );
+    }
     setDetectiveNotes((prev) => {
       const next = prev.filter((note) => note.id !== noteId);
       saveDetectiveNotebook(session.caseId, next);
@@ -885,6 +955,23 @@ function RoomPreviewWorkspace({
     [viewerItem, displayEvidenceItems],
   );
 
+  // Tài liệu liền kề theo thứ tự hồ sơ, bỏ qua các mục cùng nhóm vì trình đọc tự chuyển.
+  const viewerNeighbors = useMemo(() => {
+    if (!viewerItem) return { previous: null, next: null };
+    const isCharacter = viewerItem.category === 'character';
+    const sequence = unlockedEvidence.filter(
+      (item) => (item.category === 'character') === isCharacter,
+    );
+    const groupIds = new Set(
+      [viewerItem, ...viewerSiblings].map((item) => item.parentEvidenceId ?? item.id),
+    );
+    const positions = sequence.flatMap((item, index) => (groupIds.has(item.id) ? [index] : []));
+    return {
+      previous: sequence[Math.min(...positions) - 1] ?? null,
+      next: sequence[Math.max(...positions) + 1] ?? null,
+    };
+  }, [viewerItem, viewerSiblings, unlockedEvidence]);
+
   const editingConnection = useMemo(
     () =>
       boardState.connections.find((c) => c.id === editingConnectionId) ?? null,
@@ -896,6 +983,8 @@ function RoomPreviewWorkspace({
     if (activePanel !== panel) {
       playPaperSound();
     }
+    // Hai ngăn cùng nằm bên phải; lựa chọn đang dở vẫn được giữ trong answerDraft.
+    setAnswerPanelOpen(false);
     setActivePanel((prev) => (prev === panel ? null : panel));
   };
 
@@ -1112,6 +1201,16 @@ function RoomPreviewWorkspace({
   };
 
   const handleDeleteConnection = (connectionId: string) => {
+    const removed = boardState.connections.find((c) => c.id === connectionId);
+    if (removed) {
+      offerUndo('Đã xóa dây nối.', () =>
+        commitBoardState((prev) => ({
+          ...prev,
+          updatedAt: new Date().toISOString(),
+          connections: [...prev.connections, removed],
+        })),
+      );
+    }
     commitBoardState((prev) => ({
       ...prev,
       updatedAt: new Date().toISOString(),
@@ -1120,6 +1219,8 @@ function RoomPreviewWorkspace({
   };
 
   const handleResetBoard = () => {
+    setConfirming(null);
+    setUndo(null);
     const opSeq = ++boardOpSeqRef.current;
     void playerSessionRepository
       .resetPreviewSessionBoard(session.id)
@@ -1154,57 +1255,59 @@ function RoomPreviewWorkspace({
       });
   };
 
+  const submissionRequired = Boolean(
+    bundle.gameFlow?.task?.requiresEvidence &&
+    (!bundle.gameFlow.task.requiresPassword || bundle.gameFlow.task.passwordUnlocked),
+  );
+
+  const handleOpenSubmit = () => {
+    setSettingsOpen(false);
+    playPaperSound();
+    setActivePanel(null);
+    setAnswerPanelOpen(true);
+  };
+
+  const handleToggleSettings = () => setSettingsOpen((prev) => !prev);
+
+  const handleToggleNotebook = () => {
+    setSettingsOpen(false);
+    if (!notebookOpen) playPaperSound();
+    setNotebookOpen((prev) => !prev);
+  };
+
+  const currentTask = bundle.gameFlow?.task ?? null;
+  const currentTaskKey = currentTask
+    ? `${session.id}:${currentTask.id}:${currentTask.statement?.index ?? 0}`
+    : '';
+
   return (
     <div className="room-preview-theme flex h-dvh w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
       <CommandBar
         caseHeader={caseHeader}
-        completedMissionsCount={completedMissionsCount}
-        totalMissionsCount={missions.length}
+        task={bundle.gameFlow?.task ?? null}
         newEvidenceCount={newEvidenceCount}
         activePanel={activePanel}
         settingsOpen={settingsOpen}
         settings={settings}
         onTogglePanel={handleTogglePanel}
-        onToggleSettings={() => setSettingsOpen((prev) => !prev)}
+        onToggleSettings={handleToggleSettings}
         onSettingsChange={setSettings}
         onResetView={() => setResetViewSignal((prev) => prev + 1)}
-        onResetBoard={handleResetBoard}
-        onReopenFullscreenGuide={() => setShowFullscreenGuide(true)}
-        onOpenSubmit={() => {
-          setSettingsOpen(false);
-          playPaperSound();
-          const task = bundle.gameFlow?.task;
-          if (task?.requiresPassword && !task.passwordUnlocked) {
-            setTaskModalOpen(true);
-          } else if (task?.requiresEvidence) {
-            setSubmitModalOpen(true);
-          } else {
-            setTaskModalOpen(true);
-          }
-        }}
+        onResetBoard={() => setConfirming('reset-board')}
+        onOpenSubmit={handleOpenSubmit}
         onOpenExit={handleOpenExit}
-        taskAvailable={Boolean(bundle.gameFlow?.task)}
-        submissionRequired={Boolean(
-          bundle.gameFlow?.task?.requiresEvidence &&
-          (!bundle.gameFlow.task.requiresPassword || bundle.gameFlow.task.passwordUnlocked),
-        )}
+        submissionRequired={submissionRequired}
         score={bundle.gameFlow?.score ?? 1000}
         notebookOpen={notebookOpen}
         notebookCount={detectiveNotes.length}
-        onToggleNotebook={() => {
-          setSettingsOpen(false);
-          if (!notebookOpen) {
-            playPaperSound();
-          }
-          setNotebookOpen((prev) => !prev);
-        }}
+        onToggleNotebook={handleToggleNotebook}
       />
 
-      <main className="relative flex flex-1 overflow-hidden">
+      <main className="relative flex min-h-0 flex-1 overflow-hidden">
         {boardSyncWarning && (
           <div
             role="alert"
-            className="pointer-events-none absolute top-14 left-1/2 z-40 max-w-md -translate-x-1/2 rounded border border-[#C85454]/70 bg-charcoal/95 px-4 py-2 text-center text-xs text-[#F4B4B4] shadow-xl backdrop-blur-md"
+            className="pointer-events-none absolute top-14 left-1/2 z-40 max-w-md -translate-x-1/2 rounded-md border border-danger/70 bg-charcoal px-4 py-2 text-center text-sm text-danger shadow-dialog"
           >
             {boardSyncWarning}
           </div>
@@ -1236,6 +1339,9 @@ function RoomPreviewWorkspace({
         {activePanel === 'mission' && (
           <MissionPanel
             missions={missions}
+            task={bundle.gameFlow?.task ?? null}
+            submissionRequired={submissionRequired}
+            onOpenSubmit={handleOpenSubmit}
             onClose={() => setActivePanel(null)}
           />
         )}
@@ -1253,13 +1359,43 @@ function RoomPreviewWorkspace({
         {activePanel === 'operations' && (
           <BasicOperationsPanel onClose={() => setActivePanel(null)} />
         )}
+
+        {answerPanelOpen && currentTask && (
+          <AnswerPanel
+            key={currentTaskKey}
+            task={currentTask}
+            score={bundle.gameFlow?.score ?? 0}
+            evidence={answerEvidence}
+            suspectOptions={bundle.suspectOptions}
+            draft={
+              answerDraft?.taskKey === currentTaskKey ? answerDraft.value : EMPTY_ANSWER_DRAFT
+            }
+            onDraftChange={(value) => setAnswerDraft({ taskKey: currentTaskKey, value })}
+            onUnlockPassword={handleTaskPasswordUnlock}
+            onSubmit={handleSubmitAnswer}
+            onRequestHint={handleRequestHint}
+            onReadEvidence={handleOpenViewer}
+            onContinue={handleAnswerContinue}
+            onClose={() => setAnswerPanelOpen(false)}
+          />
+        )}
       </main>
 
-      {showFullscreenGuide && (
-        <FullscreenOnboardingBanner
-          onDismiss={() => setShowFullscreenGuide(false)}
-        />
-      )}
+      <RoomMobileNav
+        caseTitle={caseHeader.caseTitle}
+        caseCode={caseHeader.caseCode}
+        activePanel={activePanel}
+        newEvidenceCount={newEvidenceCount}
+        notebookOpen={notebookOpen}
+        notebookCount={detectiveNotes.length}
+        taskAvailable={Boolean(bundle.gameFlow?.task)}
+        submissionRequired={submissionRequired}
+        onTogglePanel={handleTogglePanel}
+        onToggleNotebook={handleToggleNotebook}
+        onToggleSettings={handleToggleSettings}
+        onOpenSubmit={handleOpenSubmit}
+        onOpenExit={handleOpenExit}
+      />
 
       {viewerItem && (
         <DocumentViewerModal
@@ -1271,7 +1407,9 @@ function RoomPreviewWorkspace({
           onTogglePin={handleTogglePin}
           onClose={() => setViewerEvidenceId(null)}
           siblingItems={viewerSiblings}
-          onSelectSibling={(siblingId) => handleOpenViewer(siblingId)}
+          previousDocument={viewerNeighbors.previous}
+          nextDocument={viewerNeighbors.next}
+          onSelectDocument={handleOpenViewer}
           highlightsByEvidence={highlightsByEvidence}
           onAddHighlights={handleAddHighlights}
           onRemoveHighlight={handleRemoveHighlight}
@@ -1299,11 +1437,11 @@ function RoomPreviewWorkspace({
         <ConnectionEditorModal
           connection={editingConnection}
           fromCode={
-            evidenceItems.find((i) => i.id === editingConnection.fromEvidenceId)
+            displayEvidenceItems.find((i) => i.id === editingConnection.fromEvidenceId)
               ?.code ?? ''
           }
           toCode={
-            evidenceItems.find((i) => i.id === editingConnection.toEvidenceId)
+            displayEvidenceItems.find((i) => i.id === editingConnection.toEvidenceId)
               ?.code ?? ''
           }
           labelPresets={bundle.connectionLabelPresets}
@@ -1321,13 +1459,13 @@ function RoomPreviewWorkspace({
             bundle.gameFlow.uiAssets.intro[0] ??
             bundle.gameFlow.uiAssets.transitions[0]
           }
-          canContinue={
-            bundle.gameFlow.resume.wasResumed ||
-            bundle.gameFlow.resume.introSeen ||
-            bundle.gameFlow.resume.pendingTransitionStage !== null
-          }
-          lost={gameLost}
-          onNew={() => void handleStartNew()}
+          status={gameLost ? 'lost' : bundle.gameFlow.done ? 'solved' : 'playing'}
+          stageLabel={caseHeader.currentStageLabel}
+          score={bundle.gameFlow.score}
+          onNew={() => {
+            if (gameLost) void handleStartNew();
+            else setConfirming('new-game');
+          }}
           onContinue={() => {
             setShowGameStartMenu(false);
             setActiveStory(getInitialStory(bundle));
@@ -1336,100 +1474,54 @@ function RoomPreviewWorkspace({
         />
       )}
 
-      {taskModalOpen && bundle.gameFlow?.task && (
-        <MissionAnswerModal
-          task={bundle.gameFlow.task}
-          evidenceItems={evidenceItems}
-          onUnlockPassword={handleTaskPasswordUnlock}
-          onPasswordUnlocked={() => {
-            setTaskModalOpen(false);
-            setSubmitModalOpen(true);
-          }}
-          onSubmit={handleTaskSubmit}
-          onRequestHint={handleRequestHint}
-          score={bundle.gameFlow.score}
-          onCorrectComplete={() => {
-            const pending = pendingCorrectRef.current;
-            pendingCorrectRef.current = null;
-            if (!pending) return;
-            applyUpdatedBundle(pending.bundle);
-            setCorrectFeedbackVisible(true);
-            setTaskModalOpen(false);
-            if (pending?.done) {
-              setActiveStory({ kind: 'ending' });
-            } else if (pending?.stageCleared !== undefined) {
-              setActiveStory({ kind: 'transition', stage: pending.stageCleared + 1 });
-            }
-          }}
-          onClose={() => setTaskModalOpen(false)}
-        />
-      )}
-
-      {submitModalOpen && bundle.gameFlow?.task?.requiresEvidence && (
-        <SubmitInvestigationModal
-          sessionId={session.id}
-          caseVersionId={session.caseVersionId}
-          task={bundle.gameFlow.task}
-          unlockedEvidence={unlockedEvidence}
-          suspectOptions={bundle.suspectOptions}
-          conclusionOptions={bundle.conclusionOptions}
-          onRequestHint={handleRequestHint}
-          onSubmitInvestigation={handleSubmitInvestigation}
-          onCorrectComplete={handleFinalSubmissionComplete}
-          onClose={() => setSubmitModalOpen(false)}
-        />
-      )}
-
-      {!activeStory && !taskModalOpen && !submitModalOpen && activePasswordFolder && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="folder-password-title"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) handleClosePasswordModal();
-          }}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') handleClosePasswordModal();
-          }}
+      {!activeStory && activePasswordFolder && (
+        <Dialog
+          eyebrow={`Hồ sơ bị khóa · ${activePasswordFolder.code}`}
+          title={activePasswordFolder.title}
+          closeLabel="Đóng hộp thoại mật khẩu để xem lại hồ sơ"
+          onClose={handleClosePasswordModal}
+          footer={
+            <>
+              <Button variant="ghost" onClick={handleClosePasswordModal}>
+                Để sau
+              </Button>
+              <Button
+                type="submit"
+                form="folder-password-form"
+                disabled={folderPassword.length < passwordDigitLength || isUnlockingFolder}
+              >
+                {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
+              </Button>
+            </>
+          }
         >
           <form
-            className="relative w-full max-w-md rounded-lg border border-hairline-strong bg-charcoal p-5 shadow-2xl"
+            id="folder-password-form"
             onSubmit={(event) => {
               event.preventDefault();
               void handleFolderPasswordUnlock();
             }}
           >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] font-semibold tracking-wider text-brass-soft uppercase">
-                  Hồ sơ được bảo vệ · {activePasswordFolder.code}
-                </p>
-                <h2 id="folder-password-title" className="mt-1 font-serif text-lg font-semibold text-ink-primary">
-                  {activePasswordFolder.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={handleClosePasswordModal}
-                aria-label="Đóng hộp thoại mật khẩu để xem lại hồ sơ"
-                className="rounded border border-hairline px-2 py-1 text-xs text-ink-muted transition-colors hover:border-hairline-strong hover:text-ink-primary"
-              >
-                ✕
-              </button>
-            </div>
             {activePasswordFolder.description && (
-              <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
+              <p className="text-base leading-[26px] text-ink-secondary">
                 {activePasswordFolder.description}
               </p>
             )}
             {activePasswordFolder.passwordHint && (
-              <p className="mt-2.5 rounded border border-brass/30 bg-brass/10 px-3 py-2 text-xs leading-relaxed text-brass-soft">
+              <p className="mt-3 rounded-md border border-brass/40 bg-brass/10 px-3 py-2 text-sm leading-[22px] text-brass-soft">
                 {activePasswordFolder.passwordHint}
               </p>
             )}
-            <label htmlFor={usesDialLock ? undefined : 'folder-password'} className="mt-4 block text-center text-xs text-ink-secondary">
-              {usesDialLock ? 'Xoay từng vòng số để đặt mã mở khóa' : 'Nhập mật khẩu để mở khóa'}
+            {folderPasswordError && (
+              <p role="alert" className="mt-3 text-center text-sm text-danger">
+                {folderPasswordError}
+              </p>
+            )}
+            <label
+              htmlFor={usesDialLock ? undefined : 'folder-password'}
+              className="mt-4 block text-center text-sm text-ink-secondary"
+            >
+              {usesDialLock ? 'Xoay từng vòng số để đặt mã' : 'Nhập mã khóa'}. Nhập sai không bị trừ điểm.
             </label>
             {usesDialLock ? (
               <PasswordDigitRoller value={folderPassword} onChange={setFolderPassword} />
@@ -1444,52 +1536,35 @@ function RoomPreviewWorkspace({
                 hasError={Boolean(folderPasswordError)}
               />
             )}
-            {folderPasswordError && (
-              <p role="alert" className="mt-2 text-xs text-[#F4B4B4]">
-                {folderPasswordError}
-              </p>
-            )}
-            <div className="mt-4 flex gap-2.5">
-              <button
-                type="button"
-                onClick={handleClosePasswordModal}
-                className="flex-1 rounded border border-hairline-strong bg-obsidian px-3 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-brass/60 hover:text-ink-primary"
-              >
-                Để sau · Xem lại tài liệu
-              </button>
-              <button
-                type="submit"
-              disabled={folderPassword.length < passwordDigitLength || isUnlockingFolder}
-                className="flex-1 rounded border border-brass bg-brass px-4 py-2 text-xs font-semibold text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
-              </button>
-            </div>
           </form>
-        </div>
+        </Dialog>
       )}
 
       {exitDialogOpen && (
         <ExitSessionDialog
           onContinue={() => setExitDialogOpen(false)}
-          onStartNew={() => void handleStartNew()}
+          onStartNew={() => setConfirming('new-game')}
           onGoHome={() => navigate('/')}
         />
       )}
 
-      {activeStory?.kind === 'intro' && bundle.gameFlow && (
+      {!showGameStartMenu && activeStory?.kind === 'intro' && bundle.gameFlow && (
         <NarrativeOverlay
-          eyebrow="Hồ sơ mới · Tiếp nhận vụ án"
+          key="intro"
+          eyebrow="Tiếp nhận vụ án"
           title={caseHeader.caseTitle}
           entries={bundle.gameFlow.intro}
-          asset={bundle.gameFlow.uiAssets.intro[0]}
+          asset={bundle.gameFlow.uiAssets.intro[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
+          continueLabel={hasOpeningTransition ? 'Tiếp tục' : 'Vào bảng chứng cứ'}
           onContinue={handleContinueStory}
+          onSkip={hasOpeningTransition ? handleSkipIntro : undefined}
         />
       )}
 
-      {activeStory?.kind === 'transition' && bundle.gameFlow && (
+      {!showGameStartMenu && activeStory?.kind === 'transition' && bundle.gameFlow && (
         <NarrativeOverlay
-          eyebrow={activeStory.stage === 0 ? 'Bắt đầu điều tra' : 'Chuyển chặng điều tra'}
+          key={`transition-${activeStory.stage}`}
+          eyebrow={activeStory.stage === 0 ? 'Bắt đầu điều tra' : 'Sang chặng mới'}
           title={
             bundle.gameFlow.stageLeadIn
               ? bundle.gameFlow.stageTitle
@@ -1521,19 +1596,64 @@ function RoomPreviewWorkspace({
                 ]),
           ].filter((entry) => Boolean(entry.text))}
           asset={bundle.gameFlow.uiAssets.transitions[activeStory.stage]}
+          continueLabel="Vào bảng chứng cứ"
           onContinue={handleContinueStory}
         />
       )}
 
-      {activeStory?.kind === 'ending' && bundle.gameFlow && (
+      {!showGameStartMenu && activeStory?.kind === 'ending' && bundle.gameFlow && (
         <EndingSequence
           entries={bundle.gameFlow.ending ?? []}
-          asset={bundle.gameFlow.uiAssets.ending[0]}
+          asset={bundle.gameFlow.uiAssets.ending[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
           score={bundle.gameFlow.score}
           onFinish={handleContinueStory}
+          onExit={() => navigate('/cases')}
         />
       )}
       {correctFeedbackVisible && <AnswerFeedbackStamp tone="correct" />}
+
+      {confirming === 'new-game' && (
+        <ConfirmDialog
+          title="Chơi mới từ đầu?"
+          confirmLabel="Xóa phiên và chơi mới"
+          onConfirm={() => void handleStartNew()}
+          onCancel={() => setConfirming(null)}
+        >
+          <p>
+            Bạn sẽ mất phiên đang chơi: {caseHeader.currentStageLabel},{' '}
+            {(bundle.gameFlow?.score ?? 0).toLocaleString('vi-VN')} điểm, cùng thẻ đã ghim và dây nối.
+          </p>
+          <p>Ghi chú trong Sổ tay và đoạn tô sáng được giữ lại.</p>
+        </ConfirmDialog>
+      )}
+
+      {confirming === 'reset-board' && (
+        <ConfirmDialog
+          title="Xếp lại bảng từ đầu?"
+          confirmLabel="Xếp lại bảng"
+          onConfirm={handleResetBoard}
+          onCancel={() => setConfirming(null)}
+        >
+          <p>
+            Bạn sẽ mất mọi tài liệu đã ghim, vị trí thẻ và dây nối
+            {boardState.connections.length > 0 && ` (đang có ${boardState.connections.length})`}.{' '}
+            Tài liệu đã đọc trở lại thành chưa đọc.
+          </p>
+          <p>Điểm, chặng, ghi chú và đoạn tô sáng không đổi.</p>
+        </ConfirmDialog>
+      )}
+
+      {undo && (
+        <UndoToast
+          key={undo.id}
+          message={undo.message}
+          onUndo={() => {
+            undo.restore();
+            setUndo(null);
+          }}
+          onDismiss={() => setUndo(null)}
+        />
+      )}
     </div>
   );
 }

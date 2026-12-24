@@ -1,101 +1,67 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/Button';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CaseCard } from '@/features/catalogue/CaseCard';
-import {
-  CaseFilterBar,
-  type CaseFilterValue,
-} from '@/features/catalogue/CaseFilterBar';
+import { CaseFilterBar, type CaseFilterValue } from '@/features/catalogue/CaseFilterBar';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
 
 export function CataloguePage() {
   const [filter, setFilter] = useState<CaseFilterValue>('all');
-
-  const { state: allCasesState } = useAsyncQuery(
+  const { state, retry } = useAsyncQuery(
     (signal) => caseRepository.listCases('all', { signal }),
     [],
     {
-      errorMessage: 'Không thể tải danh mục hồ sơ vụ án lúc này.',
-    },
-  );
-
-  const { state: filteredState, retry } = useAsyncQuery(
-    (signal) => caseRepository.listCases(filter, { signal }),
-    [filter],
-    {
       isEmpty: (items) => items.length === 0,
-      errorMessage: 'Không thể tải danh sách hồ sơ theo bộ lọc. Vui lòng thử lại.',
+      errorMessage: 'Không thể tải danh mục vụ án lúc này. Vui lòng thử lại.',
     },
   );
-
-  const counts = useMemo(() => {
-    const allCases = allCasesState.status === 'success' ? allCasesState.data : [];
-    return {
-      all: allCases.length,
-      available: allCases.filter((item) => item.status === 'available').length,
-      preview: allCases.filter((item) => item.status === 'preview').length,
-      coming_soon: allCases.filter((item) => item.status === 'coming_soon').length,
-    };
-  }, [allCasesState]);
+  const cases = state.status === 'success' ? state.data : [];
 
   return (
-    <div className="bg-obsidian py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-7 border-b border-hairline pb-9 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeader
-            eyebrow="Danh mục vụ án"
-            title="Chọn một vụ án để điều tra"
-            description="Mỗi hồ sơ có một câu chuyện, một lộ trình chứng cứ và một lời giải chỉ có thể chạm tới bằng suy luận."
-          />
-          <CaseFilterBar
-            activeFilter={filter}
-            onChange={setFilter}
-            counts={counts}
-          />
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <SectionHeader
+        as="h1"
+        title="Danh mục vụ án"
+        description="Chọn một vụ để xem hồ sơ và bắt đầu điều tra."
+      />
+      <CaseFilterBar activeFilter={filter} onChange={setFilter} cases={cases} />
+
+      {state.status === 'loading' && (
+        <p className="py-16 text-center text-sm text-ink-secondary" role="status">
+          Đang tải danh mục vụ án…
+        </p>
+      )}
+
+      {state.status === 'error' && (
+        <div
+          className="mt-6 rounded-[10px] border border-hairline bg-charcoal p-8 text-center"
+          role="alert"
+        >
+          <p className="text-base text-ink-secondary">{state.error.userMessage}</p>
+          <Button onClick={retry} className="mt-5">
+            Thử lại
+          </Button>
         </div>
+      )}
 
-        {filteredState.status === 'loading' && (
-          <div className="mt-12 py-12 text-center" aria-live="polite">
-            <p className="font-mono text-xs tracking-[0.18em] text-ink-muted uppercase">
-              Đang tải danh mục hồ sơ...
-            </p>
-          </div>
-        )}
+      {state.status === 'empty' && (
+        <p className="mt-6 rounded-[10px] border border-hairline bg-charcoal p-8 text-center text-base text-ink-secondary">
+          Chưa có vụ án nào.
+        </p>
+      )}
 
-        {filteredState.status === 'error' && (
-          <div
-            className="mt-10 rounded-lg border border-hairline bg-charcoal p-8 text-center"
-            role="alert"
-          >
-            <p className="text-sm text-ink-secondary">
-              {filteredState.error.userMessage}
-            </p>
-            <button
-              type="button"
-              onClick={retry}
-              className="mt-5 inline-flex items-center rounded border border-brass/70 bg-obsidian px-4 py-2 text-xs font-semibold text-brass-soft transition-colors hover:border-brass"
-            >
-              Thử lại
-            </button>
-          </div>
-        )}
-
-        {filteredState.status === 'empty' && (
-          <div className="mt-10 rounded-lg border border-hairline bg-charcoal p-10 text-center">
-            <p className="text-sm text-ink-secondary">
-              Chưa có dữ liệu hồ sơ vụ án nào thuộc nhóm trạng thái này.
-            </p>
-          </div>
-        )}
-
-        {filteredState.status === 'success' && (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {filteredState.data.map((caseItem) => (
-              <CaseCard key={caseItem.id} caseItem={caseItem} />
+      {cases.length > 0 && (
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {cases
+            .filter((item) => filter === 'all' || item.status === filter)
+            .map((item) => (
+              <li key={item.id} className="flex">
+                <CaseCard caseItem={item} />
+              </li>
             ))}
-          </div>
-        )}
-      </div>
+        </ul>
+      )}
     </div>
   );
 }

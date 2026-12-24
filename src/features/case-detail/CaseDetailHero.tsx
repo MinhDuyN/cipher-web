@@ -1,111 +1,67 @@
-import { ArrowLeft, Clock, FileText, Layers, MapPin, Users } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { DocumentaryPlaceholder } from '@/components/ui/DocumentaryPlaceholder';
+import { buttonClasses } from '@/components/ui/buttonClasses';
+import { CaseCover } from '@/components/ui/CaseCover';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { DIFFICULTY_LABELS, isPlayable } from '@/constants/caseEntry';
+import { InvestigationStartPanel } from '@/features/case-detail/InvestigationStartPanel';
+import type { SavedCaseProgress } from '@/services/playerSessionRepository';
 import type { CaseDetail } from '@/types/case';
-import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface CaseDetailHeroProps {
   caseDetail: CaseDetail;
+  progress: SavedCaseProgress | null;
 }
 
-export function CaseDetailHero({ caseDetail }: CaseDetailHeroProps) {
+export function CaseDetailHero({ caseDetail, progress }: CaseDetailHeroProps) {
+  const { metrics } = caseDetail;
+  const facts = [
+    { label: 'Thời lượng', value: metrics.estimatedDuration },
+    { label: 'Độ khó', value: DIFFICULTY_LABELS[caseDetail.difficulty] },
+    ...(metrics.missionCount ? [{ label: 'Số chặng', value: metrics.missionCount }] : []),
+    { label: 'Địa điểm', value: caseDetail.locationLabel },
+  ];
+
   return (
-    <section className="border-b border-hairline bg-obsidian archival-grid py-10 sm:py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Link
-          to="/cases"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-ink-secondary uppercase transition-colors hover:text-brass-soft"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Quay lại danh mục vụ án
+    <section className="border-b border-hairline bg-charcoal">
+      <div className="mx-auto max-w-6xl px-4 pt-3 pb-8 sm:px-6 sm:pb-12 lg:px-8">
+        <Link to="/cases" className={buttonClasses('ghost', '-ml-4')}>
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Danh mục vụ án
         </Link>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs font-medium tracking-[0.18em] text-brass uppercase">
-                {caseDetail.code}
-              </span>
-              <StatusBadge status={caseDetail.status} />
-              {caseDetail.version && (
-                <span className="rounded border border-hairline bg-charcoal px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
-                  {caseDetail.version}
-                </span>
-              )}
-            </div>
-
-            <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink-primary sm:text-4xl lg:text-5xl">
+        <div className="mt-2 grid gap-8 lg:grid-cols-2 lg:items-start">
+          <div>
+            <p className="flex flex-wrap items-center gap-3 text-sm text-ink-secondary">
+              <span className="font-mono">{caseDetail.code}</span>
+              {caseDetail.status !== 'available' && <StatusBadge status={caseDetail.status} />}
+            </p>
+            <h1 className="mt-1 font-serif text-[30px] leading-[38px] font-semibold text-balance text-ink-primary sm:text-[40px] sm:leading-[48px]">
               {caseDetail.title}
             </h1>
-            {caseDetail.subtitle && (
-              <p className="mt-2 font-mono text-xs tracking-[0.22em] text-ink-muted uppercase">
-                {caseDetail.subtitle}
-              </p>
-            )}
-
-            <p className="mt-5 text-base leading-relaxed text-ink-secondary">
+            <p className="mt-3 max-w-[60ch] text-base leading-[26px] text-ink-secondary">
               {caseDetail.teaser}
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                {caseDetail.locationLabel}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono">
-                <Clock className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                {caseDetail.metrics.estimatedDuration}
-              </span>
-            </div>
-
-            <dl className="mt-7 grid grid-cols-3 gap-3 rounded-lg border border-hairline bg-charcoal/80 p-4">
-              <div>
-                <dt className="flex items-center gap-1.5 font-mono text-[11px] text-ink-muted uppercase">
-                  <Users className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                  Nhân vật
-                </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-ink-primary">
-                  {caseDetail.metrics.characterCount ?? '—'}
-                </dd>
-              </div>
-              <div>
-                <dt className="flex items-center gap-1.5 font-mono text-[11px] text-ink-muted uppercase">
-                  <Layers className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                  Nhiệm vụ
-                </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-ink-primary">
-                  {caseDetail.metrics.missionCount ?? '—'}
-                </dd>
-              </div>
-              <div>
-                <dt className="flex items-center gap-1.5 font-mono text-[11px] text-ink-muted uppercase">
-                  <FileText className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-                  Chứng cứ
-                </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-ink-primary">
-                  {caseDetail.metrics.evidenceCount ?? '—'}
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-lg border border-hairline">
-              <DocumentaryPlaceholder
-                code={caseDetail.code}
-                label={caseDetail.coverAssetHint}
-                sublabel={caseDetail.coverCaption}
-                variant="cover"
-                sealed={caseDetail.status === 'coming_soon'}
-                assetUrl={
-                  (caseDetail.coverAsset
-                    ? getValidatedAssetDeliveryUrl(caseDetail.coverAsset)
-                    : null) ?? caseDetail.coverAssetUrl
-                }
+            <div className="mt-6">
+              <InvestigationStartPanel
+                slug={caseDetail.slug}
+                playable={isPlayable(caseDetail.status)}
+                progress={progress}
               />
             </div>
+            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="text-xs text-ink-muted">{label}</dt>
+                  <dd className="mt-0.5 text-base leading-[26px] text-ink-primary">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+          <CaseCover
+            caseItem={caseDetail}
+            className="rounded-[10px] border border-hairline shadow-card"
+          />
         </div>
       </div>
     </section>

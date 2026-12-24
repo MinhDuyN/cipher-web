@@ -1,14 +1,14 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
+  type PointerEvent as ReactPointerEvent,
 } from 'react';
 import {
-  BookOpen,
   Camera,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Eraser,
@@ -19,13 +19,16 @@ import {
   Pin,
   PinOff,
   Plus,
-  RotateCcw,
   X,
 } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { AssetImage } from '@/components/ui/AssetImage';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
-import { EvidenceTemplateDocument, HighlightedText } from './EvidenceTemplateDocument';
+import { EvidenceTemplateDocument } from './EvidenceTemplateDocument';
+import { HighlightedText } from './evidence-templates/highlight';
+import { PAPER_CLASS } from './evidence-templates/paper';
 import {
   extractCharacterPortraitMeta,
   getEvidenceInternalPageInfo,
@@ -41,13 +44,22 @@ export interface QuickNoteDraftPayload {
   readonly content: string;
 }
 
+export interface DocumentNeighbor {
+  readonly id: string;
+  readonly title: string;
+}
+
 interface DocumentViewerModalProps {
   item: UnlockedPlayerEvidenceDTO;
   isPinned: boolean;
   onTogglePin: (id: string) => void;
   onClose: () => void;
   siblingItems?: readonly UnlockedPlayerEvidenceDTO[];
-  onSelectSibling?: (id: string) => void;
+  /** Tài liệu liền trước và liền sau trong hồ sơ, ngoài nhóm đang xem. */
+  previousDocument?: DocumentNeighbor | null;
+  nextDocument?: DocumentNeighbor | null;
+  /** Chuyển sang một tài liệu khác, cùng nhóm hay không. */
+  onSelectDocument?: (id: string) => void;
   highlightsByEvidence?: Readonly<Record<string, readonly string[]>>;
   onAddHighlights?: (evidenceId: string, phrases: readonly string[]) => void;
   onRemoveHighlight?: (evidenceId: string, phrase: string) => void;
@@ -64,6 +76,26 @@ interface FloatingSelectionState {
   readonly x: number;
   readonly y: number;
   readonly placeBelow: boolean;
+  /** Chọn chữ bằng cảm ứng: ghim thanh công cụ vào mép màn hình, tránh menu của máy. */
+  readonly docked: boolean;
+}
+
+/** Tài liệu dạng hình: phóng to thì hình rộng ra và kéo để xem, thay vì dàn lại chữ. */
+const VISUAL_TEMPLATES = new Set([
+  'mau-so-do-mat-bang',
+  'mau-camera-giam-sat',
+  'mau-anh-hien-truong',
+]);
+
+const MIN_ZOOM = 0.75;
+const READER_TIP_STORAGE_KEY = 'cipher:reader-tip-seen';
+
+function shouldShowReaderTip(): boolean {
+  try {
+    return typeof window !== 'undefined' && !window.localStorage.getItem(READER_TIP_STORAGE_KEY);
+  } catch {
+    return false;
+  }
 }
 
 export function DocumentViewerModal({
@@ -72,7 +104,9 @@ export function DocumentViewerModal({
   onTogglePin,
   onClose,
   siblingItems,
-  onSelectSibling,
+  previousDocument,
+  nextDocument,
+  onSelectDocument,
   highlightsByEvidence,
   onAddHighlights,
   onRemoveHighlight,
@@ -82,9 +116,7 @@ export function DocumentViewerModal({
 }: DocumentViewerModalProps) {
   const [docZoom, setDocZoom] = useState(1);
   const [activePage, setActivePage] = useState<number>(0);
-  const [viewAllPages, setViewAllPages] = useState<boolean>(false);
-  const [viewAllSiblings, setViewAllSiblings] = useState<boolean>(false);
-  const [expandedCameraFrames, setExpandedCameraFrames] = useState<boolean>(false);
+  const [viewAll, setViewAll] = useState<boolean>(false);
   const [localHighlights, setLocalHighlights] = useState<Record<string, string[]>>({});
   const [selectionToolbar, setSelectionToolbar] =
     useState<FloatingSelectionState | null>(null);
@@ -93,37 +125,129 @@ export function DocumentViewerModal({
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   const readingContainerRef = useRef<HTMLDivElement | null>(null);
+  const lastPointerTypeRef = useRef('mouse');
 
   const isCharacter = item.category === 'character';
+  const [tipVisible, setTipVisible] = useState(() => !isCharacter && shouldShowReaderTip());
   const characterMeta = useMemo(
     () => (isCharacter ? extractCharacterPortraitMeta(item) : null),
     [isCharacter, item],
   );
 
   const groupItems = useMemo(
-    () => (siblingItems && siblingItems.length > 1 ? siblingItems : [item]),
+    () =>
+      siblingItems && siblingItems.length > 1 && siblingItems.some((entry) => entry.id === item.id)
+        ? siblingItems
+        : [item],
     [siblingItems, item],
   );
   const hasMultipleSiblings = groupItems.length > 1;
-  const currentSiblingIndex = Math.max(
-    0,
-    groupItems.findIndex((entry) => entry.id === item.id),
-  );
+  const siblingIndex = groupItems.findIndex((entry) => entry.id === item.id);
   const baseCode = useMemo(() => normalizeBaseEvidenceCode(item.code), [item.code]);
 
   const pageInfo = useMemo(() => getEvidenceInternalPageInfo(item), [item]);
   const isCameraEv = item.template === 'mau-camera-giam-sat';
-  const hasPaginatedPages = !isCharacter && !isCameraEv && pageInfo.count > 1;
+  const isVisual = isCharacter || VISUAL_TEMPLATES.has(item.template ?? '');
+  const maxZoom = isVisual ? 4 : 2;
+  // Ảnh nhiều tấm luôn hiện hết nên không chia trang.
+  const hasPaginatedPages =
+    !isCharacter && !isCameraEv && Boolean(item.templateData) && pageInfo.unit !== 'ảnh' && pageInfo.count > 1;
 
-  // Reset pagination & zoom when switching primary item
-  useEffect(() => {
+  // Sang tài liệu khác thì đọc lại từ đầu.
+  const [shownItemId, setShownItemId] = useState(item.id);
+  if (shownItemId !== item.id) {
+    setShownItemId(item.id);
+    setDocZoom(1);
     setActivePage(0);
-    setViewAllPages(false);
-    setExpandedCameraFrames(false);
+    setViewAll(false);
     setSelectionToolbar(null);
     setQuickNoteComposerOpen(false);
     setQuickNoteComment('');
-  }, [item.id]);
+  }
+
+  useEffect(() => {
+    readingContainerRef.current?.scrollTo(0, 0);
+  }, [item.id, activePage, viewAll]);
+
+  const changeZoom = useCallback(
+    (next: number) =>
+      setDocZoom(Math.min(maxZoom, Math.max(MIN_ZOOM, Math.round(next * 20) / 20))),
+    [maxZoom],
+  );
+
+  // Giữ nguyên chỗ đang nhìn khi đổi cỡ.
+  const scrollSizeRef = useRef<{ zoom: number; width: number; height: number } | null>(null);
+  useLayoutEffect(() => {
+    const surface = readingContainerRef.current;
+    if (!surface) return;
+    const before = scrollSizeRef.current;
+    if (before && before.zoom !== docZoom) {
+      const keepCenter = (scroll: number, view: number, ratio: number) =>
+        (scroll + view / 2) * ratio - view / 2;
+      surface.scrollLeft = keepCenter(
+        surface.scrollLeft,
+        surface.clientWidth,
+        surface.scrollWidth / before.width,
+      );
+      if (surface.scrollTop > 0) {
+        surface.scrollTop = keepCenter(
+          surface.scrollTop,
+          surface.clientHeight,
+          surface.scrollHeight / before.height,
+        );
+      }
+    }
+    scrollSizeRef.current = {
+      zoom: docZoom,
+      width: surface.scrollWidth,
+      height: surface.scrollHeight,
+    };
+  });
+
+  // Chụm hai ngón. Phải tự gắn sự kiện vì React nghe touchmove ở chế độ passive.
+  const docZoomRef = useRef(docZoom);
+  useEffect(() => {
+    docZoomRef.current = docZoom;
+  }, [docZoom]);
+  useEffect(() => {
+    const surface = readingContainerRef.current;
+    if (!surface) return;
+    let start: { distance: number; zoom: number } | null = null;
+    const distanceOf = (touches: TouchList) =>
+      Math.hypot(
+        touches[0].clientX - touches[1].clientX,
+        touches[0].clientY - touches[1].clientY,
+      );
+    const handleStart = (event: TouchEvent) => {
+      start =
+        event.touches.length === 2
+          ? { distance: distanceOf(event.touches), zoom: docZoomRef.current }
+          : null;
+    };
+    const handleMove = (event: TouchEvent) => {
+      if (!start || event.touches.length !== 2) return;
+      event.preventDefault();
+      changeZoom((start.zoom * distanceOf(event.touches)) / start.distance);
+    };
+    surface.addEventListener('touchstart', handleStart, { passive: true });
+    surface.addEventListener('touchend', handleStart, { passive: true });
+    surface.addEventListener('touchmove', handleMove, { passive: false });
+    return () => {
+      surface.removeEventListener('touchstart', handleStart);
+      surface.removeEventListener('touchend', handleStart);
+      surface.removeEventListener('touchmove', handleMove);
+    };
+  }, [changeZoom]);
+
+  // Mẹo chỉ hiện ở lần đọc đầu tiên.
+  useEffect(() => {
+    if (!tipVisible) return;
+    try {
+      window.localStorage.setItem(READER_TIP_STORAGE_KEY, '1');
+    } catch {
+      // Không lưu được thì lần sau mẹo hiện lại.
+    }
+  }, [tipVisible]);
 
   useEffect(() => {
     if (!savedNotice) return;
@@ -131,20 +255,14 @@ export function DocumentViewerModal({
     return () => window.clearTimeout(timer);
   }, [savedNotice]);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (selectionToolbar) {
-          setSelectionToolbar(null);
-          setQuickNoteComposerOpen(false);
-          return;
-        }
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, selectionToolbar]);
+  const dialogRef = useDialogFocus<HTMLDivElement>(() => {
+    if (selectionToolbar) {
+      setSelectionToolbar(null);
+      setQuickNoteComposerOpen(false);
+      return;
+    }
+    onClose();
+  });
 
   const getHighlightsFor = useCallback(
     (evidenceId: string): readonly string[] =>
@@ -244,8 +362,58 @@ export function DocumentViewerModal({
       x: clampedX,
       y: targetY,
       placeBelow,
+      docked: lastPointerTypeRef.current !== 'mouse',
     });
   }, [isCharacter, quickNoteComposerOpen, groupItems, item]);
+
+  // Chọn chữ bằng cảm ứng không có mouseup; chờ người chơi ngừng kéo tay nắm.
+  useEffect(() => {
+    let timer = 0;
+    const handleSelectionChange = () => {
+      window.clearTimeout(timer);
+      if (lastPointerTypeRef.current === 'mouse') return;
+      timer = window.setTimeout(() => {
+        // Chạm vào nút của thanh công cụ làm mất vùng chọn; không vì thế mà đóng thanh.
+        if (!window.getSelection()?.isCollapsed) evaluateTextSelection();
+      }, 250);
+    };
+    document.addEventListener('selectionchange', handleSelectionChange);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('selectionchange', handleSelectionChange);
+    };
+  }, [evaluateTextSelection]);
+
+  /** Kéo chuột trên hình đã phóng to; cảm ứng dùng cuộn sẵn có của trình duyệt. */
+  const handleSurfacePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    lastPointerTypeRef.current = event.pointerType;
+    const surface = event.currentTarget;
+    const target = event.target as Element;
+    if (
+      event.pointerType !== 'mouse' ||
+      event.button !== 0 ||
+      !isVisual ||
+      target.closest('button') ||
+      !target.closest('svg, img')
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const origin = {
+      x: event.clientX + surface.scrollLeft,
+      y: event.clientY + surface.scrollTop,
+    };
+    const handleMove = (move: PointerEvent) =>
+      surface.scrollTo(origin.x - move.clientX, origin.y - move.clientY);
+    const stop = () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', stop);
+      window.removeEventListener('pointercancel', stop);
+    };
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('pointercancel', stop);
+  };
 
   const handleSurfaceMouseUp = () => {
     if (isCharacter) return;
@@ -284,7 +452,7 @@ export function DocumentViewerModal({
     setSelectionToolbar(null);
     setQuickNoteComposerOpen(false);
     setQuickNoteComment('');
-    setSavedNotice(`Đã ghi vào Sổ tay thám tử (${selectionToolbar.evidenceCode}).`);
+    setSavedNotice(`Đã ghi vào Sổ tay (${selectionToolbar.evidenceCode}).`);
   };
 
   const currentItemHighlights = getHighlightsFor(item.id);
@@ -317,7 +485,7 @@ export function DocumentViewerModal({
           onRemoveHighlight={(phrase) =>
             handleRemoveHighlightPhrase(targetItem.id, phrase)
           }
-          expandedFrames={expandedCameraFrames}
+          expandedFrames={viewAll}
         />
       );
     }
@@ -325,7 +493,7 @@ export function DocumentViewerModal({
     return (
       <div className="space-y-4">
         <div className="relative flex aspect-[16/9] flex-col justify-between rounded border border-hairline-strong bg-gradient-to-br from-[#1A1E26] via-[#12161D] to-[#0B0D10] p-5">
-          <div className="flex items-center justify-between font-mono text-[11px] text-brass">
+          <div className="flex items-center justify-between font-mono text-xs text-brass">
             <span>{targetItem.code}</span>
             <span className="text-ink-muted">{targetItem.timestampLabel}</span>
           </div>
@@ -348,7 +516,7 @@ export function DocumentViewerModal({
             />
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-xs tracking-wide text-ink-muted uppercase">
             <span>Phòng Điều Tra · Trình xem tài liệu</span>
             <span>Tư liệu hồ sơ</span>
           </div>
@@ -372,14 +540,11 @@ export function DocumentViewerModal({
           </div>
         )}
 
-        <div className="rounded-[2px] border border-[#dad3c5] bg-[#f6f3ec] p-6 text-[#1c1b18] shadow-xl sm:p-8">
-          <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#8a3129] uppercase">
+        <div className={PAPER_CLASS}>
+          <p className="font-sans text-sm font-bold text-paper-stamp">
             Nội dung tài liệu · {targetItem.code}
           </p>
-          <div
-            className="mt-3.5 space-y-3.5 text-[14.5px] leading-[1.74]"
-            style={{ fontFamily: 'var(--font-dossier)' }}
-          >
+          <div className="mt-3.5 space-y-3.5">
             {paragraphs.map((line, index) => (
               <p key={index}>
                 <HighlightedText text={line} />
@@ -396,12 +561,61 @@ export function DocumentViewerModal({
     ? getValidatedAssetDeliveryUrl(primaryCharacterAsset)
     : null;
 
+  // Một cặp nút Trước/Sau: đi hết trang, rồi hết mục cùng nhóm, rồi sang tài liệu khác.
+  const pageStep = hasPaginatedPages && !viewAll;
+  const siblingStep = hasMultipleSiblings && !viewAll;
+  const stepTo = (direction: -1 | 1): { label: string; title?: string; go: () => void } | null => {
+    const word = direction === 1 ? 'sau' : 'trước';
+    const page = activePage + direction;
+    if (pageStep && page >= 0 && page < pageInfo.count) {
+      return {
+        label: `${pageInfo.unit === 'trang' ? 'Trang' : 'Phần'} ${word}`,
+        go: () => setActivePage(page),
+      };
+    }
+    const sibling = siblingStep ? groupItems[siblingIndex + direction] : undefined;
+    if (sibling) {
+      return {
+        label: `Mục ${word}`,
+        title: sibling.title,
+        go: () => onSelectDocument?.(sibling.id),
+      };
+    }
+    const neighbor = direction === 1 ? nextDocument : previousDocument;
+    return neighbor
+      ? {
+          label: `${isCharacter ? 'Người' : 'Tài liệu'} ${word}`,
+          title: neighbor.title,
+          go: () => onSelectDocument?.(neighbor.id),
+        }
+      : null;
+  };
+  const previousStep = stepTo(-1);
+  const nextStep = stepTo(1);
+  const positionLabel = [
+    siblingStep && `Mục ${siblingIndex + 1}/${groupItems.length}`,
+    pageStep &&
+      `${pageInfo.unit === 'trang' ? 'Trang' : 'Phần'} ${activePage + 1}/${pageInfo.count}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  const viewAllLabel = hasMultipleSiblings
+    ? `Xem cả ${groupItems.length} mục`
+    : hasPaginatedPages
+      ? `Xem cả ${pageInfo.count} ${pageInfo.unit}`
+      : isCameraEv && pageInfo.count > 1
+        ? 'Ảnh lớn' // Camera luôn hiện đủ ảnh; nút chỉ đổi lưới thành một cột.
+        : null;
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#05070A]/86 p-2 backdrop-blur-md sm:p-5"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(8_7_6/0.78)] outline-none sm:p-5"
       role="dialog"
       aria-modal="true"
-      aria-label={`Trình xem tài liệu — ${item.code}`}
+      aria-label={`Trình đọc tài liệu — ${item.code}`}
       onClick={() => {
         setSelectionToolbar(null);
         onClose();
@@ -409,224 +623,132 @@ export function DocumentViewerModal({
     >
       <div
         className={[
-          'flex max-h-[93vh] w-full flex-col overflow-hidden rounded-xl border border-[#445061] bg-[#11151C] shadow-[0_28px_90px_rgba(0,0,0,0.78)]',
-          isCharacter ? 'max-w-xl' : 'max-w-5xl',
+          'flex h-dvh w-full flex-col overflow-hidden bg-charcoal sm:h-auto sm:max-h-full sm:rounded-[10px] sm:border sm:border-hairline-strong sm:shadow-dialog',
+          isCharacter ? 'sm:max-w-xl' : 'sm:max-w-[1120px]',
         ].join(' ')}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Viewer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b3340] bg-[#0B0E14]/95 px-4 py-2.5 sm:px-5">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-bold tracking-[0.16em] text-[#e05a4f] uppercase">
-                {viewAllSiblings && hasMultipleSiblings ? baseCode : item.code}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-status-open/40 bg-status-open/10 px-2 py-0.5 font-mono text-[10px] font-medium text-status-open uppercase">
-                <CheckCircle2 className="h-3 w-3" />
-                {isPinned ? 'ĐÃ GHIM · ĐÃ XEM' : 'ĐÃ XEM'}
-              </span>
-              {!isCharacter && (
-                <span className="font-mono text-[11px] text-ink-muted">
-                  {item.documentTypeLabel}
-                </span>
-              )}
-              {!isCharacter && currentItemHighlights.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => handleClearEvidenceHighlights(item.id)}
-                  className="inline-flex items-center gap-1 rounded border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-200 transition-colors hover:bg-amber-400/25"
-                  title="Xoá tất cả đoạn tô sáng trên tài liệu này"
-                >
-                  <Eraser className="h-3 w-3" />
-                  Xoá tô ({currentItemHighlights.length})
-                </button>
-              )}
-            </div>
-            <h2 className="mt-1 truncate text-base font-semibold text-ink-primary sm:text-lg">
-              {isCharacter && characterMeta
-                ? characterMeta.polaroidCaption
-                : viewAllSiblings && hasMultipleSiblings
-                  ? `${baseCode} · Xem nhanh tất cả (${groupItems.length} mục chứng cứ)`
-                  : item.title}
+        <header className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-hairline pr-2 pl-4 sm:pl-5">
+          <div className="flex h-14 min-w-0 flex-1 flex-col justify-center">
+            <p className="font-mono text-xs leading-[18px] text-brass-soft">
+              {viewAll && hasMultipleSiblings ? baseCode : item.code}
+            </p>
+            <h2
+              className="truncate text-base leading-6 font-semibold text-ink-primary"
+              title={isCharacter && characterMeta ? characterMeta.polaroidCaption : item.title}
+            >
+              {isCharacter && characterMeta ? characterMeta.polaroidCaption : item.title}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Quick View-All Toggle in Top Bar when applicable */}
-            {hasMultipleSiblings && (
-              <button
-                type="button"
-                onClick={() => setViewAllSiblings((prev) => !prev)}
-                className={[
-                  'inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-semibold transition-colors',
-                  viewAllSiblings
-                    ? 'border-brass bg-brass text-obsidian'
-                    : 'border-brass/60 bg-brass/15 text-brass-soft hover:bg-brass/25',
-                ].join(' ')}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                {viewAllSiblings
-                  ? 'Xem từng mục'
-                  : `Xem nhanh tất cả (${groupItems.length})`}
-              </button>
-            )}
-
-            {!hasMultipleSiblings && hasPaginatedPages && (
-              <button
-                type="button"
-                onClick={() => setViewAllPages((prev) => !prev)}
-                className={[
-                  'inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-semibold transition-colors',
-                  viewAllPages
-                    ? 'border-brass bg-brass text-obsidian'
-                    : 'border-brass/60 bg-brass/15 text-brass-soft hover:bg-brass/25',
-                ].join(' ')}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                {viewAllPages
-                  ? 'Xem từng trang'
-                  : `Xem nhanh tất cả (${pageInfo.count} ${pageInfo.unit})`}
-              </button>
-            )}
-
-            {!hasMultipleSiblings && isCameraEv && pageInfo.count > 1 && (
-              <button
-                type="button"
-                onClick={() => setExpandedCameraFrames((prev) => !prev)}
-                className={[
-                  'inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-semibold transition-colors',
-                  expandedCameraFrames
-                    ? 'border-brass bg-brass text-obsidian'
-                    : 'border-brass/60 bg-brass/15 text-brass-soft hover:bg-brass/25',
-                ].join(' ')}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                {expandedCameraFrames
-                  ? 'Thu gọn lưới ảnh'
-                  : `Xem nhanh tất cả (${pageInfo.count} ảnh)`}
-              </button>
-            )}
-
-            {/* Zoom Controls */}
-            <div className="flex items-center gap-1 rounded border border-hairline bg-charcoal px-1.5 py-1">
-              <button
-                type="button"
-                onClick={() =>
-                  setDocZoom((prev) => Math.max(0.75, Number((prev - 0.15).toFixed(2))))
-                }
-                className="rounded p-1 text-ink-secondary hover:bg-slate-panel hover:text-ink-primary"
-                aria-label="Thu nhỏ tài liệu"
-              >
-                <Minus className="h-3.5 w-3.5" />
-              </button>
-              <span className="min-w-11 text-center font-mono text-[11px] text-ink-primary">
-                {Math.round(docZoom * 100)}%
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  setDocZoom((prev) => Math.min(1.85, Number((prev + 0.15).toFixed(2))))
-                }
-                className="rounded p-1 text-ink-secondary hover:bg-slate-panel hover:text-ink-primary"
-                aria-label="Phóng to tài liệu"
-              >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setDocZoom(1)}
-                className="rounded p-1 text-ink-muted hover:bg-slate-panel hover:text-ink-primary"
-                aria-label="Đặt lại tỷ lệ tài liệu"
-                title="Đặt lại 100%"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
+          <div className="flex items-center gap-1 max-sm:order-last max-sm:-mx-2 max-sm:w-[calc(100%+1rem)] max-sm:border-t max-sm:border-hairline">
+            <Button
+              variant="icon"
+              onClick={() => changeZoom(docZoom - 0.25)}
+              disabled={docZoom <= MIN_ZOOM}
+              aria-label="Thu nhỏ tài liệu"
+            >
+              <Minus className="h-5 w-5" aria-hidden="true" />
+            </Button>
             <button
               type="button"
-              onClick={() => onTogglePin(item.id)}
-              className={[
-                'inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors',
-                isPinned
-                  ? 'border-brass bg-brass/15 text-brass-soft hover:bg-brass/25'
-                  : 'border-brass bg-brass text-obsidian hover:bg-brass-soft',
-              ].join(' ')}
+              onClick={() => changeZoom(1)}
+              aria-label={`Cỡ ${Math.round(docZoom * 100)}%, bấm để về vừa khung`}
+              title="Về vừa khung"
+              className="h-11 min-w-13 rounded-md font-mono text-sm text-ink-primary hover:bg-slate-hover"
             >
-              {isPinned ? (
-                <>
-                  <PinOff className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Gỡ khỏi bảng</span>
-                </>
-              ) : (
-                <>
-                  <Pin className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Ghim lên bảng</span>
-                </>
-              )}
+              {Math.round(docZoom * 100)}%
             </button>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded border border-hairline-strong bg-charcoal p-1.5 text-ink-secondary transition-colors hover:text-ink-primary"
-              aria-label="Đóng trình xem tài liệu"
+            <Button
+              variant="icon"
+              onClick={() => changeZoom(docZoom + 0.25)}
+              disabled={docZoom >= maxZoom}
+              aria-label="Phóng to tài liệu"
             >
-              <X className="h-4 w-4" />
-            </button>
+              <Plus className="h-5 w-5" aria-hidden="true" />
+            </Button>
+            {viewAllLabel && (
+              <button
+                type="button"
+                onClick={() => setViewAll((prev) => !prev)}
+                aria-pressed={viewAll}
+                className={[
+                  'inline-flex h-11 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-colors max-sm:ml-auto',
+                  isCameraEv && !hasMultipleSiblings ? 'max-sm:hidden' : '',
+                  viewAll
+                    ? 'bg-brass/20 text-brass-soft'
+                    : 'text-ink-secondary hover:bg-slate-hover hover:text-ink-primary',
+                ].join(' ')}
+              >
+                <Layers className="h-4 w-4" aria-hidden="true" />
+                {viewAllLabel}
+              </button>
+            )}
+            {!isCharacter && currentItemHighlights.length > 0 && (
+              <Button
+                variant="icon"
+                className={viewAllLabel ? '' : 'max-sm:ml-auto'}
+                onClick={() => handleClearEvidenceHighlights(item.id)}
+                aria-label={`Xóa ${currentItemHighlights.length} đoạn tô sáng`}
+                title={`Xóa ${currentItemHighlights.length} đoạn tô sáng`}
+              >
+                <Eraser className="h-5 w-5" aria-hidden="true" />
+              </Button>
+            )}
           </div>
-        </div>
 
-        {/* Helpful micro-hint bar for EV text highlighting */}
-        {!isCharacter && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222934] bg-[#141923] px-4 py-1.5 text-[11.5px] text-ink-muted sm:px-5">
-            <span>
-              💡 <b>Bôi đen đoạn chữ</b> bất kỳ trong tài liệu để <b>Tô sáng</b> hoặc <b>Ghi chú nhanh</b> vào Sổ tay.
-            </span>
-            {savedNotice && (
-              <span className="inline-flex items-center gap-2 font-medium text-emerald-300">
-                <span>✓ {savedNotice}</span>
-                {onOpenNotebook && (
-                  <button
-                    type="button"
-                    onClick={onOpenNotebook}
-                    className="inline-flex items-center gap-1 underline hover:text-white"
-                  >
-                    <BookOpen className="h-3.5 w-3.5" />
-                    Mở Sổ tay
-                  </button>
-                )}
-              </span>
+          <Button
+            variant="icon"
+            className={isPinned ? 'text-brass' : ''}
+            onClick={() => onTogglePin(item.id)}
+            aria-label={isPinned ? 'Gỡ khỏi bảng' : 'Ghim lên bảng'}
+            title={isPinned ? 'Gỡ khỏi bảng' : 'Ghim lên bảng'}
+          >
+            {isPinned ? (
+              <PinOff className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Pin className="h-5 w-5" aria-hidden="true" />
             )}
+          </Button>
+          <Button variant="icon" onClick={onClose} aria-label="Đóng tài liệu">
+            <X className="h-5 w-5" aria-hidden="true" />
+          </Button>
+        </header>
+
+        {tipVisible && !isCharacter && (
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-hairline bg-slate-panel py-1 pr-2 pl-4 text-sm text-ink-secondary sm:pl-5">
+            <span>Chọn một đoạn chữ để tô sáng hoặc ghi vào Sổ tay.</span>
+            <Button variant="ghost" className="shrink-0" onClick={() => setTipVisible(false)}>
+              Đã hiểu
+            </Button>
           </div>
         )}
 
-        {/* Zoomable Document Reading Surface */}
         <div
           ref={readingContainerRef}
+          onPointerDown={handleSurfacePointerDown}
           onMouseUp={handleSurfaceMouseUp}
           onKeyUp={handleSurfaceMouseUp}
           onScroll={() => {
-            if (selectionToolbar && !quickNoteComposerOpen) {
+            if (selectionToolbar && !selectionToolbar.docked && !quickNoteComposerOpen) {
               setSelectionToolbar(null);
             }
           }}
-          className="ev-selectable-surface relative flex-1 overflow-auto bg-[#0D1118] p-4 sm:p-7"
+          className={[
+            'ev-selectable-surface relative min-h-0 flex-1 touch-pan-x touch-pan-y overflow-auto overscroll-contain bg-obsidian p-3 sm:p-7',
+            isVisual && docZoom > 1 ? '[&_img]:cursor-grab [&_svg]:cursor-grab' : '',
+          ].join(' ')}
         >
           <div
-            style={{
-              transform: `scale(${docZoom})`,
-              transformOrigin: 'top center',
-              marginBottom: docZoom > 1 ? `${Math.round((docZoom - 1) * 460)}px` : undefined,
-            }}
-            className={[
-              'mx-auto transition-transform duration-150',
-              isCharacter ? 'max-w-md' : 'max-w-3xl space-y-6',
-            ].join(' ')}
+            style={
+              isVisual
+                ? { width: `calc(min(100%, ${isCharacter ? 400 : 760}px) * ${docZoom})` }
+                : { zoom: docZoom, maxWidth: '760px' }
+            }
+            className="mx-auto space-y-6"
           >
             {isCharacter && characterMeta ? (
-              /* Dossiervn-style crisp white-bordered Polaroid portrait showing ONLY Name & Age */
-              <figure className="mx-auto w-full max-w-[400px] rounded-[2px] border border-[#e3ded3] bg-[#fbfaf6] p-3.5 pb-4 text-[#181715] shadow-[0_24px_70px_rgba(0,0,0,0.78)]">
+              <figure className="w-full rounded-[2px] border border-[#e3ded3] bg-[#fbfaf6] p-3.5 pb-4 text-[#181715] shadow-[0_24px_70px_rgba(0,0,0,0.78)]">
                 <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#ded8cc] bg-[#e7e3da]">
                   <AssetImage
                     src={primaryCharacterAssetUrl}
@@ -642,13 +764,13 @@ export function DocumentViewerModal({
                     <span
                       role="img"
                       aria-label="Nạn nhân"
-                      className="pointer-events-none absolute right-3 bottom-3 rotate-[-3deg] border-2 border-[#b3261e] bg-[#fbf9f3]/95 px-3 py-1 font-mono text-xs font-extrabold tracking-[0.16em] text-[#b3261e] shadow-md"
+                      className="pointer-events-none absolute right-3 bottom-3 rotate-[-3deg] border-2 border-[#b3261e] bg-[#fbf9f3]/95 px-3 py-1 font-mono text-xs font-extrabold tracking-wide text-[#b3261e] shadow-md"
                     >
                       NẠN NHÂN
                     </span>
                   )}
                   {characterMeta.role === 'Cán bộ điều tra' && (
-                    <span className="pointer-events-none absolute top-3 left-3 border border-[#1a1917] bg-[#f4efe4]/95 px-2 py-1 font-mono text-[10px] font-bold tracking-wide text-[#1a1917]">
+                    <span className="pointer-events-none absolute top-3 left-3 border border-[#1a1917] bg-[#f4efe4]/95 px-2 py-1 font-mono text-xs font-bold tracking-wide text-[#1a1917]">
                       CÁN BỘ ĐIỀU TRA
                     </span>
                   )}
@@ -657,7 +779,7 @@ export function DocumentViewerModal({
                   {characterMeta.polaroidCaption}
                 </figcaption>
               </figure>
-            ) : viewAllSiblings && hasMultipleSiblings ? (
+            ) : viewAll && hasMultipleSiblings ? (
               /* Stacked View-All for every unlocked item sharing the same base EV code */
               <div className="space-y-8">
                 {groupItems.map((sibling, index) => (
@@ -666,11 +788,11 @@ export function DocumentViewerModal({
                     data-ev-section-id={sibling.id}
                     className="space-y-2.5"
                   >
-                    <div className="flex items-center justify-between border-b border-[#2b3444] pb-1.5">
-                      <span className="font-mono text-xs font-bold tracking-wider text-[#e05a4f] uppercase">
+                    <div className="flex items-center justify-between border-b border-hairline pb-1.5">
+                      <span className="font-mono text-xs font-semibold text-brass-soft">
                         {sibling.code} · {sibling.title}
                       </span>
-                      <span className="font-mono text-[11px] text-ink-muted">
+                      <span className="font-mono text-xs text-ink-muted">
                         Mục {index + 1}/{groupItems.length}
                       </span>
                     </div>
@@ -682,102 +804,56 @@ export function DocumentViewerModal({
               <div data-ev-section-id={item.id}>
                 {renderSingleEvidenceBody(
                   item,
-                  hasPaginatedPages && !viewAllPages ? activePage : null,
+                  pageStep ? activePage : null,
                 )}
               </div>
             )}
           </div>
         </div>
 
-        {/* Bottom dossiervn-style Pagination & "Xem cả N trang / Xem nhanh tất cả" Bar */}
-        {!isCharacter && (hasMultipleSiblings || hasPaginatedPages) && (
-          <div className="flex flex-wrap items-center justify-center gap-3 border-t border-[#2b3340] bg-[#0B0E14]/95 px-4 py-2.5 text-xs text-ink-primary">
-            {hasMultipleSiblings ? (
-              <>
-                {!viewAllSiblings && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={currentSiblingIndex <= 0}
-                      onClick={() => {
-                        const prev = groupItems[currentSiblingIndex - 1];
-                        if (prev) onSelectSibling?.(prev.id);
-                      }}
-                      className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-charcoal px-2.5 py-1 text-xs text-ink-secondary hover:text-ink-primary disabled:opacity-40"
-                    >
-                      <ChevronLeft className="h-3.5 w-3.5" />
-                      Trước
-                    </button>
-                    <span className="font-medium text-ink-secondary">
-                      Mục {currentSiblingIndex + 1} / {groupItems.length} ({baseCode})
-                    </span>
-                    <button
-                      type="button"
-                      disabled={currentSiblingIndex >= groupItems.length - 1}
-                      onClick={() => {
-                        const next = groupItems[currentSiblingIndex + 1];
-                        if (next) onSelectSibling?.(next.id);
-                      }}
-                      className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-charcoal px-2.5 py-1 text-xs text-ink-secondary hover:text-ink-primary disabled:opacity-40"
-                    >
-                      Sau
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                )}
-                <span>·</span>
-                <button
-                  type="button"
-                  onClick={() => setViewAllSiblings((prev) => !prev)}
-                  className="font-bold text-white underline underline-offset-4 hover:text-brass-soft"
-                >
-                  {viewAllSiblings
-                    ? `Thu gọn · Xem từng mục`
-                    : `Xem nhanh tất cả ${groupItems.length} mục (${baseCode})`}
-                </button>
-              </>
-            ) : (
-              <>
-                {!viewAllPages && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={activePage <= 0}
-                      onClick={() => setActivePage((p) => Math.max(0, p - 1))}
-                      className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-charcoal px-2.5 py-1 text-xs text-ink-secondary hover:text-ink-primary disabled:opacity-40"
-                    >
-                      <ChevronLeft className="h-3.5 w-3.5" />
-                      Trước
-                    </button>
-                    <span className="font-medium text-ink-secondary">
-                      Trang {activePage + 1} / {pageInfo.count}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={activePage >= pageInfo.count - 1}
-                      onClick={() =>
-                        setActivePage((p) => Math.min(pageInfo.count - 1, p + 1))
-                      }
-                      className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-charcoal px-2.5 py-1 text-xs text-ink-secondary hover:text-ink-primary disabled:opacity-40"
-                    >
-                      Sau
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                )}
-                <span>·</span>
-                <button
-                  type="button"
-                  onClick={() => setViewAllPages((prev) => !prev)}
-                  className="font-bold text-white underline underline-offset-4 hover:text-brass-soft"
-                >
-                  {viewAllPages
-                    ? 'Thu gọn từng trang'
-                    : `Xem cả ${pageInfo.count} ${pageInfo.unit}`}
-                </button>
-              </>
+        {savedNotice && (
+          <div
+            role="status"
+            className="flex shrink-0 items-center justify-between gap-2 border-t border-hairline bg-slate-panel py-1 pr-2 pl-4 text-sm text-success sm:pl-5"
+          >
+            {savedNotice}
+            {onOpenNotebook && (
+              <Button variant="ghost" className="shrink-0" onClick={onOpenNotebook}>
+                Mở Sổ tay
+              </Button>
             )}
           </div>
+        )}
+
+        {(previousStep || nextStep) && (
+          <nav
+            aria-label="Chuyển trang và tài liệu"
+            className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-1 border-t border-hairline px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+          >
+            <Button
+              variant="ghost"
+              className="justify-self-start whitespace-nowrap max-sm:px-1.5 max-sm:text-sm"
+              onClick={previousStep?.go}
+              disabled={!previousStep}
+              title={previousStep?.title}
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              {previousStep?.label ?? 'Trước'}
+            </Button>
+            <span className="text-center text-sm text-ink-secondary" aria-live="polite">
+              {positionLabel}
+            </span>
+            <Button
+              variant="ghost"
+              className="justify-self-end whitespace-nowrap max-sm:px-1.5 max-sm:text-sm"
+              onClick={nextStep?.go}
+              disabled={!nextStep}
+              title={nextStep?.title}
+            >
+              {nextStep?.label ?? 'Sau'}
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </Button>
+          </nav>
         )}
       </div>
 
@@ -785,25 +861,35 @@ export function DocumentViewerModal({
       {selectionToolbar && (
         <div
           data-no-zoom="true"
-          style={{
-            left: `${selectionToolbar.x}px`,
-            top: `${selectionToolbar.y}px`,
-            transform: selectionToolbar.placeBelow
-              ? 'translate(-50%, 0)'
-              : 'translate(-50%, -100%)',
-          }}
+          style={
+            selectionToolbar.docked
+              ? undefined
+              : {
+                  left: `${selectionToolbar.x}px`,
+                  top: `${selectionToolbar.y}px`,
+                  transform: selectionToolbar.placeBelow
+                    ? 'translate(-50%, 0)'
+                    : 'translate(-50%, -100%)',
+                }
+          }
           onClick={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
-          className="fixed z-[70] w-auto max-w-sm rounded-lg border border-brass/75 bg-[#12161F]/98 p-2 text-xs text-ink-primary shadow-[0_16px_44px_rgba(0,0,0,0.85)] backdrop-blur-md"
+          className={[
+            'fixed z-[70] rounded-[10px] border border-brass bg-slate-panel p-2 text-sm text-ink-primary shadow-dialog',
+            // Đang gõ thì lên mép trên để bàn phím ảo không che.
+            selectionToolbar.docked
+              ? `inset-x-2 mx-auto w-fit max-w-[calc(100%-1rem)] ${quickNoteComposerOpen ? 'top-2' : 'bottom-16'}`
+              : 'w-auto max-w-sm',
+          ].join(' ')}
         >
           {!quickNoteComposerOpen ? (
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={handleApplyHighlightFromSelection}
-                className="inline-flex items-center gap-1.5 rounded bg-[#fde047] px-2.5 py-1.5 text-xs font-bold text-[#111827] transition-transform hover:brightness-95 active:scale-95"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-paper-mark px-3 text-sm font-semibold text-on-brass hover:brightness-95"
               >
-                <Highlighter className="h-3.5 w-3.5" />
+                <Highlighter className="h-4 w-4" />
                 Tô sáng
               </button>
               <button
@@ -812,10 +898,10 @@ export function DocumentViewerModal({
                   setQuickNoteComposerOpen(true);
                   setQuickNoteComment('');
                 }}
-                className="inline-flex items-center gap-1.5 rounded border border-brass bg-brass/20 px-2.5 py-1.5 text-xs font-semibold text-brass-soft transition-colors hover:bg-brass hover:text-obsidian"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-semibold text-ink-primary hover:border-brass hover:bg-slate-hover"
               >
-                <NotebookPen className="h-3.5 w-3.5" />
-                Ghi chú nhanh
+                <NotebookPen className="h-4 w-4" />
+                Ghi chú
               </button>
               <button
                 type="button"
@@ -824,15 +910,15 @@ export function DocumentViewerModal({
                   setSelectionToolbar(null);
                 }}
                 aria-label="Đóng thanh công cụ tô chữ"
-                className="rounded p-1 text-ink-muted hover:text-ink-primary"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-secondary hover:bg-slate-hover hover:text-ink-primary"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
           ) : (
-            <div className="w-80 space-y-2.5 p-1">
+            <div className="w-80 max-w-full space-y-2.5 p-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-wider text-brass-soft uppercase">
+                <span className="text-sm font-semibold text-brass-soft">
                   Ghi vào Sổ tay · {selectionToolbar.evidenceCode}
                 </span>
                 <button
@@ -841,12 +927,13 @@ export function DocumentViewerModal({
                     setQuickNoteComposerOpen(false);
                     setSelectionToolbar(null);
                   }}
-                  className="text-ink-muted hover:text-ink-primary"
+                  aria-label="Đóng ghi chú"
+                  className="-my-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-secondary hover:bg-slate-hover hover:text-ink-primary"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
-              <blockquote className="line-clamp-3 rounded border-l-2 border-[#fde047] bg-white/5 px-2.5 py-1.5 text-[11.5px] italic text-ink-secondary">
+              <blockquote className="line-clamp-3 rounded border-l-2 border-paper-mark bg-obsidian px-2.5 py-1.5 text-sm italic text-ink-secondary">
                 “{selectionToolbar.rawText.replace(/\s+/g, ' ').trim()}”
               </blockquote>
               <textarea
@@ -865,20 +952,12 @@ export function DocumentViewerModal({
                 className="w-full rounded border border-hairline-strong bg-[#fbf7ec] px-2.5 py-1.5 text-[17px] leading-snug text-[#1b3152] placeholder:text-[#7c776d] focus:border-brass focus:outline-none"
               />
               <div className="flex items-center justify-end gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => handleConfirmQuickNote(false)}
-                  className="rounded border border-hairline-strong bg-charcoal px-2.5 py-1 text-[11px] font-medium text-ink-secondary hover:text-ink-primary"
-                >
-                  Chỉ lưu sổ
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleConfirmQuickNote(true)}
-                  className="rounded bg-brass px-3 py-1 text-[11px] font-bold text-obsidian hover:bg-brass-soft"
-                >
-                  Tô sáng & Lưu sổ
-                </button>
+                <Button variant="ghost" onClick={() => handleConfirmQuickNote(false)}>
+                  Chỉ lưu
+                </Button>
+                <Button variant="primary" onClick={() => handleConfirmQuickNote(true)}>
+                  Lưu và tô sáng
+                </Button>
               </div>
             </div>
           )}

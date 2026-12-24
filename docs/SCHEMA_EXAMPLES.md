@@ -192,7 +192,7 @@ template mau-camera-giam-sat · type camera · cần một ảnh mỗi frame
 template mau-tin-nhan-chat · type chat · không cần media
 
 ~~~json
-{"id":"EV006","mau":"mau-tin-nhan-chat","data":{"chat":{"title":"Zalo · Trần Bình","sub":"Ảnh chụp từ điện thoại Nguyễn An","me":"Nguyễn An","clock":"22:35","battery":"76%","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Tôi đã rời trạm.","time":"21:58","st":"Đã xem"},{"t":"msg","from":"them","sender":"Trần Bình","text":"Tôi sẽ kiểm tra nhật ký.","time":"22:01"}]}}}
+{"id":"EV006","mau":"mau-tin-nhan-chat","data":{"chat":{"title":"Zalo · Trần Bình","sub":"Ảnh chụp từ điện thoại Nguyễn An","me":"Nguyễn An","clock":"22:35","battery":"76%","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Tôi đã rời trạm.","time":"21:58","st":"Đã xem"},{"t":"msg","from":"them","sender":"Trần Bình","text":"Tôi sẽ kiểm tra nhật ký.","time":"22:01"},{"t":"reply","from":"me","quote":"Tôi sẽ kiểm tra nhật ký.","text":"Anh xem giúp cửa D02.","time":"22:03","st":"Đã xem"},{"t":"sys","text":"Cuộc gọi thoại · 22:05 · 2 phút"},{"t":"recall","from":"them","time":"22:09"},{"t":"voice","from":"them","dur":"0:14","time":"22:10"},{"t":"file","from":"me","name":"kiem_ke.xlsx","size":"84 KB","time":"22:12"}]}}}
 ~~~
 
 ### 6. Cuộc gọi và SMS
@@ -255,7 +255,7 @@ template mau-giay-to-co-quan · type document · không cần media; generic dat
 template mau-hoa-don-bien-nhan · type document · không cần media; object rc trong HTML không được runtime đọc
 
 ~~~json
-{"id":"EV015","mau":"mau-hoa-don-bien-nhan","data":{"pages":[[{"t":"title","text":"BIÊN NHẬN THANH TOÁN","sub":"Số HD-001"},{"t":"table","rows":[["Thời gian","22/11/2026 22:10"],["Mặt hàng","Găng tay bảo hộ"],["Tổng cộng","120.000đ"],["Thanh toán","Tiền mặt"]]}]]}}
+{"id":"EV015","mau":"mau-hoa-don-bien-nhan","data":{"pages":[[{"t":"title","text":"BIÊN NHẬN THANH TOÁN","sub":"Số HD-001"},{"t":"table","rows":[["Thời gian","22/11/2026 22:10"],["Mặt hàng","Găng tay bảo hộ"],["Tổng cộng","120.000đ"],["Thanh toán","Tiền mặt"]]},{"t":"stamp","text":"ĐÃ THANH TOÁN"}]]}}
 ~~~
 
 ### 15. Hóa đơn điện, nước, tiện ích
@@ -323,7 +323,10 @@ Một mã EV gồm nhiều tờ. Mỗi phần có `mau` riêng, `label` thành t
 | Đưa Zalo vào template cuộc gọi-SMS | Zalo/Messenger dùng mau-tin-nhan-chat; cuộc gọi/SMS dùng mau-cuoc-goi-sms. |
 | statements[].answer là mã EV hoa hoặc chuỗi đơn | Dùng mảng evidence[].id chữ thường, ví dụ ["ev004"]. |
 | Đặt hints của câu đối chất ở task thay vì trong từng statement | Engine chỉ đọc statements[].hints; gợi ý đặt ở task không hiện. |
-| Mong mau-cuoc-goi-sms hiện chiều gọi đi/gọi đến | Renderer chỉ phân biệt cuộc nhỡ. Ghi chiều vào cột thời lượng, ví dụ "Gọi đi · 1 phút 52 giây". |
+| Ghi chiều gọi vào cột thời lượng của mau-cuoc-goi-sms | Game tự hiện chiều gọi từ out/in/missed. Cột thời lượng chỉ cần "1 phút 52 giây". |
+| Giấy cơ quan nhà nước lại hiện nền ngả ố | Thêm block letterhead, left có tên cơ quan, ví dụ "CÔNG AN TỈNH ...". |
+| Giấy tờ cá nhân hoặc bản nháp lại có mộc cơ quan | Đặt "stamp": false trong block sign. |
+| Ghi thông số máy quay vào corner của frame | corner là câu mô tả in dưới hình. Tên kênh ghi ở cam. |
 | suspectAnswer/confront.person là code NV | Dùng people[].id, ví dụ "nv02". |
 | evidence.folder là folder code | Dùng folders[].id. |
 | data.source là path tuyệt đối, URL, file thiếu hoặc JSON sai | Dùng path tương đối từ root project tới JSON hợp lệ. |

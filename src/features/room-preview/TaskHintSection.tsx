@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { Lightbulb } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 
 interface TaskHintSectionProps {
   hints: readonly string[];
   hintsLeft: number;
+  /** Điểm trừ cho mỗi gợi ý; thiếu khi máy chủ là bản cũ. */
+  penalty?: number;
+  score: number;
   onRequestHint: () => Promise<void>;
 }
 
-export function TaskHintSection({ hints, hintsLeft, onRequestHint }: TaskHintSectionProps) {
+export function TaskHintSection({ hints, hintsLeft, penalty, score, onRequestHint }: TaskHintSectionProps) {
   const [isRequesting, setIsRequesting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,34 +35,35 @@ export function TaskHintSection({ hints, hintsLeft, onRequestHint }: TaskHintSec
   };
 
   return (
-    <section className="rounded border border-hairline bg-obsidian/70 p-3.5">
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="flex items-center gap-2 font-mono text-xs font-semibold text-brass-soft">
-          <Lightbulb className="h-4 w-4" />
-          Gợi ý điều tra
-        </h3>
-        <button
-          type="button"
-          disabled={hintsLeft <= 0 || isRequesting}
-          onClick={() => void handleRequest()}
-          className="inline-flex items-center gap-1.5 rounded border border-brass/50 px-2.5 py-1.5 text-[11px] font-semibold text-brass-soft hover:bg-brass/10 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <Lightbulb className="h-3.5 w-3.5" />
-          {isRequesting ? 'Đang tải…' : `Mở gợi ý (${hintsLeft})`}
-        </button>
-      </div>
-      {hintsLeft > 0 && (
-        <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
-          Mỗi gợi ý trừ điểm điều tra theo quy tắc của vụ án. Chỉ mở khi cần kiểm tra hướng suy luận.
-        </p>
-      )}
+    <section className="rounded-[10px] border border-hairline bg-obsidian p-4">
+      <h3 className="flex items-center gap-2 text-base font-semibold text-ink-primary">
+        <Lightbulb className="h-5 w-5 text-brass" aria-hidden="true" />
+        Gợi ý
+      </h3>
       {hints.length > 0 && (
-        <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink-secondary">
+        <ul aria-live="polite" className="mt-2 space-y-2 text-base leading-[26px] text-ink-secondary">
           {hints.map((hint, index) => <li key={index}>{hint}</li>)}
         </ul>
       )}
+      {hintsLeft > 0 && (
+        <Button
+          variant="secondary"
+          className="mt-3 w-full"
+          disabled={isRequesting}
+          onClick={() => void handleRequest()}
+        >
+          {isRequesting
+            ? 'Đang mở…'
+            : penalty === undefined
+              ? `Mở gợi ý, có trừ điểm (còn ${hintsLeft})`
+              : `Mở gợi ý: −${penalty} điểm (còn ${hintsLeft})`}
+        </Button>
+      )}
+      {hintsLeft > 0 && penalty !== undefined && penalty >= score && (
+        <p className="mt-2 text-sm text-danger">Mở lúc này sẽ hết điểm và thua vụ án.</p>
+      )}
       {error && (
-        <p role="alert" className="mt-2 text-xs text-[#F4B4B4]">{error}</p>
+        <p role="alert" className="mt-2 text-sm text-danger">{error}</p>
       )}
     </section>
   );

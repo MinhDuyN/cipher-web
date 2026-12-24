@@ -250,10 +250,10 @@ export function saveCaseHighlightsMap(
 
 export function splitSelectionIntoHighlightPhrases(rawSelection: string): string[] {
   return rawSelection
-    .split(/\r?\n+/)
+    .split(/[\r\n\t]+/) // Tab: trình duyệt chèn giữa các ô bảng.
     .map((line) =>
       line
-        .replace(/^(?:Hỏi|Đáp)\s*:\s*/i, '')
+        .replace(/^(?:Câu hỏi \d+|Trả lời|Hỏi|Đáp)\s*:\s*/i, '')
         .replace(/\s+/g, ' ')
         .trim(),
     )

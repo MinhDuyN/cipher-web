@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 
 interface RouteErrorBoundaryProps {
   children: ReactNode;
@@ -36,27 +37,27 @@ export class RouteErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-obsidian px-6 text-center text-parchment">
-          <p className="text-xs uppercase tracking-[0.2em] text-amber-400">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-obsidian px-6 text-center text-ink-primary">
+          <p className="text-sm font-medium text-danger">
             Lỗi hiển thị
           </p>
           <h1 className="mt-3 font-serif text-2xl font-semibold">
             Không thể mở nội dung này
           </h1>
-          <p className="mt-2 max-w-md text-sm text-parchment/70">
+          <p className="mt-2 max-w-md text-sm text-ink-secondary">
             {this.state.message}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
               href="/cases"
-              className="rounded border border-hairline bg-surface px-4 py-2 text-sm hover:bg-surface-elevated"
+              className={buttonClasses('secondary')}
             >
               Về danh sách hồ sơ
             </a>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded bg-amber-600 px-4 py-2 text-sm font-medium text-white hover:bg-amber-500"
+              className={buttonClasses('primary')}
             >
               Tải lại trang
             </button>

@@ -1,88 +1,67 @@
-import { ArrowRight, Clock, Lock } from 'lucide-react';
+import { Clock, Gauge } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { DocumentaryPlaceholder } from '@/components/ui/DocumentaryPlaceholder';
+import { CaseCover } from '@/components/ui/CaseCover';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { casePath, DIFFICULTY_LABELS, isPlayable } from '@/constants/caseEntry';
 import type { CaseSummary } from '@/types/case';
-import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface CaseCardProps {
   caseItem: CaseSummary;
 }
 
-const DIFFICULTY_LABELS: Record<CaseSummary['difficulty'], string> = {
-  standard: 'Tiêu chuẩn',
-  challenging: 'Thử thách',
-  advanced: 'Nâng cao',
-};
-
+/** Bìa kraft có gáy. Liên kết ở tên vụ án phủ kín thẻ nên bấm chỗ nào cũng mở. */
 export function CaseCard({ caseItem }: CaseCardProps) {
-  const isOpenable = caseItem.status === 'available' || caseItem.status === 'preview';
+  const playable = isPlayable(caseItem.status);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-hairline bg-charcoal transition-colors hover:border-hairline-strong">
-      <DocumentaryPlaceholder
-        code={caseItem.code}
-        label={caseItem.coverAssetHint}
-        sublabel={caseItem.coverCaption}
-        variant="cover"
-        sealed={!isOpenable}
-        minimalOverlay
-        assetUrl={
-          (caseItem.coverAsset
-            ? getValidatedAssetDeliveryUrl(caseItem.coverAsset)
-            : null) ?? caseItem.coverAssetUrl
-        }
-      />
-      <div className="flex flex-1 flex-col justify-between p-6">
-        <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs tracking-[0.16em] text-brass uppercase">
-              {caseItem.code}
+    <article
+      className={`relative flex w-full overflow-hidden rounded-[10px] border-2 border-kraft bg-kraft text-paper-ink shadow-card ${
+        playable
+          ? 'transition duration-150 hover:border-brass has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brass motion-safe:hover:-translate-y-0.5'
+          : ''
+      }`}
+    >
+      <div
+        className="flex w-9 shrink-0 items-center justify-center border-r border-paper-ink/25 bg-paper-ink/10"
+        aria-hidden="true"
+      >
+        <span className="rotate-180 font-mono text-xs text-paper-ink-soft [writing-mode:vertical-rl]">
+          {caseItem.code}
+        </span>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="relative">
+          <CaseCover caseItem={caseItem} />
+          {caseItem.status !== 'available' && (
+            <span className="absolute top-2 left-2">
+              <StatusBadge status={caseItem.status} />
             </span>
-            <StatusBadge status={caseItem.status} />
-          </div>
-          <h3 className="mt-3 font-serif text-xl font-semibold tracking-tight text-ink-primary">
-            {caseItem.title}
-          </h3>
-          {caseItem.subtitle && (
-            <p className="mt-0.5 font-mono text-[11px] tracking-[0.16em] text-ink-muted uppercase">
-              {caseItem.subtitle}
-            </p>
           )}
-          <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-            {caseItem.teaser}
-          </p>
         </div>
-        <div className="mt-6 border-t border-hairline pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
-            <span className="inline-flex items-center gap-1.5 font-mono">
-              <Clock className="h-3.5 w-3.5 text-brass/80" aria-hidden="true" />
-              {caseItem.metrics.estimatedDuration}
-            </span>
-            <span className="font-mono">
-              Độ khó: {DIFFICULTY_LABELS[caseItem.difficulty]}
-            </span>
-          </div>
-
-          <div className="mt-4">
-            {isOpenable ? (
+        <div className="flex flex-1 flex-col p-4">
+          <h2 className="font-serif text-lg leading-[26px] font-semibold text-balance">
+            {playable ? (
               <Link
-                to={`/cases/${caseItem.slug}`}
-                className="inline-flex w-full items-center justify-center gap-2 rounded border border-brass/70 bg-brass/10 px-4 py-2.5 text-sm font-medium text-brass-soft transition-colors hover:bg-brass hover:text-obsidian"
+                to={casePath(caseItem.slug)}
+                className="outline-none after:absolute after:inset-0"
               >
-                Mở chi tiết vụ án
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {caseItem.title}
               </Link>
             ) : (
-              <div className="flex items-center justify-between rounded border border-hairline bg-obsidian/70 px-4 py-2.5 text-xs font-medium text-ink-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  Hồ sơ chưa mở công khai
-                </span>
-                <span className="font-mono uppercase">ĐÃ NIÊM PHONG</span>
-              </div>
+              caseItem.title
             )}
-          </div>
+          </h2>
+          <p className="mt-1 mb-4 text-sm leading-[22px] text-paper-ink-soft">{caseItem.teaser}</p>
+          <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 border-t border-paper-ink/25 pt-3 text-sm leading-[22px]">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-4 w-4" aria-hidden="true" />
+              {caseItem.metrics.estimatedDuration}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Gauge className="h-4 w-4" aria-hidden="true" />
+              Độ khó: {DIFFICULTY_LABELS[caseItem.difficulty]}
+            </span>
+          </p>
         </div>
       </div>
     </article>

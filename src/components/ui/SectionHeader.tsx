@@ -1,34 +1,22 @@
 interface SectionHeaderProps {
-  index?: string;
-  eyebrow: string;
   title: string;
   description?: string;
+  /** `h1` cho tên trang, `h2` cho tên phần. */
+  as?: 'h1' | 'h2';
 }
 
-export function SectionHeader({
-  index,
-  eyebrow,
-  title,
-  description,
-}: SectionHeaderProps) {
+export function SectionHeader({ title, description, as: Heading = 'h2' }: SectionHeaderProps) {
   return (
-    <div className="max-w-2xl">
-      <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-brass uppercase">
-        {index && (
-          <>
-            <span>{index}</span>
-            <span className="h-px w-6 bg-brass/40" aria-hidden="true" />
-          </>
-        )}
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-ink-primary sm:text-3xl">
+    <div className="max-w-[68ch]">
+      <Heading
+        className={`font-serif font-semibold text-balance text-ink-primary ${
+          Heading === 'h1' ? 'text-[28px] leading-9' : 'text-[22px] leading-[30px]'
+        }`}
+      >
         {title}
-      </h2>
+      </Heading>
       {description && (
-        <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-          {description}
-        </p>
+        <p className="mt-2 text-base leading-[26px] text-ink-secondary">{description}</p>
       )}
     </div>
   );

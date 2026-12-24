@@ -66,6 +66,8 @@ export interface PublicCaseDTO {
 }
 export interface GameView {
   sessionId: string; stage: number; score: number; done: boolean; lost?: boolean; board: Record<string, unknown>;
+  /** Thiếu khi máy chủ là bản cũ. */
+  penalty?: { wrong: number; wrongEvidence: number; hint: number };
   stageTitle: string;
   stageLeadIn?: string | null;
   case: {

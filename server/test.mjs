@@ -204,6 +204,18 @@ test('mật khẩu khóa nhiệm vụ và hồ sơ, task password tiến sang ch
   assert.equal(view(c, s).evidence[0].id, 'ev-sealed');
 });
 
+test('view gửi mức điểm trừ của vụ án, thiếu thì dùng đúng mức mặc định khi chấm', () => {
+  const c = createSupplementEngineFixture();
+  assert.deepEqual(view(c, newState(c)).penalty, { wrong: 200, wrongEvidence: 100, hint: 50 });
+
+  delete c.penalty;
+  const s = newState(c);
+  const { penalty, score } = view(c, s);
+  assert.deepEqual(penalty, { wrong: 250, wrongEvidence: 50, hint: 100 });
+  a.answer(c, s, { taskId: 't1', choice: 'break' });
+  assert.equal(s.score, score - penalty.wrong);
+});
+
 test('khi điểm về 0 thì vụ án chuyển sang trạng thái thua', () => {
   const c = createSupplementEngineFixture();
   c.startScore = 250;
