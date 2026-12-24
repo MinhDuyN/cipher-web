@@ -10,7 +10,16 @@ Cần Node.js 22.13 trở lên và pnpm 11.5.0. Cài dependencies một lần:
 pnpm install
 ```
 
-Chạy backend và frontend trong hai terminal riêng:
+Để chơi (cả trên điện thoại cùng mạng Wi-Fi), một lệnh là đủ:
+
+```sh
+pnpm start
+```
+
+Lệnh này build web rồi chạy chung một cổng với API ở `http://localhost:3001`, và in ra địa chỉ để mở trên điện thoại.
+Nếu cổng 3001 đang bận, tắt backend cũ trước.
+
+Để sửa code, chạy backend và frontend trong hai terminal riêng:
 
 ```sh
 pnpm exec node server/server.mjs

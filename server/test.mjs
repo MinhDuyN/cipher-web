@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
@@ -13,6 +13,7 @@ import {
   listCaseMediaAssets,
 } from './assets.mjs';
 import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
+import { resolveWebFile } from './webApp.mjs';
 
 function createSupplementEngineFixture() {
   return {
@@ -375,4 +376,24 @@ test('view báo số chứng cứ cần nộp và có hỏi nghi phạm không, 
   assert.equal(shown.requiresSuspect, true);
   assert.equal(shown.minEvidence, 1);
   assert.doesNotMatch(JSON.stringify(shown), /suspectAnswer|submitEvidence|"s1"/);
+});
+
+test('bản build chỉ phục vụ file trong dist, không ra tới file case', () => {
+  const project = mkdtempSync(join(tmpdir(), 'cipher-dist-'));
+  try {
+    const dist = join(project, 'dist');
+    mkdirSync(join(dist, 'assets'), { recursive: true });
+    writeFileSync(join(project, 'case.json'), '{}');
+    writeFileSync(join(dist, 'index.html'), '<div id="root"></div>');
+    writeFileSync(join(dist, 'assets', 'app.js'), '');
+
+    assert.equal(resolveWebFile(dist, '/'), join(dist, 'index.html'));
+    assert.equal(resolveWebFile(dist, '/cases/case-001'), join(dist, 'index.html'));
+    assert.equal(resolveWebFile(dist, '/assets/app.js'), join(dist, 'assets', 'app.js'));
+    for (const path of ['/case.json', '/../case.json', '/%2e%2e/case.json', '/..%5ccase.json', '/%00', '/%'])
+      assert.equal(resolveWebFile(dist, path), null, path);
+    assert.equal(resolveWebFile(join(project, 'chua-build'), '/'), null);
+  } finally {
+    rmSync(project, { recursive: true, force: true });
+  }
 });

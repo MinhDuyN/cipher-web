@@ -2,9 +2,11 @@ import { createServer } from 'node:http';
 import { existsSync, readFileSync, createReadStream, statSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { networkInterfaces } from 'node:os';
 import { join, resolve, extname, sep } from 'node:path';
 import { actions, newState, view, GameError } from './engine.mjs';
 import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
+import { serveWebApp } from './webApp.mjs';
 import {
   getCaseAssetsForCode,
   getCaseMediaAssetsForCode,
@@ -26,6 +28,7 @@ const put = db.prepare("INSERT OR REPLACE INTO sessions VALUES (?, ?, ?, datetim
 const released = isCaseAvailable;
 const files = join(dir, 'files');
 const content = resolve(dir, '..', 'content');
+const webApp = resolve(dir, '..', 'dist');
 const configuredAssetSigningSecret = process.env.ASSET_SIGNING_SECRET?.trim();
 if (!configuredAssetSigningSecret) {
   console.warn('[security] ASSET_SIGNING_SECRET is unset; using a random secret. Signed asset URLs will become invalid after restart.');
@@ -304,9 +307,17 @@ createServer(async (req, res) => {
       }
       return send(res, 200, { sessionId: id, ...hydratePlayerView(c, state, id), result });
     }
+    if (root !== 'api' && serveWebApp(req, res, webApp, path)) return;
     send(res, 404, { error: 'Sai đường dẫn' });
   } catch (e) {
     if (!(e instanceof GameError)) console.error(e);
     send(res, e instanceof GameError ? 400 : 500, { error: e instanceof GameError ? e.message : 'Lỗi máy chủ' });
   }
-}).listen(process.env.PORT ?? 3001, () => console.log('API chạy ở cổng', process.env.PORT ?? 3001));
+}).listen(process.env.PORT ?? 3001, () => {
+  const port = process.env.PORT ?? 3001;
+  console.log('API chạy ở cổng', port);
+  if (!existsSync(join(webApp, 'index.html'))) return;
+  console.log(`Chơi trên máy này: http://localhost:${port}`);
+  for (const { family, internal, address } of Object.values(networkInterfaces()).flat())
+    if (family === 'IPv4' && !internal) console.log(`Điện thoại cùng mạng: http://${address}:${port}`);
+});
