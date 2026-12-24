@@ -7,7 +7,9 @@ import {
 } from './server/assets.mjs';
 
 const root = resolve(import.meta.dirname);
-const caseDir = resolve(root, 'server', 'cases');
+// Có thể truyền thư mục khác để soát case nháp: node validate.mjs <thư-mục>
+const caseDir = process.argv[2] ? resolve(process.argv[2]) : resolve(root, 'server', 'cases');
+const publicDir = resolve(root, 'public');
 const filesDir = resolve(root, 'server', 'files');
 const contentDir = resolve(root, 'content');
 const rendererFile = resolve(root, 'src', 'features', 'room-preview', 'EvidenceTemplateDocument.tsx');
@@ -71,6 +73,12 @@ function validateMediaPath(file, label, value, caseIds, caseId) {
     }
     if (reasons.length) addError(file, `${label}: ${value} (${reasons.join('; ')})`);
     return;
+  }
+
+  if (mediaPath.startsWith('/')) {
+    // Ảnh dùng chung trong public/, ví dụ /thamtu.jpg
+    const target = resolve(publicDir, `.${mediaPath}`);
+    if (inside(publicDir, target) && statSync(target, { throwIfNoEntry: false })?.isFile()) return;
   }
 
   const contentRelativePath = mediaPath.replace(/\\/g, '/');
@@ -157,6 +165,20 @@ function checkReference(file, label, value, knownIds) {
   }
 }
 
+const isText = value => typeof value === 'string' && value.trim().length > 0;
+
+function requireTextEntries(file, label, entries, fields) {
+  if (!Array.isArray(entries) || entries.length === 0) {
+    addError(file, `${label} phải là array không rỗng`);
+    return;
+  }
+  entries.forEach((entry, index) => {
+    for (const field of fields) {
+      if (!isText(entry?.[field])) addError(file, `${label}[${index}].${field} phải là chuỗi không rỗng`);
+    }
+  });
+}
+
 const jsonFiles = readdirSync(caseDir)
   .filter(name => name.toLowerCase().endsWith('.json'))
   .sort();
@@ -189,7 +211,15 @@ for (const { file, value: c } of parsedCases) {
   }
 }
 
-for (const { file, value: c } of parsedCases) {
+for (const { name, file, value: c } of parsedCases) {
+  if (isText(c.id) && name !== `${c.id}.json`) {
+    addError(file, `tên file phải là ${c.id}.json để khớp case.id`);
+  }
+  if (!isText(c.title)) addError(file, 'title phải là chuỗi không rỗng');
+  if (!isRecord(c.public)) addError(file, 'thiếu public (thông tin hiện ở danh mục vụ án)');
+  requireTextEntries(file, 'intro', c.intro, ['text']);
+  requireTextEntries(file, 'ending', c.ending, ['title', 'text']);
+
   const collections = {};
   for (const key of ['people', 'folders', 'evidence', 'stages']) {
     if (!Array.isArray(c[key])) {
@@ -228,6 +258,45 @@ for (const { file, value: c } of parsedCases) {
   const characterCodes = new Set(collections.people
     .filter(isRecord)
     .map(person => normalizeAssetCode(person.id)));
+
+  const peopleById = new Map(collections.people.filter(isRecord).map(person => [person.id, person]));
+  const evidenceById = new Map(collections.evidence.filter(isRecord).map(evidence => [evidence.id, evidence]));
+  // ID không tồn tại đã được checkReference báo, ở đây chỉ soát ID có thật nhưng dùng không được.
+  const checkPersonUsable = (label, id, stageIndex) => {
+    const person = peopleById.get(id);
+    if (!person) return;
+    if (person.victim) addError(file, `${label}: "${id}" là nạn nhân nên không có trong danh sách chọn`);
+    if (person.stage > stageIndex) {
+      addError(file, `${label}: "${id}" tới stage ${person.stage} mới xuất hiện, câu hỏi ở stage ${stageIndex}`);
+    }
+  };
+  const evidenceProblem = (id, stageIndex) => {
+    const evidence = evidenceById.get(id);
+    if (!evidence) return null;
+    if (evidence.type === 'character') return `"${id}" là hồ sơ nhân vật nên không chọn được`;
+    if (evidence.stage > stageIndex) {
+      return `"${id}" tới stage ${evidence.stage} mới mở, câu hỏi ở stage ${stageIndex}`;
+    }
+    return null;
+  };
+
+  for (const [index, folder] of collections.folders.entries()) {
+    if (!isRecord(folder)) continue;
+    const label = `folders[${index}]`;
+    if (folder.password === undefined) {
+      if (folder.lock !== undefined) addError(file, `${label}.lock chỉ dùng khi có password`);
+      continue;
+    }
+    if (typeof folder.password !== 'string' || !/^\d{1,8}$/.test(folder.password)) {
+      addError(file, `${label}.password phải là chuỗi 1–8 chữ số (bàn phím mở khóa chỉ có số)`);
+    }
+    if (folder.lock !== undefined && !['keypad', 'dial'].includes(folder.lock)) {
+      addError(file, `${label}.lock phải là "keypad" hoặc "dial"`);
+    }
+    if (folder.lock === 'dial' && String(folder.password).length !== 4) {
+      addError(file, `${label}: khóa "dial" chỉ dùng được với mã 4 chữ số`);
+    }
+  }
 
   for (const [index, person] of collections.people.entries()) {
     if (!isRecord(person)) continue;
@@ -300,6 +369,7 @@ for (const { file, value: c } of parsedCases) {
       }
     } else if (task.type === 'person') {
       checkReference(file, `${label}.answer`, task.answer, peopleIds);
+      checkPersonUsable(`${label}.answer`, task.answer, stageIndex);
     } else if (task.type === 'confront') {
       checkReference(file, `${label}.person`, task.person, peopleIds);
       if (!Array.isArray(task.statements) || task.statements.length === 0) {
@@ -313,6 +383,12 @@ for (const { file, value: c } of parsedCases) {
           }
           statement.answer.forEach((id, answerIndex) =>
             checkReference(file, `${statementLabel}.answer[${answerIndex}]`, id, evidenceIds));
+          // Mỗi ID là một đáp án thay thế, nên chỉ kẹt khi không ID nào chọn được.
+          const problems = statement.answer.map(id => evidenceProblem(id, stageIndex));
+          if (problems.every(Boolean)) {
+            addError(file, `${statementLabel}.answer không thể trả lời: ${problems.join('; ')}`);
+          }
+          if (!isText(statement.text)) addError(file, `${statementLabel}.text phải là chuỗi không rỗng`);
         });
       }
     } else if (task.type === 'password' &&
@@ -322,20 +398,32 @@ for (const { file, value: c } of parsedCases) {
 
     if (task.suspectAnswer !== undefined) {
       checkReference(file, `${label}.suspectAnswer`, task.suspectAnswer, peopleIds);
+      checkPersonUsable(`${label}.suspectAnswer`, task.suspectAnswer, stageIndex);
+      if (peopleById.get(task.suspectAnswer)?.suspect === false) {
+        addError(file, `${label}.suspectAnswer: "${task.suspectAnswer}" có suspect: false nên không có trong danh sách chọn`);
+      }
+      if (task.submitEvidence === undefined) {
+        addError(file, `${label}.suspectAnswer chỉ được chấm khi có submitEvidence`);
+      }
     }
     if (task.submitEvidence !== undefined) {
       if (!isRecord(task.submitEvidence)) {
         addError(file, `${label}.submitEvidence phải là object`);
       } else {
         const requiredEvidence = task.submitEvidence.ids;
-        if (requiredEvidence !== undefined && !Array.isArray(requiredEvidence)) {
-          addError(file, `${label}.submitEvidence.ids phải là array`);
-        } else if (Array.isArray(requiredEvidence)) {
+        if (!['choice', 'person'].includes(task.type)) {
+          addError(file, `${label}.submitEvidence chỉ dùng được với task choice hoặc person`);
+        }
+        if (!Array.isArray(requiredEvidence) || requiredEvidence.length < 1 || requiredEvidence.length > 2) {
+          addError(file, `${label}.submitEvidence.ids phải có 1 hoặc 2 evidence ID (server chỉ nhận tối đa 2)`);
+        } else {
           const uniqueEvidenceIds = new Set();
           requiredEvidence.forEach((id, evidenceIndex) => {
             checkReference(file, `${label}.submitEvidence.ids[${evidenceIndex}]`, id, evidenceIds);
             if (uniqueEvidenceIds.has(id)) addError(file, `${label}.submitEvidence.ids có ID trùng: "${id}"`);
             uniqueEvidenceIds.add(id);
+            const problem = evidenceProblem(id, stageIndex);
+            if (problem) addError(file, `${label}.submitEvidence.ids[${evidenceIndex}]: ${problem}`);
           });
         }
         if (task.submitEvidence.min !== undefined &&
@@ -343,8 +431,8 @@ for (const { file, value: c } of parsedCases) {
           addError(file, `${label}.submitEvidence.min phải là số nguyên không âm`);
         }
         if (Array.isArray(requiredEvidence) && Number.isInteger(task.submitEvidence.min) &&
-          task.submitEvidence.min > requiredEvidence.length) {
-          addError(file, `${label}.submitEvidence.min lớn hơn số evidence ID được khai báo`);
+          task.submitEvidence.min !== requiredEvidence.length) {
+          addError(file, `${label}.submitEvidence.min phải bằng số evidence ID được khai báo (${requiredEvidence.length})`);
         }
       }
     }
