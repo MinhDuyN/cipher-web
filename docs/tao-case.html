@@ -60,38 +60,40 @@ li{margin:.25rem 0}
 // Mỗi bước: tên, chat nào, làm gì trước/sau khi dán, xong khi nào, nếu sai thì về đâu, prompt.
 const S=[
 {name:'Viết truyện',where:'Chat mới',
-note:'Agent đưa 3 hướng rồi dừng. Bạn trả lời chọn hướng nào, nó mới viết tiếp.',
+note:'Agent đưa 3 hướng rồi dừng. Bạn trả lời chọn hướng nào, nó mới viết tiếp. Muốn đổi Case ID theo tên truyện thì đổi ngay lúc này: sửa ô Case ID ở trên và nói ID mới trong câu trả lời.',
 ok:'có truyen.md, bạn đọc hết và muốn biết tiếp.',
 bad:['Cả 3 hướng đều nhạt: bảo agent đưa 3 hướng khác, vẫn trong chat này.','Truyện giống một phim, sách hoặc vụ án bạn từng nghe: làm lại bước 1 với ý tưởng khác.'],
 text:`Bạn là nhà văn trinh thám đời thường Việt Nam. Case {id}. Ý tưởng: {idea}
 Nếu server/cases/{id}.json hoặc content/{id}/ đã tồn tại thì dừng và báo tôi.
 Chưa làm game, chưa viết JSON. Truyện phải là của riêng dự án: không lấy lại cốt truyện từ sách, phim, game hay vụ án có thật. Không lặp lại thủ đoạn của các case có trong content/ (đọc mục A2 trong spec.md của chúng để tránh). Không mở thư mục example/, đó là phân tích một game khác.
 
+Quy mô: khoảng {tl} tài liệu, {chang} chặng, nên truyện phải đủ gọn.
 Đề xuất 3 hướng, mỗi hướng 5 dòng, rồi DỪNG chờ tôi chọn.
 
 Sau khi tôi chọn, viết content/{id}/truyen.md:
-1. Vụ việc kể khoảng 800 chữ: con người cụ thể, dịp cụ thể, chuyện tiền, tình hay sĩ diện dồn họ tới đó.
+1. Vụ việc kể khoảng 800 chữ, kể cả sự thật và hung thủ: con người cụ thể, dịp cụ thể, chuyện tiền, tình hay sĩ diện dồn họ tới đó.
 2. Nhân vật ({nv} người, tính cả nạn nhân, chưa tính cán bộ điều tra): muốn gì, sợ lộ gì, hôm đó đi đâu làm gì, cách xưng hô riêng, ngoại hình và trang phục hôm đó.
-3. {chang} chặng, mỗi chặng một khoảnh khắc “à ha”: một câu khai đời thường bị một dữ liệu khô khan lật lại. Mỗi chặng đổi người bị nghi nhiều nhất.
+3. {chang} chặng, mỗi chặng một khoảnh khắc “à ha”: một câu khai đời thường bị một dữ liệu khô khan lật lại. Mỗi chặng đổi người bị nghi nhiều nhất, tính cả người bị nghi lúc mở đầu. Hung thủ thật không được lộ ở chặng 1.
 Tên người và cơ sở đều hư cấu. Chỉ tạo đúng một file này.`},
 
 {name:'Chốt đáp án',where:'Cùng chat với bước 1',
 note:'Đây là lúc rẻ nhất để đổi ý. Đọc kỹ spec.md rồi mới đi tiếp.',
 ok:'có spec.md và bạn tự nói lại được vì sao hung thủ lộ, dựa vào tài liệu nào.',
 bad:['Đoán được hung thủ ngay từ chặng 1, hoặc động cơ gượng: về bước 1, sửa truyen.md.','Có câu hỏi mà hai đáp án đều đúng: bảo agent sửa ngay trong chat này.'],
-text:`Từ content/{id}/truyen.md, viết content/{id}/spec.md gồm:
+text:`Từ content/{id}/truyen.md, viết content/{id}/spec.md như dưới đây. Chỗ nào phải khác truyện thì sửa luôn truyen.md cho khớp và báo tôi.
 1. Đáp án: ai làm, vì sao, cách làm, sơ hở. Vai trò và bí mật riêng của từng người còn lại, tài liệu nào minh oan cho họ.
-2. Bảng nhân vật: mã NVxx, họ tên, tuổi, vai trò, có phải nghi phạm không, SĐT dạng 0900 000 0NN, ngoại hình và một bộ trang phục cố định để vẽ ảnh. NV01 là nạn nhân. Người cuối cùng là cán bộ điều tra, không phải nghi phạm.
+2. Bảng nhân vật: mã NVxx, họ tên, tuổi, vai trò, có phải nghi phạm không, SĐT dạng 0900 000 0NN, ngoại hình và một bộ trang phục cố định để vẽ ảnh. NV01 là nạn nhân. Người cuối cùng là cán bộ điều tra, không phải nghi phạm, bạn tự đặt tên, không cần ảnh. Vai trò hiện công khai từ đầu, nên đừng để nó giải hộ câu hỏi nào.
 3. Dòng thời gian thật.
-4. Bảng tài liệu ({tl} tài liệu, mã EV001 trở đi): thuộc folder nào, chặng mấy, template, cho biết gì, KHÔNG chứng minh được gì. Chỉ chọn template có trong docs/TEMPLATE_CATALOG.md. Ghi âm và video chỉ dùng khi tôi nói là có file.
+4. Bảng tài liệu ({tl} tài liệu, mã EV001 trở đi, mỗi mã tính là một, một mã có thể gồm vài phần cùng loại việc): thuộc folder nào, chặng mấy, template, cho biết gì, KHÔNG chứng minh được gì. Chỉ chọn template có trong docs/TEMPLATE_CATALOG.md. Ghi âm và video chỉ dùng khi tôi nói là có file.
 5. Câu hỏi của {chang} chặng: đáp án, tài liệu chứng minh, giải thích, câu báo sai và 2 gợi ý mỗi câu.
 6. Folder khóa, nếu có: mật khẩu, manh mối ghép ra mật khẩu nằm ở tài liệu nào, gợi ý trên khóa.
+7. Phần chữ quanh vụ án: tên case, câu giới thiệu không lộ đáp án, lời mở đầu, lời dẫn và lời kết từng chặng, màn kết (diễn biến thật, vai trò từng người, giải thích mọi chi tiết đã gieo).
 
 Luật của game, sai là validate báo lỗi:
 - Loại câu hỏi: choice (chọn phương án), person (chọn người), confront (chọn tài liệu bác lời khai), password (nhập mã).
 - Mỗi câu chỉ được cần tài liệu và nhân vật đã mở tới chặng đó.
 - Câu person không có nạn nhân trong danh sách chọn.
-- Với confront, liệt kê đủ mọi tài liệu bác được câu khai, vì người chơi chọn một tài liệu bất kỳ trong số đó là đúng.
+- Với confront, liệt kê đủ mọi tài liệu bác được câu khai, vì người chơi chọn một tài liệu bất kỳ trong số đó là đúng. Ghi nguyên văn câu khai. Câu đó phải sai theo mọi cách hiểu: nói “gương trái có băng keo đỏ”, đừng nói “có băng keo đỏ” khi gương phải cũng có. Gợi ý viết riêng cho từng câu khai.
 - Câu cuối của chặng cuối là nộp kết luận: chọn phương án, hung thủ và đúng 1 chứng cứ.
 - Mật khẩu folder chỉ gồm 1-8 chữ số. Khóa kiểu dial (ổ xoay) phải đúng 4 số. Manh mối ghép mật khẩu không được nằm trong chính folder khóa hoặc ở chặng sau.
 
@@ -111,10 +113,10 @@ Không có tài liệu nào tóm tắt hộ người chơi hoặc nói thẳng a
 - Ngày DD/MM/YYYY, giờ 24h, tiền 1.250.000đ.
 - Thẻ nhân vật trong game chỉ có tên và tuổi, nên nghề nghiệp, quan hệ với nạn nhân, SĐT phải có trong lời khai chặng 1.
 - Camera: mô tả từng khung hình theo thứ tự (tên camera, giờ, thấy gì), không ghi tên người.
-- Ảnh hiện trường: mô tả ảnh và 3-4 điểm chú thích, có cả chi tiết không liên quan.
+- Ảnh hiện trường: mô tả ảnh và 3-4 điểm chú thích, có cả chi tiết không liên quan. Ảnh chụp luôn dùng mau-anh-hien-truong, kể cả ảnh gửi qua điện thoại.
 - Zalo, Messenger dùng mau-tin-nhan-chat, ghi rõ chụp từ máy của ai. Cuộc gọi và SMS dùng mau-cuoc-goi-sms.
 
-Cuối cùng tự soát mọi giờ, số tiền, tên với spec.md. Lệch thì báo tôi, đừng tự sửa spec.md.`},
+Cuối cùng tự soát mọi giờ, số tiền, tên với spec.md. Các câu khai dùng để đối chất phải giữ nguyên từng chữ. Lệch, hoặc phải thêm dữ kiện mà spec.md chưa có, thì báo tôi, đừng tự sửa spec.md.`},
 
 {name:'Chuyển sang JSON',where:'Chat mới',
 note:'Lúc này chưa có ảnh, nên validate báo thiếu ảnh là bình thường.',
@@ -124,12 +126,12 @@ text:`Đọc docs/SCHEMA_EXAMPLES.md, docs/CASE_AUTHORING_GUIDE.md, content/{id}
 
 Tạo:
 - server/cases/{id}.json, với "id": "{id}".
-- content/{id}/docs/EVxxx.json cho từng tài liệu, dạng {"id","mau","data"}.
+- content/{id}/docs/EVxxx.json cho từng tài liệu, dạng {"id","mau","data"}. Tài liệu nhiều phần dùng {"id","mau","parts":[{"label","mau","data"}]}, mau ở ngoài lấy theo phần 1.
 
 Chỉ chuyển định dạng, giữ nguyên câu chữ. Thiếu hoặc mâu thuẫn thì hỏi tôi. Không sửa case khác, content/case-mau/, content/mau/, src/, server/*.mjs, validate.mjs.
 
 Case JSON:
-- Có title, public (object), startScore 1000, penalty {"wrong":150,"wrongEvidence":75,"hint":50}, intro[] {speaker,text}, ending[] {title,text}. ending kể lại diễn biến, vai trò từng người và giải thích mọi nghi phạm còn lại.
+- Có title, public (object), startScore 1000, penalty {"wrong":150,"wrongEvidence":75,"hint":50}, intro[] {speaker,text}, ending[] {title,text}. Lấy từ mục 7 của spec.md.
 - public.status là "available", public.difficulty là "standard", "challenging" hoặc "advanced". Mọi chữ trong public, intro và tên folder không được lộ đáp án.
 - people[]: id "nv01", name, role, stage. Nạn nhân có victim: true. Người không phải nghi phạm có suspect: false.
 - public.publicCharacters[] cho từng người. Cán bộ điều tra dùng ảnh có sẵn: role và publicRole đều là "Cán bộ điều tra", portraitAssetUrl "/thamtu.jpg".
@@ -137,10 +139,12 @@ Case JSON:
 - evidence[]: mỗi người một thẻ id "char-nv01", code "NV01", type "character", folder "characters", title là họ tên (thêm " · Nạn nhân" hoặc " · Cán bộ điều tra" nếu đúng), summary là số tuổi. Mỗi tài liệu có id "ev001", code "EV001", folder, stage, type, title, template, data.source "content/{id}/docs/EV001.json", summary, documentTypeLabel, timestampLabel, contentMarkdown, assets []. title và summary không được nói hộ manh mối.
 - template trong case phải trùng mau trong file docs.
 - stages[]: title, leadIn, tasks[], outro, explain, wrongMessage. stage đếm từ 0, nên chặng 1 là stage 0.
-- Task có id, type, question, explain, wrongMessage, hints[] (2 gợi ý). choice có options[] {id,label} và answer. person có answer là people id. confront có person và statements[] {text,source,answer:["ev001"],explain,wrongMessage,hints}.
+- Task có id, type, question, explain, wrongMessage, hints[] (2 gợi ý). choice có options[] {id,label} và answer. person có answer là people id. confront có person và statements[] {text,source,answer:["ev001"],explain,wrongMessage,hints}; gợi ý phải nằm trong từng statement, đặt ở ngoài thì người chơi không thấy.
 - Task cuối thêm suspectAnswer (people id) và submitEvidence {"ids":["evXXX"],"min":1}. min luôn bằng số ID trong ids.
 - Mọi ID không trùng nhau trong cả case.
 
+Chữ gạch bỏ: khuôn không có định dạng này. Trong sổ tay, tách phần gạch thành block riêng có t là "s". Ở mẫu khác, dùng ký tự gạch ngang Unicode (U+0336) sau từng chữ cái.
+Ảnh hiện trường: tả ảnh để trong field desc, người chơi không thấy nhưng bước chơi thử và bước ảnh cần.
 Ảnh: ghi sẵn src dạng "images/{id}_EVxxx_01.png". Camera nhiều khung thì đánh _01, _02 theo thứ tự.
 
 Chạy pnpm validate:cases và sửa tới khi chỉ còn lỗi “không tìm thấy file content/{id}/images/...” vì ảnh làm ở bước 8. Cảnh báo “chưa có renderer riêng” là bình thường. Dán nguyên văn kết quả lần chạy cuối cho tôi.`},
@@ -149,12 +153,12 @@ Chạy pnpm validate:cases và sửa tới khi chỉ còn lỗi “không tìm t
 note:'Bạn không cần đọc các file này.',
 ok:'agent báo đã tạo đủ file từng chặng và dò không còn đáp án.',
 bad:['Agent báo thiếu tài liệu hoặc sai chặng: về bước 4.'],
-text:`Từ server/cases/{id}.json và content/{id}/docs/, tạo thư mục content/{id}/choi-thu/ cho một người chơi chưa biết đáp án:
-- chang-1.md, chang-2.md... mỗi chặng một file: lời mở đầu (chặng 1 thêm intro), nhân vật và tài liệu mới mở ở chặng đó, rồi tới câu hỏi và các phương án. Từ chặng 2, mở đầu bằng outro của chặng trước.
+text:`Từ server/cases/{id}.json và content/{id}/docs/, tạo thư mục content/{id}/choi-thu/ cho một người chơi chưa biết đáp án. Thư mục đã có từ lần trước thì xóa mọi file cũ trong đó rồi tạo lại, kể cả ket-qua.md và so-ket-qua.md (muốn giữ kết quả cũ thì tôi đã tự chép ra ngoài):
+- chang-1.md, chang-2.md... mỗi chặng một file: lời mở đầu (chặng 1 thêm publicBriefing và intro), nhân vật và tài liệu mới mở ở chặng đó, rồi tới câu hỏi và các phương án. Từ chặng 2, mở đầu bằng outro của chặng trước.
 - Mỗi folder khóa một file khoa-<id folder>.md chứa các tài liệu bên trong. Trong file chặng chỉ ghi tên folder, description và passwordHint.
-- Câu nộp kết luận: ghi rõ phải chọn phương án, một người và mấy chứng cứ.
+- Câu chọn người: liệt kê mọi người trừ nạn nhân. Câu nộp kết luận: danh sách nghi phạm bỏ nạn nhân và cán bộ điều tra, ghi rõ phải chọn phương án, một nghi phạm và mấy chứng cứ (bằng số ID trong submitEvidence.ids).
 
-Giữ nguyên văn tài liệu. Ảnh và camera chỉ ghi phần chữ người chơi thấy.
+Giữ nguyên văn tài liệu. Ảnh và camera: ghi phần chữ người chơi thấy, thêm một dòng “Trong ảnh thấy: ...” lấy từ desc, vì người chơi thử không xem được ảnh.
 Bỏ hết: answer, suspectAnswer, submitEvidence.ids, password, hints, explain, wrongMessage, ending, và câu nào trong outro nói trước đáp án của chặng sau.
 Không chép gì từ spec.md, truyen.md, tai-lieu.md.
 Xong thì dò lại từng file xem còn sót đáp án hoặc mật khẩu ở phần câu hỏi không. Báo tôi danh sách file, không kể nội dung.`},
@@ -165,7 +169,7 @@ ok:'có ket-qua.md trả lời đủ mọi chặng.',
 bad:['Agent đọc nhầm file có đáp án: làm lại bước 6 ở chat mới khác.','File chặng thiếu tài liệu hoặc lộ đáp án: về bước 5.'],
 text:`Bạn là người chơi game phá án. Chỉ được đọc các file trong content/{id}/choi-thu/. Không mở, tìm kiếm hay liệt kê bất kỳ file nào khác trong dự án, kể cả server/ và phần còn lại của content/{id}/.
 
-Đọc chang-1.md, trả lời hết câu hỏi và ghi vào content/{id}/choi-thu/ket-qua.md, rồi mới được mở chang-2.md, cứ thế tới hết. Không quay lại sửa câu đã ghi.
+Đọc chang-1.md, trả lời lần lượt từ trên xuống, không dùng câu dưới để đoán câu trên, ghi vào content/{id}/choi-thu/ket-qua.md, rồi mới được mở chang-2.md, cứ thế tới hết. Không quay lại sửa câu đã ghi.
 Gặp folder khóa: ghi mật khẩu bạn suy ra và lý do vào ket-qua.md trước, rồi mới mở file khoa-... tương ứng. Không suy ra được thì ghi “không mở được”.
 
 Mỗi câu ghi: đáp án, chứng cứ đã dùng, mức chắc chắn (cao, vừa, thấp), chỗ phải đoán, phương án khác cũng có thể đúng.
@@ -174,23 +178,26 @@ Cuối cùng ghi: từ chặng nào đã biết hung thủ, chỗ quá lộ, ch�
 {name:'So kết quả chơi thử',where:'Chat mới',
 note:'Làm lại từ bước được chỉ tới khi bảng không còn lỗi phải sửa.',
 ok:'mọi câu đúng, không câu nào phải đoán.',
-bad:['Lỗi ở câu chữ tài liệu: về bước 3.','Lỗi ở câu hỏi, đáp án hoặc mật khẩu: về bước 2.','Lộ hung thủ từ chặng 1: về bước 1 hoặc 2.','Sau khi sửa, làm lại bước 4, 5, 6 với chat giải án mới.'],
+bad:['Lỗi vài câu chữ: không cần làm lại cả bước, dùng prompt sửa lỗi ở cuối trang.','Phải viết lại cả tài liệu: về bước 3.','Lỗi ở câu hỏi, đáp án hoặc mật khẩu: về bước 2.','Lộ hung thủ từ chặng 1: về bước 1 hoặc 2.','Chép phần lỗi vào ô “Khi phải quay lại sửa” ở cuối trang, sửa xong làm lại bước 5, 6, 7 với chat giải án mới.'],
 text:`So content/{id}/choi-thu/ket-qua.md với content/{id}/spec.md và server/cases/{id}.json. Ghi vào content/{id}/choi-thu/so-ket-qua.md một bảng: câu, đáp án đúng, người chơi trả lời, đúng hay sai, nguyên nhân, cần sửa ở truyen.md, spec.md, tai-lieu.md hay JSON.
-Câu trả lời đúng nhưng phải đoán, hoặc có đáp án khác cũng hợp lý, thì vẫn tính là lỗi của case.
-Người chơi biết chắc hung thủ từ chặng 1 cũng tính là lỗi.
-Chỉ báo cáo, chưa sửa file nào khác. Cuối cùng nói rõ: đạt, hoặc phải quay về bước nào (1 truyện, 2 đáp án, 3 tài liệu, 4 JSON).`},
+Bảng ghi cả file docs/EVxxx.json phải sửa theo. Câu trả lời đúng nhưng phải đoán mới chọn được, hoặc có đáp án khác cũng hợp lý, thì vẫn tính là lỗi của case, trừ khi game chấp nhận cả hai.
+Biết chắc hung thủ từ chặng 1 là lỗi. Mới nghi đúng người thì chỉ ghi vào mục “nên sửa”.
+Với mỗi lỗi, đề xuất câu chữ thay thế cụ thể.
+Chỉ báo cáo, chưa sửa file nào khác. Còn một lỗi là chưa đạt. Cuối cùng nói rõ: đạt, hoặc phải quay về bước nào, lấy bước sớm nhất (1 truyện, 2 đáp án, 3 tài liệu, 4 JSON).`},
 
 {name:'Tạo ảnh',where:'Chat mới, sau đó dùng công cụ tạo ảnh của bạn',
 note:'Làm chân dung trước, rồi dùng chân dung làm ảnh mẫu cho những ảnh có người đó. Lưu vào content/{id}/images/ đúng tên trong anh.md. Đuôi file khác png thì vẫn lưu, bước 9 sẽ sửa.',
 ok:'mọi ảnh trong anh.md đã nằm trong content/{id}/images/ và bạn nhìn thấy đúng chi tiết cần thấy.',
 bad:['Ảnh có chữ, sai trang phục hoặc thiếu vật chứng: tạo lại đúng ảnh đó.','Không tạo nổi ảnh thể hiện được manh mối: về bước 3, đổi manh mối trong tài liệu.'],
 text:`Đọc content/{id}/spec.md, server/cases/{id}.json, content/{id}/docs/, server/assets.mjs. Viết content/{id}/anh.md, chưa tạo ảnh. Liệt kê mọi ảnh cần có:
-- Chân dung từng nhân vật, trừ cán bộ điều tra (đã có /thamtu.jpg): {id}_NV01_01.jpg, tỷ lệ 3:4.
+- Chân dung từng nhân vật, trừ cán bộ điều tra (đã có /thamtu.jpg, có file ảnh riêng thì nó sẽ thay ảnh này): {id}_NV01_01.jpg, tỷ lệ 3:4.
 - Ảnh hiện trường: {id}_EVxxx_01.png, 4:3. Camera mỗi khung một ảnh _01, _02 theo đúng thứ tự khung, 4:3. Tên phải trùng src trong content/{id}/docs/.
 - Bìa: {id}_cover_01.jpg, 16:9, không lộ đáp án.
+- Nền màn mở đầu, trước chặng 1: {id}_intro_01.jpg, 16:9, không lộ đáp án. Thiếu ảnh này game vẫn chạy, chỉ là không có nền.
 - Mở đầu mỗi chặng: {id}_transition_01.jpg cho chặng 1, _02 cho chặng 2, 16:9, không lộ manh mối của chặng.
 - Kết: {id}_ending_01.jpg, 16:9.
 
+Hai ảnh chụp cùng một chỗ để người chơi so sánh thì làm ảnh trước rồi chỉnh từ chính ảnh đó ra ảnh sau, ghi rõ thứ tự.
 Mỗi ảnh ghi: tên file, tỷ lệ, chi tiết bắt buộc thấy rõ, chi tiết không được có, ảnh chân dung cần đính kèm làm mẫu, và prompt tiếng Anh.
 Mở đầu file bằng bảng khóa chi tiết: trang phục từng người, đồ vật, địa điểm, ánh sáng, để mọi ảnh khớp nhau.
 Ảnh trông như ảnh chụp thật ở Việt Nam, không chữ, số, logo, giờ camera, không máu me. Khuôn mặt hư cấu, không giống người nổi tiếng. Không mô phỏng ảnh có sẵn hay phong cách của một tác giả cụ thể.`},
@@ -201,7 +208,7 @@ ok:'mọi lệnh đều qua và bảng đáp án không lệch.',
 bad:['Thiếu ảnh hoặc ảnh sai: về bước 8.','Đáp án trong JSON lệch spec.md: về bước 4.','Lệnh báo lỗi ở src/ hoặc server/: không phải lỗi của case, dừng lại và xử lý riêng.'],
 text:`Case {id}. Làm lần lượt:
 1. Đối chiếu content/{id}/images/ với content/{id}/anh.md. Đổi tên file sai, liệt kê ảnh thiếu. Đuôi file khác với src trong content/{id}/docs/ thì sửa src.
-2. Mở xem từng ảnh hiện trường, chỉnh tọa độ x, y (phần trăm) của tags trong file docs cho trúng vật trong ảnh. Ảnh thiếu vật chứng thì báo tôi, đừng xóa chú thích.
+2. Mở xem từng ảnh hiện trường, chỉnh tọa độ x, y (phần trăm) của tags trong file docs cho trúng vật trong ảnh. Vật nhỏ thì đặt số sát bên cạnh để chấm vàng không che mất nó. Ảnh thiếu vật chứng thì báo tôi, đừng xóa chú thích.
 3. Chạy và dán kết quả:
 pnpm validate:cases
 pnpm typecheck
@@ -235,7 +242,7 @@ const FIX={text:`Case {id}. Lỗi cần sửa:
 Thứ tự file gốc: content/{id}/truyen.md, content/{id}/spec.md, content/{id}/tai-lieu.md, rồi tới content/{id}/docs/EVxxx.json và server/cases/{id}.json.
 Tìm file gốc đầu tiên chứa lỗi, sửa ở đó, rồi sửa theo các file phía sau cho khớp. File chưa được tạo thì bỏ qua. Chỉ sửa phần liên quan, giữ nguyên câu chữ còn lại. Nếu phải đổi đáp án hoặc hung thủ thì dừng và hỏi tôi trước.
 Không sửa code, test hay validate.mjs.
-Nếu đã có JSON thì chạy pnpm validate:cases và dán kết quả. Cuối cùng liệt kê file đã sửa, và nói tôi phải làm lại từ bước nào: 1 truyện, 2 đáp án, 3 tài liệu, 4 JSON, 5-7 chơi thử mù, 8 ảnh, 9 kiểm tra.`};
+Nếu đã có JSON thì chạy pnpm validate:cases và dán kết quả. Cuối cùng liệt kê file đã sửa, và nói bước sớm nhất tôi còn phải làm lại (không tính bước bạn vừa sửa xong; thiếu ảnh khi chưa tới bước 8 không phải lỗi): 1 truyện, 2 đáp án, 3 tài liệu, 4 JSON, 5-7 chơi thử mù, 8 ảnh, 9 kiểm tra.`};
 
 const $=s=>document.querySelector(s);
 const KEY='cipher-tao-case';

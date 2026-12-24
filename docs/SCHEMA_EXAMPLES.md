@@ -300,6 +300,13 @@ template mau-vi-tri-gps · type document · không cần media; object g trong H
 {"id":"EV021","mau":"mau-vi-tri-gps","data":{"pages":[[{"t":"title","text":"NHẬT KÝ ĐỊNH VỊ GPS"},{"t":"table","rows":[["Thời điểm","Vị trí","Sai số"],["22:10","Cổng chính","25 m"],["22:36","Cửa dịch vụ D02","15 m"]]}]]}}
 ~~~
 
+### 21. Tài liệu nhiều phần
+Một mã EV gồm nhiều tờ. Mỗi phần có `mau` riêng, `label` thành tên thẻ trên bàn. `mau` ở root trùng `evidence[].template`, lấy theo phần đầu.
+
+~~~json
+{"id":"EV022","mau":"mau-hoa-don-bien-nhan","parts":[{"label":"Biên nhận","mau":"mau-hoa-don-bien-nhan","data":{"pages":[[{"t":"title","text":"BIÊN NHẬN"},{"t":"table","rows":[["Giờ ký","20:32"]]}]]}},{"label":"Lời khai","mau":"mau-bien-ban-loi-khai","data":{"agency":["CƠ QUAN ĐIỀU TRA (HƯ CẤU)"],"no":"02","title":"BIÊN BẢN GHI LỜI KHAI","sub":"Lần 1","start":"22:20 ngày 14/11/2026","place":"Nhà văn hóa","officer":"Trần Bình","person":{"code":"NV02","name":"Nguyễn An","born":"1990","job":"Nhân viên","address":"Địa điểm hư cấu","role":"Người làm chứng"},"opening":"Người khai cam đoan đúng sự thật.","pages":[[{"q":"Tối đó thế nào?","a":"Tôi ở nhà."}]],"closing":"Đã đọc lại."}}]}
+~~~
+
 ## C. Lỗi hay gặp
 
 | Lỗi | Cách viết đúng |
@@ -315,6 +322,8 @@ template mau-vi-tri-gps · type document · không cần media; object g trong H
 | me là người nhận thay vì chủ máy | me là chủ điện thoại chụp màn hình; from me là tin của chủ máy. |
 | Đưa Zalo vào template cuộc gọi-SMS | Zalo/Messenger dùng mau-tin-nhan-chat; cuộc gọi/SMS dùng mau-cuoc-goi-sms. |
 | statements[].answer là mã EV hoa hoặc chuỗi đơn | Dùng mảng evidence[].id chữ thường, ví dụ ["ev004"]. |
+| Đặt hints của câu đối chất ở task thay vì trong từng statement | Engine chỉ đọc statements[].hints; gợi ý đặt ở task không hiện. |
+| Mong mau-cuoc-goi-sms hiện chiều gọi đi/gọi đến | Renderer chỉ phân biệt cuộc nhỡ. Ghi chiều vào cột thời lượng, ví dụ "Gọi đi · 1 phút 52 giây". |
 | suspectAnswer/confront.person là code NV | Dùng people[].id, ví dụ "nv02". |
 | evidence.folder là folder code | Dùng folders[].id. |
 | data.source là path tuyệt đối, URL, file thiếu hoặc JSON sai | Dùng path tương đối từ root project tới JSON hợp lệ. |

@@ -1,0 +1,246 @@
+{
+  "id": "EV002",
+  "mau": "mau-bien-ban-loi-khai",
+  "parts": [
+    {
+      "label": "Phần 1 · Ông Lưu Văn Sửu",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN TỈNH LÂM ĐỒNG",
+          "CƠ QUAN CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "02/BB-LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần 1",
+        "start": "22:20 ngày 14/11/2026",
+        "place": "Nhà văn hóa thôn Dốc Chè",
+        "officer": "Hồ Quang Lâm",
+        "person": {
+          "code": "NV05",
+          "name": "Lưu Văn Sửu",
+          "born": "1969 (57 tuổi)",
+          "job": "Thợ sửa xe, chủ tiệm sửa xe trong thôn",
+          "role": "Trưởng ban xây cổng, làm chung ban với cô Nguyệt · SĐT: 0900 000 005"
+        },
+        "opening": "Mấy anh cần gì cứ hỏi tôi. Việc trong thôn xưa giờ tôi vẫn đứng ra lo.",
+        "pages": [
+          [
+            {
+              "q": "Ông với cô Nguyệt làm việc chung lâu chưa?",
+              "a": "Lâu. Tôi với cô giáo đặt viên đá đầu tiên hôm 18 tháng 2 năm 2024. Hồi đó có hai người cầm cái bay, ai cũng cười. Giờ cổng xong rồi thì cô lại… Thôi."
+            },
+            {
+              "q": "Tối nay họp hành ra sao?",
+              "a": "Bảy giờ vô họp, bàn chuyện cắt băng. Ghế thiếu, loa thì rè. Chừng bảy giờ hai mươi thằng Kiên ghé vô đòi tiền chở cát. Cô giáo nói có hóa đơn cô mới chi. Nó lớn tiếng, nói tiền có phải của cô đâu, rồi đi. Cả phòng nghe chứ không riêng tôi."
+            },
+            {
+              "q": "Sau đó thì sao?",
+              "a": "Tan họp tôi về tiệm. Tám giờ mười là có mặt ở tiệm rồi. Tôi ngồi sơn lại cái bảng cho lễ sáng mai. Chữ \"mừng\" thợ nó kẻ thiếu dấu, coi kỳ lắm. Mà bài phát biểu khai mạc của tôi, tôi còn chưa thuộc."
+            },
+            {
+              "q": "Ông biết chuyện lúc nào?",
+              "a": "Con Diệu gọi, chín giờ kém năm. Tôi lấy xe tôi chạy lên, tới nơi chín giờ hai phút. Tôi kêu bà con lùi ra, đừng có giẫm bậy."
+            }
+          ],
+          [
+            {
+              "q": "Ở đó ông thấy những gì?",
+              "a": "Tối, có cây đèn pin thôi. Cô giáo nằm đó, xe cấp cứu tới đưa đi. Cái dép còn lại. Rồi tôi thấy mảnh gương xe thằng Toản rớt ngay đó."
+            },
+            {
+              "q": "Gương xe thì cái nào chẳng giống cái nào?",
+              "a": "Người khác thì vậy. Tôi sửa xe cho cả thôn. Gương trái nó quấn băng keo đỏ, chiều nó vô thay nhớt tôi còn thấy trên xe. Tôi nói cái tôi thấy, chứ tôi không nói gì cháu nó."
+            },
+            {
+              "q": "Anh Toản có mặt ở đó không?",
+              "a": "Có, mà trễ. Chín giờ mười lăm nó mới lên tới, thở không ra hơi. Người ta hỏi nãy giờ ở đâu, nó dòm vợ rồi mới trả lời. Chắc nó hoảng."
+            }
+          ]
+        ],
+        "closing": "Đọc lại nghe đúng rồi. Lễ mai tôi báo bà con hoãn, mấy anh khỏi lo khúc đó."
+      }
+    },
+    {
+      "label": "Phần 2 · Chị Phan Thị Diệu",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN TỈNH LÂM ĐỒNG",
+          "CƠ QUAN CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "03/BB-LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần 1",
+        "start": "22:45 ngày 14/11/2026",
+        "place": "Nhà văn hóa thôn Dốc Chè",
+        "officer": "Hồ Quang Lâm",
+        "person": {
+          "code": "NV03",
+          "name": "Phan Thị Diệu",
+          "born": "1999 (27 tuổi)",
+          "job": "Thợ may tại nhà",
+          "role": "Cháu dâu, vợ anh Toản, sống cùng nhà · SĐT: 0900 000 003"
+        },
+        "opening": "Dạ em ngồi được. Bầu năm tháng rồi, bác sĩ biểu đừng đứng lâu thôi.",
+        "pages": [
+          [
+            {
+              "q": "Chị kể lại buổi tối giúp tôi.",
+              "a": "Em may cho xong cái áo dài người ta đặt mặc lễ. Cô Hai đi họp. Tám giờ hai mươi sáu cô nhắn là cô về, biểu em khỏi chờ cơm. Em có nồi canh khổ qua, em hâm lại rồi mới đi."
+            },
+            {
+              "q": "Chị đi lúc nào?",
+              "a": "Tám rưỡi hơn mấy phút. Bữa nào cô họp tối em cũng lên đón. Cô hay đi giữa đường lắm, nói hoài không nghe."
+            },
+            {
+              "q": "Lúc đó nhà có những ai?",
+              "a": "Dạ có ảnh. Ảnh ở nhà với em tới lúc em đi đón cô Hai."
+            },
+            {
+              "q": "Anh ấy làm gì ở nhà?",
+              "a": "Ảnh… coi ti vi. Em ngồi máy may quay lưng lại, em không để ý hết đâu anh."
+            }
+          ],
+          [
+            {
+              "q": "Dọc đường chị có gặp ai không?",
+              "a": "Dạ có… mà không. Không có ai. Đường tối, em lo coi dưới chân."
+            },
+            {
+              "q": "Rồi chị thấy cô Nguyệt?",
+              "a": "Tám giờ năm mươi hai. Em biết giờ là tại em bấm gọi cấp cứu liền. Em kêu \"cô Hai ơi\" mà cô không trả lời. Cô còn thở, tay cô còn ấm. Em có dám đỡ cô đâu, em sợ đỡ sai."
+            },
+            {
+              "q": "Chị còn gọi cho ai nữa?",
+              "a": "Em gọi chú Sửu, chú là trưởng ban, nhà lại có xe. Chú lên trước. Rồi ảnh lên."
+            },
+            {
+              "q": "Anh Toản với cô dạo này thế nào?",
+              "a": "Cô nuôi ảnh từ hồi chín tuổi. Cô la thì la, chứ cái áo len ảnh mặc mùa lạnh cũng cô đan. Anh hỏi vậy là sao anh?"
+            }
+          ]
+        ],
+        "closing": "Dạ đúng. Cho em về được chưa, em muốn thắp cho cô cây nhang."
+      }
+    },
+    {
+      "label": "Phần 3 · Anh Trịnh Bá Toản",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN TỈNH LÂM ĐỒNG",
+          "CƠ QUAN CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "04/BB-LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần 1",
+        "start": "23:10 ngày 14/11/2026",
+        "place": "Nhà văn hóa thôn Dốc Chè",
+        "officer": "Hồ Quang Lâm",
+        "person": {
+          "code": "NV02",
+          "name": "Trịnh Bá Toản",
+          "born": "1997 (29 tuổi)",
+          "job": "Làm thuê ở vườn chè",
+          "role": "Cháu ruột, được cô nuôi từ năm chín tuổi, sống cùng nhà · SĐT: 0900 000 002"
+        },
+        "opening": "Con… con khai gì giờ? Cô con mới đi mà.",
+        "pages": [
+          [
+            {
+              "q": "Cứ từ từ. Hôm nay anh làm những gì?",
+              "a": "Sáng con hái chè. Chiều hơn bốn giờ con ghé chú Sửu thay nhớt, rồi về. Nhà con sát bên chứ đâu. Tối nay con ở nhà."
+            },
+            {
+              "q": "Ở nhà suốt?",
+              "a": "Dạ. Xe con dựng trong nhà từ chiều, có đi đâu đâu."
+            },
+            {
+              "q": "Tôi chưa hỏi tới xe.",
+              "a": "Dạ thì… con nói vậy thôi. Nói để chú biết là con ở nhà."
+            },
+            {
+              "q": "Hôm nay anh với cô có nói chuyện gì không?",
+              "a": "Có hồi chiều. Cô dặn sáng mai dậy sớm khiêng ghế, coi lại dàn loa. Cô dặn hoài, sợ con ngủ quên."
+            }
+          ],
+          [
+            {
+              "q": "Ai báo cho anh biết cô gặp nạn?",
+              "a": "Diệu nhắn. Con không để ý điện thoại, lúc coi tới thì con chạy lên liền."
+            },
+            {
+              "q": "Anh đi bằng gì?",
+              "a": "Con chạy bộ. Con quýnh quá, có nghĩ gì tới xe đâu."
+            },
+            {
+              "q": "Cô Nguyệt giữ quỹ xây cổng, trong nhà có hay nhắc không?",
+              "a": "Cô không đem chuyện quỹ về nhà. Cô… có nhắc bà con ai hứa thì ráng đóng cho đủ. Con không rành. Chú hỏi ban xây cổng đi."
+            }
+          ]
+        ],
+        "closing": "Dạ con ký. Con ký ở đâu chú?"
+      }
+    },
+    {
+      "label": "Phần 4 · Anh Đặng Văn Kiên",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN TỈNH LÂM ĐỒNG",
+          "CƠ QUAN CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "05/BB-LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần 1",
+        "start": "23:40 ngày 14/11/2026",
+        "place": "Nhà văn hóa thôn Dốc Chè",
+        "officer": "Hồ Quang Lâm",
+        "person": {
+          "code": "NV04",
+          "name": "Đặng Văn Kiên",
+          "born": "1991 (35 tuổi)",
+          "job": "Tài xế xe tải của xưởng chè, có nhận chở cát xây cổng",
+          "role": "Quen qua việc xây cổng, đang chờ cô Nguyệt chi tiền cát · SĐT: 0900 000 004"
+        },
+        "opening": "Em biết sao em bị kêu rồi. Cả phòng nghe em chửi chứ gì.",
+        "pages": [
+          [
+            {
+              "q": "Vậy anh kể đi, có chuyện gì?",
+              "a": "Mười hai triệu tiền cát. Em chở từ hồi nào, xăng em đổ, giờ cô Nguyệt đòi hóa đơn. Cát múc dưới suối lên, ai xuất hóa đơn cho em? Em nóng, em nói cô giữ tiền chứ có phải tiền của cô đâu. Nói xong em cũng thấy mình hỗn."
+            },
+            {
+              "q": "Sau đó anh đi đâu?",
+              "a": "Em cãi xong là chạy thẳng về xưởng."
+            },
+            {
+              "q": "Về tới nơi chừng mấy giờ?",
+              "a": "Tám rưỡi. Tám rưỡi kém. Xe chở nặng, đường đèo, em bò chứ có chạy đâu mà anh hỏi kỹ dữ vậy."
+            },
+            {
+              "q": "Xe đó chở gì?",
+              "a": "Chè. Chè của xưởng chứ chè ai. Giấy tờ ở xưởng có đủ, anh hỏi ở trển."
+            }
+          ],
+          [
+            {
+              "q": "Ngoài xe tải, tối nay anh có đi xe nào khác không?",
+              "a": "Không. Xe máy em gửi chỗ ông Sửu làm thắng hồi gần sáu giờ. Tối nay em chỉ có xe tải."
+            },
+            {
+              "q": "Ở xưởng anh gặp ai?",
+              "a": "Mấy đứa trực cân, bảo vệ. Em ở đó tới mười giờ. Về tới nhà, mì chưa kịp chín là mấy anh gọi."
+            },
+            {
+              "q": "Anh với cô Nguyệt trước giờ có chuyện gì không?",
+              "a": "Không có. Cô dạy lớp hai thằng em của em đó. Em giận cái tờ hóa đơn thôi, em giận cô làm gì."
+            }
+          ]
+        ],
+        "closing": "Ghi vậy được rồi. Mà anh đừng gọi cho chủ xưởng nghe, mắc công người ta nghĩ này nọ."
+      }
+    }
+  ]
+}

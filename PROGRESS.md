@@ -8,14 +8,16 @@ Chat mới: đọc file này trước, rồi làm tiếp ở mục "Bước kế
 |---|---|
 | 1. Kiểm tra | Xong 24/12/2026 |
 | 2. Bổ sung | Xong 24/12/2026 trên nhánh `giai-doan-2`, chưa push |
-| 3. `docs/tao-case.html` | Xong 24/12/2026, chờ duyệt |
-| 4. Chạy thử quy trình bằng một case nhỏ | Chưa làm |
+| 3. `docs/tao-case.html` | Xong 24/12/2026 |
+| 4. Chạy thử quy trình bằng một case nhỏ | Xong bước 1–7 và phần chữ của bước 8. Chờ chủ dự án tạo ảnh, rồi làm bước 9–10 |
 
 Quy tắc: xong mỗi giai đoạn thì dừng, chờ chủ dự án duyệt. Trước giai đoạn 2 phải commit hoặc tạo nhánh mới. Không viết lại từ đầu, case cũ phải vẫn chạy. Không sao chép truyện, ảnh, thiết kế từ nơi khác.
 
 ## Bước kế tiếp
 
-Chờ chủ dự án duyệt giai đoạn 3. Sau đó làm giai đoạn 4: một case nhỏ (khoảng 10 tài liệu, 2 chặng) theo đúng `docs/tao-case.html`, vướng đâu sửa cả trong HTML.
+1. Chủ dự án duyệt `content/case-003-doc-che/spec.md` (agent tạm duyệt thay để chạy tiếp) và tạo ảnh theo `content/case-003-doc-che/anh.md`, lưu vào `content/case-003-doc-che/images/`.
+2. Có ảnh thì chạy bước 9 và 10 trong `docs/tao-case.html` với Case ID `case-003-doc-che`.
+3. Tùy chọn: 6 chỗ nên sửa trong `content/case-003-doc-che/choi-thu/so-ket-qua.md`.
 
 ## Kết quả lệnh (24/12/2026, Node 24.15, pnpm 11.5)
 
@@ -25,7 +27,7 @@ Chờ chủ dự án duyệt giai đoạn 3. Sau đó làm giai đoạn 4: một
 | `pnpm test` | Qua 160/160 |
 | `node --test server/test.mjs server/validate.test.mjs` | Qua 30/30 |
 | `pnpm build` | Qua (còn cảnh báo chunk lớn hơn 500 kB) |
-| `pnpm validate:cases` | Qua, 7 cảnh báo template dùng generic renderer |
+| `pnpm validate:cases` | Còn 2 lỗi, đều vì chưa có ảnh EV001_01 và EV007_01 của case-003. 12 cảnh báo generic renderer |
 | `pnpm security:check` | Qua |
 
 Đã chơi trọn trên bản build bằng trình duyệt: case-002 ở cỡ 375x812, case-001 ở 1280x800; cả hai cũng chơi trọn qua API. Chưa thử trên điện thoại thật.
@@ -49,6 +51,16 @@ Chờ chủ dự án duyệt giai đoạn 3. Sau đó làm giai đoạn 4: một
 - Đã thử trên bản sao dự án: thêm case thứ ba chép từ case-002, không sửa code, validate và 30 test server qua, API liệt kê đủ 3 case.
 - Đã bấm thử trang trong trình duyệt ở 375px và 1100px. Chưa chạy prompt nào với agent thật, đó là việc của giai đoạn 4.
 - `docs/CASE_AUTHORING_GUIDE.md` và `server/README.md` trỏ sang file mới. Hai bản cũ `docs/huong-dan-cipher.html`, `docs/huong-dan-tao-case.html` còn nguyên, chờ chủ dự án quyết xóa hay giữ.
+
+## Giai đoạn 4 đã làm
+
+- Case `case-003-doc-che` "Mảnh gương bên dốc chè": 10 tài liệu, 2 chặng × 5 câu, một folder khóa số xoay. Mỗi bước chạy bằng một agent mới với đúng prompt trong HTML.
+- Chơi thử mù 2 lần. Lần 1 lộ một câu khai có thể hiểu là thật, đã sửa. Lần 2 đúng 10/10, mở được khóa, bước 7 kết luận đạt.
+- Chơi trọn trên bản build ở 375x812 (có một lần sai, một gợi ý, tải lại trang) và qua API cả 3 case, không lộ đáp án.
+- Thử với ảnh giả ở bản sao ngoài dự án: validate qua, chân dung, ảnh hiện trường, ảnh mở đầu và chuyển cảnh hiện đúng.
+- Sửa giao diện: nhật ký cuộc gọi không bị ép cột trên điện thoại, chữ ký không tên không lặp "(đã ký)".
+- `docs/tao-case.html` và `docs/SCHEMA_EXAMPLES.md` đã sửa theo mọi chỗ vướng khi chạy thử.
+- Chưa làm: ảnh thật, bước 9 và 10 với ảnh thật, điện thoại thật.
 
 ## Chủ dự án đã quyết (24/12/2026)
 

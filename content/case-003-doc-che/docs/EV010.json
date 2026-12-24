@@ -1,0 +1,100 @@
+{
+  "id": "EV010",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#1c3f94",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "Họp 01/11/2026"
+          },
+          {
+            "t": "text",
+            "text": "- Chốt lễ cắt băng 08:00 ngày 15/11/2026. Mời đủ các nhà có tên trên bia."
+          },
+          {
+            "t": "text",
+            "text": "- Có người đòi bắn pháo giấy. Mình bảo ai bắn người đó quét."
+          },
+          {
+            "t": "text",
+            "text": "- Hoa để bàn:"
+          },
+          {
+            "t": "s",
+            "text": "cúc vàng"
+          },
+          {
+            "t": "text",
+            "text": "đồng tiền, rẻ hơn."
+          },
+          {
+            "t": "text",
+            "text": "Ghi riêng, sau khi mọi người về:"
+          },
+          {
+            "t": "text",
+            "text": "T.B. ở lại nói chuyện. Khoản 86.000.000đ nhận hôm 02/10/2026 không phải mua đá ốp. T.B. nói đã gửi hết cho con trai ở Biên Hòa trả nợ quán. Xin khất tới Tết."
+          },
+          {
+            "t": "text",
+            "text": "Mình hỏi sao không nói từ đầu. T.B. ngồi im, vặn cái nắp bình trà."
+          }
+        ]
+      },
+      {
+        "paper": "ruled",
+        "ink": "#1c3f94",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "Họp 08/11/2026"
+          },
+          {
+            "t": "text",
+            "text": "- T.B. phát biểu khai mạc, Toản lo loa đài."
+          },
+          {
+            "t": "text",
+            "text": "- Kiên hỏi tiền cát, nhắc lại lần nữa là phải có hóa đơn."
+          },
+          {
+            "t": "text",
+            "text": "- Thuê ghế: còn thiếu 30 cái."
+          },
+          {
+            "t": "text",
+            "text": "- Mình đọc sổ thu chi, đọc hết,"
+          },
+          {
+            "t": "s",
+            "text": "trừ"
+          },
+          {
+            "t": "text",
+            "text": "không trừ khoản nào."
+          },
+          {
+            "t": "text",
+            "text": "Ghi riêng:"
+          },
+          {
+            "t": "text",
+            "text": "Hơn một tháng rồi mình chưa nói với ai. Người ta biết, người ta nói mình bao che cũng đúng."
+          },
+          {
+            "t": "text",
+            "text": "Thương thì thương. Tiền của làng thì vẫn là tiền của làng."
+          },
+          {
+            "t": "i",
+            "text": "Kẹp giữa hai trang: đơn thuốc nhỏ mắt, ghi \"ngày hai lần\", quên mua."
+          }
+        ]
+      }
+    ]
+  }
+}

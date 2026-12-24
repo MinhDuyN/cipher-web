@@ -218,9 +218,12 @@ function Signatures({ names }: { names: string[] }) {
               )}
               <SignatureMark name={fullName} />
             </div>
-            <p className="mt-0.5 text-[13.5px] font-semibold text-[#181715]">
-              {ht(fullName)}
-            </p>
+            {/* Chữ ký không rõ tên: nét ký đã ghi "(đã ký)", không lặp lại bên dưới. */}
+            {fullName !== '(đã ký)' && (
+              <p className="mt-0.5 text-[13.5px] font-semibold text-[#181715]">
+                {ht(fullName)}
+              </p>
+            )}
           </div>
         );
       })}
@@ -776,18 +779,18 @@ function SmsLog({ data }: { data: any }) {
           {record?.call?.map((call: string[], index: number) => (
             <div
               key={index}
-              className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-2 px-3 py-2.5 text-[13px]"
+              className="grid grid-cols-[3.5rem_1fr] items-center gap-x-2 gap-y-0.5 px-3 py-2.5 text-[13px] sm:grid-cols-[6.5rem_1fr_auto]"
             >
               <span className="font-mono text-xs text-[#526071] tabular-nums">
                 {ht(call[0])}
               </span>
               <span className="font-medium text-[#1b222a]">{ht(call[2])}</span>
               <span
-                className={
+                className={`col-start-2 sm:col-start-auto ${
                   call[1] === 'missed'
                     ? 'font-semibold text-[#b91c1c]'
                     : 'font-mono text-xs text-[#526071]'
-                }
+                }`}
               >
                 {call[1] === 'missed' ? 'Cuộc gọi nhỡ' : ht(call[3])}
               </span>

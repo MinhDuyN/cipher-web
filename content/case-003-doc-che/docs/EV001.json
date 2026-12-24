@@ -1,0 +1,267 @@
+{
+  "id": "EV001",
+  "mau": "mau-giay-to-co-quan",
+  "parts": [
+    {
+      "label": "Phần 1 · Biên bản khám nghiệm",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "letterhead",
+              "left": [
+                "CÔNG AN TỈNH LÂM ĐỒNG",
+                "CƠ QUAN CẢNH SÁT ĐIỀU TRA",
+                "Số: 01/BB-HT"
+              ],
+              "date": "Lộc Sương, ngày 14/11/2026"
+            },
+            {
+              "t": "title",
+              "text": "BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG",
+              "sub": "Đầu dốc thôn Dốc Chè, xã Lộc Sương · Bắt đầu 21:40 ngày 14/11/2026"
+            },
+            {
+              "t": "h",
+              "text": "1. Nạn nhân"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Mục",
+                  "Ghi nhận"
+                ],
+                [
+                  "Họ tên",
+                  "Trịnh Thị Nguyệt, sinh năm 1963 (63 tuổi)"
+                ],
+                [
+                  "Nghề nghiệp",
+                  "Giáo viên tiểu học đã nghỉ hưu, thủ quỹ ban xây cổng thôn"
+                ],
+                [
+                  "Người thân",
+                  "Cháu ruột Trịnh Bá Toản và vợ là Phan Thị Diệu, sống cùng nhà"
+                ],
+                [
+                  "Số điện thoại",
+                  "0900 000 001"
+                ],
+                [
+                  "Người phát hiện",
+                  "Chị Phan Thị Diệu, lúc 20:52, gọi cấp cứu ngay sau đó"
+                ],
+                [
+                  "Tình trạng",
+                  "Mất trên đường đưa đi cấp cứu"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "text": "2. Dấu vết trên người, theo nhân viên y tế bàn giao"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Vị trí",
+                  "Ghi nhận"
+                ],
+                [
+                  "Cẳng chân phải",
+                  "Một vết va hẹp, bề ngang chừng 8 cm, thấp hơn đầu gối, ngang tầm bánh trước xe máy"
+                ],
+                [
+                  "Đùi, hông, lưng",
+                  "Không có vết va"
+                ],
+                [
+                  "Sau đầu",
+                  "Một vết dập do đập xuống mép đường"
+                ],
+                [
+                  "Hai bàn tay",
+                  "Lòng tay phải có vết hằn ngang, còn mới"
+                ],
+                [
+                  "Quần áo",
+                  "Áo len xanh rêu, quần vải đen. Khăn len xám bị tưa một đầu, thiếu sợi"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "text": "3. Mặt đường và lề đất"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Mục",
+                  "Ghi nhận"
+                ],
+                [
+                  "Mặt đường",
+                  "Nhựa, khô. Cỏ hai bên lề có sương"
+                ],
+                [
+                  "Ánh sáng",
+                  "Không có đèn đường trong khoảng 200 m"
+                ],
+                [
+                  "Vệt bánh trên lề đất",
+                  "Vệt hẹp của xe máy. Xe đi qua một lượt, vòng lại trên lề, rồi chạy thẳng tới chỗ nạn nhân ngã"
+                ],
+                [
+                  "Vệt phanh",
+                  "Không có, cả trên đất lẫn trên nhựa"
+                ],
+                [
+                  "Dấu chân",
+                  "Nhiều, chồng lên nhau. Người trong thôn đã tới đông trước tổ công tác"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "text": "4. Đồ vật thu tại chỗ"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Đồ vật",
+                  "Nơi thấy"
+                ],
+                [
+                  "Dép quai hậu nâu, một chiếc",
+                  "Mép đường. Chiếc còn lại vẫn ở chân nạn nhân"
+                ],
+                [
+                  "Mảnh gương, cạnh dài chừng 6 cm, một đầu dính băng keo đỏ",
+                  "Trên mặt nhựa, sát chiếc dép"
+                ],
+                [
+                  "Kính lão có dây",
+                  "Trong cỏ, tròng còn nguyên"
+                ],
+                [
+                  "Túi vải trắng ngà",
+                  "Trong luống chè, cách mép đường chừng 4 m, bị lá che"
+                ],
+                [
+                  "Điện thoại của nạn nhân",
+                  "Trong túi áo len, vỡ màn hình, không mở lên được"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Trong túi vải có: một cuốn sổ quỹ bìa xanh, hai cây bút bi, hộp kẹo bạc hà, chùm chìa khóa nhà, ví có 340.000đ."
+            },
+            {
+              "t": "h",
+              "text": "5. Người dân cung cấp"
+            },
+            {
+              "t": "p",
+              "text": "- Một người đi bộ từ cuộc họp về kể: khoảng 20:15 thấy xe tải chở chè anh Đặng Văn Kiên hay lái chạy qua đầu dốc, về hướng xưởng."
+            },
+            {
+              "t": "p",
+              "text": "- Chị Diệu cho xem tin nhắn cô Nguyệt gửi lúc 20:26: \"Cô về đây, con khỏi chờ cơm.\""
+            },
+            {
+              "t": "p",
+              "text": "- Một hộ gần đó báo mất con chó vàng từ chiều, nhờ công an để ý giúp."
+            },
+            {
+              "t": "h",
+              "text": "6. Khoảng cách đo theo đường xe chạy"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Đoạn",
+                  "Số km"
+                ],
+                [
+                  "Nhà anh Toản tới tiệm sửa xe ông Sửu",
+                  "Sát vách"
+                ],
+                [
+                  "Nhà anh Toản, tiệm ông Sửu tới đầu dốc",
+                  "1,5"
+                ],
+                [
+                  "Đầu dốc tới nhà văn hóa, phía bên kia dốc",
+                  "0,5"
+                ],
+                [
+                  "Đầu dốc tới xưởng chè, cùng hướng nhà văn hóa",
+                  "9"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Nhật ký cuộc gọi đang chờ nhà mạng."
+            },
+            {
+              "t": "p",
+              "text": "Cán bộ lập biên bản: Hồ Quang Lâm, 41 tuổi, cán bộ điều tra, SĐT 0900 000 006"
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Cán bộ lập biên bản: Hồ Quang Lâm"
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Phần 2 · Ảnh hiện trường",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "p": {
+          "title": "Mép đường đầu dốc, nhìn về phía luống chè",
+          "src": "images/case-003-doc-che_EV001_01.png",
+          "time": "14/11/2026 21:40",
+          "desc": "Chụp chếch từ trên xuống bằng đèn của tổ công tác. Mép nhựa chạy chéo qua khung, bên trái là lề đất và cỏ, xa hơn là luống chè tối. Một chiếc dép quai hậu nâu nằm nghiêng giữa ảnh. Sát bên phải dép là mảnh gương quấn băng keo đỏ. Không có người trong khung.",
+          "tags": [
+            {
+              "n": 1,
+              "x": 48,
+              "y": 52,
+              "label": "Dép quai hậu nâu, quai chưa đứt"
+            },
+            {
+              "n": 2,
+              "x": 61,
+              "y": 54,
+              "label": "Mảnh gương dính băng keo đỏ, bên phải chiếc dép chừng một gang tay"
+            },
+            {
+              "n": 3,
+              "x": 31,
+              "y": 24,
+              "label": "Cọc tiêu sơn trắng, chân cọc có vết nứt cũ"
+            },
+            {
+              "n": 4,
+              "x": 17,
+              "y": 68,
+              "label": "Vỏ hộp sữa bạc màu, dính đất khô"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
