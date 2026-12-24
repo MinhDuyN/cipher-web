@@ -7,15 +7,15 @@ Chat mới: đọc file này trước, rồi làm tiếp ở mục "Bước kế
 | Giai đoạn | Trạng thái |
 |---|---|
 | 1. Kiểm tra | Xong 24/12/2026 |
-| 2. Bổ sung | Xong 24/12/2026 trên nhánh `giai-doan-2`, chưa push, chờ duyệt |
-| 3. `docs/tao-case.html` | Chưa làm |
+| 2. Bổ sung | Xong 24/12/2026 trên nhánh `giai-doan-2`, chưa push |
+| 3. `docs/tao-case.html` | Xong 24/12/2026, chờ duyệt |
 | 4. Chạy thử quy trình bằng một case nhỏ | Chưa làm |
 
 Quy tắc: xong mỗi giai đoạn thì dừng, chờ chủ dự án duyệt. Trước giai đoạn 2 phải commit hoặc tạo nhánh mới. Không viết lại từ đầu, case cũ phải vẫn chạy. Không sao chép truyện, ảnh, thiết kế từ nơi khác.
 
 ## Bước kế tiếp
 
-Chờ chủ dự án duyệt giai đoạn 2. Sau đó làm giai đoạn 3: `docs/tao-case.html`, lấy `docs/huong-dan-cipher.html` làm nền và sửa cho khớp code thật.
+Chờ chủ dự án duyệt giai đoạn 3. Sau đó làm giai đoạn 4: một case nhỏ (khoảng 10 tài liệu, 2 chặng) theo đúng `docs/tao-case.html`, vướng đâu sửa cả trong HTML.
 
 ## Kết quả lệnh (24/12/2026, Node 24.15, pnpm 11.5)
 
@@ -41,6 +41,14 @@ Chờ chủ dự án duyệt giai đoạn 2. Sau đó làm giai đoạn 3: `docs
 7. `validate.mjs`: bắt thêm các lỗi làm người chơi kẹt; soát được thư mục nháp bằng `node validate.mjs <thư-mục>`.
 8. `security:imports`: danh sách khớp code; HTML trong `docs/` không cần khai báo.
 9. Ảnh kết chỉ gửi sau khi phá án, qua URL ký theo phiên.
+
+## Giai đoạn 3 đã làm
+
+- `docs/tao-case.html`: 11 bước, tự điền Case ID, ý tưởng, quy mô vào prompt; nhớ bước đã xong trên máy; có prompt sửa lỗi khi phải quay lại.
+- Đã đối chiếu bằng script: lệnh, đường dẫn, field trong prompt đều có trong project (trừ file do chính quy trình tạo ra).
+- Đã thử trên bản sao dự án: thêm case thứ ba chép từ case-002, không sửa code, validate và 30 test server qua, API liệt kê đủ 3 case.
+- Đã bấm thử trang trong trình duyệt ở 375px và 1100px. Chưa chạy prompt nào với agent thật, đó là việc của giai đoạn 4.
+- `docs/CASE_AUTHORING_GUIDE.md` và `server/README.md` trỏ sang file mới. Hai bản cũ `docs/huong-dan-cipher.html`, `docs/huong-dan-tao-case.html` còn nguyên, chờ chủ dự án quyết xóa hay giữ.
 
 ## Chủ dự án đã quyết (24/12/2026)
 

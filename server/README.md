@@ -14,7 +14,7 @@ Trong `vite.config.ts`, frontend proxy các route `/api` và `/files` sang `http
 
 - **Case runtime đang phát hành:** đặt file khai báo tại `server/cases/<case-id>.json` và tài nguyên đi kèm tại `content/<case-id>/` (`docs/`, `images/`, và `audio/` hoặc `video/` nếu có). Backend quét lại `server/cases/*.json` theo từng request nên case mới tự xuất hiện trên `/api/cases` mà không cần sửa danh mục ở frontend.
 - **Bộ mẫu tham khảo (`content/case-mau/`):** chứa `case.json`, `docs/EV001..EV012.json` và media minh họa tối giản để làm chuẩn schema và chạy test kỹ thuật. Thư mục này **không** nằm trong `server/cases/` nên không bao giờ được nạp làm vụ án runtime.
-- **Quy trình tạo case mới chuẩn:** mở [`docs/huong-dan-tao-case.html`](../docs/huong-dan-tao-case.html) và đối chiếu các tài liệu [`docs/CASE_AUTHORING_GUIDE.md`](../docs/CASE_AUTHORING_GUIDE.md), [`docs/SCHEMA_EXAMPLES.md`](../docs/SCHEMA_EXAMPLES.md), [`docs/TEMPLATE_CATALOG.md`](../docs/TEMPLATE_CATALOG.md).
+- **Quy trình tạo case mới chuẩn:** mở [`docs/tao-case.html`](../docs/tao-case.html) và đối chiếu các tài liệu [`docs/CASE_AUTHORING_GUIDE.md`](../docs/CASE_AUTHORING_GUIDE.md), [`docs/SCHEMA_EXAMPLES.md`](../docs/SCHEMA_EXAMPLES.md), [`docs/TEMPLATE_CATALOG.md`](../docs/TEMPLATE_CATALOG.md).
 
 ## Cơ chế kỹ thuật của Server
 

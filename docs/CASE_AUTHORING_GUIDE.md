@@ -1,6 +1,6 @@
 # Hướng dẫn viết case Cipher
 
-> **Quy trình đầy đủ từng bước & bộ prompt tạo case mới:** mở trực tiếp [`docs/huong-dan-tao-case.html`](huong-dan-tao-case.html) trên trình duyệt. Tài liệu này tóm tắt cấu trúc runtime, các renderer đang hỗ trợ và quy ước đặt tên media.
+> **Quy trình đầy đủ từng bước & bộ prompt tạo case mới:** mở trực tiếp [`docs/tao-case.html`](tao-case.html) trên trình duyệt. Tài liệu này tóm tắt cấu trúc runtime, các renderer đang hỗ trợ và quy ước đặt tên media.
 
 ## Renderer evidence
 
@@ -59,11 +59,11 @@ Backend dùng [assets.mjs](../server/assets.mjs) để tự tìm asset theo `cas
 
 ## Checklist 5 bước tích hợp case mới
 
-1. Thiết kế `spec.md` theo quy trình trong [`docs/huong-dan-tao-case.html`](huong-dan-tao-case.html) (chốt đáp án, nhân vật, timeline và nhiệm vụ trước khi viết từng tài liệu).
-2. Tạo `server/cases/<case-id>.json` từ mục `C2` của `spec.md`; đối chiếu cấu trúc với [`content/case-mau/case.json`](../content/case-mau/case.json).
+1. Thiết kế `spec.md` theo quy trình trong [`docs/tao-case.html`](tao-case.html) (chốt đáp án, nhân vật, timeline và nhiệm vụ trước khi viết từng tài liệu).
+2. Tạo `server/cases/<case-id>.json` từ `spec.md` và `tai-lieu.md`; đối chiếu cấu trúc với [`content/case-mau/case.json`](../content/case-mau/case.json).
 3. Xuất các file JSON tài liệu vào `content/<case-id>/docs/EVxxx.json`, khớp `template` và `data.source`.
 4. Đặt ảnh/media vào `content/<case-id>/images/` (và `audio/`, `video/` nếu dùng) theo đúng quy ước `<case-id>_<EV/NV-code>_<NN>.<ext>`.
-5. Chạy `pnpm validate:cases`, `pnpm typecheck`, `node --test server/test.mjs`, sau đó mở backend (`pnpm exec node server/server.mjs`) và frontend (`pnpm dev`) để chơi kiểm thử đến phần kết.
+5. Chạy `pnpm validate:cases`, `pnpm typecheck`, `pnpm test`, `node --test server/test.mjs server/validate.test.mjs`, sau đó chạy `pnpm start` và mở `http://localhost:3001/cases/<case-id>` để chơi kiểm thử đến phần kết.
 
 ## Tài liệu đi kèm và lưu ý bổ sung
 
