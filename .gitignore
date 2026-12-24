@@ -35,6 +35,9 @@ temp/
 *.log
 logs/
 
+# Share mode: invite key, signing key, friends' saves
+server/share/
+
 # Local database / backups
 *.db
 *.sqlite

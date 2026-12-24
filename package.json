@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "start": "pnpm run build && node server/server.mjs",
+    "share": "pnpm run build && node server/share.mjs",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",

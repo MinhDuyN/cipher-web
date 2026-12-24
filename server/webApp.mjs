@@ -1,5 +1,6 @@
 import { createReadStream, statSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
+import { pipeline } from 'node:stream';
 
 // Phục vụ bản build trong dist/ cùng cổng với API. Chỉ đọc trong dist/,
 // nên file case, spec và code server không bao giờ ra tới trình duyệt.
@@ -74,6 +75,6 @@ export function serveWebApp(req, res, distDirectory, pathname) {
     'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',
   });
   if (req.method === 'HEAD') res.end();
-  else createReadStream(file).pipe(res);
+  else pipeline(createReadStream(file), res, () => {});
   return true;
 }
