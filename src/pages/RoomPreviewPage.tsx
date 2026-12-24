@@ -1158,7 +1158,7 @@ function RoomPreviewWorkspace({
   };
 
   return (
-    <div className="room-preview-theme flex h-screen w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
+    <div className="room-preview-theme flex h-dvh w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
       <CommandBar
         caseHeader={caseHeader}
         completedMissionsCount={completedMissionsCount}

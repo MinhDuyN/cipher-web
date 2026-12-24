@@ -7,13 +7,13 @@ interface BasicOperationsPanelProps {
 const OPERATIONS_GUIDE = [
   {
     operation: 'Tạo liên kết',
-    interaction: 'Giữ Shift và nhấp lần lượt vào hai thẻ chứng cứ',
-    shortcut: 'Shift + Click',
+    interaction: 'Giữ Shift và nhấp lần lượt vào hai thẻ chứng cứ. Trên điện thoại: chạm nút Nối dây ở góc dưới rồi chạm lần lượt hai thẻ',
+    shortcut: 'Shift + Click / Nối dây',
   },
   {
     operation: 'Mở chứng cứ',
-    interaction: 'Nhấn đúp vào thẻ chứng cứ (hoặc bấm nút Xem tài liệu)',
-    shortcut: 'Double-Click',
+    interaction: 'Nhấp vào thẻ chứng cứ (hoặc bấm nút Xem tài liệu trong thư viện)',
+    shortcut: 'Click',
   },
   {
     operation: 'Di chuyển chứng cứ',
@@ -117,7 +117,7 @@ export function BasicOperationsPanel({ onClose }: BasicOperationsPanelProps) {
               <strong className="text-ink-primary">Đặt lại góc nhìn:</strong> Nhấp chuột phải vào
               vùng trống trên bảng hoặc mở mục <em>Cài đặt</em> ở góc trên bên phải.
             </li>
-            <li>
+            <li className="pointer-coarse:hidden">
               <strong className="text-ink-primary">Toàn màn hình:</strong> Nhấn phím{' '}
               <kbd className="rounded border border-hairline-strong bg-charcoal px-1.5 py-0.5 font-mono text-[10px] text-brass-soft">
                 F11
@@ -130,8 +130,8 @@ export function BasicOperationsPanel({ onClose }: BasicOperationsPanelProps) {
         <div className="flex items-start gap-2 rounded border border-hairline bg-obsidian/60 p-3.5 text-[11px] leading-relaxed text-ink-muted">
           <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brass/80" />
           <span>
-            Trên thiết bị cảm ứng (không có phím Shift), bạn có thể dùng biểu tượng nối liên kết
-            nhanh ngay trên thẻ chứng cứ khi thẻ đang được chọn.
+            Trên thiết bị cảm ứng (không có phím Shift và con lăn chuột), dùng các nút Nối dây và
+            phóng to, thu nhỏ ở góc dưới bên trái của bảng.
           </span>
         </div>
       </div>

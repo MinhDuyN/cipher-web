@@ -69,10 +69,6 @@ export function EvidenceLibraryPanel({
   const unlockedCount = evidenceItems.filter(
     (item) => item.status !== 'LOCKED',
   ).length;
-  const visibleEvidenceItems = evidenceItems.filter(
-    (item) =>
-      item.status === 'LOCKED' || getEffectiveStatus(item) !== 'PINNED',
-  );
 
   const toggleCategory = (key: EvidenceCategory) => {
     setExpandedCategories((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -104,7 +100,7 @@ export function EvidenceLibraryPanel({
 
       <div className="flex-1 space-y-2.5 overflow-y-auto p-4">
         {EVIDENCE_CATEGORY_META.map((category) => {
-          const groupItems = visibleEvidenceItems.filter(
+          const groupItems = evidenceItems.filter(
             (item) => item.category === category.key,
           );
           const newCount = groupItems.filter(

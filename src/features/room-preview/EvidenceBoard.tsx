@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react';
-import { Maximize2, Minus, Plus, X } from 'lucide-react';
+import { Link2, Maximize2, Minus, Plus, X } from 'lucide-react';
 import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
@@ -42,6 +42,29 @@ interface EvidenceBoardProps {
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 1.75;
 const DRAG_THRESHOLD_PX = 4;
+const NARROW_BOARD_PX = 640;
+const NARROW_BOARD_ZOOM = 0.6;
+const NARROW_BOARD_MARGIN_PX = 16;
+
+/** Màn hình hẹp: thu nhỏ và đưa thẻ góc trên trái vào sát mép, thay vì chừa lề như máy tính. */
+export function getInitialBoardView(
+  boardWidth: number,
+  cardPositions: readonly { readonly x: number; readonly y: number }[],
+): { zoom: number; pan: { x: number; y: number } } {
+  if (boardWidth === 0 || boardWidth >= NARROW_BOARD_PX || cardPositions.length === 0) {
+    return { zoom: 1, pan: { x: 32, y: 24 } };
+  }
+  const top = Math.min(...cardPositions.map((position) => position.y));
+  const firstRow = cardPositions.filter((position) => position.y < top + BOARD_CARD_HEIGHT);
+  const left = Math.min(...firstRow.map((position) => position.x));
+  return {
+    zoom: NARROW_BOARD_ZOOM,
+    pan: {
+      x: Math.round(NARROW_BOARD_MARGIN_PX - left * NARROW_BOARD_ZOOM),
+      y: Math.round(NARROW_BOARD_MARGIN_PX - top * NARROW_BOARD_ZOOM),
+    },
+  };
+}
 
 export function EvidenceBoard({
   sessionId,
@@ -64,6 +87,7 @@ export function EvidenceBoard({
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 32, y: 24 });
   const [linkSourceId, setLinkSourceId] = useState<string | null>(null);
+  const [linkMode, setLinkMode] = useState(false);
   const [feedbackNotice, setFeedbackNotice] = useState<string | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
   const [lockedFolderPositions, setLockedFolderPositions] = useState<Record<string, BoardPosition>>(() => {
@@ -100,7 +124,7 @@ export function EvidenceBoard({
   const zoomRef = useRef(zoom);
   const panRef = useRef(pan);
   const evidenceStatesRef = useRef(evidenceStates);
-  const linkSourceIdRef = useRef(linkSourceId);
+  const isLinkingRef = useRef(false);
   const showPinRotationRef = useRef(settings.showPinRotation);
   const onSelectEvidenceRef = useRef(onSelectEvidence);
   const onMoveEvidenceRef = useRef(onMoveEvidence);
@@ -108,7 +132,7 @@ export function EvidenceBoard({
   zoomRef.current = zoom;
   panRef.current = pan;
   evidenceStatesRef.current = evidenceStates;
-  linkSourceIdRef.current = linkSourceId;
+  isLinkingRef.current = linkMode || linkSourceId !== null;
   showPinRotationRef.current = settings.showPinRotation;
   onSelectEvidenceRef.current = onSelectEvidence;
   onMoveEvidenceRef.current = onMoveEvidence;
@@ -130,11 +154,30 @@ export function EvidenceBoard({
 
   const justDraggedRef = useRef(false);
 
+  const pinnedItemsRef = useRef(pinnedItems);
+  pinnedItemsRef.current = pinnedItems;
+
   const resetView = useCallback(() => {
-    setZoom(1);
-    setPan({ x: 32, y: 24 });
+    const view = getInitialBoardView(
+      containerRef.current?.clientWidth ?? 0,
+      pinnedItemsRef.current.flatMap((item) => {
+        const state = evidenceStatesRef.current[item.id];
+        return state ? [state.boardPosition] : [];
+      }),
+    );
+    setZoom(view.zoom);
+    setPan(view.pan);
     setContextMenu(null);
   }, []);
+
+  const cancelLinking = useCallback(() => {
+    setLinkSourceId(null);
+    setLinkMode(false);
+  }, []);
+
+  useLayoutEffect(() => {
+    resetView();
+  }, [resetView]);
 
   useEffect(() => {
     if (resetViewSignal > 0) {
@@ -151,13 +194,13 @@ export function EvidenceBoard({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setLinkSourceId(null);
+        cancelLinking();
         setContextMenu(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [cancelLinking]);
 
   // Non-passive wheel listener so board zoom (including Ctrl+wheel) NEVER zooms the browser page
   useEffect(() => {
@@ -223,7 +266,7 @@ export function EvidenceBoard({
         `Đã tạo liên kết ${sourceCode} ↔ ${targetItem.code}. Nhấp vào nhãn liên kết để chỉnh sửa.`,
       );
     }
-    setLinkSourceId(null);
+    cancelLinking();
   };
 
   const handleBoardPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -239,7 +282,8 @@ export function EvidenceBoard({
 
     setContextMenu(null);
     onSelectEvidence(null);
-    if (linkSourceId) {
+    // Ở chế độ Nối dây, kéo bảng để tìm thẻ thứ hai thì không được mất thẻ thứ nhất.
+    if (linkSourceId && !linkMode) {
       setLinkSourceId(null);
     }
 
@@ -264,7 +308,7 @@ export function EvidenceBoard({
       setContextMenu(null);
 
       // Shift+Click or active link-source click should not start dragging
-      if (e.shiftKey || linkSourceIdRef.current) {
+      if (e.shiftKey || isLinkingRef.current) {
         return;
       }
 
@@ -364,7 +408,7 @@ export function EvidenceBoard({
 
       if (justDraggedRef.current) return;
 
-      if (e.shiftKey || linkSourceIdRef.current) {
+      if (e.shiftKey || isLinkingRef.current) {
         completeOrStartLinkRef.current(id);
         return;
       }
@@ -408,7 +452,7 @@ export function EvidenceBoard({
       className={[
         'relative h-full w-full flex-1 overflow-hidden touch-none',
         settings.showGrid ? 'studio-board-texture' : 'studio-board-plain',
-        linkSourceId ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing',
+        linkMode || linkSourceId ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing',
       ].join(' ')}
     >
       {/* Subtle board corner frame cues */}
@@ -556,7 +600,7 @@ export function EvidenceBoard({
       )}
 
       {/* Link source selection feedback banner */}
-      {linkSourceItem && (
+      {(linkSourceItem || linkMode) && (
         <div
           data-board-hud="true"
           role="status"
@@ -564,12 +608,18 @@ export function EvidenceBoard({
         >
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#D26464]" />
           <span className="truncate">
-            Đang chọn nguồn: <strong className="font-mono text-brass-soft">{linkSourceItem.code}</strong> —
-            Giữ <kbd className="rounded border border-hairline-strong bg-obsidian px-1 font-mono text-[10px]">Shift</kbd> và nhấp thẻ thứ hai để tạo liên kết
+            {linkSourceItem ? (
+              <>
+                <strong className="font-mono text-brass-soft">{linkSourceItem.code}</strong> ↔ chọn
+                thẻ thứ hai để nối dây
+              </>
+            ) : (
+              'Chọn thẻ đầu tiên để nối dây'
+            )}
           </span>
           <button
             type="button"
-            onClick={() => setLinkSourceId(null)}
+            onClick={cancelLinking}
             className="rounded p-0.5 text-ink-muted hover:text-ink-primary"
             aria-label="Hủy tạo liên kết"
           >
@@ -579,7 +629,7 @@ export function EvidenceBoard({
       )}
 
       {/* Transient feedback notice */}
-      {!linkSourceItem && feedbackNotice && (
+      {!linkSourceItem && !linkMode && feedbackNotice && (
         <div
           data-board-hud="true"
           role="status"
@@ -659,6 +709,21 @@ export function EvidenceBoard({
           title="Phóng to bảng"
         >
           <Plus className="h-3.5 w-3.5" />
+        </button>
+        {/* Màn hình cảm ứng không có phím Shift nên cần nút riêng */}
+        <button
+          type="button"
+          onClick={() => (linkMode || linkSourceId ? cancelLinking() : setLinkMode(true))}
+          aria-pressed={linkMode || linkSourceId !== null}
+          className={[
+            'hidden items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-medium pointer-coarse:inline-flex',
+            linkMode || linkSourceId
+              ? 'border-brass bg-brass text-obsidian'
+              : 'border-hairline-strong text-ink-primary',
+          ].join(' ')}
+        >
+          <Link2 className="h-3.5 w-3.5" />
+          Nối dây
         </button>
       </div>
 

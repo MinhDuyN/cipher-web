@@ -11,7 +11,7 @@ export function FullscreenOnboardingBanner({
     <div
       role="status"
       aria-label="Khuyến nghị chế độ toàn màn hình"
-      className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-md rounded-lg border border-brass/50 bg-charcoal/95 p-4 shadow-2xl backdrop-blur-md"
+      className="pointer-coarse:hidden fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-md rounded-lg border border-brass/50 bg-charcoal/95 p-4 shadow-2xl backdrop-blur-md"
     >
       <div className="flex items-start gap-3">
         <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded border border-brass/40 bg-brass/15 text-brass">

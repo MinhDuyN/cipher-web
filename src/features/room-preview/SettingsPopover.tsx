@@ -160,7 +160,7 @@ export function SettingsPopover({
             onReopenFullscreenGuide();
             onClose();
           }}
-          className="inline-flex w-full items-center justify-center gap-2 rounded border border-hairline-strong bg-obsidian px-3 py-2 text-xs font-medium text-ink-primary transition-colors hover:border-brass/60 hover:text-brass-soft"
+          className="pointer-coarse:hidden inline-flex w-full items-center justify-center gap-2 rounded border border-hairline-strong bg-obsidian px-3 py-2 text-xs font-medium text-ink-primary transition-colors hover:border-brass/60 hover:text-brass-soft"
         >
           <Maximize className="h-3.5 w-3.5 text-brass" />
           Hướng dẫn toàn màn hình (F11)
