@@ -5,6 +5,17 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { join, resolve } from 'node:path';
+import { createServer } from 'node:net';
+
+// Mượn hệ điều hành cấp cho một cổng trống rồi trả lại ngay, để game nghe trên đó.
+const freePort = () => new Promise((ok, fail) => {
+  const probe = createServer();
+  probe.on('error', fail);
+  probe.listen(0, '127.0.0.1', () => {
+    const { port } = probe.address();
+    probe.close(() => ok(port));
+  });
+});
 
 // Vụ án bạn bè được thấy. Vụ chưa đủ ảnh thì để ngoài danh sách này.
 const SHARED_CASES = ['case-001-dem-mua-ben-co-chin', 'case-002-con-cua-me'];
@@ -35,12 +46,16 @@ async function startGame() {
   };
 
   process.env.HOST = '127.0.0.1';
-  process.env.PORT = process.env.SHARE_PORT ?? '3100';
+  // SHARE_PORT: một số cố định, hoặc "auto" để tự tìm một cổng trống trên máy này.
+  // Cổng chỉ mở ở 127.0.0.1 nên không hiện ra mạng; đổi số chỉ để khỏi trùng phần mềm khác.
+  const wanted = process.env.SHARE_PORT ?? '3100';
+  process.env.PORT = String(wanted === 'auto' ? await freePort() : wanted);
   process.env.DB_PATH = join(directory, 'game.db');
   process.env.ASSET_SIGNING_SECRET = secret('asset.key');
   process.env.SHARE_INVITE_KEY = secret('invite.key');
   process.env.SHARE_CASES = SHARED_CASES.join(',');
   await import('./server.mjs');
+  console.log(`Game đang nghe ở cổng ${process.env.PORT}. Trỏ tunnel (ngrok/Tailscale) vào cổng này.`);
   console.log(`Phần cuối của link mời: /moi/${process.env.SHARE_INVITE_KEY}`);
   console.log('Muốn đổi link mời: tắt game, xóa server/share/invite.key rồi chạy lại.');
 }

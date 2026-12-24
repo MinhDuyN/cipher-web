@@ -23,6 +23,7 @@ Trong `vite.config.ts`, frontend proxy các route `/api` và `/files` sang `http
 - **Link mời:** chỉ vào được qua `/moi/<khóa>`; không có cookie của link mời thì mọi đường dẫn trả 403. Đổi link bằng cách xóa `server/share/invite.key` rồi chạy lại.
 - **Cách ly:** `server/share.mjs` chạy game với `--permission`, chỉ đọc `server/`, `content/`, `dist/`, `public/`, chỉ ghi `server/share/`, không chạy được chương trình khác. Cổng 3100 chỉ nghe từ chính máy này nên phải có tunnel trỏ vào thì bên ngoài mới tới được.
 - **Giới hạn thao tác:** đặt trong `server/shareGuard.mjs` (mật khẩu 10 lần/phút, đáp án và gợi ý 20 lần/phút, 20 phiên mới/giờ cho mỗi người).
+- **Cổng:** mặc định 3100. Đổi bằng biến `SHARE_PORT` (một số, hoặc `auto` để tự tìm cổng trống). Cổng chỉ mở ở 127.0.0.1 nên không hiện ra mạng.
 - **Vụ án được thấy:** danh sách `SHARED_CASES` trong `server/share.mjs`.
 - `server/share/` chứa khóa và tiến trình của người chơi, không được commit.
 
