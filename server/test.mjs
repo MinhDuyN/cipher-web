@@ -344,7 +344,8 @@ test('case assets resolve by case/code and only presentation art is public', () 
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'cover-1', publicCharacterCodes));
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'intro-1', publicCharacterCodes));
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'transition-1', publicCharacterCodes));
-  assert.ok(getPublicCaseAsset(contentDir, c.id, 'ending-1', publicCharacterCodes));
+  // ảnh kết chỉ gửi qua URL ký theo phiên sau khi phá án
+  assert.equal(getPublicCaseAsset(contentDir, c.id, 'ending-1', publicCharacterCodes), null);
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'nv1-1', publicCharacterCodes));
   assert.equal(getPublicCaseAsset(contentDir, c.id, 'ev3-1', publicCharacterCodes), null);
 });

@@ -23,7 +23,7 @@ import type {
   SessionBoardState,
   SessionEvidenceState,
 } from '@/types/domain';
-import type { PublicPlayerAssetRef } from '@/types/domain/asset';
+import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
 import { GameApiError, gameApi, type GameView } from '@/services/gameApi';
 import type {
   PreviewConclusionOption,
@@ -88,7 +88,7 @@ export interface SessionGameFlow {
     readonly cover?: readonly PublicPlayerAssetRef[];
     readonly intro: readonly PublicPlayerAssetRef[];
     readonly transitions: readonly PublicPlayerAssetRef[];
-    readonly ending: readonly PublicPlayerAssetRef[];
+    readonly ending: readonly PlayerAssetRef[];
   };
   readonly recaps: readonly { title: string; outro: string; explain: string }[];
   readonly ending: readonly { title: string; text: string }[] | null;

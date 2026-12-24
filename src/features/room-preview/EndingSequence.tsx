@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
-import type { PublicPlayerAssetRef } from '@/types/domain/asset';
+import type { PlayerAssetRef } from '@/types/domain/asset';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface EndingEntry {
@@ -17,7 +17,7 @@ interface EndingBeat extends EndingEntry {
 
 interface EndingSequenceProps {
   entries: readonly EndingEntry[];
-  asset?: PublicPlayerAssetRef;
+  asset?: PlayerAssetRef;
   score: number;
   onFinish: () => void;
 }
@@ -59,7 +59,8 @@ function splitEndingEntry(entry: EndingEntry): string[] {
 
 export function EndingSequence({ entries, asset, score, onFinish }: EndingSequenceProps) {
   const [activeBeat, setActiveBeat] = useState(0);
-  const assetUrl = asset ? getValidatedAssetDeliveryUrl(asset) : null;
+  // Giữ nguyên URL lúc mở màn kết: đọc lâu quá hạn ký thì ảnh đã tải vẫn còn.
+  const [assetUrl] = useState(() => (asset ? getValidatedAssetDeliveryUrl(asset) : null));
   const beats = useMemo<EndingBeat[]>(
     () => entries.flatMap((entry, sectionIndex) => {
       const sectionBeats = splitEndingEntry(entry);

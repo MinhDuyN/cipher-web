@@ -164,7 +164,8 @@ const hydrateEvidence = (e, c, sessionId) => {
   };
 };
 const assetsLabel = (index, count) => count > 1 ? ` · ảnh ${index + 1}` : '';
-const caseUiAssets = c => ({
+// Ảnh kết chỉ gửi khi đã phá án, qua đường dẫn ký theo phiên như ảnh chứng cứ.
+const caseUiAssets = (c, state, sessionId) => ({
   cover: getCaseAssetsForCode(content, c.id, 'cover').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · ảnh bìa ${index + 1}`),
   ),
@@ -174,14 +175,14 @@ const caseUiAssets = c => ({
   transitions: getCaseAssetsForCode(content, c.id, 'transition').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · chuyển cảnh ${index + 1}`),
   ),
-  ending: getCaseAssetsForCode(content, c.id, 'ending').map((asset, index) =>
-    publicAssetRef(asset, 'ui', `${c.title} · kết thúc ${index + 1}`),
+  ending: (state.done ? getCaseAssetsForCode(content, c.id, 'ending') : []).map((asset, index) =>
+    privateAssetRef(asset, sessionId, 'ui', `${c.title} · kết thúc ${index + 1}`),
   ),
 });
 const hydratePlayerView = (c, state, sessionId) => {
   const playerView = view(c, state);
   playerView.evidence = playerView.evidence.map(e => hydrateEvidence(e, c, sessionId));
-  playerView.case = { ...playerView.case, uiAssets: caseUiAssets(c) };
+  playerView.case = { ...playerView.case, uiAssets: caseUiAssets(c, state, sessionId) };
   return playerView;
 };
 const signAsset = (sessionId, assetId, expires) => createHmac('sha256', assetSigningSecret)
@@ -262,11 +263,14 @@ createServer(async (req, res) => {
       const state = JSON.parse(row.state);
       const expires = requestUrl.searchParams.get('expires') ?? '';
       const token = requestUrl.searchParams.get('token') ?? '';
-      if (!evidence || !isEvidenceAssetUnlocked(state, evidence.id) || !isValidAssetSignature(id, assetId, expires, token))
+      const isEnding = /^ending-\d+$/.test(assetId);
+      const unlocked = isEnding ? state.done : evidence && isEvidenceAssetUnlocked(state, evidence.id);
+      if (!unlocked || !isValidAssetSignature(id, assetId, expires, token))
         return send(res, 404, { error: 'Không có tư liệu được mở khóa' });
+      const assetCode = isEnding ? 'ending' : evidence.code;
       const asset = [
-        ...getCaseAssetsForCode(content, c.id, evidence.code),
-        ...getCaseMediaAssetsForCode(content, c.id, evidence.code),
+        ...getCaseAssetsForCode(content, c.id, assetCode),
+        ...getCaseMediaAssetsForCode(content, c.id, assetCode),
       ].find(item => item.assetId === assetId);
       return asset ? deliverAsset(req, res, asset) : send(res, 404, { error: 'Không có tư liệu được mở khóa' });
     }

@@ -1319,8 +1319,7 @@ function RoomPreviewWorkspace({
           asset={
             bundle.gameFlow.uiAssets.cover?.[0] ??
             bundle.gameFlow.uiAssets.intro[0] ??
-            bundle.gameFlow.uiAssets.transitions[0] ??
-            bundle.gameFlow.uiAssets.ending[0]
+            bundle.gameFlow.uiAssets.transitions[0]
           }
           canContinue={
             bundle.gameFlow.resume.wasResumed ||

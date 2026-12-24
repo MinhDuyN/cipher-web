@@ -75,7 +75,7 @@ export interface GameView {
       cover?: readonly PublicPlayerAssetRef[];
       intro: readonly PublicPlayerAssetRef[];
       transitions: readonly PublicPlayerAssetRef[];
-      ending: readonly PublicPlayerAssetRef[];
+      ending: readonly PlayerAssetRef[];
     };
   };
   people: { id: string; name: string; role: string; victim?: boolean; suspect?: boolean }[];
