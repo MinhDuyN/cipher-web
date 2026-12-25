@@ -128,7 +128,6 @@ export function EvidenceLibraryPanel({
             : FILTERS.find((entry) => entry.key === filter)?.empty}
         </p>
       ) : (
-        // Một danh sách phẳng: tài liệu vừa đọc đổi chỗ mà nút của nó không bị tạo lại, giữ được tiêu điểm.
         <ul className="mt-5 space-y-3">
           {sections.map((section) => (
             <Fragment key={section.key}>
