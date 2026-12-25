@@ -818,7 +818,7 @@
                 "ev011"
               ],
               "hints": [
-                "Để ý loại xe đỗ trước cổng và ai nhận ra chiếc xe đó.",
+                "Để ý loại xe đậu ở cổng và ai nhận ra chiếc xe đó.",
                 "Đối chiếu khung hình cổng trước với lời khai của người bán quán."
               ],
               "explain": "Chiếc bán tải trắng ở cổng từ 20:22 đến gần 21:00 là xe của Tạ Minh Quân.",
@@ -990,13 +990,14 @@
               "source": "EV006 · Biên bản ghi lời khai Đoàn Văn Thịnh",
               "answer": [
                 "ev020",
-                "ev021"
+                "ev021",
+                "ev013"
               ],
               "hints": [
                 "Giờ gửi một tấm ảnh chưa chắc là giờ chụp nó.",
                 "So cảnh sân trong ảnh với giờ bắt đầu mưa, hoặc xem thuộc tính tệp gốc."
               ],
-              "explain": "Ảnh được chụp lúc 19:48, trước cơn mưa, rồi mới gửi lúc 22:03.",
+              "explain": "Ảnh được chụp lúc 19:48, trước cơn mưa, rồi mới gửi lúc 22:03. Ông Lợi cũng thấy ông có lúc rời bàn.",
               "wrongMessage": "Xem lại tấm ảnh được tạo ra khi nào, không phải được gửi khi nào."
             },
             {
@@ -1090,7 +1091,7 @@
     },
     {
       "title": "Bốn lời nói dối khác",
-      "text": "Tạ Minh Quân giấu khoản cọc 200.000.000đ nên chối việc về nhà. Anh rời cổng lúc 20:55, đổ dầu cách vườn khoảng 14 km lúc 21:36, và đeo đồng hồ ở tay trái.\n\nLê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới phía sau tán cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.\n\nNgô Bích Liên giấu việc đã cọc và còn hỏi mua ở một mối khác. Chị trả tiền tại quán Bờ Kè lúc 21:41; tay áo trong ảnh cuối không phải áo mưa tím của chị.\n\nTạ Thị Ngọc Hân giấu việc về lấy sổ đỏ để vay tiền. Chị mua thuốc cho con lúc 21:47, cách vườn khoảng 5 km, rồi mới đến khi bơm đã chạy."
+      "text": "Tạ Minh Quân giấu khoản cọc 200.000.000đ nên chối việc về nhà. Anh rời cổng lúc 20:55, đổ dầu cách vườn khoảng 14 km lúc 21:36, và đeo đồng hồ ở tay trái.\n\nLê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới trên cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.\n\nNgô Bích Liên giấu việc đã cọc và còn hỏi mua ở một mối khác. Chị trả tiền tại quán Bờ Kè lúc 21:41; tay áo trong ảnh cuối không phải áo mưa tím của chị.\n\nTạ Thị Ngọc Hân giấu việc về lấy sổ đỏ để vay tiền. Chị mua thuốc cho con lúc 21:47, cách vườn khoảng 5 km, rồi mới đến khi bơm đã chạy."
     },
     {
       "title": "Những dấu còn lại",

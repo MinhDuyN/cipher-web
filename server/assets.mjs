@@ -5,7 +5,7 @@ const CASE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 const IMAGE_PATTERN = /\.(?:png|jpe?g|webp)$/i;
 const AUDIO_PATTERN = /\.(?:mp3|wav|ogg|m4a)$/i;
 const VIDEO_PATTERN = /\.(?:mp4|webm)$/i;
-const PUBLIC_PRESENTATION_CODES = new Set(['intro', 'transition', 'ending']);
+const PUBLIC_PRESENTATION_CODES = new Set(['intro', 'transition']);
 
 export function normalizeAssetCode(code) {
   const match = typeof code === 'string' ? /^([a-z]+)0*(\d+)$/i.exec(code) : null;

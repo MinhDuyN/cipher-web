@@ -1,4 +1,5 @@
 import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
+import type { DeviceApp, PlayerDevice } from '@/types/domain/evidence';
 
 export class GameApiError extends Error {
   constructor(readonly status: number, message: string) {
@@ -47,6 +48,7 @@ export interface Evidence {
   assets: readonly PlayerAssetRef[];
   isNew: boolean;
   isVictim?: boolean;
+  app?: DeviceApp;
 }
 export interface PublicCaseDTO {
   id: string;
@@ -66,6 +68,8 @@ export interface PublicCaseDTO {
 }
 export interface GameView {
   sessionId: string; stage: number; score: number; done: boolean; lost?: boolean; board: Record<string, unknown>;
+  /** Thiếu khi máy chủ là bản cũ. */
+  penalty?: { wrong: number; wrongEvidence: number; hint: number };
   stageTitle: string;
   stageLeadIn?: string | null;
   case: {
@@ -75,14 +79,16 @@ export interface GameView {
       cover?: readonly PublicPlayerAssetRef[];
       intro: readonly PublicPlayerAssetRef[];
       transitions: readonly PublicPlayerAssetRef[];
-      ending: readonly PublicPlayerAssetRef[];
+      ending: readonly PlayerAssetRef[];
     };
   };
   people: { id: string; name: string; role: string; victim?: boolean; suspect?: boolean }[];
   folders: {
     id: string; code: string; title: string; description?: string; passwordHint?: string; sealed: number; supplement: boolean;
-    requiresPassword: boolean; passwordUnlocked: boolean;
+    requiresPassword: boolean; passwordUnlocked: boolean; passwordLength?: number; lock?: 'keypad' | 'dial';
   }[];
+  /** Chỉ có khi vụ án có thiết bị mở được. */
+  devices?: PlayerDevice[];
   evidence: Evidence[];
   progress: { viewed: number; total: number };
   task: null | {
@@ -92,6 +98,7 @@ export interface GameView {
     requiresPassword: boolean; passwordUnlocked: boolean;
     requiresEvidence: boolean;
     minEvidence: number;
+    requiresSuspect: boolean;
     hints: string[]; hintsLeft: number;
   };
   recaps: { title: string; outro: string; explain: string }[];

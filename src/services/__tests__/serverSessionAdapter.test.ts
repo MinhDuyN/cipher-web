@@ -53,6 +53,7 @@ describe('server session asset mapping', () => {
       done: false,
       board: {},
       stageTitle: 'Mission 1',
+      penalty: { wrong: 150, wrongEvidence: 75, hint: 50 },
       case: {
         id: 'case-password',
         code: 'PASS',
@@ -80,14 +81,15 @@ describe('server session asset mapping', () => {
         id: 'confront-01',
         type: 'confront',
         question: 'Đối chiếu lời khai',
-        index: 1,
-        count: 1,
+        index: 2,
+        count: 4,
         options: undefined,
         statement,
         requiresPassword: false,
         passwordUnlocked: false,
         requiresEvidence: false,
         minEvidence: 0,
+        requiresSuspect: false,
         hints: [],
         hintsLeft: 1,
       },
@@ -98,12 +100,42 @@ describe('server session asset mapping', () => {
     const bundle = mapServerViewToPlayerSessionBundle(serverView);
 
     expect(bundle.gameFlow?.task?.statement).toEqual(statement);
+    expect(bundle.gameFlow?.task).toMatchObject({
+      index: 2,
+      count: 4,
+      wrongPenalty: 75,
+      hintPenalty: 50,
+    });
+    expect(bundle.caseHeader.currentStageLabel).toBe('Chặng 1/1');
+    expect(bundle.missions[0]).toMatchObject({ stageLabel: 'Chặng 1', status: 'current' });
     expect(bundle.suspectOptions.map((person) => person.id)).toEqual(['suspect-01']);
     expect(bundle.passwordFolders).toEqual([{
       id: 'folder-secret',
       code: 'HS-02',
       title: 'Hồ sơ mật',
     }]);
+  });
+
+  it('keeps the device and app of a document only when the folder is a device', () => {
+    const evidence = (id: string, folder: string) => ({
+      id, code: id.toUpperCase(), folder, stage: 0, type: 'document', title: id, summary: '',
+      documentTypeLabel: '', timestampLabel: '', contentMarkdown: '', isNew: true, app: 'mail', assets: [],
+    });
+    const bundle = mapServerViewToPlayerSessionBundle({
+      sessionId: 's', stage: 0, score: 0, done: false, board: {}, stageTitle: '',
+      case: { id: 'c', code: 'C', title: 'C', stageCount: 1, intro: [], uiAssets: { intro: [], transitions: [], ending: [] } },
+      folders: [],
+      people: [],
+      devices: [{ id: 'tb01', code: 'TB-01', title: 'Điện thoại', device: 'phone', locked: false }],
+      progress: { viewed: 0, total: 2 },
+      evidence: [evidence('ev001', 'tb01'), evidence('ev002', 'hs01')],
+      task: null, recaps: [], ending: null,
+    } as unknown as ServerView);
+
+    expect(bundle.devices).toHaveLength(1);
+    expect(bundle.evidenceItems[0]).toMatchObject({ deviceId: 'tb01', app: 'mail' });
+    expect(bundle.evidenceItems[1]).not.toHaveProperty('deviceId');
+    expect(bundle.evidenceItems[1]).not.toHaveProperty('app');
   });
 
   it('preserves API asset references and maps camera evidence into scene cards', () => {

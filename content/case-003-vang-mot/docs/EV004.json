@@ -1,0 +1,166 @@
+{
+  "id": "EV004",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Hoài Lâm",
+      "sub": "Trang cá nhân trên mạng Vòng Bạn, mở bằng chiếc điện thoại trên ghế trống",
+      "me": "Hoài Lâm",
+      "clock": "08:12",
+      "battery": "17%",
+      "flash": {
+        "sender": "Phan Thanh Tùng",
+        "text": "Ủa, sao Lâm đang sáng đèn vậy? Ai đang cầm máy đó?"
+      },
+      "blocks": [
+        {
+          "t": "sys",
+          "text": "Lớp 12A3 trường THPT Hòa Khê, khóa 1993–1996"
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 05/06/2016"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Kính chào các anh chị lớp 12A3 trường Hòa Khê, khóa 1993–1996.\nEm là Mận, vợ anh Nguyễn Hoài Lâm. Nhà em mất hồi cuối năm ngoái. Anh dặn em tìm lại lớp cũ giùm anh.\nAnh kể anh học đủ ba năm với các anh chị, trưa nào cũng ra ngồi học dưới cây phượng cạnh cổng. Trong hình anh đứng hàng cuối, ngoài cùng bên phải.\nAnh chị nào còn nhớ người trong hình, xin kể cho em nghe.",
+          "time": "19:30",
+          "post": true,
+          "photo": "Ảnh lớp 12A3, đen trắng, chụp trước dãy phòng học"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Phạm Thu Hà",
+          "text": "Chia buồn với chị. Tui nhìn hình thấy quen lắm mà nghĩ hoài không ra.",
+          "time": "20:05"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Đỗ Quang Vinh",
+          "text": "Trời ơi Lâm! Nhớ rồi chị ơi. Trưa nào nó cũng ngồi dưới gốc phượng chỗ cổng đó.",
+          "time": "20:11"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Lê Ngọc Diễm",
+          "text": "Diễm nhớ Lâm chứ. Đêm văn nghệ nào Lâm cũng hát, giọng trầm lắm. Hát xong lại ra gốc phượng ngồi một mình.",
+          "time": "20:14"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Ngô Thị Sương",
+          "text": "Lâm cho cả bàn tui mượn vở trước kỳ kiểm tra đó chị. Hiền khô.",
+          "time": "20:31"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Phan Thanh Tùng",
+          "text": "Bữa tui bệnh, nó ở lại trực nhật thay tui. Nghĩ lại thương ghê.",
+          "time": "21:02"
+        },
+        {
+          "t": "reply",
+          "from": "me",
+          "quote": "Nghĩ lại thương ghê.",
+          "time": "21:10",
+          "text": "Dạ em cảm ơn các anh chị. Có ai nhớ khác không ạ? Nhớ khác với lời anh kể cũng được."
+        },
+        {
+          "t": "day",
+          "text": "Thứ hai, 06/06/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Ngô Thị Sương",
+          "text": "Cây phượng đó giờ to lắm nha, trưa nay tui đi ngang còn đứng nhìn.",
+          "time": "12:20"
+        },
+        {
+          "t": "day",
+          "text": "Thứ ba, 07/06/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Lâm Thị Nga",
+          "text": "Lâm ơi, bữa chia tay lớp Lâm có ký tên lên áo tui đó. Áo mất tiêu rồi.",
+          "time": "08:15"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Trần Quốc Bảo",
+          "text": "Nhớ Lâm quá bạn ơi.",
+          "time": "08:40"
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 19/06/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Đỗ Quang Vinh",
+          "text": "Anh em lớp mình lập quỹ mang tên Hoài Lâm nha. Hà giữ tài khoản, họp lớp xong trao tận tay chị Mận.",
+          "time": "19:45",
+          "post": true
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ, nếu có dư xin các anh chị để dành cho học trò nghèo. Em không dám nhận.",
+          "time": "20:30"
+        },
+        {
+          "t": "day",
+          "text": "Thứ hai, 20/06/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Lê Ngọc Diễm",
+          "text": "Bài Diễm viết về Lâm lên báo rồi. Mời cả nhà đọc: \"Bạn tôi tên Lâm\".",
+          "time": "09:12",
+          "post": true
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 26/06/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Đỗ Quang Vinh",
+          "text": "Quỹ được 105 triệu rồi anh em ơi!",
+          "time": "21:05",
+          "post": true
+        },
+        {
+          "t": "day",
+          "text": "Thứ bảy, 06/08/2016"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Cảm ơn lớp mình. Gia đình xin khép lại trang này, mong các bạn đừng tìm thêm.",
+          "time": "20:00",
+          "post": true
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Ngô Thị Sương",
+          "text": "Trời ơi đang ngồi ngay đây nè, nổi da gà.",
+          "time": "20:01"
+        }
+      ]
+    }
+  }
+}

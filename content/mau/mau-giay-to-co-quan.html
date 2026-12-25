@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV001 · Biên bản khám nghiệm</title>
+<title>Mẫu giấy tờ cơ quan</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-:root{color-scheme:dark;--desk:#23170f;--paper:#f7f6f2;--ink:#1b1b1d;--blue:#22398f;--red:#b3261e}
+:root{color-scheme:dark;--desk:#23170f;--paper:#fcfcfa;--ink:#1b1b1d;--blue:#22398f;--red:#b3211a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);color:var(--ink);font-family:Tinos,"Times New Roman",serif}
 header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#0e0c0b;color:#eee6d4;font:700 15px system-ui,sans-serif}
@@ -14,6 +14,7 @@ header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inher
 .page{container-type:inline-size;max-width:760px;margin:22px auto;width:calc(100% - 24px)}
 .sheet{position:relative;aspect-ratio:210/297;background:var(--paper);padding:8cqw 9cqw;font-size:2.05cqw;line-height:1.5;box-shadow:0 2px 3px #0008,0 18px 40px #0008;transform:rotate(-.25deg)}
 .page:nth-child(2) .sheet{transform:rotate(.3deg)}
+.sheet.aged{background:radial-gradient(ellipse 34% 20% at 88% 7%,#96602233,#0000 72%),radial-gradient(ellipse 26% 16% at 6% 62%,#96602229,#0000 74%),radial-gradient(ellipse 40% 14% at 60% 100%,#8c561c33,#0000 76%),radial-gradient(ellipse at center,#0000 58%,#9664282e) #f3e7ca}
 .clip{position:absolute;top:2.5cqw;left:3cqw;width:5cqw;height:1cqw;border-radius:1cqw;background:#8c8f92;transform:rotate(-32deg)}
 .top{display:flex;justify-content:space-between;text-align:center;font-weight:700;font-size:.92em}
 .top u{text-underline-offset:.4em}
@@ -25,7 +26,8 @@ table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.93em}
 td,th{border:1px solid var(--ink);padding:.3em .6em;vertical-align:top}
 .sign{display:flex;justify-content:space-around;text-align:center;margin-top:2em;font-weight:700;position:relative}
 .sign svg{display:block;width:14cqw;margin:.3em auto;fill:none;stroke:var(--blue);stroke-width:2}
-.stamp{position:absolute;right:6%;top:.6em;width:15cqw;aspect-ratio:1;border:.45cqw double var(--red);border-radius:50%;display:grid;place-content:center;color:var(--red);font-size:.85em;transform:rotate(-12deg);opacity:.75;mix-blend-mode:multiply}
+.seal{position:absolute;left:-7cqw;top:1.2em;width:19cqw!important;height:auto;margin:0!important;stroke:none;color:var(--red);font:700 13px system-ui,sans-serif;transform:rotate(-9deg);opacity:.86;mix-blend-mode:multiply;-webkit-mask:radial-gradient(circle at 24% 30%,#0009,#000 26%);mask:radial-gradient(circle at 24% 30%,#0009,#000 26%)}
+.seal [stroke]{stroke:currentColor}.seal text,.seal>path{fill:currentColor;stroke:none}
 footer{position:absolute;left:9cqw;right:9cqw;bottom:4cqw;display:flex;justify-content:space-between;font-size:.85em}
 </style>
 </head>
@@ -34,9 +36,12 @@ footer{position:absolute;left:9cqw;right:9cqw;bottom:4cqw;display:flex;justify-c
 <main id="doc"></main>
 <script>
 // Dữ liệu tách khỏi cách vẽ: trong game, mảng này đến từ server (evidence.pages).
+// Màu giấy: letterhead có tên cơ quan nhà nước thì giấy trắng; giấy tờ tư nhân, công ty, phòng khám tư thì tự ngả ố.
+// Mộc đỏ tự đóng ở chữ ký: lấy tên cơ quan trong letterhead.left. Người ký là thủ trưởng, trưởng, giám đốc, chủ trì, chủ tịch thì mộc nằm ở người đó, không thì ở người đầu tiên.
+// Giấy không cần mộc: {t:"sign",who:[...],stamp:false}. Tên mộc khác: stamp:"TÊN TRÊN MỘC".
 const pages = [
  [
-  {t:"letterhead",left:["TỔ ĐIỀU TRA KHU VỰC KHU MẪU","(HƯ CẤU)","Số: 001/BB-KNHT"],date:"Khu Mẫu, ngày 22 tháng 11 năm 2026"},
+  {t:"letterhead",left:["CÔNG AN KHU MẪU (HƯ CẤU)","TỔ ĐIỀU TRA KHU VỰC","Số: 001/BB-KNHT"],date:"Khu Mẫu, ngày 22 tháng 11 năm 2026"},
   {t:"title",text:"BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG",sub:"(Kèm trích kết luận giám định pháp y)"},
   {t:"p",text:"Ngày 22/11/2026, tổ điều tra tiến hành khám nghiệm căn hộ P.0000, chung cư Khu Mẫu, sau khi thi thể được phát hiện lúc 07 giờ 45 cùng ngày."},
   {t:"h",text:"I. THÔNG TIN NẠN NHÂN"},
@@ -53,16 +58,27 @@ const pages = [
  ]
 ];
 const scribble = '<svg viewBox="0 0 120 40"><path d="M5 30C25 0 30 2 28 22S50 8 58 18s8 16 20 2 14-8 16 2 12 4 22-8"/></svg>';
+// Mộc tròn đỏ: chữ vòng quanh = cơ quan (hoặc cơ sở khám), giữa = đơn vị. Luôn có "HƯ CẤU" và ngôi sao, không vẽ quốc huy hay mẫu dấu thật.
+let sealId=0;
+const seal=(ring,unit)=>{
+ const id="seal"+(++sealId), R=ring.toUpperCase();
+ const lines=(unit||"").toUpperCase().split(/\s+/).filter(Boolean).reduce((o,w)=>{const l=o.at(-1);if(l!==undefined&&(l+" "+w).length<=13)o[o.length-1]=l+" "+w;else o.push(w);return o},[]);
+ return `<svg class="seal" viewBox="0 0 200 200" fill="currentColor" role="img" aria-label="Dấu tròn ${unit||ring}"><defs><path id="${id}t" d="M24.7 120.2A78 78 0 1 1 175.3 120.2"/><path id="${id}b" d="M31.1 157.9A90 90 0 0 0 168.9 157.9"/></defs><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="97" stroke-width="3.6"/><circle cx="100" cy="100" r="67" stroke-width="1.8"/></g><text font-size="${Math.min(15,390/R.length)}" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">${R}</textPath></text><text font-size="12" letter-spacing="1.5" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">★ HƯ CẤU ★</textPath></text><path d="M0-18 4.2-5.6 17.1-5.6 6.7 2.1 10.6 14.6 0 7-10.6 14.6-6.7 2.1-17.1-5.6-4.2-5.6Z" transform="${lines.length?`translate(100 ${76-lines.length*4})`:"translate(100 100) scale(2)"}"/><text font-size="13" text-anchor="middle">${lines.map((l,i)=>`<tspan x="100" y="${110-(lines.length-2)*5+i*15}">${l}</tspan>`).join("")}</text></svg>`};
+const clean=s=>String(s||"").replace(/\s*\([^)]*\)/g,"").trim();
+const names=(pages.flat().find(b=>b.t==="letterhead")||{left:[]}).left.map(clean).filter(l=>/^(công an|cơ quan|ủy ban|ubnd|tổ|đội|phòng|ban|sở|viện|tòa|chi cục|cục|trung tâm|bệnh viện|trạm|trường|công ty|văn phòng)(\s|$)/i.test(l));
+const aged=!names[0]||/^(công ty|văn phòng|phòng khám)(\s|$)/i.test(names[0]);
+const sealOf=b=>b.stamp===false?"":b.stamp?seal(b.stamp):names[0]?seal(names[0],names[1]):"";
+const chief=who=>Math.max(0,who.findIndex(w=>/^(thủ trưởng|trưởng|giám đốc|chủ trì|chủ tịch)/i.test(w)));
 const draw = {
  letterhead:b=>`<div class="top"><div>${b.left[0]}<br>${b.left[1]}<br><span style="font-weight:400">${b.left[2]}</span></div><div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><u>Độc lập - Tự do - Hạnh phúc</u><br><i style="font-weight:400">${b.date}</i></div></div>`,
  title:b=>`<h1>${b.text}</h1><div class="sub">${b.sub}</div>`,
  h:b=>`<h2>${b.text}</h2>`,
  p:b=>`<p>${b.text}</p>`,
  table:b=>`<table>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?"":' style="width:32%;font-weight:700"'}>${c}</td>`).join("")}</tr>`).join("")}</table>`,
- sign:b=>`<div class="sign">${b.who.map(w=>`<div>${w}<br><span style="font-weight:400;font-style:italic">(đã ký)</span>${scribble}</div>`).join("")}<div class="stamp">HỒ SƠ<br>HƯ CẤU</div></div>`
+ sign:b=>`<div class="sign">${b.who.map((w,i)=>`<div style="position:relative">${i===chief(b.who)?sealOf(b):""}${w}<br><span style="font-weight:400;font-style:italic">(đã ký)</span>${scribble}</div>`).join("")}</div>`
 };
 document.getElementById("doc").innerHTML = pages.map((blocks,i)=>
- `<div class="page"><article class="sheet"><span class="clip"></span>${blocks.map(b=>draw[b.t](b)).join("")}<footer><span>${(pages.flat().find(b=>b.t==="letterhead")||{left:[]}).left[2]||""}</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
+ `<div class="page"><article class="sheet${aged?" aged":""}"><span class="clip"></span>${blocks.map(b=>draw[b.t](b)).join("")}<footer><span>${(pages.flat().find(b=>b.t==="letterhead")||{left:[]}).left[2]||""}</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
 addEventListener("keydown",e=>{if(e.key==="Escape")history.back()});
 </script>
 </body>

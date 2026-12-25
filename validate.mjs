@@ -7,7 +7,9 @@ import {
 } from './server/assets.mjs';
 
 const root = resolve(import.meta.dirname);
-const caseDir = resolve(root, 'server', 'cases');
+// Có thể truyền thư mục khác để soát case nháp: node validate.mjs <thư-mục>
+const caseDir = process.argv[2] ? resolve(process.argv[2]) : resolve(root, 'server', 'cases');
+const publicDir = resolve(root, 'public');
 const filesDir = resolve(root, 'server', 'files');
 const contentDir = resolve(root, 'content');
 const rendererFile = resolve(root, 'src', 'features', 'room-preview', 'EvidenceTemplateDocument.tsx');
@@ -22,6 +24,10 @@ const RENDERER_TEMPLATES = new Set(
   [...rendererSource.matchAll(/\bitem\.template\s*===\s*['"]([^'"]+)['"]/g)]
     .map(([, template]) => template),
 );
+
+// Thiết bị mở được trong game và ứng dụng nằm trong đó.
+const DEVICE_KINDS = ['phone', 'laptop', 'dvr', 'drive', 'mailbox'];
+const DEVICE_APPS = ['social', 'mail', 'keyboard', 'settings', 'photos', 'chat', 'bank', 'camera', 'files', 'web'];
 
 const isRecord = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const addError = (file, message) => errors.push(`${file}: ${message}`);
@@ -71,6 +77,12 @@ function validateMediaPath(file, label, value, caseIds, caseId) {
     }
     if (reasons.length) addError(file, `${label}: ${value} (${reasons.join('; ')})`);
     return;
+  }
+
+  if (mediaPath.startsWith('/')) {
+    // Ảnh dùng chung trong public/, ví dụ /thamtu.jpg
+    const target = resolve(publicDir, `.${mediaPath}`);
+    if (inside(publicDir, target) && statSync(target, { throwIfNoEntry: false })?.isFile()) return;
   }
 
   const contentRelativePath = mediaPath.replace(/\\/g, '/');
@@ -157,6 +169,20 @@ function checkReference(file, label, value, knownIds) {
   }
 }
 
+const isText = value => typeof value === 'string' && value.trim().length > 0;
+
+function requireTextEntries(file, label, entries, fields) {
+  if (!Array.isArray(entries) || entries.length === 0) {
+    addError(file, `${label} phải là array không rỗng`);
+    return;
+  }
+  entries.forEach((entry, index) => {
+    for (const field of fields) {
+      if (!isText(entry?.[field])) addError(file, `${label}[${index}].${field} phải là chuỗi không rỗng`);
+    }
+  });
+}
+
 const jsonFiles = readdirSync(caseDir)
   .filter(name => name.toLowerCase().endsWith('.json'))
   .sort();
@@ -189,7 +215,15 @@ for (const { file, value: c } of parsedCases) {
   }
 }
 
-for (const { file, value: c } of parsedCases) {
+for (const { name, file, value: c } of parsedCases) {
+  if (isText(c.id) && name !== `${c.id}.json`) {
+    addError(file, `tên file phải là ${c.id}.json để khớp case.id`);
+  }
+  if (!isText(c.title)) addError(file, 'title phải là chuỗi không rỗng');
+  if (!isRecord(c.public)) addError(file, 'thiếu public (thông tin hiện ở danh mục vụ án)');
+  requireTextEntries(file, 'intro', c.intro, ['text']);
+  requireTextEntries(file, 'ending', c.ending, ['title', 'text']);
+
   const collections = {};
   for (const key of ['people', 'folders', 'evidence', 'stages']) {
     if (!Array.isArray(c[key])) {
@@ -229,11 +263,67 @@ for (const { file, value: c } of parsedCases) {
     .filter(isRecord)
     .map(person => normalizeAssetCode(person.id)));
 
+  const peopleById = new Map(collections.people.filter(isRecord).map(person => [person.id, person]));
+  const evidenceById = new Map(collections.evidence.filter(isRecord).map(evidence => [evidence.id, evidence]));
+  // ID không tồn tại đã được checkReference báo, ở đây chỉ soát ID có thật nhưng dùng không được.
+  const checkPersonUsable = (label, id, stageIndex) => {
+    const person = peopleById.get(id);
+    if (!person) return;
+    if (person.victim) addError(file, `${label}: "${id}" là nạn nhân nên không có trong danh sách chọn`);
+    if (person.stage > stageIndex) {
+      addError(file, `${label}: "${id}" tới stage ${person.stage} mới xuất hiện, câu hỏi ở stage ${stageIndex}`);
+    }
+  };
+  const evidenceProblem = (id, stageIndex) => {
+    const evidence = evidenceById.get(id);
+    if (!evidence) return null;
+    if (evidence.type === 'character') return `"${id}" là hồ sơ nhân vật nên không chọn được`;
+    if (evidence.stage > stageIndex) {
+      return `"${id}" tới stage ${evidence.stage} mới mở, câu hỏi ở stage ${stageIndex}`;
+    }
+    return null;
+  };
+
+  for (const [index, folder] of collections.folders.entries()) {
+    if (!isRecord(folder)) continue;
+    const label = `folders[${index}]`;
+    if (folder.device !== undefined && !DEVICE_KINDS.includes(folder.device)) {
+      addError(file, `${label}.device phải là một trong: ${DEVICE_KINDS.join(', ')}`);
+    }
+    if (folder.password === undefined) {
+      if (folder.lock !== undefined) addError(file, `${label}.lock chỉ dùng khi có password`);
+      continue;
+    }
+    if (typeof folder.password !== 'string' || !/^\d{1,8}$/.test(folder.password)) {
+      addError(file, `${label}.password phải là chuỗi 1–8 chữ số (bàn phím mở khóa chỉ có số)`);
+    }
+    if (folder.lock !== undefined && !['keypad', 'dial'].includes(folder.lock)) {
+      addError(file, `${label}.lock phải là "keypad" hoặc "dial"`);
+    }
+    if (folder.lock === 'dial' && String(folder.password).length !== 4) {
+      addError(file, `${label}: khóa "dial" chỉ dùng được với mã 4 chữ số`);
+    }
+  }
+
   for (const [index, person] of collections.people.entries()) {
     if (!isRecord(person)) continue;
     validateStageNumber(person.stage, `people[${index}].stage`, collections.stages.length, file);
     if (person.suspect !== undefined && typeof person.suspect !== 'boolean') {
       addError(file, `people[${index}].suspect phải là boolean`);
+    }
+  }
+
+  const deviceFolderIds = new Set(collections.folders.filter(folder => folder?.device).map(folder => folder.id));
+  for (const [index, evidence] of collections.evidence.entries()) {
+    if (!isRecord(evidence)) continue;
+    const label = `evidence[${index}] (${evidence.code ?? evidence.id})`;
+    const inDevice = deviceFolderIds.has(evidence.folder);
+    if (evidence.app !== undefined && !DEVICE_APPS.includes(evidence.app)) {
+      addError(file, `${label}.app phải là một trong: ${DEVICE_APPS.join(', ')}`);
+    } else if (inDevice && evidence.app === undefined) {
+      addError(file, `${label} nằm trong thiết bị nên cần field app`);
+    } else if (!inDevice && evidence.app !== undefined) {
+      addError(file, `${label}.app chỉ dùng khi folder có device`);
     }
   }
 
@@ -263,6 +353,14 @@ for (const { file, value: c } of parsedCases) {
       const sourceData = sourceDataByEvidence.get(evidence);
       for (const ref of mediaRefs(sourceData, `${label}.data.source`)) {
         validateMediaPath(file, ref.label, ref.value, caseIds, c.id);
+      }
+      const flash = sourceData?.data?.chat?.flash;
+      if (flash !== undefined) {
+        if (evidence.app !== 'social') {
+          addError(file, `${label} (${evidence.code}): chat.flash chỉ dùng trong app social`);
+        } else if (![flash?.sender, flash?.text].every(value => typeof value === 'string' && value.trim())) {
+          addError(file, `${label} (${evidence.code}): chat.flash cần sender và text`);
+        }
       }
     }
   }
@@ -300,6 +398,7 @@ for (const { file, value: c } of parsedCases) {
       }
     } else if (task.type === 'person') {
       checkReference(file, `${label}.answer`, task.answer, peopleIds);
+      checkPersonUsable(`${label}.answer`, task.answer, stageIndex);
     } else if (task.type === 'confront') {
       checkReference(file, `${label}.person`, task.person, peopleIds);
       if (!Array.isArray(task.statements) || task.statements.length === 0) {
@@ -313,6 +412,22 @@ for (const { file, value: c } of parsedCases) {
           }
           statement.answer.forEach((id, answerIndex) =>
             checkReference(file, `${statementLabel}.answer[${answerIndex}]`, id, evidenceIds));
+          // Mỗi ID là một đáp án thay thế, nên chỉ kẹt khi không ID nào chọn được.
+          const problems = statement.answer.map(id => evidenceProblem(id, stageIndex));
+          if (problems.every(Boolean)) {
+            addError(file, `${statementLabel}.answer không thể trả lời: ${problems.join('; ')}`);
+          }
+          if (!isText(statement.text)) addError(file, `${statementLabel}.text phải là chuỗi không rỗng`);
+          else {
+            // Câu khai đem đối chất phải có nguyên văn trong tài liệu ghi ở source, nếu không người chơi tìm không ra.
+            const code = String(statement.source ?? '').match(/^EV\d+/i)?.[0].toLowerCase();
+            const quoted = evidenceById.get(code)?.data?.source;
+            const path = isText(quoted) ? resolve(root, quoted) : null;
+            if (path?.startsWith(root + sep) && existsSync(path) &&
+              !readFileSync(path, 'utf8').includes(JSON.stringify(statement.text).slice(1, -1))) {
+              addError(file, `${statementLabel}.text không có nguyên văn trong ${code.toUpperCase()}: "${statement.text}"`);
+            }
+          }
         });
       }
     } else if (task.type === 'password' &&
@@ -322,20 +437,32 @@ for (const { file, value: c } of parsedCases) {
 
     if (task.suspectAnswer !== undefined) {
       checkReference(file, `${label}.suspectAnswer`, task.suspectAnswer, peopleIds);
+      checkPersonUsable(`${label}.suspectAnswer`, task.suspectAnswer, stageIndex);
+      if (peopleById.get(task.suspectAnswer)?.suspect === false) {
+        addError(file, `${label}.suspectAnswer: "${task.suspectAnswer}" có suspect: false nên không có trong danh sách chọn`);
+      }
+      if (task.submitEvidence === undefined) {
+        addError(file, `${label}.suspectAnswer chỉ được chấm khi có submitEvidence`);
+      }
     }
     if (task.submitEvidence !== undefined) {
       if (!isRecord(task.submitEvidence)) {
         addError(file, `${label}.submitEvidence phải là object`);
       } else {
         const requiredEvidence = task.submitEvidence.ids;
-        if (requiredEvidence !== undefined && !Array.isArray(requiredEvidence)) {
-          addError(file, `${label}.submitEvidence.ids phải là array`);
-        } else if (Array.isArray(requiredEvidence)) {
+        if (!['choice', 'person'].includes(task.type)) {
+          addError(file, `${label}.submitEvidence chỉ dùng được với task choice hoặc person`);
+        }
+        if (!Array.isArray(requiredEvidence) || requiredEvidence.length < 1 || requiredEvidence.length > 2) {
+          addError(file, `${label}.submitEvidence.ids phải có 1 hoặc 2 evidence ID (server chỉ nhận tối đa 2)`);
+        } else {
           const uniqueEvidenceIds = new Set();
           requiredEvidence.forEach((id, evidenceIndex) => {
             checkReference(file, `${label}.submitEvidence.ids[${evidenceIndex}]`, id, evidenceIds);
             if (uniqueEvidenceIds.has(id)) addError(file, `${label}.submitEvidence.ids có ID trùng: "${id}"`);
             uniqueEvidenceIds.add(id);
+            const problem = evidenceProblem(id, stageIndex);
+            if (problem) addError(file, `${label}.submitEvidence.ids[${evidenceIndex}]: ${problem}`);
           });
         }
         if (task.submitEvidence.min !== undefined &&
@@ -343,8 +470,8 @@ for (const { file, value: c } of parsedCases) {
           addError(file, `${label}.submitEvidence.min phải là số nguyên không âm`);
         }
         if (Array.isArray(requiredEvidence) && Number.isInteger(task.submitEvidence.min) &&
-          task.submitEvidence.min > requiredEvidence.length) {
-          addError(file, `${label}.submitEvidence.min lớn hơn số evidence ID được khai báo`);
+          task.submitEvidence.min !== requiredEvidence.length) {
+          addError(file, `${label}.submitEvidence.min phải bằng số evidence ID được khai báo (${requiredEvidence.length})`);
         }
       }
     }

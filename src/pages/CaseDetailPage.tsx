@@ -1,112 +1,87 @@
-import { ArrowLeft, FileWarning } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { Button } from '@/components/ui/Button';
+import { buttonClasses } from '@/components/ui/buttonClasses';
 import { CaseBriefSection } from '@/features/case-detail/CaseBriefSection';
 import { CaseDetailHero } from '@/features/case-detail/CaseDetailHero';
-import { InvestigationStartPanel } from '@/features/case-detail/InvestigationStartPanel';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
+import { findSavedProgress } from '@/services/playerSessionRepository';
+
+function Notice({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
+      <h1 className="font-serif text-[28px] leading-9 font-semibold text-ink-primary">{title}</h1>
+      {children}
+    </section>
+  );
+}
 
 export function CaseDetailPage() {
   const { slug } = useParams<{ slug: string }>();
 
   const { state, retry } = useAsyncQuery(
     async (signal) => {
-      if (!slug) return null;
-      return caseRepository.getCaseBySlug(slug, { signal });
+      const caseDetail = slug ? await caseRepository.getCaseBySlug(slug, { signal }) : null;
+      return (
+        caseDetail && {
+          caseDetail,
+          progress: await findSavedProgress([caseDetail.slug], { signal }),
+        }
+      );
     },
     [slug],
     {
       isEmpty: (data) => data === null,
-      errorMessage: 'Không thể tải thông tin hồ sơ vụ án lúc này. Vui lòng thử lại.',
+      errorMessage: 'Không thể tải hồ sơ vụ án lúc này. Vui lòng thử lại.',
     },
   );
 
   if (state.status === 'loading') {
     return (
-      <section
-        className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6"
-        aria-live="polite"
-      >
-        <p className="font-mono text-xs tracking-[0.18em] text-ink-muted uppercase">
-          Đang tải hồ sơ vụ án...
-        </p>
-      </section>
+      <p className="px-4 py-24 text-center text-sm text-ink-secondary" role="status">
+        Đang tải hồ sơ vụ án…
+      </p>
     );
   }
 
   if (state.status === 'error') {
     return (
-      <section
-        className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6"
-        role="alert"
-      >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-hairline bg-charcoal text-brass">
-          <FileWarning className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h1 className="mt-6 font-serif text-2xl font-semibold text-ink-primary sm:text-3xl">
-          Đã xảy ra lỗi
-        </h1>
-        <p className="mt-3 text-sm text-ink-secondary">{state.error.userMessage}</p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={retry}
-            className="inline-flex items-center gap-2 rounded border border-brass bg-brass px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-brass-soft"
-          >
-            Thử lại
-          </button>
-          <Link
-            to="/cases"
-            className="inline-flex items-center gap-2 rounded border border-hairline-strong bg-charcoal px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-brass/60"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+      <Notice title="Chưa mở được hồ sơ">
+        <p className="mt-3 text-base text-ink-secondary" role="alert">
+          {state.error.userMessage}
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Button onClick={retry}>Thử lại</Button>
+          <Link to="/cases" className={buttonClasses('secondary')}>
             Về danh mục vụ án
           </Link>
         </div>
-      </section>
+      </Notice>
     );
   }
 
   if (state.status === 'empty' || !state.data) {
     return (
-      <section className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-hairline bg-charcoal text-brass">
-          <FileWarning className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h1 className="mt-6 font-serif text-2xl font-semibold text-ink-primary sm:text-3xl">
-          Không tìm thấy hồ sơ vụ án
-        </h1>
-        <p className="mt-3 text-sm text-ink-secondary">
-          Mã hồ sơ bạn yêu cầu không tồn tại trong danh mục công khai hoặc chưa được phát hành.
+      <Notice title="Không tìm thấy vụ án">
+        <p className="mt-3 text-base text-ink-secondary">
+          Vụ án này không có trong danh mục hoặc chưa được phát hành.
         </p>
-        <Link
-          to="/cases"
-          className="mt-8 inline-flex items-center gap-2 rounded border border-brass bg-brass px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-brass-soft"
-        >
+        <Link to="/cases" className={buttonClasses('primary', 'mt-6')}>
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Về danh mục vụ án
         </Link>
-      </section>
+      </Notice>
     );
   }
 
-  const caseDetail = state.data;
-
   return (
-    <div className="bg-obsidian">
-      <CaseDetailHero caseDetail={caseDetail} />
-
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-14 lg:col-span-8">
-            <CaseBriefSection caseDetail={caseDetail} />
-          </div>
-
-          <div className="lg:col-span-4">
-            <InvestigationStartPanel caseDetail={caseDetail} />
-          </div>
-        </div>
+    <>
+      <CaseDetailHero {...state.data} />
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <CaseBriefSection caseDetail={state.data.caseDetail} />
       </div>
-    </div>
+    </>
   );
 }

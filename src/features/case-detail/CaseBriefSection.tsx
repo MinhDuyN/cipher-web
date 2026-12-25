@@ -1,54 +1,38 @@
-import { CheckCircle2, ShieldAlert } from 'lucide-react';
-import { SectionHeader } from '@/components/ui/SectionHeader';
 import type { CaseDetail } from '@/types/case';
 
 interface CaseBriefSectionProps {
   caseDetail: CaseDetail;
 }
 
+const HEADING = 'font-serif text-[22px] leading-[30px] font-semibold';
+
 export function CaseBriefSection({ caseDetail }: CaseBriefSectionProps) {
   return (
-    <section className="space-y-8">
-      <SectionHeader
-        index="01"
-        eyebrow="Hồ sơ công khai"
-        title="Giới thiệu vụ án (Không tiết lộ nội dung ẩn)"
-      />
-
-      <div className="space-y-4 rounded-lg border border-hairline bg-charcoal p-6 sm:p-8">
-        {caseDetail.publicBriefing.map((paragraph, index) => (
-          <p key={index} className="text-sm leading-relaxed text-ink-secondary sm:text-base">
-            {paragraph}
-          </p>
-        ))}
-
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+      <section className="max-w-[760px] rounded-sm bg-paper p-5 text-paper-ink shadow-paper sm:p-12">
+        <h2 className={HEADING}>Tóm tắt vụ án</h2>
+        <div className="mt-4 max-w-[68ch] space-y-4 font-serif text-base leading-[26px]">
+          {caseDetail.publicBriefing.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
         {caseDetail.canonNotice && (
-          <div className="mt-6 flex items-start gap-3 rounded border border-brass/25 bg-obsidian/80 p-4 text-xs leading-relaxed text-ink-secondary">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
-            <span>{caseDetail.canonNotice}</span>
-          </div>
+          <p className="mt-6 border-t border-paper-ink/25 pt-4 text-sm leading-[22px] text-paper-ink-soft">
+            {caseDetail.canonNotice}
+          </p>
         )}
-      </div>
+      </section>
 
-      <div className="rounded-lg border border-hairline bg-charcoal p-6 sm:p-8">
-        <h3 className="font-mono text-xs font-medium tracking-[0.18em] text-brass uppercase">
-          Cấu trúc điều tra công khai
-        </h3>
-        <ul className="mt-4 space-y-3">
+      <section>
+        <h2 className={`${HEADING} text-ink-primary`}>Trong hồ sơ có</h2>
+        <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
           {caseDetail.investigationScope.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary"
-            >
-              <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-status-open"
-                aria-hidden="true"
-              />
-              <span>{item}</span>
+            <li key={item} className="py-3 text-base leading-[26px] text-ink-secondary">
+              {item}
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

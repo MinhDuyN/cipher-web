@@ -10,6 +10,7 @@ import {
 import {
   RepositoryError,
   assertNotAborted,
+  isAbortError,
   type RequestOptions,
 } from '@/services/asyncTypes';
 import type {
@@ -17,13 +18,14 @@ import type {
   MissionSubmissionRequest,
   MissionSubmissionResponse,
   PlaySession,
+  PlayerDevice,
   PlayerEvidenceDTO,
   PlayerMissionDTO,
   SessionBoardConnection,
   SessionBoardState,
   SessionEvidenceState,
 } from '@/types/domain';
-import type { PublicPlayerAssetRef } from '@/types/domain/asset';
+import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
 import { GameApiError, gameApi, type GameView } from '@/services/gameApi';
 import type {
   PreviewConclusionOption,
@@ -48,6 +50,9 @@ export interface PlayerTaskView {
   readonly id: string;
   readonly type: 'choice' | 'person' | 'confront' | 'password';
   readonly question: string;
+  /** Thứ tự câu trong chặng, tính từ 1. */
+  readonly index: number;
+  readonly count: number;
   readonly options?: readonly { id: string; label: string }[];
   readonly statement: {
     readonly index: number;
@@ -60,8 +65,12 @@ export interface PlayerTaskView {
   readonly passwordUnlocked: boolean;
   readonly requiresEvidence: boolean;
   readonly minEvidence: number;
+  readonly requiresSuspect: boolean;
   readonly hints: readonly string[];
   readonly hintsLeft: number;
+  /** Điểm trừ khi trả lời sai và khi mở một gợi ý; thiếu khi máy chủ là bản cũ. */
+  readonly wrongPenalty?: number;
+  readonly hintPenalty?: number;
 }
 
 export interface PlayerTaskAnswerOptions extends RequestOptions {
@@ -87,7 +96,7 @@ export interface SessionGameFlow {
     readonly cover?: readonly PublicPlayerAssetRef[];
     readonly intro: readonly PublicPlayerAssetRef[];
     readonly transitions: readonly PublicPlayerAssetRef[];
-    readonly ending: readonly PublicPlayerAssetRef[];
+    readonly ending: readonly PlayerAssetRef[];
   };
   readonly recaps: readonly { title: string; outro: string; explain: string }[];
   readonly ending: readonly { title: string; text: string }[] | null;
@@ -121,7 +130,11 @@ export interface PlayerSessionBundle {
     title: string;
     description?: string;
     passwordHint?: string;
+    passwordLength?: number;
+    lock?: 'keypad' | 'dial';
   }[];
+  /** Thiết bị mở được trong vụ án này; vụ chỉ có giấy tờ thì không có. */
+  readonly devices?: readonly PlayerDevice[];
   readonly connectionLabelPresets: readonly string[];
   readonly suspectOptions: readonly PreviewSuspectOption[];
   readonly conclusionOptions: readonly PreviewConclusionOption[];
@@ -862,6 +875,7 @@ export function mapServerViewToPlayerSessionBundle(
 ): PlayerSessionBundle {
   const sessionId = v.sessionId;
   const now = new Date().toISOString();
+  const deviceIds = new Set(v.devices?.map(device => device.id));
   const evidenceItems: PlayerEvidenceDTO[] = v.evidence.map((item, index) => ({
     id: item.id,
     code: item.code,
@@ -875,6 +889,7 @@ export function mapServerViewToPlayerSessionBundle(
     isVictim: item.isVictim,
     template: item.template,
     templateData: item.templateData,
+    ...(item.app && deviceIds.has(item.folder) ? { deviceId: item.folder, app: item.app } : {}),
     assets: item.assets.map(asset => ({ ...asset })),
     boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -2 : 2 },
   }));
@@ -885,9 +900,9 @@ export function mapServerViewToPlayerSessionBundle(
       return {
         id: `stage-${index + 1}`,
         stageNumber: index + 1,
-        stageLabel: `Mission ${index + 1}`,
+        stageLabel: `Chặng ${index + 1}`,
         status: 'completed',
-        title: recap?.title ?? `Mission ${index + 1}`,
+        title: recap?.title ?? `Chặng ${index + 1}`,
         objective: recap?.outro ?? '',
         completedNote: recap?.explain ?? '',
         checklist: [],
@@ -897,7 +912,7 @@ export function mapServerViewToPlayerSessionBundle(
       return {
         id: v.task?.id ?? `stage-${index + 1}`,
         stageNumber: index + 1,
-        stageLabel: `Mission ${index + 1}`,
+        stageLabel: `Chặng ${index + 1}`,
         status: 'current',
         title: v.stageTitle,
         objective: v.task?.question ?? '',
@@ -914,7 +929,7 @@ export function mapServerViewToPlayerSessionBundle(
   const suspectOptions = v.people
     .filter(person => !person.victim && person.suspect !== false)
     .map(person => ({ id: person.id, code: person.id.toUpperCase(), label: person.name, roleNote: person.role }));
-  const conclusionOptions = (v.task?.options ?? []).map(option => ({ id: option.id, code: option.id, label: option.label, description: 'Lựa chọn kết luận điều tra' }));
+  const conclusionOptions = (v.task?.options ?? []).map((option, index) => ({ id: option.id, code: String.fromCharCode(65 + index), label: option.label, description: '' }));
   return {
     session: {
       id: sessionId,
@@ -933,7 +948,7 @@ export function mapServerViewToPlayerSessionBundle(
       caseCode: v.case.code,
       caseTitle: v.case.title,
       badge: v.done ? 'ĐIỀU TRA HOÀN TẤT' : 'HỒ SƠ MỞ',
-      currentStageLabel: `Mission ${Math.min(v.stage + 1, v.case.stageCount)} / ${v.case.stageCount}`,
+      currentStageLabel: `Chặng ${Math.min(v.stage + 1, v.case.stageCount)}/${v.case.stageCount}`,
       currentMissionTitle: v.task?.question ?? v.ending?.[0]?.title ?? 'Điều tra hoàn tất',
     },
     missions,
@@ -958,14 +973,23 @@ export function mapServerViewToPlayerSessionBundle(
             id: v.task.id,
             type: v.task.type,
             question: v.task.question,
+            index: v.task.index,
+            count: v.task.count,
             options: v.task.options,
             statement: v.task.statement,
             requiresPassword: v.task.requiresPassword,
             passwordUnlocked: v.task.passwordUnlocked,
             requiresEvidence: v.task.requiresEvidence,
             minEvidence: v.task.minEvidence,
+            requiresSuspect: v.task.requiresSuspect,
             hints: v.task.hints,
             hintsLeft: v.task.hintsLeft,
+            // Đối chất và nộp kết luận trừ theo mức chứng cứ, giống cách máy chủ chấm.
+            wrongPenalty:
+              v.task.type === 'confront' || v.task.requiresEvidence
+                ? v.penalty?.wrongEvidence
+                : v.penalty?.wrong,
+            hintPenalty: v.penalty?.hint,
           }
         : null,
       result: v.result,
@@ -976,14 +1000,17 @@ export function mapServerViewToPlayerSessionBundle(
         pendingTransitionStage: resume?.pendingTransitionStage ?? null,
       },
     },
+    ...(v.devices ? { devices: v.devices } : {}),
     passwordFolders: v.folders
       .filter(folder => folder.requiresPassword && !folder.passwordUnlocked)
-      .map(({ id, code, title, description, passwordHint }) => ({
+      .map(({ id, code, title, description, passwordHint, passwordLength, lock }) => ({
         id,
         code,
         title,
         ...(description ? { description } : {}),
         ...(passwordHint ? { passwordHint } : {}),
+        ...(passwordLength ? { passwordLength } : {}),
+        ...(lock ? { lock } : {}),
       })),
   };
 }
@@ -1213,3 +1240,51 @@ const serverPlayerSessionRepository: PlayerSessionRepository = {
 
 export const playerSessionRepository: PlayerSessionRepository =
   typeof window === 'undefined' ? mockPlayerSessionRepository : serverPlayerSessionRepository;
+
+/** Phiên đang chơi dở, đủ để hiện nút "Chơi tiếp" ở trang ngoài. */
+export interface SavedCaseProgress {
+  readonly caseSlug: string;
+  readonly stage: number;
+  readonly stageCount: number;
+  readonly task: { readonly index: number; readonly count: number } | null;
+  readonly score: number;
+}
+
+/**
+ * Tìm vụ chơi gần nhất còn trong hạn. Chỉ đọc: không gia hạn, không xóa bản lưu.
+ * Bản lưu hỏng, phiên đã mất, đã thua hoặc đã phá án thì coi như không có.
+ */
+export async function findSavedProgress(
+  caseSlugs: readonly string[],
+  options?: RequestOptions,
+): Promise<SavedCaseProgress | null> {
+  const saved = caseSlugs
+    .flatMap((caseSlug) => {
+      try {
+        const record = readResumeRecord(caseSlug);
+        return record?.introSeen && Date.now() - record.lastActivity < RESUME_TTL_MS
+          ? [{ caseSlug, ...record }]
+          : [];
+      } catch {
+        return [];
+      }
+    })
+    .sort((a, b) => b.lastActivity - a.lastActivity);
+
+  for (const { caseSlug, sessionId } of saved) {
+    try {
+      const view = await gameApi.load(sessionId, options?.signal);
+      if (view.done || view.lost) continue;
+      return {
+        caseSlug,
+        stage: view.stage + 1,
+        stageCount: view.case.stageCount,
+        task: view.task && { index: view.task.index, count: view.task.count },
+        score: view.score,
+      };
+    } catch (error) {
+      if (isAbortError(error)) throw error;
+    }
+  }
+  return null;
+}

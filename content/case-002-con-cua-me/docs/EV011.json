@@ -3,32 +3,27 @@
   "mau": "mau-anh-hien-truong",
   "data": {
     "title": "Ảnh trăng trong máy chị Trần Thị Hoa · Chị tự nộp",
+    "frame": "dien-thoai",
     "src": "images/case-002-con-cua-me_EV011_01.png",
     "time": "22/11/2026 22:15",
     "tags": [
       {
         "n": 1,
-        "x": 52,
-        "y": 16,
+        "x": 44,
+        "y": 12,
         "label": "Trăng gần tròn trên ngọn cau"
       },
       {
         "n": 2,
-        "x": 19,
-        "y": 61,
-        "label": "Quần vải nâu trên dây phơi sau bếp, cạp chun cài một kim băng to"
+        "x": 44,
+        "y": 54,
+        "label": "Dây phơi cạnh bếp còn vắt quần áo"
       },
       {
         "n": 3,
-        "x": 81,
-        "y": 48,
-        "label": "Ô cửa đầu hồi phía buồng cụ còn sáng đèn"
-      },
-      {
-        "n": 4,
-        "x": 33,
-        "y": 57,
-        "label": "Đôi tất trắng trẻ con kẹp ở cùng dây"
+        "x": 88,
+        "y": 52,
+        "label": "Cửa sổ trước buồng cụ còn sáng đèn"
       }
     ]
   }

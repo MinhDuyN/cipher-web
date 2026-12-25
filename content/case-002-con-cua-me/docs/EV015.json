@@ -4,7 +4,7 @@
   "data": {
     "chat": {
       "title": "Zalo · Bố Bi",
-      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004)",
+      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004) · Đoạn ngày 22/11",
       "me": "Trần Thị Hoa",
       "clock": "10:05",
       "battery": "54%",
@@ -22,7 +22,7 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Ăn rồi. Vừa xong thì cậu út với bà cãi nhau ầm nhà",
+          "text": "Ăn xong thì cậu út với bà cãi nhau ầm nhà",
           "time": "20:48"
         },
         {
@@ -40,7 +40,7 @@
         {
           "t": "msg",
           "from": "them",
-          "text": "Kệ bà. Mà này, 18/12 này anh chị tròn 15 năm, mẹ bảo làm mâm cơm, mình có về được không",
+          "text": "Kệ bà. Mà này, 18/12 này anh Dũng chị Liên tròn 15 năm, bà bảo làm mâm cơm, mình có về được không",
           "time": "21:24"
         },
         {
@@ -53,7 +53,7 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Bà ra sau rồi. Em vào buồng mẹ tìm xem sổ để đâu",
+          "text": "Bà ra sau rồi. Bếp vẫn đỏ lửa, chắc chị Liên còn ninh xương, anh Dũng thì chả thấy đâu. Em vào buồng mẹ tìm xem sổ để đâu",
           "time": "21:41"
         },
         {
@@ -65,6 +65,12 @@
         {
           "t": "msg",
           "from": "me",
+          "text": "Tin nhắn đã được thu hồi",
+          "time": "21:43"
+        },
+        {
+          "t": "msg",
+          "from": "me",
           "text": "Tủ toàn quần áo với bánh kẹo. Dưới gầm giường có cái tráp gỗ, khóa số, chịu",
           "time": "21:44",
           "st": "Đã xem"
@@ -72,9 +78,8 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Ngoài ao vừa ùm một cái, giật cả mình. Chắc cá quẫy",
-          "time": "21:46",
-          "st": "Đã xem"
+          "text": "Tin nhắn đã được thu hồi",
+          "time": "21:46"
         },
         {
           "t": "msg",
@@ -85,9 +90,8 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Đài tắt, mẹ chưa vào. Thôi em ra đây, không thấy gì cả",
-          "time": "21:55",
-          "st": "Đã xem"
+          "text": "Tin nhắn đã được thu hồi",
+          "time": "21:55"
         },
         {
           "t": "msg",

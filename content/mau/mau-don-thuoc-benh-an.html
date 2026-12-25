@@ -13,9 +13,10 @@ header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-betwee
 header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
 .ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
 
-:root{--paper:#f7f6f2;--ink:#1b1b1d;--blue:#22398f;--red:#b3261e}
+:root{--paper:#fff;--ink:#1b1b1d;--blue:#22398f;--red:#b3211a}
 .page{container-type:inline-size;max-width:760px;margin:22px auto;width:calc(100% - 24px)}
 .sheet{position:relative;aspect-ratio:210/297;background:var(--paper);color:var(--ink);padding:8cqw 9cqw;font:2.05cqw/1.5 Tinos,"Times New Roman",serif;box-shadow:0 2px 3px #0008,0 18px 40px #0008;transform:rotate(-.2deg)}
+.sheet.aged{background:radial-gradient(ellipse 34% 20% at 88% 7%,#96602233,#0000 72%),radial-gradient(ellipse 26% 16% at 6% 62%,#96602229,#0000 74%),radial-gradient(ellipse 40% 14% at 60% 100%,#8c561c33,#0000 76%),radial-gradient(ellipse at center,#0000 58%,#9664282e) #f3e7ca}
 .top{display:flex;justify-content:space-between;text-align:center;font-weight:700;font-size:.92em}
 h1{text-align:center;font-size:1.35em;margin:1.2em 0 .1em}.sub{text-align:center;font-style:italic;margin:0 0 1em}
 h2{font-size:1em;margin:1em 0 .4em}p{margin:.4em 0;text-align:justify}
@@ -23,7 +24,8 @@ table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.93em}td,th{bo
 .rx{font-size:1.6em;font-style:italic;font-weight:700;margin:.3em 0 0}
 .sign{display:flex;justify-content:flex-end;text-align:center;margin-top:1.6em;font-weight:700;position:relative}.sign>div{width:40%}
 .sign svg{display:block;width:14cqw;margin:.3em auto;fill:none;stroke:var(--blue);stroke-width:2}
-.stamp{position:absolute;left:8%;top:.2em;width:15cqw;aspect-ratio:1;border:.45cqw double var(--red);border-radius:50%;display:grid;place-content:center;color:var(--red);font-size:.8em;transform:rotate(-12deg);opacity:.75;mix-blend-mode:multiply;text-align:center}
+.seal{position:absolute;left:-7cqw;top:1.2em;width:19cqw!important;height:auto;margin:0!important;stroke:none;color:var(--red);font:700 13px system-ui,sans-serif;transform:rotate(-9deg);opacity:.86;mix-blend-mode:multiply;-webkit-mask:radial-gradient(circle at 24% 30%,#0009,#000 26%);mask:radial-gradient(circle at 24% 30%,#0009,#000 26%)}
+.seal [stroke]{stroke:currentColor}.seal text,.seal>path{fill:currentColor;stroke:none}
 footer{position:absolute;left:9cqw;right:9cqw;bottom:4cqw;display:flex;justify-content:space-between;font-size:.85em}
 
 </style>
@@ -37,6 +39,9 @@ function ph(i){const d=document.createElement("div");d.className="ph "+(i.datase
 const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
 
 // Tên thuốc, hàm lượng, liều phải khớp pháp y / xét nghiệm trong script.md. Tên bệnh viện, bác sĩ hư cấu.
+// Màu giấy: letterhead có tên cơ quan nhà nước thì giấy trắng; giấy tờ tư nhân, công ty, phòng khám tư thì tự ngả ố.
+// Mộc đỏ lấy tên cơ sở khám (bắt đầu bằng "Bệnh viện", "Phòng khám", "Phòng y tế", "Trạm y tế", "Trung tâm y tế") trong letterhead hoặc title/sub.
+// Không cần mộc: {t:"sign",who:[...],stamp:false}.
 const pages=[[
  {t:"letterhead",left:["BỆNH VIỆN ĐA KHOA SÔNG LAM","(HƯ CẤU)","Khoa Thần kinh"],date:"Ngày 03 tháng 11 năm 2026"},
  {t:"title",text:"ĐƠN THUỐC",sub:"Số toa: 11/2026/0877"},
@@ -46,15 +51,27 @@ const pages=[[
  {t:"sign",who:["BÁC SĨ KÊ ĐƠN"]}
 ]];
 const scribble='<svg viewBox="0 0 120 40"><path d="M5 30C25 0 30 2 28 22S50 8 58 18s8 16 20 2 14-8 16 2 12 4 22-8"/></svg>';
+// Mộc tròn đỏ: chữ vòng quanh = cơ quan (hoặc cơ sở khám), giữa = đơn vị. Luôn có "HƯ CẤU" và ngôi sao, không vẽ quốc huy hay mẫu dấu thật.
+let sealId=0;
+const seal=(ring,unit)=>{
+ const id="seal"+(++sealId), R=ring.toUpperCase();
+ const lines=(unit||"").toUpperCase().split(/\s+/).filter(Boolean).reduce((o,w)=>{const l=o.at(-1);if(l!==undefined&&(l+" "+w).length<=13)o[o.length-1]=l+" "+w;else o.push(w);return o},[]);
+ return `<svg class="seal" viewBox="0 0 200 200" fill="currentColor" role="img" aria-label="Dấu tròn ${unit||ring}"><defs><path id="${id}t" d="M24.7 120.2A78 78 0 1 1 175.3 120.2"/><path id="${id}b" d="M31.1 157.9A90 90 0 0 0 168.9 157.9"/></defs><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="97" stroke-width="3.6"/><circle cx="100" cy="100" r="67" stroke-width="1.8"/></g><text font-size="${Math.min(15,390/R.length)}" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">${R}</textPath></text><text font-size="12" letter-spacing="1.5" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">★ HƯ CẤU ★</textPath></text><path d="M0-18 4.2-5.6 17.1-5.6 6.7 2.1 10.6 14.6 0 7-10.6 14.6-6.7 2.1-17.1-5.6-4.2-5.6Z" transform="${lines.length?`translate(100 ${76-lines.length*4})`:"translate(100 100) scale(2)"}"/><text font-size="13" text-anchor="middle">${lines.map((l,i)=>`<tspan x="100" y="${110-(lines.length-2)*5+i*15}">${l}</tspan>`).join("")}</text></svg>`};
+const clean=s=>String(s||"").replace(/\s*\([^)]*\)/g,"").trim();
+const all=pages.flat(), ttl=all.find(b=>b.t==="title")||{};
+const clinic=[...(all.find(b=>b.t==="letterhead")||{left:[]}).left,...`${ttl.text||""}·${ttl.sub||""}`.split("·")].map(clean).find(l=>/^(bệnh viện|phòng khám|phòng y tế|trạm y tế|trung tâm y tế)(\s|$)/i.test(l));
+const issuer=(all.find(b=>b.t==="letterhead")||{left:[]}).left.map(clean).find(l=>/^(công an|cơ quan|ủy ban|ubnd|tổ|đội|phòng|ban|sở|viện|tòa|chi cục|cục|trung tâm|bệnh viện|trạm|trường|công ty|văn phòng)(\s|$)/i.test(l));
+const aged=!issuer||/^(công ty|văn phòng|phòng khám)(\s|$)/i.test(issuer);
+const sealOf=b=>b.stamp===false?"":b.stamp?seal(b.stamp):clinic?seal(clinic):"";
 const draw={
  letterhead:b=>`<div class="top"><div>${b.left[0]}<br>${b.left[1]}<br><span style="font-weight:400">${b.left[2]}</span></div><div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><u>Độc lập - Tự do - Hạnh phúc</u><br><i style="font-weight:400">${b.date}</i></div></div>`,
  title:b=>`<h1>${b.text}</h1><div class="sub">${b.sub}</div>`,
  h:b=>`<h2>${b.text}</h2>`,p:b=>`<p>${b.text}</p>`,
  table:b=>`<table>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?"":' style="width:30%;font-weight:700"'}>${c}</td>`).join("")}</tr>`).join("")}</table>`,
  rx:b=>`<div class="rx">Rx</div><table><tr><th>Tên thuốc</th><th>Hàm lượng</th><th>Cách dùng</th><th>Số lượng</th></tr>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`,
- sign:b=>`<div class="sign"><div class="stamp"><div>BỆNH VIỆN<br>HƯ CẤU</div></div>${b.who.map(w=>`<div>${w}<br><span style="font-weight:400;font-style:italic">(đã ký)</span>${scribble}</div>`).join("")}</div>`
+ sign:b=>`<div class="sign">${b.who.map((w,i)=>`<div style="position:relative">${i?"":sealOf(b)}${w}<br><span style="font-weight:400;font-style:italic">(đã ký)</span>${scribble}</div>`).join("")}</div>`
 };
-document.getElementById("doc").innerHTML=pages.map((bl,i)=>`<div class="page"><article class="sheet">${bl.map(b=>draw[b.t](b)).join("")}<footer><span>${pages.flat().map(b=>b.text||"").find(t=>t.startsWith("Số toa"))||""}</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
+document.getElementById("doc").innerHTML=pages.map((bl,i)=>`<div class="page"><article class="sheet${aged?" aged":""}">${bl.map(b=>draw[b.t](b)).join("")}<footer><span>${pages.flat().map(b=>b.text||"").find(t=>t.startsWith("Số toa"))||""}</span><span>Trang ${i+1}/${pages.length}</span></footer></article></div>`).join("");
 
 addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
 </script>

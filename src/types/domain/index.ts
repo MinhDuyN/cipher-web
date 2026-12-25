@@ -29,7 +29,10 @@ export type { PublicCharacterProfile } from '@/types/domain/character';
 
 export type {
   BoardPosition,
+  DeviceApp,
+  DeviceKind,
   EvidenceCategory,
+  PlayerDevice,
   PlayerEvidenceDTO,
   PlayerEvidenceProgressStatus,
   SessionEvidenceState,

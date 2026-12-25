@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cipher: từ ý tưởng đến case chơi được</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1ee;--paper:#fff;--ink:#17231f;--mut:#56655f;--line:#c5cfc9;--pin:#a3243b}
+@media(prefers-color-scheme:dark){:root{--bg:#141c19;--paper:#1d2723;--ink:#e6ede9;--mut:#9dada6;--line:#374640;--pin:#ff8b9c}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:2rem 1rem 4rem}
+h1,h2{font-family:Cambria,Georgia,serif;line-height:1.3}
+input,textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.5rem;margin-bottom:.8rem;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+details{border-top:1px solid var(--line);padding:.7rem 0}
+summary{cursor:pointer;font:600 1.15rem Cambria,Georgia,serif}
+.done summary{color:var(--mut);text-decoration:line-through}
+pre{white-space:pre-wrap;background:var(--paper);border-left:4px solid var(--pin);padding:1rem;font:14px/1.6 Consolas,monospace}
+button{font:inherit;padding:.4rem 1rem;margin-right:.5rem;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--pin)}
+</style>
+</head>
+<body>
+<main>
+<h1>Từ ý tưởng đến case chơi được</h1>
+<p>Làm từ trên xuống. Mỗi bước: mở agent ở thư mục gốc dự án, chép prompt, kiểm tra dòng “Xong khi”, bấm “Đã xong”. “Chat mới” nghĩa là mở cuộc trò chuyện mới.</p>
+<label>Case ID <input id="cid" value="case-003"></label>
+<label>Ý tưởng (có thể để trống) <textarea id="idea" rows="2"></textarea></label>
+<div id="steps"></div>
+</main>
+<script>
+const S=[
+['Chuẩn bị (chỉ làm một lần)','Chat mới','đã có hai file tài liệu trong docs/.',
+`Đọc docs/CASE_AUTHORING_GUIDE.md, content/case-mau/, content/mau/, validate.mjs và code hiển thị tài liệu trong src/.
+Tạo hoặc cập nhật:
+- docs/TEMPLATE_CATALOG.md: từng mẫu tài liệu, dùng khi nào, giá trị template và type, có cần ảnh không.
+- docs/SCHEMA_EXAMPLES.md: một case JSON đúng khuôn thật và một JSON mẫu cho mỗi template, kèm lỗi hay gặp.
+Trích tên field từ code, không tự đoán. Không sửa file nào khác.`],
+['Viết truyện','Chat mới','bạn đọc truyện và thấy muốn biết tiếp.',
+`Bạn là nhà văn trinh thám đời thường Việt Nam. Case {id}. Ý tưởng: {idea}
+Chưa làm game, chưa JSON. Đề xuất 3 hướng, mỗi hướng 5 dòng, rồi chờ tôi chọn.
+Sau khi tôi chọn, viết content/{id}/truyen.md:
+1. Vụ việc kể khoảng 800 chữ: con người cụ thể, dịp cụ thể, chuyện tiền, tình hay sĩ diện dồn họ tới đó.
+2. Mỗi nhân vật (5-6 người): muốn gì, sợ lộ gì, hôm đó đi đâu làm gì, cách xưng hô riêng.
+3. Ba chặng, mỗi chặng một khoảnh khắc “à ha”: một câu khai đời thường bị một dữ liệu khô khan lật lại. Mỗi chặng đổi người bị nghi nhiều nhất.`],
+['Chốt đáp án','Cùng chat với bước 2','bạn tự nói lại được vì sao hung thủ lộ.',
+`Từ truyen.md, viết content/{id}/spec.md: đáp án và vai trò từng người; dòng thời gian thật; bảng 14-18 tài liệu (mã EVxxx, chặng, template, cho biết gì, không chứng minh được gì); câu hỏi, đáp án, giải thích và 2 gợi ý mỗi câu.
+Câu hỏi phải cụ thể (“Ai đã tráo thuốc?”). Nếu chưa mở hồ sơ mà đoán được đáp án thì viết lại. Nộp kết luận đúng 1 chứng cứ. Dừng chờ tôi duyệt.`],
+['Viết tài liệu','Chat mới','lời khai đọc lên nghe như người thật nói.',
+`Đọc content/{id}/truyen.md và spec.md. Viết đủ mọi tài liệu vào content/{id}/tai-lieu.md bằng chữ thường, chưa JSON.
+Lời khai là người đang bị hỏi: né, lỡ lời, mỗi người một giọng. Điều tra viên hỏi câu rộng, không hỏi trúng chi tiết chốt. Manh mối dính vào chuyện đang kể, không tự dưng đọc ra. Tin nhắn, chứng từ có chữ sửa, ghi chú riêng, chuyện không liên quan.
+Tên người và cơ sở hư cấu, SĐT dạng 0900 000 0NN, hiển thị họ tên chứ không dùng mã NVxx. Camera không ghi tên người.`],
+['Đưa lên web','Chat mới','agent báo case JSON và mọi file tài liệu đã tạo.',
+`Đọc docs/SCHEMA_EXAMPLES.md, docs/CASE_AUTHORING_GUIDE.md, content/{id}/spec.md và tai-lieu.md.
+Tạo server/cases/{id}.json và content/{id}/docs/EVxxx.json (trỏ bằng data.source). Có folder “characters”, mục type “character” và public.publicCharacters[] cho từng người. Stage đếm từ 0.
+Chỉ chuyển định dạng, giữ nguyên câu chữ. Kiểm tra mọi ID tham chiếu tồn tại. Thiếu hoặc mâu thuẫn thì hỏi tôi. Không đụng case khác, content/case-mau/, src/, server/*.mjs.`],
+['Chơi thử mù: cắt đáp án','Chat mới','có file choi-thu.md, bạn không cần đọc nó.',
+`Từ server/cases/{id}.json và content/{id}/docs/, tạo content/{id}/choi-thu.md chia theo chặng: chỉ tài liệu người chơi thấy và câu hỏi. Bỏ hết đáp án, gợi ý, giải thích, kết truyện, mật khẩu. Tài liệu trong folder khóa để riêng ở cuối.`],
+['Chơi thử mù: giải án','Chat mới hoàn toàn','không còn chỗ phải đoán. Nếu còn, dán nhận xét vào chat bước 4, sửa rồi chạy lại bước 5 và 6.',
+`Bạn là người chơi. Chỉ được đọc content/{id}/choi-thu.md, không mở file nào khác. Giải lần lượt từng chặng, chưa đọc trước chặng sau.
+Mỗi câu ghi: đáp án, chứng cứ đã dùng, chỗ phải đoán, chỗ quá lộ, lời khai nghe giả.`],
+['Tạo ảnh','Chat mới, sau đó dùng công cụ tạo ảnh','mọi ảnh trong anh.md đã nằm trong content/{id}/images/.',
+`Đọc case {id} và server/assets.mjs. Viết content/{id}/anh.md: mọi ảnh cần có (hiện trường, camera, chân dung, bìa, chuyển cảnh, kết), tên file đúng quy ước, tỷ lệ và prompt tiếng Anh. Giữ nhất quán trang phục và đồ vật. Ảnh không chứa chữ, số, logo.`],
+['Kiểm tra lần cuối','Chat mới','ba lệnh đều qua.',
+`Case {id}. Đối chiếu content/{id}/images/ với anh.md, đổi tên file sai, liệt kê ảnh thiếu.
+Chạy pnpm validate:cases, pnpm typecheck, node --test server/test.mjs. Chỉ sửa lỗi kỹ thuật.
+Lập bảng so đáp án trong case JSON với spec.md, lệch thì báo. Cho tôi lệnh chạy và URL chơi thử.`],
+['Tự chơi và đưa lên','Bạn chơi trước, rồi dán prompt','bạn đã chơi hết và code đã được push.',
+`Tôi đã chơi thử case {id} và đồng ý đưa lên. Xem git status, chỉ commit file của case này và docs liên quan, rồi push. Có file lạ thì hỏi tôi trước.`]
+];
+const $=s=>document.querySelector(s);
+let done={};try{done=JSON.parse(localStorage.cipher||'{}')}catch(e){}
+S.forEach(([name,where,ok,text],i)=>{
+  const d=document.createElement('details');
+  d.innerHTML=`<summary>Bước ${i+1}. ${name}</summary><p><b>${where}.</b> Xong khi ${ok}</p><pre></pre><button>Chép prompt</button><button>Đã xong</button>`;
+  d.querySelector('pre').textContent=text;
+  const [copy,mark]=d.querySelectorAll('button');
+  const show=()=>{const k=$('#cid').value+i;d.classList.toggle('done',!!done[k]);mark.textContent=done[k]?'Bỏ đánh dấu':'Đã xong'};
+  copy.onclick=async()=>{
+    const id=$('#cid').value.trim();
+    const t=text.replaceAll('{id}',id).replaceAll('{idea}',()=>$('#idea').value.trim()||'bạn tự đề xuất');
+    try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+    copy.textContent='Đã chép';setTimeout(()=>copy.textContent='Chép prompt',1500)};
+  mark.onclick=()=>{const k=$('#cid').value+i;done[k]=!done[k];try{localStorage.cipher=JSON.stringify(done)}catch(e){}show();if(done[k]){d.open=false;if(d.nextElementSibling)d.nextElementSibling.open=true}};
+  $('#cid').addEventListener('input',show);show();
+  $('#steps').append(d);
+});
+([...$('#steps').children].find(d=>!d.classList.contains('done'))||{}).open=true;
+</script>
+</body>
+</html>

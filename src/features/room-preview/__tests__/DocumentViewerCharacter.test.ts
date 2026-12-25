@@ -79,8 +79,8 @@ describe('DocumentViewerModal Polaroid character & EV tools', () => {
       }),
     );
 
-    expect(markup).toContain('Xem nhanh tất cả (2)');
-    expect(markup).toContain('Mục 1 / 2 (EV015)');
+    expect(markup).toContain('Xem cả 2 mục');
+    expect(markup).toContain('Mục 1/2');
     expect(markup).toContain('<mark');
     expect(markup).toContain('ev-user-highlight');
   });

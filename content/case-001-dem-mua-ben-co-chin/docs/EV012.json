@@ -4,7 +4,7 @@
   "data": {
     "app": "Tủ điện thông minh vườn · Nhật ký vận hành",
     "device": "Bộ điều khiển trụ bơm và đèn vườn",
-    "range": "11/12/2026 00:00 – 13/12/2026 06:30",
+    "range": "11/12/2026 00:00 – 13/12/2026 05:55",
     "cards": [
       [
         "Thiết bị",
@@ -108,6 +108,6 @@
         "ok"
       ]
     ],
-    "foot": "Giờ thiết bị đồng bộ qua mạng, múi giờ GMT+7."
+    "foot": "Giờ thiết bị đồng bộ qua mạng, múi giờ GMT+7. Đèn vườn chỉ chiếu lối đi, không rọi tới kệ mai."
   }
 }

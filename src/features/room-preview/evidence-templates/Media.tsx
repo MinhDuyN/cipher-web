@@ -1,0 +1,398 @@
+import { useRef, useState, type ReactNode } from 'react';
+import { ChevronLeft, ChevronRight, Heart, Info, MoreHorizontal, Share2, Trash2 } from 'lucide-react';
+import { AssetImage } from '@/components/ui/AssetImage';
+import type { PlayerAssetRef } from '@/types/domain';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
+import { getPhotoFrame } from '../detectiveWorkspaceUtils';
+import { SwipeHint } from './DocTable';
+import { ht } from './highlight';
+
+const DARK_FRAME =
+  'overflow-hidden rounded-[6px] border border-hairline-strong bg-charcoal font-sans text-base leading-[26px] text-ink-primary shadow-paper';
+
+function MissingImage({ text, className = 'text-ink-secondary' }: { text: string; className?: string }) {
+  return (
+    <div className={`flex aspect-[4/3] items-center justify-center p-6 text-center ${className}`}>
+      {text}
+    </div>
+  );
+}
+
+/** Ảnh đang mở trong album của điện thoại. */
+function PhoneScreen({ time, children }: { time?: string; children: ReactNode }) {
+  return (
+    <div className="rounded-[30px] border border-[#4a4d52] bg-[#0b0b0c] p-2 shadow-paper sm:p-2.5">
+      <div className="overflow-hidden rounded-[22px] bg-black text-white">
+        <span className="mx-auto mt-2 block h-2.5 w-2.5 rounded-full bg-[#26282b]" aria-hidden="true" />
+        <div className="flex min-h-12 items-center gap-3 px-3 py-2 sm:px-4">
+          <ChevronLeft className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <p className="min-w-0 flex-1 text-center text-sm leading-5 font-medium tabular-nums">{ht(time)}</p>
+          <MoreHorizontal className="h-6 w-6 shrink-0" aria-hidden="true" />
+        </div>
+        {children}
+        <div className="flex justify-around px-4 pt-4 pb-3 text-white/80" aria-hidden="true">
+          {[Share2, Heart, Info, Trash2].map((Icon, index) => (
+            <Icon key={index} className="h-5 w-5" />
+          ))}
+        </div>
+        <span className="mx-auto mb-2 block h-1 w-28 rounded-full bg-white/60" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
+/** Ảnh lồng khung gỗ mặt kính, treo bằng dây trên vách nhà. */
+function WallFrame({ children }: { children: ReactNode }) {
+  const cord = 'M30 100 L50 14 L70 100';
+  return (
+    <div className="@container">
+      <div className="photo-wall px-[6%] pt-5 pb-[9%]">
+        <div className="relative h-10 sm:h-12" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
+            {[
+              { stroke: 'rgb(20 12 4 / 0.28)', width: 4, transform: 'translate(0.5 9)' },
+              { stroke: '#4c3a24', width: 3 },
+              { stroke: '#a58a5e', width: 1.6, dash: '3 2.5' },
+            ].map(({ stroke, width, dash, transform }) => (
+              <path
+                key={stroke}
+                d={cord}
+                stroke={stroke}
+                strokeWidth={width}
+                strokeDasharray={dash}
+                transform={transform}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+          <span className="absolute top-0.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_28%,#d9d5cc,#77716a_45%,#3a3631)] shadow-[2px_5px_5px_rgb(20_12_4/0.55)]" />
+        </div>
+        <div className="photo-wood photo-hung">
+          <div className="photo-mat relative p-[4.5%]">
+            <div className="photo-print">{children}</div>
+            <span className="photo-glass" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Ảnh in viền trắng; `frame` trong dữ liệu đổi thành khung treo tường hoặc màn hình điện thoại.
+ * `tags` chỉ là ghi chú cho người viết vụ án, không hiện: người chơi tự nhìn ảnh.
+ */
+export function Photo({ data, assetUrl }: { data: any; assetUrl?: string | null }) {
+  const photo = data?.p ?? data;
+  const frame = getPhotoFrame(photo);
+  const image = (
+    <AssetImage
+      src={assetUrl ?? null}
+      alt={photo?.desc ?? photo?.title ?? 'Ảnh hiện trường'}
+      className="block h-auto w-full"
+      fallback={
+        <MissingImage
+          text={photo?.desc ?? 'Ảnh tư liệu hiện không khả dụng'}
+          className={frame === 'dien-thoai' ? 'text-white/80' : 'bg-paper-white text-paper-ink-soft'}
+        />
+      }
+    />
+  );
+
+  if (frame) {
+    const isPhone = frame === 'dien-thoai';
+    return (
+      <figure className="space-y-3 font-sans text-base leading-[26px]">
+        {isPhone ? <PhoneScreen time={photo?.time}>{image}</PhoneScreen> : <WallFrame>{image}</WallFrame>}
+        <figcaption className="rounded-[2px] bg-paper-white px-4 py-3 text-paper-ink shadow-card">
+          <p className="font-semibold">{ht(photo?.title)}</p>
+          {!isPhone && photo?.time && (
+            <p className="font-mono text-sm text-paper-ink-soft">{ht(photo.time)}</p>
+          )}
+        </figcaption>
+      </figure>
+    );
+  }
+
+  return (
+    <figure className="rounded-[2px] bg-paper-white p-2.5 font-sans text-base leading-[26px] text-paper-ink shadow-paper sm:p-4">
+      <div className="bg-paper-ink/10">{image}</div>
+      <figcaption className="px-1.5 pt-4 pb-2 sm:px-2">
+        <p className="font-semibold">{ht(photo?.title)}</p>
+        {photo?.time && (
+          <p className="font-mono text-sm text-paper-ink-soft tabular-nums">{ht(photo.time)}</p>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Một khung hình camera: giờ và tên camera nằm trên hình như đầu ghi xuất ra. */
+export function CctvImage({
+  src,
+  cam,
+  time,
+  alt = `${cam ?? ''} · ${time ?? ''}`,
+  className = 'block h-auto w-full',
+}: {
+  src: string | null;
+  cam?: string;
+  time?: string;
+  alt?: string;
+  className?: string;
+}) {
+  return (
+    <div className="ev-cctv">
+      <AssetImage
+        src={src}
+        alt={alt}
+        className={className}
+        fallback={<MissingImage text="Không có tín hiệu hình" className="font-mono text-white/75" />}
+      />
+      <span className="ev-osd top-[3cqw] left-[3cqw] tabular-nums">{ht(time)}</span>
+      <span className="ev-osd right-16 bottom-[3cqw] left-[3cqw]">{ht(cam)}</span>
+    </div>
+  );
+}
+
+/** Vị trí của giờ `HH:MM` trên thanh 24 giờ, tính theo phần trăm. */
+function dayPercent(time: unknown): number | null {
+  const match = /\b(\d{1,2}):(\d{2})/.exec(String(time ?? ''));
+  return match ? ((Number(match[1]) * 60 + Number(match[2])) / 1440) * 100 : null;
+}
+
+function DayTimeline({ times }: { times: readonly unknown[] }) {
+  const marks = times.map(dayPercent).filter((value): value is number => value !== null);
+  if (marks.length === 0) return null;
+  return (
+    <div className="border-t border-white/15 px-5 pt-3 pb-2" aria-hidden="true">
+      <div className="relative h-4 bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.45)_0_1px,transparent_1px_calc(100%/24))] bg-white/10">
+        {marks.map((left, index) => (
+          <span
+            key={index}
+            className="absolute -top-1 h-6 w-0.5 -translate-x-1/2 bg-[#ffb52e]"
+            style={{ left: `${left}%` }}
+          />
+        ))}
+      </div>
+      <div className="mt-1 flex justify-between font-mono text-xs text-white/70 tabular-nums select-none">
+        {['00:00', '06:00', '12:00', '18:00', '24:00'].map((label) => (
+          <span key={label}>{label}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function CameraFrames({
+  data,
+  assets,
+  activePage,
+  expandedFrames,
+}: {
+  data: any;
+  assets: readonly PlayerAssetRef[];
+  activePage?: number | null;
+  expandedFrames?: boolean;
+}) {
+  const record = data?.data ?? data;
+  const camera = record?.cam ?? record;
+  const blocks: any[] = camera?.blocks ?? [];
+  const allFrames = blocks
+    .filter((block) => block.t === 'frame')
+    .map((frame, index) => ({ frame, asset: assets[index], index }));
+  const logs = blocks.filter((block) => block.t === 'log');
+  const single = typeof activePage === 'number' ? allFrames[activePage] : undefined;
+  const frames = single ? [single] : allFrames;
+  const showLogs = !single || activePage === allFrames.length - 1;
+
+  return (
+    <section className="overflow-hidden rounded-[6px] border border-[#33383d] bg-[#101315] font-sans text-base leading-[26px] text-[#eceff1] shadow-paper">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 bg-[#1d2226] px-4 py-2 text-sm leading-[22px]">
+        <span className="font-semibold">{ht(camera?.app ?? 'Đầu ghi camera')}</span>
+        <span className="text-white/75">Xem lại · {allFrames.length} khung hình</span>
+      </header>
+      <div
+        className={
+          expandedFrames || frames.length === 1
+            ? 'space-y-1 bg-black'
+            : 'grid items-start gap-1 bg-black sm:grid-cols-2'
+        }
+      >
+        {frames.map(({ frame, asset, index }) => (
+          <figure key={index} className="h-full bg-[#101315]">
+            <CctvImage src={getValidatedAssetDeliveryUrl(asset)} cam={frame.cam} time={frame.time} />
+            {frame.corner && <figcaption className="px-4 py-3">{ht(frame.corner)}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      <DayTimeline times={frames.map(({ frame }) => frame.time)} />
+      {showLogs &&
+        logs.map((log, logIndex) => (
+          <section key={logIndex} className="border-t border-white/15">
+            <h3 className="bg-[#1d2226] px-4 py-2.5 font-semibold">{ht(log.title)}</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[480px] border-collapse text-left">
+                <tbody>
+                  {log.rows?.map((row: string[], rowIndex: number) => (
+                    <tr key={rowIndex} className="border-b border-white/10">
+                      {row.map((cell, cellIndex) => (
+                        <td
+                          key={cellIndex}
+                          className={`px-4 py-2 align-top ${
+                            cellIndex === 0 ? 'font-mono text-[15px] whitespace-nowrap tabular-nums' : ''
+                          }`}
+                        >
+                          {ht(cell)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="px-4 pb-3">
+              <SwipeHint />
+              {log.note && <p className="pt-3 text-white/75">{ht(log.note)}</p>}
+            </div>
+          </section>
+        ))}
+    </section>
+  );
+}
+
+/** Phần lớn điện thoại và máy quay ghi 25–30 hình một giây. */
+const VIDEO_FRAME_SECONDS = 1 / 25;
+const SLOW_RATE = 0.25;
+const VIDEO_TOOL =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-medium hover:border-brass hover:bg-slate-hover';
+
+function parseTranscriptSeconds(value: string): number {
+  const parts = value.split(':').map(Number);
+  if (parts.some(Number.isNaN)) return 0;
+  return parts.reduce((total, part) => total * 60 + part, 0);
+}
+
+export function AudioVideoTranscript({
+  data,
+  assets,
+}: {
+  data: any;
+  assets: readonly PlayerAssetRef[];
+}) {
+  const mediaRef = useRef<HTMLVideoElement & HTMLAudioElement>(null);
+  const [failed, setFailed] = useState(false);
+  const record = data?.m ?? data?.data?.m ?? data;
+  const isVideo = record?.kind === 'video';
+  const asset = assets.find((item) => item.category === 'audio') ?? assets[0];
+  const url = asset ? getValidatedAssetDeliveryUrl(asset) : null;
+  const playable = Boolean(url) && !failed;
+  const lines: unknown[][] = Array.isArray(record?.lines) ? record.lines : [];
+
+  const playFrom = (time: string) => {
+    const media = mediaRef.current;
+    if (!media) return;
+    media.currentTime = parseTranscriptSeconds(time);
+    void media.play().catch(() => {});
+  };
+
+  /** Dừng lại rồi nhích đúng một khung hình, để soi lúc sự việc vừa bắt đầu. */
+  const stepFrame = (direction: 1 | -1) => {
+    const media = mediaRef.current;
+    if (!media) return;
+    media.pause();
+    media.currentTime = Math.max(0, media.currentTime + direction * VIDEO_FRAME_SECONDS);
+  };
+  const [slow, setSlow] = useState(false);
+  const toggleSlow = () => {
+    if (mediaRef.current) mediaRef.current.playbackRate = slow ? 1 : SLOW_RATE;
+    setSlow(!slow);
+  };
+
+  const player = {
+    ref: mediaRef,
+    controls: true,
+    preload: 'metadata',
+    src: url ?? undefined,
+    onError: () => setFailed(true),
+  };
+
+  return (
+    <section className={`${DARK_FRAME} mx-auto w-full max-w-[680px]`}>
+      <header className="space-y-3 border-b border-hairline-strong px-4 py-4 sm:px-6">
+        <h2 className="font-semibold">{ht(record?.title)}</h2>
+        {playable ? (
+          isVideo ? (
+            <>
+              <video {...player} playsInline className="w-full rounded-[4px] bg-black" />
+              <div role="group" aria-label="Tua chậm" className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => stepFrame(-1)} className={VIDEO_TOOL}>
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  Lùi 1 khung
+                </button>
+                <button type="button" onClick={() => stepFrame(1)} className={VIDEO_TOOL}>
+                  Tới 1 khung
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button type="button" onClick={toggleSlow} aria-pressed={slow} className={`${VIDEO_TOOL} aria-pressed:border-brass aria-pressed:text-brass-soft`}>
+                  Chậm 1/4
+                </button>
+              </div>
+            </>
+          ) : (
+            <audio {...player} className="w-full" />
+          )
+        ) : (
+          <p className="rounded-[4px] border border-hairline-strong bg-obsidian px-4 py-3 text-ink-secondary">
+            {failed
+              ? 'Tệp ghi không tải được. Hãy đọc bản gỡ băng bên dưới.'
+              : 'Chưa có tệp phát. Hãy đọc bản gỡ băng bên dưới.'}
+          </p>
+        )}
+        <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm leading-[22px]">
+          {[
+            ['Thời lượng', record?.dur],
+            ['Nguồn', record?.device],
+          ]
+            .filter(([, value]) => Boolean(value))
+            .map(([label, value]) => (
+              <div key={label} className="flex gap-2">
+                <dt className="shrink-0 text-ink-muted">{label}</dt>
+                <dd className="font-mono">{ht(value)}</dd>
+              </div>
+            ))}
+        </dl>
+      </header>
+      <ol className="px-2 py-2 sm:px-4">
+        {lines.map((line, index) => {
+          const time = String(line?.[0] ?? '');
+          const speaker = String(line?.[1] ?? '');
+          const isNote = Boolean(line?.[3]);
+          return (
+            <li key={index} className="flex items-start gap-1 py-1.5">
+              {/* Chỉ mốc giờ là nút, để lời thoại vẫn bôi đen và tô sáng được. */}
+              {playable && time ? (
+                <button
+                  type="button"
+                  onClick={() => playFrom(time)}
+                  aria-label={`Phát từ ${time}`}
+                  className="-my-2 h-11 w-16 shrink-0 rounded-md font-mono text-sm text-brass-soft underline decoration-brass/50 underline-offset-4 hover:bg-slate-hover"
+                >
+                  {time}
+                </button>
+              ) : (
+                <span className="w-16 shrink-0 text-center font-mono text-sm leading-[26px] text-brass-soft">
+                  {ht(time)}
+                </span>
+              )}
+              <div className="min-w-0 flex-1 pr-2">
+                {speaker && <p className="text-sm leading-[26px] font-semibold text-brass-soft">{ht(speaker)}</p>}
+                <p className={isNote ? 'text-ink-secondary italic' : ''}>{ht(line?.[2])}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}

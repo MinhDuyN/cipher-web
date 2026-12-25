@@ -1,0 +1,155 @@
+{
+  "id": "EV008",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Hoài Lâm (chị Mận)",
+      "sub": "Trích từ máy tính của Hà, mạng Vòng Bạn",
+      "me": "Phạm Thu Hà",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Thứ ba, 28/06/2016"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị Mận ơi, em là Hà, thủ quỹ lớp 12A3 của anh Lâm. Chiều nay ban liên lạc ngồi cà phê nhắc chị hoài. Dạo này mẹ con chị sao rồi?",
+          "time": "21:52"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Lớp góp được 105 triệu, tính họp lớp xong trao cho chị.",
+          "time": "21:53"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "chào Hà. c mới thấy tin. mẹ con c cũng ráng thôi",
+          "time": "22:14"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "nói thiệt c đang kẹt, nhà sửa dở mà thợ đòi tiền. ko biết xin lớp lấy trước 1 ít dc ko",
+          "time": "22:16"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ để em hỏi anh Vinh.",
+          "time": "22:18"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "thôi đừng đưa lên nhóm nha. gia đình tủi lắm. hồi sống ảnh sĩ diện dữ",
+          "time": "22:19"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ em hiểu. Chị cho em số tài khoản.",
+          "time": "22:24"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "để c làm lại thẻ rồi gởi. có gì nhắn sau 10h đêm nha, ban ngày c đi làm ko cầm máy",
+          "time": "22:26"
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 03/07/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "60123458810 nguyen thi man, ngân hàng duyên hải",
+          "time": "22:24"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ. Sáng mai em chuyển 25 triệu.",
+          "time": "22:29"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "cám ơn Hà nhiều. chuyển xong khỏi nhắn, c coi tin ngân hàng là biết",
+          "time": "22:31"
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 10/07/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "Hà ơi lại phiền nữa. thợ mái đòi thêm",
+          "time": "22:21"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em chuyển thêm 25 triệu được không chị? Nhiều hơn em khó ăn nói.",
+          "time": "22:25"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "nhiêu cũng quý. đừng nói ai nha Hà",
+          "time": "22:26"
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 17/07/2016"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "đợt cuối thôi Hà. bữa họp lớp c ra cảm ơn từng người",
+          "time": "22:35"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Quỹ còn có 25 triệu à chị. Gởi nữa là hết, sau này em biết nói sao với lớp.",
+          "time": "22:40"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "Hoài Lâm",
+          "text": "c viết giấy nhận đàng hoàng. bữa đó c đưa tận tay",
+          "time": "22:42"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ. Mai em chuyển.",
+          "time": "22:44"
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 07/08/2016"
+        },
+        {
+          "t": "sys",
+          "text": "Tài khoản này đã tắt nhận tin nhắn từ 23:46 ngày 05/08/2016."
+        }
+      ]
+    }
+  }
+}

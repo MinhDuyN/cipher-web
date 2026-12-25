@@ -1,9 +1,12 @@
 export const BGM_AUDIO_URL = '/audio/bgm-board.mp3';
 export const PAPER_SFX_URL = '/audio/sfx-paper.mp3';
 
-export const DEFAULT_BGM_VOLUME = 0.35;
+export const DEFAULT_BGM_VOLUME = 0.5;
 const PAPER_SFX_VOLUME = 0.65;
-const BGM_VOLUME_STORAGE_KEY = 'cipher:room-audio:bgm-volume';
+const BGM_VOLUME_STORAGE_KEY = 'cipher:room-audio:bgm-volume:v2';
+/** Bản cũ tự lưu cả mức mặc định 35%, nên 35% ở khóa này không phải do người chơi chọn. */
+const OLD_BGM_VOLUME_STORAGE_KEY = 'cipher:room-audio:bgm-volume';
+const OLD_DEFAULT_BGM_VOLUME = 0.35;
 
 let bgmAudio: HTMLAudioElement | null = null;
 let bgmEndedListenerAttached = false;
@@ -19,9 +22,11 @@ function clampVolume(value: number): number {
 export function loadBgmVolume(): number {
   if (typeof window === 'undefined') return DEFAULT_BGM_VOLUME;
   try {
-    const raw = window.localStorage.getItem(BGM_VOLUME_STORAGE_KEY);
+    const saved = window.localStorage.getItem(BGM_VOLUME_STORAGE_KEY);
+    const raw = saved ?? window.localStorage.getItem(OLD_BGM_VOLUME_STORAGE_KEY);
     if (raw === null) return DEFAULT_BGM_VOLUME;
     const parsed = Number(raw);
+    if (saved === null && parsed === OLD_DEFAULT_BGM_VOLUME) return DEFAULT_BGM_VOLUME;
     return Number.isFinite(parsed) ? clampVolume(parsed) : DEFAULT_BGM_VOLUME;
   } catch {
     return DEFAULT_BGM_VOLUME;

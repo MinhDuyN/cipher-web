@@ -1,0 +1,141 @@
+{
+  "id": "EV015",
+  "mau": "mau-giay-to-co-quan",
+  "parts": [
+    {
+      "label": "Hợp đồng âm thanh",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "letterhead",
+              "left": [
+                "BAN TỔ CHỨC ĐÊM HỘI BIỂN TUY HẢI",
+                "Số: 09/HĐ"
+              ],
+              "date": "Tuy Hải, ngày 05/07/2016"
+            },
+            {
+              "t": "title",
+              "text": "Hợp đồng thuê âm thanh",
+              "sub": "Đêm hội biển, thứ hai 11/07/2016"
+            },
+            {
+              "t": "p",
+              "text": "Bên nhận việc: ông Trịnh Văn Đông, tự lo xe chở loa từ Hòa Khê, quãng đường 60 km. Tiền công 1.800.000đ."
+            },
+            {
+              "t": "h",
+              "text": "Bảng ký nhận trực bàn âm thanh"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Giờ",
+                  "Người trực",
+                  "Ký nhận của ban tổ chức"
+                ],
+                [
+                  "18:00",
+                  "Đông",
+                  "Đủ thiết bị"
+                ],
+                [
+                  "19:00",
+                  "Đông",
+                  "Đã ký"
+                ],
+                [
+                  "20:00",
+                  "Đông",
+                  "Đã ký"
+                ],
+                [
+                  "21:00",
+                  "Đông",
+                  "Đã ký"
+                ],
+                [
+                  "22:00",
+                  "Đông",
+                  "Đã ký, đổi micro"
+                ],
+                [
+                  "23:00",
+                  "Đông",
+                  "Xong việc, trả tiền"
+                ]
+              ]
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Trưởng ban tổ chức: Võ Minh Tâm",
+                "Người nhận việc: Trịnh Văn Đông"
+              ],
+              "stamp": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Bà Mận",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN THỊ XÃ HÒA KHÊ",
+          "ĐỘI CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "43/LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần thứ nhất",
+        "start": "15:40 ngày 11/08/2016",
+        "place": "Trụ sở Công an thị xã Hòa Khê",
+        "officer": "Lương Chí Hiếu",
+        "person": {
+          "code": "NLQ",
+          "name": "Nguyễn Thị Mận",
+          "born": "1972",
+          "job": "Bán vé số",
+          "address": "Gần bến xe thị xã Hòa Khê",
+          "role": "Người đứng tên tài khoản nhận tiền"
+        },
+        "opening": "Người khai cam đoan trình bày đúng sự thật.",
+        "pages": [
+          [
+            {
+              "q": "Có người nói bà là vợ anh Nguyễn Hoài Lâm.",
+              "a": "Ai nói? Tui ở vậy tới giờ, có chồng hồi nào đâu."
+            },
+            {
+              "q": "Thẻ ngân hàng đứng tên bà ai dùng?",
+              "a": "Người ta kêu mở giùm, trả một triệu. Mở mùng một tháng bảy, tui nhớ vì bữa đó trúng mấy tờ vé số an ủi."
+            },
+            {
+              "q": "Ai nhờ bà?",
+              "a": "Đàn ông, gọi điện thoại. Biểu mở xong bỏ thẻ với giấy mật mã vô phong bì, gởi quầy nước bến xe. Tiền công kẹp sẵn ở đó. Mặt mũi sao tui đâu có thấy."
+            },
+            {
+              "q": "Giọng người đó thế nào?",
+              "a": "Giọng đàn ông, người vùng này. Bến xe ồn lắm, tui phải hỏi lại hai ba lần."
+            }
+          ],
+          [
+            {
+              "q": "Người đó biết tên bà từ đâu?",
+              "a": "Kêu trúng phóc bà Nguyễn Thị Mận mới ghê. Tui bán vé số, ai cũng kêu bà Tám, mấy ai biết tên trong giấy."
+            },
+            {
+              "q": "Gần đây bà có đưa giấy tờ cho ai không?",
+              "a": "Đâu có. Hồi tháng năm thì tui có đi ép lại cái chứng minh, nó bong hết trơn, rồi chụp hình thẻ luôn. Tiệm gần chợ, tui không nhớ tên."
+            }
+          ]
+        ],
+        "closing": "Người khai đã đọc lại biên bản, công nhận đúng và ký tên."
+      }
+    }
+  ]
+}

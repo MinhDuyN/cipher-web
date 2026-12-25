@@ -1,4 +1,4 @@
-import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
+import type { SessionEvidenceState, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 
 export interface CharacterPortraitMeta {
   readonly name: string;
@@ -203,6 +203,36 @@ export interface DetectiveNoteEntry {
   readonly updatedAt: string;
 }
 
+/** Một chỗ tô sáng: đúng đoạn chữ nào, ở trang nào, từ ký tự nào đến ký tự nào. */
+export interface HighlightAnchor {
+  /** Toàn bộ đoạn chữ (một ô bảng, một câu trả lời…) chứa chỗ tô. */
+  readonly text: string;
+  readonly page: string;
+  /** Thứ tự trong số các đoạn chữ giống hệt nhau ở cùng trang. */
+  readonly nth: number;
+  readonly start: number;
+  readonly end: number;
+}
+
+/** Dạng chuỗi là dữ liệu lưu từ bản cũ: chỉ có chữ nên vẫn tô mọi chỗ trùng. */
+export type HighlightEntry = string | HighlightAnchor;
+
+function isHighlightEntry(value: unknown): value is HighlightEntry {
+  if (typeof value === 'string') return value.trim().length >= 2;
+  if (!value || typeof value !== 'object') return false;
+  const { text, page, nth, start, end } = value as Record<string, unknown>;
+  return (
+    typeof text === 'string' &&
+    typeof page === 'string' &&
+    Number.isInteger(nth) &&
+    Number.isInteger(start) &&
+    Number.isInteger(end) &&
+    (start as number) >= 0 &&
+    (end as number) > (start as number)
+  );
+}
+
+const MAX_HIGHLIGHTS_PER_DOCUMENT = 500;
 const HIGHLIGHTS_STORAGE_PREFIX = 'cipher_ev_highlights_v1:';
 const NOTEBOOK_STORAGE_PREFIX = 'cipher_detective_notebook_v1:';
 
@@ -212,19 +242,17 @@ function canUseStorage(): boolean {
 
 export function loadCaseHighlightsMap(
   caseKey: string,
-): Record<string, string[]> {
+): Record<string, HighlightEntry[]> {
   if (!canUseStorage() || !caseKey) return {};
   try {
     const raw = window.localStorage.getItem(`${HIGHLIGHTS_STORAGE_PREFIX}${caseKey}`);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-    const result: Record<string, string[]> = {};
+    const result: Record<string, HighlightEntry[]> = {};
     for (const [evId, list] of Object.entries(parsed)) {
       if (Array.isArray(list)) {
-        result[evId] = list
-          .filter((s): s is string => typeof s === 'string' && s.trim().length >= 2)
-          .slice(0, 60);
+        result[evId] = list.filter(isHighlightEntry).slice(0, MAX_HIGHLIGHTS_PER_DOCUMENT);
       }
     }
     return result;
@@ -235,7 +263,7 @@ export function loadCaseHighlightsMap(
 
 export function saveCaseHighlightsMap(
   caseKey: string,
-  map: Record<string, string[]>,
+  map: Record<string, HighlightEntry[]>,
 ): void {
   if (!canUseStorage() || !caseKey) return;
   try {
@@ -248,16 +276,77 @@ export function saveCaseHighlightsMap(
   }
 }
 
-export function splitSelectionIntoHighlightPhrases(rawSelection: string): string[] {
-  return rawSelection
-    .split(/\r?\n+/)
-    .map((line) =>
-      line
-        .replace(/^(?:Hỏi|Đáp)\s*:\s*/i, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-    )
-    .filter((line) => line.length >= 2);
+export function isSameSpot(
+  a: Pick<HighlightAnchor, 'text' | 'page' | 'nth'>,
+  b: Pick<HighlightAnchor, 'text' | 'page' | 'nth'>,
+): boolean {
+  return a.text === b.text && a.page === b.page && a.nth === b.nth;
+}
+
+/** Thêm chỗ tô mới; chỗ chồng hoặc sát nhau trong cùng một đoạn chữ thì gộp làm một. */
+export function addHighlights(
+  existing: readonly HighlightEntry[],
+  added: readonly HighlightEntry[],
+): HighlightEntry[] {
+  let result = [...existing];
+  for (const entry of added) {
+    if (typeof entry === 'string') {
+      if (!result.includes(entry)) result.push(entry);
+      continue;
+    }
+    let merged = entry;
+    result = result.filter((other) => {
+      if (typeof other === 'string' || !isSameSpot(other, merged)) return true;
+      if (other.end < merged.start || other.start > merged.end) return true;
+      merged = {
+        ...merged,
+        start: Math.min(other.start, merged.start),
+        end: Math.max(other.end, merged.end),
+      };
+      return false;
+    });
+    result.push(merged);
+  }
+  return result;
+}
+
+export function removeHighlight(
+  existing: readonly HighlightEntry[],
+  removed: HighlightEntry,
+): HighlightEntry[] {
+  return existing.filter((entry) =>
+    typeof entry === 'string' || typeof removed === 'string'
+      ? entry !== removed
+      : !(isSameSpot(entry, removed) && entry.start === removed.start && entry.end === removed.end),
+  );
+}
+
+/** Các khoảng cần tô trong một đoạn chữ, theo thứ tự và không chồng nhau. */
+export function highlightRanges(
+  text: string,
+  entries: readonly HighlightEntry[],
+): { start: number; end: number; entry: HighlightEntry }[] {
+  const lower = text.toLowerCase();
+  const found = entries.flatMap((entry) => {
+    if (typeof entry !== 'string') return [{ start: entry.start, end: entry.end, entry }];
+    const phrase = entry.trim().toLowerCase();
+    const matches: { start: number; end: number; entry: HighlightEntry }[] = [];
+    if (phrase.length < 2) return matches;
+    for (let at = lower.indexOf(phrase); at >= 0; at = lower.indexOf(phrase, at + phrase.length)) {
+      matches.push({ start: at, end: at + phrase.length, entry });
+    }
+    return matches;
+  });
+  let cursor = 0;
+  return found
+    .sort((a, b) => a.start - b.start || b.end - a.end)
+    .flatMap((range) => {
+      const start = Math.max(range.start, cursor);
+      const end = Math.min(range.end, text.length);
+      if (start >= end) return [];
+      cursor = end;
+      return [{ ...range, start, end }];
+    });
 }
 
 export function loadDetectiveNotebook(caseKey: string): DetectiveNoteEntry[] {
@@ -292,4 +381,20 @@ export function saveDetectiveNotebook(
   } catch {
     // ignore storage quota errors
   }
+}
+
+/** Tài liệu còn "MỚI" cho tới khi được mở ra đọc; chỉ ghim lên bảng thì chưa tính là đã đọc. */
+export const isUnread = (
+  item: UnlockedPlayerEvidenceDTO,
+  state?: Pick<SessionEvidenceState, 'viewedAt'>,
+): boolean => (state ? !state.viewedAt : item.status === 'NEW');
+
+/** Tấm ảnh vốn nằm ở đâu theo cốt truyện; bỏ trống là ảnh in trong hồ sơ. */
+export type PhotoFrame = 'treo-tuong' | 'dien-thoai';
+
+export function getPhotoFrame(templateData: unknown): PhotoFrame | null {
+  const data = templateData as any;
+  const record = data?.data ?? data;
+  const frame = (record?.p ?? record)?.frame;
+  return frame === 'treo-tuong' || frame === 'dien-thoai' ? frame : null;
 }

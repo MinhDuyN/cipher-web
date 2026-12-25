@@ -31,7 +31,7 @@
             ],
             [
               "M1",
-              "Quần vải nâu gụ cạp chun, cài kim băng; thu trong hòm gỗ tại buồng của vợ chồng anh Trần Văn Dũng, chị Nguyễn Thị Liên"
+              "Quần vải nâu gụ cạp chun, cài kim băng to; đã gấp nhưng còn ẩm, thu trong hòm quần áo tại nhà nạn nhân"
             ],
             [
               "M2",
@@ -39,7 +39,7 @@
             ],
             [
               "M3",
-              "Quần jeans xanh của chị Trần Thị Hoa"
+              "Quần jeans xanh chị Trần Thị Hoa mặc từ tối 22/11"
             ],
             [
               "S1",
@@ -63,20 +63,32 @@
               "Ghi nhận"
             ],
             [
+              "M1 · chất vải",
+              "Cùng loại vải, cùng màu nhuộm với chiếc quần nạn nhân mặc khi được phát hiện. Quần nạn nhân cài kim băng nhỏ, còn kẹp hai tờ tiền lẻ"
+            ],
+            [
               "M1 · gấu và ống quần",
               "Có cánh bèo tấm và vi tảo phù hợp với S2; đất đỏ lẫn vỏ trấu phù hợp với S1"
             ],
             [
               "M1 · kim băng ở cạp",
-              "Vướng một đoạn sợi len màu tím"
+              "Vướng một đoạn sợi len màu tím; thân kim có vết xước do thường móc vật nhỏ bằng kim loại"
             ],
             [
               "M2",
-              "Đất đỏ lẫn tàn tro giấy vàng mã, bám hạt cỏ may; không có vỏ trấu, không có bèo"
+              "Đất đỏ lẫn tàn tro giấy vàng mã, bám hạt cỏ may"
             ],
             [
               "M3",
-              "Không phát hiện dấu vết của nước ao"
+              "Gấu quần ẩm sương, bám đất vườn màu nâu"
+            ],
+            [
+              "S1",
+              "Đất đỏ lẫn nhiều vỏ trấu"
+            ],
+            [
+              "S2",
+              "Nước ao có bèo tấm và vi tảo"
             ]
           ]
         },
@@ -86,11 +98,27 @@
         },
         {
           "t": "p",
-          "text": "M1 đã ngâm trong nước có thành phần phù hợp với nước ao S2 và tiếp xúc đất mặt kè. Đất trên M2 không cùng thành phần với đất mặt kè S1. M3 không có dấu hiệu đã tiếp xúc nước ao."
+          "text": "M1 đã ngâm trong nước có thành phần phù hợp với S2 và tiếp xúc đất có thành phần phù hợp với S1."
         },
         {
           "t": "p",
-          "text": "Sợi len tím trên M1 chưa đủ cơ sở để xác định nguồn từ trang phục cụ thể nào. Giám định không xác định người mặc và thời điểm quần bị ướt."
+          "text": "Sợi len tím trên M1 chưa đủ cơ sở để xác định nguồn từ trang phục cụ thể nào. Giám định không xác định người mặc."
+        },
+        {
+          "t": "h",
+          "text": "4. Đối chiếu ảnh chụp lúc 22:15 ngày 22/11/2026"
+        },
+        {
+          "t": "p",
+          "text": "Phóng to tệp ảnh gốc: chiếc quần trên dây phơi cùng màu, cùng kiểu cạp chun với M1, ở cạp có một chấm kim loại bắt sáng; ống quần sẫm nước từ gối trở xuống, gấu còn nhỏ giọt. Đôi tất vắt cùng dây đã khô. Thử với vải cùng loại, treo ngoài trời: nếu vắt tay thì sau khoảng một giờ thôi nhỏ giọt, không vắt thì chưa đến hai giờ."
+        },
+        {
+          "t": "h",
+          "text": "5. Trích kết luận pháp y kèm theo"
+        },
+        {
+          "t": "p",
+          "text": "Nạn nhân tử vong do ngạt nước, trong khoảng 21:30 đến 22:30 ngày 22/11/2026. Vết ở vùng chẩm phù hợp với ngã va vào cạnh gạch. Vết bầm ở cổ tay trái phù hợp với việc bị nắm kéo ngay trước khi chết."
         },
         {
           "t": "sign",

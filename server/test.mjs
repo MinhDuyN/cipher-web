@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
@@ -13,6 +13,7 @@ import {
   listCaseMediaAssets,
 } from './assets.mjs';
 import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
+import { resolveWebFile } from './webApp.mjs';
 
 function createSupplementEngineFixture() {
   return {
@@ -203,6 +204,18 @@ test('mật khẩu khóa nhiệm vụ và hồ sơ, task password tiến sang ch
   assert.equal(view(c, s).evidence[0].id, 'ev-sealed');
 });
 
+test('view gửi mức điểm trừ của vụ án, thiếu thì dùng đúng mức mặc định khi chấm', () => {
+  const c = createSupplementEngineFixture();
+  assert.deepEqual(view(c, newState(c)).penalty, { wrong: 200, wrongEvidence: 100, hint: 50 });
+
+  delete c.penalty;
+  const s = newState(c);
+  const { penalty, score } = view(c, s);
+  assert.deepEqual(penalty, { wrong: 250, wrongEvidence: 50, hint: 100 });
+  a.answer(c, s, { taskId: 't1', choice: 'break' });
+  assert.equal(s.score, score - penalty.wrong);
+});
+
 test('khi điểm về 0 thì vụ án chuyển sang trạng thái thua', () => {
   const c = createSupplementEngineFixture();
   c.startScore = 250;
@@ -234,7 +247,7 @@ test('bộ mẫu content/case-mau mở đúng chứng cứ theo stage, password,
 
   const wrongM1 = a.answer(c, s, { taskId: 'm1-cause', choice: 'weather' });
   assert.equal(wrongM1.correct, false);
-  assert.equal(wrongM1.wrongMessage, c.stages[0].wrongMessage);
+  assert.equal(wrongM1.wrongMessage, undefined); // không để lộ manh mối ngoài phần Gợi ý
   assert.equal(a.answer(c, s, { taskId: 'm1-cause', choice: 'unbolted' }).stageCleared, 0);
 
   a.open(c, s, { folderId: 'timeline' });
@@ -292,34 +305,21 @@ test('case case-002-con-cua-me không chứa case-mau và chơi thông suốt t�
 
   a.open(c, s, { folderId: 'characters' });
   a.open(c, s, { folderId: 'hs01' });
-  assert.equal(a.answer(c, s, { taskId: 't0-1', choice: 'dong-do' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't0-2', statement: 1, evidenceId: 'ev008' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't0-2', statement: 2, evidenceId: 'ev010' }).correct, true);
-  assert.equal(
-    a.answer(c, s, { taskId: 't0-2', statement: 3, evidenceId: 'ev001' }).stageCleared,
-    0,
-  );
+  assert.equal(a.answer(c, s, { taskId: 't0-1', choice: 'duoi-ao' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't0-2', choice: 'dem-hai-noi' }).stageCleared, 0);
 
   a.open(c, s, { folderId: 'hs02' });
-  assert.equal(a.answer(c, s, { taskId: 't1-1', choice: 'phan-dau' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-2', statement: 1, evidenceId: 'ev015' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-2', statement: 2, evidenceId: 'ev015' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-3', statement: 1, evidenceId: 'ev014' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-3', statement: 2, evidenceId: 'ev014' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-4', choice: 'nv03' }).stageCleared, 1);
+  assert.equal(a.answer(c, s, { taskId: 't1-1', choice: 'trong-trap' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't1-2', choice: 'chi-hoa' }).stageCleared, 1);
 
   a.open(c, s, { folderId: 'hs03' });
   a.unlock(c, s, { folderId: 'hs04', password: '1812' });
   a.open(c, s, { folderId: 'hs04' });
-  assert.equal(a.answer(c, s, { taskId: 't2-1', choice: 'sau-nga' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 1, evidenceId: 'ev016' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 2, evidenceId: 'ev017' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 3, evidenceId: 'ev017' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-3', choice: 'khong-duoc-phan' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't2-1', choice: 'ban-truoc' }).correct, true);
   assert.equal(
     a.submit(c, s, {
-      taskId: 't2-4',
-      choice: 'to-giay',
+      taskId: 't2-2',
+      choice: 'bi-quen',
       suspectId: 'nv02',
       evidenceIds: ['ev017'],
     }).correct,
@@ -343,7 +343,8 @@ test('case assets resolve by case/code and only presentation art is public', () 
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'cover-1', publicCharacterCodes));
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'intro-1', publicCharacterCodes));
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'transition-1', publicCharacterCodes));
-  assert.ok(getPublicCaseAsset(contentDir, c.id, 'ending-1', publicCharacterCodes));
+  // ảnh kết chỉ gửi qua URL ký theo phiên sau khi phá án
+  assert.equal(getPublicCaseAsset(contentDir, c.id, 'ending-1', publicCharacterCodes), null);
   assert.ok(getPublicCaseAsset(contentDir, c.id, 'nv1-1', publicCharacterCodes));
   assert.equal(getPublicCaseAsset(contentDir, c.id, 'ev3-1', publicCharacterCodes), null);
 });
@@ -361,4 +362,70 @@ test('phân giải đủ media audio riêng tư và giữ kín nhân vật ở s
   );
   assert.equal(getPublicCaseAsset(contentDir, c.id, 'nv6-1', publicCharacterCodes), null);
   assert.equal(getPublicCaseAsset(contentDir, c.id, 'ev11-1', publicCharacterCodes), null);
+});
+
+test('view báo số chứng cứ cần nộp và có hỏi nghi phạm không, không lộ đáp án', () => {
+  const c = createSupplementEngineFixture();
+  const task = c.stages[0].tasks[0];
+  assert.equal(view(c, newState(c)).task.requiresSuspect, false);
+  assert.equal(view(c, newState(c)).task.minEvidence, 0);
+
+  task.suspectAnswer = 'nam';
+  task.submitEvidence = { ids: ['s1'], min: 1 };
+  const shown = view(c, newState(c)).task;
+  assert.equal(shown.requiresSuspect, true);
+  assert.equal(shown.minEvidence, 1);
+  assert.doesNotMatch(JSON.stringify(shown), /suspectAnswer|submitEvidence|"s1"/);
+});
+
+test('bản build chỉ phục vụ file trong dist, không ra tới file case', () => {
+  const project = mkdtempSync(join(tmpdir(), 'cipher-dist-'));
+  try {
+    const dist = join(project, 'dist');
+    mkdirSync(join(dist, 'assets'), { recursive: true });
+    writeFileSync(join(project, 'case.json'), '{}');
+    writeFileSync(join(dist, 'index.html'), '<div id="root"></div>');
+    writeFileSync(join(dist, 'assets', 'app.js'), '');
+
+    assert.equal(resolveWebFile(dist, '/'), join(dist, 'index.html'));
+    assert.equal(resolveWebFile(dist, '/cases/case-001'), join(dist, 'index.html'));
+    assert.equal(resolveWebFile(dist, '/assets/app.js'), join(dist, 'assets', 'app.js'));
+    for (const path of ['/case.json', '/../case.json', '/%2e%2e/case.json', '/..%5ccase.json', '/%00', '/%'])
+      assert.equal(resolveWebFile(dist, path), null, path);
+    assert.equal(resolveWebFile(join(project, 'chua-build'), '/'), null);
+  } finally {
+    rmSync(project, { recursive: true, force: true });
+  }
+});
+
+test('hồ sơ khóa báo kiểu khóa và số chữ số, không lộ mã', () => {
+  const c = createSupplementEngineFixture();
+  c.folders[0].password = '1812';
+  assert.equal(view(c, newState(c)).folders[0].lock, 'keypad');
+  c.folders[0].lock = 'dial';
+  const folder = view(c, newState(c)).folders[0];
+  assert.equal(folder.lock, 'dial');
+  assert.equal(folder.passwordLength, 4);
+  assert.doesNotMatch(JSON.stringify(folder), /1812/);
+});
+
+test('thiết bị báo khóa hay mở, giữ kín nội dung cho tới khi mở, không lộ mã', () => {
+  const c = createSupplementEngineFixture();
+  assert.equal('devices' in view(c, newState(c)), false);
+
+  Object.assign(c.folders[0], { device: 'phone', password: '1405', passwordHint: 'Ngày chụp hình' });
+  c.evidence[0].app = 'mail';
+  const s = newState(c);
+  const locked = view(c, s);
+  assert.deepEqual(locked.devices, [
+    { id: 'hs1', code: 'HS-01', title: 'Hồ sơ hiện trường', device: 'phone', locked: true },
+  ]);
+  assert.equal(locked.evidence.some(e => e.id === 's1'), false);
+  assert.equal(JSON.stringify(locked).includes('1405'), false);
+
+  a.unlock(c, s, { password: '1405', folderId: 'hs1' });
+  if (view(c, s).folders.length > 0) a.open(c, s, { folderId: 'hs1' });
+  const opened = view(c, s);
+  assert.equal(opened.devices[0].locked, false);
+  assert.equal(opened.evidence.find(e => e.id === 's1').app, 'mail');
 });

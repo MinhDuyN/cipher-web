@@ -2,9 +2,13 @@ import { createServer } from 'node:http';
 import { existsSync, readFileSync, createReadStream, statSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { networkInterfaces } from 'node:os';
 import { join, resolve, extname, sep } from 'node:path';
+import { pipeline } from 'node:stream';
 import { actions, newState, view, GameError } from './engine.mjs';
 import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
+import { serveWebApp } from './webApp.mjs';
+import { createShareGuard } from './shareGuard.mjs';
 import {
   getCaseAssetsForCode,
   getCaseMediaAssetsForCode,
@@ -15,7 +19,8 @@ import {
 
 const dir = import.meta.dirname;
 const envFile = resolve(dir, '..', '.env');
-if (existsSync(envFile)) process.loadEnvFile(envFile);
+// Chế độ chia sẻ chạy cách ly, không được đọc .env và tự có khóa riêng.
+if (!process.permission && existsSync(envFile)) process.loadEnvFile(envFile);
 
 const casesDirectory = join(dir, 'cases');
 const db = new DatabaseSync(process.env.DB_PATH ?? join(dir, 'game.db'));
@@ -23,9 +28,13 @@ db.exec('CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, case_id TEXT,
 const get = db.prepare('SELECT case_id, state FROM sessions WHERE id = ?');
 const put = db.prepare("INSERT OR REPLACE INTO sessions VALUES (?, ?, ?, datetime('now'))");
 
-const released = isCaseAvailable;
+// Chế độ chia sẻ (server/share.mjs): chỉ vào bằng link mời, chỉ thấy các vụ được chọn.
+const shareGuard = process.env.SHARE_INVITE_KEY ? createShareGuard(process.env.SHARE_INVITE_KEY) : null;
+const sharedCases = process.env.SHARE_CASES?.split(',');
+const released = c => isCaseAvailable(c) && (!sharedCases || sharedCases.includes(c.id));
 const files = join(dir, 'files');
 const content = resolve(dir, '..', 'content');
+const webApp = resolve(dir, '..', 'dist');
 const configuredAssetSigningSecret = process.env.ASSET_SIGNING_SECRET?.trim();
 if (!configuredAssetSigningSecret) {
   console.warn('[security] ASSET_SIGNING_SECRET is unset; using a random secret. Signed asset URLs will become invalid after restart.');
@@ -161,7 +170,8 @@ const hydrateEvidence = (e, c, sessionId) => {
   };
 };
 const assetsLabel = (index, count) => count > 1 ? ` · ảnh ${index + 1}` : '';
-const caseUiAssets = c => ({
+// Ảnh kết chỉ gửi khi đã phá án, qua đường dẫn ký theo phiên như ảnh chứng cứ.
+const caseUiAssets = (c, state, sessionId) => ({
   cover: getCaseAssetsForCode(content, c.id, 'cover').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · ảnh bìa ${index + 1}`),
   ),
@@ -171,14 +181,14 @@ const caseUiAssets = c => ({
   transitions: getCaseAssetsForCode(content, c.id, 'transition').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · chuyển cảnh ${index + 1}`),
   ),
-  ending: getCaseAssetsForCode(content, c.id, 'ending').map((asset, index) =>
-    publicAssetRef(asset, 'ui', `${c.title} · kết thúc ${index + 1}`),
+  ending: (state.done ? getCaseAssetsForCode(content, c.id, 'ending') : []).map((asset, index) =>
+    privateAssetRef(asset, sessionId, 'ui', `${c.title} · kết thúc ${index + 1}`),
   ),
 });
 const hydratePlayerView = (c, state, sessionId) => {
   const playerView = view(c, state);
   playerView.evidence = playerView.evidence.map(e => hydrateEvidence(e, c, sessionId));
-  playerView.case = { ...playerView.case, uiAssets: caseUiAssets(c) };
+  playerView.case = { ...playerView.case, uiAssets: caseUiAssets(c, state, sessionId) };
   return playerView;
 };
 const signAsset = (sessionId, assetId, expires) => createHmac('sha256', assetSigningSecret)
@@ -212,13 +222,13 @@ const deliverAsset = (req, res, asset) => {
       'content-range': `bytes ${start}-${end}/${size}`,
       'content-length': String(end - start + 1),
     });
-    return createReadStream(asset.filePath, { start, end }).pipe(res);
+    return pipeline(createReadStream(asset.filePath, { start, end }), res, () => {});
   }
   res.writeHead(200, {
     ...baseHeaders,
     'content-length': String(size),
   });
-  return createReadStream(asset.filePath).pipe(res);
+  return pipeline(createReadStream(asset.filePath), res, () => {});
 };
 
 async function body(req) {
@@ -227,11 +237,12 @@ async function body(req) {
   try { return JSON.parse(raw || '{}') ?? {}; } catch { throw new GameError('JSON không hợp lệ'); }
 }
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
-    const cases = loadCases(casesDirectory);
     const requestUrl = new URL(req.url, 'http://x');
     const path = requestUrl.pathname;
+    if (shareGuard?.(req, res, path)) return;
+    const cases = loadCases(casesDirectory);
     const [root, a, id, action, assetId] = path.split('/').slice(1);
 
     if (root === 'api' && a === 'assets' && id === 'public' && action && assetId && req.method === 'GET') {
@@ -259,11 +270,14 @@ createServer(async (req, res) => {
       const state = JSON.parse(row.state);
       const expires = requestUrl.searchParams.get('expires') ?? '';
       const token = requestUrl.searchParams.get('token') ?? '';
-      if (!evidence || !isEvidenceAssetUnlocked(state, evidence.id) || !isValidAssetSignature(id, assetId, expires, token))
+      const isEnding = /^ending-\d+$/.test(assetId);
+      const unlocked = isEnding ? state.done : evidence && isEvidenceAssetUnlocked(state, evidence.id);
+      if (!unlocked || !isValidAssetSignature(id, assetId, expires, token))
         return send(res, 404, { error: 'Không có tư liệu được mở khóa' });
+      const assetCode = isEnding ? 'ending' : evidence.code;
       const asset = [
-        ...getCaseAssetsForCode(content, c.id, evidence.code),
-        ...getCaseMediaAssetsForCode(content, c.id, evidence.code),
+        ...getCaseAssetsForCode(content, c.id, assetCode),
+        ...getCaseMediaAssetsForCode(content, c.id, assetCode),
       ].find(item => item.assetId === assetId);
       return asset ? deliverAsset(req, res, asset) : send(res, 404, { error: 'Không có tư liệu được mở khóa' });
     }
@@ -274,7 +288,7 @@ createServer(async (req, res) => {
       const file = resolve(files, '.' + decodeURIComponent(path.slice(6)));
       if (!file.startsWith(files + sep) || !statSync(file, { throwIfNoEntry: false })?.isFile()) return send(res, 404, { error: 'Không có file' });
       res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
-      return createReadStream(file).pipe(res);
+      return pipeline(createReadStream(file), res, () => {});
     }
     if (root === 'api' && a === 'cases' && !id && req.method === 'GET')
       return send(res, 200, [...cases.values()].filter(released).map(publicCase));
@@ -304,9 +318,24 @@ createServer(async (req, res) => {
       }
       return send(res, 200, { sessionId: id, ...hydratePlayerView(c, state, id), result });
     }
+    if (root !== 'api' && serveWebApp(req, res, webApp, path)) return;
     send(res, 404, { error: 'Sai đường dẫn' });
   } catch (e) {
     if (!(e instanceof GameError)) console.error(e);
     send(res, e instanceof GameError ? 400 : 500, { error: e instanceof GameError ? e.message : 'Lỗi máy chủ' });
   }
-}).listen(process.env.PORT ?? 3001, () => console.log('API chạy ở cổng', process.env.PORT ?? 3001));
+});
+if (shareGuard) {
+  server.headersTimeout = 15_000;
+  server.requestTimeout = 30_000;
+  server.maxConnections = 200;
+}
+server.listen({ port: process.env.PORT ?? 3001, host: process.env.HOST }, () => {
+  const port = process.env.PORT ?? 3001;
+  console.log('API chạy ở cổng', port);
+  if (!existsSync(join(webApp, 'index.html'))) return;
+  console.log(`Chơi trên máy này: http://localhost:${port}`);
+  if (process.env.HOST) return;
+  for (const { family, internal, address } of Object.values(networkInterfaces()).flat())
+    if (family === 'IPv4' && !internal) console.log(`Điện thoại cùng mạng: http://${address}:${port}`);
+});

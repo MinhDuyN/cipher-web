@@ -34,7 +34,66 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(markup.match(/Trang 2\/2/g)).toHaveLength(1);
     expect(markup.match(/aria-hidden="true"/g)).toHaveLength(2);
     expect(markup).toContain('aria-label="Dấu tròn bệnh viện hư cấu"');
-    expect(markup).toContain('DẤU TRÒN');
+    expect(markup).toContain('BỆNH VIỆN HƯ CẤU');
+  });
+
+  const render = (template: string, data: unknown) =>
+    renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, { item: { template, templateData: { data } } }),
+    );
+  const official = (sign: object) => ({
+    pages: [
+      [{ t: 'letterhead', left: ['CÔNG AN KHU MẪU (HƯ CẤU)', 'ĐỘI KỸ THUẬT', 'Số: 1/BB'] }],
+      [{ t: 'sign', who: ['Cán bộ: Trần A', 'Chủ trì: Lê B'], ...sign }],
+    ],
+  });
+
+  it('seals official papers with the agency name unless the sign block opts out', () => {
+    const sealed = render('mau-giay-to-co-quan', official({}));
+    expect(sealed.match(/class="ev-seal/g)).toHaveLength(1);
+    expect(sealed).toContain('aria-label="Dấu tròn ĐỘI KỸ THUẬT"');
+    expect(sealed).toContain('>CÔNG AN KHU MẪU<');
+    expect(sealed.indexOf('ev-seal')).toBeGreaterThan(sealed.indexOf('Trần A'));
+
+    expect(render('mau-giay-to-co-quan', official({ stamp: false }))).not.toContain('ev-seal');
+    expect(render('mau-hoa-don-bien-nhan', official({}))).not.toContain('ev-seal');
+    expect(render('mau-giay-to-co-quan', { pages: [[{ t: 'sign', who: ['Người viết đơn'] }]] })).not.toContain('ev-seal');
+  });
+
+  it('keeps state papers white and ages every other paper', () => {
+    expect(render('mau-giay-to-co-quan', official({}))).not.toContain('ev-aged');
+    expect(render('mau-giay-to-co-quan', { pages: [[{ t: 'p', text: 'Đơn xin nghỉ' }]] })).toContain('ev-aged');
+    expect(
+      render('mau-giay-to-co-quan', { pages: [[{ t: 'letterhead', left: ['CÔNG TY MẪU'] }]] }),
+    ).toContain('ev-aged');
+    expect(render('mau-hoa-don-bien-nhan', official({}))).toContain('ev-aged');
+    expect(render('mau-thuoc-tinh-tep', { pages: [[{ t: 'p', text: 'Tệp' }]] })).not.toContain('ev-aged');
+  });
+
+  it('seals medical papers with the clinic name found in the title', () => {
+    const markup = render('mau-don-thuoc-benh-an', {
+      pages: [[{ t: 'title', text: 'PHIẾU KHÁM', sub: 'Phòng khám Mẫu · Mã 1' }, { t: 'sign', who: ['Bác sĩ: A'] }]],
+    });
+    expect(markup).toContain('aria-label="Dấu tròn Phòng khám Mẫu"');
+  });
+
+  it('renders every chat block listed in mau-tin-nhan-chat', () => {
+    const markup = render('mau-tin-nhan-chat', {
+      chat: {
+        title: 'Zalo · Văn B',
+        me: 'Nguyễn A',
+        blocks: [
+          { t: 'sys', text: 'Cuộc gọi thoại' },
+          { t: 'reply', from: 'me', quote: 'Câu gốc', text: 'Câu trả lời', time: '20:52', edited: true },
+          { t: 'recall', from: 'them', time: '22:03' },
+          { t: 'voice', from: 'them', dur: '0:14', time: '21:20' },
+          { t: 'file', from: 'me', name: 'so.xlsx', size: '84 KB', time: '22:10' },
+        ],
+      },
+    });
+    for (const text of ['Cuộc gọi thoại', 'Câu gốc', 'Câu trả lời', 'Đã chỉnh sửa', 'Tin nhắn đã được thu hồi', '0:14', 'so.xlsx', '84 KB']) {
+      expect(markup).toContain(text);
+    }
   });
 
   it('renders every conversation in the multi-part chat payload from case-mau', () => {
@@ -118,7 +177,9 @@ describe('EvidenceTemplateDocument rendering', () => {
 
     expect(reportMarkup).toContain('BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG SƠ BỘ');
     expect(reportMarkup).toContain('Trang 2/2');
-    expect(photoMarkup).toContain('Đai ốc giá đỡ R-02 còn nguyên ren');
+    expect(photoMarkup).toContain('Giá đỡ thiết bị R-02');
+    // Số và ghi chú trên ảnh không hiện: người chơi tự nhìn.
+    expect(photoMarkup).not.toContain('Đai ốc giá đỡ R-02 còn nguyên ren');
     expect(cameraMarkup).toContain('C02 · Hành lang cửa dịch vụ D02');
     expect(cameraMarkup).toContain('22:36');
     expect(cameraMarkup).toContain('không ghi âm thanh');

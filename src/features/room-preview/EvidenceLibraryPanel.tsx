@@ -1,287 +1,249 @@
-import { useState } from 'react';
-import {
-  ChevronDown,
-  ChevronRight,
-  Eye,
-  Lock,
-  Pin,
-  PinOff,
-  X,
-} from 'lucide-react';
-import { AssetImage } from '@/components/ui/AssetImage';
+import { Fragment, useMemo, useState } from 'react';
+import { Check, Lock, Pin, Search, Stamp } from 'lucide-react';
+import { SidePanel } from '@/components/ui/SidePanel';
 import { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
+import { isUnread } from '@/features/room-preview/detectiveWorkspaceUtils';
+import { EvidenceThumb } from '@/features/room-preview/EvidenceThumb';
 import type {
-  EvidenceCategory,
   PlayerEvidenceDTO,
-  PlayerEvidenceProgressStatus,
   SessionEvidenceState,
+  UnlockedPlayerEvidenceDTO,
 } from '@/types/domain';
-import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface EvidenceLibraryPanelProps {
+  /** Tài liệu chưa nằm trên bảng, kèm các mục còn khóa. */
   evidenceItems: readonly PlayerEvidenceDTO[];
+  /** Số tài liệu đã ghim ra bảng, không còn trong danh sách này. */
+  onBoardCount: number;
   evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
+  /** Các chứng cứ đã đóng dấu khi đang tìm chứng cứ; `null` là chơi bình thường. */
+  pickedIds?: readonly string[] | null;
   onOpenViewer: (id: string) => void;
   onTogglePin: (id: string) => void;
   onClose: () => void;
 }
 
-const STATUS_BADGE_STYLE: Record<PlayerEvidenceProgressStatus, string> = {
-  LOCKED: 'border-hairline bg-obsidian text-[#7B8291]',
-  NEW: 'border-[#C85454] bg-[#B84A4A] text-white',
-  VIEWED: 'border-hairline-strong bg-[#202631] text-[#CDD2DB]',
-  PINNED: 'border-brass/60 bg-brass/18 text-[#E8C99B]',
-};
+type LibraryFilter = 'all' | 'new';
 
-const STATUS_BADGE_LABEL: Record<PlayerEvidenceProgressStatus, string> = {
-  LOCKED: 'ĐÃ KHÓA',
-  NEW: 'MỚI',
-  VIEWED: 'ĐÃ XEM',
-  PINNED: 'ĐÃ GHIM',
-};
+const FILTERS: readonly { key: LibraryFilter; label: string; empty: string }[] = [
+  { key: 'all', label: 'Tất cả', empty: 'Mọi tài liệu đã mở đều ở trên bảng.' },
+  { key: 'new', label: 'Mới', empty: 'Bạn đã đọc hết tài liệu mới.' },
+];
+
+/** Bỏ dấu để gõ "so truc" vẫn ra "Sổ trực". */
+const toSearchKey = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase();
 
 export function EvidenceLibraryPanel({
   evidenceItems,
+  onBoardCount,
   evidenceStates,
+  pickedIds = null,
   onOpenViewer,
   onTogglePin,
   onClose,
 }: EvidenceLibraryPanelProps) {
-  const [expandedCategories, setExpandedCategories] = useState<
-    Record<EvidenceCategory, boolean>
-  >({
-    character: false,
-    documents_records: false,
-    forensic_exam: false,
-    logs_timeline: false,
-    scene_photos: false,
-    technical_docs: false,
-    other: false,
-  });
+  const [filter, setFilter] = useState<LibraryFilter>('all');
+  const [query, setQuery] = useState('');
 
-  const getEffectiveStatus = (
-    item: PlayerEvidenceDTO,
-  ): PlayerEvidenceProgressStatus => {
-    if (item.status === 'LOCKED') return 'LOCKED';
-    return evidenceStates[item.id]?.status ?? item.status;
+  const isNew = (item: UnlockedPlayerEvidenceDTO) => isUnread(item, evidenceStates[item.id]);
+
+  const unlocked = useMemo(
+    () =>
+      evidenceItems.filter(
+        (item): item is UnlockedPlayerEvidenceDTO => item.status !== 'LOCKED',
+      ),
+    [evidenceItems],
+  );
+  const lockedCount = evidenceItems.length - unlocked.length;
+
+  const byFilter: Record<LibraryFilter, UnlockedPlayerEvidenceDTO[]> = {
+    all: unlocked,
+    new: unlocked.filter(isNew),
   };
 
-  const unlockedCount = evidenceItems.filter(
-    (item) => item.status !== 'LOCKED',
-  ).length;
-  const visibleEvidenceItems = evidenceItems.filter(
-    (item) =>
-      item.status === 'LOCKED' || getEffectiveStatus(item) !== 'PINNED',
+  const searchKey = toSearchKey(query.trim());
+  const visible = byFilter[filter].filter((item) =>
+    toSearchKey(`${item.code} ${item.title}`).includes(searchKey),
   );
 
-  const toggleCategory = (key: EvidenceCategory) => {
-    setExpandedCategories((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
+  // Tài liệu chưa đọc lên đầu, phần còn lại xếp theo loại; loại trống không hiện.
+  const sections = [
+    { key: 'new', label: 'Chưa đọc', items: visible.filter(isNew) },
+    ...EVIDENCE_CATEGORY_META.map((category) => ({
+      key: category.key,
+      label: category.label,
+      items: visible.filter(
+        (item) => item.category === category.key && !isNew(item),
+      ),
+    })),
+  ].filter((section) => section.items.length > 0);
 
   return (
-    <aside
-      className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-hairline-strong bg-charcoal/98 shadow-2xl backdrop-blur-md"
-      aria-label="Thư viện chứng cứ"
-    >
-      <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
-        <div>
-          <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-brass uppercase">
-            Danh mục chứng cứ
-          </p>
-          <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
-            Thư viện chứng cứ ({unlockedCount}/{evidenceItems.length} đã mở)
-          </h2>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded border border-hairline-strong bg-obsidian p-1.5 text-ink-secondary transition-colors hover:border-brass/60 hover:text-ink-primary"
-          aria-label="Đóng thư viện chứng cứ"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
+    <SidePanel side="right" title="Hồ sơ" closeLabel="Đóng hồ sơ" onClose={onClose}>
+      <div className="space-y-3">
+        <label className="relative block">
+          <span className="sr-only">Tìm theo mã hoặc tên tài liệu</span>
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-ink-muted"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Tìm theo mã hoặc tên"
+            className="h-11 w-full rounded-md border border-control bg-obsidian pr-3 pl-10 text-base text-ink-primary placeholder:text-ink-muted"
+          />
+        </label>
 
-      <div className="flex-1 space-y-2.5 overflow-y-auto p-4">
-        {EVIDENCE_CATEGORY_META.map((category) => {
-          const groupItems = visibleEvidenceItems.filter(
-            (item) => item.category === category.key,
-          );
-          const newCount = groupItems.filter(
-            (item) => getEffectiveStatus(item) === 'NEW',
-          ).length;
-          const isExpanded = expandedCategories[category.key];
-
-          return (
-            <section
-              key={category.key}
-              className="overflow-hidden rounded-md border border-hairline-strong bg-obsidian/70"
+        <div role="group" aria-label="Lọc tài liệu" className="grid grid-cols-2 gap-1 rounded-md bg-obsidian p-1">
+          {FILTERS.map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFilter(key)}
+              aria-pressed={filter === key}
+              className={[
+                'min-h-11 rounded-md px-2 text-sm font-medium transition-colors',
+                filter === key
+                  ? 'bg-brass text-on-brass'
+                  : 'text-ink-secondary hover:bg-slate-hover hover:text-ink-primary',
+              ].join(' ')}
             >
-              <button
-                type="button"
-                onClick={() => toggleCategory(category.key)}
-                aria-expanded={isExpanded}
-                className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-left transition-colors hover:bg-slate-panel/70"
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  {isExpanded ? (
-                    <ChevronDown className="h-4 w-4 shrink-0 text-brass" />
-                  ) : (
-                    <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" />
-                  )}
-                  <span className="truncate text-xs font-semibold tracking-wide text-ink-primary">
-                    {category.label}
-                  </span>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-1.5">
-                  {newCount > 0 && (
-                    <span className="rounded bg-[#B84A4A] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-                      {newCount} MỚI
-                    </span>
-                  )}
-                  <span className="rounded border border-hairline bg-charcoal px-2 py-0.5 font-mono text-[11px] font-medium text-ink-secondary">
-                    {groupItems.length}
-                  </span>
-                </div>
-              </button>
-
-              {isExpanded && (
-                <div className="space-y-2.5 border-t border-hairline bg-charcoal/50 p-3">
-                  {groupItems.length === 0 ? (
-                    <p className="py-2 text-center text-xs text-ink-muted">
-                      Chưa có chứng cứ trong danh mục này.
-                    </p>
-                  ) : (
-                    groupItems.map((item) => {
-                      const effectiveStatus = getEffectiveStatus(item);
-                      const isLocked = item.status === 'LOCKED';
-                      const isPinned = effectiveStatus === 'PINNED';
-                      const assets = item.status === 'LOCKED' ? [] : item.assets;
-
-                      return (
-                        <article
-                          key={item.id}
-                          className={[
-                            'rounded-md border p-3.5 transition-colors',
-                            isLocked
-                              ? 'border-hairline bg-obsidian/45'
-                              : effectiveStatus === 'NEW'
-                                ? 'border-[#B84A4A]/50 bg-obsidian/90'
-                                : 'border-hairline-strong bg-obsidian/90 hover:border-brass/60',
-                          ].join(' ')}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="min-w-0">
-                              <span className="font-mono text-[11px] font-semibold tracking-wider text-brass-soft">
-                                {item.code}
-                              </span>
-                              <h4
-                                className={[
-                                  'mt-0.5 font-serif text-sm font-semibold',
-                                  isLocked ? 'text-ink-muted' : 'text-ink-primary',
-                                ].join(' ')}
-                              >
-                                {isLocked ? 'Chứng cứ chưa mở khóa' : item.title}
-                              </h4>
-                            </div>
-                            <span
-                              className={[
-                                'shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider uppercase',
-                                STATUS_BADGE_STYLE[effectiveStatus],
-                              ].join(' ')}
-                            >
-                              {STATUS_BADGE_LABEL[effectiveStatus]}
-                            </span>
-                          </div>
-
-                          {(isLocked || item.category !== 'character') && (
-                            <p
-                              className={[
-                                'mt-1.5 text-xs leading-relaxed',
-                                isLocked ? 'text-[#7B8291]' : 'text-ink-secondary',
-                              ].join(' ')}
-                            >
-                              {isLocked ? item.genericNotice : item.summary}
-                            </p>
-                          )}
-
-                          {!isLocked && assets.length > 0 && (
-                            <div className="mt-3 flex gap-2 overflow-x-auto">
-                              {assets.map((asset) => {
-                                const isCharacter = item.category === 'character';
-                                const imageSize = isCharacter
-                                  ? 'h-40 w-[120px]'
-                                  : 'h-20 w-28';
-                                return (
-                                  <AssetImage
-                                    key={asset.assetId}
-                                    src={getValidatedAssetDeliveryUrl(asset)}
-                                    alt={asset.altText}
-                                    className={`${imageSize} shrink-0 rounded border border-hairline-strong ${isCharacter ? 'bg-[#11151c] object-contain' : 'object-cover'}`}
-                                    fallback={
-                                      <div className={`flex ${imageSize} shrink-0 items-center justify-center rounded border border-hairline bg-charcoal font-mono text-[10px] text-ink-muted`}>
-                                        Ảnh không khả dụng
-                                      </div>
-                                    }
-                                  />
-                                );
-                              })}
-                            </div>
-                          )}
-
-                          <div className="mt-3 flex items-center gap-2">
-                            {isLocked ? (
-                              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#7B8291]">
-                                <Lock className="h-3 w-3" />
-                                Chưa mở khóa ở chặng hiện tại
-                              </span>
-                            ) : (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={() => onOpenViewer(item.id)}
-                                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded border border-hairline-strong bg-charcoal px-2.5 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:border-brass/70 hover:text-brass-soft"
-                                >
-                                  <Eye className="h-3.5 w-3.5 text-brass" />
-                                  Xem tài liệu
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => onTogglePin(item.id)}
-                                  className={[
-                                    'inline-flex items-center justify-center gap-1.5 rounded border px-2.5 py-1.5 text-xs font-medium transition-colors',
-                                    isPinned
-                                      ? 'border-brass/60 bg-brass/18 text-brass-soft hover:bg-brass/25'
-                                      : 'border-hairline-strong bg-charcoal text-ink-primary hover:border-brass/70 hover:text-brass-soft',
-                                  ].join(' ')}
-                                >
-                                  {isPinned ? (
-                                    <>
-                                      <PinOff className="h-3.5 w-3.5" />
-                                      Gỡ ghim
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Pin className="h-3.5 w-3.5" />
-                                      Ghim lên bảng
-                                    </>
-                                  )}
-                                </button>
-                              </>
-                            )}
-                          </div>
-                        </article>
-                      );
-                    })
-                  )}
-                </div>
-              )}
-            </section>
-          );
-        })}
+              {label} ({byFilter[key].length})
+            </button>
+          ))}
+        </div>
       </div>
-    </aside>
+
+      {sections.length === 0 ? (
+        <p role="status" className="py-10 text-center text-base text-ink-secondary">
+          {searchKey
+            ? `Không có tài liệu nào khớp “${query.trim()}” trong Hồ sơ.`
+            : FILTERS.find((entry) => entry.key === filter)?.empty}
+        </p>
+      ) : (
+        // Một danh sách phẳng: tài liệu vừa đọc đổi chỗ mà nút của nó không bị tạo lại, giữ được tiêu điểm.
+        <ul className="mt-5 space-y-3">
+          {sections.map((section) => (
+            <Fragment key={section.key}>
+              <li className="pt-3 first:pt-0">
+                <h3
+                  className={[
+                    'text-sm font-semibold',
+                    section.key === 'new' ? 'text-brass-soft' : 'text-ink-muted',
+                  ].join(' ')}
+                >
+                  {section.label} ({section.items.length})
+                </h3>
+              </li>
+              {section.items.map((item) => (
+                <LibraryRow
+                  key={item.id}
+                  item={item}
+                  isNew={section.key === 'new'}
+                  pick={
+                    !pickedIds || item.category === 'character'
+                      ? null
+                      : pickedIds.includes(item.id)
+                        ? 'chosen'
+                        : 'candidate'
+                  }
+                  onOpenViewer={onOpenViewer}
+                  onTogglePin={onTogglePin}
+                />
+              ))}
+            </Fragment>
+          ))}
+        </ul>
+      )}
+
+      {onBoardCount > 0 && (
+        <p className="mt-5 flex items-start gap-2 text-sm text-ink-muted">
+          <Pin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          {onBoardCount} tài liệu đang ở trên bảng. Mở thẻ rồi bấm “Bỏ ghim” để đưa về đây.
+        </p>
+      )}
+      {lockedCount > 0 && (
+        <p className="mt-2 flex items-center gap-2 text-sm text-ink-muted">
+          <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+          Còn {lockedCount} tài liệu chưa mở.
+        </p>
+      )}
+    </SidePanel>
+  );
+}
+
+interface LibraryRowProps {
+  item: UnlockedPlayerEvidenceDTO;
+  isNew: boolean;
+  pick: 'candidate' | 'chosen' | null;
+  onOpenViewer: (id: string) => void;
+  onTogglePin: (id: string) => void;
+}
+
+function LibraryRow({ item, isNew, pick, onOpenViewer, onTogglePin }: LibraryRowProps) {
+  const isCharacter = item.category === 'character';
+
+  return (
+    <li
+      className={[
+        'group relative flex items-stretch rounded-[10px] border bg-slate-panel transition-colors hover:border-brass',
+        pick ? 'hover:bg-slate-hover hover:outline-2 hover:outline-brass' : '',
+        isNew ? 'new-flash border-danger' : 'border-hairline',
+      ].join(' ')}
+    >
+      {isNew && (
+        <span className="pointer-events-none absolute -top-2 right-14 z-10 rounded-[3px] bg-seal px-2 text-xs leading-5 font-bold text-on-seal shadow-card">
+          MỚI
+        </span>
+      )}
+      <button
+        type="button"
+        onClick={() => onOpenViewer(item.id)}
+        className="flex min-w-0 flex-1 items-start gap-3 rounded-l-[10px] p-3 text-left"
+      >
+        <EvidenceThumb item={item} />
+        <span className="min-w-0 flex-1">
+          <span className="block font-mono text-xs text-ink-muted">{item.code}</span>
+          <span className="block text-base leading-6 font-semibold text-ink-primary">{item.title}</span>
+          {!isCharacter && item.summary && (
+            <span className="mt-0.5 line-clamp-2 text-sm leading-[21px] text-ink-secondary">
+              {item.summary}
+            </span>
+          )}
+          {pick && (
+            <span
+              className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold transition-colors ${
+                pick === 'chosen'
+                  ? 'bg-success text-obsidian'
+                  : 'border border-brass text-brass-soft group-hover:bg-brass group-hover:text-on-brass'
+              }`}
+            >
+              {pick === 'chosen' ? (
+                <Check className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Stamp className="h-4 w-4" aria-hidden="true" />
+              )}
+              {pick === 'chosen' ? 'Đã niêm phong' : 'Chọn làm chứng cứ'}
+            </span>
+          )}
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={() => onTogglePin(item.id)}
+        aria-label={`Ghim ${item.title} lên bảng`}
+        title="Ghim lên bảng"
+        className="flex w-12 shrink-0 items-center justify-center rounded-r-[10px] border-l border-hairline text-ink-secondary transition-colors hover:bg-slate-hover hover:text-brass"
+      >
+        <Pin className="h-5 w-5" aria-hidden="true" />
+      </button>
+    </li>
   );
 }

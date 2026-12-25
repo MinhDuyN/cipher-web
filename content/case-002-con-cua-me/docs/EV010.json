@@ -16,7 +16,7 @@
         "cam": "CAM 01 · Đầu ngõ",
         "time": "22/11/2026 21:34",
         "src": "images/case-002-con-cua-me_EV010_02.png",
-        "corner": "Xe máy chở hai người đàn ông đi về phía đường đê; người ngồi sau mặc áo gió xám, quần màu rêu, dép quai hậu."
+        "corner": "Xe máy chở hai người đàn ông đi về phía đường đê; người ngồi sau mặc áo gió xám, chỉ thấy lưng."
       },
       {
         "t": "frame",
@@ -30,7 +30,7 @@
         "cam": "CAM 01 · Đầu ngõ",
         "time": "22/11/2026 22:36",
         "src": "images/case-002-con-cua-me_EV010_04.png",
-        "corner": "Người đàn ông mặt dài, tóc rẽ ngôi, đeo khuyên tai trái, áo gió xám, giày trắng dừng dưới đèn."
+        "corner": "Người đàn ông mặt dài, tóc rẽ ngôi, đeo khuyên tai trái, áo gió xám, giày trắng, gấu quần vướng cỏ, dừng dưới đèn."
       },
       {
         "t": "log",
@@ -59,7 +59,7 @@
           [
             "21:34:05",
             "Xe máy, hai người đàn ông",
-            "Ra đường đê"
+            "Dừng mua bao thuốc rồi lên đường đê"
           ],
           [
             "21:58:21",

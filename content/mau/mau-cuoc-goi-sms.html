@@ -12,16 +12,24 @@ header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-betwee
 header button{background:#242a2e;color:#fff;border:0;padding:9px 14px;font:inherit;cursor:pointer}
 .ph{display:grid;place-content:center;background:#8d98a6;color:#fff;font-size:12px;text-align:center;padding:8px}
 
-.phone{width:min(390px,calc(100% - 24px));margin:22px auto;background:#dfe6ef;border-radius:38px;border:10px solid #0b0b0c;overflow:hidden;box-shadow:0 18px 40px #000a;color:#14181f}
-.status{display:flex;justify-content:space-between;padding:8px 22px 4px;font-size:12px;font-weight:600;background:#0a5cd6;color:#fff}
-.bar{background:#0a5cd6;color:#fff;padding:8px 14px 12px;font-size:16px;font-weight:700}
-.sec{padding:10px 14px 4px;font-size:12px;color:#5a6575;font-weight:600}
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;background:#fff;border-bottom:1px solid #e3e8ee;font-size:14px}
-.row small{display:block;color:#6b7482;font-size:12px;margin-top:1px}
-.row .r{text-align:right;white-space:nowrap;color:#4a5563;font-size:12px}
-.red{color:#c0261d!important}
-.body{min-height:56vh;padding-bottom:14px}
-
+.phone{width:min(420px,calc(100% - 24px));margin:22px auto;background:#e2e9f1;border-radius:44px;border:9px solid #0b0b0c;overflow:hidden;box-shadow:0 0 0 2px #565a60,0 18px 40px #000a;color:#0d1b2e;font-size:16px;line-height:1.5}
+.status{position:relative;display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 24px;font-size:14px;font-weight:600}
+.status::before{content:"";position:absolute;left:50%;top:10px;width:80px;height:24px;margin-left:-40px;border-radius:12px;background:#000}
+.status .r{display:flex;align-items:center;gap:6px;font-size:13px}
+.sig{width:16px;height:12px;background:linear-gradient(currentColor,currentColor) 0 100%/3px 4px no-repeat,linear-gradient(currentColor,currentColor) 4px 100%/3px 7px no-repeat,linear-gradient(currentColor,currentColor) 8px 100%/3px 9px no-repeat,linear-gradient(currentColor,currentColor) 12px 100%/3px 12px no-repeat}
+.bat{width:24px;height:12px;border:1px solid;border-radius:3px;padding:1px}.bat i{display:block;height:100%;background:currentColor;border-radius:1px}
+.home{display:flex;justify-content:center;padding:8px 0}.home i{width:128px;height:4px;border-radius:2px;background:currentColor;opacity:.6}
+.phone{background:#f2f3f6;color:#14181d}
+.hd{padding:12px 16px 4px}.hd b{display:block;font-size:19px}.hd small{color:#5a6472;font-size:14px}
+.sec{padding:16px 16px 6px;font-size:14px;color:#5a6472;font-weight:600}
+.row{display:flex;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e6eb}
+.row time{font:15px/24px ui-monospace,Consolas,monospace;color:#3a4656}
+.row small{display:block;color:#4a5666;font-size:14px}
+.red,.red small{color:#b91c1c}
+.sms{margin:0 12px 10px;padding:10px 14px;background:#fff;border-radius:16px 16px 16px 4px;box-shadow:0 1px 1px #0002}
+.sms div{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#4a5666}.sms b{color:#1e4a7a}
+.sms p{margin:6px 0 0;overflow-wrap:anywhere}
+.body{min-height:480px;padding-bottom:20px}
 </style>
 </head>
 <body>
@@ -32,27 +40,25 @@ const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function ph(i){const d=document.createElement("div");d.className="ph "+(i.dataset.c||"");d.textContent="[ảnh: "+i.getAttribute("src")+"]";i.replaceWith(d)}
 const img=(src,c)=>`<img src="${src}" alt="" data-c="${c||""}" onerror="ph(this)">`;
 
-const phone=(title,inner,clock,bat)=>`<div class="phone"><div class="status"><span>${clock||"09:12"}</span><span>4G ▮▮▮ ${bat||"61%"}</span></div><div class="bar">${title}</div><div class="body">${inner}</div></div>`;
-
-// Dữ liệu ví dụ. dir: out (gọi đi), in (gọi đến), missed (nhỡ). Số dư SMS phải khớp sao kê.
-const d={title:"Điện thoại · Nguyễn Văn A",blocks:[
- {t:"sec",text:"Nhật ký cuộc gọi · 21/11/2026"},
- {t:"call",name:"Văn B",num:"0901 000 111",dir:"out",time:"21:37",dur:"6 phút 12 giây"},
- {t:"call",name:"Số lạ",num:"0287 000 5555",dir:"missed",time:"22:05",dur:""},
- {t:"call",name:"Chị C",num:"0902 000 222",dir:"in",time:"22:40",dur:"48 giây"},
- {t:"call",name:"Văn B",num:"0901 000 111",dir:"missed",time:"22:52",dur:""},
- {t:"sec",text:"Tin nhắn SMS · 21/11/2026"},
- {t:"sms",from:"MAUBANK-BANK",text:"Ma OTP: 482913. Het han sau 5 phut. Khong cung cap ma cho bat ky ai.",time:"19:18"},
- {t:"sms",from:"MAUBANK-BANK",text:"TK 0071***4521 -20,000,000VND luc 19:20 21/11. SD: 3,319,000VND.",time:"19:20"},
- {t:"sms",from:"0901 000 111",text:"Nho de cua cho anh",time:"20:40"}
-]};
-const draw={
- sec:b=>`<div class="sec">${e(b.text)}</div>`,
- call:b=>`<div class="row"><div><b class="${b.dir==="missed"?"red":""}">${e(b.name)}</b><small>${b.dir==="out"?"↗ Gọi đi":b.dir==="in"?"↙ Gọi đến":"↙ Cuộc gọi nhỡ"} · ${e(b.num)}</small></div><div class="r">${b.time}<br>${e(b.dur)}</div></div>`,
- sms:b=>`<div class="row"><div><b>${e(b.from)}</b><small style="color:#14181f;font-size:13px">${e(b.text)}</small></div><div class="r">${b.time}</div></div>`
-};
-document.getElementById("doc").innerHTML=phone(e(d.title),d.blocks.map(b=>draw[b.t](b)).join(""));
-
+// Đúng cấu trúc game đọc. call: [giờ, out | in | missed, đối phương, thời lượng]. sms: [giờ, ngày và người gửi, nội dung].
+// clock, battery tùy chọn, giống mẫu chat. Số dư SMS phải khớp sao kê.
+const d={title:"Điện thoại · Nguyễn Văn A",sec:"SIM di động · 0900 000 001",clock:"09:12",battery:"61%",
+ call:[
+  ["21:37","out","Văn B · 0901 000 111","6 phút 12 giây"],
+  ["22:05","missed","Số lạ · 0287 000 5555",""],
+  ["22:40","in","Chị C · 0902 000 222","48 giây"],
+  ["22:52","missed","Văn B · 0901 000 111",""]
+ ],
+ sms:[
+  ["19:18","21/11/2026 · MAUBANK","Ma OTP: 482913. Het han sau 5 phut. Khong cung cap ma cho bat ky ai."],
+  ["19:20","21/11/2026 · MAUBANK","TK 0071***4521 -20,000,000VND luc 19:20 21/11. SD: 3,319,000VND."],
+  ["20:40","21/11/2026 · 0901 000 111","Nho de cua cho anh"]
+ ]};
+const dir={out:"↗ Gọi đi",in:"↙ Gọi đến",missed:"↙ Cuộc gọi nhỡ"};
+const status=(clock,bat)=>`<div class="status"><span>${e(clock||"")}</span><span class="r"><i class="sig"></i>${bat?`${e(bat)}<span class="bat"><i style="width:${parseInt(bat)||0}%"></i></span>`:""}</span></div>`;
+const call=([t,k,who,dur])=>`<div class="row${k==="missed"?" red":""}"><time>${e(t)}</time><div>${e(who)}<small>${[dir[k],dur].filter(Boolean).map(e).join(" · ")}</small></div></div>`;
+const sms=([t,from,text])=>`<div class="sms"><div><b>${e(from)}</b><span>${e(t)}</span></div><p>${e(text)}</p></div>`;
+document.getElementById("doc").innerHTML=`<div class="phone">${status(d.clock,d.battery)}<div class="body"><div class="hd"><b>${e(d.title)}</b><small>${e(d.sec)}</small></div>${d.call.length?`<div class="sec">Nhật ký cuộc gọi</div>${d.call.map(call).join("")}`:""}${d.sms.length?`<div class="sec">Tin nhắn SMS</div>${d.sms.map(sms).join("")}`:""}</div><div class="home"><i></i></div></div>`;
 addEventListener("keydown",x=>{if(x.key==="Escape")history.back()});
 </script>
 </body>

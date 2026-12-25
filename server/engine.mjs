@@ -8,6 +8,12 @@ export const newState = (c) => ({ stage: 0, task: 0, statement: 0, score: c.star
 const task = (c, s) => c.stages[s.stage].tasks[s.task];
 const key = (c, s) => `${task(c, s).id}:${s.statement}`;
 const available = (c, s) => c.evidence.filter(e => e.stage <= s.stage);
+// Mức trừ của vụ án, hoặc mức mặc định. Client chỉ dùng để báo trước cho người chơi.
+const penaltyOf = (c) => ({
+  wrong: c.penalty?.wrong ?? 250,
+  wrongEvidence: c.penalty?.wrongEvidence ?? 50,
+  hint: c.penalty?.hint ?? 100,
+});
 const people = (c, s) => c.people.filter(p => p.stage <= s.stage);
 const deduct = (s, amount) => {
   s.score = Math.max(0, s.score - amount);
@@ -23,6 +29,18 @@ const advanceTask = (c, s) => {
   return { stageCleared };
 };
 
+// Folder là thiết bị vẫn phải còn sau khi đã mở hết, nên gửi riêng. Case không có thiết bị thì không có field này.
+const devicesOf = (c, s) => {
+  const devices = c.folders
+    .filter(f => f.device && available(c, s).some(e => e.folder === f.id))
+    .map(f => ({
+      id: f.id, code: f.code, title: f.title, device: f.device,
+      ...(f.description ? { description: f.description } : {}),
+      locked: Boolean(f.password) && !s.passwords[`folder:${f.id}`],
+    }));
+  return devices.length > 0 ? { devices } : {};
+};
+
 export function view(c, s) {
   const t = s.done ? null : task(c, s);
   if (s.lost) s.done = false;
@@ -32,6 +50,7 @@ export function view(c, s) {
   return {
     case: { id: c.id, code: c.code, title: c.title, stageCount: c.stages.length, intro: c.intro },
     stage: s.stage, score: s.score, done: s.done, lost: s.lost ?? false, board: s.board,
+    penalty: penaltyOf(c),
     people: people(c, s),
     folders: c.folders.map(f => {
       const all = available(c, s).filter(e => e.folder === f.id);
@@ -43,9 +62,11 @@ export function view(c, s) {
         sealed,
         supplement: sealed > 0 && sealed < all.length,
         requiresPassword: Boolean(f.password),
+        ...(f.password ? { passwordLength: f.password.length, lock: f.lock ?? 'keypad' } : {}),
         passwordUnlocked: !f.password || Boolean(s.passwords[`folder:${f.id}`]),
       };
     }).filter(f => f.sealed > 0),
+    ...devicesOf(c, s),
     evidence: available(c, s).filter(e => s.revealed.includes(e.id))
       .map(e => ({ ...e, isNew: !s.viewed.includes(e.id) })),
     progress: { viewed: s.viewed.length, total: available(c, s).length },
@@ -59,7 +80,9 @@ export function view(c, s) {
       requiresPassword: Boolean(t.password) || t.type === 'password',
       passwordUnlocked: Boolean(s.passwords[t.id]),
       requiresEvidence: Boolean(t.submitEvidence),
-      minEvidence: t.submitEvidence?.min ?? 0,
+      // chấm đúng y tập ids nên client phải biết cần nộp mấy chứng cứ, có hỏi nghi phạm không
+      minEvidence: t.submitEvidence?.ids?.length ?? t.submitEvidence?.min ?? 0,
+      requiresSuspect: t.suspectAnswer !== undefined,
       hints: hints.slice(0, used), hintsLeft: hints.length - used,
     },
     recaps: c.stages.slice(0, s.done ? c.stages.length : s.stage)
@@ -109,7 +132,7 @@ export const actions = {
     const k = key(c, s), used = s.hints[k] ?? 0;
     must(used < list.length, 'Hết gợi ý');
     s.hints[k] = used + 1;
-    deduct(s, c.penalty?.hint ?? 100);
+    deduct(s, penaltyOf(c).hint);
     return s.lost ? { lost: true } : {};
   },
   answer(c, s, { taskId, statement, choice, evidenceId }) {
@@ -130,13 +153,10 @@ export const actions = {
       correct = t.answer === choice;
     }
     if (!correct) {
-      deduct(s, t.type === 'confront' ? c.penalty?.wrongEvidence ?? 50 : c.penalty?.wrong ?? 250);
-      const wrongMessage = (t.type === 'confront' ? t.statements[s.statement]?.wrongMessage : t.wrongMessage)
-        ?? c.stages[s.stage]?.wrongMessage;
+      deduct(s, t.type === 'confront' ? penaltyOf(c).wrongEvidence : penaltyOf(c).wrong);
       return {
         correct,
         ...(s.lost ? { lost: true } : {}),
-        ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
     const explain = t.type === 'confront'
@@ -165,12 +185,10 @@ export const actions = {
       evidenceIds.length === (t.submitEvidence.ids ?? []).length;
     const correct = choiceCorrect && suspectCorrect && evidenceCorrect;
     if (!correct) {
-      deduct(s, c.penalty?.wrongEvidence ?? 50);
-      const wrongMessage = t.wrongMessage ?? c.stages[s.stage]?.wrongMessage;
+      deduct(s, penaltyOf(c).wrongEvidence);
       return {
         correct,
         ...(s.lost ? { lost: true } : {}),
-        ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
     const explain = t.explain;

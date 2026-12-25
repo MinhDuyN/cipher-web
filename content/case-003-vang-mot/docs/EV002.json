@@ -1,0 +1,330 @@
+{
+  "id": "EV002",
+  "mau": "mau-bien-ban-loi-khai",
+  "parts": [
+    {
+      "label": "Anh Vinh",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN THỊ XÃ HÒA KHÊ",
+          "ĐỘI CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "31/LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần thứ nhất",
+        "start": "09:30 ngày 08/08/2016",
+        "place": "Trụ sở Công an thị xã Hòa Khê",
+        "officer": "Lương Chí Hiếu",
+        "person": {
+          "code": "NV02",
+          "name": "Đỗ Quang Vinh",
+          "born": "1978",
+          "job": "Giám đốc công ty xây dựng nhỏ",
+          "address": "Phường 2, thị xã Hòa Khê · 0900 000 002",
+          "role": "Người trình báo, lớp trưởng 12A3"
+        },
+        "opening": "Người khai cam đoan trình bày đúng sự thật.",
+        "pages": [
+          [
+            {
+              "q": "Anh giới thiệu về mình.",
+              "a": "Mình làm xây dựng, mấy công trình nhỏ trong thị xã thôi, đường hẻm, nhà cấp bốn. Hồi đi học làm lớp trưởng. Giờ đám cưới đám giỗ gì của lớp cũng mình đứng ra."
+            },
+            {
+              "q": "Ai nghĩ ra việc lập quỹ?",
+              "a": "Mình. Bữa đó đọc bài của chị Mận xong mình có gọi cho Hà, hỏi giờ làm sao. Hà nói thôi thì góp. Mà người kêu là mình, đúng rồi, mình kêu."
+            },
+            {
+              "q": "Trước tháng sáu, trong lớp có ai nhắc tới Lâm không?",
+              "a": "Có chớ. À mà... để mình nhớ coi. Lớp họp năm nào cũng họp, năm sáu người. Hình như không. Chắc tại không ai để ý. Thấy tấm hình là mình nhớ ra liền, nó hay ngồi gốc phượng."
+            }
+          ],
+          [
+            {
+              "q": "Quỹ do ai giữ?",
+              "a": "Hà giữ. Sổ sách Hà rành, mình có coi cũng không hiểu."
+            },
+            {
+              "q": "Anh có dùng tới tiền quỹ không?",
+              "a": "Mình chưa đụng tới một đồng nào của quỹ. Anh hỏi cả lớp đi."
+            },
+            {
+              "q": "Tối 06/08 anh ở đâu, có biết ai để điện thoại lên ghế không?",
+              "a": "Sáu giờ mình ra cổng đón khách. Bảy rưỡi vô cầm mi cờ rô. Cái điện thoại mình tưởng Hà để. Lúc mình chụp cái ghế gởi lên nhóm thì nó nằm đó rồi, mình cũng không hỏi ai."
+            }
+          ]
+        ],
+        "closing": "Người khai đã đọc lại biên bản, công nhận đúng và ký tên."
+      }
+    },
+    {
+      "label": "Chị Hà",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN THỊ XÃ HÒA KHÊ",
+          "ĐỘI CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "32/LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần thứ nhất",
+        "start": "14:00 ngày 08/08/2016",
+        "place": "Trụ sở Công an thị xã Hòa Khê",
+        "officer": "Lương Chí Hiếu",
+        "person": {
+          "code": "NV03",
+          "name": "Phạm Thu Hà",
+          "born": "1978",
+          "job": "Kế toán đại lý phân bón",
+          "address": "Phường 1, thị xã Hòa Khê · 0900 000 003",
+          "role": "Thủ quỹ lớp, người giữ quỹ Hoài Lâm"
+        },
+        "opening": "Người khai cam đoan trình bày đúng sự thật.",
+        "pages": [
+          [
+            {
+              "q": "Tài khoản quỹ còn bao nhiêu?",
+              "a": "Dạ còn không đồng. Tui có đem sổ theo, có đủ hóa đơn, danh sách ai góp bao nhiêu tui ghi hết trong này."
+            },
+            {
+              "q": "Vậy tiền đi đâu?",
+              "a": "Tui có chuyển một phần cho chị Mận trước bữa họp lớp. Chị kẹt tiền sửa nhà. Chị dặn đừng nói ai hết. Tin nhắn nằm trong máy tính ở nhà, mai tui chở lên cho anh coi."
+            },
+            {
+              "q": "Một phần, còn phần kia?",
+              "a": "Cái đó... để tui coi lại sổ đã. Tui nói sai thì mắc công."
+            }
+          ],
+          [
+            {
+              "q": "Chị có nhớ Lâm không?",
+              "a": "Nói thiệt là không. Thấy hình thì quen, quen lắm, mà tên thì không ra. Tui có hỏi Vinh, Vinh cười, nói bà già rồi."
+            },
+            {
+              "q": "Tối 06/08 chị làm gì?",
+              "a": "Tui ngồi bàn ghi danh ngoài cửa tới bảy giờ hai mươi. Ai vô cũng phải ký tên lấy thẻ. Xong tui vô bàn số ba, có Nga với Sương ngồi chung."
+            },
+            {
+              "q": "Lúc điện thoại sáng lên thì sao?",
+              "a": "Người ta đứng dậy hết, tui thấp, tui có thấy gì đâu. Nghe Sương la mới biết."
+            }
+          ]
+        ],
+        "closing": "Người khai đã đọc lại biên bản, công nhận đúng và ký tên."
+      }
+    },
+    {
+      "label": "Chị Diễm",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN THỊ XÃ HÒA KHÊ",
+          "ĐỘI CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "33/LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần thứ nhất",
+        "start": "16:15 ngày 08/08/2016",
+        "place": "Trụ sở Công an thị xã Hòa Khê",
+        "officer": "Lương Chí Hiếu",
+        "person": {
+          "code": "NV04",
+          "name": "Lê Ngọc Diễm",
+          "born": "1978",
+          "job": "Viết báo tự do",
+          "address": "Quận 3, TP. Hồ Chí Minh · 0900 000 004",
+          "role": "Học sinh cũ lớp 12A3"
+        },
+        "opening": "Người khai cam đoan trình bày đúng sự thật.",
+        "pages": [
+          [
+            {
+              "q": "Chị về Hòa Khê khi nào?",
+              "a": "Chiều mùng năm. Diễm bay từ Sài Gòn ra, tối ngủ nhà má. Trước đó là Tết, về có ba ngày."
+            },
+            {
+              "q": "Chị là người viết bài báo về Lâm?",
+              "a": "Dạ, \"Bạn tôi tên Lâm\". Bài đó chạy được lắm, hơn hai ngàn lượt chia sẻ. Bên tòa soạn còn hỏi có viết tiếp không."
+            },
+            {
+              "q": "Chị thân với Lâm lắm sao?",
+              "a": "Diễm ngồi cạnh Lâm chớ ai, nhớ như in luôn. Ốm ốm, áo sơ mi trắng cũ, hát giọng trầm. Mấy cái đó Diễm có viết trong bài rồi, để Diễm gởi link cho anh đọc."
+            }
+          ],
+          [
+            {
+              "q": "Ngồi cạnh là bàn thứ mấy?",
+              "a": "Bàn... bàn ba. Hay bàn tư. Hồi đó đổi chỗ hoài anh ơi, sao nhớ hết."
+            },
+            {
+              "q": "Clip điểm danh là chị quay?",
+              "a": "Dạ, Diễm ngồi dãy cuối, quay bằng điện thoại. Cô đọc tới tên Lâm thì cả phòng hô \"Có!\". Diễm định viết bài về đoạn đó. Sau đó cô nhìn xuống lâu lắm, Diễm tưởng cô xúc động."
+            }
+          ]
+        ],
+        "closing": "Người khai đã đọc lại biên bản, công nhận đúng và ký tên."
+      }
+    },
+    {
+      "label": "Anh Bảo",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN THỊ XÃ HÒA KHÊ",
+          "ĐỘI CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "34/LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần thứ nhất",
+        "start": "08:20 ngày 09/08/2016",
+        "place": "Trụ sở Công an thị xã Hòa Khê",
+        "officer": "Lương Chí Hiếu",
+        "person": {
+          "code": "NV05",
+          "name": "Trần Quốc Bảo",
+          "born": "1978",
+          "job": "Chủ tiệm ảnh",
+          "address": "Đường Lê Lợi, thị xã Hòa Khê · 0900 000 005",
+          "role": "Học sinh cũ lớp 12A3, người quay phim buổi họp lớp"
+        },
+        "opening": "Người khai cam đoan trình bày đúng sự thật.",
+        "pages": [
+          [
+            {
+              "q": "Công việc của anh dạo này ra sao?",
+              "a": "Cũng lai rai anh. Hình thẻ, đám cưới, in thiệp, ép nhựa. Có mình tui coi tiệm thôi, sáng mở tối đóng, trưa ngủ luôn trên ghế khách."
+            },
+            {
+              "q": "Buổi họp lớp anh lo việc gì?",
+              "a": "Quay phim, chụp hình. Cái khung với tấm chân dung cũng tui in, lấy giá anh em. Phim tui gởi vô nhóm từ sáng chủ nhật rồi, anh có cần thì tui chép cho một bản."
+            },
+            {
+              "q": "Lúc 20:00 anh đứng ở đâu?",
+              "a": "Giữa sảnh, chỗ chân máy. Tự nhiên cái điện thoại sáng lên, tui mới quay ống kính qua. Sương nó la làm tui giựt mình, đoạn đó hình hơi rung."
+            }
+          ],
+          [
+            {
+              "q": "Anh nhớ gì về Lâm?",
+              "a": "Nó hiền. Ít nói. Hồi đó tui lo chụp choẹt, chơi với đám bên lớp A5 nhiều hơn. Anh hỏi Vinh với Diễm đi, hai đứa đó nhớ kỹ."
+            },
+            {
+              "q": "Anh có góp quỹ không?",
+              "a": "Có, hai triệu. Hà nó ghi sổ đó."
+            }
+          ]
+        ],
+        "closing": "Người khai đã đọc lại biên bản, công nhận đúng và ký tên."
+      }
+    },
+    {
+      "label": "Cô Khanh",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN THỊ XÃ HÒA KHÊ",
+          "ĐỘI CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "35/LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần thứ nhất",
+        "start": "10:00 ngày 09/08/2016",
+        "place": "Nhà riêng, phường 1",
+        "officer": "Lương Chí Hiếu",
+        "person": {
+          "code": "NV06",
+          "name": "Nguyễn Lệ Khanh",
+          "born": "1950",
+          "job": "Giáo viên nghỉ hưu",
+          "address": "Phường 1, thị xã Hòa Khê · 0900 000 006",
+          "role": "Chủ nhiệm lớp 12A3 khóa 1993–1996"
+        },
+        "opening": "Người khai cam đoan trình bày đúng sự thật.",
+        "pages": [
+          [
+            {
+              "q": "Cô chủ nhiệm lớp 12A3 bao lâu?",
+              "a": "Một năm lớp mười hai thôi. Năm mười, mười một là thầy Quế, thầy mất rồi. Em uống nước đi, trà cô mới châm."
+            },
+            {
+              "q": "Cô nhớ em Nguyễn Hoài Lâm chứ?",
+              "a": "Lớp ai cũng nói là nhớ. Các em kể cho cô nghe nhiều lắm."
+            },
+            {
+              "q": "Còn cô thì sao ạ?",
+              "a": "Cô dạy ba mươi mốt năm, mỗi năm hai ba lớp. Em hỏi các em ấy thì hơn."
+            }
+          ],
+          [
+            {
+              "q": "Chiếc điện thoại trên ghế trống, cô có biết của ai không?",
+              "a": "Không. Cô chưa cầm tới chiếc điện thoại đó lần nào. Mấy thứ đó cô không rành, cháu cô chỉ hoài mà cô cứ bấm lộn."
+            },
+            {
+              "q": "Sao cô về sớm vậy, tiệc mới bắt đầu?",
+              "a": "Cô hơi chóng mặt. Cô có bệnh huyết áp. Vinh nó đòi đưa về mà cô nói thôi, nhà gần."
+            }
+          ]
+        ],
+        "closing": "Người khai đã đọc lại biên bản, công nhận đúng và ký tên."
+      }
+    },
+    {
+      "label": "Anh Đông",
+      "mau": "mau-bien-ban-loi-khai",
+      "data": {
+        "agency": [
+          "CÔNG AN THỊ XÃ HÒA KHÊ",
+          "ĐỘI CẢNH SÁT ĐIỀU TRA"
+        ],
+        "no": "36/LK",
+        "title": "BIÊN BẢN GHI LỜI KHAI",
+        "sub": "Lần thứ nhất",
+        "start": "15:10 ngày 09/08/2016",
+        "place": "Nhà hàng Sông Trăng",
+        "officer": "Lương Chí Hiếu",
+        "person": {
+          "code": "NV07",
+          "name": "Trịnh Văn Đông",
+          "born": "1978",
+          "job": "Thợ âm thanh",
+          "address": "Quê Bình Định, trọ ở phường 4, thị xã Hòa Khê · 0900 000 007",
+          "role": "Lo âm thanh cho nhà hàng Sông Trăng"
+        },
+        "opening": "Người khai cam đoan trình bày đúng sự thật.",
+        "pages": [
+          [
+            {
+              "q": "Anh làm ở nhà hàng lâu chưa?",
+              "a": "Bốn năm. Không phải làm luôn, có tiệc nẫu kêu thì chạy."
+            },
+            {
+              "q": "Tối đó anh ở đâu?",
+              "a": "Bàn âm thanh. Góc trái, sát cột. Từ năm giờ."
+            },
+            {
+              "q": "Anh có quen ai trong lớp này không?",
+              "a": "Khách thì tôi có biết ai đâu. Tới giờ thử loa, nói một hai ba, dẫy thôi."
+            }
+          ],
+          [
+            {
+              "q": "Anh có để ý chiếc điện thoại không?",
+              "a": "Không. Chỗ tôi ngồi ngó thẳng vô cái phông, ngó riết cái phông."
+            },
+            {
+              "q": "Hết tiệc anh có đem gì ở sảnh về không?",
+              "a": "Tôi dọn loa xong là về, không lấy gì của ai. Loa nặng, đi hai chuyến."
+            },
+            {
+              "q": "Sau này cần thì tìm anh ở đâu?",
+              "a": "Trọ phường 4. Có số điện thoại đó, gọi buổi chiều, sáng tôi ngủ."
+            }
+          ]
+        ],
+        "closing": "Người khai đã đọc lại biên bản, công nhận đúng và ký tên."
+      }
+    }
+  ]
+}

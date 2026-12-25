@@ -44,11 +44,33 @@ Quy tắc:
 
 ## 1. Giấy tờ in, văn bản
 
+**Màu giấy:**
+
+| Giấy | Nền |
+|---|---|
+| Cơ quan nhà nước cấp: biên bản, kết luận giám định, lời khai, sơ đồ hiện trường, đơn thuốc hay bệnh án có quốc hiệu của bệnh viện | Trắng |
+| Hóa đơn, biên nhận, vé, sao kê ngân hàng, thư tay, sổ ghi chép, đơn từ cá nhân, giấy của công ty hay phòng khám tư | Ngả ố, vài vệt sẫm nhạt, chữ vẫn phải rõ |
+| Giấy nhớ dán | Vàng |
+
+Game tự chọn nền theo loại mẫu. Riêng `mau-giay-to-co-quan` và `mau-don-thuoc-benh-an`: `letterhead.left` có tên cơ quan nhà nước thì nền trắng, không có thì ngả ố. Vệt ố chỉ để giống thật, không phải manh mối.
+
+**Loại nào có mộc đỏ:**
+
+| Loại | Mộc | Lấy từ đâu |
+|---|---|---|
+| Giấy tờ cơ quan | Mộc tròn, tự đóng | Tên cơ quan và đơn vị trong `letterhead.left` |
+| Đơn thuốc, bệnh án | Mộc tròn, tự đóng | Tên cơ sở khám trong `letterhead` hoặc `title`/`sub` |
+| Sao kê ngân hàng | Mộc chữ nhật | `st.stamp` |
+| Hóa đơn, biên nhận | Mộc chữ nhật, khi script.md có | Block `{"t":"stamp","text":"ĐÃ THANH TOÁN"}` |
+| Lời khai, thư tay, dữ liệu trích xuất, giấy tờ cá nhân | Không có | |
+
+Trong block `sign`: `"stamp":false` để bỏ mộc, `"stamp":"TÊN TRÊN MỘC"` để ghi tên khác. Giấy thiếu mộc hay sai mộc là manh mối thì script.md phải ghi rõ. Mộc luôn có chữ "HƯ CẤU" và ngôi sao, không vẽ quốc huy hay mẫu dấu thật.
+
 | Loại | Mẫu | Block dữ liệu | Chi tiết làm cho thật (không được bỏ) | Gợi ý giao diện |
 |---|---|---|---|---|
-| Biên bản khám nghiệm, pháp y, xét nghiệm, hợp đồng, di chúc, giấy ủy quyền, đơn từ, hồ sơ nhân sự, bảng lương (lời khai dùng mẫu riêng bên dưới) | `mau-giay-to-co-quan.html` | Biến `pages` (mảng trang). Block: `letterhead`, `title`, `h`, `p`, `table`, `sign` | Quốc hiệu và tiêu ngữ, số hiệu văn bản, ngày tháng, "Trang x/y", chữ ký tay có "(đã ký)", dấu tròn ghi "hư cấu", giấy hơi nghiêng | Tờ A4 trên nền bàn gỗ, kẹp giấy, bóng đổ, nhiều trang xếp dọc |
-| Biên bản ghi lời khai, biên bản đối chất, bản tường trình | `mau-bien-ban-loi-khai.html` | Biến `rec`: `agency`, `no`, `title`, `sub`, `start`, `end`, `place`, `officer`, `person` (có `code`), `opening`, `pages` = mảng trang gồm `{q,a}`, `closing`, `initials` | Mã câu trả lời tự đánh (`N1.3`) để đối chất trích đúng câu; chỗ sửa viết `[[cũ\|mới]]` hiện gạch và ký nháy; ký nháy từng trang, giờ bắt đầu và kết thúc, chữ ký hai bên. Khai lại là một biên bản riêng, không tô chỗ đổi lời | Giấy A4 nhiều trang, cặp Hỏi / Đáp |
-| Đơn thuốc, bệnh án, phiếu khám | `mau-don-thuoc-benh-an.html` | Biến `pages`. Block như trên, thêm `rx` (bảng thuốc: tên, hàm lượng, cách dùng, số lượng) | Tên thuốc, hàm lượng, liều khớp pháp y và xét nghiệm, mã bệnh nhân, số toa, dấu bệnh viện, lời dặn bác sĩ | Giấy A4 như trên, ký hiệu "Rx" đầu bảng thuốc |
+| Biên bản khám nghiệm, pháp y, xét nghiệm, hợp đồng, di chúc, giấy ủy quyền, đơn từ, hồ sơ nhân sự, bảng lương (lời khai dùng mẫu riêng bên dưới) | `mau-giay-to-co-quan.html` | Biến `pages` (mảng trang). Block: `letterhead`, `title`, `h`, `p`, `table`, `sign` | Quốc hiệu và tiêu ngữ, số hiệu văn bản, ngày tháng, "Trang x/y", chữ ký tay, mộc tròn đỏ đóng đè một phần chữ ký, trên mộc có tên cơ quan và chữ "HƯ CẤU" | Tờ A4 trắng (giấy tư nhân thì ngả ố), bóng đổ, nhiều trang xếp dọc |
+| Biên bản ghi lời khai, biên bản đối chất, bản tường trình | `mau-bien-ban-loi-khai.html` | Biến `rec`: `agency`, `no`, `title`, `sub`, `start`, `end`, `place`, `officer`, `person` (có `code`), `opening`, `pages` = mảng trang gồm `{q,a}`, `closing`, `initials` | Mã câu trả lời tự đánh (`N1.3`) để đối chất trích đúng câu; chỗ sửa viết `[[cũ\|mới]]` hiện gạch và ký nháy; ký nháy từng trang, giờ bắt đầu và kết thúc, chữ ký hai bên, không đóng mộc. Khai lại là một biên bản riêng, không tô chỗ đổi lời | Giấy A4 nhiều trang, cặp Hỏi / Đáp |
+| Đơn thuốc, bệnh án, phiếu khám | `mau-don-thuoc-benh-an.html` | Biến `pages`. Block như trên, thêm `rx` (bảng thuốc: tên, hàm lượng, cách dùng, số lượng) | Tên thuốc, hàm lượng, liều khớp pháp y và xét nghiệm, mã bệnh nhân, số toa, mộc đỏ của cơ sở khám, lời dặn bác sĩ | Giấy A4 như trên, ký hiệu "Rx" đầu bảng thuốc |
 | Hóa đơn tiền điện, nước, internet, điện thoại | `mau-hoa-don-dien-nuoc.html` | Biến `b`: `cust`, `meter`, `tiers`, `vat`, `days` (tiêu thụ theo ngày) | Tiền theo bậc thang và VAT do code tự tính từ chỉ số đầu cuối, biểu đồ tiêu thụ theo ngày (để lộ ai có mặt trong nhà), kỳ hóa đơn, mã khách hàng | Giấy A4 có logo chữ của công ty hư cấu, bảng và biểu đồ cột |
 | Hóa đơn bán lẻ, biên nhận, phiếu thu, phiếu gửi đồ | `mau-hoa-don-bien-nhan.html` | Biến `rc`: `shop`, `meta`, `items`, `vat`, `pay`, `stamp` | Tổng, VAT, tiền thừa tự tính; số hóa đơn, giờ phút, thu ngân, mã vạch, dấu "ĐÃ THANH TOÁN"; mép rách | Giấy nhiệt hẹp, chữ máy in, hơi nghiêng |
 | Sao kê tài khoản ngân hàng | `mau-sao-ke-ngan-hang.html` | Biến `st`: `info`, `open` (số dư đầu), `rows` = [giờ, nội dung, số tiền có dấu] | Chỉ nhập số tiền có dấu (+ ghi có, − ghi nợ); số dư từng dòng, tổng nợ, tổng có và số dư cuối do code tự tính. Nội dung chuyển khoản viết kiểu thật (không dấu, viết tắt), dấu "xác nhận điện tử", số sao kê | Giấy A4 có đầu thư ngân hàng hư cấu, bảng 5 cột |
@@ -59,8 +81,8 @@ Quy tắc:
 
 | Loại | Mẫu | Block dữ liệu | Chi tiết làm cho thật (không được bỏ) | Gợi ý giao diện |
 |---|---|---|---|---|
-| Chat (Zalo, Messenger, Telegram: đổi tên giả như "Zelo") | `mau-tin-nhan-chat.html` | Biến `chat`: `title`, `sub`, `blocks`: `day`, `msg`, `reply`, `recall`, `img`, `voice`, `file`, `sys` | Giờ từng tin, "Đã xem", tin thu hồi, tin đã chỉnh sửa, trả lời trích dẫn, ảnh, tin thoại, tệp, dòng cuộc gọi, ngày phân cách, pin và giờ máy; `me` = chủ máy | Màn điện thoại có viền, thanh trạng thái, ô nhập tin |
-| Nhật ký cuộc gọi, SMS, OTP ngân hàng | `mau-cuoc-goi-sms.html` | Biến `d`: `sec`, `call` (dir: out, in, missed), `sms` | Thời lượng cuộc gọi, cuộc gọi nhỡ màu đỏ, số lạ, SMS ngân hàng không dấu, số dư SMS phải khớp sao kê, OTP gửi trước giao dịch | Màn điện thoại, danh sách theo dòng |
+| Chat (Zalo, Messenger, Telegram: đổi tên giả như "Zelo") | `mau-tin-nhan-chat.html` | Biến `chat`: `title`, `sub` (nguồn ảnh chụp, in ngoài khung máy), `me` (họ tên chủ máy), `clock`, `battery`, `blocks`: `day`, `msg`, `reply`, `recall`, `img`, `voice`, `file`, `sys` | Giờ từng tin, "Đã xem", tin thu hồi, tin đã chỉnh sửa, trả lời trích dẫn, ảnh, tin thoại, tệp, dòng cuộc gọi, ngày phân cách, pin và giờ máy | Thân điện thoại viền đen bo góc, thanh trạng thái có lỗ camera, thanh tên màu xanh, ảnh đại diện chữ cái, ô nhập tin ở đáy |
+| Nhật ký cuộc gọi, SMS, OTP ngân hàng | `mau-cuoc-goi-sms.html` | Biến `d`: `title`, `sec`, `call` = [giờ, `out` / `in` / `missed`, đối phương, thời lượng], `sms` = [giờ, ngày và người gửi, nội dung]; `clock`, `battery` tùy chọn | Thời lượng cuộc gọi, cuộc gọi nhỡ màu đỏ, số lạ, SMS ngân hàng không dấu, số dư SMS phải khớp sao kê, OTP gửi trước giao dịch | Thân điện thoại như mẫu chat, danh sách cuộc gọi và bong bóng SMS |
 | Email | `mau-email.html` | Biến `m`: `mails` (từ, đến, cc, bcc, ngày, tiêu đề, `body`, `att`, `quote`, `flag`) | Chỉ thư đã gửi mới hiện Bcc, tệp đính kèm có dung lượng, trích dẫn thư trả lời, nhãn "Đã gửi / Thùng rác / Thư nháp" | Cửa sổ hộp thư, thư xếp chồng theo chuỗi |
 | Lịch hẹn, ghi chú điện thoại | `mau-lich-ghi-chu.html` | Biến `d`: `sec`, `ev` (có `edited`, `deleted`), `note` | Sự kiện đã xóa (khôi phục từ "đã xóa gần đây"), sự kiện bị sửa giờ, ghi chú có giờ sửa lần cuối | Màn điện thoại, giấy ghi chú vàng |
 
@@ -69,7 +91,7 @@ Quy tắc:
 | Loại | Mẫu | Block dữ liệu | Chi tiết làm cho thật (không được bỏ) | Gợi ý giao diện |
 |---|---|---|---|---|
 | Nhật ký khóa cửa thông minh, thẻ ra vào, chấm công, nhật ký thang máy, log hệ thống | `mau-nhat-ky-he-thong.html` | Biến `log`: `app`, `device`, `range`, `cards`, `rows` = [giờ, sự kiện, người/phương thức, kết quả, ghi chú] | Nhiều loại kết quả (thành công, sai thẻ, từ chối, cảnh báo), thẻ không đăng ký, pin, độ lệch đồng hồ thiết bị, **không tô sáng** dòng quan trọng, tổng số bản ghi khớp số dòng | Bảng quản trị phần mềm sáng màu, thanh bộ lọc, thẻ tóm tắt |
-| Camera giám sát: khung hình, nhật ký phát hiện | `mau-camera-giam-sat.html` | Biến `cam`: `blocks`: `frame` (ảnh, tên camera, giờ), `log` (có dòng `GAP`) | Giờ và tên camera chèn bằng HTML (ảnh AI "no text"), đoạn mất tín hiệu, độ lệch đồng hồ camera so với giờ chuẩn | Khung 16:9 tối màu, nhiễu quét dòng, chấm REC, bảng sự kiện bên dưới |
+| Camera giám sát: khung hình, nhật ký phát hiện | `mau-camera-giam-sat.html` | Biến `cam`: `blocks`: `frame` (`src`, `cam`, `time`, `corner` = câu mô tả in dưới hình), `log` (có dòng `GAP`) | Giờ ở góc trên trái, tên camera ở góc dưới trái, chèn bằng HTML (ảnh AI "no text", chừa trống hai góc đó); giữ nguyên màu áo, màu xe; đoạn mất tín hiệu, độ lệch đồng hồ camera so với giờ chuẩn | Cửa sổ đầu ghi: các khung 16:9 xếp lưới, dòng quét, thanh 24 giờ, bảng sự kiện bên dưới |
 | Lịch sử vị trí, GPS, hành trình | `mau-vi-tri-gps.html` | Biến `g`: `places`, `roads`, `pts` (x, y, giờ, nhãn, sai số, thời gian ở lại, dòng `gap`) | Bản đồ sơ đồ giả (không dùng bản đồ thật), vòng sai số theo độ chính xác, thời gian ở lại, khoảng không có dữ liệu | Bản đồ sơ đồ phía trên, bảng điểm dừng phía dưới |
 | Lịch sử trình duyệt, tìm kiếm, tải xuống | `mau-trinh-duyet.html` | Biến `h`: `days` → `rows` = [giờ, `search` / `visit` / `download`, tiêu đề, url] | Từ khóa tìm kiếm viết như người thật (không dấu, sai chính tả nhẹ), tên miền giả `.example`, tệp tải xuống có dung lượng | Cửa sổ trình duyệt, danh sách theo ngày |
 | Thuộc tính tệp, siêu dữ liệu ảnh, dấu vết chỉnh sửa | `mau-thuoc-tinh-tep.html` | Biến `f`: `groups` (Tệp, Máy ảnh, Vị trí, Toàn vẹn) | Ngày tạo, ngày sửa, ngày chụp phải khớp timeline (ngày tạo sau ngày sửa = bản sao), thiết bị, phần mềm, GPS, mã băm rút gọn | Hộp thoại "Properties" của hệ điều hành, các tab |
@@ -89,7 +111,7 @@ Quy tắc:
 
 | Loại | Mẫu | Block dữ liệu | Chi tiết làm cho thật (không được bỏ) | Gợi ý giao diện |
 |---|---|---|---|---|
-| Ảnh hiện trường, ảnh chụp vật dụng | `mau-anh-hien-truong.html` | Biến `p`: `src`, `time`, `device`, `scale`, `tags` (số thẻ, vị trí x y theo %, nhãn) | Thẻ số vật chứng vàng, thước đo, giờ chụp chèn bằng HTML, chú thích chỉ mô tả vật nhìn thấy, **không diễn giải kết luận**; ảnh AI luôn "no text" | Ảnh có viền giấy, thẻ vàng, chú thích hai cột bên dưới |
+| Ảnh hiện trường, ảnh chụp vật dụng | `mau-anh-hien-truong.html` | Biến `p`: `src`, `time`, `device`, `scale`, `tags` (số thẻ, vị trí x y theo %, nhãn), `frame` (`treo-tuong` = ảnh lồng khung treo trong nhà, `dien-thoai` = ảnh nộp từ điện thoại; bỏ trống = ảnh in hồ sơ). Game không hiện `tags`: manh mối phải nhìn thấy ngay trong ảnh | Thẻ số vật chứng vàng, thước đo, giờ chụp chèn bằng HTML, chú thích chỉ mô tả vật nhìn thấy, **không diễn giải kết luận**; ảnh AI luôn "no text" | Ảnh có viền giấy, thẻ vàng, chú thích hai cột bên dưới |
 | Ghi âm cuộc gọi, ghi âm hiện trường, video camera, video điện thoại | `mau-ghi-am-video.html` | Biến `m`: `kind` (audio, video), `src`, `dur`, `lines` = [giờ, người nói, lời, `"n"` nếu là ghi chú âm thanh] | Gỡ băng chép đúng lời, có chỗ im lặng và tiếng động nền, bấm dòng để tua, thời lượng khớp tệp | Trình phát tối màu + sóng âm + bản gỡ băng bên dưới |
 
 ## 5. Loại chưa có mẫu

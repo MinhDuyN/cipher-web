@@ -1,0 +1,106 @@
+{
+  "id": "EV012",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "cam": {
+      "app": "Kho camera · Bản sao phục vụ xác minh",
+      "blocks": [
+        {
+          "t": "frame",
+          "cam": "C01 · Sảnh Sông Trăng",
+          "time": "06/08/2016 19:12",
+          "src": "images/case-003-vang-mot_EV012_01.png",
+          "corner": "Một phụ nữ lớn tuổi, tóc bạc búi, áo dài tím nhạt, lấy chiếc điện thoại từ túi vải nâu đặt lên ghế trống ở bàn đầu."
+        },
+        {
+          "t": "frame",
+          "cam": "C01 · Sảnh Sông Trăng",
+          "time": "06/08/2016 20:00",
+          "src": "images/case-003-vang-mot_EV012_02.png",
+          "corner": "Cả sảnh quay về phía bàn đầu. Màn hình điện thoại trên ghế đang sáng."
+        },
+        {
+          "t": "frame",
+          "cam": "C01 · Sảnh Sông Trăng",
+          "time": "06/08/2016 22:47",
+          "src": "images/case-003-vang-mot_EV012_03.png",
+          "corner": "Sảnh đã vắng. Một người đàn ông đội mũ lưỡi trai xám, áo thun xanh rêu, kẹp tấm chân dung lớn dưới tay, đi về cửa sau."
+        },
+        {
+          "t": "frame",
+          "cam": "ATM 02 · Đường Bến Cá, Hòa Khê",
+          "time": "11/07/2016 21:26",
+          "src": "images/case-003-vang-mot_EV012_04.png",
+          "corner": "Một người đội mũ bảo hiểm, đeo khẩu trang, áo khoác tối màu đứng trước máy. Không thấy mặt."
+        },
+        {
+          "t": "log",
+          "cam": "C01 · Sảnh Sông Trăng",
+          "date": "06/08/2016",
+          "title": "Chuyển động · C01 Sảnh Sông Trăng, 06/08/2016",
+          "rows": [
+            [
+              "17:04",
+              "Góc trái sảnh, kéo loa vào"
+            ],
+            [
+              "18:15",
+              "Giữa sảnh, dựng chân máy quay"
+            ],
+            [
+              "19:12",
+              "Bàn số một"
+            ],
+            [
+              "19:20",
+              "Bàn ghi danh"
+            ],
+            [
+              "19:52",
+              "Bục sân khấu"
+            ],
+            [
+              "20:00",
+              "Bàn số một, cả sảnh"
+            ],
+            [
+              "20:06",
+              "Cửa chính, một người ra về"
+            ],
+            [
+              "22:31",
+              "Cửa chính, nhóm khách cuối"
+            ],
+            [
+              "22:47",
+              "Bục sân khấu, cửa sau"
+            ]
+          ]
+        },
+        {
+          "t": "log",
+          "cam": "ATM 02 · Đường Bến Cá, Hòa Khê",
+          "title": "Giao dịch thẻ NGUYEN THI MAN · ATM 02, Đường Bến Cá, Hòa Khê",
+          "rows": [
+            [
+              "04/07/2016 21:18",
+              "Rút 5 lần, mỗi lần 5.000.000đ",
+              "Hết số dư"
+            ],
+            [
+              "11/07/2016 21:26",
+              "Rút 5 lần, mỗi lần 5.000.000đ",
+              "Hết số dư"
+            ],
+            [
+              "18/07/2016 21:22",
+              "Rút 5 lần, mỗi lần 5.000.000đ",
+              "Hết số dư"
+            ]
+          ],
+          "note": "Ngân hàng chỉ còn giữ hình tối 11/07. Hình hai tối kia đã bị ghi đè."
+        }
+      ]
+    }
+  }
+}

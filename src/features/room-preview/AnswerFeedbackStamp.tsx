@@ -1,41 +1,41 @@
-import { CheckCircle2, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Check, X } from 'lucide-react';
+
+/** Khớp với `answer-stamp` trong index.css. */
+export const STAMP_DURATION_MS = 850;
 
 interface AnswerFeedbackStampProps {
   tone: 'wrong' | 'correct';
+  onDone: () => void;
 }
 
-export function AnswerFeedbackStamp({ tone }: AnswerFeedbackStampProps) {
+/** Con dấu đóng nhanh giữa màn hình rồi tan. */
+export function AnswerFeedbackStamp({ tone, onDone }: AnswerFeedbackStampProps) {
   const isWrong = tone === 'wrong';
+  const Icon = isWrong ? X : Check;
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => onDoneRef.current(), STAMP_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div
-      className={[
-        'pointer-events-none fixed inset-0 z-[80] flex items-center justify-center overflow-hidden px-4',
-        isWrong ? 'answer-wrong-stamp' : 'answer-correct-stamp',
-      ].join(' ')}
-      aria-live="assertive"
+      role="status"
+      className="pointer-events-none fixed inset-0 z-[110] flex items-center justify-center px-4"
     >
       <div
         className={[
-          'answer-stamp flex max-w-full items-center gap-3 border-4 px-5 py-4 text-center shadow-2xl',
-          isWrong
-            ? 'border-[#F17878] bg-[#551E24]/95 text-[#FFE2E2] ring-2 ring-[#F17878]/35'
-            : 'border-[#75C9F0] bg-[#12384A]/95 text-[#E1F5FF] ring-2 ring-[#75C9F0]/40',
+          'answer-stamp flex items-center gap-3 rounded-[10px] border-[3px] bg-obsidian px-7 py-4 shadow-dialog outline-2 -outline-offset-8',
+          isWrong ? 'border-danger text-danger outline-danger/50' : 'border-success text-success outline-success/50',
         ].join(' ')}
       >
-        {isWrong ? (
-          <X className="h-7 w-7 shrink-0" strokeWidth={3} />
-        ) : (
-          <CheckCircle2 className="h-7 w-7 shrink-0" strokeWidth={3} />
-        )}
-        <div>
-          <p className="font-mono text-base font-black tracking-[0.12em] sm:text-xl">
-            {isWrong ? 'KHÔNG CHÍNH XÁC' : 'CHÍNH XÁC'}
-          </p>
-          <p className="mt-1 text-[10px] font-semibold tracking-[0.18em] opacity-80 uppercase">
-            {isWrong ? 'Hãy đối chiếu lại hồ sơ' : 'Lập luận đã được xác nhận'}
-          </p>
-        </div>
+        <Icon className="h-9 w-9 shrink-0" strokeWidth={3.5} aria-hidden="true" />
+        <p className="font-serif text-[26px] leading-9 font-bold tracking-wide sm:text-[32px]">
+          {isWrong ? 'CHƯA ĐÚNG' : 'CHÍNH XÁC'}
+        </p>
       </div>
     </div>
   );

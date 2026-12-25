@@ -1,0 +1,130 @@
+{
+  "id": "EV016",
+  "mau": "mau-trinh-duyet",
+  "parts": [
+    {
+      "label": "Trang giới thiệu",
+      "mau": "mau-trinh-duyet",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Tiệm ảnh Sao Mai · Về chúng tôi",
+              "sub": "saomai-hoakhe.example/gioi-thieu"
+            },
+            {
+              "t": "p",
+              "text": "Hình thẻ, hình cưới, quay phim. In khung, in thiệp, ép nhựa. Mua bán điện thoại cũ."
+            },
+            {
+              "t": "h",
+              "text": "Chuyện của tiệm"
+            },
+            {
+              "t": "p",
+              "text": "Mọi thứ bắt đầu ngày 11/05/1996, khi tôi có chiếc máy ảnh đầu tiên. Lúc đó tôi còn học lớp mười hai. Máy hư lâu rồi, vẫn nằm trong tủ kính, ai ghé tiệm cũng được xem."
+            },
+            {
+              "t": "p",
+              "text": "Hai mươi năm qua tôi chụp cho hơn ba trăm đám cưới trong thị xã. Nhiều cô dâu giờ dắt con tới chụp hình thẻ."
+            },
+            {
+              "t": "h",
+              "text": "Mở cửa"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Ngày",
+                  "Giờ"
+                ],
+                [
+                  "Thứ hai tới thứ bảy",
+                  "07:30–20:00"
+                ],
+                [
+                  "Chủ nhật",
+                  "07:30–11:30"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Nhắn cho tiệm trên Vòng Bạn: Sao Mai."
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Sổ dịch vụ",
+      "mau": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "pages": [
+          {
+            "paper": "ruled",
+            "ink": "#1b1b1b",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "Tháng 5/2016"
+              },
+              {
+                "t": "text",
+                "text": "12/05 · Ép nhựa 6 giấy tờ, 60.000đ"
+              },
+              {
+                "t": "text",
+                "text": "14/05 · Cô K., quét một ảnh lớp, bán một điện thoại cũ, cài giùm. 850.000đ, bớt còn 800.000đ"
+              },
+              {
+                "t": "text",
+                "text": "15/05 · Hình thẻ 2 người, 80.000đ"
+              },
+              {
+                "t": "text",
+                "text": "28/05 · Bà Tám vé số, hình thẻ, ép lại chứng minh. 35.000đ"
+              }
+            ]
+          },
+          {
+            "paper": "ruled",
+            "ink": "#1b1b1b",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "Tháng 7/2016"
+              },
+              {
+                "t": "text",
+                "text": "02/07 · Hình thẻ 4 người, 160.000đ"
+              },
+              {
+                "t": "text",
+                "text": "09/07 · Quay đám cưới bên phường 3, 3.500.000đ"
+              },
+              {
+                "t": "text",
+                "text": "16/07 · In 200 thiệp, 700.000đ"
+              },
+              {
+                "t": "text",
+                "text": "23/07 · Chụp thôi nôi, 600.000đ"
+              },
+              {
+                "t": "dt",
+                "text": "Tháng 8/2016"
+              },
+              {
+                "t": "text",
+                "text": "02/08 · Khung ảnh lớp 12A3, chân dung khổ lớn. Giá anh em"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

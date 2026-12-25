@@ -1,47 +1,43 @@
-import { useState } from 'react';
-import { Play, UserRound } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { GameLoadingOverlay } from '@/features/room-preview/GameLoadingOverlay';
-import type { CaseDetail } from '@/types/case';
+import { Play } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { buttonClasses } from '@/components/ui/buttonClasses';
+import { formatProgress, NEW_GAME_ENTRY, RESUME_ENTRY, roomPath } from '@/constants/caseEntry';
+import type { SavedCaseProgress } from '@/services/playerSessionRepository';
 
-interface InvestigationStartPanelProps { caseDetail: CaseDetail; }
+interface InvestigationStartPanelProps {
+  slug: string;
+  playable: boolean;
+  /** Phiên đang chơi dở của chính vụ này. */
+  progress: SavedCaseProgress | null;
+}
 
-export function InvestigationStartPanel({ caseDetail }: InvestigationStartPanelProps) {
-  const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const canStart = caseDetail.status === 'available' || caseDetail.status === 'preview';
-  const handleStart = () => {
-    if (!canStart || loading) return;
-    setLoading(true);
-    window.setTimeout(() => {
-      navigate(`/room-preview/${encodeURIComponent(caseDetail.slug)}`);
-    }, 900);
-  };
+export function InvestigationStartPanel({ slug, playable, progress }: InvestigationStartPanelProps) {
+  if (!playable) {
+    return <p className="text-base text-ink-secondary">Vụ án này chưa mở để chơi.</p>;
+  }
 
   return (
-    <>
-      {loading && (
-        <GameLoadingOverlay
-          title={caseDetail.title}
-          asset={caseDetail.coverAsset}
-        />
-      )}
-      <aside className="rounded-lg border border-hairline bg-charcoal p-6 lg:sticky lg:top-24">
-        <p className="font-mono text-xs tracking-[0.18em] text-brass uppercase">Bắt đầu điều tra</p>
-        <h2 className="mt-2 font-serif text-xl font-semibold text-ink-primary">Sẵn sàng mở hồ sơ?</h2>
-        <p className="mt-2 text-xs leading-relaxed text-ink-secondary">Tự đọc tài liệu, ghim chứng cứ và hoàn thành từng chặng điều tra.</p>
-        <button type="button" disabled={!canStart || loading} onClick={handleStart} className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded border px-4 py-3 text-sm font-semibold transition-colors ${canStart ? 'border-brass bg-brass text-obsidian hover:bg-brass-soft' : 'cursor-not-allowed border-hairline bg-obsidian text-ink-muted'}`}>
-          <Play className="h-4 w-4" />
-          Bắt đầu điều tra
-        </button>
-        <div className="mt-6 border-t border-hairline pt-5">
-          <p className="font-mono text-[11px] tracking-[0.16em] text-ink-muted uppercase">Chế độ chơi</p>
-          <div className="mt-3 rounded border border-hairline bg-obsidian/70 p-3.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-primary"><UserRound className="h-3.5 w-3.5 text-brass" />Chơi đơn</span>
-            <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">Không cần đăng ký. Tiến trình được lưu trong phiên chơi trên thiết bị này.</p>
-          </div>
-        </div>
-      </aside>
-    </>
+    <div>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Link
+          to={roomPath(slug)}
+          state={progress ? RESUME_ENTRY : null}
+          className={buttonClasses('primary')}
+        >
+          <Play className="h-4 w-4" aria-hidden="true" />
+          {progress ? 'Chơi tiếp' : 'Bắt đầu điều tra'}
+        </Link>
+        {progress && (
+          <Link to={roomPath(slug)} state={NEW_GAME_ENTRY} className={buttonClasses('secondary')}>
+            Chơi mới…
+          </Link>
+        )}
+      </div>
+      <p className="mt-3 text-sm leading-[22px] text-ink-secondary">
+        {progress
+          ? `Đang dở: ${formatProgress(progress)}.`
+          : 'Không cần đăng ký. Tiến trình được giữ trên trình duyệt này trong 60 phút kể từ lần chơi gần nhất.'}
+      </p>
+    </div>
   );
 }

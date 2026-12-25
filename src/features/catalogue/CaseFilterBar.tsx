@@ -1,16 +1,11 @@
-import type { CaseStatus } from '@/types/case';
+import type { CaseStatus, CaseSummary } from '@/types/case';
 
 export type CaseFilterValue = 'all' | CaseStatus;
 
 interface CaseFilterBarProps {
   activeFilter: CaseFilterValue;
   onChange: (value: CaseFilterValue) => void;
-  counts: {
-    all: number;
-    available: number;
-    preview: number;
-    coming_soon: number;
-  };
+  cases: readonly CaseSummary[];
 }
 
 const FILTER_OPTIONS: { value: CaseFilterValue; label: string }[] = [
@@ -20,37 +15,35 @@ const FILTER_OPTIONS: { value: CaseFilterValue; label: string }[] = [
   { value: 'coming_soon', label: 'Sắp ra mắt' },
 ];
 
-export function CaseFilterBar({
-  activeFilter,
-  onChange,
-  counts,
-}: CaseFilterBarProps) {
+/** Chỉ hiện nhóm có vụ án; mọi vụ cùng một trạng thái thì không cần lọc. */
+export function CaseFilterBar({ activeFilter, onChange, cases }: CaseFilterBarProps) {
+  const options = FILTER_OPTIONS.map((option) => ({
+    ...option,
+    count:
+      option.value === 'all'
+        ? cases.length
+        : cases.filter((item) => item.status === option.value).length,
+  })).filter((option) => option.count > 0);
+  if (options.length < 3) return null;
+
   return (
-    <div
-      className="flex flex-wrap items-center gap-2"
-      role="tablist"
-      aria-label="Lọc danh mục vụ án theo trạng thái"
-    >
-      {FILTER_OPTIONS.map((option) => {
-        const isActive = activeFilter === option.value;
+    <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Lọc theo trạng thái">
+      {options.map(({ value, label, count }) => {
+        const isActive = activeFilter === value;
         return (
           <button
-            key={option.value}
+            key={value}
             type="button"
-            role="tab"
-            aria-selected={isActive}
-            onClick={() => onChange(option.value)}
-            className={[
-              'inline-flex items-center gap-2 rounded border px-3.5 py-2 text-xs font-medium tracking-wide transition-colors',
+            aria-pressed={isActive}
+            onClick={() => onChange(value)}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors ${
               isActive
-                ? 'border-brass bg-brass/15 text-brass-soft'
-                : 'border-hairline bg-charcoal text-ink-secondary hover:border-hairline-strong hover:text-ink-primary',
-            ].join(' ')}
+                ? 'border-brass bg-slate-hover text-ink-primary'
+                : 'border-control text-ink-secondary hover:border-brass hover:text-ink-primary'
+            }`}
           >
-            <span>{option.label}</span>
-            <span className="rounded bg-obsidian/80 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
-              {counts[option.value]}
-            </span>
+            {label}
+            <span className="font-mono text-xs text-ink-muted">{count}</span>
           </button>
         );
       })}

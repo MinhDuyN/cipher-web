@@ -1,0 +1,149 @@
+{
+  "id": "EV018",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "Hộp thư · Chưa rõ chủ",
+      "mails": [
+        {
+          "subject": "Bài viết hẹn giờ đã đăng",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "06/08/2016 20:00",
+          "body": [
+            "Chào bạn,",
+            "Bài viết trên trang Hoài Lâm đã đăng đúng giờ hẹn, 20:00 ngày 06/08/2016."
+          ]
+        },
+        {
+          "subject": "Bạn đã hẹn giờ một bài viết",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "05/08/2016 23:46",
+          "body": [
+            "Chào bạn,",
+            "Bài viết sẽ hiện trên trang Hoài Lâm lúc 20:00 ngày 06/08/2016.",
+            "Thư này gửi về địa chỉ bạn đã dùng để đăng nhập."
+          ],
+          "quote": "Cảm ơn lớp mình. Gia đình xin khép lại trang này, mong các bạn đừng tìm thêm."
+        },
+        {
+          "subject": "Mã đăng nhập của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "05/08/2016 23:40",
+          "body": [
+            "Chào bạn,",
+            "Có yêu cầu đăng nhập vào tài khoản Hoài Lâm bằng địa chỉ dự phòng này. Mã của bạn là 709 214, có hiệu lực trong 10 phút.",
+            "Bạn chọn đăng nhập một lần. Mật khẩu của tài khoản vẫn giữ nguyên."
+          ]
+        },
+        {
+          "subject": "Đã nhận đủ tiền hàng",
+          "from": "Vật tư ngành ảnh Ánh Dương <ketoan@anhduong.example>",
+          "to": "duphong@thumoi.example",
+          "date": "20/07/2016 09:05",
+          "body": [
+            "Chào bạn,",
+            "Chúng tôi đã nhận 22.000.000đ tiền mặt. Bạn không còn nợ đơn nào."
+          ]
+        },
+        {
+          "subject": "Mã đăng nhập của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "17/07/2016 22:30",
+          "body": [
+            "Chào bạn,",
+            "Có yêu cầu đăng nhập vào tài khoản Hoài Lâm bằng địa chỉ dự phòng này. Mã của bạn là 338 056, có hiệu lực trong 10 phút.",
+            "Bạn chọn đăng nhập một lần. Mật khẩu của tài khoản vẫn giữ nguyên."
+          ]
+        },
+        {
+          "subject": "Hợp đồng của bạn đã tất toán",
+          "from": "Trả góp Miền Biển <hopdong@tragop.example>",
+          "to": "duphong@thumoi.example",
+          "date": "12/07/2016 10:30",
+          "body": [
+            "Chào bạn,",
+            "Bạn đã nộp 20.000.000đ tại quầy ngày 12/07/2016. Hợp đồng trả góp máy in khép lại từ hôm nay."
+          ]
+        },
+        {
+          "subject": "Mã đăng nhập của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "10/07/2016 22:15",
+          "body": [
+            "Chào bạn,",
+            "Có yêu cầu đăng nhập vào tài khoản Hoài Lâm bằng địa chỉ dự phòng này. Mã của bạn là 512 470, có hiệu lực trong 10 phút.",
+            "Bạn chọn đăng nhập một lần. Mật khẩu của tài khoản vẫn giữ nguyên."
+          ]
+        },
+        {
+          "subject": "Đã nhận ba tháng tiền mặt bằng",
+          "from": "Cho thuê nhà Lê Lợi <thuenha@leloi.example>",
+          "to": "duphong@thumoi.example",
+          "date": "05/07/2016 16:40",
+          "body": [
+            "Chào bạn,",
+            "Đã nhận 21.000.000đ. Vậy là xong phần trễ hạn, bạn cứ yên tâm buôn bán."
+          ]
+        },
+        {
+          "subject": "12 phông chữ viết tay mới",
+          "from": "Kho Phông Chữ <bantin@khophong.example>",
+          "to": "duphong@thumoi.example",
+          "date": "05/07/2016 09:20",
+          "body": [
+            "Chào bạn,",
+            "Tháng này có 12 phông chữ viết tay cho thiệp mời. Tải miễn phí tới hết ngày 31/07."
+          ]
+        },
+        {
+          "subject": "Mã đăng nhập của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "03/07/2016 22:19",
+          "body": [
+            "Chào bạn,",
+            "Có yêu cầu đăng nhập vào tài khoản Hoài Lâm bằng địa chỉ dự phòng này. Mã của bạn là 184 903, có hiệu lực trong 10 phút.",
+            "Bạn chọn đăng nhập một lần. Mật khẩu của tài khoản vẫn giữ nguyên."
+          ]
+        },
+        {
+          "subject": "Mã đăng nhập của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "28/06/2016 22:08",
+          "body": [
+            "Chào bạn,",
+            "Có yêu cầu đăng nhập vào tài khoản Hoài Lâm bằng địa chỉ dự phòng này. Mã của bạn là 660 127, có hiệu lực trong 10 phút.",
+            "Bạn chọn đăng nhập một lần. Mật khẩu của tài khoản vẫn giữ nguyên."
+          ]
+        },
+        {
+          "subject": "Mã đăng nhập của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "06/06/2016 22:37",
+          "body": [
+            "Chào bạn,",
+            "Có yêu cầu đăng nhập vào tài khoản Hoài Lâm bằng địa chỉ dự phòng này. Mã của bạn là 275 881, có hiệu lực trong 10 phút.",
+            "Bạn chọn đăng nhập một lần. Mật khẩu của tài khoản vẫn giữ nguyên."
+          ]
+        },
+        {
+          "subject": "Hộp thư này vừa thành địa chỉ dự phòng",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "duphong@thumoi.example",
+          "date": "14/05/2016 10:24",
+          "body": [
+            "Chào bạn,",
+            "Một tài khoản mới tạo sáng nay đã chọn hộp thư này làm địa chỉ dự phòng."
+          ]
+        }
+      ]
+    }
+  }
+}

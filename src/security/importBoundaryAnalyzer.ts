@@ -89,7 +89,7 @@ export const DEFAULT_KNOWN_DEV_DEPENDENCIES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Authoritative exact allowlist of Player-safe modules (58 verified files).
+ * Authoritative exact allowlist of Player-safe modules.
  * Deny-by-default: any new file not explicitly reviewed and added here is blocked
  * from entering the Player dependency graph.
  */
@@ -99,49 +99,95 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/App.tsx',
   'src/routes/AppRouter.tsx',
   'src/layouts/SiteLayout.tsx',
+  'src/components/RouteErrorBoundary.tsx',
 
   // Pages
   'src/pages/HomePage.tsx',
   'src/pages/CataloguePage.tsx',
   'src/pages/CaseDetailPage.tsx',
   'src/pages/RoomPreviewPage.tsx',
+  'src/pages/RoomPreviewRedirect.tsx',
   'src/pages/NotFoundPage.tsx',
 
   // Shared UI & layout components
   'src/components/layout/Header.tsx',
   'src/components/layout/Footer.tsx',
   'src/components/brand/CipherLogo.tsx',
-  'src/components/ui/DocumentaryPlaceholder.tsx',
+  'src/components/ui/AssetImage.tsx',
+  'src/components/ui/Button.tsx',
+  'src/components/ui/buttonClasses.ts',
+  'src/components/ui/Card.tsx',
+  'src/components/ui/Dialog.tsx',
+  'src/components/ui/ConfirmDialog.tsx',
+  'src/components/ui/CaseCover.tsx',
   'src/components/ui/SectionHeader.tsx',
+  'src/components/ui/SidePanel.tsx',
+  'src/components/ui/UndoToast.tsx',
   'src/components/ui/StatusBadge.tsx',
 
   // Player features (enumerated explicitly — never a broad directory wildcard)
   'src/features/home/HeroSection.tsx',
+  'src/features/home/CaseCarousel.tsx',
   'src/features/home/FeaturedCaseSection.tsx',
-  'src/features/home/CaseCataloguePreviewSection.tsx',
   'src/features/home/HowToPlaySection.tsx',
   'src/features/catalogue/CaseCard.tsx',
   'src/features/catalogue/CaseFilterBar.tsx',
   'src/features/case-detail/CaseDetailHero.tsx',
   'src/features/case-detail/CaseBriefSection.tsx',
-  'src/features/case-detail/PublicCharactersSection.tsx',
   'src/features/case-detail/InvestigationStartPanel.tsx',
+  'src/features/room-preview/AnswerFeedbackStamp.tsx',
+  'src/features/room-preview/AnswerPanel.tsx',
+  'src/features/room-preview/EvidenceSeal.tsx',
+  'src/features/room-preview/NewFilesDialog.tsx',
   'src/features/room-preview/BasicOperationsPanel.tsx',
   'src/features/room-preview/BoardEvidenceCard.tsx',
   'src/features/room-preview/CommandBar.tsx',
   'src/features/room-preview/ConnectionEditorModal.tsx',
+  'src/features/room-preview/DetectiveNotebookModal.tsx',
   'src/features/room-preview/DocumentViewerModal.tsx',
+  'src/features/room-preview/EndingSequence.tsx',
+  'src/features/room-preview/DocumentPreview.tsx',
   'src/features/room-preview/EvidenceTemplateDocument.tsx',
+  'src/features/room-preview/evidence-templates/DocTable.tsx',
+  'src/features/room-preview/evidence-templates/FloorPlan.tsx',
+  'src/features/room-preview/evidence-templates/HandwrittenNotes.tsx',
+  'src/features/room-preview/evidence-templates/Media.tsx',
+  'src/features/room-preview/evidence-templates/Messages.tsx',
+  'src/features/room-preview/evidence-templates/PagedDocument.tsx',
+  'src/features/room-preview/evidence-templates/Records.tsx',
+  'src/features/room-preview/evidence-templates/Testimony.tsx',
+  'src/features/room-preview/evidence-templates/highlight.tsx',
+  'src/features/room-preview/evidence-templates/paper.tsx',
+  'src/features/room-preview/evidence-templates/planLabels.ts',
+  'src/features/room-preview/EvidenceThumb.tsx',
   'src/features/room-preview/EvidenceBoard.tsx',
   'src/features/room-preview/EvidenceLibraryPanel.tsx',
-  'src/features/room-preview/FullscreenOnboardingBanner.tsx',
+  'src/features/room-preview/ExitSessionDialog.tsx',
+  'src/features/room-preview/GameStartMenu.tsx',
+  'src/features/room-preview/LockedChestBoardCard.tsx',
   'src/features/room-preview/MissionPanel.tsx',
+  'src/features/room-preview/NarrativeOverlay.tsx',
+  'src/features/room-preview/PasswordDigitRoller.tsx',
+  'src/features/room-preview/PhonePasscodeInput.tsx',
+  'src/features/room-preview/RoomMobileNav.tsx',
   'src/features/room-preview/SettingsPopover.tsx',
-  'src/features/room-preview/SubmitInvestigationModal.tsx',
+  'src/features/room-preview/StoryFrame.tsx',
+  'src/features/room-preview/TaskHintSection.tsx',
+  'src/features/room-preview/detectiveWorkspaceUtils.ts',
+  'src/features/room-preview/devices/CameraArchive.tsx',
+  'src/features/room-preview/devices/DeviceDock.tsx',
+  'src/features/room-preview/devices/DeviceModal.tsx',
+  'src/features/room-preview/devices/KeyboardApp.tsx',
+  'src/features/room-preview/devices/MailApp.tsx',
+  'src/features/room-preview/devices/PhotosApp.tsx',
+  'src/features/room-preview/devices/SocialApp.tsx',
+  'src/features/room-preview/devices/deviceData.ts',
+  'src/features/room-preview/devices/deviceIcons.ts',
 
   // Hooks, constants & public preview data
-  'src/hooks/useAsyncMutation.ts',
   'src/hooks/useAsyncQuery.ts',
+  'src/hooks/useDialogFocus.ts',
+  'src/constants/caseEntry.ts',
   'src/constants/evidenceCategories.ts',
   'src/data/howToPlay.ts',
   'src/data/mockCases.ts',
@@ -150,6 +196,8 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   // Player services & async boundary
   'src/services/asyncTypes.ts',
   'src/services/caseRepository.ts',
+  'src/services/gameApi.ts',
+  'src/services/lastPlayedCase.ts',
   'src/services/playerSessionRepository.ts',
   'src/services/roomAudio.ts',
 
@@ -2140,7 +2188,8 @@ export function validateBuildEntryPoints(
 
   // 3. Reject any unregistered HTML files discovered in the workspace
   for (const discoveredHtml of input.htmlFiles.keys()) {
-    if (discoveredHtml.startsWith('content/mau/')) continue;
+    // Tài liệu cho người viết case, mở trực tiếp từ đĩa, không nằm trong bản build.
+    if (/^(?:content\/mau|docs)\//.test(discoveredHtml)) continue;
     if (!(discoveredHtml in registry.htmlInputs)) {
       addEntryViolation({
         violationType: 'UNREGISTERED_HTML_INPUT',

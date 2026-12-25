@@ -1,6 +1,7 @@
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { StoryFrame } from '@/features/room-preview/StoryFrame';
 import type { PublicPlayerAssetRef } from '@/types/domain/asset';
-import { AssetImage } from '@/components/ui/AssetImage';
-import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface NarrativeEntry {
   speaker?: string;
@@ -12,8 +13,10 @@ interface NarrativeOverlayProps {
   title: string;
   entries: readonly NarrativeEntry[];
   asset?: PublicPlayerAssetRef;
-  continueLabel?: string;
+  continueLabel: string;
   onContinue: () => void;
+  /** Có khi còn trang sau: bỏ qua cả chuỗi để vào thẳng bảng. */
+  onSkip?: () => void;
 }
 
 export function NarrativeOverlay({
@@ -21,52 +24,43 @@ export function NarrativeOverlay({
   title,
   entries,
   asset,
-  continueLabel = 'Nhấn bất cứ đâu để tiếp tục',
+  continueLabel,
   onContinue,
+  onSkip,
 }: NarrativeOverlayProps) {
-  const assetUrl = asset ? getValidatedAssetDeliveryUrl(asset) : null;
-
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 backdrop-blur-sm">
-      <button
-        type="button"
-        onClick={onContinue}
-        className="group relative flex h-full w-full flex-col justify-end overflow-hidden bg-[#0D1015] text-left shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
-        aria-label={`${title}. ${continueLabel}`}
-      >
-        {assetUrl && (
-          <AssetImage
-            src={assetUrl}
-            alt={asset?.altText ?? title}
-            className="absolute inset-0 h-full w-full object-contain opacity-65 transition-opacity group-hover:opacity-75"
-            fallback={null}
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/20" />
-        <div className="relative z-10 mx-auto w-full max-w-4xl space-y-4 px-6 py-10 sm:px-12 sm:py-14">
-          <p className="font-mono text-xs font-semibold tracking-[0.24em] text-brass uppercase">
-            {eyebrow}
-          </p>
-          <h1 className="font-serif text-3xl font-semibold text-white sm:text-5xl">
-            {title}
-          </h1>
-          <div className="space-y-4 pt-2">
-            {entries.map((entry, index) => (
-              <p key={index} className="max-w-3xl text-sm leading-7 text-white/90 sm:text-base">
-                {entry.speaker && (
-                  <span className="mr-2 font-semibold text-brass-soft">
-                    {entry.speaker}:
-                  </span>
-                )}
-                {entry.text}
-              </p>
-            ))}
-          </div>
-          <p className="pt-6 font-mono text-xs tracking-[0.18em] text-white/65 uppercase transition-colors group-hover:text-brass-soft">
+    <StoryFrame
+      eyebrow={eyebrow}
+      title={title}
+      asset={asset}
+      onEscape={onSkip ?? onContinue}
+      footer={
+        <>
+          {onSkip && (
+            <Button variant="ghost" onClick={onSkip}>
+              Bỏ qua lời dẫn
+            </Button>
+          )}
+          <Button autoFocus onClick={onContinue}>
             {continueLabel}
-          </p>
-        </div>
-      </button>
-    </div>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </>
+      }
+    >
+      <div className="mt-3 space-y-4 text-base leading-[26px]">
+        {entries.map((entry, index) => (
+          <div key={index}>
+            {/* Cùng một người nói liền nhau thì chỉ ghi tên một lần. */}
+            {entry.speaker && entry.speaker !== entries[index - 1]?.speaker && (
+              <p className="text-sm leading-[22px] font-semibold text-brass-soft">
+                {entry.speaker}
+              </p>
+            )}
+            <p className="whitespace-pre-line">{entry.text}</p>
+          </div>
+        ))}
+      </div>
+    </StoryFrame>
   );
 }

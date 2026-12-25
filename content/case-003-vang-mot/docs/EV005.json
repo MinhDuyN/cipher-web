@@ -1,0 +1,136 @@
+{
+  "id": "EV005",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "Hộp thư · hoailam12a3",
+      "mails": [
+        {
+          "subject": "Bài viết của bạn vừa được đăng",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "06/08/2016 20:00",
+          "body": [
+            "Chào Hoài Lâm,",
+            "Bài viết \"Cảm ơn lớp mình. Gia đình xin khép lại trang này...\" đã hiện trên trang của bạn."
+          ]
+        },
+        {
+          "subject": "Đỗ Quang Vinh mời bạn dự một sự kiện",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "01/08/2016 08:00",
+          "body": [
+            "Họp lớp 12A3, hai mươi năm gặp lại.",
+            "18:00 thứ bảy 06/08/2016, nhà hàng Sông Trăng, thị xã Hòa Khê.",
+            "\"Ghế của Lâm ở bàn số một nha chị Mận.\""
+          ]
+        },
+        {
+          "subject": "Bộ nhớ sắp đầy",
+          "from": "Trợ lý máy <may@thumoi.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "12/07/2016 05:41",
+          "body": [
+            "Máy còn trống 312 MB. Bạn có 1 ảnh trong mục Đã xóa gần đây."
+          ]
+        },
+        {
+          "subject": "Lê Ngọc Diễm đã nhắc tới bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "20/06/2016 09:12",
+          "body": [
+            "Lê Ngọc Diễm chia sẻ bài báo \"Bạn tôi tên Lâm\" và nhắc tới bạn.",
+            "\"Có những người im lặng cả đời, mà khi mất đi mình mới nghe thấy họ.\""
+          ]
+        },
+        {
+          "subject": "Đỗ Quang Vinh đã đăng trên trang của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "19/06/2016 19:45",
+          "body": [
+            "\"Anh em lớp mình lập quỹ mang tên Hoài Lâm nha. Hà giữ tài khoản...\""
+          ]
+        },
+        {
+          "subject": "Nạp thẻ hôm nay, tặng 50%",
+          "from": "Siêu Thị Sim <khuyenmai@simre.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "08/06/2016 10:00",
+          "body": [
+            "Chỉ trong ngày 08/06. Áp dụng cho thuê bao trả trước."
+          ]
+        },
+        {
+          "subject": "2 người đã bình luận về ảnh của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "07/06/2016 09:00",
+          "body": [
+            "Lâm Thị Nga và Trần Quốc Bảo đã bình luận về ảnh của bạn.",
+            "Xem bình luận trên Vòng Bạn."
+          ]
+        },
+        {
+          "subject": "Có đăng nhập mới vào tài khoản của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "06/06/2016 22:38",
+          "body": [
+            "Chào Hoài Lâm,",
+            "Tài khoản của bạn vừa được mở trên một trình duyệt web tại Hòa Khê. Nếu là bạn thì không cần làm gì thêm."
+          ]
+        },
+        {
+          "subject": "Sao Mai đã bình luận về ảnh của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "06/06/2016 20:12",
+          "body": [
+            "Sao Mai: \"Nó vô có một học kỳ mà tụi bây nhớ dữ.\"",
+            "Xem bình luận trên Vòng Bạn."
+          ]
+        },
+        {
+          "subject": "Ngô Thị Sương đã bình luận về ảnh của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "06/06/2016 12:20",
+          "body": [
+            "Ngô Thị Sương: \"Cây phượng đó giờ to lắm nha, trưa nay tui đi ngang còn đứng nhìn.\""
+          ]
+        },
+        {
+          "subject": "5 người đã bình luận về ảnh của bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "05/06/2016 21:15",
+          "body": [
+            "Phạm Thu Hà, Đỗ Quang Vinh, Lê Ngọc Diễm và 2 người khác đã bình luận về ảnh của bạn."
+          ]
+        },
+        {
+          "subject": "Bạn vừa đổi tên hiển thị",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "05/06/2016 19:24",
+          "body": [
+            "Tên mới của bạn là Hoài Lâm. Tên cũ: Người dùng mới."
+          ]
+        },
+        {
+          "subject": "Chào mừng bạn tới Vòng Bạn",
+          "from": "Vòng Bạn <thongbao@vongban.example>",
+          "to": "hoailam12a3@thumoi.example",
+          "date": "14/05/2016 10:21",
+          "body": [
+            "Tài khoản của bạn đã được tạo trên thiết bị này lúc 10:21 ngày 14/05/2016.",
+            "Bạn nên thêm một địa chỉ dự phòng để dùng khi quên mật khẩu."
+          ]
+        }
+      ]
+    }
+  }
+}
