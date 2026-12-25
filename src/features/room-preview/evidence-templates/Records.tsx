@@ -21,14 +21,17 @@ export function SystemLog({ data }: { data: any }) {
     <BandSheet title={record?.app} sub={record?.device} tone="bg-paper-ink">
       {record?.range && <p className="font-mono text-sm tabular-nums">{ht(record.range)}</p>}
       {record?.cards?.length > 0 && (
-        <dl className="mt-3 grid gap-x-6 sm:grid-cols-3">
-          {record.cards.map((card: string[], index: number) => (
-            <div key={index} className="border-t border-paper-ink/25 py-2">
-              <dt className="text-sm leading-[22px] text-paper-ink-soft">{ht(card[0])}</dt>
-              <dd className="font-semibold">{ht(card[1])}</dd>
-            </div>
-          ))}
-        </dl>
+        // Chia cột theo bề rộng tờ giấy, vì tờ này cũng nằm trong màn hình điện thoại hẹp.
+        <div className="@container">
+          <dl className="mt-3 grid gap-x-6 @lg:grid-cols-3">
+            {record.cards.map((card: string[], index: number) => (
+              <div key={index} className="border-t border-paper-ink/25 py-2">
+                <dt className="text-sm leading-[22px] text-paper-ink-soft">{ht(card[0])}</dt>
+                <dd className="font-semibold">{ht(card[1])}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       )}
       {record?.filter?.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-2 text-sm leading-[22px]">

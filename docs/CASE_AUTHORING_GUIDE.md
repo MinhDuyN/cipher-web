@@ -41,6 +41,12 @@ Case JSON chứa `id`, `code`, `title`, `place`, `public`, `startScore`, `penalt
 
 - `people[]`: `id`, `name`, `role`, `stage` (chỉ số stage bắt đầu từ 0); nạn nhân có `victim: true`. Người không phải nghi phạm (điều tra viên, nhân chứng độc lập) đặt `suspect: false` để không xuất hiện trong lựa chọn nghi phạm ở modal kết luận.
 - `folders[]`: `id`, `code`, `title` (luôn có folder `characters`); nếu khóa mật khẩu thì thêm `password` (chỉ gồm chữ số, tối đa 8), `lock` (không bắt buộc: `keypad` là bàn phím số, mặc định; `dial` là ổ khóa xoay, chỉ dùng với mã 4 số), `description` (bối cảnh vật thể khóa trong cốt truyện) và `passwordHint` (gợi ý tinh tế).
+- **Thiết bị (không bắt buộc):** folder có thêm `device` thì hiện ở góc bảng như một máy thật, thay cho folder giấy.
+  - `folders[].device`: `phone`, `laptop`, `dvr`, `drive` hoặc `mailbox`.
+  - `evidence[].app`: bắt buộc cho mọi tài liệu nằm trong thiết bị, và chỉ dùng ở đó. Nhận `social`, `mail`, `keyboard`, `settings`, `photos`, `chat`, `bank`, `camera`, `files`, `web`.
+  - Người chơi luôn đọc được bản in của cùng tài liệu, nên mọi manh mối phải có trong `data.source`, không chỉ trong màn hình thiết bị.
+  - **Bình luận biến mất:** `chat.flash` gồm `sender` và `text`, chỉ dùng trong app `social`. Bình luận hiện dưới bài mới nhất vài giây rồi mất, một lần mỗi lượt chơi. Bản in không có, nên không được đặt manh mối ở đây.
+  - Ví dụ đầy đủ: `content/case-003-vang-mot/`.
 - `evidence[]`: gồm các thẻ ảnh nhân vật `char-nvXX` (`type: "character"`, `folder: "characters"`, chỉ ghi gọn Họ tên + Tuổi; mọi chức vụ/SĐT/lý lịch đưa vào EV lời khai Stage 0) và các tài liệu `evXXX` có `id`, `code`, `folder`, `stage` (chỉ số từ 0), `type`, `template` + `data.source` trỏ tương đối từ root project (ví dụ `content/case-mau/docs/EV001.json`). Giữ `assets: []`; backend tự phân giải asset theo evidence code.
 - `stages[]`: `title`, `tasks[]`, `outro`, `explain` (`leadIn`, `wrongMessage` tùy chọn). Task có `id`, `type`, `question`; `choice` tham chiếu `options[].id` (các option cần cân bằng độ dài, không tự nhồi lời giải thích vào đáp án đúng và có ít nhất 2 phương án nhiễu dựa trên tình tiết thật), `confront` dùng `person` (trỏ `people[].id`) và `statements[].answer` chứa mảng evidence IDs (`["ev006"]`). Với case độ khó **Trung bình / Khó**, mỗi task và mỗi `statement` nên có **2 gợi ý phân tầng trong `hints[]`** (hint 1 định hướng mâu thuẫn, hint 2 thu hẹp nguồn/khung giờ cần đối chiếu). Nhiệm vụ nộp kết luận dùng `submitEvidence.ids` (tối đa 2) và `suspectAnswer` (trỏ `people[].id`).
 - `ending[]`: các mục `{title,text}` hiển thị sau khi phá án thành công.
@@ -56,6 +62,64 @@ Backend dùng [assets.mjs](../server/assets.mjs) để tự tìm asset theo `cas
 - Video: `content/<case-id>/video/<case-id>_EV012_01.mp4`.
 - Có thể đánh số nhiều file `_01`, `_02`... theo đúng thứ tự frame; phần mở rộng hỗ trợ: `PNG/JPG/JPEG/WEBP`, `MP3/WAV/OGG/M4A`, `MP4/WEBM`. Prefix `<case-id>_` phải khớp chính xác `case.id`; code evidence/nhân vật không phân biệt hoa thường.
 - Không ghi đường dẫn ổ đĩa local hoặc URL ký hạn vào JSON case.
+
+### Nộp chứng cứ
+
+- Giao diện không liệt kê tài liệu để chọn. Người chơi bấm ô trống, ra bảng mở tài liệu rồi nhấn giữ con dấu để niêm phong vào ô.
+- Số ô lấy từ dữ liệu: mỗi câu `confront` có một ô; câu kết luận có số ô bằng số mã trong `submitEvidence.ids` (tối đa 2). Câu hỏi phải nói đúng số chứng cứ đó.
+- Vì người chơi phải tự tìm, chứng cứ đúng cần suy ra được từ nội dung đã đọc. Tài liệu nào cũng bác được câu khai thì ghi đủ vào `answer`.
+
+### Giọng của từng người khai
+
+Trước khi viết lời khai, ghi cho mỗi nhân vật một dòng: tuổi, nghề, vùng miền, cách xưng hô với cán bộ, tật nói và điều họ đang giấu. Che tên đi mà vẫn đoán được ai đang nói thì đạt.
+
+| Kiểu người | Cách nói |
+|---|---|
+| Buôn bán chợ búa | Nhanh, sắc, hay hỏi ngược lại, có tiếng đệm ("cọc gì mà cọc") |
+| Lao động tay chân | Câu ngắn, nói thẳng, nhắc tới việc và cái mệt trong ngày |
+| Người quê lớn tuổi | Chậm, kể lan sang chuyện khác, nhớ giờ theo bữa cơm, tiếng đài |
+| Nhân viên văn phòng | Rõ ràng, có mốc giờ, lễ phép, giữ kẽ chuyện nhà |
+| Người trẻ đang sợ | Trả lời cụt, "dạ" nhiều, tự thêm câu thanh minh |
+| Trẻ em | Dạ thưa, câu rất ngắn, tả thứ nghe và thấy, không suy luận |
+
+- Từ địa phương phải đúng vùng của vụ án; không trộn "tui, ổng, hổng" với "chả, giời ạ". Tiếng đệm chỉ rải vừa đủ, đừng câu nào cũng có.
+- Lời thừa là chỗ để lộ tính người, không phải manh mối mới. Thêm lời xong phải đối chiếu lại giờ giấc với timeline.
+- `statements[].text` phải chép nguyên văn từ lời khai. Sửa lời khai thì sửa cả hai nơi.
+
+### Kiểm tra ảnh với lời khai
+
+- Đồng hồ, tay thuận: xét tay của người trong ảnh, không phải bên trái hay phải của khung hình. Ảnh AI hay lật gương.
+- Chú thích camera ghi rõ máy đặt ở đâu, nhìn về hướng nào, người và xe đi vào hay đi ra.
+- Ảnh chụp trước sự việc không được có dấu vết do sự việc gây ra. Trời sáng hay tối phải khớp với giờ chụp.
+
+## Danh sách tự dò (bắt buộc)
+
+Agent làm bước nào thì tự dò phần của bước đó trước khi báo xong. Ghi kết quả vào `content/<case-id>/tu-do.md`, mỗi ý một dòng: mã ý, tài liệu hoặc ảnh đã xem, đạt hoặc chỗ sai và đã xử lý ra sao. Phải nêu đúng câu chữ hoặc chi tiết đã đối chiếu; chỉ ghi "đạt" suông thì coi như chưa dò. Dò lại thì thay phần cũ của bước đó.
+
+**T. Tài liệu** (sau khi viết hoặc sửa tài liệu)
+
+- **T1. Chỗ đứng.** Với mỗi điều nhân chứng nói đã thấy hoặc nghe: lúc đó họ đứng đâu, theo sơ đồ có thấy hoặc nghe được không, có camera nào đáng ra phải ghi lại mà không ghi không.
+- **T2. Giờ giấc.** Xếp mọi mốc giờ của mọi tài liệu vào một trục, kể cả giờ máy tự ghi (bơm, đèn, camera, biên nhận, tin nhắn). Hai mốc của cùng một người phải đi kịp với quãng đường và phương tiện. Lịch hẹn của thiết bị phải có đủ dòng trong nhật ký.
+- **T3. Lời nói dối.** Mỗi chỗ hai tài liệu nói khác nhau phải là lời nói dối có trong `spec.md`. Không có trong đó thì là lỗi hồ sơ.
+- **T4. Giọng.** Theo bảng "Giọng của từng người khai", xét tuổi, nghề, vùng miền, cách xưng hô với cán bộ. Trẻ em không suy luận hộ người chơi.
+- **T5. Manh mối trơ.** Tìm câu nào chỉ có mặt để đưa manh mối. Lồng nó vào một việc đang xảy ra: không viết "nó đeo đồng hồ tay phải", viết "nó đang tưới mà cứ giơ tay phải lên dòm đồng hồ".
+- **T6. Câu hỏi của điều tra viên.** Mỗi câu phải có cớ để hỏi ngay lúc đó. Câu hỏi bật ra chỉ để người khai nói đúng manh mối thì viết lại.
+- **T7. Vật và thói quen.** Đồ vật, tay thuận, xe, áo quần đã nhắc ở một tài liệu thì mọi tài liệu khác nói giống vậy.
+
+**A. Ảnh, lúc viết prompt**
+
+- **A1. Bảng khóa.** Mỗi người ghi rõ: trang phục theo từng khung giờ, tay thuận, đồng hồ hoặc trang sức đeo tay nào và mẫu gì, số vạch hay họa tiết trên áo.
+- **A2. Ảnh mẫu.** Vật hoặc người xuất hiện từ hai ảnh trở lên thì làm một ảnh gốc trước, các ảnh sau đính kèm ảnh đó và ghi "giống ảnh mẫu".
+- **A3. Tay.** Thấy bàn tay thì prompt ghi tay trái hay phải và ngón cái nằm phía nào so với người xem. Tránh góc làm cánh tay bị thân người che cụt.
+- **A4. Màu và chất.** Manh mối dựa vào phân biệt hai thứ gần giống nhau (đất đỏ với đất nâu, vết cắt mới với cũ) thì prompt tả rõ cả hai và nói phần nào của ảnh là thứ nào.
+
+**K. Ảnh, sau khi đã có ảnh** (mở xem từng ảnh, phóng to chỗ có manh mối)
+
+- **K1.** Từng chú thích có đúng với thứ thấy trong ảnh không, kể cả màu, vị trí trước sau, số lượng.
+- **K2.** Tay trái hay phải tính theo người trong ảnh. Kiểm tra lật gương bằng vị trí ngón cái, hàng nút áo, chữ và túi áo. Đủ hai tay, năm ngón, cánh tay không cụt.
+- **K3.** Cùng một người, cây, đồng hồ, áo ở các ảnh khác nhau có giống nhau không. Khác ở đâu thì `spec.md` phải có lý do.
+- **K4.** Sáng tối, mưa khô, đèn bật hay tắt có khớp giờ chụp và các nhật ký không. Ảnh chụp trước sự việc không có dấu vết do sự việc gây ra.
+- **K5.** Ảnh kết khớp với phần kết: ai ở đó, mặc gì, cầm gì, tay nào.
 
 ## Checklist 5 bước tích hợp case mới
 

@@ -1,9 +1,7 @@
-import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
-import { buttonClasses } from '@/components/ui/buttonClasses';
 import { isPlayable } from '@/constants/caseEntry';
 import { HOW_TO_PLAY_STEPS } from '@/data/howToPlay';
-import { FeaturedCaseSection } from '@/features/home/FeaturedCaseSection';
+import { CaseCarousel } from '@/features/home/CaseCarousel';
 import { HeroSection } from '@/features/home/HeroSection';
 import { HowToPlaySection } from '@/features/home/HowToPlaySection';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
@@ -24,7 +22,9 @@ export function HomePage() {
         cases.find((item) => item.slug === progress?.caseSlug) ??
         cases.find((item) => item.featured) ??
         cases[0];
-      return featuredCase ? { featuredCase, progress } : null;
+      return featuredCase
+        ? { cases: [featuredCase, ...cases.filter((item) => item !== featuredCase)], progress }
+        : null;
     },
     [],
     {
@@ -56,10 +56,7 @@ export function HomePage() {
             </Button>
           </div>
         )}
-        {state.status === 'success' && state.data && <FeaturedCaseSection {...state.data} />}
-        <Link to="/cases" className={buttonClasses('ghost', 'mt-3 -ml-4 text-brass-soft!')}>
-          Xem tất cả vụ án
-        </Link>
+        {state.status === 'success' && state.data && <CaseCarousel {...state.data} />}
       </div>
       <HowToPlaySection steps={HOW_TO_PLAY_STEPS} />
     </>

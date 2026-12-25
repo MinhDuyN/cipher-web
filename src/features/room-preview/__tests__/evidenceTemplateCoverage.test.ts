@@ -5,8 +5,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { hasHeaderRow } from '../evidence-templates/DocTable';
 import { overlapArea, placeLabels } from '../evidence-templates/planLabels';
+import { DocumentPreview } from '../DocumentPreview';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
-import { splitSelectionIntoHighlightPhrases } from '../detectiveWorkspaceUtils';
+import {
+  addHighlights,
+  highlightRanges,
+  removeHighlight,
+  type HighlightAnchor,
+} from '../detectiveWorkspaceUtils';
+import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { UNUSED_TEMPLATE_FIXTURES } from './evidenceTemplateFixtures';
 
 const contentDir = join(import.meta.dirname, '../../../../content');
@@ -42,6 +49,10 @@ function visibleText(markup: string): string {
 const NOT_PRINTED = new Set([
   'id', 'mau', 't', 'src', 'kind', 'paper', 'ink', 'from', 'state', 'type', 'fill', 'swing', 'call', 'code',
   'attachmentEvidenceId',
+  // Kiểu khung ảnh, và ghi chú trên ảnh chỉ dành cho người viết vụ án.
+  'frame', 'tags',
+  // Bình luận biến mất: chỉ hiện trên màn hình điện thoại vài giây, không phải manh mối nên không in.
+  'flash',
 ]);
 const TRANSLATED = new Set(['ok', 'wn', 'warn', 'err', 'error', 'n', '(đã ký)']);
 
@@ -143,12 +154,40 @@ describe('bảng và tô sáng', () => {
     expect(markup.match(/<mark/g)).toHaveLength(2);
   });
 
-  it('tách đoạn chọn qua nhiều ô bảng thành từng ô', () => {
-    expect(splitSelectionIntoHighlightPhrases('Giờ vào\t21:38\nBàn\t3')).toEqual(['Giờ vào', '21:38', 'Bàn']);
+  const cell = (nth: number, start = 0, end = 8): HighlightAnchor => ({
+    text: 'Lịch hẹn', page: '', nth, start, end,
+  });
+
+  it('hai ô cùng chữ là hai chỗ tô riêng, bỏ tô ô này không đụng ô kia', () => {
+    const both = addHighlights([cell(0)], [cell(1), cell(1)]);
+    expect(both).toEqual([cell(0), cell(1)]);
+    expect(removeHighlight(both, cell(0))).toEqual([cell(1)]);
+  });
+
+  it('gộp chỗ tô chồng nhau trong cùng một đoạn chữ', () => {
+    expect(addHighlights([cell(0, 0, 4), cell(1, 0, 4)], [cell(0, 3, 8)])).toEqual([cell(1, 0, 4), cell(0)]);
+  });
+
+  it('chỉ tô đúng khoảng đã chọn, dữ liệu cũ dạng chữ vẫn đọc được', () => {
+    const at = { text: 'Bật rồi Bật', page: '', nth: 0, start: 8, end: 11 };
+    expect(highlightRanges('Bật rồi Bật', [at]).map(({ start, end }) => [start, end])).toEqual([[8, 11]]);
+    expect(highlightRanges('Bật rồi Bật', ['bật']).map(({ start, end }) => [start, end])).toEqual([[0, 3], [8, 11]]);
   });
 
   it('thư tay và lịch có nút xem dạng chữ in', () => {
     expect(render('mau-thu-tay-so-ghi-chep', { pages: [{ blocks: [{ t: 'text', text: 'a' }] }] })).toContain('Xem dạng chữ in');
     expect(render('mau-lich-ghi-chu', UNUSED_TEMPLATE_FIXTURES['mau-lich-ghi-chu'])).toContain('Xem dạng chữ in');
+  });
+});
+
+describe('DocumentPreview', () => {
+  // Bản thu nhỏ nằm trong nút mở tài liệu; nút lồng nút là HTML sai.
+  it.each(docFiles)('%s has no interactive controls', (file) => {
+    const doc = JSON.parse(readFileSync(join(contentDir, file), 'utf8'));
+    const item = {
+      id: doc.id, code: doc.id, title: doc.id, template: doc.mau, templateData: doc, assets: [],
+    } as unknown as UnlockedPlayerEvidenceDTO;
+    const markup = renderToStaticMarkup(createElement(DocumentPreview, { item }));
+    expect(markup).not.toMatch(/<(button|input|select|textarea|audio|video|a)[\s>]/);
   });
 });

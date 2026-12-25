@@ -34,6 +34,8 @@ interface EvidenceBoardProps {
   selectedEvidenceId: string | null;
   settings: RoomSettings;
   resetViewSignal: number;
+  /** Các chứng cứ đã đóng dấu khi đang tìm chứng cứ; `null` là chơi bình thường. */
+  pickedIds?: readonly string[] | null;
   onSelectEvidence: (id: string | null) => void;
   onMoveEvidence: (id: string, x: number, y: number) => void;
   onOpenViewer: (id: string) => void;
@@ -139,6 +141,7 @@ export function EvidenceBoard({
   selectedEvidenceId,
   settings,
   resetViewSignal,
+  pickedIds = null,
   onSelectEvidence,
   onMoveEvidence,
   onOpenViewer,
@@ -663,6 +666,13 @@ export function EvidenceBoard({
               isSelected={selectedEvidenceId === item.id}
               isLinkSource={linkSourceId === item.id}
               isLinking={isLinking}
+              pick={
+                !pickedIds || isLinking || item.category === 'character'
+                  ? null
+                  : pickedIds.includes(item.id)
+                    ? 'chosen'
+                    : 'candidate'
+              }
               showPinRotation={settings.showPinRotation}
               onPointerDownDrag={handleCardPointerDown}
               onActivate={handleCardActivate}
@@ -725,7 +735,7 @@ export function EvidenceBoard({
         <div
           data-board-hud="true"
           role="status"
-          className="absolute top-3 left-1/2 z-30 flex min-h-11 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1 rounded-[10px] border border-hairline-strong bg-slate-panel pl-4 text-sm leading-[22px] text-ink-primary shadow-card"
+          className={`absolute left-1/2 z-30 flex min-h-11 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1 rounded-[10px] border border-hairline-strong bg-slate-panel pl-4 text-sm leading-[22px] text-ink-primary shadow-card ${pickedIds ? 'bottom-20' : 'top-3'}`}
         >
           <span className={isLinking ? '' : 'py-2.5 pr-4'}>
             {linkSourceItem

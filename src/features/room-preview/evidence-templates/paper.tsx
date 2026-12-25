@@ -1,5 +1,8 @@
-import { useId, type ReactNode } from 'react';
+import { createContext, useId, type ReactNode } from 'react';
 import { ht } from './highlight';
+
+/** Bản thu nhỏ nằm trong một nút khác, nên mẫu không được vẽ thêm nút điều khiển. */
+export const PreviewContext = createContext(false);
 
 /** Khung giấy chung: rộng tối đa 760 px (trang `Paper` cao theo khổ A4), lề 48 px (điện thoại 20 px), chữ 16/26. */
 export const PAPER_CLASS =

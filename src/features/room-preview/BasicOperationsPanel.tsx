@@ -11,6 +11,16 @@ const EVIDENCE_OPERATIONS = [
     touch: 'Chạm vào thẻ trên bảng, hoặc bấm tên tài liệu trong Hồ sơ.',
   },
   {
+    name: 'Ghim, bỏ ghim',
+    mouse: 'Tài liệu ghim ra bảng thì rời khỏi Hồ sơ. Mở thẻ rồi bấm “Bỏ ghim” để đưa về Hồ sơ.',
+    touch: 'Tài liệu ghim ra bảng thì rời khỏi Hồ sơ. Mở thẻ rồi bấm “Bỏ ghim” để đưa về Hồ sơ.',
+  },
+  {
+    name: 'Nộp chứng cứ',
+    mouse: 'Bấm ô trống trong khung trả lời, ra bảng mở tài liệu bạn chọn, rồi nhấn giữ nút con dấu đang nháy ở chân tài liệu. Chọn nhầm thì bấm “Xóa” hoặc “Đổi”.',
+    touch: 'Bấm ô trống trong khung trả lời, ra bảng mở tài liệu bạn chọn, rồi chạm giữ nút con dấu đang nháy ở chân tài liệu. Chọn nhầm thì bấm “Xóa” hoặc “Đổi”.',
+  },
+  {
     name: 'Tô sáng, ghi chú',
     mouse: 'Bôi đen một đoạn chữ khi đang đọc tài liệu.',
     touch: 'Chạm giữ để chọn một đoạn chữ khi đang đọc tài liệu.',

@@ -21,7 +21,7 @@ import {
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { PlayerAssetRef } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
-import { ht } from './highlight';
+import { HighlightPage, ht } from './highlight';
 
 /*
  * Màu trong tệp này là màu quen thuộc của ứng dụng chat, điện thoại và hộp thư,
@@ -141,11 +141,26 @@ function MessageBody({ block, quoteClass }: { block: any; quoteClass: string }) 
         </p>
       )}
       <p className="break-words whitespace-pre-line">{ht(block.text)}</p>
+      {block.photo && (
+        <p className="mt-2 flex items-center gap-2.5 rounded-[6px] bg-current/10 px-3 py-4 text-sm leading-5">
+          <ImageIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
+          {ht(block.photo)}
+        </p>
+      )}
     </>
   );
 }
 
-export function Chat({ data, assets }: { data: any; assets: readonly PlayerAssetRef[] }) {
+export function Chat({
+  data,
+  assets,
+  framed = true,
+}: {
+  data: any;
+  assets: readonly PlayerAssetRef[];
+  /** Tắt khi khung chat đã nằm trong màn hình của một thiết bị. */
+  framed?: boolean;
+}) {
   const inner = data?.data ?? data;
   const chat = inner?.chat ?? data?.chat ?? inner;
   if (!Array.isArray(chat?.blocks)) return null;
@@ -158,25 +173,8 @@ export function Chat({ data, assets }: { data: any; assets: readonly PlayerAsset
   const contact = String(chat.title ?? '').replace(/^(nhóm\s+)?zalo\s*·\s*/i, '');
   const initial = (name: string) => name.replace(/^nhóm\s+/i, '').trim().charAt(0).toUpperCase();
 
-  return (
-    <PhoneFrame
-      clock={chat.clock}
-      battery={chat.battery}
-      barClass={theme.bar}
-      baseClass={theme.input}
-      caption={
-          <>
-            {owner && (
-              <p className="flex items-start gap-2 font-semibold text-ink-primary">
-                <Smartphone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Chụp màn hình từ máy: {ht(owner)}</span>
-              </p>
-            )}
-            {chat.title && <p>{ht(chat.title)}</p>}
-            {chat.sub && <p>{ht(chat.sub)}</p>}
-          </>
-      }
-    >
+  const screen = (
+    <>
       <header className={`relative -mt-px flex items-center gap-3 px-3 pt-1 pb-3 ${theme.bar}`}>
         <ChevronLeft className="h-6 w-6 shrink-0" aria-hidden="true" />
         <h2 className="min-w-0 flex-1 text-[17px] leading-6 font-semibold">{ht(contact)}</h2>
@@ -254,6 +252,30 @@ export function Chat({ data, assets }: { data: any; assets: readonly PlayerAsset
         <Mic className="h-6 w-6 shrink-0" />
         <ImageIcon className="h-6 w-6 shrink-0" />
       </div>
+    </>
+  );
+  if (!framed) return <div className={`mx-auto min-h-full max-w-[760px] font-sans text-base leading-6 ${theme.body}`}>{screen}</div>;
+
+  return (
+    <PhoneFrame
+      clock={chat.clock}
+      battery={chat.battery}
+      barClass={theme.bar}
+      baseClass={theme.input}
+      caption={
+          <>
+            {owner && (
+              <p className="flex items-start gap-2 font-semibold text-ink-primary">
+                <Smartphone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Chụp màn hình từ máy: {ht(owner)}</span>
+              </p>
+            )}
+            {chat.title && <p>{ht(chat.title)}</p>}
+            {chat.sub && <p>{ht(chat.sub)}</p>}
+          </>
+      }
+    >
+      {screen}
     </PhoneFrame>
   );
 }
@@ -357,59 +379,61 @@ export function EmailDocument({
       </div>
       <div className="space-y-3 p-2.5 sm:p-4">
         {mails.map((mail, index) => (
-          <article key={index} className="rounded-[6px] bg-white">
-            <header className="border-b border-[#dbe1ea] px-4 py-4 sm:px-6">
-              <h2 className="text-lg leading-[26px] font-bold">{ht(mail?.subject)}</h2>
-              {mail?.flag && (
-                <p className="mt-2 w-fit rounded-full bg-[#fde9c8] px-3 py-0.5 text-sm leading-5 font-semibold text-[#6b4700]">
-                  {ht(mail.flag)}
-                </p>
-              )}
-              <dl className="mt-3 space-y-0.5 text-sm leading-[22px]">
-                {[
-                  ['Từ', mail?.from],
-                  ['Đến', mail?.to],
-                  ['Cc', mail?.cc],
-                  ['Bcc', mail?.bcc],
-                  ['Ngày', mail?.date],
-                ]
-                  .filter(([, value]) => Boolean(value))
-                  .map(([label, value]) => (
-                    <div key={label} className="flex gap-2">
-                      <dt className="w-11 shrink-0 text-[#4a5666]">{label}</dt>
-                      <dd className="min-w-0 break-words">{ht(value)}</dd>
-                    </div>
-                  ))}
-              </dl>
-            </header>
-            <div className="space-y-3 px-4 py-4 sm:px-6">
-              {(Array.isArray(mail?.body) ? mail.body : []).map((text: string, line: number) => (
-                <p key={line} className="whitespace-pre-line">
-                  {ht(text)}
-                </p>
-              ))}
-              {mail?.quote && (
-                <blockquote className="border-l-[3px] border-[#c5cdd8] pl-3 whitespace-pre-line text-[#4a5666]">
-                  {ht(mail.quote)}
-                </blockquote>
-              )}
-            </div>
-            {Array.isArray(mail?.att) && mail.att.length > 0 && (
-              <ul className="flex flex-wrap gap-2 border-t border-[#dbe1ea] px-4 py-3 sm:px-6">
-                {mail.att.map((file: string[], fileIndex: number) => (
-                  <li
-                    key={fileIndex}
-                    className="flex min-w-0 items-center gap-2 rounded-[6px] border border-[#c3cad3] px-3 py-1.5 text-sm leading-5"
-                  >
-                    <Paperclip className="h-4 w-4 shrink-0 text-[#4a5666]" aria-hidden="true" />
-                    <span className="min-w-0 break-all">
-                      {ht((Array.isArray(file) ? file : [file]).join(' · '))}
-                    </span>
-                  </li>
+          <HighlightPage key={index} index={all.indexOf(mail)}>
+            <article className="rounded-[6px] bg-white">
+              <header className="border-b border-[#dbe1ea] px-4 py-4 sm:px-6">
+                <h2 className="text-lg leading-[26px] font-bold">{ht(mail?.subject)}</h2>
+                {mail?.flag && (
+                  <p className="mt-2 w-fit rounded-full bg-[#fde9c8] px-3 py-0.5 text-sm leading-5 font-semibold text-[#6b4700]">
+                    {ht(mail.flag)}
+                  </p>
+                )}
+                <dl className="mt-3 space-y-0.5 text-sm leading-[22px]">
+                  {[
+                    ['Từ', mail?.from],
+                    ['Đến', mail?.to],
+                    ['Cc', mail?.cc],
+                    ['Bcc', mail?.bcc],
+                    ['Ngày', mail?.date],
+                  ]
+                    .filter(([, value]) => Boolean(value))
+                    .map(([label, value]) => (
+                      <div key={label} className="flex gap-2">
+                        <dt className="w-11 shrink-0 text-[#4a5666]">{label}</dt>
+                        <dd className="min-w-0 break-words">{ht(value)}</dd>
+                      </div>
+                    ))}
+                </dl>
+              </header>
+              <div className="space-y-3 px-4 py-4 sm:px-6">
+                {(Array.isArray(mail?.body) ? mail.body : []).map((text: string, line: number) => (
+                  <p key={line} className="whitespace-pre-line">
+                    {ht(text)}
+                  </p>
                 ))}
-              </ul>
-            )}
-          </article>
+                {mail?.quote && (
+                  <blockquote className="border-l-[3px] border-[#c5cdd8] pl-3 whitespace-pre-line text-[#4a5666]">
+                    {ht(mail.quote)}
+                  </blockquote>
+                )}
+              </div>
+              {Array.isArray(mail?.att) && mail.att.length > 0 && (
+                <ul className="flex flex-wrap gap-2 border-t border-[#dbe1ea] px-4 py-3 sm:px-6">
+                  {mail.att.map((file: string[], fileIndex: number) => (
+                    <li
+                      key={fileIndex}
+                      className="flex min-w-0 items-center gap-2 rounded-[6px] border border-[#c3cad3] px-3 py-1.5 text-sm leading-5"
+                    >
+                      <Paperclip className="h-4 w-4 shrink-0 text-[#4a5666]" aria-hidden="true" />
+                      <span className="min-w-0 break-all">
+                        {ht((Array.isArray(file) ? file : [file]).join(' · '))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          </HighlightPage>
         ))}
       </div>
     </div>

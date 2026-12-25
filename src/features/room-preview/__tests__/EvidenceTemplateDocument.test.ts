@@ -177,7 +177,9 @@ describe('EvidenceTemplateDocument rendering', () => {
 
     expect(reportMarkup).toContain('BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG SƠ BỘ');
     expect(reportMarkup).toContain('Trang 2/2');
-    expect(photoMarkup).toContain('Đai ốc giá đỡ R-02 còn nguyên ren');
+    expect(photoMarkup).toContain('Giá đỡ thiết bị R-02');
+    // Số và ghi chú trên ảnh không hiện: người chơi tự nhìn.
+    expect(photoMarkup).not.toContain('Đai ốc giá đỡ R-02 còn nguyên ren');
     expect(cameraMarkup).toContain('C02 · Hành lang cửa dịch vụ D02');
     expect(cameraMarkup).toContain('22:36');
     expect(cameraMarkup).toContain('không ghi âm thanh');

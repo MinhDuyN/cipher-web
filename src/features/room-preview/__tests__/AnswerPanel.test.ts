@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { AnswerPanel, EMPTY_ANSWER_DRAFT, type AnswerDraft } from '../AnswerPanel';
+import { placeInSlot } from '../EvidenceSeal';
 
 const task = (patch: Partial<PlayerTaskView> = {}): PlayerTaskView => ({
   id: 't1',
@@ -47,6 +48,7 @@ const render = (taskView: PlayerTaskView, draft: Partial<AnswerDraft> = {}, scor
       onSubmit: async () => ({ correct: false }),
       onRequestHint: async () => undefined,
       onReadEvidence: () => undefined,
+      onPickEvidence: () => undefined,
       onContinue: () => undefined,
       onClose: () => undefined,
     }),
@@ -56,7 +58,7 @@ describe('AnswerPanel', () => {
   it('shows the question without preselecting any answer and says what is missing', () => {
     const markup = render(task());
     expect(markup).toContain('Ai đã mở cửa kho?');
-    expect(markup).not.toContain('aria-pressed="true"');
+    expect(markup).not.toContain('Đã niêm phong');
     expect(markup).not.toContain('checked=""');
     expect(markup).toContain('Còn thiếu người chịu trách nhiệm, một đáp án, 1 chứng cứ');
   });
@@ -64,7 +66,23 @@ describe('AnswerPanel', () => {
   it('enables submitting once the restored draft is complete', () => {
     const markup = render(task(), { choice: 'k1', suspectId: 'nv02', evidenceIds: ['ev001'] });
     expect(markup).toContain('Gửi câu trả lời');
-    expect(markup).toContain('aria-pressed="true"');
+    expect(markup).toContain('Đã niêm phong');
+    expect(markup).toContain('Xóa chứng cứ 1');
+  });
+
+  it('draws one empty slot per required evidence and never lists the documents', () => {
+    const two = render(task({ minEvidence: 2 }));
+    expect(two).toContain('Tìm chứng cứ 1');
+    expect(two).toContain('Tìm chứng cứ 2');
+    expect(two).not.toContain('Sổ trực');
+    expect(render(task({ type: 'confront', requiresEvidence: false }))).not.toContain('Tìm chứng cứ 2');
+  });
+
+  it('fills, replaces and never duplicates a slot', () => {
+    expect(placeInSlot([], 0, 'a')).toEqual(['a']);
+    expect(placeInSlot(['a'], 1, 'b')).toEqual(['a', 'b']);
+    expect(placeInSlot(['a', 'b'], 0, 'c')).toEqual(['c', 'b']);
+    expect(placeInSlot(['a', 'b'], 1, 'a')).toEqual(['a', 'b']);
   });
 
   it('asks for a suspect only when the task requires one', () => {

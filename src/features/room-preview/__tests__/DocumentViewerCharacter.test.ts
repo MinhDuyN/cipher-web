@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { DetectiveNotebookModal } from '../DetectiveNotebookModal';
-import { splitSelectionIntoHighlightPhrases } from '../detectiveWorkspaceUtils';
 import { DocumentViewerModal } from '../DocumentViewerModal';
 
 describe('DocumentViewerModal Polaroid character & EV tools', () => {
@@ -84,12 +83,6 @@ describe('DocumentViewerModal Polaroid character & EV tools', () => {
     expect(markup).toContain('Mục 1/2');
     expect(markup).toContain('<mark');
     expect(markup).toContain('ev-user-highlight');
-  });
-
-  it('drops the question and answer labels from a highlighted selection', () => {
-    expect(
-      splitSelectionIntoHighlightPhrases('Câu hỏi 2: Sau đó chị làm gì?\nTrả lời: Tôi xuống bếp.'),
-    ).toEqual(['Sau đó chị làm gì?', 'Tôi xuống bếp.']);
   });
 
   it('renders DetectiveNotebookModal with two ruled pages and handwritten notes', () => {

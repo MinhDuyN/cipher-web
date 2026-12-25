@@ -10,18 +10,20 @@ interface DialogProps {
   closeLabel: string;
   onClose: () => void;
   children: ReactNode;
+  /** `lg` cho khung trả lời: rộng hơn và nằm dưới trình đọc tài liệu, để mở tài liệu đọc lại được. */
+  size?: 'sm' | 'lg';
   /** Hàng nút cố định ở chân hộp. */
   footer?: ReactNode;
 }
 
 /** Hộp thoại nhỏ, luôn nằm trên mọi lớp khác: giữa màn hình trên máy tính, tấm trượt đáy trên điện thoại. */
-export function Dialog({ title, eyebrow, closeLabel, onClose, children, footer }: DialogProps) {
+export function Dialog({ title, eyebrow, closeLabel, onClose, children, size = 'sm', footer }: DialogProps) {
   const titleId = useId();
   const dialogRef = useDialogFocus<HTMLDivElement>(onClose);
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-[rgb(8_7_6/0.78)] sm:items-center sm:p-6"
+      className={`fixed inset-0 flex items-end justify-center bg-[rgb(8_7_6/0.78)] sm:items-center sm:p-6 ${size === 'lg' ? 'z-50' : 'z-[100]'}`}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -32,7 +34,7 @@ export function Dialog({ title, eyebrow, closeLabel, onClose, children, footer }
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[10px] border border-hairline-strong bg-slate-panel shadow-dialog outline-none sm:max-w-[480px] sm:rounded-[10px]"
+        className={`flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[10px] border border-hairline-strong bg-slate-panel shadow-dialog outline-none sm:rounded-[10px] ${size === 'lg' ? 'sm:max-w-[760px]' : 'sm:max-w-[480px]'}`}
       >
         <header className="flex items-start justify-between gap-3 border-b border-hairline py-3 pr-2 pl-5">
           <div className="min-w-0 py-1.5">

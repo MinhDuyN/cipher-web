@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
+import { ChevronLeft, ChevronRight, Heart, Info, MoreHorizontal, Share2, Trash2 } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { PlayerAssetRef } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
+import { getPhotoFrame } from '../detectiveWorkspaceUtils';
 import { SwipeHint } from './DocTable';
 import { ht } from './highlight';
 
@@ -16,56 +18,109 @@ function MissingImage({ text, className = 'text-ink-secondary' }: { text: string
   );
 }
 
-/** Ảnh in viền trắng, thẻ số vàng kiểu thẻ hiện trường. */
+/** Ảnh đang mở trong album của điện thoại. */
+function PhoneScreen({ time, children }: { time?: string; children: ReactNode }) {
+  return (
+    <div className="rounded-[30px] border border-[#4a4d52] bg-[#0b0b0c] p-2 shadow-paper sm:p-2.5">
+      <div className="overflow-hidden rounded-[22px] bg-black text-white">
+        <span className="mx-auto mt-2 block h-2.5 w-2.5 rounded-full bg-[#26282b]" aria-hidden="true" />
+        <div className="flex min-h-12 items-center gap-3 px-3 py-2 sm:px-4">
+          <ChevronLeft className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <p className="min-w-0 flex-1 text-center text-sm leading-5 font-medium tabular-nums">{ht(time)}</p>
+          <MoreHorizontal className="h-6 w-6 shrink-0" aria-hidden="true" />
+        </div>
+        {children}
+        <div className="flex justify-around px-4 pt-4 pb-3 text-white/80" aria-hidden="true">
+          {[Share2, Heart, Info, Trash2].map((Icon, index) => (
+            <Icon key={index} className="h-5 w-5" />
+          ))}
+        </div>
+        <span className="mx-auto mb-2 block h-1 w-28 rounded-full bg-white/60" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
+/** Ảnh lồng khung gỗ mặt kính, treo bằng dây trên vách nhà. */
+function WallFrame({ children }: { children: ReactNode }) {
+  const cord = 'M30 100 L50 14 L70 100';
+  return (
+    <div className="@container">
+      <div className="photo-wall px-[6%] pt-5 pb-[9%]">
+        <div className="relative h-10 sm:h-12" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
+            {[
+              { stroke: 'rgb(20 12 4 / 0.28)', width: 4, transform: 'translate(0.5 9)' },
+              { stroke: '#4c3a24', width: 3 },
+              { stroke: '#a58a5e', width: 1.6, dash: '3 2.5' },
+            ].map(({ stroke, width, dash, transform }) => (
+              <path
+                key={stroke}
+                d={cord}
+                stroke={stroke}
+                strokeWidth={width}
+                strokeDasharray={dash}
+                transform={transform}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+          <span className="absolute top-0.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_28%,#d9d5cc,#77716a_45%,#3a3631)] shadow-[2px_5px_5px_rgb(20_12_4/0.55)]" />
+        </div>
+        <div className="photo-wood photo-hung">
+          <div className="photo-mat relative p-[4.5%]">
+            <div className="photo-print">{children}</div>
+            <span className="photo-glass" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Ảnh in viền trắng; `frame` trong dữ liệu đổi thành khung treo tường hoặc màn hình điện thoại.
+ * `tags` chỉ là ghi chú cho người viết vụ án, không hiện: người chơi tự nhìn ảnh.
+ */
 export function Photo({ data, assetUrl }: { data: any; assetUrl?: string | null }) {
   const photo = data?.p ?? data;
-  const tags = (Array.isArray(photo?.tags) ? photo.tags : []).map((tag: any) =>
-    Array.isArray(tag)
-      ? { n: tag[0], x: tag[1], y: tag[2], label: tag[3] }
-      : { n: tag?.n, x: tag?.x, y: tag?.y, label: tag?.label },
+  const frame = getPhotoFrame(photo);
+  const image = (
+    <AssetImage
+      src={assetUrl ?? null}
+      alt={photo?.desc ?? photo?.title ?? 'Ảnh hiện trường'}
+      className="block h-auto w-full"
+      fallback={
+        <MissingImage
+          text={photo?.desc ?? 'Ảnh tư liệu hiện không khả dụng'}
+          className={frame === 'dien-thoai' ? 'text-white/80' : 'bg-paper-white text-paper-ink-soft'}
+        />
+      }
+    />
   );
-  const marker =
-    'flex items-center justify-center rounded-[4px] border-2 border-black bg-[#f7cd16] font-mono font-bold text-black';
+
+  if (frame) {
+    const isPhone = frame === 'dien-thoai';
+    return (
+      <figure className="space-y-3 font-sans text-base leading-[26px]">
+        {isPhone ? <PhoneScreen time={photo?.time}>{image}</PhoneScreen> : <WallFrame>{image}</WallFrame>}
+        <figcaption className="rounded-[2px] bg-paper-white px-4 py-3 text-paper-ink shadow-card">
+          <p className="font-semibold">{ht(photo?.title)}</p>
+          {!isPhone && photo?.time && (
+            <p className="font-mono text-sm text-paper-ink-soft">{ht(photo.time)}</p>
+          )}
+        </figcaption>
+      </figure>
+    );
+  }
+
   return (
     <figure className="rounded-[2px] bg-paper-white p-2.5 font-sans text-base leading-[26px] text-paper-ink shadow-paper sm:p-4">
-      <div className="relative bg-paper-ink/10">
-        <AssetImage
-          src={assetUrl ?? null}
-          alt={photo?.desc ?? photo?.title ?? 'Ảnh hiện trường'}
-          className="block h-auto w-full"
-          fallback={
-            <MissingImage
-              text={photo?.desc ?? 'Ảnh tư liệu hiện không khả dụng'}
-              className="text-paper-ink-soft"
-            />
-          }
-        />
-        {tags.map((tag: any, index: number) => (
-          <span
-            key={index}
-            className={`absolute h-7 min-w-7 -translate-x-1/2 -translate-y-1/2 px-1 text-sm shadow-card ${marker}`}
-            style={{ left: `${tag.x}%`, top: `${tag.y}%` }}
-          >
-            {tag.n}
-          </span>
-        ))}
-      </div>
-      <figcaption className="space-y-3 px-1.5 pt-4 pb-2 sm:px-2">
-        <div className="border-b border-paper-ink/25 pb-3">
-          <p className="font-semibold">{ht(photo?.title)}</p>
-          {photo?.time && (
-            <p className="font-mono text-sm text-paper-ink-soft tabular-nums">{ht(photo.time)}</p>
-          )}
-        </div>
-        {tags.length > 0 && (
-          <ol className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-            {tags.map((tag: any, index: number) => (
-              <li key={index} className="flex items-start gap-2.5">
-                <span className={`mt-px h-6 min-w-6 shrink-0 px-1 text-xs ${marker}`}>{tag.n}</span>
-                <span className="min-w-0">{ht(tag.label)}</span>
-              </li>
-            ))}
-          </ol>
+      <div className="bg-paper-ink/10">{image}</div>
+      <figcaption className="px-1.5 pt-4 pb-2 sm:px-2">
+        <p className="font-semibold">{ht(photo?.title)}</p>
+        {photo?.time && (
+          <p className="font-mono text-sm text-paper-ink-soft tabular-nums">{ht(photo.time)}</p>
         )}
       </figcaption>
     </figure>
@@ -206,6 +261,12 @@ export function CameraFrames({
   );
 }
 
+/** Phần lớn điện thoại và máy quay ghi 25–30 hình một giây. */
+const VIDEO_FRAME_SECONDS = 1 / 25;
+const SLOW_RATE = 0.25;
+const VIDEO_TOOL =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-medium hover:border-brass hover:bg-slate-hover';
+
 function parseTranscriptSeconds(value: string): number {
   const parts = value.split(':').map(Number);
   if (parts.some(Number.isNaN)) return 0;
@@ -235,6 +296,19 @@ export function AudioVideoTranscript({
     void media.play().catch(() => {});
   };
 
+  /** Dừng lại rồi nhích đúng một khung hình, để soi lúc sự việc vừa bắt đầu. */
+  const stepFrame = (direction: 1 | -1) => {
+    const media = mediaRef.current;
+    if (!media) return;
+    media.pause();
+    media.currentTime = Math.max(0, media.currentTime + direction * VIDEO_FRAME_SECONDS);
+  };
+  const [slow, setSlow] = useState(false);
+  const toggleSlow = () => {
+    if (mediaRef.current) mediaRef.current.playbackRate = slow ? 1 : SLOW_RATE;
+    setSlow(!slow);
+  };
+
   const player = {
     ref: mediaRef,
     controls: true,
@@ -249,7 +323,22 @@ export function AudioVideoTranscript({
         <h2 className="font-semibold">{ht(record?.title)}</h2>
         {playable ? (
           isVideo ? (
-            <video {...player} className="w-full rounded-[4px] bg-black" />
+            <>
+              <video {...player} playsInline className="w-full rounded-[4px] bg-black" />
+              <div role="group" aria-label="Tua chậm" className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => stepFrame(-1)} className={VIDEO_TOOL}>
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  Lùi 1 khung
+                </button>
+                <button type="button" onClick={() => stepFrame(1)} className={VIDEO_TOOL}>
+                  Tới 1 khung
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button type="button" onClick={toggleSlow} aria-pressed={slow} className={`${VIDEO_TOOL} aria-pressed:border-brass aria-pressed:text-brass-soft`}>
+                  Chậm 1/4
+                </button>
+              </div>
+            </>
           ) : (
             <audio {...player} className="w-full" />
           )

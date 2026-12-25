@@ -18,6 +18,7 @@ import type {
   MissionSubmissionRequest,
   MissionSubmissionResponse,
   PlaySession,
+  PlayerDevice,
   PlayerEvidenceDTO,
   PlayerMissionDTO,
   SessionBoardConnection,
@@ -132,6 +133,8 @@ export interface PlayerSessionBundle {
     passwordLength?: number;
     lock?: 'keypad' | 'dial';
   }[];
+  /** Thiết bị mở được trong vụ án này; vụ chỉ có giấy tờ thì không có. */
+  readonly devices?: readonly PlayerDevice[];
   readonly connectionLabelPresets: readonly string[];
   readonly suspectOptions: readonly PreviewSuspectOption[];
   readonly conclusionOptions: readonly PreviewConclusionOption[];
@@ -872,6 +875,7 @@ export function mapServerViewToPlayerSessionBundle(
 ): PlayerSessionBundle {
   const sessionId = v.sessionId;
   const now = new Date().toISOString();
+  const deviceIds = new Set(v.devices?.map(device => device.id));
   const evidenceItems: PlayerEvidenceDTO[] = v.evidence.map((item, index) => ({
     id: item.id,
     code: item.code,
@@ -885,6 +889,7 @@ export function mapServerViewToPlayerSessionBundle(
     isVictim: item.isVictim,
     template: item.template,
     templateData: item.templateData,
+    ...(item.app && deviceIds.has(item.folder) ? { deviceId: item.folder, app: item.app } : {}),
     assets: item.assets.map(asset => ({ ...asset })),
     boardPosition: { x: 80 + index * 300, y: 120 + (index % 2) * 280, rotation: index % 2 ? -2 : 2 },
   }));
@@ -995,6 +1000,7 @@ export function mapServerViewToPlayerSessionBundle(
         pendingTransitionStage: resume?.pendingTransitionStage ?? null,
       },
     },
+    ...(v.devices ? { devices: v.devices } : {}),
     passwordFolders: v.folders
       .filter(folder => folder.requiresPassword && !folder.passwordUnlocked)
       .map(({ id, code, title, description, passwordHint, passwordLength, lock }) => ({

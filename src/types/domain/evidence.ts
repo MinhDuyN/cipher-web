@@ -20,6 +20,31 @@ export type EvidenceCategory =
   | 'technical_docs'
   | 'other';
 
+export type DeviceKind = 'phone' | 'laptop' | 'dvr' | 'drive' | 'mailbox';
+
+/** Ứng dụng chứa tài liệu khi mở nó từ trong thiết bị. */
+export type DeviceApp =
+  | 'social'
+  | 'mail'
+  | 'keyboard'
+  | 'settings'
+  | 'photos'
+  | 'chat'
+  | 'bank'
+  | 'camera'
+  | 'files'
+  | 'web';
+
+/** Một folder hiện thành thiết bị. Nội dung bên trong chỉ gửi xuống sau khi đã mở khóa. */
+export interface PlayerDevice {
+  id: string;
+  code: string;
+  title: string;
+  device: DeviceKind;
+  description?: string;
+  locked: boolean;
+}
+
 /** Per-session player interaction state for an evidence item. */
 export type PlayerEvidenceProgressStatus = 'LOCKED' | 'NEW' | 'VIEWED' | 'PINNED';
 
@@ -68,6 +93,9 @@ export type PlayerEvidenceDTO =
       isVictim?: boolean;
       template?: string;
       templateData?: unknown;
+      /** Thiết bị chứa tài liệu và ứng dụng để mở nó; thiếu thì là giấy tờ thường. */
+      deviceId?: string;
+      app?: DeviceApp;
       /** Unified Player-safe asset delivery references (public_static or short-lived private_signed per DEC-003). */
       assets: readonly PlayerAssetRef[];
       /** Opaque references resolved through the Storage gateway only after authorization. */

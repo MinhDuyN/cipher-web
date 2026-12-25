@@ -1,4 +1,5 @@
 import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
+import type { DeviceApp, PlayerDevice } from '@/types/domain/evidence';
 
 export class GameApiError extends Error {
   constructor(readonly status: number, message: string) {
@@ -47,6 +48,7 @@ export interface Evidence {
   assets: readonly PlayerAssetRef[];
   isNew: boolean;
   isVictim?: boolean;
+  app?: DeviceApp;
 }
 export interface PublicCaseDTO {
   id: string;
@@ -85,6 +87,8 @@ export interface GameView {
     id: string; code: string; title: string; description?: string; passwordHint?: string; sealed: number; supplement: boolean;
     requiresPassword: boolean; passwordUnlocked: boolean; passwordLength?: number; lock?: 'keypad' | 'dial';
   }[];
+  /** Chỉ có khi vụ án có thiết bị mở được. */
+  devices?: PlayerDevice[];
   evidence: Evidence[];
   progress: { viewed: number; total: number };
   task: null | {

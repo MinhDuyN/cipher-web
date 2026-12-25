@@ -127,6 +127,7 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
 
   // Player features (enumerated explicitly — never a broad directory wildcard)
   'src/features/home/HeroSection.tsx',
+  'src/features/home/CaseCarousel.tsx',
   'src/features/home/FeaturedCaseSection.tsx',
   'src/features/home/HowToPlaySection.tsx',
   'src/features/catalogue/CaseCard.tsx',
@@ -136,6 +137,8 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/features/case-detail/InvestigationStartPanel.tsx',
   'src/features/room-preview/AnswerFeedbackStamp.tsx',
   'src/features/room-preview/AnswerPanel.tsx',
+  'src/features/room-preview/EvidenceSeal.tsx',
+  'src/features/room-preview/NewFilesDialog.tsx',
   'src/features/room-preview/BasicOperationsPanel.tsx',
   'src/features/room-preview/BoardEvidenceCard.tsx',
   'src/features/room-preview/CommandBar.tsx',
@@ -171,6 +174,15 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/features/room-preview/StoryFrame.tsx',
   'src/features/room-preview/TaskHintSection.tsx',
   'src/features/room-preview/detectiveWorkspaceUtils.ts',
+  'src/features/room-preview/devices/CameraArchive.tsx',
+  'src/features/room-preview/devices/DeviceDock.tsx',
+  'src/features/room-preview/devices/DeviceModal.tsx',
+  'src/features/room-preview/devices/KeyboardApp.tsx',
+  'src/features/room-preview/devices/MailApp.tsx',
+  'src/features/room-preview/devices/PhotosApp.tsx',
+  'src/features/room-preview/devices/SocialApp.tsx',
+  'src/features/room-preview/devices/deviceData.ts',
+  'src/features/room-preview/devices/deviceIcons.ts',
 
   // Hooks, constants & public preview data
   'src/hooks/useAsyncQuery.ts',

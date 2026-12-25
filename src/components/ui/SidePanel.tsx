@@ -9,26 +9,21 @@ interface SidePanelProps {
   /** Dòng nhỏ phía trên tiêu đề. */
   eyebrow?: string;
   closeLabel: string;
-  /** Phủ bảng và giữ tiêu điểm bên trong, dùng khi người chơi phải bấm tiếp. */
-  modal?: boolean;
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
 }
 
 /** Ngăn kéo bên cạnh bảng. Không chặn bảng nên Tab đi ra ngoài được; Escape đóng ngăn. */
-export function SidePanel({ side, title, eyebrow, closeLabel, modal = false, onClose, children, footer }: SidePanelProps) {
+export function SidePanel({ side, title, eyebrow, closeLabel, onClose, children, footer }: SidePanelProps) {
   const titleId = useId();
-  const panelRef = useDialogFocus<HTMLElement>(onClose, { trapFocus: modal });
+  const panelRef = useDialogFocus<HTMLElement>(onClose, { trapFocus: false });
 
   return (
     <>
-      {modal && <div className="fixed inset-0 z-50 bg-[rgb(8_7_6/0.78)]" />}
       <aside
         ref={panelRef}
         tabIndex={-1}
-        role={modal ? 'dialog' : undefined}
-        aria-modal={modal || undefined}
         aria-labelledby={titleId}
         className={[
           'fixed inset-y-0 z-50 flex w-full max-w-[480px] flex-col bg-charcoal shadow-dialog outline-none',

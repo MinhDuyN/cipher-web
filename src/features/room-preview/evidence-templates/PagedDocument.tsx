@@ -2,7 +2,7 @@ import { Globe, MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { DocTable, type TableLook } from './DocTable';
 import { HandwritingFrame, NoteSheet } from './HandwrittenNotes';
-import { ht } from './highlight';
+import { HighlightPage, ht } from './highlight';
 import { DocFooter, InkStamp, Letterhead, Paper, Signatures, type SealText } from './paper';
 
 export type Block = {
@@ -345,9 +345,11 @@ export function PagedDocument({
       <HandwritingFrame>
         {(fontClass) =>
           visible.map((sheet) => (
-            <NoteSheet key={sheet.pageNumber} fontClass={fontClass}>
-              <NoteBlocks {...sheet} />
-            </NoteSheet>
+            <HighlightPage key={sheet.pageNumber} index={sheet.pageNumber - 1}>
+              <NoteSheet fontClass={fontClass}>
+                <NoteBlocks {...sheet} />
+              </NoteSheet>
+            </HighlightPage>
           ))
         }
       </HandwritingFrame>
@@ -358,7 +360,9 @@ export function PagedDocument({
   return (
     <div className="space-y-6">
       {visible.map((sheet) => (
-        <Sheet key={sheet.pageNumber} {...sheet} />
+        <HighlightPage key={sheet.pageNumber} index={sheet.pageNumber - 1}>
+          <Sheet {...sheet} />
+        </HighlightPage>
       ))}
     </div>
   );

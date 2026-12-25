@@ -247,7 +247,7 @@ test('bộ mẫu content/case-mau mở đúng chứng cứ theo stage, password,
 
   const wrongM1 = a.answer(c, s, { taskId: 'm1-cause', choice: 'weather' });
   assert.equal(wrongM1.correct, false);
-  assert.equal(wrongM1.wrongMessage, c.stages[0].wrongMessage);
+  assert.equal(wrongM1.wrongMessage, undefined); // không để lộ manh mối ngoài phần Gợi ý
   assert.equal(a.answer(c, s, { taskId: 'm1-cause', choice: 'unbolted' }).stageCleared, 0);
 
   a.open(c, s, { folderId: 'timeline' });
@@ -305,34 +305,21 @@ test('case case-002-con-cua-me không chứa case-mau và chơi thông suốt t�
 
   a.open(c, s, { folderId: 'characters' });
   a.open(c, s, { folderId: 'hs01' });
-  assert.equal(a.answer(c, s, { taskId: 't0-1', choice: 'dong-do' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't0-2', statement: 1, evidenceId: 'ev008' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't0-2', statement: 2, evidenceId: 'ev010' }).correct, true);
-  assert.equal(
-    a.answer(c, s, { taskId: 't0-2', statement: 3, evidenceId: 'ev001' }).stageCleared,
-    0,
-  );
+  assert.equal(a.answer(c, s, { taskId: 't0-1', choice: 'duoi-ao' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't0-2', choice: 'dem-hai-noi' }).stageCleared, 0);
 
   a.open(c, s, { folderId: 'hs02' });
-  assert.equal(a.answer(c, s, { taskId: 't1-1', choice: 'phan-dau' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-2', statement: 1, evidenceId: 'ev015' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-2', statement: 2, evidenceId: 'ev015' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-3', statement: 1, evidenceId: 'ev014' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-3', statement: 2, evidenceId: 'ev014' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't1-4', choice: 'nv03' }).stageCleared, 1);
+  assert.equal(a.answer(c, s, { taskId: 't1-1', choice: 'trong-trap' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't1-2', choice: 'chi-hoa' }).stageCleared, 1);
 
   a.open(c, s, { folderId: 'hs03' });
   a.unlock(c, s, { folderId: 'hs04', password: '1812' });
   a.open(c, s, { folderId: 'hs04' });
-  assert.equal(a.answer(c, s, { taskId: 't2-1', choice: 'sau-nga' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 1, evidenceId: 'ev016' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 2, evidenceId: 'ev017' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-2', statement: 3, evidenceId: 'ev017' }).correct, true);
-  assert.equal(a.answer(c, s, { taskId: 't2-3', choice: 'khong-duoc-phan' }).correct, true);
+  assert.equal(a.answer(c, s, { taskId: 't2-1', choice: 'ban-truoc' }).correct, true);
   assert.equal(
     a.submit(c, s, {
-      taskId: 't2-4',
-      choice: 'to-giay',
+      taskId: 't2-2',
+      choice: 'bi-quen',
       suspectId: 'nv02',
       evidenceIds: ['ev017'],
     }).correct,
@@ -420,4 +407,25 @@ test('hồ sơ khóa báo kiểu khóa và số chữ số, không lộ mã', ()
   assert.equal(folder.lock, 'dial');
   assert.equal(folder.passwordLength, 4);
   assert.doesNotMatch(JSON.stringify(folder), /1812/);
+});
+
+test('thiết bị báo khóa hay mở, giữ kín nội dung cho tới khi mở, không lộ mã', () => {
+  const c = createSupplementEngineFixture();
+  assert.equal('devices' in view(c, newState(c)), false);
+
+  Object.assign(c.folders[0], { device: 'phone', password: '1405', passwordHint: 'Ngày chụp hình' });
+  c.evidence[0].app = 'mail';
+  const s = newState(c);
+  const locked = view(c, s);
+  assert.deepEqual(locked.devices, [
+    { id: 'hs1', code: 'HS-01', title: 'Hồ sơ hiện trường', device: 'phone', locked: true },
+  ]);
+  assert.equal(locked.evidence.some(e => e.id === 's1'), false);
+  assert.equal(JSON.stringify(locked).includes('1405'), false);
+
+  a.unlock(c, s, { password: '1405', folderId: 'hs1' });
+  if (view(c, s).folders.length > 0) a.open(c, s, { folderId: 'hs1' });
+  const opened = view(c, s);
+  assert.equal(opened.devices[0].locked, false);
+  assert.equal(opened.evidence.find(e => e.id === 's1').app, 'mail');
 });

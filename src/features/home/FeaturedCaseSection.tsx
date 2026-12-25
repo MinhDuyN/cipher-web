@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { buttonClasses } from '@/components/ui/buttonClasses';
@@ -19,20 +20,21 @@ interface FeaturedCaseSectionProps {
 }
 
 export function FeaturedCaseSection({ featuredCase, progress }: FeaturedCaseSectionProps) {
+  const titleId = useId();
   const detailPath = casePath(featuredCase.slug);
 
   return (
     <section
-      aria-labelledby="featured-case-title"
-      className="grid overflow-hidden rounded-[10px] border border-hairline bg-charcoal shadow-card lg:grid-cols-2"
+      aria-labelledby={titleId}
+      className="grid h-full overflow-hidden rounded-[10px] border border-hairline bg-charcoal shadow-card lg:grid-cols-2"
     >
       <CaseCover caseItem={featuredCase} className="lg:aspect-auto lg:min-h-[320px]" />
       <div className="flex flex-col p-5 sm:p-8">
         <p className="text-sm leading-[22px] font-medium text-brass-soft">
-          {progress ? 'Bạn đang chơi dở' : 'Vụ án nổi bật'}
+          {progress ? 'Bạn đang chơi dở' : featuredCase.featured ? 'Vụ án nổi bật' : 'Vụ án'}
         </p>
         <h2
-          id="featured-case-title"
+          id={titleId}
           className="mt-1 font-serif text-[28px] leading-9 font-semibold text-balance text-ink-primary"
         >
           {featuredCase.title}

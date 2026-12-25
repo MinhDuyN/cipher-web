@@ -33,7 +33,18 @@ test('case thật không có lỗi', () => {
 });
 
 const broken = [
-  ['chứng cứ đối chất ở chặng sau', c => { find(c, 'confront').statements[0].answer = [lateEvidence(c).id]; }, /không thể trả lời/],
+  ['chứng cứ đối chất ở chặng sau', c => {
+    const task = c.stages[0].tasks[0];
+    task.type = 'confront'; delete task.options; delete task.answer;
+    task.person = c.people.find(p => p.suspect).id;
+    task.statements = [{ text: 'Câu khai', source: 'EV', answer: [lateEvidence(c).id] }];
+  }, /không thể trả lời/],
+  ['câu khai không có nguyên văn trong lời khai', c => {
+    const task = c.stages[0].tasks[0];
+    task.type = 'confront'; delete task.options; delete task.answer;
+    task.person = c.people.find(p => p.suspect).id;
+    task.statements = [{ text: 'Câu này không ai khai.', source: 'EV004 · Lời khai', answer: ['ev001'] }];
+  }, /không có nguyên văn trong EV004/],
   ['chứng cứ nộp là hồ sơ nhân vật', c => {
     const used = c.evidence.find(e => e.id === final(c).submitEvidence.ids[0]);
     used.type = 'character'; used.code = 'NV02';
@@ -41,6 +52,20 @@ const broken = [
   ['nộp 3 chứng cứ', c => {
     final(c).submitEvidence = { ids: c.evidence.filter(e => e.type !== 'character').slice(0, 3).map(e => e.id), min: 3 };
   }, /tối đa 2/],
+  ['kiểu thiết bị lạ', c => { c.folders[1].device = 'tivi'; }, /device phải là một trong/],
+  ['ứng dụng lạ trong thiết bị', c => {
+    c.folders[1].device = 'phone';
+    for (const e of c.evidence) if (e.folder === c.folders[1].id) e.app = 'tro-choi';
+  }, /app phải là một trong/],
+  ['tài liệu trong thiết bị thiếu app', c => { c.folders[1].device = 'phone'; }, /cần field app/],
+  ['tài liệu giấy lại khai app', c => {
+    c.evidence.find(e => e.type !== 'character').app = 'mail';
+  }, /chỉ dùng khi folder có device/],
+  ['bình luận biến mất nằm ngoài app mạng xã hội', c => {
+    c.folders[1].device = 'phone';
+    for (const e of c.evidence) if (e.folder === c.folders[1].id) e.app = 'chat';
+    c.evidence.find(e => e.app === 'chat').data.source = 'content/case-003-vang-mot/docs/EV004.json';
+  }, /chat\.flash chỉ dùng trong app social/],
   ['ids rỗng', c => { final(c).submitEvidence = { ids: [], min: 0 }; }, /1 hoặc 2 evidence ID/],
   ['min khác số ids', c => {
     final(c).submitEvidence = { ids: c.evidence.filter(e => e.type !== 'character').slice(0, 2).map(e => e.id), min: 1 };
@@ -50,7 +75,11 @@ const broken = [
     task.submitEvidence = { ids: [lateEvidence(c).id], min: 1 };
   }, /mới mở, câu hỏi ở stage 0/],
   ['nghi phạm có suspect: false', c => { final(c).suspectAnswer = c.people.find(p => p.suspect === false && !p.victim).id; }, /suspect: false/],
-  ['đáp án person là nạn nhân', c => { find(c, 'person').answer = c.people.find(p => p.victim).id; }, /là nạn nhân/],
+  ['đáp án person là nạn nhân', c => {
+    const task = c.stages[0].tasks[0];
+    task.type = 'person'; delete task.options;
+    task.answer = c.people.find(p => p.victim).id;
+  }, /là nạn nhân/],
   ['suspectAnswer không kèm submitEvidence', c => { delete final(c).submitEvidence; }, /chỉ được chấm khi có submitEvidence/],
   ['thiếu title', c => { delete c.title; }, /title phải/],
   ['thiếu public', c => { delete c.public; }, /thiếu public/],

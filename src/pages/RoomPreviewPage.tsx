@@ -6,12 +6,18 @@ import { Dialog } from '@/components/ui/Dialog';
 import { UndoToast } from '@/components/ui/UndoToast';
 import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPanel';
 import { CommandBar } from '@/features/room-preview/CommandBar';
+import { DeviceDock } from '@/features/room-preview/devices/DeviceDock';
+import { DeviceModal } from '@/features/room-preview/devices/DeviceModal';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
 import { DetectiveNotebookModal } from '@/features/room-preview/DetectiveNotebookModal';
 import { DocumentViewerModal } from '@/features/room-preview/DocumentViewerModal';
 import {
   findSiblingEvidenceGroup,
+  isUnread,
+  addHighlights,
   loadCaseHighlightsMap,
+  removeHighlight,
+  type HighlightEntry,
   loadDetectiveNotebook,
   saveCaseHighlightsMap,
   saveDetectiveNotebook,
@@ -29,11 +35,13 @@ import {
 import { EvidenceLibraryPanel } from '@/features/room-preview/EvidenceLibraryPanel';
 import {
   AnswerPanel,
+  requiredEvidenceCount,
   EMPTY_ANSWER_DRAFT,
   type AnswerDraft,
   type AnswerOutcome,
 } from '@/features/room-preview/AnswerPanel';
-import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
+import { EvidencePickBar, placeInSlot, type SealTarget } from '@/features/room-preview/EvidenceSeal';
+import { NewFilesDialog } from '@/features/room-preview/NewFilesDialog';
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
 import { EndingSequence } from '@/features/room-preview/EndingSequence';
@@ -191,7 +199,7 @@ function initializeStartingBoardCards(
           rotation: 0,
         },
         unlockedAt: parentState.unlockedAt,
-        viewedAt: parentState.viewedAt ?? now,
+        viewedAt: parentState.viewedAt,
         pinnedAt: parentState.pinnedAt ?? now,
       };
     });
@@ -326,6 +334,13 @@ function RoomPreviewWorkspace({
     null,
   );
   const [answerPanelOpen, setAnswerPanelOpen] = useState(false);
+  /** Tài liệu vừa mở ra, đang chờ báo cho người chơi. */
+  const [newFileIds, setNewFileIds] = useState<readonly string[]>([]);
+  const [libraryAttention, setLibraryAttention] = useState(false);
+  /** Tài liệu đã báo rồi, theo từng phiên. */
+  const announcedFilesRef = useRef(new Set<string>());
+  /** Ô chứng cứ đang đi tìm. Kèm taskKey để sang câu khác thì tự hết hiệu lực. */
+  const [evidencePick, setEvidencePick] = useState<{ taskKey: string; slot: number } | null>(null);
   const [answerDraft, setAnswerDraft] = useState<{ taskKey: string; value: AnswerDraft } | null>(
     null,
   );
@@ -335,7 +350,6 @@ function RoomPreviewWorkspace({
   const [undo, setUndo] = useState<{ id: number; message: string; restore: () => void } | null>(
     null,
   );
-  const [correctFeedbackVisible, setCorrectFeedbackVisible] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [activeStory, setActiveStory] = useState<ActiveStory>(() => getInitialStory(initialBundle));
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -358,7 +372,7 @@ function RoomPreviewWorkspace({
     loadDetectiveNotebook(initialBundle.session.caseId),
   );
   const [highlightsByEvidence, setHighlightsByEvidence] = useState<
-    Record<string, string[]>
+    Record<string, HighlightEntry[]>
   >(() => loadCaseHighlightsMap(initialBundle.session.caseId));
   const [settings, setSettings] = useState<RoomSettings>(() => ({
     showGrid: true,
@@ -373,7 +387,6 @@ function RoomPreviewWorkspace({
     bundle: PlayerSessionBundle;
     done: boolean;
     stageCleared?: number;
-    showStamp: boolean;
   } | null>(null);
   const boardStateRef = useRef(boardState);
   useEffect(() => {
@@ -428,6 +441,13 @@ function RoomPreviewWorkspace({
   }, [bundle.passwordFolders]);
 
   useEffect(() => {
+    // Vào lại phiên cũ thì không báo lại. Còn lời dẫn chưa xem thì chỉ bỏ qua tài liệu đã đọc.
+    const storyPending = getInitialStory(initialBundle) !== null;
+    for (const item of initialBundle.evidenceItems) {
+      if (!isUnlockedEvidence(item)) continue;
+      if (storyPending && isUnread(item, initialBundle.boardState.evidenceStates[item.id])) continue;
+      announcedFilesRef.current.add(`${initialBundle.session.id}:${item.id}`);
+    }
     setBundle(initialBundle);
     const initializedBoard = initializeStartingBoardCards(initialBundle, initialBundle.boardState);
     setBoardState(initializedBoard);
@@ -469,12 +489,6 @@ function RoomPreviewWorkspace({
     }, 4000);
     return () => window.clearTimeout(timer);
   }, [boardSyncWarning]);
-
-  useEffect(() => {
-    if (!correctFeedbackVisible) return;
-    const timer = window.setTimeout(() => setCorrectFeedbackVisible(false), 3600);
-    return () => window.clearTimeout(timer);
-  }, [correctFeedbackVisible]);
 
   const commitBoardState = (
     updater: (prev: SessionBoardState) => SessionBoardState,
@@ -556,7 +570,6 @@ function RoomPreviewWorkspace({
     if (!task) throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
 
     let updatedBundle: PlayerSessionBundle;
-    let confirmation: string | undefined;
     if (task.requiresEvidence) {
       const submission = await playerSessionRepository.submitMissionAttempt({
         clientRequestId: `req-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -569,7 +582,6 @@ function RoomPreviewWorkspace({
         optionalNote: draft.note,
       });
       updatedBundle = submission.bundle;
-      confirmation = submission.message;
     } else {
       if (!playerSessionRepository.answerCurrentTask) {
         throw new Error('Nhiệm vụ hiện tại chưa sẵn sàng để gửi.');
@@ -586,19 +598,15 @@ function RoomPreviewWorkspace({
     const result = updatedBundle.gameFlow?.result;
     if (!result?.correct) {
       applyUpdatedBundle(updatedBundle);
-      return { correct: false, message: result?.wrongMessage };
+      return { correct: false };
     }
     const done = Boolean(updatedBundle.gameFlow?.done);
     pendingCorrectRef.current = {
       bundle: updatedBundle,
       done,
       stageCleared: result.stageCleared,
-      showStamp: !task.requiresEvidence,
     };
-    // Hết chặng thì lời giải thích nằm trong lời dẫn chuyển chặng.
-    const midStageExplain =
-      result.stageCleared === undefined && !done ? result.explain : undefined;
-    return { correct: true, message: midStageExplain ?? confirmation, done };
+    return { correct: true };
   };
 
   const handleAnswerContinue = () => {
@@ -606,7 +614,6 @@ function RoomPreviewWorkspace({
     pendingCorrectRef.current = null;
     if (!pending) return;
     applyUpdatedBundle(pending.bundle);
-    setCorrectFeedbackVisible(pending.showStamp);
     setAnswerPanelOpen(false);
     setAnswerDraft(null);
     if (pending.done) {
@@ -629,13 +636,15 @@ function RoomPreviewWorkspace({
         bundle: updatedBundle,
         done: Boolean(updatedBundle.gameFlow.done),
         stageCleared: result.stageCleared,
-        showStamp: true,
       };
     } else {
       applyUpdatedBundle(updatedBundle);
     }
   };
 
+  const devices = useMemo(() => bundle.devices ?? [], [bundle.devices]);
+  const deviceIds = useMemo(() => new Set(devices.map((device) => device.id)), [devices]);
+  const [openDeviceState, setOpenDeviceState] = useState<{ id: string; evidenceId: string | null } | null>(null);
   const activePasswordFolder = useMemo(
     () =>
       activePasswordFolderId
@@ -658,6 +667,7 @@ function RoomPreviewWorkspace({
     setFolderPassword(folder?.lock === 'dial' ? '0000' : '');
     setFolderPasswordError(null);
     setActivePasswordFolderId(folderId);
+    setNewPasswordFolderIds((current) => new Set([...current].filter((id) => id !== folderId)));
   };
 
   const handleFolderPasswordUnlock = async () => {
@@ -700,6 +710,7 @@ function RoomPreviewWorkspace({
       setUndo(null);
       setActiveStory({ kind: 'intro' });
       setViewerEvidenceId(null);
+      setOpenDeviceState(null);
       setActivePanel(null);
     } catch (error) {
       setBoardSyncWarning(
@@ -787,6 +798,26 @@ function RoomPreviewWorkspace({
     [unlockedEvidence],
   );
 
+  // Đợi lời dẫn và menu đóng lại mới báo, để người chơi đang nhìn vào bảng.
+  const boardVisible = !activeStory && !showGameStartMenu;
+  useEffect(() => {
+    if (!boardVisible) return;
+    const fresh = answerEvidence.filter(
+      (item) => !announcedFilesRef.current.has(`${session.id}:${item.id}`),
+    );
+    for (const item of fresh) announcedFilesRef.current.add(`${session.id}:${item.id}`);
+    // Vừa mở khóa một thiết bị thì đồ bên trong hiện ngay trên màn hình của nó, khỏi báo thêm.
+    const toAnnounce = fresh.filter((item) => !item.deviceId || item.deviceId !== openDeviceState?.id);
+    if (toAnnounce.length === 0) return;
+    setNewFileIds(toAnnounce.map((item) => item.id));
+    setLibraryAttention(true);
+    playPaperSound();
+  }, [answerEvidence, boardVisible, openDeviceState?.id, session.id]);
+
+  useEffect(() => {
+    if (activePanel === 'library') setLibraryAttention(false);
+  }, [activePanel]);
+
   const conversationEvidenceByParent = useMemo(
     () =>
       new Map(
@@ -829,36 +860,37 @@ function RoomPreviewWorkspace({
     [unlockedEvidence, boardState.evidenceStates, conversationEvidenceByParent],
   );
 
-  const newEvidenceCount = useMemo(
-    () =>
-      unlockedEvidence.filter(
-        (item) =>
-          (boardState.evidenceStates[item.id]?.status ?? item.status) === 'NEW',
-      ).length,
-    [unlockedEvidence, boardState.evidenceStates],
+  /** Tài liệu nhiều phần chỉ tính là ở trên bảng khi mọi phần đều đang ghim. */
+  const isOnBoard = (states: SessionBoardState['evidenceStates'], id: string): boolean =>
+    states[id]?.status === 'PINNED' &&
+    (conversationEvidenceByParent.get(id) ?? []).every(
+      (part) => (states[part.id]?.status ?? 'PINNED') === 'PINNED',
+    );
+
+  // Ghim ra bảng thì rời khỏi Hồ sơ, bỏ ghim thì quay lại.
+  const libraryItems = evidenceItems.filter(
+    (item) => !isUnlockedEvidence(item) || !isOnBoard(boardState.evidenceStates, item.id),
   );
+  const newEvidenceCount = libraryItems.filter(
+    (item) => isUnlockedEvidence(item) && isUnread(item, boardState.evidenceStates[item.id]),
+  ).length;
 
   useEffect(() => {
     setDetectiveNotes(loadDetectiveNotebook(session.caseId));
     setHighlightsByEvidence(loadCaseHighlightsMap(session.caseId));
   }, [session.caseId]);
 
-  const handleAddHighlights = (evidenceId: string, phrases: readonly string[]) => {
+  const handleAddHighlights = (evidenceId: string, entries: readonly HighlightEntry[]) => {
     setHighlightsByEvidence((prev) => {
-      const existing = prev[evidenceId] ?? [];
-      const merged = Array.from(new Set([...existing, ...phrases]));
-      const next = { ...prev, [evidenceId]: merged };
+      const next = { ...prev, [evidenceId]: addHighlights(prev[evidenceId] ?? [], entries) };
       saveCaseHighlightsMap(session.caseId, next);
       return next;
     });
   };
 
-  const handleRemoveHighlight = (evidenceId: string, phrase: string) => {
+  const handleRemoveHighlight = (evidenceId: string, entry: HighlightEntry) => {
     setHighlightsByEvidence((prev) => {
-      const filtered = (prev[evidenceId] ?? []).filter(
-        (entry) => entry.toLowerCase() !== phrase.toLowerCase(),
-      );
-      const next = { ...prev, [evidenceId]: filtered };
+      const next = { ...prev, [evidenceId]: removeHighlight(prev[evidenceId] ?? [], entry) };
       saveCaseHighlightsMap(session.caseId, next);
       return next;
     });
@@ -983,8 +1015,8 @@ function RoomPreviewWorkspace({
     if (activePanel !== panel) {
       playPaperSound();
     }
-    // Hai ngăn cùng nằm bên phải; lựa chọn đang dở vẫn được giữ trong answerDraft.
-    setAnswerPanelOpen(false);
+    // Lựa chọn đang dở vẫn được giữ trong answerDraft.
+    if (answerPanelOpen) handleCloseAnswer();
     setActivePanel((prev) => (prev === panel ? null : panel));
   };
 
@@ -1048,7 +1080,11 @@ function RoomPreviewWorkspace({
     id: string,
     status: 'VIEWED' | 'PINNED',
     now: string,
+    /** Đã mở ra đọc. Ghim hoặc gỡ ghim thôi thì tài liệu vẫn là "MỚI". */
+    opened = false,
   ): SessionBoardState => {
+    const viewedAt = (previous: string | null | undefined) =>
+      previous ?? (opened ? now : null);
     const child = conversationEvidenceById.get(id);
     const evidenceStates = { ...state.evidenceStates };
 
@@ -1061,7 +1097,7 @@ function RoomPreviewWorkspace({
       evidenceStates[id] = {
         ...current,
         status,
-        viewedAt: current.viewedAt ?? now,
+        viewedAt: viewedAt(current.viewedAt),
         pinnedAt: status === 'PINNED' ? current.pinnedAt ?? now : null,
       };
 
@@ -1077,7 +1113,7 @@ function RoomPreviewWorkspace({
       evidenceStates[parentId] = {
         ...parent,
         status: anyPinned ? 'PINNED' : 'VIEWED',
-        viewedAt: parent.viewedAt ?? now,
+        viewedAt: viewedAt(parent.viewedAt),
         pinnedAt: anyPinned ? parent.pinnedAt ?? now : null,
       };
       return { ...state, updatedAt: now, evidenceStates };
@@ -1095,7 +1131,7 @@ function RoomPreviewWorkspace({
       evidenceStates[id] = {
         ...current,
         status,
-        viewedAt: current.viewedAt ?? now,
+        viewedAt: viewedAt(current.viewedAt),
         pinnedAt: status === 'PINNED' ? current.pinnedAt ?? now : null,
       };
       parts.forEach((part, index) => {
@@ -1109,7 +1145,7 @@ function RoomPreviewWorkspace({
               ? positions[index] ?? partState?.boardPosition ?? part.boardPosition
               : partState?.boardPosition ?? part.boardPosition,
           unlockedAt: current.unlockedAt,
-          viewedAt: partState?.viewedAt ?? now,
+          viewedAt: viewedAt(partState?.viewedAt),
           pinnedAt: status === 'PINNED' ? partState?.pinnedAt ?? now : null,
         };
       });
@@ -1122,7 +1158,7 @@ function RoomPreviewWorkspace({
         ...current,
         status,
         boardPosition: position,
-        viewedAt: current.viewedAt ?? now,
+        viewedAt: viewedAt(current.viewedAt),
         pinnedAt: status === 'PINNED' ? current.pinnedAt ?? now : null,
       };
     }
@@ -1135,18 +1171,63 @@ function RoomPreviewWorkspace({
     if (!target) return;
 
     playPaperSound();
+    // Mở từ Hồ sơ chỉ đưa thẻ ra bảng, thẻ vẫn "MỚI"; bấm vào thẻ trên bảng mới hết.
     commitBoardState((prev) =>
-      updateBoardEvidenceStatus(prev, id, 'PINNED', new Date().toISOString()),
+      updateBoardEvidenceStatus(
+        prev,
+        id,
+        'PINNED',
+        new Date().toISOString(),
+        isOnBoard(prev.evidenceStates, id),
+      ),
     );
     setSelectedEvidenceId(id);
     setViewerEvidenceId(id);
+  };
+
+  /** Mở ứng dụng trong thiết bị là đã đọc, nhưng chưa ghim lên bảng. */
+  const handleOpenDeviceItem = (id: string | null) => {
+    setOpenDeviceState((current) => current && { ...current, evidenceId: id });
+    if (!id) return;
+    commitBoardState((prev) =>
+      updateBoardEvidenceStatus(
+        prev,
+        id,
+        isOnBoard(prev.evidenceStates, id) ? 'PINNED' : 'VIEWED',
+        new Date().toISOString(),
+        true,
+      ),
+    );
+  };
+
+  const handleOpenDevice = (deviceId: string, evidenceId?: string) => {
+    const device = devices.find((item) => item.id === deviceId);
+    if (!device) return;
+    if (device.locked) handleOpenPasswordFolder(deviceId);
+    else playPaperSound();
+    const inside = unlockedEvidence.filter((item) => item.deviceId === deviceId);
+    const target = evidenceId ?? (inside.length === 1 ? inside[0]?.id : undefined);
+    setOpenDeviceState({ id: deviceId, evidenceId: null });
+    if (target) handleOpenDeviceItem(target);
+  };
+
+  const handleCloseDevice = () => {
+    setOpenDeviceState(null);
+    handleClosePasswordModal();
+  };
+
+  /** Tài liệu trong thiết bị thì mở bằng thiết bị; giấy tờ thì mở trình đọc. */
+  const handleReadDocument = (id: string) => {
+    const item = unlockedEvidence.find((entry) => entry.id === id);
+    if (item?.deviceId && deviceIds.has(item.deviceId)) handleOpenDevice(item.deviceId, id);
+    else handleOpenViewer(id);
   };
 
   const handleTogglePin = (id: string) => {
     commitBoardState((prev) => {
       const current = prev.evidenceStates[id];
       if (!current || current.status === 'LOCKED') return prev;
-      const targetStatus = current.status === 'PINNED' ? 'VIEWED' : 'PINNED';
+      const targetStatus = isOnBoard(prev.evidenceStates, id) ? 'VIEWED' : 'PINNED';
       return updateBoardEvidenceStatus(
         prev,
         id,
@@ -1267,6 +1348,22 @@ function RoomPreviewWorkspace({
     setAnswerPanelOpen(true);
   };
 
+  // Còn câu cần chứng cứ thì về bảng vẫn đóng dấu được, khỏi phải quay lại khung trả lời.
+  const handleCloseAnswer = () => {
+    setAnswerPanelOpen(false);
+    if (!currentTask || evidenceNeeded === 0) return;
+    const filled = currentDraft.evidenceIds.length;
+    setEvidencePick((previous) => ({
+      taskKey: currentTaskKey,
+      slot:
+        filled < evidenceNeeded
+          ? filled
+          : previous?.taskKey === currentTaskKey
+            ? previous.slot
+            : evidenceNeeded - 1,
+    }));
+  };
+
   const handleToggleSettings = () => setSettingsOpen((prev) => !prev);
 
   const handleToggleNotebook = () => {
@@ -1279,6 +1376,109 @@ function RoomPreviewWorkspace({
   const currentTaskKey = currentTask
     ? `${session.id}:${currentTask.id}:${currentTask.statement?.index ?? 0}`
     : '';
+  const currentDraft =
+    answerDraft?.taskKey === currentTaskKey ? answerDraft.value : EMPTY_ANSWER_DRAFT;
+  const evidenceNeeded =
+    currentTask && (!currentTask.requiresPassword || currentTask.passwordUnlocked)
+      ? requiredEvidenceCount(currentTask)
+      : 0;
+  const openDevice = devices.find((device) => device.id === openDeviceState?.id) ?? null;
+  const openDeviceItem = openDevice && !openDevice.locked
+    ? unlockedEvidence.find((item) => item.id === openDeviceState?.evidenceId) ?? null
+    : null;
+
+  const passwordForm = activePasswordFolder && (
+    <form
+      id="folder-password-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void handleFolderPasswordUnlock();
+      }}
+    >
+      {activePasswordFolder.description && (
+        <p className="text-base leading-[26px] text-ink-secondary">
+          {activePasswordFolder.description}
+        </p>
+      )}
+      {activePasswordFolder.passwordHint && (
+        <p className="mt-3 rounded-md border border-brass/40 bg-brass/10 px-3 py-2 text-sm leading-[22px] text-brass-soft">
+          {activePasswordFolder.passwordHint}
+        </p>
+      )}
+      {folderPasswordError && (
+        <p role="alert" className="mt-3 text-center text-sm text-danger">
+          {folderPasswordError}
+        </p>
+      )}
+      <label
+        htmlFor={usesDialLock ? undefined : 'folder-password'}
+        className="mt-4 block text-center text-sm text-ink-secondary"
+      >
+        {usesDialLock ? 'Xoay từng vòng số để đặt mã' : 'Nhập mã khóa'}. Nhập sai không bị trừ điểm.
+      </label>
+      {usesDialLock ? (
+        <PasswordDigitRoller value={folderPassword} onChange={setFolderPassword} />
+      ) : (
+        <PhonePasscodeInput
+          value={folderPassword}
+          onChange={(value) => {
+            setFolderPassword(value);
+            if (folderPasswordError) setFolderPasswordError(null);
+          }}
+          length={passwordDigitLength}
+          hasError={Boolean(folderPasswordError)}
+        />
+      )}
+    </form>
+  );
+
+  const activePick =
+    !answerPanelOpen && evidenceNeeded > 0 && evidencePick?.taskKey === currentTaskKey
+      ? {
+          slot: evidencePick.slot,
+          count: evidenceNeeded,
+          filled: evidencePick.slot < currentDraft.evidenceIds.length,
+        }
+      : null;
+  // Kèm cả các phần của cuộc trò chuyện, vì trên bảng mỗi phần là một thẻ riêng.
+  const pickedIds = activePick
+    ? displayEvidenceItems
+        .filter((item) => currentDraft.evidenceIds.includes(item.parentEvidenceId ?? item.id))
+        .map((item) => item.id)
+    : null;
+
+  const handlePickEvidence = (slot: number) => {
+    setAnswerPanelOpen(false);
+    setEvidencePick({ taskKey: currentTaskKey, slot });
+  };
+
+  // Phần của một cuộc trò chuyện nhiều đoạn thì nộp cả tài liệu gốc.
+  const viewerEvidenceRootId = viewerItem ? viewerItem.parentEvidenceId ?? viewerItem.id : null;
+  const sealTargetFor = (evidenceId: string | null): SealTarget | null => {
+    if (!activePick) return null;
+    const usedSlot = evidenceId ? currentDraft.evidenceIds.indexOf(evidenceId) : -1;
+    return { ...activePick, usedSlot: usedSlot === -1 ? null : usedSlot };
+  };
+
+  const handleSealEvidence = (evidenceId: string | null) => {
+    if (!activePick || !evidenceId) return;
+    const evidenceIds = placeInSlot(currentDraft.evidenceIds, activePick.slot, evidenceId);
+    setAnswerDraft({ taskKey: currentTaskKey, value: { ...currentDraft, evidenceIds } });
+    playPaperSound();
+    setViewerEvidenceId(null);
+    setOpenDeviceState(null);
+    if (evidenceIds.length < activePick.count) {
+      setEvidencePick({ taskKey: currentTaskKey, slot: evidenceIds.length });
+      return;
+    }
+    handleOpenSubmit();
+  };
+
+  const handleRemoveSeal = (slot: number) => {
+    const evidenceIds = currentDraft.evidenceIds.filter((_, index) => index !== slot);
+    setAnswerDraft({ taskKey: currentTaskKey, value: { ...currentDraft, evidenceIds } });
+    setEvidencePick({ taskKey: currentTaskKey, slot: evidenceIds.length });
+  };
 
   return (
     <div className="room-preview-theme flex h-dvh w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
@@ -1286,6 +1486,7 @@ function RoomPreviewWorkspace({
         caseHeader={caseHeader}
         task={bundle.gameFlow?.task ?? null}
         newEvidenceCount={newEvidenceCount}
+        libraryAttention={libraryAttention}
         activePanel={activePanel}
         settingsOpen={settingsOpen}
         settings={settings}
@@ -1317,7 +1518,7 @@ function RoomPreviewWorkspace({
           pinnedItems={pinnedItems}
           lockedFolders={
             !activeStory
-              ? bundle.passwordFolders.map((folder) => ({
+              ? bundle.passwordFolders.filter((folder) => !deviceIds.has(folder.id)).map((folder) => ({
                   ...folder,
                   isNew: newPasswordFolderIds.has(folder.id),
                 }))
@@ -1328,6 +1529,7 @@ function RoomPreviewWorkspace({
           selectedEvidenceId={selectedEvidenceId}
           settings={settings}
           resetViewSignal={resetViewSignal}
+          pickedIds={pickedIds}
           onSelectEvidence={setSelectedEvidenceId}
           onMoveEvidence={handleMoveEvidence}
           onOpenViewer={handleOpenViewer}
@@ -1335,6 +1537,37 @@ function RoomPreviewWorkspace({
           onAddConnection={handleAddConnection}
           onEditConnection={setEditingConnectionId}
         />
+
+        {!activeStory && (
+          <DeviceDock
+            devices={devices.map((device) => ({
+              ...device,
+              unread: unlockedEvidence.filter(
+                (item) => item.deviceId === device.id && isUnread(item, boardState.evidenceStates[item.id]),
+              ).length,
+              isNew: device.locked && newPasswordFolderIds.has(device.id),
+            }))}
+            onOpen={handleOpenDevice}
+          />
+        )}
+
+        {activePick && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 shadow-[inset_0_0_0_3px_var(--color-seal),inset_0_0_60px_rgb(166_43_34/0.35)]"
+          />
+        )}
+        {activePick && (
+          <EvidencePickBar
+            slot={activePick.slot}
+            count={activePick.count}
+            filled={activePick.filled}
+            statement={currentTask?.statement?.text}
+            onOpenLibrary={() => setActivePanel('library')}
+            onBack={handleOpenSubmit}
+            onExit={() => setEvidencePick(null)}
+          />
+        )}
 
         {activePanel === 'mission' && (
           <MissionPanel
@@ -1348,9 +1581,11 @@ function RoomPreviewWorkspace({
 
         {activePanel === 'library' && (
           <EvidenceLibraryPanel
-            evidenceItems={evidenceItems}
+            evidenceItems={libraryItems}
+            pickedIds={pickedIds}
+            onBoardCount={evidenceItems.length - libraryItems.length}
             evidenceStates={boardState.evidenceStates}
-            onOpenViewer={handleOpenViewer}
+            onOpenViewer={handleReadDocument}
             onTogglePin={handleTogglePin}
             onClose={() => setActivePanel(null)}
           />
@@ -1367,16 +1602,15 @@ function RoomPreviewWorkspace({
             score={bundle.gameFlow?.score ?? 0}
             evidence={answerEvidence}
             suspectOptions={bundle.suspectOptions}
-            draft={
-              answerDraft?.taskKey === currentTaskKey ? answerDraft.value : EMPTY_ANSWER_DRAFT
-            }
+            draft={currentDraft}
             onDraftChange={(value) => setAnswerDraft({ taskKey: currentTaskKey, value })}
             onUnlockPassword={handleTaskPasswordUnlock}
             onSubmit={handleSubmitAnswer}
             onRequestHint={handleRequestHint}
             onReadEvidence={handleOpenViewer}
+            onPickEvidence={handlePickEvidence}
             onContinue={handleAnswerContinue}
-            onClose={() => setAnswerPanelOpen(false)}
+            onClose={handleCloseAnswer}
           />
         )}
       </main>
@@ -1386,6 +1620,7 @@ function RoomPreviewWorkspace({
         caseCode={caseHeader.caseCode}
         activePanel={activePanel}
         newEvidenceCount={newEvidenceCount}
+        libraryAttention={libraryAttention}
         notebookOpen={notebookOpen}
         notebookCount={detectiveNotes.length}
         taskAvailable={Boolean(bundle.gameFlow?.task)}
@@ -1397,13 +1632,43 @@ function RoomPreviewWorkspace({
         onOpenExit={handleOpenExit}
       />
 
+      {/* Đứng trước trình đọc, để bản in mở từ thiết bị nằm đè lên trên. */}
+      {!activeStory && openDevice && (
+        <DeviceModal
+          key={openDevice.id}
+          sessionId={session.id}
+          device={openDevice}
+          items={unlockedEvidence.filter((item) => item.deviceId === openDevice.id)}
+          openItem={openDeviceItem}
+          isUnread={(item) => isUnread(item, boardState.evidenceStates[item.id])}
+          isPinned={(id) => isOnBoard(boardState.evidenceStates, id)}
+          lockScreen={
+            <>
+              {passwordForm}
+              <Button
+                type="submit"
+                form="folder-password-form"
+                className="mt-5 w-full"
+                disabled={folderPassword.length < passwordDigitLength || isUnlockingFolder}
+              >
+                {isUnlockingFolder ? 'Đang xác thực…' : 'Mở khóa'}
+              </Button>
+            </>
+          }
+          onOpenItem={handleOpenDeviceItem}
+          onTogglePin={handleTogglePin}
+          onReadPrinted={handleOpenViewer}
+          onClose={handleCloseDevice}
+          sealTarget={sealTargetFor(openDeviceItem?.id ?? null)}
+          onSeal={handleSealEvidence}
+          onRemoveSeal={handleRemoveSeal}
+        />
+      )}
+
       {viewerItem && (
         <DocumentViewerModal
           item={viewerItem}
-          isPinned={
-            (boardState.evidenceStates[viewerItem.id]?.status ??
-              viewerItem.status) === 'PINNED'
-          }
+          isPinned={isOnBoard(boardState.evidenceStates, viewerItem.id)}
           onTogglePin={handleTogglePin}
           onClose={() => setViewerEvidenceId(null)}
           siblingItems={viewerSiblings}
@@ -1416,6 +1681,9 @@ function RoomPreviewWorkspace({
           onClearHighlights={handleClearHighlights}
           onSaveQuickNote={handleAddDetectiveNote}
           onOpenNotebook={() => setNotebookOpen(true)}
+          sealTarget={sealTargetFor(viewerEvidenceRootId)}
+          onSeal={() => handleSealEvidence(viewerEvidenceRootId)}
+          onRemoveSeal={handleRemoveSeal}
         />
       )}
 
@@ -1474,7 +1742,7 @@ function RoomPreviewWorkspace({
         />
       )}
 
-      {!activeStory && activePasswordFolder && (
+      {!activeStory && activePasswordFolder && !deviceIds.has(activePasswordFolder.id) && (
         <Dialog
           eyebrow={`Hồ sơ bị khóa · ${activePasswordFolder.code}`}
           title={activePasswordFolder.title}
@@ -1495,48 +1763,7 @@ function RoomPreviewWorkspace({
             </>
           }
         >
-          <form
-            id="folder-password-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void handleFolderPasswordUnlock();
-            }}
-          >
-            {activePasswordFolder.description && (
-              <p className="text-base leading-[26px] text-ink-secondary">
-                {activePasswordFolder.description}
-              </p>
-            )}
-            {activePasswordFolder.passwordHint && (
-              <p className="mt-3 rounded-md border border-brass/40 bg-brass/10 px-3 py-2 text-sm leading-[22px] text-brass-soft">
-                {activePasswordFolder.passwordHint}
-              </p>
-            )}
-            {folderPasswordError && (
-              <p role="alert" className="mt-3 text-center text-sm text-danger">
-                {folderPasswordError}
-              </p>
-            )}
-            <label
-              htmlFor={usesDialLock ? undefined : 'folder-password'}
-              className="mt-4 block text-center text-sm text-ink-secondary"
-            >
-              {usesDialLock ? 'Xoay từng vòng số để đặt mã' : 'Nhập mã khóa'}. Nhập sai không bị trừ điểm.
-            </label>
-            {usesDialLock ? (
-              <PasswordDigitRoller value={folderPassword} onChange={setFolderPassword} />
-            ) : (
-              <PhonePasscodeInput
-                value={folderPassword}
-                onChange={(value) => {
-                  setFolderPassword(value);
-                  if (folderPasswordError) setFolderPasswordError(null);
-                }}
-                length={passwordDigitLength}
-                hasError={Boolean(folderPasswordError)}
-              />
-            )}
-          </form>
+          {passwordForm}
         </Dialog>
       )}
 
@@ -1610,7 +1837,6 @@ function RoomPreviewWorkspace({
           onExit={() => navigate('/cases')}
         />
       )}
-      {correctFeedbackVisible && <AnswerFeedbackStamp tone="correct" />}
 
       {confirming === 'new-game' && (
         <ConfirmDialog
@@ -1641,6 +1867,24 @@ function RoomPreviewWorkspace({
           </p>
           <p>Điểm, chặng, ghi chú và đoạn tô sáng không đổi.</p>
         </ConfirmDialog>
+      )}
+
+      {boardVisible && newFileIds.length > 0 && (
+        <NewFilesDialog
+          items={answerEvidence.filter((item) => newFileIds.includes(item.id))}
+          lockedCount={[...newPasswordFolderIds].filter((id) => !deviceIds.has(id)).length}
+          lockedDeviceCount={[...newPasswordFolderIds].filter((id) => deviceIds.has(id)).length}
+          onRead={(id) => {
+            setNewFileIds([]);
+            handleReadDocument(id);
+          }}
+          onOpenLibrary={() => {
+            setNewFileIds([]);
+            setAnswerPanelOpen(false);
+            setActivePanel('library');
+          }}
+          onClose={() => setNewFileIds([])}
+        />
       )}
 
       {undo && (

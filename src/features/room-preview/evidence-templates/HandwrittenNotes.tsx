@@ -1,6 +1,7 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useContext, useState, type CSSProperties, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
-import { ht } from './highlight';
+import { HighlightPage, ht } from './highlight';
+import { PreviewContext } from './paper';
 
 /** Khung chữ viết tay có nút đổi sang chữ in cho người khó đọc nét tay. */
 export function HandwritingFrame({
@@ -9,13 +10,16 @@ export function HandwritingFrame({
   children: (fontClass: string) => ReactNode;
 }) {
   const [printed, setPrinted] = useState(false);
+  const isPreview = useContext(PreviewContext);
   return (
     <div className="space-y-4">
-      <div className="mx-auto flex max-w-[640px] justify-end" data-no-zoom="true">
-        <Button variant="secondary" aria-pressed={printed} onClick={() => setPrinted(!printed)}>
-          {printed ? 'Xem dạng viết tay' : 'Xem dạng chữ in'}
-        </Button>
-      </div>
+      {!isPreview && (
+        <div className="mx-auto flex max-w-[640px] justify-end" data-no-zoom="true">
+          <Button variant="secondary" aria-pressed={printed} onClick={() => setPrinted(!printed)}>
+            {printed ? 'Xem dạng viết tay' : 'Xem dạng chữ in'}
+          </Button>
+        </div>
+      )}
       {children(printed ? 'font-dossier text-[17px]' : 'font-handwriting text-[21px]')}
     </div>
   );
@@ -40,7 +44,7 @@ export function NoteSheet({
 }) {
   return (
     <article
-      className={`relative mx-auto w-full pt-7 pb-6 leading-[34px] text-paper-pen shadow-paper ${SHEET[paper]} ${fontClass}`}
+      className={`ev-note relative mx-auto w-full pt-7 pb-6 leading-[34px] text-paper-pen shadow-paper ${SHEET[paper]} ${fontClass}`}
       style={ink ? { color: ink } : undefined}
     >
       {children}
@@ -68,44 +72,45 @@ export function HandwrittenNotes({
     <HandwritingFrame>
       {(fontClass) =>
         entries.map(({ page, index: pageIndex }) => (
-          <NoteSheet
-            key={pageIndex}
-            paper={page?.paper === 'sticky' || page?.paper === 'plain' ? page.paper : 'ruled'}
-            ink={page?.ink}
-            fontClass={fontClass}
-          >
-            {page?.blocks?.map((block: any, index: number) => {
-              if (block.t === 'blot') {
+          <HighlightPage key={pageIndex} index={pageIndex}>
+            <NoteSheet
+              paper={page?.paper === 'sticky' || page?.paper === 'plain' ? page.paper : 'ruled'}
+              ink={page?.ink}
+              fontClass={fontClass}
+            >
+              {page?.blocks?.map((block: any, index: number) => {
+                if (block.t === 'blot') {
+                  return (
+                    <span
+                      key={index}
+                      aria-hidden="true"
+                      className="ev-ink-blot"
+                      style={{ left: `${block.x ?? 50}%`, top: `${block.y ?? 50}%` } as CSSProperties}
+                    />
+                  );
+                }
                 return (
-                  <span
+                  <p
                     key={index}
-                    aria-hidden="true"
-                    className="ev-ink-blot"
-                    style={{ left: `${block.x ?? 50}%`, top: `${block.y ?? 50}%` } as CSSProperties}
-                  />
+                    className={[
+                      'break-words whitespace-pre-line',
+                      block.t === 'dt' ? 'text-right text-lg leading-[34px] opacity-85' : '',
+                      block.t === 'sg' ? 'pt-[34px] text-right text-2xl leading-[34px]' : '',
+                      block.t === 's' ? 'line-through decoration-2 opacity-80' : '',
+                      block.t === 'i' ? 'text-paper-stamp' : '',
+                    ].join(' ')}
+                  >
+                    {ht(block.text)}
+                  </p>
                 );
-              }
-              return (
-                <p
-                  key={index}
-                  className={[
-                    'break-words whitespace-pre-line',
-                    block.t === 'dt' ? 'text-right text-lg leading-[34px] opacity-85' : '',
-                    block.t === 'sg' ? 'pt-[34px] text-right text-2xl leading-[34px]' : '',
-                    block.t === 's' ? 'line-through decoration-2 opacity-80' : '',
-                    block.t === 'i' ? 'text-paper-stamp' : '',
-                  ].join(' ')}
-                >
-                  {ht(block.text)}
+              })}
+              {allPages.length > 1 && (
+                <p className="mt-3 text-right font-sans text-xs text-paper-ink-soft">
+                  Trang sổ {pageIndex + 1}/{allPages.length}
                 </p>
-              );
-            })}
-            {allPages.length > 1 && (
-              <p className="mt-3 text-right font-sans text-xs text-paper-ink-soft">
-                Trang sổ {pageIndex + 1}/{allPages.length}
-              </p>
-            )}
-          </NoteSheet>
+              )}
+            </NoteSheet>
+          </HighlightPage>
         ))
       }
     </HandwritingFrame>

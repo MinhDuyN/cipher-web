@@ -1,7 +1,8 @@
 import { Maximize2, Minimize2 } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useContext, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ht } from './highlight';
+import { PreviewContext } from './paper';
 import { LINE_HEIGHT, placeLabels, type Box, type LabelRequest } from './planLabels';
 
 const LAYERS = [
@@ -48,6 +49,7 @@ export function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
   const plan = data?.plan ?? data;
   const [hidden, setHidden] = useState<readonly LayerKey[]>([]);
   const [fitted, setFitted] = useState(false);
+  const isPreview = useContext(PreviewContext);
 
   const width = Number(plan?.size?.[0]) || 12;
   const height = Number(plan?.size?.[1]) || 9;
@@ -194,35 +196,37 @@ export function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
         </p>
       </header>
 
-      <div className="flex flex-wrap items-center gap-x-5 py-1 text-sm">
-        {LAYERS.filter(([key]) => available[key]).map(([key, text]) => (
-          <label key={key} className="flex min-h-11 cursor-pointer items-center gap-2">
-            <input
-              type="checkbox"
-              className="h-4 w-4 scheme-light accent-paper-pen"
-              checked={isOn(key)}
-              onChange={() =>
-                setHidden((current) =>
-                  current.includes(key) ? current.filter((item) => item !== key) : [...current, key],
-                )
-              }
-            />
-            {text}
-          </label>
-        ))}
-        <Button
-          variant="secondary"
-          className="border-paper-ink/50! text-paper-ink! hover:bg-kraft/50! sm:hidden!"
-          onClick={() => setFitted(!fitted)}
-        >
-          {fitted ? (
-            <Maximize2 className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Minimize2 className="h-4 w-4" aria-hidden="true" />
-          )}
-          {fitted ? 'Cỡ dễ đọc' : 'Vừa khung'}
-        </Button>
-      </div>
+      {!isPreview && (
+        <div className="flex flex-wrap items-center gap-x-5 py-1 text-sm">
+          {LAYERS.filter(([key]) => available[key]).map(([key, text]) => (
+            <label key={key} className="flex min-h-11 cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                className="h-4 w-4 scheme-light accent-paper-pen"
+                checked={isOn(key)}
+                onChange={() =>
+                  setHidden((current) =>
+                    current.includes(key) ? current.filter((item) => item !== key) : [...current, key],
+                  )
+                }
+              />
+              {text}
+            </label>
+          ))}
+          <Button
+            variant="secondary"
+            className="border-paper-ink/50! text-paper-ink! hover:bg-kraft/50! sm:hidden!"
+            onClick={() => setFitted(!fitted)}
+          >
+            {fitted ? (
+              <Maximize2 className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Minimize2 className="h-4 w-4" aria-hidden="true" />
+            )}
+            {fitted ? 'Cỡ dễ đọc' : 'Vừa khung'}
+          </Button>
+        </div>
+      )}
 
       <div className="overflow-x-auto border border-paper-ink/30 bg-white">
         <svg

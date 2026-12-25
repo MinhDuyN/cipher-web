@@ -1,9 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { BookOpenText, Check, CheckCircle2, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { SidePanel } from '@/components/ui/SidePanel';
-import { AnswerFeedbackStamp } from '@/features/room-preview/AnswerFeedbackStamp';
-import { EvidenceThumb } from '@/features/room-preview/EvidenceThumb';
+import { Dialog } from '@/components/ui/Dialog';
+import { AnswerFeedbackStamp, STAMP_DURATION_MS } from '@/features/room-preview/AnswerFeedbackStamp';
+import { EvidenceSlots } from '@/features/room-preview/EvidenceSeal';
 import { TaskHintSection } from '@/features/room-preview/TaskHintSection';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
@@ -26,10 +26,11 @@ export const EMPTY_ANSWER_DRAFT: AnswerDraft = {
 
 export interface AnswerOutcome {
   readonly correct: boolean;
-  readonly message?: string;
-  /** Vụ án kết thúc sau câu này. */
-  readonly done?: boolean;
 }
+
+/** Số chứng cứ câu này cần: đối chất luôn là một, nộp kết luận theo vụ án. */
+export const requiredEvidenceCount = (task: PlayerTaskView): number =>
+  task.type === 'confront' ? 1 : task.requiresEvidence ? task.minEvidence : 0;
 
 interface AnswerPanelProps {
   task: PlayerTaskView;
@@ -42,6 +43,8 @@ interface AnswerPanelProps {
   onSubmit: (draft: AnswerDraft) => Promise<AnswerOutcome>;
   onRequestHint: () => Promise<void>;
   onReadEvidence: (id: string) => void;
+  /** Đóng khung, ra bảng tìm tài liệu cho ô này. */
+  onPickEvidence: (slot: number) => void;
   /** Đi tiếp sau khi trả lời đúng. */
   onContinue: () => void;
   onClose: () => void;
@@ -52,46 +55,51 @@ function ChoiceGroup({
   name,
   options,
   value,
+  columns = false,
   onChange,
 }: {
   legend: string;
   name: string;
   options: readonly { id: string; label: string; note?: string }[];
   value: string;
+  /** Nhãn ngắn thì xếp hai cột cho đỡ phải cuộn. */
+  columns?: boolean;
   onChange: (id: string) => void;
 }) {
   return (
-    <fieldset className="space-y-2">
+    <fieldset>
       <legend className="mb-2 text-base font-semibold text-ink-primary">{legend}</legend>
-      {options.map((option) => (
-        <label
-          key={option.id}
-          className={[
-            'flex min-h-12 cursor-pointer items-start gap-3 rounded-[10px] border px-4 py-3 text-base leading-6 transition-colors',
-            value === option.id
-              ? 'border-brass bg-brass/15 text-ink-primary'
-              : 'border-hairline-strong bg-slate-panel text-ink-secondary hover:border-brass',
-          ].join(' ')}
-        >
-          <input
-            type="radio"
-            name={name}
-            value={option.id}
-            checked={value === option.id}
-            onChange={() => onChange(option.id)}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-brass"
-          />
-          <span>
-            {option.label}
-            {option.note && <span className="block text-sm text-ink-muted">{option.note}</span>}
-          </span>
-        </label>
-      ))}
+      <div className={`grid gap-2 ${columns ? 'sm:grid-cols-2' : ''}`}>
+        {options.map((option) => (
+          <label
+            key={option.id}
+            className={[
+              'flex min-h-12 cursor-pointer items-start gap-3 rounded-[10px] border px-4 py-3 text-base leading-6 transition-colors',
+              value === option.id
+                ? 'border-brass bg-brass/15 text-ink-primary'
+                : 'border-hairline-strong bg-charcoal text-ink-primary hover:border-brass',
+            ].join(' ')}
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option.id}
+              checked={value === option.id}
+              onChange={() => onChange(option.id)}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-brass"
+            />
+            <span>
+              {option.label}
+              {option.note && <span className="block text-sm text-ink-muted">{option.note}</span>}
+            </span>
+          </label>
+        ))}
+      </div>
     </fieldset>
   );
 }
 
-/** Khung trả lời chung cho mọi loại nhiệm vụ. Không che bảng trên máy tính. */
+/** Hộp trả lời giữa màn hình, chung cho mọi loại nhiệm vụ. Đóng ra xem bảng thì lựa chọn vẫn còn. */
 export function AnswerPanel({
   task,
   score,
@@ -103,19 +111,19 @@ export function AnswerPanel({
   onSubmit,
   onRequestHint,
   onReadEvidence,
+  onPickEvidence,
   onContinue,
   onClose,
 }: AnswerPanelProps) {
   const [password, setPassword] = useState('');
   const [isBusy, setIsBusy] = useState(false);
-  const [wrongMessage, setWrongMessage] = useState<string | null>(null);
+  const [isWrong, setIsWrong] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [stampVisible, setStampVisible] = useState(false);
-  const [verified, setVerified] = useState<AnswerOutcome | null>(null);
+  const [stamp, setStamp] = useState<{ id: number; tone: 'correct' | 'wrong' } | null>(null);
 
   const isConfront = task.type === 'confront';
   const needsPassword = (task.requiresPassword || task.type === 'password') && !task.passwordUnlocked;
-  const evidenceCount = isConfront ? 1 : task.requiresEvidence ? task.minEvidence : 0;
+  const evidenceCount = requiredEvidenceCount(task);
   const options = isConfront ? [] : task.options ?? [];
 
   const missing: string[] = [];
@@ -126,23 +134,16 @@ export function AnswerPanel({
   }
 
   const update = (patch: Partial<AnswerDraft>) => {
-    setWrongMessage(null);
+    setIsWrong(false);
     setError(null);
     onDraftChange({ ...draft, ...patch });
-  };
-
-  const toggleEvidence = (id: string) => {
-    const current = draft.evidenceIds;
-    if (current.includes(id)) update({ evidenceIds: current.filter((entry) => entry !== id) });
-    else if (evidenceCount === 1) update({ evidenceIds: [id] });
-    else if (current.length < evidenceCount) update({ evidenceIds: [...current, id] });
   };
 
   const run = async (action: () => Promise<void>, fallback: string) => {
     if (isBusy) return;
     setIsBusy(true);
     setError(null);
-    setWrongMessage(null);
+    setIsWrong(false);
     try {
       await action();
     } catch (caught) {
@@ -152,13 +153,20 @@ export function AnswerPanel({
     }
   };
 
+  /** Đóng dấu xong mới đi tiếp, để dấu không đè lên lời dẫn hay câu sau. */
+  const finishCorrect = async () => {
+    setStamp({ id: Date.now(), tone: 'correct' });
+    await new Promise((resolve) => window.setTimeout(resolve, STAMP_DURATION_MS));
+    onContinue();
+  };
+
   const handleUnlock = (event: FormEvent) => {
     event.preventDefault();
     if (!password.trim()) return;
     void run(async () => {
       await onUnlockPassword(password);
       setPassword('');
-      if (task.type === 'password') onContinue();
+      if (task.type === 'password') await finishCorrect();
     }, 'Không thể kiểm tra mật khẩu. Vui lòng thử lại.');
   };
 
@@ -167,63 +175,29 @@ export function AnswerPanel({
     void run(async () => {
       const outcome = await onSubmit(draft);
       if (outcome.correct) {
-        if (outcome.message) setVerified(outcome);
-        else onContinue();
+        await finishCorrect();
         return;
       }
-      setWrongMessage(outcome.message ?? 'Chưa chính xác. Hãy đối chiếu lại hồ sơ.');
-      setStampVisible(true);
-      window.setTimeout(() => setStampVisible(false), 3600);
+      setIsWrong(true);
+      setStamp({ id: Date.now(), tone: 'wrong' });
     }, 'Không thể gửi câu trả lời. Vui lòng thử lại.');
   };
 
   const handleClose = () => {
-    if (isBusy) return;
-    if (verified) onContinue();
-    else onClose();
+    if (!isBusy) onClose();
   };
 
-  const eyebrow = `Câu ${task.index}/${task.count}`;
-
-  if (verified) {
-    return (
-      <SidePanel
-        side="right"
-        eyebrow={eyebrow}
-        title="Đã xác minh"
-        closeLabel="Tiếp tục"
-        modal
-        onClose={handleClose}
-        footer={
-          <Button className="w-full" onClick={onContinue}>
-            {verified.done ? 'Xem phần kết' : 'Tiếp tục'}
-          </Button>
-        }
-      >
-        <div role="status" className="rounded-[10px] border border-success/60 bg-obsidian p-4">
-          <p className="flex items-center gap-2 text-base font-semibold text-success">
-            <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-            Chính xác
-          </p>
-          <p className="mt-2 text-base leading-[26px] whitespace-pre-line text-ink-primary">
-            {verified.message}
-          </p>
-        </div>
-      </SidePanel>
-    );
-  }
+  const eyebrow = `${task.requiresEvidence ? 'Nộp kết luận' : 'Trả lời'} · Câu ${task.index}/${task.count}`;
 
   let status: ReactNode = null;
   if (error) {
     status = <p role="alert" className="text-danger">{error}</p>;
-  } else if (wrongMessage) {
+  } else if (isWrong) {
+    // Chỉ báo sai và điểm trừ. Manh mối chỉ có ở phần Gợi ý.
     status = (
-      <div role="alert" className="max-h-40 overflow-y-auto">
-        <p className="font-semibold text-danger">
-          Chưa chính xác{task.wrongPenalty === undefined ? '' : `, trừ ${task.wrongPenalty} điểm`}.
-        </p>
-        <p className="mt-1 text-ink-primary">{wrongMessage}</p>
-      </div>
+      <p role="alert" className="font-semibold text-danger">
+        Chưa chính xác{task.wrongPenalty === undefined ? '' : `, đã trừ ${task.wrongPenalty} điểm`}.
+      </p>
     );
   }
 
@@ -231,15 +205,17 @@ export function AnswerPanel({
 
   return (
     <>
-      {stampVisible && <AnswerFeedbackStamp tone="wrong" />}
-      <SidePanel
-        side="right"
+      {stamp && (
+        <AnswerFeedbackStamp key={stamp.id} tone={stamp.tone} onDone={() => setStamp(null)} />
+      )}
+      <Dialog
+        size="lg"
         eyebrow={eyebrow}
-        title={task.requiresEvidence ? 'Nộp kết luận' : 'Trả lời'}
+        title={task.question}
         closeLabel="Đóng khung trả lời"
         onClose={handleClose}
         footer={
-          <div className="space-y-3 text-sm leading-[22px]">
+          <div className="w-full space-y-3 text-sm leading-[22px]">
             {status}
             {needsPassword ? (
               <p className="text-ink-secondary">Nhập sai mật khẩu không bị trừ điểm.</p>
@@ -261,29 +237,30 @@ export function AnswerPanel({
                     điểm
                   </span>
                 </p>
-                <Button
-                  variant="seal"
-                  className="w-full"
-                  disabled={missing.length > 0 || isBusy}
-                  onClick={handleSubmit}
-                >
-                  {missing.length === 0 && <Send className="h-4 w-4" aria-hidden="true" />}
-                  {isBusy
-                    ? 'Đang kiểm tra…'
-                    : missing.length > 0
-                      ? `Còn thiếu ${missing.join(', ')}`
-                      : 'Gửi câu trả lời'}
-                </Button>
+                <div className="flex flex-col-reverse gap-2 sm:flex-row">
+                  <Button variant="secondary" disabled={isBusy} onClick={handleClose}>
+                    Xem lại bảng
+                  </Button>
+                  <Button
+                    variant="seal"
+                    className="flex-1"
+                    disabled={missing.length > 0 || isBusy}
+                    onClick={handleSubmit}
+                  >
+                    {missing.length === 0 && <Send className="h-4 w-4" aria-hidden="true" />}
+                    {isBusy
+                      ? 'Đang kiểm tra…'
+                      : missing.length > 0
+                        ? `Còn thiếu ${missing.join(', ')}`
+                        : 'Gửi câu trả lời'}
+                  </Button>
+                </div>
               </>
             )}
           </div>
         }
       >
         <div className="space-y-6">
-          <p className="font-serif text-xl leading-[30px] font-semibold text-ink-primary">
-            {task.question}
-          </p>
-
           {task.statement && (
             <blockquote className="rounded-[10px] border border-brass/50 bg-obsidian p-4">
               <p className="text-sm text-brass-soft">
@@ -325,6 +302,7 @@ export function AnswerPanel({
               name="answer-suspect"
               options={suspectOptions.map(({ id, label, roleNote }) => ({ id, label, note: roleNote }))}
               value={draft.suspectId}
+              columns
               onChange={(suspectId) => update({ suspectId })}
             />
           )}
@@ -340,64 +318,20 @@ export function AnswerPanel({
           )}
 
           {!needsPassword && evidenceCount > 0 && (
-            <section>
-              <h3 className="text-base font-semibold text-ink-primary">
-                {isConfront ? 'Chứng cứ bác lời khai' : 'Chứng cứ chứng minh'}
-              </h3>
-              <p aria-live="polite" className="mt-1 text-sm text-ink-secondary">
-                Đã chọn {draft.evidenceIds.length}/{evidenceCount}.
-                {evidenceCount > 1 && draft.evidenceIds.length === evidenceCount &&
-                  ' Muốn đổi thì bỏ chọn một tài liệu trước.'}
-              </p>
-              <ul className="mt-3 space-y-2">
-                {evidence.map((item) => {
-                  const selected = draft.evidenceIds.includes(item.id);
-                  return (
-                    <li
-                      key={item.id}
-                      className={[
-                        'flex items-stretch rounded-[10px] border transition-colors',
-                        selected
-                          ? 'border-brass bg-brass/15'
-                          : 'border-hairline-strong bg-slate-panel hover:border-brass',
-                      ].join(' ')}
-                    >
-                      <button
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => toggleEvidence(item.id)}
-                        className="flex min-w-0 flex-1 items-center gap-3 rounded-l-[10px] p-2.5 text-left"
-                      >
-                        <span
-                          className={[
-                            'flex h-5 w-5 shrink-0 items-center justify-center rounded border',
-                            selected ? 'border-brass bg-brass text-on-brass' : 'border-control',
-                          ].join(' ')}
-                        >
-                          {selected && <Check className="h-4 w-4" aria-hidden="true" />}
-                        </span>
-                        <EvidenceThumb item={item} />
-                        <span className="min-w-0">
-                          <span className="block font-mono text-xs text-ink-muted">{item.code}</span>
-                          <span className="block text-base leading-6 font-medium text-ink-primary">
-                            {item.title}
-                          </span>
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onReadEvidence(item.id)}
-                        aria-label={`Đọc lại ${item.title}`}
-                        className="flex w-18 shrink-0 flex-col items-center justify-center gap-1 rounded-r-[10px] border-l border-hairline text-xs font-medium text-ink-secondary transition-colors hover:bg-slate-hover hover:text-ink-primary"
-                      >
-                        <BookOpenText className="h-5 w-5" aria-hidden="true" />
-                        Đọc lại
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+            <EvidenceSlots
+              title={isConfront ? 'Chứng cứ bác lời khai' : 'Chứng cứ chứng minh'}
+              count={evidenceCount}
+              evidenceIds={draft.evidenceIds}
+              evidence={evidence}
+              onPick={onPickEvidence}
+              onRead={onReadEvidence}
+              onRemove={(slot) =>
+                onDraftChange({
+                  ...draft,
+                  evidenceIds: draft.evidenceIds.filter((_, index) => index !== slot),
+                })
+              }
+            />
           )}
 
           <TaskHintSection
@@ -423,7 +357,7 @@ export function AnswerPanel({
             </div>
           )}
         </div>
-      </SidePanel>
+      </Dialog>
     </>
   );
 }

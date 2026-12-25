@@ -5,6 +5,7 @@ import {
   LogOut,
   Send,
   Settings,
+  Target,
   Trophy,
   type LucideIcon,
 } from 'lucide-react';
@@ -18,6 +19,8 @@ interface CommandBarProps {
   caseHeader: PlayerRoomCaseHeader;
   task: Pick<PlayerTaskView, 'index' | 'count'> | null;
   newEvidenceCount: number;
+  /** Vừa có tài liệu mới mà chưa mở Hồ sơ. */
+  libraryAttention: boolean;
   activePanel: ActiveRoomPanel;
   settingsOpen: boolean;
   settings: RoomSettings;
@@ -42,10 +45,12 @@ interface ToolButtonProps {
   ariaLabel: string;
   expanded?: boolean;
   badge?: number;
+  /** Nháy cho tới khi được mở. */
+  attention?: boolean;
   onClick: () => void;
 }
 
-function ToolButton({ icon: Icon, label, ariaLabel, expanded, badge = 0, onClick }: ToolButtonProps) {
+function ToolButton({ icon: Icon, label, ariaLabel, expanded, badge = 0, attention = false, onClick }: ToolButtonProps) {
   return (
     <button
       type="button"
@@ -56,6 +61,7 @@ function ToolButton({ icon: Icon, label, ariaLabel, expanded, badge = 0, onClick
       className={[
         'relative inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors',
         label ? 'xl:px-3' : '',
+        attention ? 'new-flash' : '',
         expanded
           ? 'bg-brass/20 text-brass-soft'
           : 'text-ink-secondary hover:bg-slate-hover hover:text-ink-primary',
@@ -73,13 +79,15 @@ function ToolButton({ icon: Icon, label, ariaLabel, expanded, badge = 0, onClick
 }
 
 /**
- * Thanh trên của phòng điều tra. Câu hỏi đang làm luôn hiện đủ, không cắt.
+ * Thanh trên của phòng điều tra. Câu hỏi đang làm nằm trong khung nổi ở giữa, luôn hiện đủ,
+ * nút trả lời nằm ngay cạnh; đổi câu thì khung sáng lên vài nhịp.
  * Dưới 1024px chỉ còn câu hỏi và điểm; công cụ nằm ở RoomMobileNav.
  */
 export function CommandBar({
   caseHeader,
   task,
   newEvidenceCount,
+  libraryAttention,
   activePanel,
   settingsOpen,
   settings,
@@ -111,29 +119,45 @@ export function CommandBar({
         >
           C/
         </Link>
-        <div className="hidden w-44 shrink-0 lg:block">
+        <div className="hidden w-44 shrink-0 xl:block">
           <p className="truncate font-serif text-base leading-6 font-semibold text-ink-primary" title={caseHeader.caseTitle}>
             {caseHeader.caseTitle}
           </p>
           <p className="text-xs text-ink-muted">{caseHeader.caseCode}</p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onTogglePanel('mission')}
-          aria-expanded={activePanel === 'mission'}
-          title="Mở bảng nhiệm vụ"
-          className="min-w-0 flex-1 rounded-md text-left transition-colors hover:bg-slate-hover lg:border-l-2 lg:border-brass lg:px-3 lg:py-1"
-        >
-          <span className="block text-xs font-semibold text-brass-soft max-lg:mb-1 max-lg:pr-24">{progressLabel}</span>
-          <span className="block text-[15px] leading-[21px] font-semibold text-ink-primary lg:text-sm lg:leading-[18px]">
-            {caseHeader.currentMissionTitle}
-          </span>
-        </button>
+        <div className="flex min-w-0 flex-1 justify-center">
+          <div
+            key={`${progressLabel}:${caseHeader.currentMissionTitle}`}
+            className="mission-callout flex w-full max-w-[860px] items-center gap-3 rounded-[10px] border-2 border-brass bg-[#2d2517] lg:pr-3"
+          >
+            <button
+              type="button"
+              onClick={() => onTogglePanel('mission')}
+              aria-expanded={activePanel === 'mission'}
+              title="Mở bảng nhiệm vụ"
+              className="min-w-0 flex-1 rounded-lg px-3 py-2 text-left transition-colors hover:bg-brass/10 lg:px-4"
+            >
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-brass-soft max-lg:pr-20">
+                <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {task ? `Nhiệm vụ · ${progressLabel}` : progressLabel}
+              </span>
+              <span className="mt-0.5 block font-serif text-[17px] leading-6 font-semibold text-ink-primary xl:text-xl xl:leading-7">
+                {caseHeader.currentMissionTitle}
+              </span>
+            </button>
+            {task && (
+              <Button variant="seal" className="shrink-0 max-lg:hidden" onClick={onOpenSubmit}>
+                <Send className="h-4 w-4" aria-hidden="true" />
+                {submissionRequired ? 'Nộp kết luận' : 'Trả lời'}
+              </Button>
+            )}
+          </div>
+        </div>
 
         <p
           key={score}
-          className="score-bump flex shrink-0 items-center gap-1.5 rounded-md px-1 font-mono text-base leading-5 font-bold text-brass-soft max-lg:pointer-events-none max-lg:absolute max-lg:top-2 max-lg:right-3"
+          className="score-bump flex shrink-0 items-center gap-1.5 rounded-md px-1 font-mono text-base leading-5 font-bold text-brass-soft max-lg:pointer-events-none max-lg:absolute max-lg:top-4 max-lg:right-5"
           title="Điểm điều tra"
         >
           <Trophy className="h-4 w-4 text-brass" aria-hidden="true" />
@@ -148,6 +172,7 @@ export function CommandBar({
             ariaLabel="Mở hồ sơ"
             expanded={activePanel === 'library'}
             badge={newEvidenceCount}
+            attention={libraryAttention}
             onClick={() => onTogglePanel('library')}
           />
           <ToolButton
@@ -171,10 +196,6 @@ export function CommandBar({
             onClick={onToggleSettings}
           />
           <ToolButton icon={LogOut} ariaLabel="Lưu và thoát" onClick={onOpenExit} />
-          <Button variant="seal" className="ml-2" onClick={onOpenSubmit} disabled={!task}>
-            <Send className="h-4 w-4" aria-hidden="true" />
-            {submissionRequired ? 'Nộp kết luận' : 'Trả lời'}
-          </Button>
         </div>
       </div>
 

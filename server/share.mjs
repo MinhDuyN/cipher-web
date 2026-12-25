@@ -18,7 +18,8 @@ const freePort = () => new Promise((ok, fail) => {
 });
 
 // Vụ án bạn bè được thấy. Vụ chưa đủ ảnh thì để ngoài danh sách này.
-const SHARED_CASES = ['case-001-dem-mua-ben-co-chin', 'case-002-con-cua-me'];
+//const SHARED_CASES = ['case-001-dem-mua-ben-co-chin', 'case-002-con-cua-me'];
+const SHARED_CASES = ['case-001-dem-mua-ben-co-chin'];
 
 const directory = join(import.meta.dirname, 'share');
 

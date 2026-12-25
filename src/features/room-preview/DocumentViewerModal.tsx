@@ -27,13 +27,17 @@ import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { AssetImage } from '@/components/ui/AssetImage';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { EvidenceTemplateDocument } from './EvidenceTemplateDocument';
-import { HighlightedText } from './evidence-templates/highlight';
+import { anchorsFromRange, HighlightContext, HighlightedText } from './evidence-templates/highlight';
+import { SealStrip, type SealTarget } from './EvidenceSeal';
 import { PAPER_CLASS } from './evidence-templates/paper';
 import {
+  addHighlights,
   extractCharacterPortraitMeta,
   getEvidenceInternalPageInfo,
   normalizeBaseEvidenceCode,
-  splitSelectionIntoHighlightPhrases,
+  removeHighlight,
+  type HighlightAnchor,
+  type HighlightEntry,
 } from './detectiveWorkspaceUtils';
 
 export interface QuickNoteDraftPayload {
@@ -60,16 +64,22 @@ interface DocumentViewerModalProps {
   nextDocument?: DocumentNeighbor | null;
   /** Chuyển sang một tài liệu khác, cùng nhóm hay không. */
   onSelectDocument?: (id: string) => void;
-  highlightsByEvidence?: Readonly<Record<string, readonly string[]>>;
-  onAddHighlights?: (evidenceId: string, phrases: readonly string[]) => void;
-  onRemoveHighlight?: (evidenceId: string, phrase: string) => void;
+  highlightsByEvidence?: Readonly<Record<string, readonly HighlightEntry[]>>;
+  onAddHighlights?: (evidenceId: string, entries: readonly HighlightEntry[]) => void;
+  onRemoveHighlight?: (evidenceId: string, entry: HighlightEntry) => void;
   onClearHighlights?: (evidenceId: string) => void;
   onSaveQuickNote?: (payload: QuickNoteDraftPayload) => void;
   onOpenNotebook?: () => void;
+  /** Có khi người chơi đang tìm chứng cứ để nộp. */
+  sealTarget?: SealTarget | null;
+  onSeal?: () => void;
+  onRemoveSeal?: (slot: number) => void;
 }
 
 interface FloatingSelectionState {
   readonly rawText: string;
+  /** Tính ngay lúc chọn, vì bấm nút trên cảm ứng làm mất vùng chọn. */
+  readonly anchors: readonly HighlightAnchor[];
   readonly evidenceId: string;
   readonly evidenceCode: string;
   readonly evidenceTitle: string;
@@ -113,11 +123,14 @@ export function DocumentViewerModal({
   onClearHighlights,
   onSaveQuickNote,
   onOpenNotebook,
+  sealTarget,
+  onSeal,
+  onRemoveSeal,
 }: DocumentViewerModalProps) {
   const [docZoom, setDocZoom] = useState(1);
   const [activePage, setActivePage] = useState<number>(0);
   const [viewAll, setViewAll] = useState<boolean>(false);
-  const [localHighlights, setLocalHighlights] = useState<Record<string, string[]>>({});
+  const [localHighlights, setLocalHighlights] = useState<Record<string, HighlightEntry[]>>({});
   const [selectionToolbar, setSelectionToolbar] =
     useState<FloatingSelectionState | null>(null);
   const [quickNoteComposerOpen, setQuickNoteComposerOpen] = useState(false);
@@ -265,37 +278,34 @@ export function DocumentViewerModal({
   });
 
   const getHighlightsFor = useCallback(
-    (evidenceId: string): readonly string[] =>
+    (evidenceId: string): readonly HighlightEntry[] =>
       highlightsByEvidence?.[evidenceId] ?? localHighlights[evidenceId] ?? [],
     [highlightsByEvidence, localHighlights],
   );
 
-  const handleAddHighlightPhrases = useCallback(
-    (evidenceId: string, phrases: readonly string[]) => {
-      if (phrases.length === 0) return;
+  const handleAddHighlights = useCallback(
+    (evidenceId: string, entries: readonly HighlightEntry[]) => {
+      if (entries.length === 0) return;
       if (onAddHighlights) {
-        onAddHighlights(evidenceId, phrases);
+        onAddHighlights(evidenceId, entries);
       } else {
-        setLocalHighlights((prev) => {
-          const existing = prev[evidenceId] ?? [];
-          const merged = Array.from(new Set([...existing, ...phrases]));
-          return { ...prev, [evidenceId]: merged };
-        });
+        setLocalHighlights((prev) => ({
+          ...prev,
+          [evidenceId]: addHighlights(prev[evidenceId] ?? [], entries),
+        }));
       }
     },
     [onAddHighlights],
   );
 
-  const handleRemoveHighlightPhrase = useCallback(
-    (evidenceId: string, phrase: string) => {
+  const handleRemoveHighlight = useCallback(
+    (evidenceId: string, entry: HighlightEntry) => {
       if (onRemoveHighlight) {
-        onRemoveHighlight(evidenceId, phrase);
+        onRemoveHighlight(evidenceId, entry);
       } else {
         setLocalHighlights((prev) => ({
           ...prev,
-          [evidenceId]: (prev[evidenceId] ?? []).filter(
-            (entry) => entry.toLowerCase() !== phrase.toLowerCase(),
-          ),
+          [evidenceId]: removeHighlight(prev[evidenceId] ?? [], entry),
         }));
       }
     },
@@ -356,6 +366,10 @@ export function DocumentViewerModal({
 
     setSelectionToolbar({
       rawText,
+      anchors: anchorsFromRange(
+        range,
+        container.querySelector(`[data-ev-section-id="${CSS.escape(targetItem.id)}"]`) ?? container,
+      ),
       evidenceId: targetItem.id,
       evidenceCode: targetItem.code,
       evidenceTitle: targetItem.title,
@@ -424,8 +438,7 @@ export function DocumentViewerModal({
 
   const handleApplyHighlightFromSelection = () => {
     if (!selectionToolbar) return;
-    const phrases = splitSelectionIntoHighlightPhrases(selectionToolbar.rawText);
-    handleAddHighlightPhrases(selectionToolbar.evidenceId, phrases);
+    handleAddHighlights(selectionToolbar.evidenceId, selectionToolbar.anchors);
     window.getSelection()?.removeAllRanges();
     setSelectionToolbar(null);
     setQuickNoteComposerOpen(false);
@@ -435,8 +448,7 @@ export function DocumentViewerModal({
   const handleConfirmQuickNote = (alsoHighlight: boolean) => {
     if (!selectionToolbar) return;
     if (alsoHighlight) {
-      const phrases = splitSelectionIntoHighlightPhrases(selectionToolbar.rawText);
-      handleAddHighlightPhrases(selectionToolbar.evidenceId, phrases);
+      handleAddHighlights(selectionToolbar.evidenceId, selectionToolbar.anchors);
     }
     const noteText =
       quickNoteComment.trim() ||
@@ -482,9 +494,7 @@ export function DocumentViewerModal({
           assetUrl={primaryAssetUrl}
           activePage={pageFilter}
           highlights={evHighlights}
-          onRemoveHighlight={(phrase) =>
-            handleRemoveHighlightPhrase(targetItem.id, phrase)
-          }
+          onRemoveHighlight={(entry) => handleRemoveHighlight(targetItem.id, entry)}
           expandedFrames={viewAll}
         />
       );
@@ -545,11 +555,18 @@ export function DocumentViewerModal({
             Nội dung tài liệu · {targetItem.code}
           </p>
           <div className="mt-3.5 space-y-3.5">
-            {paragraphs.map((line, index) => (
-              <p key={index}>
-                <HighlightedText text={line} />
-              </p>
-            ))}
+            <HighlightContext.Provider
+              value={{
+                entries: evHighlights,
+                onRemove: (entry) => handleRemoveHighlight(targetItem.id, entry),
+              }}
+            >
+              {paragraphs.map((line, index) => (
+                <p key={index}>
+                  <HighlightedText text={line} />
+                </p>
+              ))}
+            </HighlightContext.Provider>
           </div>
         </div>
       </div>
@@ -698,17 +715,17 @@ export function DocumentViewerModal({
           </div>
 
           <Button
-            variant="icon"
-            className={isPinned ? 'text-brass' : ''}
+            variant="ghost"
+            className={`shrink-0 whitespace-nowrap max-sm:px-2.5 ${isPinned ? 'text-brass-soft!' : ''}`}
             onClick={() => onTogglePin(item.id)}
-            aria-label={isPinned ? 'Gỡ khỏi bảng' : 'Ghim lên bảng'}
-            title={isPinned ? 'Gỡ khỏi bảng' : 'Ghim lên bảng'}
+            title={isPinned ? 'Gỡ khỏi bảng, đưa về Hồ sơ' : 'Ghim lên bảng'}
           >
             {isPinned ? (
               <PinOff className="h-5 w-5" aria-hidden="true" />
             ) : (
               <Pin className="h-5 w-5" aria-hidden="true" />
             )}
+            {isPinned ? 'Bỏ ghim' : 'Ghim'}
           </Button>
           <Button variant="icon" onClick={onClose} aria-label="Đóng tài liệu">
             <X className="h-5 w-5" aria-hidden="true" />
@@ -825,6 +842,10 @@ export function DocumentViewerModal({
           </div>
         )}
 
+        {sealTarget && onSeal && onRemoveSeal && !isCharacter && (
+          <SealStrip key={item.id} target={sealTarget} onSeal={onSeal} onRemove={onRemoveSeal} />
+        )}
+
         {(previousStep || nextStep) && (
           <nav
             aria-label="Chuyển trang và tài liệu"
@@ -886,8 +907,9 @@ export function DocumentViewerModal({
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
+                disabled={selectionToolbar.anchors.length === 0}
                 onClick={handleApplyHighlightFromSelection}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-paper-mark px-3 text-sm font-semibold text-on-brass hover:brightness-95"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-paper-mark px-3 text-sm font-semibold text-on-brass hover:brightness-95 disabled:opacity-50"
               >
                 <Highlighter className="h-4 w-4" />
                 Tô sáng

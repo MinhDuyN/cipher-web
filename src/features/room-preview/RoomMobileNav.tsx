@@ -19,6 +19,8 @@ interface RoomMobileNavProps {
   caseCode: string;
   activePanel: ActiveRoomPanel;
   newEvidenceCount: number;
+  /** Vừa có tài liệu mới mà chưa mở Hồ sơ. */
+  libraryAttention: boolean;
   notebookOpen: boolean;
   notebookCount: number;
   taskAvailable: boolean;
@@ -36,10 +38,12 @@ interface NavItemProps {
   ariaLabel: string;
   expanded: boolean;
   badge?: number;
+  /** Nháy cho tới khi được mở. */
+  attention?: boolean;
   onClick: () => void;
 }
 
-function NavItem({ icon: Icon, label, ariaLabel, expanded, badge = 0, onClick }: NavItemProps) {
+function NavItem({ icon: Icon, label, ariaLabel, expanded, badge = 0, attention = false, onClick }: NavItemProps) {
   return (
     <button
       type="button"
@@ -49,6 +53,7 @@ function NavItem({ icon: Icon, label, ariaLabel, expanded, badge = 0, onClick }:
       className={[
         'relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium',
         expanded ? 'text-brass-soft' : 'text-ink-secondary',
+        attention ? 'new-flash z-10 rounded-md' : '',
       ].join(' ')}
     >
       <Icon className="h-5 w-5" aria-hidden="true" />
@@ -68,6 +73,7 @@ export function RoomMobileNav({
   caseCode,
   activePanel,
   newEvidenceCount,
+  libraryAttention,
   notebookOpen,
   notebookCount,
   taskAvailable,
@@ -103,6 +109,7 @@ export function RoomMobileNav({
           ariaLabel="Mở hồ sơ"
           expanded={activePanel === 'library'}
           badge={newEvidenceCount}
+          attention={libraryAttention}
           onClick={() => onTogglePanel('library')}
         />
         <button

@@ -39,14 +39,6 @@ export function MissionPanel({
       title="Nhiệm vụ"
       closeLabel="Đóng bảng nhiệm vụ"
       onClose={onClose}
-      footer={
-        task && (
-          <Button variant="seal" className="w-full" onClick={onOpenSubmit}>
-            <Send className="h-4 w-4" aria-hidden="true" />
-            {submissionRequired ? 'Nộp kết luận' : 'Trả lời'}
-          </Button>
-        )
-      }
     >
       <ol className="space-y-4">
         {missions.map((mission) => {
@@ -122,6 +114,10 @@ export function MissionPanel({
                     </p>
                   )}
                   <p className="mt-2 text-sm leading-[22px] text-ink-secondary">{describeTask(task)}</p>
+                  <Button variant="seal" className="mt-4 w-full" onClick={onOpenSubmit}>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    {submissionRequired ? 'Nộp kết luận' : 'Trả lời câu này'}
+                  </Button>
                 </>
               )}
             </li>

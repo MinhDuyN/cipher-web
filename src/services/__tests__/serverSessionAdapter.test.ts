@@ -116,6 +116,28 @@ describe('server session asset mapping', () => {
     }]);
   });
 
+  it('keeps the device and app of a document only when the folder is a device', () => {
+    const evidence = (id: string, folder: string) => ({
+      id, code: id.toUpperCase(), folder, stage: 0, type: 'document', title: id, summary: '',
+      documentTypeLabel: '', timestampLabel: '', contentMarkdown: '', isNew: true, app: 'mail', assets: [],
+    });
+    const bundle = mapServerViewToPlayerSessionBundle({
+      sessionId: 's', stage: 0, score: 0, done: false, board: {}, stageTitle: '',
+      case: { id: 'c', code: 'C', title: 'C', stageCount: 1, intro: [], uiAssets: { intro: [], transitions: [], ending: [] } },
+      folders: [],
+      people: [],
+      devices: [{ id: 'tb01', code: 'TB-01', title: 'Điện thoại', device: 'phone', locked: false }],
+      progress: { viewed: 0, total: 2 },
+      evidence: [evidence('ev001', 'tb01'), evidence('ev002', 'hs01')],
+      task: null, recaps: [], ending: null,
+    } as unknown as ServerView);
+
+    expect(bundle.devices).toHaveLength(1);
+    expect(bundle.evidenceItems[0]).toMatchObject({ deviceId: 'tb01', app: 'mail' });
+    expect(bundle.evidenceItems[1]).not.toHaveProperty('deviceId');
+    expect(bundle.evidenceItems[1]).not.toHaveProperty('app');
+  });
+
   it('preserves API asset references and maps camera evidence into scene cards', () => {
     const expires = Date.now() + 10 * 60 * 1000;
     const expiresAt = new Date(expires).toISOString();

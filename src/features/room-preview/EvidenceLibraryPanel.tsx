@@ -1,7 +1,8 @@
 import { Fragment, useMemo, useState } from 'react';
-import { Lock, Pin, PinOff, Search } from 'lucide-react';
+import { Check, Lock, Pin, Search, Stamp } from 'lucide-react';
 import { SidePanel } from '@/components/ui/SidePanel';
 import { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
+import { isUnread } from '@/features/room-preview/detectiveWorkspaceUtils';
 import { EvidenceThumb } from '@/features/room-preview/EvidenceThumb';
 import type {
   PlayerEvidenceDTO,
@@ -10,19 +11,23 @@ import type {
 } from '@/types/domain';
 
 interface EvidenceLibraryPanelProps {
+  /** Tài liệu chưa nằm trên bảng, kèm các mục còn khóa. */
   evidenceItems: readonly PlayerEvidenceDTO[];
+  /** Số tài liệu đã ghim ra bảng, không còn trong danh sách này. */
+  onBoardCount: number;
   evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
+  /** Các chứng cứ đã đóng dấu khi đang tìm chứng cứ; `null` là chơi bình thường. */
+  pickedIds?: readonly string[] | null;
   onOpenViewer: (id: string) => void;
   onTogglePin: (id: string) => void;
   onClose: () => void;
 }
 
-type LibraryFilter = 'all' | 'new' | 'pinned';
+type LibraryFilter = 'all' | 'new';
 
 const FILTERS: readonly { key: LibraryFilter; label: string; empty: string }[] = [
-  { key: 'all', label: 'Tất cả', empty: 'Chưa có tài liệu nào.' },
+  { key: 'all', label: 'Tất cả', empty: 'Mọi tài liệu đã mở đều ở trên bảng.' },
   { key: 'new', label: 'Mới', empty: 'Bạn đã đọc hết tài liệu mới.' },
-  { key: 'pinned', label: 'Đã ghim', empty: 'Chưa ghim tài liệu nào lên bảng.' },
 ];
 
 /** Bỏ dấu để gõ "so truc" vẫn ra "Sổ trực". */
@@ -35,7 +40,9 @@ const toSearchKey = (text: string) =>
 
 export function EvidenceLibraryPanel({
   evidenceItems,
+  onBoardCount,
   evidenceStates,
+  pickedIds = null,
   onOpenViewer,
   onTogglePin,
   onClose,
@@ -43,8 +50,7 @@ export function EvidenceLibraryPanel({
   const [filter, setFilter] = useState<LibraryFilter>('all');
   const [query, setQuery] = useState('');
 
-  const statusOf = (item: UnlockedPlayerEvidenceDTO) =>
-    evidenceStates[item.id]?.status ?? item.status;
+  const isNew = (item: UnlockedPlayerEvidenceDTO) => isUnread(item, evidenceStates[item.id]);
 
   const unlocked = useMemo(
     () =>
@@ -57,8 +63,7 @@ export function EvidenceLibraryPanel({
 
   const byFilter: Record<LibraryFilter, UnlockedPlayerEvidenceDTO[]> = {
     all: unlocked,
-    new: unlocked.filter((item) => statusOf(item) === 'NEW'),
-    pinned: unlocked.filter((item) => statusOf(item) === 'PINNED'),
+    new: unlocked.filter(isNew),
   };
 
   const searchKey = toSearchKey(query.trim());
@@ -68,12 +73,12 @@ export function EvidenceLibraryPanel({
 
   // Tài liệu chưa đọc lên đầu, phần còn lại xếp theo loại; loại trống không hiện.
   const sections = [
-    { key: 'new', label: 'Chưa đọc', items: visible.filter((item) => statusOf(item) === 'NEW') },
+    { key: 'new', label: 'Chưa đọc', items: visible.filter(isNew) },
     ...EVIDENCE_CATEGORY_META.map((category) => ({
       key: category.key,
       label: category.label,
       items: visible.filter(
-        (item) => item.category === category.key && statusOf(item) !== 'NEW',
+        (item) => item.category === category.key && !isNew(item),
       ),
     })),
   ].filter((section) => section.items.length > 0);
@@ -96,7 +101,7 @@ export function EvidenceLibraryPanel({
           />
         </label>
 
-        <div role="group" aria-label="Lọc tài liệu" className="grid grid-cols-3 gap-1 rounded-md bg-obsidian p-1">
+        <div role="group" aria-label="Lọc tài liệu" className="grid grid-cols-2 gap-1 rounded-md bg-obsidian p-1">
           {FILTERS.map(({ key, label }) => (
             <button
               key={key}
@@ -119,12 +124,12 @@ export function EvidenceLibraryPanel({
       {sections.length === 0 ? (
         <p role="status" className="py-10 text-center text-base text-ink-secondary">
           {searchKey
-            ? `Không có tài liệu nào khớp “${query.trim()}”.`
+            ? `Không có tài liệu nào khớp “${query.trim()}” trong Hồ sơ.`
             : FILTERS.find((entry) => entry.key === filter)?.empty}
         </p>
       ) : (
         // Một danh sách phẳng: tài liệu vừa đọc đổi chỗ mà nút của nó không bị tạo lại, giữ được tiêu điểm.
-        <ul className="mt-5 space-y-2">
+        <ul className="mt-5 space-y-3">
           {sections.map((section) => (
             <Fragment key={section.key}>
               <li className="pt-3 first:pt-0">
@@ -142,7 +147,13 @@ export function EvidenceLibraryPanel({
                   key={item.id}
                   item={item}
                   isNew={section.key === 'new'}
-                  isPinned={statusOf(item) === 'PINNED'}
+                  pick={
+                    !pickedIds || item.category === 'character'
+                      ? null
+                      : pickedIds.includes(item.id)
+                        ? 'chosen'
+                        : 'candidate'
+                  }
                   onOpenViewer={onOpenViewer}
                   onTogglePin={onTogglePin}
                 />
@@ -152,8 +163,14 @@ export function EvidenceLibraryPanel({
         </ul>
       )}
 
+      {onBoardCount > 0 && (
+        <p className="mt-5 flex items-start gap-2 text-sm text-ink-muted">
+          <Pin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          {onBoardCount} tài liệu đang ở trên bảng. Mở thẻ rồi bấm “Bỏ ghim” để đưa về đây.
+        </p>
+      )}
       {lockedCount > 0 && (
-        <p className="mt-5 flex items-center gap-2 text-sm text-ink-muted">
+        <p className="mt-2 flex items-center gap-2 text-sm text-ink-muted">
           <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
           Còn {lockedCount} tài liệu chưa mở.
         </p>
@@ -165,21 +182,27 @@ export function EvidenceLibraryPanel({
 interface LibraryRowProps {
   item: UnlockedPlayerEvidenceDTO;
   isNew: boolean;
-  isPinned: boolean;
+  pick: 'candidate' | 'chosen' | null;
   onOpenViewer: (id: string) => void;
   onTogglePin: (id: string) => void;
 }
 
-function LibraryRow({ item, isNew, isPinned, onOpenViewer, onTogglePin }: LibraryRowProps) {
+function LibraryRow({ item, isNew, pick, onOpenViewer, onTogglePin }: LibraryRowProps) {
   const isCharacter = item.category === 'character';
 
   return (
     <li
       className={[
-        'flex items-stretch rounded-[10px] border bg-slate-panel transition-colors hover:border-brass',
-        isNew ? 'border-brass/60' : 'border-hairline',
+        'group relative flex items-stretch rounded-[10px] border bg-slate-panel transition-colors hover:border-brass',
+        pick ? 'hover:bg-slate-hover hover:outline-2 hover:outline-brass' : '',
+        isNew ? 'new-flash border-danger' : 'border-hairline',
       ].join(' ')}
     >
+      {isNew && (
+        <span className="pointer-events-none absolute -top-2 right-14 z-10 rounded-[3px] bg-seal px-2 text-xs leading-5 font-bold text-on-seal shadow-card">
+          MỚI
+        </span>
+      )}
       <button
         type="button"
         onClick={() => onOpenViewer(item.id)}
@@ -187,16 +210,27 @@ function LibraryRow({ item, isNew, isPinned, onOpenViewer, onTogglePin }: Librar
       >
         <EvidenceThumb item={item} />
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2 text-xs text-ink-muted">
-            <span className="font-mono">{item.code}</span>
-            {isNew && (
-              <span className="rounded-full bg-seal px-2 font-semibold text-on-seal">Mới</span>
-            )}
-          </span>
+          <span className="block font-mono text-xs text-ink-muted">{item.code}</span>
           <span className="block text-base leading-6 font-semibold text-ink-primary">{item.title}</span>
           {!isCharacter && item.summary && (
             <span className="mt-0.5 line-clamp-2 text-sm leading-[21px] text-ink-secondary">
               {item.summary}
+            </span>
+          )}
+          {pick && (
+            <span
+              className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold transition-colors ${
+                pick === 'chosen'
+                  ? 'bg-success text-obsidian'
+                  : 'border border-brass text-brass-soft group-hover:bg-brass group-hover:text-on-brass'
+              }`}
+            >
+              {pick === 'chosen' ? (
+                <Check className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Stamp className="h-4 w-4" aria-hidden="true" />
+              )}
+              {pick === 'chosen' ? 'Đã niêm phong' : 'Chọn làm chứng cứ'}
             </span>
           )}
         </span>
@@ -204,18 +238,11 @@ function LibraryRow({ item, isNew, isPinned, onOpenViewer, onTogglePin }: Librar
       <button
         type="button"
         onClick={() => onTogglePin(item.id)}
-        aria-label={isPinned ? `Gỡ ${item.title} khỏi bảng` : `Ghim ${item.title} lên bảng`}
-        title={isPinned ? 'Gỡ khỏi bảng' : 'Ghim lên bảng'}
-        className={[
-          'flex w-12 shrink-0 items-center justify-center rounded-r-[10px] border-l border-hairline transition-colors hover:bg-slate-hover',
-          isPinned ? 'text-brass' : 'text-ink-secondary',
-        ].join(' ')}
+        aria-label={`Ghim ${item.title} lên bảng`}
+        title="Ghim lên bảng"
+        className="flex w-12 shrink-0 items-center justify-center rounded-r-[10px] border-l border-hairline text-ink-secondary transition-colors hover:bg-slate-hover hover:text-brass"
       >
-        {isPinned ? (
-          <PinOff className="h-5 w-5" aria-hidden="true" />
-        ) : (
-          <Pin className="h-5 w-5" aria-hidden="true" />
-        )}
+        <Pin className="h-5 w-5" aria-hidden="true" />
       </button>
     </li>
   );

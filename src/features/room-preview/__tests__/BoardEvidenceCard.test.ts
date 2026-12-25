@@ -110,4 +110,28 @@ describe('BoardEvidenceCard dossiervn-style cards', () => {
     expect(markup).toContain('Trang 1<');
     expect(markup).not.toContain('Trang 2<');
   });
+
+  it('marks cards only while the player is picking evidence', () => {
+    const boardPosition = { x: 0, y: 0, rotation: 0 };
+    const item = {
+      id: 'ev001', code: 'EV001', title: 'Sổ trực', category: 'document', status: 'PINNED',
+      summary: '', documentTypeLabel: '', timestampLabel: '', contentMarkdown: 'Nội dung',
+      assets: [], boardPosition,
+    } as unknown as UnlockedPlayerEvidenceDTO;
+    const card = (pick: 'candidate' | 'chosen' | null) =>
+      renderToStaticMarkup(
+        createElement(BoardEvidenceCard, {
+          item,
+          sessionState: {
+            sessionId: 's', evidenceId: item.id, status: 'PINNED', boardPosition,
+            unlockedAt: null, viewedAt: null, pinnedAt: null,
+          },
+          isSelected: false, isLinkSource: false, isLinking: false, pick, showPinRotation: false,
+          onPointerDownDrag: () => undefined, onActivate: () => undefined,
+        }),
+      );
+    expect(card(null)).not.toContain('Chọn làm chứng cứ');
+    expect(card('candidate')).toContain('Chọn làm chứng cứ');
+    expect(card('chosen')).toContain('Đã niêm phong');
+  });
 });

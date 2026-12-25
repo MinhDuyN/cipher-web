@@ -82,7 +82,7 @@ ok:'có spec.md và bạn tự nói lại được vì sao hung thủ lộ, dự
 bad:['Đoán được hung thủ ngay từ chặng 1, hoặc động cơ gượng: về bước 1, sửa truyen.md.','Có câu hỏi mà hai đáp án đều đúng: bảo agent sửa ngay trong chat này.'],
 text:`Từ content/{id}/truyen.md, viết content/{id}/spec.md như dưới đây. Chỗ nào phải khác truyện thì sửa luôn truyen.md cho khớp và báo tôi.
 1. Đáp án: ai làm, vì sao, cách làm, sơ hở. Vai trò và bí mật riêng của từng người còn lại, tài liệu nào minh oan cho họ.
-2. Bảng nhân vật: mã NVxx, họ tên, tuổi, vai trò, có phải nghi phạm không, SĐT dạng 0900 000 0NN, ngoại hình và một bộ trang phục cố định để vẽ ảnh. NV01 là nạn nhân. Người cuối cùng là cán bộ điều tra, không phải nghi phạm, bạn tự đặt tên, không cần ảnh. Vai trò hiện công khai từ đầu, nên đừng để nó giải hộ câu hỏi nào.
+2. Bảng nhân vật: mã NVxx, họ tên, tuổi, vai trò, có phải nghi phạm không, SĐT dạng 0900 000 0NN, ngoại hình, tay thuận, đồng hồ hay trang sức đeo tay nào, và một bộ trang phục cố định để vẽ ảnh. NV01 là nạn nhân. Người cuối cùng là cán bộ điều tra, không phải nghi phạm, bạn tự đặt tên, không cần ảnh. Vai trò hiện công khai từ đầu, nên đừng để nó giải hộ câu hỏi nào.
 3. Dòng thời gian thật.
 4. Bảng tài liệu ({tl} tài liệu, mã EV001 trở đi, mỗi mã tính là một, một mã có thể gồm vài phần cùng loại việc): thuộc folder nào, chặng mấy, template, cho biết gì, KHÔNG chứng minh được gì. Chỉ chọn template có trong docs/TEMPLATE_CATALOG.md. Ghi âm và video chỉ dùng khi tôi nói là có file.
 5. Câu hỏi của {chang} chặng: đáp án, tài liệu chứng minh, giải thích, câu báo sai và 2 gợi ý mỗi câu.
@@ -102,11 +102,11 @@ Xong thì DỪNG chờ tôi duyệt.`},
 
 {name:'Viết tài liệu',where:'Chat mới',
 note:'Bước này chỉ có chữ, chưa có JSON, nên đọc và sửa rất nhanh.',
-ok:'tai-lieu.md có đủ mọi mã EV trong spec.md và lời khai đọc lên nghe như người thật nói.',
+ok:'tai-lieu.md có đủ mọi mã EV trong spec.md, lời khai đọc lên nghe như người thật nói, và tu-do.md có đủ dòng T1 đến T7.',
 bad:['Lời khai cùng một giọng, hoặc manh mối nằm trơ ra: bảo agent viết lại đúng tài liệu đó trong chat này.','Giờ giấc hay đáp án trong spec.md tự mâu thuẫn: về bước 2.'],
-text:`Đọc content/{id}/truyen.md, content/{id}/spec.md và docs/TEMPLATE_CATALOG.md. Viết đủ mọi tài liệu vào content/{id}/tai-lieu.md bằng chữ thường, chưa JSON. Mỗi tài liệu một mục “## EVxxx · tên · template”.
+text:`Đọc content/{id}/truyen.md, content/{id}/spec.md, docs/TEMPLATE_CATALOG.md và docs/CASE_AUTHORING_GUIDE.md. Viết đủ mọi tài liệu vào content/{id}/tai-lieu.md bằng chữ thường, chưa JSON. Mỗi tài liệu một mục “## EVxxx · tên · template”.
 
-Lời khai là người đang bị hỏi: né, lỡ lời, mỗi người một giọng, không tự khai chuyện đáng xấu hổ khi chưa bị ép. Điều tra viên hỏi câu rộng, không hỏi trúng chi tiết chốt. Manh mối dính vào chuyện đang kể, không tự dưng đọc ra. Tin nhắn, chứng từ có chữ sửa, ghi chú riêng, chuyện không liên quan.
+Lời khai là người đang bị hỏi: né, lỡ lời, không tự khai chuyện đáng xấu hổ khi chưa bị ép. Điều tra viên hỏi câu rộng, không hỏi trúng chi tiết chốt. Mỗi người một giọng theo tuổi, nghề, vùng miền (bảng “Giọng của từng người khai” trong docs/CASE_AUTHORING_GUIDE.md); che tên vẫn đoán được ai đang nói. Manh mối dính vào chuyện đang kể, không tự dưng đọc ra. Tin nhắn, chứng từ có chữ sửa, ghi chú riêng, chuyện không liên quan.
 Không có tài liệu nào tóm tắt hộ người chơi hoặc nói thẳng ai là hung thủ.
 
 - Hiển thị họ tên, không dùng mã NVxx. Tên người và cơ sở hư cấu, SĐT dạng 0900 000 0NN.
@@ -116,7 +116,9 @@ Không có tài liệu nào tóm tắt hộ người chơi hoặc nói thẳng a
 - Ảnh hiện trường: mô tả ảnh và 3-4 điểm chú thích, có cả chi tiết không liên quan. Ảnh chụp luôn dùng mau-anh-hien-truong, kể cả ảnh gửi qua điện thoại.
 - Zalo, Messenger dùng mau-tin-nhan-chat, ghi rõ chụp từ máy của ai. Cuộc gọi và SMS dùng mau-cuoc-goi-sms.
 
-Cuối cùng tự soát mọi giờ, số tiền, tên với spec.md. Các câu khai dùng để đối chất phải giữ nguyên từng chữ. Lệch, hoặc phải thêm dữ kiện mà spec.md chưa có, thì báo tôi, đừng tự sửa spec.md.`},
+Cuối cùng tự soát mọi giờ, số tiền, tên với spec.md. Các câu khai dùng để đối chất phải giữ nguyên từng chữ. Lệch, hoặc phải thêm dữ kiện mà spec.md chưa có, thì báo tôi, đừng tự sửa spec.md.
+
+Trước khi báo xong, dò từng ý T1 đến T7 trong mục “Danh sách tự dò” của docs/CASE_AUTHORING_GUIDE.md, sửa chỗ sai trong tai-lieu.md rồi ghi kết quả vào content/{id}/tu-do.md. Báo tôi những chỗ đã sửa nhờ bước dò.`},
 
 {name:'Chuyển sang JSON',where:'Chat mới',
 note:'Lúc này chưa có ảnh, nên validate báo thiếu ảnh là bình thường.',
@@ -136,6 +138,7 @@ Case JSON:
 - people[]: id "nv01", name, role, stage. Nạn nhân có victim: true. Người không phải nghi phạm có suspect: false.
 - public.publicCharacters[] cho từng người. Cán bộ điều tra dùng ảnh có sẵn: role và publicRole đều là "Cán bộ điều tra", portraitAssetUrl "/thamtu.jpg".
 - folders[]: luôn có id "characters". Folder khóa thêm password, lock ("keypad" hoặc "dial"), description, passwordHint.
+- Vụ có điện thoại, máy tính, camera mở được trong game: folder đó thêm device, mỗi tài liệu bên trong thêm app. Giá trị cho phép xem docs/CASE_AUTHORING_GUIDE.md. Vụ thường thì bỏ qua hai field này.
 - evidence[]: mỗi người một thẻ id "char-nv01", code "NV01", type "character", folder "characters", title là họ tên (thêm " · Nạn nhân" hoặc " · Cán bộ điều tra" nếu đúng), summary là số tuổi. Mỗi tài liệu có id "ev001", code "EV001", folder, stage, type, title, template, data.source "content/{id}/docs/EV001.json", summary, documentTypeLabel, timestampLabel, contentMarkdown, assets []. title và summary không được nói hộ manh mối.
 - template trong case phải trùng mau trong file docs.
 - stages[]: title, leadIn, tasks[], outro, explain, wrongMessage. stage đếm từ 0, nên chặng 1 là stage 0.
@@ -189,7 +192,7 @@ Chỉ báo cáo, chưa sửa file nào khác. Còn một lỗi là chưa đạt.
 note:'Làm chân dung trước, rồi dùng chân dung làm ảnh mẫu cho những ảnh có người đó. Lưu vào content/{id}/images/ đúng tên trong anh.md. Đuôi file khác png thì vẫn lưu, bước 9 sẽ sửa.',
 ok:'mọi ảnh trong anh.md đã nằm trong content/{id}/images/ và bạn nhìn thấy đúng chi tiết cần thấy.',
 bad:['Ảnh có chữ, sai trang phục hoặc thiếu vật chứng: tạo lại đúng ảnh đó.','Không tạo nổi ảnh thể hiện được manh mối: về bước 3, đổi manh mối trong tài liệu.'],
-text:`Đọc content/{id}/spec.md, server/cases/{id}.json, content/{id}/docs/, server/assets.mjs. Viết content/{id}/anh.md, chưa tạo ảnh. Liệt kê mọi ảnh cần có:
+text:`Đọc content/{id}/spec.md, server/cases/{id}.json, content/{id}/docs/, server/assets.mjs, docs/CASE_AUTHORING_GUIDE.md. Viết content/{id}/anh.md, chưa tạo ảnh. Liệt kê mọi ảnh cần có:
 - Chân dung từng nhân vật, trừ cán bộ điều tra (đã có /thamtu.jpg, có file ảnh riêng thì nó sẽ thay ảnh này): {id}_NV01_01.jpg, tỷ lệ 3:4.
 - Ảnh hiện trường: {id}_EVxxx_01.png, 4:3. Camera mỗi khung một ảnh _01, _02 theo đúng thứ tự khung, 4:3. Tên phải trùng src trong content/{id}/docs/.
 - Bìa: {id}_cover_01.jpg, 16:9, không lộ đáp án.
@@ -198,17 +201,20 @@ text:`Đọc content/{id}/spec.md, server/cases/{id}.json, content/{id}/docs/, s
 - Kết: {id}_ending_01.jpg, 16:9.
 
 Hai ảnh chụp cùng một chỗ để người chơi so sánh thì làm ảnh trước rồi chỉnh từ chính ảnh đó ra ảnh sau, ghi rõ thứ tự.
-Mỗi ảnh ghi: tên file, tỷ lệ, chi tiết bắt buộc thấy rõ, chi tiết không được có, ảnh chân dung cần đính kèm làm mẫu, và prompt tiếng Anh.
+Mỗi ảnh ghi: tên file, tỷ lệ, chi tiết bắt buộc thấy rõ, chi tiết không được có, ảnh chân dung hoặc ảnh khác cần đính kèm làm mẫu, và prompt tiếng Anh.
 Mở đầu file bằng bảng khóa chi tiết: trang phục từng người, đồ vật, địa điểm, ánh sáng, để mọi ảnh khớp nhau.
-Ảnh trông như ảnh chụp thật ở Việt Nam, không chữ, số, logo, giờ camera, không máu me. Khuôn mặt hư cấu, không giống người nổi tiếng. Không mô phỏng ảnh có sẵn hay phong cách của một tác giả cụ thể.`},
+Ảnh trông như ảnh chụp thật ở Việt Nam, không chữ, số, logo, giờ camera, không máu me. Khuôn mặt hư cấu, không giống người nổi tiếng. Không mô phỏng ảnh có sẵn hay phong cách của một tác giả cụ thể.
+
+Trước khi báo xong, dò từng ý A1 đến A4 trong mục “Danh sách tự dò” của docs/CASE_AUTHORING_GUIDE.md, sửa anh.md rồi ghi thêm kết quả vào content/{id}/tu-do.md.`},
 
 {name:'Kiểm tra lần cuối',where:'Chat mới',
 note:'',
-ok:'mọi lệnh đều qua và bảng đáp án không lệch.',
+ok:'mọi lệnh đều qua, bảng đáp án không lệch và tu-do.md không còn ảnh nào sai.',
 bad:['Thiếu ảnh hoặc ảnh sai: về bước 8.','Đáp án trong JSON lệch spec.md: về bước 4.','Lệnh báo lỗi ở src/ hoặc server/: không phải lỗi của case, dừng lại và xử lý riêng.'],
 text:`Case {id}. Làm lần lượt:
 1. Đối chiếu content/{id}/images/ với content/{id}/anh.md. Đổi tên file sai, liệt kê ảnh thiếu. Đuôi file khác với src trong content/{id}/docs/ thì sửa src.
 2. Mở xem từng ảnh hiện trường, chỉnh tọa độ x, y (phần trăm) của tags trong file docs cho trúng vật trong ảnh. Vật nhỏ thì đặt số sát bên cạnh để chấm vàng không che mất nó. Ảnh thiếu vật chứng thì báo tôi, đừng xóa chú thích.
+   Rồi dò từng ý K1 đến K5 trong mục “Danh sách tự dò” của docs/CASE_AUTHORING_GUIDE.md cho mọi ảnh, kể cả ảnh kết, ghi thêm vào content/{id}/tu-do.md. Ảnh sai nội dung thì báo tôi kèm prompt sửa đúng chỗ sai và tên ảnh cần đính kèm, đừng sửa chữ cho khớp ảnh sai.
 3. Chạy và dán kết quả:
 pnpm validate:cases
 pnpm typecheck
@@ -242,6 +248,7 @@ const FIX={text:`Case {id}. Lỗi cần sửa:
 Thứ tự file gốc: content/{id}/truyen.md, content/{id}/spec.md, content/{id}/tai-lieu.md, rồi tới content/{id}/docs/EVxxx.json và server/cases/{id}.json.
 Tìm file gốc đầu tiên chứa lỗi, sửa ở đó, rồi sửa theo các file phía sau cho khớp. File chưa được tạo thì bỏ qua. Chỉ sửa phần liên quan, giữ nguyên câu chữ còn lại. Nếu phải đổi đáp án hoặc hung thủ thì dừng và hỏi tôi trước.
 Không sửa code, test hay validate.mjs.
+Sửa lời khai, giờ giấc, đồ vật hoặc ảnh thì dò lại các ý liên quan trong mục “Danh sách tự dò” của docs/CASE_AUTHORING_GUIDE.md và cập nhật content/{id}/tu-do.md.
 Nếu đã có JSON thì chạy pnpm validate:cases và dán kết quả. Cuối cùng liệt kê file đã sửa, và nói bước sớm nhất tôi còn phải làm lại (không tính bước bạn vừa sửa xong; thiếu ảnh khi chưa tới bước 8 không phải lỗi): 1 truyện, 2 đáp án, 3 tài liệu, 4 JSON, 5-7 chơi thử mù, 8 ảnh, 9 kiểm tra.`};
 
 const $=s=>document.querySelector(s);

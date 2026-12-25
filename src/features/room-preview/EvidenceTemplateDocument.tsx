@@ -5,9 +5,11 @@ import { FloorPlan } from './evidence-templates/FloorPlan';
 import { HandwrittenNotes } from './evidence-templates/HandwrittenNotes';
 import {
   HighlightContext,
+  HighlightPage,
   ht,
   type HighlightContextValue,
 } from './evidence-templates/highlight';
+import type { HighlightEntry } from './detectiveWorkspaceUtils';
 import { AudioVideoTranscript, CameraFrames, Photo } from './evidence-templates/Media';
 import { Chat, EmailDocument, SmsLog } from './evidence-templates/Messages';
 import { PagedDocument, type Page } from './evidence-templates/PagedDocument';
@@ -102,21 +104,23 @@ function TemplateParts({
   return (
     <div className="space-y-6">
       {(current ? [current] : entries).map(({ part, template, photo, index }) => (
-        <section key={index} className="space-y-3">
-          {part?.label && (
-            <p className="text-sm font-semibold text-brass-soft">{ht(part.label)}</p>
-          )}
-          <TemplateBody
-            item={{
-              code: item.code,
-              template,
-              templateData: part?.data ?? part,
-              assets: photo ? [photo] : item.assets,
-            }}
-            assetUrl={photo ? getValidatedAssetDeliveryUrl(photo) : assetUrl}
-            expandedFrames={expandedFrames}
-          />
-        </section>
+        <HighlightPage key={index} index={index}>
+          <section className="space-y-3">
+            {part?.label && (
+              <p className="text-sm font-semibold text-brass-soft">{ht(part.label)}</p>
+            )}
+            <TemplateBody
+              item={{
+                code: item.code,
+                template,
+                templateData: part?.data ?? part,
+                assets: photo ? [photo] : item.assets,
+              }}
+              assetUrl={photo ? getValidatedAssetDeliveryUrl(photo) : assetUrl}
+              expandedFrames={expandedFrames}
+            />
+          </section>
+        </HighlightPage>
       ))}
     </div>
   );
@@ -127,11 +131,11 @@ export function EvidenceTemplateDocument({
   onRemoveHighlight,
   ...props
 }: TemplateProps & {
-  highlights?: readonly string[];
-  onRemoveHighlight?: (phrase: string) => void;
+  highlights?: readonly HighlightEntry[];
+  onRemoveHighlight?: (entry: HighlightEntry) => void;
 }) {
   const highlightCtx = useMemo<HighlightContextValue>(
-    () => ({ phrases: highlights ?? [], onRemove: onRemoveHighlight }),
+    () => ({ entries: highlights ?? [], onRemove: onRemoveHighlight }),
     [highlights, onRemoveHighlight],
   );
   if (!props.item.templateData) return null;

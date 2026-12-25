@@ -29,6 +29,18 @@ const advanceTask = (c, s) => {
   return { stageCleared };
 };
 
+// Folder là thiết bị vẫn phải còn sau khi đã mở hết, nên gửi riêng. Case không có thiết bị thì không có field này.
+const devicesOf = (c, s) => {
+  const devices = c.folders
+    .filter(f => f.device && available(c, s).some(e => e.folder === f.id))
+    .map(f => ({
+      id: f.id, code: f.code, title: f.title, device: f.device,
+      ...(f.description ? { description: f.description } : {}),
+      locked: Boolean(f.password) && !s.passwords[`folder:${f.id}`],
+    }));
+  return devices.length > 0 ? { devices } : {};
+};
+
 export function view(c, s) {
   const t = s.done ? null : task(c, s);
   if (s.lost) s.done = false;
@@ -54,6 +66,7 @@ export function view(c, s) {
         passwordUnlocked: !f.password || Boolean(s.passwords[`folder:${f.id}`]),
       };
     }).filter(f => f.sealed > 0),
+    ...devicesOf(c, s),
     evidence: available(c, s).filter(e => s.revealed.includes(e.id))
       .map(e => ({ ...e, isNew: !s.viewed.includes(e.id) })),
     progress: { viewed: s.viewed.length, total: available(c, s).length },
@@ -141,12 +154,9 @@ export const actions = {
     }
     if (!correct) {
       deduct(s, t.type === 'confront' ? penaltyOf(c).wrongEvidence : penaltyOf(c).wrong);
-      const wrongMessage = (t.type === 'confront' ? t.statements[s.statement]?.wrongMessage : t.wrongMessage)
-        ?? c.stages[s.stage]?.wrongMessage;
       return {
         correct,
         ...(s.lost ? { lost: true } : {}),
-        ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
     const explain = t.type === 'confront'
@@ -176,11 +186,9 @@ export const actions = {
     const correct = choiceCorrect && suspectCorrect && evidenceCorrect;
     if (!correct) {
       deduct(s, penaltyOf(c).wrongEvidence);
-      const wrongMessage = t.wrongMessage ?? c.stages[s.stage]?.wrongMessage;
       return {
         correct,
         ...(s.lost ? { lost: true } : {}),
-        ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
     const explain = t.explain;
