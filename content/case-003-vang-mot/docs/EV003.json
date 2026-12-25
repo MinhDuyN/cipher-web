@@ -1,0 +1,66 @@
+{
+  "id": "EV003",
+  "mau": "mau-anh-hien-truong",
+  "parts": [
+    {
+      "label": "Ảnh chiếc ghế trống",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "p": {
+          "title": "Ghế dành cho Hoài Lâm, bàn số một",
+          "src": "images/case-003-vang-mot_EV003_01.png",
+          "time": "06/08/2016 19:40",
+          "desc": "Một chiếc ghế bọc vải trắng để trống ở bàn đầu. Trên ghế có một điện thoại cũ màn hình đen, một khung ảnh lớp, một thẻ tên và bó cúc trắng. Phía sau là phông sân khấu mờ.",
+          "tags": [
+            {
+              "n": 1,
+              "x": 44,
+              "y": 62,
+              "label": "Điện thoại cũ, màn hình đen, viền trầy"
+            },
+            {
+              "n": 2,
+              "x": 60,
+              "y": 46,
+              "label": "Khung ảnh lớp phóng lại"
+            },
+            {
+              "n": 3,
+              "x": 34,
+              "y": 40,
+              "label": "Bó cúc trắng"
+            },
+            {
+              "n": 4,
+              "x": 52,
+              "y": 80,
+              "label": "Thẻ tên in sẵn, giống thẻ của mọi khách"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Mặt sau khung ảnh",
+      "mau": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "pages": [
+          {
+            "paper": "plain",
+            "ink": "#1f3a6e",
+            "blocks": [
+              {
+                "t": "text",
+                "text": "Lớp 12A3 trường THPT Hòa Khê"
+              },
+              {
+                "t": "text",
+                "text": "Chụp ngày 14/05/1996"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

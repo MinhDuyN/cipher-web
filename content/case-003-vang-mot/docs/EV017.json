@@ -1,0 +1,104 @@
+{
+  "id": "EV017",
+  "mau": "mau-ghi-am-video",
+  "parts": [
+    {
+      "label": "Phim gốc",
+      "mau": "mau-ghi-am-video",
+      "data": {
+        "m": {
+          "kind": "video",
+          "src": "video/case-003-vang-mot_EV017_01.mp4",
+          "title": "Sảnh Sông Trăng, máy quay giữa sảnh",
+          "device": "Tệp hoplop_goc.mp4, trích từ 19:59:51",
+          "dur": "00:12",
+          "lines": [
+            [
+              "00:00",
+              "",
+              "[19:59:51. Toàn cảnh sảnh tiệc. Khách nói chuyện rì rầm.]",
+              "n"
+            ],
+            [
+              "00:01",
+              "",
+              "[19:59:52. Ống kính phóng vào chiếc ghế trống ở bàn đầu rồi giữ yên. Màn hình điện thoại tối đen.]",
+              "n"
+            ],
+            [
+              "00:04",
+              "Một người khách",
+              "Ủa, chưa lên món hả?"
+            ],
+            [
+              "00:09",
+              "",
+              "[20:00:00. Màn hình điện thoại sáng lên.]",
+              "n"
+            ],
+            [
+              "00:10",
+              "Một người khách",
+              "Lâm! Lâm đăng bài kìa!"
+            ],
+            [
+              "00:11",
+              "",
+              "[Nhiều người quay lại. Tiếng ghế xô.]",
+              "n"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "label": "Thông tin hai tệp",
+      "mau": "mau-thuoc-tinh-tep",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Thuộc tính tệp",
+              "sub": "So hai bản phim trong ổ lưu trữ"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Mục",
+                  "hoplop_goc.mp4",
+                  "hoplop_gui_lop.mp4"
+                ],
+                [
+                  "Quay hoặc xuất lúc",
+                  "06/08/2016 18:20–21:58",
+                  "07/08/2016 06:35"
+                ],
+                [
+                  "Độ dài",
+                  "3 giờ 38 phút",
+                  "41 phút"
+                ],
+                [
+                  "Cảnh chiếc ghế trống",
+                  "Bắt đầu 19:59:52",
+                  "Bắt đầu 20:00:00"
+                ],
+                [
+                  "Đã gửi vào nhóm lớp",
+                  "Không",
+                  "07/08/2016 07:02"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Đồng hồ trong máy quay khớp với đồng hồ của camera nhà hàng."
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

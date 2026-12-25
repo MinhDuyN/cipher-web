@@ -9,14 +9,14 @@
         "cam": "C1 · Cổng trước",
         "time": "12/12/2026 20:22",
         "src": "images/case-001-dem-mua-ben-co-chin_EV004_01.png",
-        "corner": "Xe bán tải trắng đỗ sát cổng. Người mặc sơ mi sáng màu che đầu chạy vào."
+        "corner": "Nhìn từ trong sân ra cổng. Bán tải trắng đã vào sân, đậu sát cổng. Người mặc sơ mi sáng màu che đầu chạy qua cổng vào sân."
       },
       {
         "t": "frame",
         "cam": "C1 · Cổng trước",
         "time": "12/12/2026 20:55",
         "src": "images/case-001-dem-mua-ben-co-chin_EV004_02.png",
-        "corner": "Người mặc áo mưa xanh, cổ tay áo có vạch sáng, lên xe bán tải trắng."
+        "corner": "Người mặc áo mưa xanh, cổ tay áo có vạch sáng, mở cửa bán tải trắng còn đậu trong sân."
       },
       {
         "t": "frame",
@@ -43,7 +43,7 @@
           ],
           [
             "20:22:04",
-            "C1 · Bán tải trắng dừng trước cổng",
+            "C1 · Bán tải trắng vào cổng, đậu trong sân",
             ""
           ],
           [

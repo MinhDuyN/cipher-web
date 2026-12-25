@@ -31,11 +31,11 @@
 3. Liên nắm cổ tay trái bà kéo lại. Bà giật ra, ngã, đập sau đầu vào bậc gạch rồi chìm (khoảng 21:45).
 4. Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên. Quần ướt đến đùi, gấu dính bèo tấm và đất đỏ kè ao.
 5. Theo thói quen, chị xếp ngay ngắn đôi dép của bà.
-6. 21:50, chị thay quần đen, giũ quần nâu rồi phơi sau bếp.
+6. 21:50, chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp.
 7. 21:59, chị vào buồng bật đài. Đài còn ở nấc FM do chiều đó chị mang xuống bếp nghe cải lương.
 
 - **Vật chứng thật:** quần vải nâu gụ cạp chun có cài kim băng; đất đỏ lẫn trấu và bèo tấm ở gấu; sợi len tím vướng ở kim băng.
-- **Sai sót:** xếp dép; để đài ở FM; phơi quần ngay đêm, lọt vào ảnh trăng 22:15; bịa rằng 22:00 anh Dũng ở nhà ngoài nói "mẹ còn thức".
+- **Sai sót:** xếp dép; để đài ở FM; phơi quần ngay đêm, lọt vào ảnh trăng 22:15; bịa rằng lúc đài lên, nhà ngoài có tiếng nói "mẹ còn thức", rồi dặn chồng khai khớp.
 - **Ngoại phạm giả:** ninh xương dưới bếp, có chồng ở nhà ngoài xác nhận, và đài bật lúc 22:00 "chứng tỏ" bà còn thức. Lời xác nhận của Dũng trông chắc vì chính anh cũng cần nó.
 
 ## A3. Bảng nhân vật [PUBLIC trừ cột Động cơ, Sự thật]
@@ -55,28 +55,30 @@
 | Giờ | Sự thật | EV |
 |---|---|---|
 | 22/11 chiều | Liên mang đài xuống bếp, gạt sang FM nghe cải lương; Hoa ngồi nhặt rau cạnh đó | EV006, EV001 |
-| 19:00 | Cả nhà ăn cơm; bà Nhài sang xin mắm, thấy Liên mặc quần nâu | EV008 |
+| 19:00 | Cả nhà ăn cơm; bà Nhài sang xin mắm; Liên mặc quần nâu | EV008 |
 | 20:00–20:45 | Khang cãi mẹ, nói câu rất nặng | EV008, EV013 |
 | 20:52 | Khang phóng xe ra ngõ | EV010 |
 | 20:57 | Dũng ra lối vườn gặp ông Lộc (người mua đất) | EV014 |
 | 21:05 | Khang đến mộ bố | EV013, EV017 |
 | 21:18–21:25 | Liên đưa thuốc, đọc trang 1, rồi xuống bếp | EV004, EV012 |
-| 21:34 | Dũng ngồi sau xe ông Lộc đi ra đường đê | EV010 |
+| 21:34 | Xem ranh đất xong, Dũng ngồi sau xe ông Lộc, vòng qua đầu ngõ mua thuốc rồi lên đê | EV010 |
 | 21:35 | Bà ra cầu ao | EV009, EV015 |
 | 21:38–22:19 | Dũng và ông Lộc ở quán Gốc Gạo | EV016 |
 | 21:40 | Liên ra cầu ao | — |
 | 21:41 | Hoa vào buồng mẹ. Khang nhắn "đang ngồi với bố" | EV015, EV013 |
-| 21:43 | Bi nghe bà nói "Con chưa đọc hết" | EV009 |
-| 21:45–21:46 | Bà ngã; Hoa nghe tiếng "ùm", tưởng cá quẫy | EV015 |
+| 21:43 | Bi nghe bà nói "Con chưa đọc hết"; Hoa cũng nghe tiếng bà nhưng không rõ câu, không rõ với ai | EV009, EV019 |
+| 21:45–21:46 | Bà ngã; Hoa nghe tiếng "ùm", tưởng cá quẫy | EV019 |
 | 21:47 | Liên xếp dép | EV002 |
 | 21:50 | Liên thay quần, phơi quần nâu | EV011 |
-| 21:55 | Hoa rời buồng mẹ, đài đang tắt | EV015 |
+| 21:55 | Hoa rời buồng mẹ, đài đang tắt | EV019 |
 | 21:59–22:00 | Liên bật đài; bà Nhài nghe báo giờ rồi cải lương | EV001, EV008 |
 | 22:15 | Hoa chụp trăng, lọt chiếc quần đang phơi | EV011 |
 | 22:27 | Dũng đi bộ vào ngõ | EV010 |
 | 22:36–22:38 | Khang về đầu ngõ, nghe đài hát, nhắn tin rồi quay đi | EV010, EV013 |
 | 23/11 05:00 | Liên cất quần còn ẩm vào hòm trong buồng | EV017 |
 | 05:15 | Bà Nhài phát hiện bà Tần | EV008 |
+| 05:52 | Hoa thu hồi ba tin nhắn, dặn chồng giấu | EV015, EV019 |
+| trước 07:40 | Liên nhắc Dũng câu "mẹ còn thức"; Dũng tưởng vợ đỡ lời chuyện tiền cọc | màn kết |
 | 06:00–06:30 | Khám nghiệm; Khang về, giày dính bùn đỏ đã khô | EV001 |
 
 ## A5. Danh sách tài liệu dự kiến [SECRET]
@@ -88,90 +90,78 @@ Folder: `characters`; **HS-01** (hiện trường và lời khai); **HS-02** (đ
 | EV001 | HS-01 | 0 | mau-giay-to-co-quan | document | Tần, Khang | Khám nghiệm sơ bộ | Bầm cổ tay trái; bà mặc quần nâu, áo len tím; đài ở FM, thẻ nhớ toàn chèo; giày Khang có bùn khô | Hiện trường có điểm không khớp tai nạn đơn thuần | Không xác định ai, giờ chết chính xác, hay bầm do đâu |
 | EV002 | HS-01 | 0 | mau-anh-hien-truong | photo | Tần | Ảnh cầu ao | Dép xếp đôi ngay ngắn; kè đất đỏ rắc trấu | Dép không ở trạng thái thường ngày | Không chỉ ra ai xếp |
 | EV003 | HS-01 | 0 | mau-so-do-mat-bang | document | Cả nhà | Nền không gian | Lối vườn, cầu ao, bếp, dây phơi, buồng bà, hướng Gò Son, camera | Có lối ra ao và ra đê không qua camera | Không chứng minh ai đã đi |
-| EV004 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Liên | Lời khai 1 | Đưa thuốc 21:15; bếp; Dũng "bảo mẹ còn thức" lúc 22:00; giặt phơi xong trước cơm | Đặt mốc để đối chất | Tự nó không lộ dối |
+| EV004 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Liên | Lời khai 1 | Đưa thuốc 21:15; bếp; lúc đài lên, nhà ngoài "có tiếng bảo mẹ còn thức" | Đặt mốc để đối chất | Tự nó không lộ dối |
 | EV005 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Dũng | Lời khai 1 | Ở nhà ngoài; vợ dưới bếp; chuyện vặt: xe đất đỏ tháng trước, nửa kè ao nửa đắp mộ bố | Ngoại phạm đôi vợ chồng; đất đỏ có hai nơi | Chưa bác được lời ai |
-| EV006 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Hoa | Lời khai 1 | Nằm với con; chiều chị Liên bê đài xuống bếp, mình nghe ké cải lương; anh Dũng đi bộ đội về cái gì cũng xếp ngay; ngày sinh | Hai người nghe cải lương, hai người hay xếp đồ | Không chứng minh ai bật đài, xếp dép |
+| EV006 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Hoa | Lời khai 1 | Nằm với con; chiều đài ở dưới bếp, Hoa và Liên cùng nghe cải lương; anh Dũng đi bộ đội về cái gì cũng xếp ngay; ngày sinh | Đài đã ở FM từ chiều; Dũng hay xếp đồ | Không chứng minh ai bật đài, xếp dép |
 | EV007 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Khang | Lời khai 1 | Nói chuyện nhẹ nhàng; đi thẳng, không quay lại; bùn dính sáng nay; mẹ đá dép mỗi nơi một chiếc, không biết gạt nút đài | Lời để đối chất; thói quen của bà | Lời của nghi phạm, cần nguồn khác |
-| EV008 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Nhài | Nhân chứng | Nghe cãi; 22:00 cải lương; bà chỉ nghe chèo; Liên mặc quần nâu "hai mẹ con hai cái cùng súc vải"; bà nói "đẻ một đứa, rước một đứa"; Liên hay nhặt dép | Chỉ có hai quần cùng vải; mảnh khóa 2 | Không thấy gì ngoài ao |
-| EV009 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Bi, Hoa, Liên | Lời trẻ em, có giám hộ | "Con chưa đọc hết" trước khi có đài; mẹ không nằm cạnh; bà và bác Liên đều hay cài kim băng ở cạp quần | Bà ở ngoài ao với một người "con" trước 22:00 | Không nhận được giọng người kia, không biết giờ |
+| EV008 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Nhài | Nhân chứng | Nghe cãi; 22:00 cải lương; bà chỉ nghe chèo; bà nói "đẻ một đứa, rước một đứa"; có người trong nhà hay xếp dép, bà không biết ai | Mảnh khóa 2 | Không thấy gì ngoài ao |
+| EV009 | HS-01 | 0 | mau-bien-ban-loi-khai | document | Bi, Hoa, Liên | Lời trẻ em, có giám hộ | "Con chưa đọc hết" trước khi có đài; mẹ không nằm cạnh; bà cài kim băng kẹp tiền ở cạp quần | Bà ở ngoài ao với một người "con" trước 22:00 | Không nhận được giọng người kia, không biết giờ |
 | EV010 | HS-01 | 0 | mau-camera-giam-sat | camera | Khang, Dũng | Camera tạp hóa đầu ngõ | 20:52, 21:34 (hai người đàn ông), 22:27 (áo gió xám, khuất nửa dưới), 22:36 (Khang rõ mặt) | Khang có quay lại | Không thấy lối vườn và cầu ao; 21:34, 22:27 chưa nhận diện được |
-| EV011 | HS-01 | 0 | mau-anh-hien-truong | photo | Hoa, Liên | Ảnh Hoa nộp làm ngoại phạm | 22:15, trăng và quần nâu đang phơi, có kim băng to | Có quần nâu được phơi trong đêm | Chưa rõ của Liên hay quần thứ hai của bà; không biết phơi lúc nào |
+| EV011 | HS-01 | 0 | mau-anh-hien-truong | photo | Hoa, Liên | Ảnh Hoa nộp làm ngoại phạm | 22:15, trăng và quần nâu đang phơi, có kim băng to | Có quần nâu được phơi trong đêm | Nhãn chỉ ghi "còn vắt quần áo", người chơi tự soi ảnh; chưa rõ của Liên hay quần thứ hai của bà; không biết phơi lúc nào |
 | EV012 | HS-02 | 1 | mau-thu-tay-so-ghi-chep | document | Tần | Trang 1 trong cơi trầu | Đánh số "1"; nhà cho Khang; câu bỏ dở; "số tráp là ngày mẹ có thêm đứa con gái" | Còn trang sau; mảnh khóa 1 | Không cho biết ai đã đọc |
 | EV013 | HS-02 | 1 | mau-tin-nhan-chat | chat | Khang | Trích từ máy Khang, chat với bạn gái | Mất việc; câu đã nói với mẹ; 21:41 "đang ngồi với bố"; 22:38 "đèn phòng mẹ còn sáng, đài đang hát" | Lý do Khang giấu | "Với bố" có thể là mộ hoặc bàn thờ; không định vị được |
 | EV014 | HS-02 | 1 | mau-cuoc-goi-sms | document | Dũng | SMS và cuộc gọi từ máy Dũng | 20:57 "đứng cổng vườn rồi"; trống đến 22:22; nhận 150.000.000đ, đền gấp đôi | Dũng nói dối, có áp lực tiền, ở gần ao | Không biết Dũng ở đâu lúc 21:45 |
-| EV015 | HS-02 | 1 | mau-tin-nhan-chat | chat | Hoa | Ảnh chụp từ máy Hoa, chat với chồng | 21:41 vào buồng mẹ; tráp khóa số; 21:46 tiếng "ùm"; 21:55 "đài tắt, mẹ chưa vào"; "18/12 này anh chị tròn 15 năm" | Hoa nói dối; đài tắt lúc 21:55; mảnh khóa 3 | Tin nhắn tự kể, chưa loại được việc Hoa ra ao |
+| EV015 | HS-02 | 1 | mau-tin-nhan-chat | chat | Hoa | Ảnh chụp từ máy Hoa, chat với chồng | 21:41 vào buồng mẹ; tráp khóa số; ba tin 21:43, 21:46, 21:55 đã thu hồi; "18/12 này anh Dũng chị Liên tròn 15 năm" | Hoa nói dối và giấu tin nhắn; mảnh khóa 3 | Không biết ba tin viết gì, chưa loại được việc Hoa ra ao |
 | EV016 | HS-03 | 2 | mau-hoa-don-bien-nhan | document | Dũng | Phiếu tính tiền quán Gốc Gạo | Bàn "anh Lộc + 1 khách", 21:38–22:19 | Ông Lộc và một người ở quán lúc bà ngã | Không ghi tên Dũng; phải ghép SMS và camera |
-| EV017 | HS-03 | 2 | mau-giay-to-co-quan | document | Liên, Khang, Hoa | Giám định đối sánh | Quần nâu thu trong hòm buồng vợ chồng: bèo tấm, đất đỏ lẫn trấu, sợi len tím ở kim băng. Giày Khang: đất đỏ lẫn tro vàng mã, cỏ may. Jeans Hoa: không có nước ao | Người mặc quần nâu đã lội ao; đất ở giày Khang khác đất kè | Không ghi chủ quần, giờ ướt; sợi len có thể từ áo bà hoặc áo Hoa |
-| EV018 | **HS-04 (khóa)** | 2 | mau-thu-tay-so-ghi-chep | document | Tần, Liên | Trang 2 trong tráp | Vườn và tiền tiết kiệm cho Liên; "Nó mới là con gái của mẹ" | Giải nghĩa "Con chưa đọc hết" | Không chứng minh ai ra ao |
+| EV017 | HS-03 | 2 | mau-giay-to-co-quan | document | Liên, Khang, Hoa | Giám định đối sánh, trích pháp y | M1: cùng vải với quần bà, còn ẩm, có bèo tấm, đất đỏ lẫn trấu, sợi len tím, kim băng xước. M2: đất đỏ lẫn tro vàng mã. M3: đất vườn nâu. Pháp y: ngạt nước, 21:30–22:30, cổ tay bị nắm kéo | Người mặc quần nâu đã lội ao; đất ở giày Khang và quần Hoa khác đất kè (người chơi tự so) | Không ghi chủ quần, giờ ướt |
+| EV019 | HS-03 | 2 | mau-tin-nhan-chat | chat | Hoa | Ba tin bị thu hồi, khôi phục từ máy chồng | 21:43 bà nói với ai ngoài ao; 21:46 "ùm"; 21:55 đài tắt | Giờ ngã; đài bật sau khi bà ngã; lý do Hoa giấu | Tin tự kể, phải ghép EV009 và EV017 |
+| EV018 | **HS-04 (khóa)** | 2 | mau-thu-tay-so-ghi-chep | document | Tần, Liên | Trang 2 trong tráp | Vườn và tiền tiết kiệm cho Liên; "Nó mới là con gái của mẹ"; mảnh vải nâu chỉ cắt đủ hai quần, cho bà và Liên | Giải nghĩa "Con chưa đọc hết" | Không chứng minh ai ra ao |
 
 ## A6. ANSWER KEY [SECRET]
 
 - **Hung thủ:** NV02. Chị trực tiếp giằng co và tự ngụy tạo. Dũng, Hoa, Khang không biết sự việc.
-- **Chứng cứ nộp:** `submitEvidence: { "ids": ["ev017"], "min": 1 }`. Đây là tài liệu duy nhất nối một người mặc đồ cụ thể với nước ao và cú giằng. Nó không ghi tên, nên chỉ có nghĩa khi ghép EV001, EV008, EV009 và EV011.
+- **Chứng cứ nộp:** `submitEvidence: { "ids": ["ev017"], "min": 1 }`. Đây là tài liệu duy nhất nối một người mặc đồ cụ thể với nước ao và cú giằng. Nó không ghi tên, nên chỉ có nghĩa khi ghép EV001, EV009, EV011 và EV018.
 
 ### Chuỗi suy luận theo nhiệm vụ
 
 **Stage 0**
 
-1. **T0.1 (choice): "Nhận định nào đứng vững trước hiện trường và thói quen của bà?"**
-   - A. Bà trượt chân khi đang rửa chân một mình.
-   - **B. Có người đã chạm vào đồ của bà sau khi gặp nạn.**
-   - C. Bà ngã trong lúc đuổi theo người vừa cãi mình.
-   - D. Bà mở đài nghe chèo xong mới đi ra cầu ao.
-   - Ý trung gian: đôi dép "quá gọn" so với thói quen.
-   - Chuỗi: EV002 + EV007 + EV008 (dép), thêm EV001 (đài, cổ tay).
-2. **T0.2 (confront Khang):**
-
-| Phát biểu (nguồn EV007) | answer |
-|---|---|
-| "Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng." | `ev008` |
-| "Tôi đi thẳng sang nhà bạn, không quay lại." | `ev010` |
-| "Bùn đó sáng nay mới dính vào giày tôi." | `ev001` |
+- **t0-1: "Lúc đài trong buồng bắt đầu kêu, bà Tần đang ở đâu?"**
+  - Trong buồng, vừa rửa chân xong đi vào.
+  - Ngoài cầu ao, đang dở câu chuyện với một người.
+  - ✔ Dưới nước, ngay bên cầu ao.
+  - Ngoài vườn, đang trên đường quay vào nhà.
+  - Chuỗi: EV009, EV008, EV007, EV001
+- **t0-2: "Bùn trên giày anh Khang dính từ bao giờ, và có thể ở đâu?"**
+  - Sáng nay, ở bờ ao hoặc ngoài ngõ.
+  - Chiều qua, ở bờ ao hoặc ở Gò Son.
+  - Đêm qua, ở bờ ao hoặc chỗ cổng vườn.
+  - ✔ Đêm qua, ở bờ ao hoặc ở Gò Son.
+  - Chuỗi: EV001, EV010, EV005, EV003
 
 **Stage 1**
 
-3. **T1.1 (choice): "Tờ giấy trong cơi trầu cho thấy điều gì?"**
-   - A. Bà đã chốt xong việc chia toàn bộ tài sản.
-   - **B. Đây mới là phần đầu của điều bà muốn dặn.**
-   - C. Bà viết để đồng ý cho họp bán đất hôm sau.
-   - D. Bà viết để trách chú út sau trận cãi nhau.
-   - Ý trung gian: số trang và câu bỏ dở (EV012), khớp "chưa đọc hết" (EV009).
-4. **T1.2 (confront Hoa):** "Tôi nằm với cháu đến hơn 22:00" → `ev015`, `ev009`. "Tôi không vào buồng mẹ" → `ev015`.
-5. **T1.3 (confront Dũng):** "Tôi ở nhà ngoài cả tối" → `ev014`. "Chuyện đất chưa ai đưa tôi đồng nào" → `ev014`.
-6. **T1.4 (person): "Nếu sáng 23/11 bà không ký, ai phải móc tiền túi ra đền?"** → **NV03** (EV014).
+- **t1-1: "Phần còn thiếu của tờ giấy bây giờ ở đâu?"**
+  - Không ở đâu cả, bà chưa kịp viết.
+  - Trong tay người đã nói chuyện với bà ngoài ao.
+  - ✔ Trong chiếc tráp dưới gầm giường.
+  - Chị Hoa đã tìm thấy và cất đi.
+  - Chuỗi: EV012, EV009, EV015
+- **t1-2: "Trong chủ nhân của ba chiếc điện thoại, ai ở gần bà nhất lúc bà ra cầu ao?"**
+  - Anh Dũng, lúc ấy còn đứng ở cổng vườn.
+  - ✔ Chị Hoa, lúc ấy còn ở trong nhà.
+  - Anh Khang, lúc ấy đã quay về đầu ngõ.
+  - Không ai, cả ba đều đã ra khỏi nhà.
+  - Chuỗi: EV015, EV003, EV013, EV005, EV014, EV010
 
 **Stage 2**
 
-7. **T2.1 (choice): "Chiếc đài được bật trong hoàn cảnh nào?"**
-   - A. Bà tự bật trước khi ra cầu ao rửa chân.
-   - B. Cô Hoa bật trong lúc đang tìm đồ ở tủ.
-   - **C. Một người bật khi bà đã gặp nạn dưới ao.**
-   - D. Anh Dũng bật sau khi vừa đi từ ngoài về.
-   - Ý trung gian: bà ngã khoảng 21:45, khi đài còn tắt.
-   - Chuỗi: EV009 + EV015 (tiếng "ùm", 21:55 đài tắt) + EV008 + EV001.
-8. **T2.2 (confront Liên):**
-
-| Phát biểu (nguồn EV004) | answer |
-|---|---|
-| "Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức." | `ev016`, `ev014`, `ev010` |
-| "Quần áo tôi giặt phơi xong từ trước bữa cơm." | `ev011`, `ev017` |
-| "Sau bữa cơm tôi không ra phía cầu ao." | `ev017` |
-
-9. **T2.3 (choice, sau khi mở khóa): "Câu 'Con chưa đọc hết' nhằm ngăn điều gì?"**
-   - A. Người kia vội tin rằng đất sẽ không được bán.
-   - **B. Người kia vội tin rằng mình chẳng được phần.**
-   - C. Người kia vội tin rằng sổ tiền đã bị lấy mất.
-   - D. Người kia vội tin rằng chú út được chia hết.
-   - **Cần sửa khi viết phần B:** B và D gần nghĩa. Thay D bằng "Người kia vội tin rằng mẹ muốn đuổi chú út đi."
-10. **T2.4 (kết luận): "Diễn biến nào đúng?"** kèm `suspectAnswer: nv02`, nộp `ev017`.
-    - **A. Giằng co vì tờ giấy, rồi làm như bà còn thức.**
-    - B. Xô xát vì tiền cọc, rồi ra quán lấy cớ vắng nhà.
-    - C. Cãi vã vì bán đất, rồi quay lại ngõ lúc khuya.
-    - D. Bị bắt gặp lục tủ, rồi ra sân chụp ảnh che giấu.
+- **t2-1: "Câu “mẹ còn thức” lúc đài lên có trong lời khai của hai người. Câu ấy từ đâu mà có?"**
+  - Anh Dũng nói từ nhà ngoài, dưới bếp nghe thấy.
+  - Chị Hoa nói lúc rời buồng mẹ, anh Dũng nhận thay.
+  - ✔ Không ai nói cả, câu ấy được đặt ra lúc khai với công an.
+  - Anh Khang nói lúc đứng ngoài ngõ, trong nhà nghe nhầm.
+  - Chuỗi: EV004, EV005, EV016, EV014, EV010, EV013, EV019
+- **t2-2: "Ai đã đứng với bà ở cầu ao, và người ấy ra đó vì điều gì? Nộp kèm một chứng cứ nối người ấy với nước ao."**
+  - Muốn bà chịu ký giấy trước buổi họp sáng.
+  - ✔ Tin rằng bà đã bỏ quên người ấy.
+  - Sợ bà biết chuyện mình vừa làm trong buồng.
+  - Muốn làm lành sau trận cãi nhau.
+  - Chuỗi: EV017 (ghép EV001, EV004, EV009, EV011, EV012, EV018)
 
 **Lập luận chốt:**
-- EV001 (bà đang mặc một quần nâu) + EV008 (chỉ có hai cái cùng vải) → quần phơi ở EV011 là của Liên.
-- EV011 + EV009 (kim băng) → củng cố đúng là quần của Liên.
+- EV001 (bà đang mặc một quần nâu) + EV018 (mảnh vải chỉ cắt đủ hai cái, cho bà và Liên) + EV017 (cùng loại vải) → quần phơi ở EV011 là của Liên.
+- EV017 (kim băng xước do móc kim loại) + EV004 (Liên giữ chìa khóa tủ thuốc trong người) → củng cố đúng là quần của Liên.
 - EV017 → quần ấy đã ngâm nước ao.
 - EV014 + EV016 → Dũng không ở nhà, lời Liên về 22:00 là bịa.
 
@@ -181,20 +171,20 @@ Folder: `characters`; **HS-01** (hiện trường và lời khai); **HS-02** (đ
 |---|---|---|
 | Khang | Mất việc, nói lời cay nghiệt, khóc ở mộ | EV013 (21:41, 22:38) + EV017 (đất giày khác đất kè) + EV010 (chỉ đến đầu ngõ) + EV005 (mộ đắp đất đỏ) |
 | Dũng | Lén nhận cọc | EV014 (ông Lộc) + EV016 (21:38–22:19) + EV010 (21:34 đi, 22:27 về) |
-| Hoa | Lục tủ tìm sổ | EV015 (ở trong buồng 21:41–21:55) + EV017 (jeans không có nước ao) + EV008 và EV001 (quần nâu không thể là của Hoa) |
+| Hoa | Lục tủ tìm sổ | EV019 (ở trong buồng 21:41–21:55) + EV017 (jeans không có nước ao) + EV018 và EV001 (quần nâu không thể là của Hoa) |
 
 ### Bảng chi tiết đan chéo
 
 | Chi tiết | EV | Ghép với | Ban đầu khớp | Bỏ đi thì sao |
 |---|---|---|---|---|
-| Quần nâu | EV011 | EV001, EV008 | Bà, Liên | Không gán được chủ quần |
-| Kim băng | EV011 | EV009 | Bà, Liên | Yếu khâu nhận diện |
+| Quần nâu | EV011 | EV001, EV008, EV017, EV018 | Bà, Liên | Không gán được chủ quần |
+| Kim băng | EV011, EV017 | EV009, EV004 | Bà, Liên | Yếu khâu nhận diện |
 | Cải lương | EV008 | EV006 | Liên, Hoa | Mất lý do đài ở FM |
 | Dép xếp gọn | EV002 | EV006, EV007, EV008 | Liên, Dũng | Không bác được tai nạn |
 | Đất đỏ | EV001, EV002 | EV005, EV017 | Khang, người lội ao | Không gỡ được Khang |
 | Áo gió xám | EV010 | EV014, EV016 | Dũng, Khang | Không dựng được giờ của Dũng |
 | "Con chưa đọc hết" | EV009 | EV012, EV018 | Bốn người con | Mất động cơ |
-| Tiếng "ùm" | EV015 | EV009 | Cá quẫy hoặc người ngã | Không định được giờ ngã |
+| Tiếng "ùm" | EV019 | EV009 | Cá quẫy hoặc người ngã | Không định được giờ ngã |
 
 Không có đường tắt từ một EV. EV017 không ghi chủ quần, còn EV011 không cho biết quần ướt nước ao.
 
@@ -204,7 +194,7 @@ Không có đường tắt từ một EV. EV017 không ghi chủ quần, còn EV
 - **Mật khẩu:** `1812`
 - **title:** "Đồ của cụ · Dưới gầm giường"
 - **description:** "Chiếc tráp gỗ cũ cụ Tần không cho ai động vào. Khóa số còn nguyên."
-- **passwordHint:** "4 chữ số (DDMM). Một ngày cả nhà đều biết, chưa chắc là ngày sinh."
+- **passwordHint:** "4 chữ số, ngày rồi tháng. Một ngày cả nhà này đều nhớ."
 - **Ba mảnh ghép:**
   - EV012: số tráp là ngày bà có thêm con gái.
   - EV008: "đẻ một đứa, rước một đứa".
@@ -217,30 +207,30 @@ Không có đường tắt từ một EV. EV017 không ghi chủ quần, còn EV
 ### Stage 0 · "Đôi dép trên bậc gạch"
 
 1. **Mở:** HS-01, EV001–EV011, đủ NV01–NV07.
-2. **Mục tiêu:** xác định có phải tai nạn đơn thuần, và ai đang khai sai rõ nhất. Nhiệm vụ T0.1, T0.2.
+2. **Mục tiêu:** xác định có phải tai nạn đơn thuần, và ai đang khai sai rõ nhất. Hai câu hỏi, xem C1.
 3. **Đã biết:** briefing. **Chưa biết:** tờ giấy, tiền cọc, việc Hoa lục tủ, giờ ngã.
-4. **leadIn:** "Cả nhà đều gọi đây là tai nạn. Trước hết, hãy xem những thứ để lại có đúng nếp của bà cụ không."
-5. **outro:** "Có người đã động vào đồ của bà, còn anh Khang đã quay về ngõ đêm đó." **explain:** "Quay về ngõ chưa phải là ra cầu ao. Bà dặn lại điều gì mà cả nhà chưa ai nhắc?"
+4. **leadIn:** "Cả nhà đều bảo đây là tai nạn. Mỗi người đã kể xong phần của mình, nhưng chưa ai đặt những lời ấy cạnh nhau."
+5. **outro:** "Đài lên tiếng khi bà không còn nghe được nữa. Còn anh Khang đêm qua đã đi đâu đó mà không chịu nói." **explain:** "Bà cụ có để lại mấy dòng chữ, và điện thoại của ba người con vừa được mở."
 
 Nghi ngờ lúc này: Khang đứng đầu.
 
 ### Stage 1 · "Trang một"
 
 1. **Mở:** HS-02, EV012–EV015.
-2. **Mục tiêu:** tìm động cơ, bóc bí mật của Hoa và Dũng. Nhiệm vụ T1.1–T1.4.
+2. **Mục tiêu:** tìm động cơ, bóc bí mật của Hoa và Dũng. Hai câu hỏi, xem C1.
 3. **Đã biết:** hiện trường bị động vào, Khang khai sai. **Chưa biết:** Dũng ở đâu lúc 21:45, kết quả giám định, trang 2.
-4. **leadIn:** "Một tờ giấy nằm trong cơi trầu và ba chiếc điện thoại vừa được trích xuất. Ai còn điều chưa nói?"
-5. **outro:** "Anh Dũng đã nhận cọc và ra phía vườn sau, ngay gần cầu ao. Cô Hoa đã ở trong buồng mẹ." **explain:** "Có áp lực tiền chưa phải là có mặt lúc bà ngã. Hãy tìm xem anh ấy ở đâu."
+4. **leadIn:** "Có một tờ giấy trong cơi trầu và ba chiếc điện thoại. Những thứ này được viết ra khi chưa ai biết sẽ có người đọc."
+5. **outro:** "Chị Hoa ở sát ngay cầu ao mà khai không hề bước vào buồng mẹ. Rồi chị thu hồi ba tin nhắn." **explain:** "Ở gần chưa có nghĩa là đã ra tận nơi. Ba tin nhắn ấy viết gì, và trong tráp có gì?"
 
-Nghi ngờ lúc này: Dũng, rồi Hoa, rồi Khang. Liên trông như người vợ che cho chồng.
+Nghi ngờ lúc này: Hoa, rồi Dũng, rồi Khang. Liên trông như người vợ che cho chồng.
 
 ### Stage 2 · "Con của mẹ"
 
-1. **Mở:** HS-03 (EV016, EV017) và HS-04 khóa (EV018).
-2. **Mục tiêu:** dựng lại giờ giấc, đối chất, kết luận. Nhiệm vụ T2.1–T2.4.
-3. **Đã biết:** trang 1, tiền cọc, Hoa rời buồng 21:55. **Chưa biết:** ai phơi quần, nội dung trang 2.
-4. **leadIn:** "Phiếu quán và kết quả giám định đã về. Người làm chứng cho nhau tối đó, ai thật sự nhìn thấy ai?"
-5. **outro:** "Lời làm chứng lúc 22:00 không thể có thật, và chiếc quần phơi dưới trăng đã ngâm nước ao." **explain:** "Người ấy chỉ đọc một trang rồi đi hỏi cho ra lẽ. Câu trả lời nằm ở trang chưa kịp đọc."
+1. **Mở:** HS-03 (EV016, EV017, EV019) và HS-04 khóa (EV018).
+2. **Mục tiêu:** dựng lại giờ giấc, đối chất, kết luận. Hai câu hỏi, xem C1.
+3. **Đã biết:** trang 1, tiền cọc, Hoa vào buồng mẹ và thu hồi ba tin. **Chưa biết:** ba tin viết gì, ai phơi quần, nội dung trang 2.
+4. **leadIn:** "Phiếu tính tiền, kết quả giám định và mấy tin nhắn chị Hoa thu hồi đã về. Giờ thì có thể dựng lại đêm đó, từng phút một."
+5. **outro:** "Mười giờ đêm ấy không ai bảo “mẹ còn thức” cả. Còn chiếc quần phơi dưới trăng thì đã xuống ao." **explain:** "Người ấy chỉ đọc một trang rồi đi hỏi cho ra lẽ. Câu trả lời nằm ở trang chưa kịp đọc."
 
 **ending:** đối chiếu lại chuỗi chứng cứ; trang 2; chị Liên đọc dòng cuối; phần xử lý của anh Dũng, cô Hoa, anh Khang.
 
@@ -249,7 +239,7 @@ Nghi ngờ lúc này: Dũng, rồi Hoa, rồi Khang. Liên trông như người 
 | Tiêu chí | Kết quả |
 |---|---|
 | Mọi EV thuộc danh mục template, không dùng ghi âm/video | ✅ |
-| 7 nhân vật, 18 tài liệu, 3 stage | ✅ |
+| 7 nhân vật, 19 tài liệu, 3 stage | ✅ |
 | Nhân vật chính và hồ sơ nền mở từ Stage 0 | ✅ |
 | Ít nhất 2–3 người nói dối chồng chéo (Dũng, Hoa, Khang, Liên) | ✅ |
 | Lật giả thuyết Khang → Dũng → Liên | ✅ |
@@ -384,6 +374,10 @@ Nghi ngờ lúc này: Dũng, rồi Hoa, rồi Khang. Liên trông như người 
             [
               "Thẻ nhớ trong đài",
               "Kiểm tra nhanh: toàn bộ tệp âm thanh là các vở và trích đoạn chèo"
+            ],
+            [
+              "Gầm giường",
+              "Một tráp gỗ khóa số, chưa mở được; khe nắp kẹp mép một tờ giấy kẻ ngang"
             ]
           ]
         },
@@ -393,7 +387,7 @@ Nghi ngờ lúc này: Dũng, rồi Hoa, rồi Khang. Liên trông như người 
         },
         {
           "t": "p",
-          "text": "Trong lúc khám nghiệm, anh Trần Văn Khang, sinh năm 1994 (32 tuổi), công nhân, con út của bà Tần, SĐT 0900 000 005, từ ngoài về đến nhà. Đôi giày thể thao trắng anh đang đi có bùn đất màu đỏ đã khô bám ở đế và mũi giày."
+          "text": "Trong lúc khám nghiệm, anh Trần Văn Khang, sinh năm 1994 (32 tuổi), công nhân, con út của bà Tần, SĐT 0900 000 005, từ ngoài về đến nhà. Đôi giày thể thao trắng anh đang đi có bùn đất màu đỏ đã khô bám ở đế và trong rãnh giày."
         },
         {
           "t": "p",
@@ -421,7 +415,7 @@ Phục vụ: T0.1 (cổ tay, đài ở FM), T0.2 (bùn đã khô trên giày), T
   "data": {
     "title": "Ảnh hiện trường · Cầu ao sau nhà",
     "src": "images/case-002-con-cua-me_EV002_01.png",
-    "time": "23/11/2026 06:05",
+    "time": "23/11/2026 06:25",
     "tags": [
       {
         "n": 1,
@@ -439,7 +433,7 @@ Phục vụ: T0.1 (cổ tay, đài ở FM), T0.2 (bùn đã khô trên giày), T
         "n": 3,
         "x": 17,
         "y": 22,
-        "label": "Vệt lốp xe máy trên nền đất phía lối vườn"
+        "label": "Vệt lốp xe máy trên nền đất nâu phía lối vườn"
       },
       {
         "n": 4,
@@ -495,13 +489,14 @@ Phục vụ: T0.1 (đôi dép quá gọn); đối sánh đất đỏ lẫn trấ
         { "id": "Cổng vườn", "from": [10.8, 7.4], "to": [11.5, 7.4], "kind": "side", "state": "open" }
       ],
       "windows": [
-        { "id": "Cửa sổ buồng cụ", "from": [7.5, 3.1], "to": [8.5, 3.1], "state": "trông ra vườn" }
+        { "id": "Cửa sổ sau buồng cụ", "from": [7.5, 3.1], "to": [8.5, 3.1], "state": "trông ra vườn" },
+        { "id": "Cửa sổ trước buồng cụ", "from": [8, 5.2], "to": [9, 5.2], "state": "trông ra sân" }
       ],
       "furniture": [
         { "name": "Giường", "x": 7.5, "y": 3.5, "w": 1.3, "h": 0.8 },
         { "name": "Tủ", "x": 7.3, "y": 4.5, "w": 0.5, "h": 0.35 },
-        { "name": "Cơi trầu · đài", "x": 5.1, "y": 3.35, "w": 1.4, "h": 0.35 },
-        { "name": "Dây phơi", "x": 0.6, "y": 3.2, "w": 1.4, "h": 0.25 }
+        { "name": "Cơi trầu · đài", "x": 8, "y": 4.5, "w": 1.2, "h": 0.35 },
+        { "name": "Dây phơi", "x": 2.5, "y": 5.5, "w": 1.4, "h": 0.25 }
       ],
       "cameras": [
         { "id": "CAM 01", "at": [1.1, 8], "angle": -8, "fov": 48, "range": 3 }
@@ -518,7 +513,8 @@ Phục vụ: T0.1 (đôi dép quá gọn); đối sánh đất đỏ lẫn trấ
       ],
       "notes": [
         "Vẽ phác họa theo mô tả trong hồ sơ, không theo tỷ lệ.",
-        "Lối từ nhà ra cầu ao và lối vườn ra đường đê không đi qua tầm quay camera đầu ngõ."
+        "Lối từ nhà ra cầu ao và lối vườn ra đường đê không đi qua tầm quay camera đầu ngõ.",
+        "Đứng ở đầu ngõ nhìn chéo qua sân thấy được cửa sổ trước buồng cụ."
       ]
     }
   }
@@ -538,7 +534,7 @@ Phục vụ: Nền: lối ra ao và ra đê không qua camera.
     ],
     "no": "BB-LK-02/VL",
     "title": "BIÊN BẢN GHI LỜI KHAI",
-    "sub": "Trần trình của con dâu nạn nhân · Lần 1",
+    "sub": "Trình bày của con dâu nạn nhân · Lần 1",
     "start": "07:40 ngày 23/11/2026",
     "place": "Gian nhà ngoài · Nhà bà Đỗ Thị Tần",
     "officer": "Điều tra viên Lê Quốc Thắng",
@@ -555,29 +551,25 @@ Phục vụ: Nền: lối ra ao và ra đê không qua camera.
       [
         {
           "q": "Tối qua gia đình ăn uống, sinh hoạt thế nào?",
-          "a": "Bảy giờ cả nhà ăn cơm ở nhà ngoài. Cơm tôi nấu. Xong bữa thì mẹ với chú Khang nói chuyện đất cát, to tiếng lắm. Chú ấy nói một câu tôi đứng ngoài sân nghe còn lạnh cả người, xin phép tôi không nhắc lại, người nhà với nhau."
+          "a": "Bảy giờ cả nhà ăn cơm ở nhà ngoài. Cơm tôi nấu. Xong bữa thì mẹ với chú Khang nói chuyện đất cát, to tiếng lắm. Chú ấy nói một câu, tôi đứng ngoài sân nghe mà lạnh cả người. Thôi, người nhà với nhau, cho tôi xin không nhắc lại."
         },
         {
           "q": "Sau đó chị làm gì?",
-          "a": "Chú Khang phóng xe đi rồi tôi dọn mâm. Chín giờ mười lăm tôi mang thuốc vào buồng cho mẹ, đấy là việc tối nào tôi cũng làm, chẳng ai phải nhắc. Xong tôi xuống bếp."
+          "a": "Chú Khang phóng xe đi thì tôi dọn mâm, rửa bát. Chín giờ mười lăm tôi mang thuốc vào buồng cho mẹ. Chìa khóa tủ thuốc tôi giữ trong người, tối nào cũng thế, chả ai phải nhắc. Xong thì tôi xuống bếp."
         },
         {
           "q": "Chị ở bếp đến mấy giờ?",
-          "a": "Tôi ninh nồi xương cho đám cỗ người ta đặt, từ chín rưỡi kém đến tận mười rưỡi mới bắc xuống. Lửa củi, bỏ đi là trào với khê ngay."
+          "a": "Đến mười rưỡi. Nồi xương ninh cho đám cỗ người ta đặt, đun từ lúc gần chín rưỡi. Bếp củi, bỏ đi một tí là trào, rồi khê. Khê thì đền người ta."
         }
       ],
       [
         {
           "q": "Chị có biết bà cụ ra ao lúc nào không?",
-          "a": "Không. Sau bữa cơm tôi không ra phía cầu ao. Mẹ có thói quen rửa chân trước khi đi nằm, tôi dặn mãi là tối thì múc nước vào mà rửa, cụ có nghe đâu."
+          "a": "Không. Mẹ quen rửa chân trước khi đi nằm. Tôi dặn mãi, tối thì múc nước vào mà rửa. Cụ có nghe đâu."
         },
         {
           "q": "Lần cuối chị biết bà còn thức là khi nào?",
-          "a": "Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức. Thế là tôi yên bụng, cứ ngồi canh nồi."
-        },
-        {
-          "q": "Tối qua chị có giặt giũ gì không?",
-          "a": "Quần áo tôi giặt phơi xong từ trước bữa cơm. Tối còn bụng dạ nào mà giặt."
+          "a": "Lúc đài lên, trên nhà ngoài có tiếng bảo mẹ còn thức. Thế là tôi yên bụng, cứ ngồi canh nồi."
         },
         {
           "q": "Những người khác trong nhà ở đâu?",
@@ -620,33 +612,33 @@ Phục vụ: Nguồn 3 phát biểu của T2.2.
       [
         {
           "q": "Tối qua anh ở đâu?",
-          "a": "Tôi ở nhà ngoài cả tối. Đi trát cả ngày, ăn xong là rã người, pha ấm chè ngồi đấy thôi."
+          "a": "Tôi ở nhà ngoài cả tối. Cán bộ tính, đi trát cả ngày, ăn xong là rã người, pha ấm chè ngồi đấy chứ còn đi đâu."
         },
         {
           "q": "Vợ anh ở đâu trong thời gian đó?",
-          "a": "Nhà tôi ở dưới bếp ninh xương. Mùi xương thơm lên tận trên này. Đến chừng mười giờ đài bên buồng mẹ kêu, tôi có nói một câu là mẹ còn thức."
+          "a": "Nhà tôi ở dưới bếp ninh xương, mùi thơm lên tận trên này. Đến chừng mười giờ đài bên buồng mẹ kêu, tôi có nói một câu là mẹ còn thức."
         },
         {
           "q": "Anh có thấy chú Khang đi không?",
-          "a": "Thấy. Nó dắt xe phóng ra ngõ, gọi cũng không quay đầu. Tính nó thế, nóng lên là đi."
+          "a": "Thấy chứ. Nó dắt xe phóng vọt ra ngõ, tôi gọi cũng chả thèm quay đầu. Tính nó từ bé đã thế, nóng lên là đi."
         }
       ],
       [
         {
           "q": "Bờ ao đất còn mới, gia đình vừa sửa à?",
-          "a": "Tháng trước tôi gọi một xe đất đỏ. Nửa đổ kè ao, nửa còn lại tôi thuê công nông chở lên Gò Son đắp lại mộ cho ông cụ. Mưa xuống là nhão, đi đâu cũng dính."
+          "a": "Tháng trước tôi gọi một xe đất đỏ. Nửa đổ kè ao, nửa còn lại thuê công nông chở lên Gò Son đắp lại mộ cho ông cụ. Cái giống đất ấy mưa xuống là nhão, đi đâu cũng dính."
         },
         {
           "q": "Sáng nay nhà định bàn việc gì?",
-          "a": "Bàn chuyện bán đất. Hẹn tám giờ. Mẹ chưa quyết, anh em mỗi người một ý."
+          "a": "Bàn chuyện bán đất. Hẹn tám giờ. Mẹ thì chưa quyết, anh em mỗi người một ý, nhức cả đầu."
         },
         {
           "q": "Đã có ai đặt tiền mua chưa?",
-          "a": "Người hỏi thì có. Còn chuyện đất chưa ai đưa tôi đồng nào. Đất của mẹ, mẹ chưa ký thì ai dám."
+          "a": "Người hỏi thì có. Còn chuyện đất chưa ai đưa tôi đồng nào. Đất của mẹ, mẹ chưa ký thì bố ai dám."
         },
         {
-          "q": "Bà cụ đi lại ban đêm thế nào?",
-          "a": "Lưng còng rồi nhưng đi vẫn được. Trăng sáng thế cụ chả cần đèn."
+          "q": "Suốt đêm không ai vào buồng xem bà cụ sao?",
+          "a": "Thì mẹ tôi già, khó ngủ, đài để đến sáng là chuyện thường. Nghe đài còn kêu thì ai cũng nghĩ mẹ nằm trong ấy. Mò vào lại ăn mắng."
         }
       ]
     ],
@@ -680,42 +672,42 @@ Phục vụ: Nguồn 2 phát biểu của T1.3; đất đỏ có ở hai nơi.
       "address": "Lấy chồng xa, đang đưa con về nhà mẹ đẻ tại thôn Đông Trại",
       "role": "Con gái của nạn nhân · SĐT: 0900 000 004"
     },
-    "opening": "Em… tôi xin lỗi, tôi khóc từ sáng. Tôi sẽ cố nói cho rõ.",
+    "opening": "Em xin lỗi, em khóc từ sáng tới giờ. Để em cố nói cho rõ ạ.",
     "pages": [
       [
         {
           "q": "Tối qua sau bữa cơm chị làm gì?",
-          "a": "Tôi cho cháu đi rửa ráy rồi vào buồng sau. Tôi nằm với cháu đến hơn mười giờ. Con bé lạ nhà, không có mẹ là nó không chịu ngủ."
+          "a": "Em cho cháu đi rửa ráy rồi hai mẹ con vào buồng sau. Em nằm với cháu đến hơn mười giờ. Con bé lạ nhà, không có mẹ bên cạnh là nhất định không ngủ, khổ thế cơ ạ."
         },
         {
           "q": "Chị có vào buồng bà cụ không?",
-          "a": "Tối ấy tôi không vào buồng mẹ. Giá mà tôi vào thì có khi…"
+          "a": "Không ạ. Tối ấy em không vào buồng mẹ. Giá mà em vào thì có khi…"
         },
         {
           "q": "Sau mười giờ chị có ra ngoài không?",
-          "a": "Có. Trăng đẹp quá, tôi ra sân chụp một tấm định đăng lên trang bán hàng. Ảnh còn trong máy, máy ghi mười giờ mười lăm, tôi gửi cán bộ luôn."
+          "a": "Có ạ. Trăng đẹp quá, em ra sân, ghé cả xuống vườn rau mới lấy được ngọn cau, chụp một tấm định đăng lên trang bán hàng cho có tương tác. Ảnh còn trong máy, máy ghi mười giờ mười lăm đây ạ, em gửi cán bộ luôn."
         }
       ],
       [
         {
           "q": "Trong nhà có cái đài của bà cụ, chị biết gì về nó?",
-          "a": "Đài ấy chú Khang mua. Hồi chiều chị Liên bê xuống bếp, tôi ngồi nhặt rau ngay cạnh, được nghe ké mấy đoạn cải lương."
+          "a": "Đài ấy chú Khang mua cho mẹ. Hồi chiều đài để dưới bếp, mấy chị em ngồi nhặt rau, em vừa trả lời khách vừa nghe được mấy đoạn cải lương."
         },
         {
-          "q": "Trong nhà ai hay dọn dẹp, sắp xếp đồ?",
-          "a": "Chị Liên gọn gàng. Anh Dũng thì khỏi nói, đi bộ đội về cái gì cũng xếp ngay, cái điếu cày cũng phải đúng góc."
+          "q": "Nhà cửa gọn gàng thế này, ai hay dọn?",
+          "a": "Anh Dũng thì khỏi nói rồi ạ, đi bộ đội về là cái gì cũng xếp ngay, cái điếu cày cũng phải đúng góc. Khách đến chơi còn tưởng doanh trại."
         },
         {
           "q": "Lúc chú Khang đi, chị có để ý chú ấy mặc gì không?",
-          "a": "Cái áo gió xám. Tết tôi mua hai cái y hệt nhau cho hai ông anh em, giờ treo lẫn lộn, mẹ cứ mắng suốt."
+          "a": "Cái áo gió xám ạ. Hồi Tết em nhập được hai cái y hệt nhau, cho hai ông anh em mỗi người một cái. Giờ treo lẫn lộn, mẹ cứ mắng suốt."
         },
         {
           "q": "Gần đây bà cụ có nói gì về tài sản không?",
-          "a": "Mẹ chỉ bảo mẹ tính cả rồi. Tôi đi lấy chồng, nói nhiều người ta bảo về tranh phần."
+          "a": "Mẹ chỉ bảo mẹ tính cả rồi. Em là gái đi lấy chồng, hỏi nhiều người ta lại bảo về tranh phần, nên em cũng thôi."
         }
       ]
     ],
-    "closing": "Tôi đã đọc lại và ký. Cháu nhà tôi còn bé, có hỏi gì cháu xin cho tôi ngồi cạnh."
+    "closing": "Em đọc lại rồi, đúng ạ. Cháu nhà em còn bé, có hỏi gì cháu xin cho em ngồi cạnh."
   }
 }
 ```
@@ -750,7 +742,7 @@ Phục vụ: Nguồn phát biểu T1.2; Liên và Hoa cùng nghe cải lương; 
       [
         {
           "q": "Tối qua anh và bà cụ nói chuyện gì?",
-          "a": "Chuyện đất. Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng. Mỗi người một ý thôi."
+          "a": "Chuyện đất. Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng. Mỗi người một ý, thế thôi."
         },
         {
           "q": "Rời nhà xong anh đi đâu?",
@@ -758,21 +750,21 @@ Phục vụ: Nguồn phát biểu T1.2; Liên và Hoa cùng nghe cải lương; 
         },
         {
           "q": "Giày anh dính bùn đỏ, ở đâu ra?",
-          "a": "Bùn đó sáng nay mới dính vào giày tôi. Lúc chạy vào, người đông, giẫm cả lên bờ."
+          "a": "Bùn đó sáng nay mới dính vào giày tôi. Lúc chạy vào đông người, giẫm cả lên bờ, ai mà để ý."
         }
       ],
       [
         {
           "q": "Bà cụ thường ra ao thế nào?",
-          "a": "Tối nào cũng ra khoắng chân. Mẹ tôi đi dép kiểu gì ấy, đến nơi là đá mỗi nơi một chiếc. Tôi nhặt hộ từ bé, nói mãi không chừa."
+          "a": "Tối nào cũng ra khoắng chân. Mẹ tôi đi dép chán lắm, đến nơi là đá mỗi nơi một chiếc. Tôi nhặt hộ từ hồi bé tí, nói mãi có chừa đâu…"
         },
         {
           "q": "Cái đài trong buồng bà cụ dùng thế nào?",
-          "a": "Tôi mua, tôi nạp chèo vào thẻ cho mẹ. Mẹ chỉ biết bật, tắt, vặn to vặn nhỏ. Cái nút gạt sang đài thì mẹ không biết gạt, cũng chẳng bao giờ đụng."
+          "a": "Tôi mua, bằng tháng lương tăng ca đầu tiên. Tôi nạp chèo vào thẻ cho mẹ. Mẹ chỉ biết bật, tắt, vặn to vặn nhỏ. Cái nút gạt sang đài tôi chỉ mấy lần mẹ cũng chịu, thôi để nguyên đấy."
         },
         {
           "q": "Anh còn gì muốn nói không?",
-          "a": "Không. Đất cát giờ tôi chẳng thiết. Các anh chị muốn làm gì thì làm."
+          "a": "Không. Đất cát giờ tôi chẳng thiết. Ai muốn làm gì thì làm."
         }
       ]
     ],
@@ -811,33 +803,33 @@ Phục vụ: Nguồn 3 phát biểu của T0.2; thói quen dép và đài của 
       [
         {
           "q": "Bà phát hiện bà Tần lúc nào?",
-          "a": "Năm giờ mười lăm. Tôi khoác cái áo bông, sang rủ đi dưỡng sinh. Gọi không thưa, tôi vòng ra sau thì thấy dép bà ấy trên bậc, người thì ở dưới nước. Tôi hét khản cả cổ."
+          "a": "Khổ thân bà ấy, năm giờ mười lăm. Tôi khoác cái áo bông sang rủ đi dưỡng sinh. Gọi mãi không thưa, tôi vòng ra sau thì thấy dép bà ấy trên bậc, người thì ở dưới nước. Tôi hét khản cả cổ, chân cứ ríu cả lại."
         },
         {
           "q": "Tối qua bà có sang bên ấy không?",
-          "a": "Bảy giờ tôi sang xin bát mắm. Cả nhà đang ăn. Con Liên đứng dậy múc cho tôi, nó mặc cái quần nâu, tôi còn trêu hai mẹ con hai cái cùng súc vải. Súc ấy bà Tần mua ngoài chợ trên, cắt khéo lắm cũng chỉ được hai cái, mẹ một, con một."
+          "a": "Có, bảy giờ tôi sang xin bát mắm. Cả nhà đang ăn. Con Liên đứng lên múc cho tôi, cái Hoa dỗ con bé ăn, thằng Khang cắm mặt vào bát. Tôi còn bảo bà ấy, nhà đông đủ thế này là sướng nhất bà rồi."
         },
         {
           "q": "Bà có nghe thấy gì bất thường không?",
-          "a": "Tám giờ hơn thằng Khang nó quát mẹ. Nó nói câu độc lắm, tôi ở bên này đang têm trầu mà rơi cả dao. Cãi đến chín giờ kém mười lăm mới im."
+          "a": "Tám giờ hơn thằng Khang nó quát mẹ. Giời ạ, nó nói câu độc lắm, tôi ở bên này đang têm trầu mà rơi cả dao. Cãi đến chín giờ kém mười lăm mới im."
         }
       ],
       [
         {
           "q": "Sau đó bà còn nghe gì nữa?",
-          "a": "Tôi nằm sớm mà không ngủ được. Đúng mười giờ đài bên ấy báo giờ, xong đến cải lương. Tôi nghe được một đoạn thì thiếp đi."
+          "a": "Người già nằm sớm chứ có ngủ được đâu. Tai tôi nặng, ai quát to mới nghe. Thế mà đúng mười giờ đài bên ấy báo giờ rõ mồn một, xong đến cải lương. Tôi nghe được một đoạn thì thiếp đi."
         },
         {
           "q": "Bà Tần với con cái trong nhà thế nào?",
-          "a": "Bà ấy hay bảo tôi: cái số tôi thế mà được, đẻ một đứa, rước một đứa, hai đứa con gái. Con Liên nó ít mồm, nhưng cơm cháo thuốc thang một tay nó."
+          "a": "Bà ấy hay khoe với tôi: cái số tôi thế mà được, đẻ một đứa, rước một đứa, hai đứa con gái. Con Liên nó ít mồm ít miệng, nhưng cơm cháo thuốc thang một tay nó đấy."
         },
         {
           "q": "Bà cụ có thói quen gì đáng chú ý?",
-          "a": "Bà ấy với tôi mê chèo từ thời con gái. Cải lương bà ấy kêu rên rỉ nhức đầu, hễ nghe là tắt."
+          "a": "Bà ấy với tôi mê chèo từ thời con gái, cuốc bộ mấy cây số đi xem cho bằng được. Cải lương thì bà ấy kêu rên rỉ nhức đầu, hễ nghe là tắt."
         },
         {
           "q": "Còn chuyện gì bà muốn kể thêm không?",
-          "a": "Chả có gì. Nhà ấy được con Liên chịu khó, đi đâu thấy dép vứt chỏng chơ là cúi xuống xếp, dép tôi sang chơi nó cũng xếp. Đêm qua trăng sáng thế mà tôi có ngó sang đâu, tường nó che."
+          "a": "Chả có gì đâu. Nhà ấy được cái ngăn nắp, tôi sang chơi, lúc về đã thấy dép mình quay mũi ra sẵn, chả biết đứa nào xếp. Đêm qua trăng sáng thế mà tôi có ngó sang đâu, tường nó che."
         }
       ]
     ],
@@ -845,7 +837,7 @@ Phục vụ: Nguồn 3 phát biểu của T0.2; thói quen dép và đài của 
   }
 }
 ```
-Phục vụ: T0.1, T0.2, T2.1; hai quần cùng vải; mảnh khóa 2.
+Phục vụ: T0.1, T0.2, T2.1; mảnh khóa 2.
 
 ### EV009 — file: content/case-002-con-cua-me/docs/EV009.json
 ```json
@@ -876,33 +868,33 @@ Phục vụ: T0.1, T0.2, T2.1; hai quần cùng vải; mảnh khóa 2.
       [
         {
           "q": "Tối qua con ngủ có ngon không?",
-          "a": "Con chưa ngủ. Con đắp chăn giả vờ ạ."
+          "a": "Dạ không ạ. Con chưa ngủ. Con đắp chăn giả vờ thôi ạ."
         },
         {
           "q": "Lúc con nằm thì mẹ ở đâu?",
-          "a": "Mẹ không nằm cạnh con. Con sờ sang không thấy, con sợ nên con không dám dậy."
+          "a": "Mẹ không nằm cạnh con ạ. Con sờ sang không thấy mẹ. Con sợ ma nên con không dám dậy."
         },
         {
           "q": "Con có nghe thấy gì không?",
-          "a": "Con nghe bà ở ngoài ao. Bà bảo: “Con chưa đọc hết.” Bà nói to hơn mọi khi."
+          "a": "Dạ có. Con nghe bà ở ngoài ao. Bà bảo: “Con chưa đọc hết.” Bà nói to hơn mọi khi ạ."
         },
         {
           "q": "Con biết bà nói với ai không?",
-          "a": "Con không biết. Người kia nói bé lắm. Bà xưng con thì là bác với mẹ với cậu, ai bà cũng gọi là con."
+          "a": "Con không biết ạ. Người kia nói bé tí tẹo. Bà gọi mẹ con là con, gọi bác cũng là con ạ."
         }
       ],
       [
         {
           "q": "Lúc đó đài của bà có đang hát không?",
-          "a": "Chưa ạ. Lâu lâu sau mới có đài hát."
+          "a": "Chưa ạ. Lâu ơi là lâu sau mới có đài hát. Lúc ấy con không nghe bà nói nữa."
         },
         {
           "q": "Con hay ngồi chơi với bà không?",
-          "a": "Có ạ. Bà cài kim băng ở cạp quần để giữ tiền cho con ăn quà. Bác Liên cũng hay cài, cái của bác có chìa khóa tủ thuốc, đi kêu leng keng."
+          "a": "Có ạ. Bà kẹp tiền vào cái kim băng ở cạp quần ấy ạ. Con đòi quà là bà rút ra cho, bà dặn đừng mách mẹ."
         },
         {
           "q": "Con còn nhớ gì nữa không?",
-          "a": "Con nhớ con mèo nhà bà Nhài kêu. Con muốn đi uống nước ạ."
+          "a": "Con nhớ con mèo nhà bà Nhài kêu. Cô ơi, con muốn đi uống nước ạ."
         }
       ]
     ],
@@ -932,7 +924,7 @@ Phục vụ: “Con chưa đọc hết” (T1.1, T1.2, T2.1, T2.3); kim băng.
         "cam": "CAM 01 · Đầu ngõ",
         "time": "22/11/2026 21:34",
         "src": "images/case-002-con-cua-me_EV010_02.png",
-        "corner": "Xe máy chở hai người đàn ông đi về phía đường đê; người ngồi sau mặc áo gió xám, quần màu rêu, dép quai hậu."
+        "corner": "Xe máy chở hai người đàn ông đi về phía đường đê; người ngồi sau mặc áo gió xám, chỉ thấy lưng."
       },
       {
         "t": "frame",
@@ -946,7 +938,7 @@ Phục vụ: “Con chưa đọc hết” (T1.1, T1.2, T2.1, T2.3); kim băng.
         "cam": "CAM 01 · Đầu ngõ",
         "time": "22/11/2026 22:36",
         "src": "images/case-002-con-cua-me_EV010_04.png",
-        "corner": "Người đàn ông mặt dài, tóc rẽ ngôi, đeo khuyên tai trái, áo gió xám, giày trắng dừng dưới đèn."
+        "corner": "Người đàn ông mặt dài, tóc rẽ ngôi, đeo khuyên tai trái, áo gió xám, giày trắng, gấu quần vướng cỏ, dừng dưới đèn."
       },
       {
         "t": "log",
@@ -975,7 +967,7 @@ Phục vụ: “Con chưa đọc hết” (T1.1, T1.2, T2.1, T2.3); kim băng.
           [
             "21:34:05",
             "Xe máy, hai người đàn ông",
-            "Ra đường đê"
+            "Dừng mua bao thuốc rồi lên đường đê"
           ],
           [
             "21:58:21",
@@ -1018,32 +1010,27 @@ Phục vụ: T0.2 (Khang quay lại); khung giờ đi, về của Dũng (T2.2).
   "mau": "mau-anh-hien-truong",
   "data": {
     "title": "Ảnh trăng trong máy chị Trần Thị Hoa · Chị tự nộp",
+    "frame": "dien-thoai",
     "src": "images/case-002-con-cua-me_EV011_01.png",
     "time": "22/11/2026 22:15",
     "tags": [
       {
         "n": 1,
-        "x": 52,
-        "y": 16,
+        "x": 44,
+        "y": 12,
         "label": "Trăng gần tròn trên ngọn cau"
       },
       {
         "n": 2,
-        "x": 19,
-        "y": 61,
-        "label": "Quần vải nâu trên dây phơi sau bếp, cạp chun cài một kim băng to"
+        "x": 44,
+        "y": 54,
+        "label": "Dây phơi cạnh bếp còn vắt quần áo"
       },
       {
         "n": 3,
-        "x": 81,
-        "y": 48,
-        "label": "Ô cửa đầu hồi phía buồng cụ còn sáng đèn"
-      },
-      {
-        "n": 4,
-        "x": 33,
-        "y": 57,
-        "label": "Đôi tất trắng trẻ con kẹp ở cùng dây"
+        "x": 88,
+        "y": 52,
+        "label": "Cửa sổ trước buồng cụ còn sáng đèn"
       }
     ]
   }
@@ -1199,7 +1186,7 @@ Phục vụ: T1.1, T2.3; mảnh khóa 1.
         {
           "t": "msg",
           "from": "me",
-          "text": "đèn phòng mẹ còn sáng, đài đang hát",
+          "text": "Anh dựng xe ngoài đê đi bộ vào. Đứng đầu ngõ thấy đèn phòng mẹ còn sáng, đài hát to lắm",
           "time": "22:38"
         },
         {
@@ -1301,7 +1288,7 @@ Phục vụ: T1.3, T1.4, T2.2.
   "data": {
     "chat": {
       "title": "Zalo · Bố Bi",
-      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004)",
+      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004) · Đoạn ngày 22/11",
       "me": "Trần Thị Hoa",
       "clock": "10:05",
       "battery": "54%",
@@ -1319,7 +1306,7 @@ Phục vụ: T1.3, T1.4, T2.2.
         {
           "t": "msg",
           "from": "me",
-          "text": "Ăn rồi. Vừa xong thì cậu út với bà cãi nhau ầm nhà",
+          "text": "Ăn xong thì cậu út với bà cãi nhau ầm nhà",
           "time": "20:48"
         },
         {
@@ -1337,7 +1324,7 @@ Phục vụ: T1.3, T1.4, T2.2.
         {
           "t": "msg",
           "from": "them",
-          "text": "Kệ bà. Mà này, 18/12 này anh chị tròn 15 năm, mẹ bảo làm mâm cơm, mình có về được không",
+          "text": "Kệ bà. Mà này, 18/12 này anh Dũng chị Liên tròn 15 năm, bà bảo làm mâm cơm, mình có về được không",
           "time": "21:24"
         },
         {
@@ -1350,7 +1337,7 @@ Phục vụ: T1.3, T1.4, T2.2.
         {
           "t": "msg",
           "from": "me",
-          "text": "Bà ra sau rồi. Em vào buồng mẹ tìm xem sổ để đâu",
+          "text": "Bà ra sau rồi. Bếp vẫn đỏ lửa, chắc chị Liên còn ninh xương, anh Dũng thì chả thấy đâu. Em vào buồng mẹ tìm xem sổ để đâu",
           "time": "21:41"
         },
         {
@@ -1362,6 +1349,12 @@ Phục vụ: T1.3, T1.4, T2.2.
         {
           "t": "msg",
           "from": "me",
+          "text": "Tin nhắn đã được thu hồi",
+          "time": "21:43"
+        },
+        {
+          "t": "msg",
+          "from": "me",
           "text": "Tủ toàn quần áo với bánh kẹo. Dưới gầm giường có cái tráp gỗ, khóa số, chịu",
           "time": "21:44",
           "st": "Đã xem"
@@ -1369,9 +1362,8 @@ Phục vụ: T1.3, T1.4, T2.2.
         {
           "t": "msg",
           "from": "me",
-          "text": "Ngoài ao vừa ùm một cái, giật cả mình. Chắc cá quẫy",
-          "time": "21:46",
-          "st": "Đã xem"
+          "text": "Tin nhắn đã được thu hồi",
+          "time": "21:46"
         },
         {
           "t": "msg",
@@ -1382,9 +1374,8 @@ Phục vụ: T1.3, T1.4, T2.2.
         {
           "t": "msg",
           "from": "me",
-          "text": "Đài tắt, mẹ chưa vào. Thôi em ra đây, không thấy gì cả",
-          "time": "21:55",
-          "st": "Đã xem"
+          "text": "Tin nhắn đã được thu hồi",
+          "time": "21:55"
         },
         {
           "t": "msg",
@@ -1410,7 +1401,7 @@ Phục vụ: T1.2, T2.1; mảnh khóa 3.
         {
           "t": "title",
           "text": "QUÁN GỐC GẠO",
-          "sub": "Đường đê, xã Vân Lãng · Phiếu tính tiền số 0386"
+          "sub": "Đường đê, cách ngõ Đông Trại 600 m · Phiếu tính tiền số 0386"
         },
         {
           "t": "table",
@@ -1532,7 +1523,7 @@ Phục vụ: T2.2; minh oan Dũng.
             ],
             [
               "M1",
-              "Quần vải nâu gụ cạp chun, cài kim băng; thu trong hòm gỗ tại buồng của vợ chồng anh Trần Văn Dũng, chị Nguyễn Thị Liên"
+              "Quần vải nâu gụ cạp chun, cài kim băng to; đã gấp nhưng còn ẩm, thu trong hòm quần áo tại nhà nạn nhân"
             ],
             [
               "M2",
@@ -1540,7 +1531,7 @@ Phục vụ: T2.2; minh oan Dũng.
             ],
             [
               "M3",
-              "Quần jeans xanh của chị Trần Thị Hoa"
+              "Quần jeans xanh chị Trần Thị Hoa mặc từ tối 22/11"
             ],
             [
               "S1",
@@ -1564,20 +1555,32 @@ Phục vụ: T2.2; minh oan Dũng.
               "Ghi nhận"
             ],
             [
+              "M1 · chất vải",
+              "Cùng loại vải, cùng màu nhuộm với chiếc quần nạn nhân mặc khi được phát hiện. Quần nạn nhân cài kim băng nhỏ, còn kẹp hai tờ tiền lẻ"
+            ],
+            [
               "M1 · gấu và ống quần",
               "Có cánh bèo tấm và vi tảo phù hợp với S2; đất đỏ lẫn vỏ trấu phù hợp với S1"
             ],
             [
               "M1 · kim băng ở cạp",
-              "Vướng một đoạn sợi len màu tím"
+              "Vướng một đoạn sợi len màu tím; thân kim có vết xước do thường móc vật nhỏ bằng kim loại"
             ],
             [
               "M2",
-              "Đất đỏ lẫn tàn tro giấy vàng mã, bám hạt cỏ may; không có vỏ trấu, không có bèo"
+              "Đất đỏ lẫn tàn tro giấy vàng mã, bám hạt cỏ may"
             ],
             [
               "M3",
-              "Không phát hiện dấu vết của nước ao"
+              "Gấu quần ẩm sương, bám đất vườn màu nâu"
+            ],
+            [
+              "S1",
+              "Đất đỏ lẫn nhiều vỏ trấu"
+            ],
+            [
+              "S2",
+              "Nước ao có bèo tấm và vi tảo"
             ]
           ]
         },
@@ -1587,11 +1590,27 @@ Phục vụ: T2.2; minh oan Dũng.
         },
         {
           "t": "p",
-          "text": "M1 đã ngâm trong nước có thành phần phù hợp với nước ao S2 và tiếp xúc đất mặt kè. Đất trên M2 không cùng thành phần với đất mặt kè S1. M3 không có dấu hiệu đã tiếp xúc nước ao."
+          "text": "M1 đã ngâm trong nước có thành phần phù hợp với S2 và tiếp xúc đất có thành phần phù hợp với S1."
         },
         {
           "t": "p",
-          "text": "Sợi len tím trên M1 chưa đủ cơ sở để xác định nguồn từ trang phục cụ thể nào. Giám định không xác định người mặc và thời điểm quần bị ướt."
+          "text": "Sợi len tím trên M1 chưa đủ cơ sở để xác định nguồn từ trang phục cụ thể nào. Giám định không xác định người mặc."
+        },
+        {
+          "t": "h",
+          "text": "4. Đối chiếu ảnh chụp lúc 22:15 ngày 22/11/2026"
+        },
+        {
+          "t": "p",
+          "text": "Phóng to tệp ảnh gốc: chiếc quần trên dây phơi cùng màu, cùng kiểu cạp chun với M1, ở cạp có một chấm kim loại bắt sáng; ống quần sẫm nước từ gối trở xuống, gấu còn nhỏ giọt. Đôi tất vắt cùng dây đã khô. Thử với vải cùng loại, treo ngoài trời: nếu vắt tay thì sau khoảng một giờ thôi nhỏ giọt, không vắt thì chưa đến hai giờ."
+        },
+        {
+          "t": "h",
+          "text": "5. Trích kết luận pháp y kèm theo"
+        },
+        {
+          "t": "p",
+          "text": "Nạn nhân tử vong do ngạt nước, trong khoảng 21:30 đến 22:30 ngày 22/11/2026. Vết ở vùng chẩm phù hợp với ngã va vào cạnh gạch. Vết bầm ở cổ tay trái phù hợp với việc bị nắm kéo ngay trước khi chết."
         },
         {
           "t": "sign",
@@ -1606,6 +1625,73 @@ Phục vụ: T2.2; minh oan Dũng.
 }
 ```
 Phục vụ: Chứng cứ nộp ở T2.4; T2.2.
+
+### EV019 — file: content/case-002-con-cua-me/docs/EV019.json
+
+```json
+{
+  "id": "EV019",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Zalo · Vợ",
+      "sub": "Khôi phục từ lịch sử thông báo trong điện thoại anh Lê Văn Toản, chồng chị Trần Thị Hoa (0900 000 009)",
+      "me": "Lê Văn Toản",
+      "clock": "15:20",
+      "battery": "72%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Chủ Nhật, 22/11/2026 · ba tin đã bị thu hồi"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Bà đang nói gì với ai ngoài ao ấy, em nghe không rõ. Còn nói là còn chưa vào",
+          "time": "21:43"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ngoài ao vừa ùm một cái, giật cả mình. Chắc cá quẫy. Em không dám ló ra cửa sổ, sợ bà thấy",
+          "time": "21:46"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Đài vẫn tắt, mẹ chưa vào. Thôi em ra đây, không thấy gì cả",
+          "time": "21:55"
+        },
+        {
+          "t": "day",
+          "text": "Thứ Hai, 23/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Mẹ mất rồi anh ơi. Em thu hồi mấy tin tối qua rồi, ai hỏi anh bảo em nằm với con nhé",
+          "time": "05:52"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em nghe thấy gì thì phải nói với công an chứ",
+          "time": "05:54",
+          "st": "Đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Nói ra thì cả họ biết em lục đồ của mẹ. Em sợ lắm",
+          "time": "05:55"
+        }
+      ]
+    }
+  }
+}
+```
+
+Phục vụ: T2.1; giờ ngã, giờ đài còn tắt; gỡ và giải thích lời nói dối của Hoa.
 
 ### EV018 — file: content/case-002-con-cua-me/docs/EV018.json
 ```json
@@ -1632,7 +1718,7 @@ Phục vụ: Chứng cứ nộp ở T2.4; T2.2.
           },
           {
             "t": "text",
-            "text": "Người ta bảo nó là dâu. Mẹ không nghĩ thế. Nó mới là con gái của mẹ."
+            "text": "Có mảnh vải nâu chỉ cắt đủ hai cái quần, mẹ một cái, nó một cái, cái Hoa dỗi mẹ cũng kệ. Người ta bảo nó là dâu. Mẹ không nghĩ thế. Nó mới là con gái của mẹ."
           },
           {
             "t": "text",
@@ -1654,7 +1740,7 @@ Phục vụ: T2.3; phần kết.
 
 - EV012 (stage 1): “Giấy tờ mẹ cất trong tráp. Số tráp là ngày mẹ có thêm đứa con gái.”
 - EV008 (stage 0): “Bà ấy hay bảo tôi: cái số tôi thế mà được, đẻ một đứa, rước một đứa, hai đứa con gái. Con Liên nó ít mồm, nhưng cơm cháo thuốc thang một tay nó.”
-- EV015 (stage 1): “Kệ bà. Mà này, 18/12 này anh chị tròn 15 năm, mẹ bảo làm mâm cơm, mình có về được không”
+- EV015 (stage 1): “Kệ bà. Mà này, 18/12 này anh Dũng chị Liên tròn 15 năm, bà bảo làm mâm cơm, mình có về được không”
 
 Cách ghép: số tráp là ngày bà có thêm con gái → bà “rước một đứa” là con dâu Liên → Liên về nhà ngày anh chị cưới, 18/12 → DDMM = **1812**.
 
@@ -1664,66 +1750,51 @@ Mật khẩu chính thức cho C2: `1812`. Cả ba mảnh đều nằm ở folde
 
 ### Stage 0 · Đôi dép trên bậc gạch
 
-leadIn: Cả nhà đều gọi đây là tai nạn. Trước hết, hãy xem những thứ để lại có đúng nếp của bà cụ không.
+leadIn: Cả nhà đều bảo đây là tai nạn. Mỗi người đã kể xong phần của mình, nhưng chưa ai đặt những lời ấy cạnh nhau.
 
-**t0-1** · choice · Nhận định nào đứng vững trước hiện trường và thói quen của bà?
-- `truot-chan`: Bà trượt chân khi đang rửa chân một mình.
-- `dong-do`: Có người đã chạm vào đồ của bà sau khi gặp nạn.
-- `duoi-theo`: Bà ngã trong lúc đuổi theo người vừa cãi mình.
-- `nghe-cheo`: Bà mở đài nghe chèo xong mới đi ra cầu ao.
+**t0-1** · choice · Lúc đài trong buồng bắt đầu kêu, bà Tần đang ở đâu?
+- `trong-buong`: Trong buồng, vừa rửa chân xong đi vào.
+- `noi-chuyen`: Ngoài cầu ao, đang dở câu chuyện với một người.
+- `duoi-ao`: Dưới nước, ngay bên cầu ao.
+- `ben-ngoai`: Ngoài vườn, đang trên đường quay vào nhà.
 
-**t0-2** · confront · Những chi tiết nào trong lời khai của anh Khang không khớp với chứng cứ? Chọn tài liệu đối chiếu cho từng ý.
-- “Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng.” (nguồn: EV007 · Lời khai của Trần Văn Khang)
-- “Tôi đi thẳng sang nhà bạn, không quay lại.” (nguồn: EV007 · Lời khai của Trần Văn Khang)
-- “Bùn đó sáng nay mới dính vào giày tôi.” (nguồn: EV007 · Lời khai của Trần Văn Khang)
+**t0-2** · choice · Bùn trên giày anh Khang dính từ bao giờ, và có thể ở đâu?
+- `sang`: Sáng nay, ở bờ ao hoặc ngoài ngõ.
+- `chieu`: Chiều qua, ở bờ ao hoặc ở Gò Son.
+- `dem-cong`: Đêm qua, ở bờ ao hoặc chỗ cổng vườn.
+- `dem-hai-noi`: Đêm qua, ở bờ ao hoặc ở Gò Son.
 
 ### Stage 1 · Trang một
 
-leadIn: Một tờ giấy nằm trong cơi trầu và ba chiếc điện thoại vừa được trích xuất. Ai còn điều chưa nói?
+leadIn: Có một tờ giấy trong cơi trầu và ba chiếc điện thoại. Những thứ này được viết ra khi chưa ai biết sẽ có người đọc.
 
-**t1-1** · choice · Tờ giấy trong cơi trầu cho thấy điều gì?
-- `chot-xong`: Bà đã chốt xong việc chia toàn bộ tài sản.
-- `phan-dau`: Đây mới là phần đầu của điều bà muốn dặn.
-- `dong-y-ban`: Bà viết để đồng ý cho họp bán đất hôm sau.
-- `trach-ut`: Bà viết để trách chú út sau trận cãi nhau.
+**t1-1** · choice · Phần còn thiếu của tờ giấy bây giờ ở đâu?
+- `chua-viet`: Không ở đâu cả, bà chưa kịp viết.
+- `nguoi-ngoai-ao`: Trong tay người đã nói chuyện với bà ngoài ao.
+- `trong-trap`: Trong chiếc tráp dưới gầm giường.
+- `hoa-cam`: Chị Hoa đã tìm thấy và cất đi.
 
-**t1-2** · confront · Chị Hoa khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.
-- “Tôi nằm với cháu đến hơn mười giờ.” (nguồn: EV006 · Lời khai của Trần Thị Hoa)
-- “Tối ấy tôi không vào buồng mẹ.” (nguồn: EV006 · Lời khai của Trần Thị Hoa)
-
-**t1-3** · confront · Anh Dũng khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.
-- “Tôi ở nhà ngoài cả tối.” (nguồn: EV005 · Lời khai của Trần Văn Dũng)
-- “Còn chuyện đất chưa ai đưa tôi đồng nào.” (nguồn: EV005 · Lời khai của Trần Văn Dũng)
-
-**t1-4** · person · Nếu sáng 23/11 bà không ký, ai phải móc tiền túi ra đền?
-- Chọn một người trong danh sách nghi phạm.
+**t1-2** · choice · Trong chủ nhân của ba chiếc điện thoại, ai ở gần bà nhất lúc bà ra cầu ao?
+- `anh-dung`: Anh Dũng, lúc ấy còn đứng ở cổng vườn.
+- `chi-hoa`: Chị Hoa, lúc ấy còn ở trong nhà.
+- `anh-khang`: Anh Khang, lúc ấy đã quay về đầu ngõ.
+- `khong-ai`: Không ai, cả ba đều đã ra khỏi nhà.
 
 ### Stage 2 · Con của mẹ
 
-leadIn: Phiếu quán và kết quả giám định đã về. Người làm chứng cho nhau tối đó, ai thật sự nhìn thấy ai?
+leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn chị Hoa thu hồi đã về. Giờ thì có thể dựng lại đêm đó, từng phút một.
 
-**t2-1** · choice · Chiếc đài được bật trong hoàn cảnh nào?
-- `ba-bat`: Bà tự bật trước khi ra cầu ao rửa chân.
-- `hoa-bat`: Cô Hoa bật trong lúc đang tìm đồ ở tủ.
-- `sau-nga`: Một người bật khi bà đã gặp nạn dưới ao.
-- `dung-bat`: Anh Dũng bật sau khi vừa đi từ ngoài về.
+**t2-1** · choice · Câu “mẹ còn thức” lúc đài lên có trong lời khai của hai người. Câu ấy từ đâu mà có?
+- `dung-noi`: Anh Dũng nói từ nhà ngoài, dưới bếp nghe thấy.
+- `hoa-noi`: Chị Hoa nói lúc rời buồng mẹ, anh Dũng nhận thay.
+- `ban-truoc`: Không ai nói cả, câu ấy được đặt ra lúc khai với công an.
+- `khang-noi`: Anh Khang nói lúc đứng ngoài ngõ, trong nhà nghe nhầm.
 
-**t2-2** · confront · Chị Liên khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.
-- “Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức.” (nguồn: EV004 · Lời khai của Nguyễn Thị Liên)
-- “Quần áo tôi giặt phơi xong từ trước bữa cơm.” (nguồn: EV004 · Lời khai của Nguyễn Thị Liên)
-- “Sau bữa cơm tôi không ra phía cầu ao.” (nguồn: EV004 · Lời khai của Nguyễn Thị Liên)
-
-**t2-3** · choice · Câu “Con chưa đọc hết” nhằm ngăn điều gì?
-- `dat-khong-ban`: Người kia vội tin rằng đất sẽ không được bán.
-- `khong-duoc-phan`: Người kia vội tin rằng mình chẳng được phần.
-- `so-bi-lay`: Người kia vội tin rằng sổ tiền đã bị lấy mất.
-- `duoi-ut`: Người kia vội tin rằng mẹ muốn đuổi chú út đi.
-
-**t2-4** · nộp kết luận · Diễn biến nào đúng? Chọn người chịu trách nhiệm và một chứng cứ.
-- `to-giay`: Giằng co vì tờ giấy, rồi làm như bà còn thức.
-- `tien-coc`: Xô xát vì tiền cọc, rồi ra quán lấy cớ vắng nhà.
-- `ban-dat`: Cãi vã vì bán đất, rồi quay lại ngõ lúc khuya.
-- `luc-tu`: Bị bắt gặp lục tủ, rồi ra sân chụp ảnh che giấu.
+**t2-2** · choice · Ai đã đứng với bà ở cầu ao, và người ấy ra đó vì điều gì? Nộp kèm một chứng cứ nối người ấy với nước ao.
+- `ky-giay`: Muốn bà chịu ký giấy trước buổi họp sáng.
+- `bi-quen`: Tin rằng bà đã bỏ quên người ấy.
+- `bi-bat-gap`: Sợ bà biết chuyện mình vừa làm trong buồng.
+- `lam-lanh`: Muốn làm lành sau trận cãi nhau.
 - Chọn thêm người chịu trách nhiệm và nộp 1 chứng cứ.
 
 ## C2. JSON case hoàn chỉnh [SECRET]
@@ -1825,6 +1896,16 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
         "publicNote": "70 tuổi",
         "assetNote": "Chân dung Phạm Thị Nhài",
         "isCanonPendingSync": false
+      },
+      {
+        "id": "nv08",
+        "code": "NV08",
+        "displayName": "Lê Quốc Thắng",
+        "publicRole": "Cán bộ điều tra",
+        "publicNote": "Cán bộ điều tra",
+        "assetNote": "Chân dung cán bộ điều tra · Lê Quốc Thắng",
+        "portraitAssetUrl": "/thamtu.jpg",
+        "isCanonPendingSync": false
       }
     ],
     "playModesNotice": {
@@ -1900,6 +1981,13 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
       "role": "Hàng xóm, bạn thân của cụ Tần",
       "suspect": false,
       "stage": 0
+    },
+    {
+      "id": "nv08",
+      "name": "Lê Quốc Thắng",
+      "role": "Cán bộ điều tra",
+      "suspect": false,
+      "stage": 0
     }
   ],
   "folders": [
@@ -1928,8 +2016,9 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
       "code": "HS-04",
       "title": "Đồ của cụ · Dưới gầm giường",
       "description": "Chiếc tráp gỗ cũ cụ Tần không cho ai động vào. Khóa số còn nguyên.",
-      "passwordHint": "4 chữ số (DDMM). Một ngày cả nhà đều biết, chưa chắc là ngày sinh.",
-      "password": "1812"
+      "passwordHint": "4 chữ số, ngày rồi tháng. Một ngày cả nhà này đều nhớ.",
+      "password": "1812",
+      "lock": "dial"
     }
   ],
   "evidence": [
@@ -2054,7 +2143,7 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
       },
       "summary": "Bậc gạch và bờ kè tại cầu ao.",
       "documentTypeLabel": "Ảnh hiện trường",
-      "timestampLabel": "23/11/2026 06:05",
+      "timestampLabel": "23/11/2026 06:25",
       "contentMarkdown": "Bậc gạch và bờ kè tại cầu ao.",
       "assets": []
     },
@@ -2222,10 +2311,10 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
       "data": {
         "source": "content/case-002-con-cua-me/docs/EV012.json"
       },
-      "summary": "Tờ giấy viết tay tìm thấy trong cơi trầu.",
+      "summary": "Tờ giấy kẻ ngang viết tay, tìm thấy trong cơi trầu.",
       "documentTypeLabel": "Thư tay · Đỗ Thị Tần",
       "timestampLabel": "Không ghi ngày",
-      "contentMarkdown": "Tờ giấy viết tay tìm thấy trong cơi trầu.",
+      "contentMarkdown": "Tờ giấy kẻ ngang viết tay, tìm thấy trong cơi trầu.",
       "assets": []
     },
     {
@@ -2314,6 +2403,23 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
       "assets": []
     },
     {
+      "id": "ev019",
+      "code": "EV019",
+      "folder": "hs03",
+      "stage": 2,
+      "type": "chat",
+      "title": "Tin nhắn chị Hoa đã thu hồi",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV019.json"
+      },
+      "summary": "Ba tin nhắn khôi phục từ điện thoại chồng chị Hoa.",
+      "documentTypeLabel": "Khôi phục Zalo · Lê Văn Toản",
+      "timestampLabel": "22/11 – 23/11/2026",
+      "contentMarkdown": "Ba tin nhắn khôi phục từ điện thoại chồng chị Hoa.",
+      "assets": []
+    },
+    {
       "id": "ev018",
       "code": "EV018",
       "folder": "hs04",
@@ -2329,420 +2435,260 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
       "timestampLabel": "Không ghi ngày",
       "contentMarkdown": "Tờ giấy được cất trong chiếc tráp khóa số.",
       "assets": []
+    },
+    {
+      "id": "char-nv08",
+      "code": "NV08",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Lê Quốc Thắng · Cán bộ điều tra",
+      "summary": "Cán bộ điều tra",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Lê Quốc Thắng · Cán bộ điều tra",
+      "assets": []
     }
   ],
   "stages": [
     {
       "id": "stage-0",
       "title": "Đôi dép trên bậc gạch",
-      "leadIn": "Cả nhà đều gọi đây là tai nạn. Trước hết, hãy xem những thứ để lại có đúng nếp của bà cụ không.",
+      "leadIn": "Cả nhà đều bảo đây là tai nạn. Mỗi người đã kể xong phần của mình, nhưng chưa ai đặt những lời ấy cạnh nhau.",
       "tasks": [
         {
           "id": "t0-1",
           "type": "choice",
-          "question": "Nhận định nào đứng vững trước hiện trường và thói quen của bà?",
+          "question": "Lúc đài trong buồng bắt đầu kêu, bà Tần đang ở đâu?",
           "options": [
             {
-              "id": "truot-chan",
-              "label": "Bà trượt chân khi đang rửa chân một mình."
+              "id": "trong-buong",
+              "label": "Trong buồng, vừa rửa chân xong đi vào."
             },
             {
-              "id": "dong-do",
-              "label": "Có người đã chạm vào đồ của bà sau khi gặp nạn."
+              "id": "noi-chuyen",
+              "label": "Ngoài cầu ao, đang dở câu chuyện với một người."
             },
             {
-              "id": "duoi-theo",
-              "label": "Bà ngã trong lúc đuổi theo người vừa cãi mình."
+              "id": "duoi-ao",
+              "label": "Dưới nước, ngay bên cầu ao."
             },
             {
-              "id": "nghe-cheo",
-              "label": "Bà mở đài nghe chèo xong mới đi ra cầu ao."
+              "id": "ben-ngoai",
+              "label": "Ngoài vườn, đang trên đường quay vào nhà."
             }
           ],
-          "answer": "dong-do",
-          "explain": "Đôi dép xếp ngay ngắn trái với thói quen đá mỗi nơi một chiếc của bà. Chiếc đài cũng đang ở nấc bà không bao giờ gạt tới.",
-          "wrongMessage": "Hãy đặt những gì còn lại ở hiện trường cạnh lời kể về nếp sinh hoạt của bà.",
+          "answer": "duoi-ao",
           "hints": [
-            "Xem đồ của bà được để thế nào, rồi hỏi người thân quen nếp ấy.",
-            "Đối chiếu ảnh cầu ao với lời anh Khang, bà Nhài và phần ghi về chiếc đài trong biên bản khám nghiệm."
-          ]
+            "Xưa nay, hễ nghe cải lương là bà Tần làm gì? Đêm đó chuyện ấy có xảy ra không?",
+            "Bé Bi nghe tiếng bà và tiếng đài, tiếng nào trước? Hai tiếng ấy cách nhau bao lâu?"
+          ],
+          "wrongMessage": "Nếu bà ở đó thì đài có hát được tới sáng không?",
+          "explain": "Bà nghe cải lương là tắt, vậy mà đài hát tới sáng. Bé Bi nghe bà nói ngoài ao từ trước đó khá lâu, rồi không ai còn nghe tiếng bà nữa."
         },
         {
           "id": "t0-2",
-          "type": "confront",
-          "person": "nv05",
-          "question": "Những chi tiết nào trong lời khai của anh Khang không khớp với chứng cứ? Chọn tài liệu đối chiếu cho từng ý.",
-          "explain": "Anh Khang đã nói sai về cuộc cãi, việc quay về và vết bùn trên giày.",
-          "wrongMessage": "Đọc lại lời khai rồi tìm nguồn không phải do anh Khang kể.",
-          "hints": [
-            "Mỗi câu cần một nguồn độc lập với người khai.",
-            "Xem lời người trong nhà và hàng xóm, camera đầu ngõ, biên bản khám nghiệm."
-          ],
-          "statements": [
+          "type": "choice",
+          "question": "Bùn trên giày anh Khang dính từ bao giờ, và có thể ở đâu?",
+          "options": [
             {
-              "text": "Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng.",
-              "source": "EV007 · Lời khai của Trần Văn Khang",
-              "answer": [
-                "ev008",
-                "ev004"
-              ],
-              "explain": "Người nghe thấy kể hai mẹ con to tiếng, anh đã nói một câu rất nặng.",
-              "wrongMessage": "Ai ở đủ gần để nghe cuộc nói chuyện ấy?",
-              "hints": [
-                "Tìm người nghe được cuộc nói chuyện.",
-                "Đọc lời hàng xóm và người trong nhà về khoảng sau bữa cơm."
-              ]
+              "id": "sang",
+              "label": "Sáng nay, ở bờ ao hoặc ngoài ngõ."
             },
             {
-              "text": "Tôi đi thẳng sang nhà bạn, không quay lại.",
-              "source": "EV007 · Lời khai của Trần Văn Khang",
-              "answer": [
-                "ev010"
-              ],
-              "explain": "Camera ghi anh trở lại đầu ngõ lúc 22:36 rồi quay đi.",
-              "wrongMessage": "Một lời nói về đường đi cần nguồn ghi được đường đi.",
-              "hints": [
-                "Tìm nguồn ghi lại người qua đầu ngõ.",
-                "So người trong các khung hình sau 22:00 với đặc điểm của anh Khang."
-              ]
+              "id": "chieu",
+              "label": "Chiều qua, ở bờ ao hoặc ở Gò Son."
             },
             {
-              "text": "Bùn đó sáng nay mới dính vào giày tôi.",
-              "source": "EV007 · Lời khai của Trần Văn Khang",
-              "answer": [
-                "ev001"
-              ],
-              "explain": "Lúc khám nghiệm, bùn đỏ trên giày đã khô, không phải bùn vừa giẫm.",
-              "wrongMessage": "Hãy tìm nơi ghi tình trạng đôi giày vào sáng hôm đó.",
-              "hints": [
-                "Bùn mới dính và bùn cũ khác nhau ở tình trạng.",
-                "Đọc phần ghi nhận khác trong biên bản lúc 06:00–06:30."
-              ]
+              "id": "dem-cong",
+              "label": "Đêm qua, ở bờ ao hoặc chỗ cổng vườn."
+            },
+            {
+              "id": "dem-hai-noi",
+              "label": "Đêm qua, ở bờ ao hoặc ở Gò Son."
             }
-          ]
+          ],
+          "answer": "dem-hai-noi",
+          "hints": [
+            "Lúc phóng xe khỏi ngõ, giày anh Khang trông thế nào? Sáng hôm sau, bùn trên giày còn ướt hay đã khô?",
+            "Trong nhà có ai nhắc tới đất đỏ không? Người ấy bảo nó được dùng vào những việc gì?"
+          ],
+          "wrongMessage": "Thử đặt đôi giày lúc anh đi cạnh đôi giày lúc anh về. Giữa hai lần ấy, đất đỏ có ở những chỗ nào?",
+          "explain": "Lúc 20:52 giày còn sạch, 22:36 mép đế đã viền bùn đỏ, nên bùn dính trong khoảng ấy. Đất đỏ tháng trước đổ ở cả kè ao lẫn mộ ông cụ trên Gò Son, chưa thể nói chắc là chỗ nào."
         }
       ],
-      "outro": "Có người đã động vào đồ của bà, còn anh Khang đã quay về ngõ đêm đó.",
-      "explain": "Quay về ngõ chưa phải là ra cầu ao. Bà dặn lại điều gì mà cả nhà chưa ai nhắc?",
-      "wrongMessage": "Chưa khớp. Hãy đọc lại hồ sơ hiện trường và lời khai ban đầu."
+      "outro": "Đài lên tiếng khi bà không còn nghe được nữa. Còn anh Khang đêm qua đã đi đâu đó mà không chịu nói.",
+      "explain": "Bà cụ có để lại mấy dòng chữ, và điện thoại của ba người con vừa được mở.",
+      "wrongMessage": "Chưa khớp. Thử hỏi lại: ai nói điều đó, và người ấy biết được bằng cách nào?"
     },
     {
       "id": "stage-1",
       "title": "Trang một",
-      "leadIn": "Một tờ giấy nằm trong cơi trầu và ba chiếc điện thoại vừa được trích xuất. Ai còn điều chưa nói?",
+      "leadIn": "Có một tờ giấy trong cơi trầu và ba chiếc điện thoại. Những thứ này được viết ra khi chưa ai biết sẽ có người đọc.",
       "tasks": [
         {
           "id": "t1-1",
           "type": "choice",
-          "question": "Tờ giấy trong cơi trầu cho thấy điều gì?",
+          "question": "Phần còn thiếu của tờ giấy bây giờ ở đâu?",
           "options": [
             {
-              "id": "chot-xong",
-              "label": "Bà đã chốt xong việc chia toàn bộ tài sản."
+              "id": "chua-viet",
+              "label": "Không ở đâu cả, bà chưa kịp viết."
             },
             {
-              "id": "phan-dau",
-              "label": "Đây mới là phần đầu của điều bà muốn dặn."
+              "id": "nguoi-ngoai-ao",
+              "label": "Trong tay người đã nói chuyện với bà ngoài ao."
             },
             {
-              "id": "dong-y-ban",
-              "label": "Bà viết để đồng ý cho họp bán đất hôm sau."
+              "id": "trong-trap",
+              "label": "Trong chiếc tráp dưới gầm giường."
             },
             {
-              "id": "trach-ut",
-              "label": "Bà viết để trách chú út sau trận cãi nhau."
+              "id": "hoa-cam",
+              "label": "Chị Hoa đã tìm thấy và cất đi."
             }
           ],
-          "answer": "phan-dau",
-          "explain": "Tờ giấy đánh số 1 và dừng giữa câu. Điều bà muốn dặn còn phần sau.",
-          "wrongMessage": "Đọc kỹ từ dòng đầu tiên đến chữ cuối cùng của tờ giấy.",
+          "answer": "trong-trap",
           "hints": [
-            "Để ý hình thức tờ giấy, không chỉ nội dung chia phần.",
-            "Xem ký hiệu ở đầu trang, câu cuối, rồi nhớ lại lời bé Bi."
-          ]
+            "Bà bảo “Con chưa đọc hết”. Nếu phần sau chưa có, bà có nói thế không? Và người kia đã đọc được tới đâu?",
+            "Tờ đầu viết trên loại giấy gì? Loại giấy ấy còn được nhắc tới ở đâu nữa?"
+          ],
+          "wrongMessage": "“Chưa đọc hết” nghĩa là phần sau đã có, mà người kia chưa được xem. Vậy lúc ra ao, bà đang để nó ở đâu?",
+          "explain": "Bà đã viết tiếp, nên mới nói “chưa đọc hết”. Khe nắp tráp còn kẹp mép một tờ giấy kẻ ngang, cùng loại với tờ trong cơi trầu; tráp khóa số nên chị Hoa không mở được."
         },
         {
           "id": "t1-2",
-          "type": "confront",
-          "person": "nv04",
-          "question": "Chị Hoa khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.",
-          "explain": "Chị Hoa đã rời con và vào buồng mẹ để tìm đồ.",
-          "wrongMessage": "Hãy tìm nguồn cho biết chị Hoa ở đâu trong khoảng từ 21:40 đến 22:00.",
+          "type": "choice",
+          "question": "Trong chủ nhân của ba chiếc điện thoại, ai ở gần bà nhất lúc bà ra cầu ao?",
+          "answer": "chi-hoa",
           "hints": [
-            "Có người nằm cạnh chị và chính điện thoại chị có thể nói khác.",
-            "Đọc lời bé Bi và đoạn Zalo của chị Hoa."
+            "Anh Khang nhắn “đang ngồi với bố”. Bố anh giờ ở đâu? Còn anh Dũng, sau 20:57 thì ai nhìn thấy anh?",
+            "Bà ra ao vào khoảng mấy giờ? Đúng giờ ấy, mỗi chiếc điện thoại đang ở đâu?"
           ],
-          "statements": [
+          "wrongMessage": "Thử chấm vị trí từng người lên sơ đồ nhà vào khoảng 21:40. Ai còn cách bà một bức tường?",
+          "explain": "Lúc 21:41 chị Hoa đang ở buồng mẹ, nơi có cửa sổ trông ra vườn sau. Anh Khang ở ngoài mộ bố trên Gò Son, còn anh Dũng đã lên xe đi từ 21:34.",
+          "options": [
             {
-              "text": "Tôi nằm với cháu đến hơn mười giờ.",
-              "source": "EV006 · Lời khai của Trần Thị Hoa",
-              "answer": [
-                "ev015",
-                "ev009"
-              ],
-              "explain": "Bé Bi không thấy mẹ bên cạnh, còn tin nhắn cho thấy chị đang ở buồng bà.",
-              "wrongMessage": "Ai biết rõ chị có nằm đó hay không?",
-              "hints": [
-                "Nghĩ đến người được nói là nằm cạnh chị.",
-                "Đối chiếu lời bé Bi và tin nhắn từ 21:41."
-              ]
+              "id": "anh-dung",
+              "label": "Anh Dũng, lúc ấy còn đứng ở cổng vườn."
             },
             {
-              "text": "Tối ấy tôi không vào buồng mẹ.",
-              "source": "EV006 · Lời khai của Trần Thị Hoa",
-              "answer": [
-                "ev015"
-              ],
-              "explain": "Chính chị nhắn cho chồng là đã vào buồng mẹ lúc 21:41.",
-              "wrongMessage": "Câu này cần một nguồn do chính người khai để lại trong tối đó.",
-              "hints": [
-                "Tìm điều chị viết ra khi chưa biết sẽ bị hỏi.",
-                "Đọc đoạn Zalo trong khoảng 21:41–21:55."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "t1-3",
-          "type": "confront",
-          "person": "nv03",
-          "question": "Anh Dũng khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.",
-          "explain": "Anh Dũng đã ra cổng vườn gặp người mua và nhận tiền cọc.",
-          "wrongMessage": "Xem lại những gì điện thoại anh Dũng ghi trong tối 22/11.",
-          "hints": [
-            "Tìm người đã hẹn gặp anh tối đó.",
-            "Đọc tin nhắn SMS trên máy anh Dũng từ 18:40 đến 22:25."
-          ],
-          "statements": [
-            {
-              "text": "Tôi ở nhà ngoài cả tối.",
-              "source": "EV005 · Lời khai của Trần Văn Dũng",
-              "answer": [
-                "ev014"
-              ],
-              "explain": "Lúc 20:57 có người báo đã đứng ở cổng vườn, và anh đã hẹn ra gặp.",
-              "wrongMessage": "Câu này nói về vị trí của anh, hãy tìm dấu hiệu có người hẹn anh ra.",
-              "hints": [
-                "Để ý các tin nhắn hẹn giờ, hẹn chỗ.",
-                "Xem tin lúc 18:40, 18:44 và 20:57."
-              ]
+              "id": "chi-hoa",
+              "label": "Chị Hoa, lúc ấy còn ở trong nhà."
             },
             {
-              "text": "Còn chuyện đất chưa ai đưa tôi đồng nào.",
-              "source": "EV005 · Lời khai của Trần Văn Dũng",
-              "answer": [
-                "ev014"
-              ],
-              "explain": "Tin lúc 22:22 xác nhận anh đã nhận 150.000.000đ tiền cọc.",
-              "wrongMessage": "Tiền giao nhận thường để lại lời xác nhận.",
-              "hints": [
-                "Tìm lời nhắn nhắc đến số tiền.",
-                "Đọc tin nhắn đến sau 22:00 trên máy anh Dũng."
-              ]
+              "id": "anh-khang",
+              "label": "Anh Khang, lúc ấy đã quay về đầu ngõ."
+            },
+            {
+              "id": "khong-ai",
+              "label": "Không ai, cả ba đều đã ra khỏi nhà."
             }
-          ]
-        },
-        {
-          "id": "t1-4",
-          "type": "person",
-          "question": "Nếu sáng 23/11 bà không ký, ai phải móc tiền túi ra đền?",
-          "answer": "nv03",
-          "explain": "Anh Dũng đã nhận cọc; bà không ký thì anh phải đền gấp đôi.",
-          "wrongMessage": "Hãy tìm người đã nhận tiền, không chỉ người muốn bán đất.",
-          "hints": [
-            "Ai muốn bán đất và ai đã cầm tiền là hai câu hỏi khác nhau.",
-            "Đọc tin nhắn lúc 22:22 và xem đó là máy của ai."
           ]
         }
       ],
-      "outro": "Anh Dũng đã nhận cọc và ra phía vườn sau, ngay gần cầu ao. Cô Hoa đã ở trong buồng mẹ.",
-      "explain": "Có áp lực tiền chưa phải là có mặt lúc bà ngã. Hãy tìm xem anh ấy ở đâu.",
-      "wrongMessage": "Chưa khớp. Hãy đọc lại tờ giấy và dữ liệu điện thoại."
+      "outro": "Chị Hoa ở sát ngay cầu ao mà khai không hề bước vào buồng mẹ. Rồi chị thu hồi ba tin nhắn.",
+      "explain": "Ở gần chưa có nghĩa là đã ra tận nơi. Ba tin nhắn ấy viết gì, và trong tráp có gì?",
+      "wrongMessage": "Chưa khớp. Thử hỏi lại: lúc bà ra ao thì từng người đang ở đâu, và bạn biết điều đó nhờ đâu?"
     },
     {
       "id": "stage-2",
       "title": "Con của mẹ",
-      "leadIn": "Phiếu quán và kết quả giám định đã về. Người làm chứng cho nhau tối đó, ai thật sự nhìn thấy ai?",
+      "leadIn": "Phiếu tính tiền, kết quả giám định và mấy tin nhắn chị Hoa thu hồi đã về. Giờ thì có thể dựng lại đêm đó, từng phút một.",
       "tasks": [
         {
           "id": "t2-1",
           "type": "choice",
-          "question": "Chiếc đài được bật trong hoàn cảnh nào?",
+          "question": "Câu “mẹ còn thức” lúc đài lên có trong lời khai của hai người. Câu ấy từ đâu mà có?",
           "options": [
             {
-              "id": "ba-bat",
-              "label": "Bà tự bật trước khi ra cầu ao rửa chân."
+              "id": "dung-noi",
+              "label": "Anh Dũng nói từ nhà ngoài, dưới bếp nghe thấy."
             },
             {
-              "id": "hoa-bat",
-              "label": "Cô Hoa bật trong lúc đang tìm đồ ở tủ."
+              "id": "hoa-noi",
+              "label": "Chị Hoa nói lúc rời buồng mẹ, anh Dũng nhận thay."
             },
             {
-              "id": "sau-nga",
-              "label": "Một người bật khi bà đã gặp nạn dưới ao."
+              "id": "ban-truoc",
+              "label": "Không ai nói cả, câu ấy được đặt ra lúc khai với công an."
             },
             {
-              "id": "dung-bat",
-              "label": "Anh Dũng bật sau khi vừa đi từ ngoài về."
+              "id": "khang-noi",
+              "label": "Anh Khang nói lúc đứng ngoài ngõ, trong nhà nghe nhầm."
             }
           ],
-          "answer": "sau-nga",
-          "explain": "Bà ngã khoảng 21:45 và lúc 21:55 đài vẫn tắt, đến mười giờ mới có tiếng. Người bật đã để nguyên nấc FM.",
-          "wrongMessage": "Dựng lại thứ tự: tiếng bà nói, tiếng động ngoài ao, rồi tiếng đài.",
+          "answer": "ban-truoc",
           "hints": [
-            "Xác định trước lúc nào đài còn tắt và lúc nào có tiếng.",
-            "Ghép lời bé Bi, đoạn Zalo của chị Hoa, lời bà Nhài và biên bản khám nghiệm."
-          ]
+            "Lúc đài báo mười giờ, từng người trong nhà đang ở đâu? Ai thật sự có thể đứng ở nhà ngoài mà nói câu ấy?",
+            "Một người nhận là mình nói, một người kể là mình nghe thấy. Nếu câu ấy không có thật, mỗi người được lợi gì?"
+          ],
+          "wrongMessage": "Lúc đài báo mười giờ, người bạn nghĩ tới đang ở đâu?",
+          "explain": "Mười giờ anh Dũng còn ngồi quán với ông Lộc. Chị Hoa vừa nhắn chồng là đài tắt, mẹ chưa vào. Anh Khang tới đầu ngõ lúc 22:36 rồi quay đi. Không ai nói, mà hai bản khai cùng có. Anh Dũng cần giấu chuyện nhận tiền, còn người kia cần giấu gì?"
         },
         {
           "id": "t2-2",
-          "type": "confront",
-          "person": "nv02",
-          "question": "Chị Liên khai chưa đúng ở đâu? Chọn tài liệu bác từng câu.",
-          "explain": "Ba lời khai dựng nên việc chị ở yên trong bếp đều không đứng được.",
-          "wrongMessage": "Đối chiếu từng câu với dữ liệu ghi giờ và vật chứng.",
-          "hints": [
-            "Xem ai làm chứng cho ai, và chiếc quần nào đã ở ngoài dây đêm đó.",
-            "Dùng phiếu quán, tin nhắn, camera, ảnh 22:15 và kết luận giám định."
-          ],
-          "statements": [
-            {
-              "text": "Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức.",
-              "source": "EV004 · Lời khai của Nguyễn Thị Liên",
-              "answer": [
-                "ev016",
-                "ev014",
-                "ev010"
-              ],
-              "explain": "Từ 21:38 đến 22:19 anh Dũng ở quán, 22:27 mới về ngõ. Không thể có câu nói ấy ở nhà ngoài lúc mười giờ.",
-              "wrongMessage": "Kiểm tra người được nêu tên có thật sự ở đó vào giờ ấy không.",
-              "hints": [
-                "Tìm xem anh Dũng ở đâu lúc 22:00.",
-                "Ghép phiếu quán Gốc Gạo với tin nhắn và camera từ 21:34 đến 22:27."
-              ]
-            },
-            {
-              "text": "Quần áo tôi giặt phơi xong từ trước bữa cơm.",
-              "source": "EV004 · Lời khai của Nguyễn Thị Liên",
-              "answer": [
-                "ev011",
-                "ev017"
-              ],
-              "explain": "Chiếc quần nâu còn trên dây lúc 22:15 và đã ngâm nước ao, khi bữa cơm chị vẫn đang mặc quần nâu.",
-              "wrongMessage": "Hãy tìm thứ gì đã được phơi trong đêm.",
-              "hints": [
-                "Một món đồ mặc lúc ăn cơm không thể đã phơi từ trước đó.",
-                "Xem ảnh 22:15, lời bà Nhài về bữa cơm và kết luận giám định."
-              ]
-            },
-            {
-              "text": "Sau bữa cơm tôi không ra phía cầu ao.",
-              "source": "EV004 · Lời khai của Nguyễn Thị Liên",
-              "answer": [
-                "ev017"
-              ],
-              "explain": "Quần thu trong hòm của vợ chồng chị có bèo tấm và đất kè của ao.",
-              "wrongMessage": "Cần một chứng cứ cho thấy quần áo đã chạm nước ao.",
-              "hints": [
-                "Lời nói về nơi đã đến có thể kiểm tra bằng dấu vết.",
-                "Đọc kết quả mẫu M1 trong kết luận giám định."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "t2-3",
           "type": "choice",
-          "question": "Câu “Con chưa đọc hết” nhằm ngăn điều gì?",
+          "question": "Ai đã đứng với bà ở cầu ao, và người ấy ra đó vì điều gì? Nộp kèm một chứng cứ nối người ấy với nước ao.",
           "options": [
             {
-              "id": "dat-khong-ban",
-              "label": "Người kia vội tin rằng đất sẽ không được bán."
+              "id": "ky-giay",
+              "label": "Muốn bà chịu ký giấy trước buổi họp sáng."
             },
             {
-              "id": "khong-duoc-phan",
-              "label": "Người kia vội tin rằng mình chẳng được phần."
+              "id": "bi-quen",
+              "label": "Tin rằng bà đã bỏ quên người ấy."
             },
             {
-              "id": "so-bi-lay",
-              "label": "Người kia vội tin rằng sổ tiền đã bị lấy mất."
+              "id": "bi-bat-gap",
+              "label": "Sợ bà biết chuyện mình vừa làm trong buồng."
             },
             {
-              "id": "duoi-ut",
-              "label": "Người kia vội tin rằng mẹ muốn đuổi chú út đi."
+              "id": "lam-lanh",
+              "label": "Muốn làm lành sau trận cãi nhau."
             }
           ],
-          "answer": "khong-duoc-phan",
-          "explain": "Trang một chưa nhắc phần của một người, trang hai mới nói bà để vườn và sổ tiết kiệm cho ai.",
-          "wrongMessage": "Đọc hai trang giấy liền một mạch.",
-          "hints": [
-            "Ai đọc riêng trang một sẽ nghĩ mình thiếu điều gì?",
-            "Mở chiếc tráp dưới gầm giường và nối câu cuối trang một với câu đầu trang hai."
-          ]
-        },
-        {
-          "id": "t2-4",
-          "type": "choice",
-          "question": "Diễn biến nào đúng? Chọn người chịu trách nhiệm và một chứng cứ.",
-          "options": [
-            {
-              "id": "to-giay",
-              "label": "Giằng co vì tờ giấy, rồi làm như bà còn thức."
-            },
-            {
-              "id": "tien-coc",
-              "label": "Xô xát vì tiền cọc, rồi ra quán lấy cớ vắng nhà."
-            },
-            {
-              "id": "ban-dat",
-              "label": "Cãi vã vì bán đất, rồi quay lại ngõ lúc khuya."
-            },
-            {
-              "id": "luc-tu",
-              "label": "Bị bắt gặp lục tủ, rồi ra sân chụp ảnh che giấu."
-            }
-          ],
-          "answer": "to-giay",
-          "explain": "Chị Liên giằng tay mẹ chồng ở cầu ao, rồi bật đài và khai như thể bà còn thức. Chiếc quần ngâm nước ao nối chị với đêm đó.",
-          "wrongMessage": "Chọn người, diễn biến và chứng cứ cùng khớp với một chuỗi giờ giấc.",
-          "hints": [
-            "Người này cần làm cho mọi người tin bà vẫn còn thức sau lúc gặp nạn.",
-            "Chọn tài liệu nối một người mặc đồ cụ thể với nước ao."
-          ],
+          "answer": "bi-quen",
           "suspectAnswer": "nv02",
           "submitEvidence": {
             "ids": [
               "ev017"
             ],
             "min": 1
-          }
+          },
+          "hints": [
+            "Người ngoài ao mới đọc tờ giấy tới chỗ nào? Chỉ đọc tới đó thì hiểu ra sao, đọc hết rồi thì hiểu khác đi thế nào?",
+            "Mảnh vải nâu may được mấy chiếc quần? Đêm ấy, mỗi chiếc đã đi qua những đâu?"
+          ],
+          "wrongMessage": "Người bạn chọn ở đâu lúc 21:46? Lý do và chứng cứ bạn đưa ra có cùng chỉ về một người không?",
+          "explain": "Trang một nhắc đủ ba người con mà không có chị Liên. Chị ra hỏi mẹ chồng cho ra lẽ, giằng tay làm bà ngã, rồi mở đài để ai cũng tưởng bà còn trong buồng. Mảnh vải nâu chỉ may được hai chiếc quần. Chiếc của chị dính bèo và đất kè, lúc 22:15 còn nhỏ nước trên dây."
         }
       ],
-      "outro": "Lời làm chứng lúc 22:00 không thể có thật, và chiếc quần phơi dưới trăng đã ngâm nước ao.",
+      "outro": "Mười giờ đêm ấy không ai bảo “mẹ còn thức” cả. Còn chiếc quần phơi dưới trăng thì đã xuống ao.",
       "explain": "Người ấy chỉ đọc một trang rồi đi hỏi cho ra lẽ. Câu trả lời nằm ở trang chưa kịp đọc.",
-      "wrongMessage": "Chưa khớp. Hãy dựng lại giờ giấc trước khi chọn."
+      "wrongMessage": "Chưa khớp. Dựng lại giờ giấc của từng người rồi hãy chọn."
     }
   ],
   "ending": [
     {
       "title": "Tái dựng đêm 22/11",
-      "text": "Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM nghe cải lương (EV006). 19:00 cả nhà ăn cơm, chị mặc quần nâu (EV008). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014); 21:34 anh Dũng đi cùng ông Lộc ra đường đê (EV010).\n\nKhoảng 21:18, chị Liên mang thuốc vào buồng, thấy vắng mẹ và đọc trang một trong cơi trầu; chị khai lùi thành 21:15 và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV015). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.\n\n21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi sau bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017)."
+      "text": "Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM, hai chị em vừa nhặt rau vừa nghe cải lương (EV006). 19:00 cả nhà ăn cơm (EV008). Tối ấy chị mặc chiếc quần nâu may cùng mảnh vải với quần của mẹ (EV018). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014). Hai người đi xem ranh đất tới 21:34 thì vòng qua đầu ngõ mua bao thuốc rồi lên quán ngoài đê (EV010).\n\nKhoảng 21:18, chị Liên mang thuốc vào buồng, thấy vắng mẹ và đọc trang một trong cơi trầu; chị khai lùi thành 21:15 và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.\n\n21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). Bếp vẫn đỏ lửa nên ai cũng tưởng chị ngồi đó suốt (EV015). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017)."
     },
     {
       "title": "Phân định vai trò",
-      "text": "Nguyễn Thị Liên là người duy nhất giằng co với cụ Tần, bỏ mặc cụ dưới ao và dàn dựng hiện trường. Việc không được tính trước. Không có chủ mưu, không có đồng phạm, không ai biết trước.\n\nTrần Văn Dũng, Trần Thị Hoa và Trần Văn Khang không biết chuyện xảy ra ở cầu ao. Anh Dũng nhận lời làm chứng lúc mười giờ vì chính anh cũng cần người khác tin mình ở nhà. Cháu Lê Bảo An và bà Phạm Thị Nhài chỉ là người nghe, người thấy."
+      "text": "Nguyễn Thị Liên là người duy nhất giằng co với cụ Tần, bỏ mặc cụ dưới ao và dàn dựng hiện trường. Việc không được tính trước. Không có chủ mưu, không có đồng phạm, không ai biết trước.\n\nTrần Văn Dũng, Trần Thị Hoa và Trần Văn Khang không biết chuyện xảy ra ở cầu ao. Anh Dũng nhận lời làm chứng lúc mười giờ vì chính anh cũng cần người khác tin mình ở nhà. Sáng ra vợ dặn khai như thế, anh tưởng chị đỡ lời cho mình chuyện tiền cọc. Cháu Lê Bảo An và bà Phạm Thị Nhài chỉ là người nghe, người thấy."
     },
     {
       "title": "Anh Khang: người đã về đến đầu ngõ",
-      "text": "Anh giấu việc mất việc và xấu hổ vì câu đã nói với mẹ. 21:05 anh ra mộ bố trên Gò Son, 21:41 còn nhắn đang ngồi với bố (EV013). Đất trên giày lẫn tro vàng mã và cỏ may, không có trấu hay bèo như đất kè (EV017); mộ vừa được đắp lại bằng đất đỏ (EV005). 22:36 anh về đầu ngõ, nghe đài hát, tưởng mẹ còn thức rồi quay đi (EV010, EV013)."
+      "text": "Anh giấu việc mất việc và xấu hổ vì câu đã nói với mẹ. 21:05 anh ra mộ bố trên Gò Son, 21:41 còn nhắn đang ngồi với bố (EV013). Đất trên giày lẫn tro vàng mã và cỏ may, không có trấu hay bèo như đất kè (EV017); mộ vừa được đắp lại bằng đất đỏ (EV005). 22:36 anh dựng xe ngoài đê, đi bộ về đầu ngõ, nghe đài hát, tưởng mẹ còn thức rồi quay đi (EV010, EV013)."
     },
     {
       "title": "Anh Dũng và chị Hoa",
-      "text": "Anh Dũng lén nhận 150.000.000đ tiền cọc. 21:34 anh đi, ngồi quán Gốc Gạo từ 21:38 đến 22:19 và 22:27 mới về (EV010, EV014, EV016). Lối vườn ra đường đê không qua camera (EV003), và vệt xe ở đó thuộc về cuộc hẹn này. Cụ chưa ký, anh phải tự giải quyết số cọc với người mua.\n\nChị Hoa lục tủ tìm sổ tiết kiệm từ 21:41 đến 21:55, nghe tiếng “ùm” mà tưởng cá quẫy (EV015). Quần jeans của chị không có nước ao (EV017). Quần nâu cũng không thể là của chị: chỉ bà và chị Liên có hai chiếc cùng súc vải, còn chiếc của bà đang ở trên người bà (EV001, EV008)."
+      "text": "Anh Dũng lén nhận 150.000.000đ tiền cọc. 21:34 anh đi, ngồi quán Gốc Gạo từ 21:38 đến 22:19 và 22:27 mới về (EV010, EV014, EV016). Vệt xe ở lối vườn là của cuộc hẹn này. Cụ chưa ký, anh phải tự giải quyết số cọc với người mua.\n\nChị Hoa lục tủ tìm sổ tiết kiệm từ 21:41 đến 21:55, nghe bà nói với ai đó ngoài ao rồi nghe tiếng “ùm” mà tưởng cá quẫy. Sáng ra chị thu hồi ba tin nhắn, vì kể ra là phải nhận mình đã lục buồng mẹ (EV015, EV019). Quần jeans của chị chỉ bám đất vườn, không có bèo hay trấu như ở ao (EV017). Quần nâu cũng không thể là của chị: mảnh vải chỉ cắt đủ hai chiếc cho bà và chị Liên, còn chiếc của bà đang ở trên người bà (EV001, EV017, EV018)."
     },
     {
       "title": "Những chi tiết còn lại",
-      "text": "Đôi dép gọn là thói quen của chị Liên; anh Dũng cũng hay xếp đồ nhưng lúc ấy anh đang ở quán. Đài ở FM vì buổi chiều nghe cải lương, thứ cụ Tần không bao giờ bật. Kim băng khớp lời bé Bi. Sợi len tím không đủ để xác định nguồn áo nên không dùng để buộc tội ai. Hai chiếc áo gió xám giống nhau là do chị Hoa mua cho hai anh em. Gáo và xà phòng là đồ rửa ráy hằng ngày; ô cửa còn sáng là buồng cụ, nơi chị Hoa vừa lục đồ."
+      "text": "Anh Dũng nổi tiếng ngăn nắp (EV006), nhưng lúc ấy anh đang ở quán. Người vẫn lặng lẽ xếp dép cho khách mà bà Nhài không biết là ai (EV008) chính là chị Liên. Đài ở FM vì buổi chiều nghe cải lương, thứ cụ Tần không bao giờ bật. Vết xước trên thân kim băng là chỗ chị vẫn móc chìa khóa tủ thuốc (EV004), đã tháo ra trước khi phơi; kim băng của bà thì nhỏ, còn kẹp tiền cho cháu (EV009, EV017). Sợi len tím không đủ để xác định nguồn áo nên không dùng để buộc tội ai. Hai chiếc áo gió xám giống nhau là do chị Hoa mua cho hai anh em. Gáo và xà phòng là đồ rửa ráy hằng ngày; ô cửa còn sáng là buồng cụ, nơi chị Hoa vừa lục đồ."
     },
     {
       "title": "Con của mẹ",
@@ -2754,18 +2700,7 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
 
 ## C3. Bảng statements [SECRET]
 
-| ST | Nghi phạm | Nguồn | Câu khai | Đúng/Sai | EV bác bỏ | Giới hạn |
-|---|---|---|---|---|---|---|
-| ST01 | Trần Văn Khang | EV007 | Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng. | Sai | EV008, EV004 | Không cho biết anh có ra cầu ao. |
-| ST02 | Trần Văn Khang | EV007 | Tôi đi thẳng sang nhà bạn, không quay lại. | Sai | EV010 | Chỉ thấy anh ở đầu ngõ, không thấy anh đi đâu khác. |
-| ST03 | Trần Văn Khang | EV007 | Bùn đó sáng nay mới dính vào giày tôi. | Sai | EV001 | Không tự cho biết bùn dính ở đâu, lúc nào. |
-| ST04 | Trần Thị Hoa | EV006 | Tôi nằm với cháu đến hơn mười giờ. | Sai | EV015, EV009 | Chưa cho biết chị có ra ao. |
-| ST05 | Trần Thị Hoa | EV006 | Tối ấy tôi không vào buồng mẹ. | Sai | EV015 | Chưa loại được việc chị ra ao. |
-| ST06 | Trần Văn Dũng | EV005 | Tôi ở nhà ngoài cả tối. | Sai | EV014 | Không cho biết anh ở đâu lúc 21:45. |
-| ST07 | Trần Văn Dũng | EV005 | Còn chuyện đất chưa ai đưa tôi đồng nào. | Sai | EV014 | Không cho biết anh ở đâu lúc 21:45. |
-| ST08 | Nguyễn Thị Liên | EV004 | Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức. | Sai | EV016, EV014, EV010 | Không cho biết ai bật đài. |
-| ST09 | Nguyễn Thị Liên | EV004 | Quần áo tôi giặt phơi xong từ trước bữa cơm. | Sai | EV011, EV017 | Ảnh không ghi chủ quần, giờ ướt; giám định không xác định người mặc. |
-| ST10 | Nguyễn Thị Liên | EV004 | Sau bữa cơm tôi không ra phía cầu ao. | Sai | EV017 | Không xác định thời điểm ướt; phải ghép EV001, EV008, EV009, EV011. |
+Case không còn câu đối chất. Mỗi chặng có hai câu, người chơi tự tìm chỗ lời khai không khớp.
 
 ## C4. Briefing & Epilogue
 
@@ -2781,31 +2716,31 @@ leadIn: Phiếu quán và kết quả giám định đã về. Người làm ch�
 
 **Tái dựng đêm 22/11**
 
-Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM nghe cải lương (EV006). 19:00 cả nhà ăn cơm, chị mặc quần nâu (EV008). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014); 21:34 anh Dũng đi cùng ông Lộc ra đường đê (EV010).
+Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM, hai chị em vừa nhặt rau vừa nghe cải lương (EV006). 19:00 cả nhà ăn cơm (EV008). Tối ấy chị mặc chiếc quần nâu may cùng mảnh vải với quần của mẹ (EV018). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014). Hai người đi xem ranh đất tới 21:34 thì vòng qua đầu ngõ mua bao thuốc rồi lên quán ngoài đê (EV010).
 
-Khoảng 21:18, chị Liên mang thuốc vào buồng, thấy vắng mẹ và đọc trang một trong cơi trầu; chị khai lùi thành 21:15 và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV015). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.
+Khoảng 21:18, chị Liên mang thuốc vào buồng, thấy vắng mẹ và đọc trang một trong cơi trầu; chị khai lùi thành 21:15 và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.
 
-21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi sau bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017).
+21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). Bếp vẫn đỏ lửa nên ai cũng tưởng chị ngồi đó suốt (EV015). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017).
 
 **Phân định vai trò**
 
 Nguyễn Thị Liên là người duy nhất giằng co với cụ Tần, bỏ mặc cụ dưới ao và dàn dựng hiện trường. Việc không được tính trước. Không có chủ mưu, không có đồng phạm, không ai biết trước.
 
-Trần Văn Dũng, Trần Thị Hoa và Trần Văn Khang không biết chuyện xảy ra ở cầu ao. Anh Dũng nhận lời làm chứng lúc mười giờ vì chính anh cũng cần người khác tin mình ở nhà. Cháu Lê Bảo An và bà Phạm Thị Nhài chỉ là người nghe, người thấy.
+Trần Văn Dũng, Trần Thị Hoa và Trần Văn Khang không biết chuyện xảy ra ở cầu ao. Anh Dũng nhận lời làm chứng lúc mười giờ vì chính anh cũng cần người khác tin mình ở nhà. Sáng ra vợ dặn khai như thế, anh tưởng chị đỡ lời cho mình chuyện tiền cọc. Cháu Lê Bảo An và bà Phạm Thị Nhài chỉ là người nghe, người thấy.
 
 **Anh Khang: người đã về đến đầu ngõ**
 
-Anh giấu việc mất việc và xấu hổ vì câu đã nói với mẹ. 21:05 anh ra mộ bố trên Gò Son, 21:41 còn nhắn đang ngồi với bố (EV013). Đất trên giày lẫn tro vàng mã và cỏ may, không có trấu hay bèo như đất kè (EV017); mộ vừa được đắp lại bằng đất đỏ (EV005). 22:36 anh về đầu ngõ, nghe đài hát, tưởng mẹ còn thức rồi quay đi (EV010, EV013).
+Anh giấu việc mất việc và xấu hổ vì câu đã nói với mẹ. 21:05 anh ra mộ bố trên Gò Son, 21:41 còn nhắn đang ngồi với bố (EV013). Đất trên giày lẫn tro vàng mã và cỏ may, không có trấu hay bèo như đất kè (EV017); mộ vừa được đắp lại bằng đất đỏ (EV005). 22:36 anh dựng xe ngoài đê, đi bộ về đầu ngõ, nghe đài hát, tưởng mẹ còn thức rồi quay đi (EV010, EV013).
 
 **Anh Dũng và chị Hoa**
 
-Anh Dũng lén nhận 150.000.000đ tiền cọc. 21:34 anh đi, ngồi quán Gốc Gạo từ 21:38 đến 22:19 và 22:27 mới về (EV010, EV014, EV016). Lối vườn ra đường đê không qua camera (EV003), và vệt xe ở đó thuộc về cuộc hẹn này. Cụ chưa ký, anh phải tự giải quyết số cọc với người mua.
+Anh Dũng lén nhận 150.000.000đ tiền cọc. 21:34 anh đi, ngồi quán Gốc Gạo từ 21:38 đến 22:19 và 22:27 mới về (EV010, EV014, EV016). Vệt xe ở lối vườn là của cuộc hẹn này. Cụ chưa ký, anh phải tự giải quyết số cọc với người mua.
 
-Chị Hoa lục tủ tìm sổ tiết kiệm từ 21:41 đến 21:55, nghe tiếng “ùm” mà tưởng cá quẫy (EV015). Quần jeans của chị không có nước ao (EV017). Quần nâu cũng không thể là của chị: chỉ bà và chị Liên có hai chiếc cùng súc vải, còn chiếc của bà đang ở trên người bà (EV001, EV008).
+Chị Hoa lục tủ tìm sổ tiết kiệm từ 21:41 đến 21:55, nghe bà nói với ai đó ngoài ao rồi nghe tiếng “ùm” mà tưởng cá quẫy. Sáng ra chị thu hồi ba tin nhắn, vì kể ra là phải nhận mình đã lục buồng mẹ (EV015, EV019). Quần jeans của chị chỉ bám đất vườn, không có bèo hay trấu như ở ao (EV017). Quần nâu cũng không thể là của chị: mảnh vải chỉ cắt đủ hai chiếc cho bà và chị Liên, còn chiếc của bà đang ở trên người bà (EV001, EV017, EV018).
 
 **Những chi tiết còn lại**
 
-Đôi dép gọn là thói quen của chị Liên; anh Dũng cũng hay xếp đồ nhưng lúc ấy anh đang ở quán. Đài ở FM vì buổi chiều nghe cải lương, thứ cụ Tần không bao giờ bật. Kim băng khớp lời bé Bi. Sợi len tím không đủ để xác định nguồn áo nên không dùng để buộc tội ai. Hai chiếc áo gió xám giống nhau là do chị Hoa mua cho hai anh em. Gáo và xà phòng là đồ rửa ráy hằng ngày; ô cửa còn sáng là buồng cụ, nơi chị Hoa vừa lục đồ.
+Anh Dũng nổi tiếng ngăn nắp (EV006), nhưng lúc ấy anh đang ở quán. Người vẫn lặng lẽ xếp dép cho khách mà bà Nhài không biết là ai (EV008) chính là chị Liên. Đài ở FM vì buổi chiều nghe cải lương, thứ cụ Tần không bao giờ bật. Vết xước trên thân kim băng là chỗ chị vẫn móc chìa khóa tủ thuốc (EV004), đã tháo ra trước khi phơi; kim băng của bà thì nhỏ, còn kẹp tiền cho cháu (EV009, EV017). Sợi len tím không đủ để xác định nguồn áo nên không dùng để buộc tội ai. Hai chiếc áo gió xám giống nhau là do chị Hoa mua cho hai anh em. Gáo và xà phòng là đồ rửa ráy hằng ngày; ô cửa còn sáng là buồng cụ, nơi chị Hoa vừa lục đồ.
 
 **Con của mẹ**
 
@@ -2822,7 +2757,7 @@ Chị Liên đọc đến dòng cuối, nơi cụ viết chị mới là con gá
 | case-002-con-cua-me_EV010_02.png | EV010 | Hai người đàn ông ra đường đê | Camera cao, từ sau lưng | Cùng góc, hướng ra đê | Xe máy chở hai người; người sau áo gió xám, quần kaki xanh rêu, dép quai hậu đen; không thấy mặt | 4:3 |
 | case-002-con-cua-me_EV010_03.png | EV010 | Người đi bộ về lúc 22:27 | Camera cao, chếch ngang | Cùng góc, chồng két nước ngọt ở tiền cảnh | Người đàn ông áo gió xám, nửa thân dưới bị két che hẳn, mặt cúi | 4:3 |
 | case-002-con-cua-me_EV010_04.png | EV010 | Anh Khang quay lại | Camera cao, chính diện chếch | Cùng góc, người đứng dưới đèn | Mặt dài, râu lún phún, tóc rẽ ngôi, khuyên tai trái, áo gió xám, quần jeans đen, giày trắng (dùng chân dung NV05 làm ảnh tham chiếu) | 4:3 |
-| case-002-con-cua-me_EV011_01.png | EV011 | Quần nâu phơi trong đêm | Ảnh điện thoại từ góc sân, hơi ngước | Đêm trăng gần tròn, dây phơi sau bếp | Trăng trên ngọn cau (52,16); quần nâu gụ cạp chun cài một kim băng to, không có chìa khóa (19,61); ô cửa đầu hồi sáng đèn (81,48); đôi tất trắng trẻ con (33,57) | 4:3 |
+| case-002-con-cua-me_EV011_01.png | EV011 | Quần nâu phơi trong đêm | Ảnh điện thoại từ góc sân, hơi ngước | Đêm trăng gần tròn, dây phơi sau bếp | Trăng trên ngọn cau (44,12); quần nâu gụ cạp chun cài một kim băng to, không có chìa khóa (19,61); ô cửa đầu hồi sáng đèn (88,52); đôi tất trắng trẻ con (33,57) | 4:3 |
 
 Ảnh không chứa chữ, số, timestamp hay logo.
 
@@ -2854,26 +2789,12 @@ Chị Liên đọc đến dòng cuối, nơi cụ viết chị mới là con gá
 
 | Task | Đáp án đúng | EV chứng minh | wrongMessage | hints |
 |---|---|---|---|---|
-| t0-1 | dong-do | EV002, EV007, EV008, EV001 | Hãy đặt những gì còn lại ở hiện trường cạnh lời kể về nếp sinh hoạt của bà. | 1) Xem đồ của bà được để thế nào, rồi hỏi người thân quen nếp ấy. 2) Đối chiếu ảnh cầu ao với lời anh Khang, bà Nhài và phần ghi về chiếc đài trong biên bản khám nghiệm. |
-| t0-2 | ST01 → EV008, EV004; ST02 → EV010; ST03 → EV001 | Theo từng câu | Đọc lại lời khai rồi tìm nguồn không phải do anh Khang kể. | 1) Mỗi câu cần một nguồn độc lập với người khai. 2) Xem lời người trong nhà và hàng xóm, camera đầu ngõ, biên bản khám nghiệm. |
-| t0-2 · ST01 | Tối đó mẹ con tôi chỉ nói chuyện nhẹ nhàng. | EV008, EV004 | Ai ở đủ gần để nghe cuộc nói chuyện ấy? | 1) Tìm người nghe được cuộc nói chuyện. 2) Đọc lời hàng xóm và người trong nhà về khoảng sau bữa cơm. |
-| t0-2 · ST02 | Tôi đi thẳng sang nhà bạn, không quay lại. | EV010 | Một lời nói về đường đi cần nguồn ghi được đường đi. | 1) Tìm nguồn ghi lại người qua đầu ngõ. 2) So người trong các khung hình sau 22:00 với đặc điểm của anh Khang. |
-| t0-2 · ST03 | Bùn đó sáng nay mới dính vào giày tôi. | EV001 | Hãy tìm nơi ghi tình trạng đôi giày vào sáng hôm đó. | 1) Bùn mới dính và bùn cũ khác nhau ở tình trạng. 2) Đọc phần ghi nhận khác trong biên bản lúc 06:00–06:30. |
-| t1-1 | phan-dau | EV012, EV009 | Đọc kỹ từ dòng đầu tiên đến chữ cuối cùng của tờ giấy. | 1) Để ý hình thức tờ giấy, không chỉ nội dung chia phần. 2) Xem ký hiệu ở đầu trang, câu cuối, rồi nhớ lại lời bé Bi. |
-| t1-2 | ST04 → EV015, EV009; ST05 → EV015 | Theo từng câu | Hãy tìm nguồn cho biết chị Hoa ở đâu trong khoảng từ 21:40 đến 22:00. | 1) Có người nằm cạnh chị và chính điện thoại chị có thể nói khác. 2) Đọc lời bé Bi và đoạn Zalo của chị Hoa. |
-| t1-2 · ST04 | Tôi nằm với cháu đến hơn mười giờ. | EV015, EV009 | Ai biết rõ chị có nằm đó hay không? | 1) Nghĩ đến người được nói là nằm cạnh chị. 2) Đối chiếu lời bé Bi và tin nhắn từ 21:41. |
-| t1-2 · ST05 | Tối ấy tôi không vào buồng mẹ. | EV015 | Câu này cần một nguồn do chính người khai để lại trong tối đó. | 1) Tìm điều chị viết ra khi chưa biết sẽ bị hỏi. 2) Đọc đoạn Zalo trong khoảng 21:41–21:55. |
-| t1-3 | ST06 → EV014; ST07 → EV014 | Theo từng câu | Xem lại những gì điện thoại anh Dũng ghi trong tối 22/11. | 1) Tìm người đã hẹn gặp anh tối đó. 2) Đọc tin nhắn SMS trên máy anh Dũng từ 18:40 đến 22:25. |
-| t1-3 · ST06 | Tôi ở nhà ngoài cả tối. | EV014 | Câu này nói về vị trí của anh, hãy tìm dấu hiệu có người hẹn anh ra. | 1) Để ý các tin nhắn hẹn giờ, hẹn chỗ. 2) Xem tin lúc 18:40, 18:44 và 20:57. |
-| t1-3 · ST07 | Còn chuyện đất chưa ai đưa tôi đồng nào. | EV014 | Tiền giao nhận thường để lại lời xác nhận. | 1) Tìm lời nhắn nhắc đến số tiền. 2) Đọc tin nhắn đến sau 22:00 trên máy anh Dũng. |
-| t1-4 | nv03 (Trần Văn Dũng) | EV014 | Hãy tìm người đã nhận tiền, không chỉ người muốn bán đất. | 1) Ai muốn bán đất và ai đã cầm tiền là hai câu hỏi khác nhau. 2) Đọc tin nhắn lúc 22:22 và xem đó là máy của ai. |
-| t2-1 | sau-nga | EV009, EV015, EV008, EV001 | Dựng lại thứ tự: tiếng bà nói, tiếng động ngoài ao, rồi tiếng đài. | 1) Xác định trước lúc nào đài còn tắt và lúc nào có tiếng. 2) Ghép lời bé Bi, đoạn Zalo của chị Hoa, lời bà Nhài và biên bản khám nghiệm. |
-| t2-2 | ST08 → EV016, EV014, EV010; ST09 → EV011, EV017; ST10 → EV017 | Theo từng câu | Đối chiếu từng câu với dữ liệu ghi giờ và vật chứng. | 1) Xem ai làm chứng cho ai, và chiếc quần nào đã ở ngoài dây đêm đó. 2) Dùng phiếu quán, tin nhắn, camera, ảnh 22:15 và kết luận giám định. |
-| t2-2 · ST08 | Mười giờ đài lên, anh Dũng ở nhà ngoài bảo mẹ còn thức. | EV016, EV014, EV010 | Kiểm tra người được nêu tên có thật sự ở đó vào giờ ấy không. | 1) Tìm xem anh Dũng ở đâu lúc 22:00. 2) Ghép phiếu quán Gốc Gạo với tin nhắn và camera từ 21:34 đến 22:27. |
-| t2-2 · ST09 | Quần áo tôi giặt phơi xong từ trước bữa cơm. | EV011, EV017 | Hãy tìm thứ gì đã được phơi trong đêm. | 1) Một món đồ mặc lúc ăn cơm không thể đã phơi từ trước đó. 2) Xem ảnh 22:15, lời bà Nhài về bữa cơm và kết luận giám định. |
-| t2-2 · ST10 | Sau bữa cơm tôi không ra phía cầu ao. | EV017 | Cần một chứng cứ cho thấy quần áo đã chạm nước ao. | 1) Lời nói về nơi đã đến có thể kiểm tra bằng dấu vết. 2) Đọc kết quả mẫu M1 trong kết luận giám định. |
-| t2-3 | khong-duoc-phan | EV012, EV018, EV009 | Đọc hai trang giấy liền một mạch. | 1) Ai đọc riêng trang một sẽ nghĩ mình thiếu điều gì? 2) Mở chiếc tráp dưới gầm giường và nối câu cuối trang một với câu đầu trang hai. |
-| t2-4 | to-giay; nv02 | EV017 (ghép EV001, EV008, EV009, EV011) | Chọn người, diễn biến và chứng cứ cùng khớp với một chuỗi giờ giấc. | 1) Người này cần làm cho mọi người tin bà vẫn còn thức sau lúc gặp nạn. 2) Chọn tài liệu nối một người mặc đồ cụ thể với nước ao. |
+| t0-1 | duoi-ao | EV009, EV008, EV007, EV001 | Nếu bà ở đó thì đài có hát được tới sáng không? | 1) Xưa nay, hễ nghe cải lương là bà Tần làm gì? Đêm đó chuyện ấy có xảy ra không? 2) Bé Bi nghe tiếng bà và tiếng đài, tiếng nào trước? Hai tiếng ấy cách nhau bao lâu? |
+| t0-2 | dem-hai-noi | EV001, EV010, EV005, EV003 | Thử đặt đôi giày lúc anh đi cạnh đôi giày lúc anh về. Giữa hai lần ấy, đất đỏ có ở những chỗ nào? | 1) Lúc phóng xe khỏi ngõ, giày anh Khang trông thế nào? Sáng hôm sau, bùn trên giày còn ướt hay đã khô? 2) Trong nhà có ai nhắc tới đất đỏ không? Người ấy bảo nó được dùng vào những việc gì? |
+| t1-1 | trong-trap | EV012, EV009, EV015 | “Chưa đọc hết” nghĩa là phần sau đã có, mà người kia chưa được xem. Vậy lúc ra ao, bà đang để nó ở đâu? | 1) Bà bảo “Con chưa đọc hết”. Nếu phần sau chưa có, bà có nói thế không? Và người kia đã đọc được tới đâu? 2) Tờ đầu viết trên loại giấy gì? Loại giấy ấy còn được nhắc tới ở đâu nữa? |
+| t1-2 | chi-hoa | EV015, EV003, EV013, EV005, EV014, EV010 | Thử chấm vị trí từng người lên sơ đồ nhà vào khoảng 21:40. Ai còn cách bà một bức tường? | 1) Anh Khang nhắn “đang ngồi với bố”. Bố anh giờ ở đâu? Còn anh Dũng, sau 20:57 thì ai nhìn thấy anh? 2) Bà ra ao vào khoảng mấy giờ? Đúng giờ ấy, mỗi chiếc điện thoại đang ở đâu? |
+| t2-1 | ban-truoc | EV004, EV005, EV016, EV014, EV010, EV013, EV019 | Lúc đài báo mười giờ, người bạn nghĩ tới đang ở đâu? | 1) Lúc đài báo mười giờ, từng người trong nhà đang ở đâu? Ai thật sự có thể đứng ở nhà ngoài mà nói câu ấy? 2) Một người nhận là mình nói, một người kể là mình nghe thấy. Nếu câu ấy không có thật, mỗi người được lợi gì? |
+| t2-2 | bi-quen; nv02 | EV017 (ghép EV001, EV004, EV009, EV011, EV012, EV018) | Người bạn chọn ở đâu lúc 21:46? Lý do và chứng cứ bạn đưa ra có cùng chỉ về một người không? | 1) Người ngoài ao mới đọc tờ giấy tới chỗ nào? Chỉ đọc tới đó thì hiểu ra sao, đọc hết rồi thì hiểu khác đi thế nào? 2) Mảnh vải nâu may được mấy chiếc quần? Đêm ấy, mỗi chiếc đã đi qua những đâu? |
 
 Hung thủ: Nguyễn Thị Liên (`nv02`). Chứng cứ nộp duy nhất: **EV017** (`ev017`). Mật khẩu folder HS-04: **1812**.
 
@@ -2883,7 +2804,7 @@ Hung thủ: Nguyễn Thị Liên (`nv02`). Chứng cứ nộp duy nhất: **EV01
 |---|---|---|
 | 1 | ID ở tasks tồn tại | ✅ |
 | 2 | evidence.folder tồn tại | ✅ |
-| 3 | data.source đúng đường dẫn, có file EV | ✅ 18/18 |
+| 3 | data.source đúng đường dẫn, có file EV | ✅ 19/19 |
 | 4 | Không EV mồ côi | ✅ |
 | 5 | C6 khớp A6 và C2 | ✅ (ST01 nhận thêm EV004 vì cũng bác được; phương án D của t2-3 đã sửa theo A6) |
 | 6 | JSON hợp lệ, không field lạ | ✅ cú pháp; `explain`, `wrongMessage` ở task/statement theo yêu cầu C2, `answer` của task `person` không có trong ví dụ mục A |

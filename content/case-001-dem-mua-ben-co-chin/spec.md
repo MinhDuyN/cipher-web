@@ -130,7 +130,7 @@ Ngoại lệ duy nhất của quy tắc một bộ trang phục. Vợ ông Khư�
 | EV006 | loi-khai | 0 | mau-bien-ban-loi-khai | document | NV05 | Người phát hiện | Ngồi giỗ suốt; ông không gọi; trả đúng cổ; vợ tên Nhàn; vườn sắp giải tỏa | Lập lời khai để đối chất | Chưa có gì bác ngay |
 | EV007 | loi-khai | 0 | mau-bien-ban-loi-khai | document | NV02 | Con gái | Sinh 14/02/1992; “thằng Phúc đeo đồng hồ tay phải, tưới mà cứ coi giờ” | Mảnh khóa 1; đặc điểm Phúc | Không lộ việc về nhà |
 | EV008 | loi-khai | 0 | mau-bien-ban-loi-khai | document | NV03 | Con trai | Nói ở Cao Lãnh; đẩy nghi ngờ sang Phúc | Hai câu khai cho T2, T6; đồng hồ thông minh tay trái | Chưa lộ tiền cọc |
-| EV009 | loi-khai | 0 | mau-bien-ban-loi-khai | document | NV04 | Thợ | Về 17:30; tháng Chạp ông cấm tưới tối; cổ từng đặt cạnh lu sứt ở vườn chú Út; mẹ là Phan Thị Nết | Bác giả thuyết tưới đêm; gài nền | Lời người đang nói dối, cần đối chiếu |
+| EV009 | loi-khai | 0 | mau-bien-ban-loi-khai | document | NV04 | Thợ | Về 17:30; mùa nuôi nụ ông cấm tưới tối; cổ từng đặt cạnh lu sứt ở vườn chú Út; mẹ là Phan Thị Nết | Bác giả thuyết tưới đêm; gài nền | Lời người đang nói dối, cần đối chiếu |
 | EV010 | loi-khai | 0 | mau-bien-ban-loi-khai | document | NV06 | Thương lái | Nói chỉ xem cây, chưa cọc, tối ở Cao Lãnh | Lời khai đối chất | Chưa lộ hai mối mua |
 | EV011 | loi-khai | 0 | mau-bien-ban-loi-khai | document | NV07 | Nhân chứng | Mưa hơn tám giờ; thấy bán tải trắng, Wave đỏ; áo mưa tím ở quán Bờ Kè | Bác lời Quân, Phúc | Không coi đồng hồ chính xác |
 | EV012 | du-lieu | 0 | mau-nhat-ky-he-thong | log | NV01 | Trụ bơm | Lịch tự động 06:00; 21:58 “bật tại chỗ”; 05:50 tắt | Bơm không chạy theo hẹn | Không biết ai bấm |
@@ -452,7 +452,7 @@ Phục vụ: T1: tư thế cúi bới đất; khung giờ chết; lý do có đi
         "n": 4,
         "x": 61,
         "y": 24,
-        "label": "Một mặt cắt cành còn mới ở phía sau tán cây"
+        "label": "Một mặt cắt cành còn mới, gỗ sáng màu"
       }
     ]
   }
@@ -691,14 +691,14 @@ Phục vụ: Không gian: hai lối không camera; vườn mái lưới đen (T7
         "cam": "C1 · Cổng trước",
         "time": "12/12/2026 20:22",
         "src": "images/case-001-dem-mua-ben-co-chin_EV004_01.png",
-        "corner": "Xe bán tải trắng đỗ sát cổng. Người mặc sơ mi sáng màu che đầu chạy vào."
+        "corner": "Nhìn từ trong sân ra cổng. Bán tải trắng đã vào sân, đậu sát cổng. Người mặc sơ mi sáng màu che đầu chạy qua cổng vào sân."
       },
       {
         "t": "frame",
         "cam": "C1 · Cổng trước",
         "time": "12/12/2026 20:55",
         "src": "images/case-001-dem-mua-ben-co-chin_EV004_02.png",
-        "corner": "Người mặc áo mưa xanh, cổ tay áo có vạch sáng, lên xe bán tải trắng."
+        "corner": "Người mặc áo mưa xanh, cổ tay áo có vạch sáng, mở cửa bán tải trắng còn đậu trong sân."
       },
       {
         "t": "frame",
@@ -725,7 +725,7 @@ Phục vụ: Không gian: hai lối không camera; vườn mái lưới đen (T7
           ],
           [
             "20:22:04",
-            "C1 · Bán tải trắng dừng trước cổng",
+            "C1 · Bán tải trắng vào cổng, đậu trong sân",
             ""
           ],
           [
@@ -779,25 +779,26 @@ Phục vụ: T2, T3, T4; loại Quân và Phúc ở Stage 2.
   "mau": "mau-anh-hien-truong",
   "data": {
     "title": "Ảnh lồng khung trên vách nhà · Ông bà Khương bên Cô Chín, Tết 2019",
+    "frame": "treo-tuong",
     "src": "images/case-001-dem-mua-ben-co-chin_EV005_01.png",
     "time": "Tết Kỷ Hợi 2019",
     "tags": [
       {
         "n": 1,
-        "x": 50,
-        "y": 68,
+        "x": 52,
+        "y": 69,
         "label": "Mảnh sứ men lam kẹt giữa hai rễ ở gốc phía nam"
       },
       {
         "n": 2,
-        "x": 30,
-        "y": 42,
+        "x": 23,
+        "y": 45,
         "label": "Người phụ nữ cầm bình tưới nhỏ, đứng sát chậu"
       },
       {
         "n": 3,
-        "x": 76,
-        "y": 18,
+        "x": 71,
+        "y": 25,
         "label": "Dải giấy đỏ ngày Tết treo trên cành"
       }
     ]
@@ -835,29 +836,29 @@ Phục vụ: Mốc đối chiếu cây thật (T5, T8).
       [
         {
           "q": "Ông phát hiện ông Khương trong trường hợp nào?",
-          "a": "Hồi năm giờ rưỡi hơn tui nghe máy bơm bên ảnh còn nổ. Bên đó bảy năm nay sáu giờ mới tưới, nên tui lội qua. Năm giờ bốn mươi thì thấy ảnh dưới mương. Tui tắt bơm rồi gọi công an."
+          "a": "Trời đất, tui có ngủ nghê gì được đâu. Hồi năm giờ rưỡi hơn, tui nghe máy bơm bên ảnh còn nổ. Mà bên đó bảy năm nay sáu giờ mới tưới, thấy kỳ quá tui mới lội qua. Năm giờ bốn mươi thì thấy ảnh dưới mương. Tay chân tui rụng rời, ráng tắt cái bơm rồi gọi công an liền."
         },
         {
           "q": "Tối 12/12 ông ở đâu?",
-          "a": "Đám giỗ bên nhà anh Năm Lợi. Tui qua hồi sáu giờ chiều, tới hơn mười một giờ mới về. Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó."
+          "a": "Đám giỗ bên anh Năm Lợi chớ đâu, cả xóm biết mà. Tui qua hồi sáu giờ chiều, tới hơn mười một giờ mới về. Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó. Chú mở nhóm ra coi là thấy."
         },
         {
           "q": "Tối đó ông Khương có liên lạc với ông không?",
-          "a": "Từ chiều anh Sáu không gọi cho tui cuộc nào. Phải chi ảnh kêu một tiếng thì tui qua rồi."
+          "a": "Không có. Từ chiều anh Sáu không gọi cho tui cuộc nào. Phải chi ảnh kêu một tiếng thì tui chạy qua rồi. Nghĩ tới mà ân hận."
         },
         {
           "q": "Cây mai cạnh chỗ ông ấy nằm có gì đáng chú ý?",
-          "a": "Cổ đó. Hồi giữa tháng mười một cổ bị nấm rễ, ảnh gởi tui dưỡng ba tuần. Tui trả đúng cổ về, nguyên vẹn như bữa chở đi."
+          "a": "Cổ đó chú. Cả Sa Đéc này kiếm đâu ra cây thứ hai. Hồi giữa tháng mười một cổ bị nấm rễ, ảnh tin tui lắm mới gởi tui dưỡng ba tuần. Tui trả đúng cổ về, nguyên vẹn như bữa chở đi."
         }
       ],
       [
         {
           "q": "Gần đây ông Khương có mâu thuẫn với ai không?",
-          "a": "Tui không muốn nói chuyện nhà người ta. Mà thằng Quân mấy tháng nay về là bàn chuyện bán cây, có bữa cha con lớn tiếng, tui ở bên này nghe."
+          "a": "Thôi, chuyện nhà người ta, tui nói ra mang tiếng. Mà chú hỏi thì tui cũng không giấu. Thằng Quân mấy tháng nay hễ về là bàn chuyện bán cây, có bữa cha con lớn tiếng, tui ở bên này còn nghe."
         },
         {
           "q": "Gia đình và công việc của ông hiện ra sao?",
-          "a": "Vợ tui là Phan Thị Nhàn, ở nhà phụ tui chăm kiểng. Vườn tui sang năm vô diện giải tỏa làm đường, đang rầu chưa biết dời đi đâu."
+          "a": "Có hai vợ chồng tui thôi. Bả là Phan Thị Nhàn, ở nhà phụ tui chăm kiểng. Vườn tui sang năm vô diện giải tỏa làm đường, mấy trăm chậu chớ ít gì, đang rầu thúi ruột chưa biết dời đi đâu."
         }
       ]
     ],
@@ -896,19 +897,19 @@ Phục vụ: T7 (cách gọi, tên vợ, vườn giải tỏa); ba câu khai c�
       [
         {
           "q": "Tối 12/12 chị ở đâu?",
-          "a": "Em ở nhà trông con cả tối. Bé hâm hấp sốt, chồng em đi công trình xa, em đâu bỏ đi đâu được."
+          "a": "Dạ em ở nhà coi con cả tối. Bé nóng hầm hập, em cứ nửa tiếng lại đo một lần. Chồng em đi công trình xa, có mình em, em đâu bỏ đi đâu được."
         },
         {
           "q": "Lần cuối chị nói chuyện với ông Khương là khi nào?",
-          "a": "Chiều hôm đó ba gọi khoe đi khám mắt về, nói đeo kính vô thấy rõ từng cái lá. Ba vui lắm."
+          "a": "Dạ chiều hôm đó, gần sáu giờ, ba gọi. Ba khoe đi khám mắt về, đeo kính vô thấy rõ từng cái lá. Lâu lắm em mới nghe ba cười vậy… Dạ, cho em xin một chút."
         },
         {
           "q": "Sinh hoạt thường ngày của ông thế nào?",
-          "a": "Ăn cơm sớm, ra vườn một vòng rồi ngủ. Từ ngày má mất, ba ra ngồi cạnh cây chín chi nhiều hơn ngồi trong nhà."
+          "a": "Ba ăn cơm sớm, ra vườn một vòng rồi ngủ, ngày nào cũng vậy. Từ ngày má mất, ba ra ngồi cạnh cây chín chi nhiều hơn ngồi trong nhà. Em rước ba qua ở với em, ba nói đi rồi ai coi cây."
         },
         {
           "q": "Những ai hay ra vào vườn?",
-          "a": "Chú Út bên cạnh, thằng Phúc phụ việc. Thằng nhỏ đó đeo đồng hồ tay phải, tưới mà cứ coi giờ, ba la hoài. Anh Quân thì lâu lâu mới về."
+          "a": "Dạ có chú Út bên cạnh, với thằng Phúc phụ việc. Thằng nhỏ đó đang tưới mà cứ giơ tay phải lên dòm đồng hồ, ba la hoài. Anh Quân thì lâu lâu mới về. Mà về thì… dạ thôi, anh em trong nhà, em không dám nói."
         }
       ]
     ],
@@ -947,19 +948,19 @@ Phục vụ: Mảnh khóa 1 (năm sinh); đặc điểm Phúc (T9).
       [
         {
           "q": "Tối 12/12 anh ở đâu?",
-          "a": "Tối đó tôi ở kho Cao Lãnh, không về nhà ba. Cuối năm hàng về dồn dập, tôi kiểm tới khuya."
+          "a": "Tối đó tôi ở kho Cao Lãnh, không về nhà ba. Cuối năm hàng về dồn dập, sổ sách một đống, tôi kiểm tới khuya. Cơm còn không có giờ ăn."
         },
         {
           "q": "Ông Khương có gọi cho anh không?",
-          "a": "Sáng ra mới thấy cuộc gọi nhỡ của ba. Cái đồng hồ thông minh đeo tay trái rung mà tôi không để ý."
+          "a": "Có, mà sáng ra tôi mới thấy cuộc gọi nhỡ. Cái đồng hồ thông minh tôi đeo tay trái, nó rung suốt ngày, khách gọi, xe gọi, hơi đâu mà để ý."
         },
         {
           "q": "Giữa anh và ông Khương có bất đồng về cây mai không?",
-          "a": "Có bàn. Cây đó người ta trả giá cao, ba già rồi, giữ làm chi cho cực. Tôi chỉ bàn với ba, chưa nhận tiền hay hứa giao cây cho ai."
+          "a": "Có bàn, chuyện bình thường. Cây đó người ta trả giá cao, ba già rồi, giữ làm chi cho cực. Tôi chỉ bàn với ba, chưa nhận tiền hay hứa giao cây cho ai. Anh ghi rõ giùm tôi câu đó."
         },
         {
           "q": "Anh thấy ai đáng lưu ý quanh vườn?",
-          "a": "Thằng Phúc. Nó hay lảng vảng ở kệ mai, có lần ba rầy vì nó cầm kéo đứng sát cây chín chi. Các anh hỏi nó coi."
+          "a": "Thằng Phúc. Nó hay lảng vảng ở kệ mai, có lần ba rầy vì nó cầm kéo đứng sát cây chín chi. Các anh hỏi nó đi, hỏi tôi hoài mất công."
         }
       ]
     ],
@@ -998,19 +999,19 @@ Phục vụ: Hai câu khai cho T2, T6; đồng hồ tay trái.
       [
         {
           "q": "Hôm 12/12 em làm tới mấy giờ, sau đó ở đâu?",
-          "a": "Em về từ năm rưỡi, tối nằm ở phòng trọ. Trời mưa em coi điện thoại rồi ngủ."
+          "a": "Dạ, hôm đó hả chú. Em về từ năm rưỡi, tối nằm ở phòng trọ. Trời mưa, em coi điện thoại rồi ngủ luôn. Dạ, có vậy thôi."
         },
         {
           "q": "Ông Khương có hay tưới cây buổi tối không?",
-          "a": "Không đâu chú. Tháng Chạp là chú Sáu cấm tưới chiều tối, sợ hư nụ. Em lỡ xách vòi lúc bốn giờ còn bị la."
+          "a": "Dạ không đâu chú. Mùa này mai đang nuôi nụ, chú Sáu cấm tưới chiều tối, sợ hư. Em lỡ xách vòi hồi hơn ba giờ mà còn bị chú la một trận."
         },
         {
           "q": "Cây mai cạnh mương từng được đưa đi đâu?",
-          "a": "Cổ qua vườn chú Út trị nấm. Bữa khiêng qua, em với chú đặt cổ cạnh cái lu sứt miệng, chỗ đó mát."
+          "a": "Dạ có. Cổ qua vườn chú Út trị nấm. Bữa khiêng qua nặng muốn xỉu, em với chú đặt cổ cạnh cái lu sứt miệng, chỗ đó mát."
         },
         {
           "q": "Em có áo mưa loại nào?",
-          "a": "Cái của Chi hội phát, màu xanh, cổ tay có vạch phản quang. Chú Sáu, chú Út với em mỗi người một cái."
+          "a": "Dạ cái của Chi hội phát, màu xanh, cổ tay có vạch phản quang. Chú Sáu, chú Út với em mỗi người một cái, y chang nhau, lấy lộn hoài."
         }
       ]
     ],
@@ -1049,19 +1050,19 @@ Phục vụ: T1 (cấm tưới tối), T3, T7 (lu sứt).
       [
         {
           "q": "Chị quen ông Khương thế nào?",
-          "a": "Dân buôn mai miền Tây ai không nghe cây chín chi của ổng. Tui ghé coi vài lần, pha trà mời thì ổng uống, nói tới bán thì ổng đứng dậy."
+          "a": "Trời, dân buôn mai miền Tây này ai mà không biết cây chín chi của ổng, cưng. Tui ghé coi mấy bận. Rủ uống trà thì ổng uống, mà nói tới chữ bán là ổng đứng dậy cái rột, bỏ tui ngồi đó một mình."
         },
         {
           "q": "Chị đã đặt cọc hay thỏa thuận mua chưa?",
-          "a": "Tui mới coi cây, chưa cọc gì hết. Cây của người ta chưa chịu bán, tui cọc cho ai?"
+          "a": "Cọc gì mà cọc. Tui mới coi cây, chưa cọc gì hết. Cây của người ta chưa chịu bán, tui cọc cho ai? Đi buôn hai chục năm, tui đâu có khờ."
         },
         {
           "q": "Tối 12/12 chị ở đâu?",
-          "a": "Ở nhà nghỉ bên Cao Lãnh. Mưa gió vậy tui qua Sa Đéc làm chi."
+          "a": "Ở nhà nghỉ bên Cao Lãnh, trùm mền coi phim. Mưa gió vậy tui qua Sa Đéc làm chi cho ướt."
         },
         {
           "q": "Lần gần nhất chị thấy cây là khi nào?",
-          "a": "Đầu tháng mười một, trước khi ổng đem đi dưỡng. Cây đó nhìn một lần là nhớ cái dáng."
+          "a": "Đầu tháng mười một, trước khi ổng đem đi dưỡng. Cây đó hả, nhìn một lần là nhớ cái dáng. Nghề của tui mà."
         }
       ]
     ],
@@ -1100,25 +1101,25 @@ Phục vụ: Lời khai đối chiếu với EV017, EV018.
       [
         {
           "q": "Tối qua bà thấy gì?",
-          "a": "Tám giờ hơn là mưa nặng hột rồi. Cái xe bán tải trắng của thằng Quân đậu ngay cổng, gần chín giờ mới đi."
+          "a": "Ngồi xuống uống miếng nước đã chú. Tám giờ hơn là mưa nặng hột rồi, có ma nào ghé đâu, tui ngồi dòm ra đường thôi. Đâu chừng chín giờ kém mười lăm, tui chạy đi mua thêm đá, ngang cổng ông Sáu thì thấy cái xe bán tải trắng của thằng Quân đậu ngay trong sân."
         },
         {
           "q": "Sau đó còn ai vô hẻm?",
-          "a": "Chiếc xe đỏ dán hình con trâu chạy vô hồi hơn chín giờ. Cả xóm có một chiếc đó, của thằng nhỏ làm cho ông Sáu."
+          "a": "Có chớ. Chiếc xe đỏ dán hình con trâu chạy vô hồi hơn chín giờ. Cả xóm có một chiếc đó, của thằng nhỏ làm cho ông Sáu, tui lộn sao được."
         },
         {
-          "q": "Bà có đi đâu trong tối đó không?",
-          "a": "Tui qua quán Bờ Kè mua thêm đá, thấy một cô mặc áo mưa tím ngồi coi điện thoại, kính gọng vàng. Cổ có tới coi mai mấy lần."
+          "q": "Lúc đi mua đá bà có gặp ai không?",
+          "a": "Tui mua bên quán Bờ Kè, thấy một cô mặc áo mưa tím ngồi coi điện thoại, kính gọng vàng. Cổ có tới coi mai mấy lần nên tui nhớ mặt."
         },
         {
           "q": "Còn xe nào khác bà để ý?",
-          "a": "Thằng con ông Năm Lợi chạy xe đen chở đồ giỗ qua lại suốt, tui không đếm."
+          "a": "Thằng con ông Năm Lợi chớ ai, chạy xe đen chở đồ giỗ qua lại suốt. Mấy chuyến thì tui chịu, ai rảnh mà đếm."
         }
       ],
       [
         {
           "q": "Ông Thịnh với ông Khương thân nhau không?",
-          "a": "Thân. Chị Nhàn vợ ổng nấu canh chua là bưng qua. Ổng kêu cây mai của ông Sáu bằng “cổ”, như kêu người ta vậy."
+          "a": "Thân chớ, sát vách mà. Chị Nhàn vợ ổng nấu nồi canh chua cũng bưng qua một tô. Ổng kêu cây mai của ông Sáu bằng “cổ”, như kêu người ta vậy, nghe mắc cười."
         }
       ]
     ],
@@ -1136,7 +1137,7 @@ Phục vụ: T2, T3; mưa; Liên ở Bờ Kè.
   "data": {
     "app": "Tủ điện thông minh vườn · Nhật ký vận hành",
     "device": "Bộ điều khiển trụ bơm và đèn vườn",
-    "range": "11/12/2026 00:00 – 13/12/2026 06:30",
+    "range": "11/12/2026 00:00 – 13/12/2026 05:55",
     "cards": [
       [
         "Thiết bị",
@@ -1240,7 +1241,7 @@ Phục vụ: T2, T3; mưa; Liên ở Bờ Kè.
         "ok"
       ]
     ],
-    "foot": "Giờ thiết bị đồng bộ qua mạng, múi giờ GMT+7."
+    "foot": "Giờ thiết bị đồng bộ qua mạng, múi giờ GMT+7. Đèn vườn chỉ chiếu lối đi, không rọi tới kệ mai."
   }
 }
 ```
@@ -1275,19 +1276,19 @@ Phục vụ: T1: bơm bật tại chỗ, không theo lịch.
       [
         {
           "q": "Ông Thịnh dự giỗ nhà ông ra sao?",
-          "a": "Thằng Út qua hồi sáu giờ, mặc cái sơ mi nâu. Nó thuận tay trái nên tui xếp ngồi đầu bàn bên trái cho khỏi đụng cùi chỏ. Nó chạy chiếc Wave đen qua, dựng sau hè tui chỗ đầu lối bờ mương, cạnh chiếc y chang của thằng con tui."
+          "a": "Thằng Út hả. Nó qua hồi sáu giờ, mặc cái sơ mi nâu. Nó thuận tay trái, nên tui biểu ngồi đầu bàn bên trái cho khỏi đụng cùi chỏ người ta. Nó chạy chiếc Wave đen, dựng sau hè tui, chỗ đầu lối bờ mương, cạnh chiếc y chang của thằng con tui."
         },
         {
           "q": "Ông ấy có chụp hình trong bữa giỗ không?",
-          "a": "Có. Mới bưng nồi lẩu lên là nó giơ máy tự chụp với mâm, biểu khoan gắp để chụp cho đẹp."
+          "a": "Có. Mới bưng nồi lẩu lên là nó giơ máy tự chụp với cái mâm, biểu cả bàn khoan gắp đã. Tui đói muốn chết mà cũng phải ngồi chờ."
         },
         {
           "q": "Ông Thịnh có rời bàn lúc nào không?",
-          "a": "Có lúc nó đi ra phía sau, nói gọi điện. Tui lo tiếp khách, không coi đồng hồ. Hơn mười giờ nó xin tui cái khăn lau đầu."
+          "a": "Có lúc nó đi ra phía sau, nói gọi điện. Tui già rồi, lo tiếp khách còn không xuể, đâu có coi đồng hồ. Chỉ nhớ hơn mười giờ nó xin tui cái khăn lau đầu."
         },
         {
-          "q": "Ông biết gì về vườn của ông Thịnh và cậu Phúc?",
-          "a": "Hồi trước tui dẹp lu, bể miệng hai cái, cho thằng Út một, cho thằng Phúc một đem về cho má nó trồng súng."
+          "q": "Mấy cái lu cũ của ông giờ ở đâu?",
+          "a": "Chú hỏi chi mấy cái lu đó? Hồi trước tui dẹp bớt, bể miệng hai cái, bỏ thì tiếc. Cho thằng Út một, cho thằng Phúc một đem về cho má nó trồng súng."
         }
       ]
     ],
@@ -1412,7 +1413,7 @@ Phục vụ: T5: chỉ từ chiều 12/12 ông mới nhìn rõ.
           },
           {
             "t": "text",
-            "text": "14/11 · Cổ có nấm rễ. Út với thằng Phúc khiêng qua vườn Út dưỡng. Thằng Quân trả tiền xe."
+            "text": "14/11 · Cổ có nấm rễ. Út kêu xe ba gác chở qua vườn Út dưỡng, thằng Phúc phụ khiêng. Thằng Quân trả tiền xe."
           },
           {
             "t": "s",
@@ -1535,7 +1536,7 @@ Phục vụ: Mảnh khóa 2; mảnh chén; ai từng chạm cây (T5, T7).
             {
               "t": "msg",
               "from": "them",
-              "text": "Đỡ rồi, nó ngủ. Em chạy đi mua thuốc",
+              "text": "Đỡ rồi, nó ngủ. Em nhờ chị Tư kế bên ngó chừng, chạy đi mua thuốc",
               "time": "21:33"
             },
             {
@@ -1553,7 +1554,7 @@ Phục vụ: Mảnh khóa 2; mảnh chén; ai từng chạm cây (T5, T7).
             {
               "t": "msg",
               "from": "them",
-              "text": "Sau hè có chiếc Wave đen dựng tắt đèn, chắc khách của ba",
+              "text": "Lúc em tới, sau hè nhà ba có chiếc Wave đen dựng tắt đèn, lúc ra thì hết thấy, chắc khách của ba",
               "time": "22:28"
             },
             {
@@ -1760,13 +1761,14 @@ Phục vụ: T7: người bán thứ ba.
   "mau": "mau-anh-hien-truong",
   "data": {
     "title": "Ảnh người bán gửi cho chị Ngô Bích Liên · Trích từ cuộc trò chuyện “Vườn Cội Nguồn”",
+    "frame": "dien-thoai",
     "src": "images/case-001-dem-mua-ben-co-chin_EV019_01.png",
     "time": "Nhận lúc 10/12/2026 07:48",
     "tags": [
       {
         "n": 1,
-        "x": 46,
-        "y": 66,
+        "x": 50,
+        "y": 72,
         "label": "Mảnh sứ men lam nằm trong kẽ rễ ở gốc cây"
       },
       {
@@ -2078,6 +2080,7 @@ Phục vụ: Loại Quân, Liên, Phúc, Hân (kết hợp nguồn khác).
   "mau": "mau-anh-hien-truong",
   "data": {
     "title": "Ảnh cuối cùng trong điện thoại ông Tạ Văn Khương",
+    "frame": "dien-thoai",
     "src": "images/case-001-dem-mua-ben-co-chin_EV023_01.png",
     "time": "12/12/2026 21:41 · Có đèn flash",
     "tags": [
@@ -2347,6 +2350,16 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
         "publicNote": "70 tuổi",
         "assetNote": "Chân dung Trương Văn Lợi",
         "isCanonPendingSync": false
+      },
+      {
+        "id": "nv09",
+        "code": "NV09",
+        "displayName": "Nguyễn Hoàng Duy",
+        "publicRole": "Cán bộ điều tra",
+        "publicNote": "Cán bộ điều tra",
+        "assetNote": "Chân dung cán bộ điều tra · Nguyễn Hoàng Duy",
+        "portraitAssetUrl": "/thamtu.jpg",
+        "isCanonPendingSync": false
       }
     ],
     "playModesNotice": {
@@ -2423,6 +2436,13 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       "id": "nv08",
       "name": "Trương Văn Lợi",
       "role": "Người làm chứng · Chủ nhà đám giỗ",
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv09",
+      "name": "Nguyễn Hoàng Duy",
+      "role": "Cán bộ điều tra",
       "suspect": false,
       "stage": 0
     }
@@ -2979,6 +2999,19 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       "timestampLabel": "12/12/2026",
       "contentMarkdown": "Cuộc gọi và tin nhắn trong ngày.",
       "assets": []
+    },
+    {
+      "id": "char-nv09",
+      "code": "NV09",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Nguyễn Hoàng Duy · Cán bộ điều tra",
+      "summary": "Cán bộ điều tra",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Nguyễn Hoàng Duy · Cán bộ điều tra",
+      "assets": []
     }
   ],
   "stages": [
@@ -3031,7 +3064,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
                 "ev011"
               ],
               "hints": [
-                "Để ý loại xe đỗ trước cổng và ai nhận ra chiếc xe đó.",
+                "Để ý loại xe đậu ở cổng và ai nhận ra chiếc xe đó.",
                 "Đối chiếu khung hình cổng trước với lời khai của người bán quán."
               ],
               "explain": "Chiếc bán tải trắng ở cổng từ 20:22 đến gần 21:00 là xe của Tạ Minh Quân.",
@@ -3203,13 +3236,14 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
               "source": "EV006 · Biên bản ghi lời khai Đoàn Văn Thịnh",
               "answer": [
                 "ev020",
-                "ev021"
+                "ev021",
+                "ev013"
               ],
               "hints": [
                 "Giờ gửi một tấm ảnh chưa chắc là giờ chụp nó.",
                 "So cảnh sân trong ảnh với giờ bắt đầu mưa, hoặc xem thuộc tính tệp gốc."
               ],
-              "explain": "Ảnh được chụp lúc 19:48, trước cơn mưa, rồi mới gửi lúc 22:03.",
+              "explain": "Ảnh được chụp lúc 19:48, trước cơn mưa, rồi mới gửi lúc 22:03. Ông Lợi cũng thấy ông có lúc rời bàn.",
               "wrongMessage": "Xem lại tấm ảnh được tạo ra khi nào, không phải được gửi khi nào."
             },
             {
@@ -3303,7 +3337,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
     },
     {
       "title": "Bốn lời nói dối khác",
-      "text": "Tạ Minh Quân giấu khoản cọc 200.000.000đ nên chối việc về nhà. Anh rời cổng lúc 20:55, đổ dầu cách vườn khoảng 14 km lúc 21:36, và đeo đồng hồ ở tay trái.\n\nLê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới phía sau tán cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.\n\nNgô Bích Liên giấu việc đã cọc và còn hỏi mua ở một mối khác. Chị trả tiền tại quán Bờ Kè lúc 21:41; tay áo trong ảnh cuối không phải áo mưa tím của chị.\n\nTạ Thị Ngọc Hân giấu việc về lấy sổ đỏ để vay tiền. Chị mua thuốc cho con lúc 21:47, cách vườn khoảng 5 km, rồi mới đến khi bơm đã chạy."
+      "text": "Tạ Minh Quân giấu khoản cọc 200.000.000đ nên chối việc về nhà. Anh rời cổng lúc 20:55, đổ dầu cách vườn khoảng 14 km lúc 21:36, và đeo đồng hồ ở tay trái.\n\nLê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới trên cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.\n\nNgô Bích Liên giấu việc đã cọc và còn hỏi mua ở một mối khác. Chị trả tiền tại quán Bờ Kè lúc 21:41; tay áo trong ảnh cuối không phải áo mưa tím của chị.\n\nTạ Thị Ngọc Hân giấu việc về lấy sổ đỏ để vay tiền. Chị mua thuốc cho con lúc 21:47, cách vườn khoảng 5 km, rồi mới đến khi bơm đã chạy."
     },
     {
       "title": "Những dấu còn lại",
@@ -3320,7 +3354,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
 | ST01 | Tạ Minh Quân | EV008 | “Tối đó tôi ở kho Cao Lãnh, không về nhà ba.” | Sai | ev004, ev011 | Không chứng minh Quân ở lại sau 20:55 hay gây ra cái chết. |
 | ST02 | Lê Hoàng Phúc | EV009 | “Em về từ năm rưỡi, tối nằm ở phòng trọ.” | Sai | ev004, ev011 | Không chứng minh Phúc làm gì trong vườn hay có gặp ông Khương. |
 | ST03 | Tạ Minh Quân | EV008 | “Tôi chỉ bàn với ba, chưa nhận tiền hay hứa giao cây cho ai.” | Sai | ev017 | Không chứng minh Quân tráo cây hay gây ra cái chết. |
-| ST04 | Đoàn Văn Thịnh | EV006 | “Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó.” | Sai | ev020, ev021 | Ảnh cũ không tự đặt Thịnh ở vườn lúc 21:41. |
+| ST04 | Đoàn Văn Thịnh | EV006 | “Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó.” | Sai | ev020, ev021, ev013 | Ảnh cũ không tự đặt Thịnh ở vườn lúc 21:41. |
 | ST05 | Đoàn Văn Thịnh | EV006 | “Từ chiều anh Sáu không gọi cho tui cuộc nào.” | Sai | ev024 | Cuộc gọi không chứng minh Thịnh đã sang. |
 | ST06 | Đoàn Văn Thịnh | EV006 | “Tui trả đúng cổ về, nguyên vẹn như bữa chở đi.” | Sai | ev002, ev005, ev019, ev023 | Cây bị thay chưa đủ để nói ai gây ra cái chết. |
 
@@ -3352,7 +3386,7 @@ Vợ ông, bà Phan Thị Nhàn, đứng tên được che một phần ở nơi
 
 Tạ Minh Quân giấu khoản cọc 200.000.000đ nên chối việc về nhà. Anh rời cổng lúc 20:55, đổ dầu cách vườn khoảng 14 km lúc 21:36, và đeo đồng hồ ở tay trái.
 
-Lê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới phía sau tán cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.
+Lê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới trên cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.
 
 Ngô Bích Liên giấu việc đã cọc và còn hỏi mua ở một mối khác. Chị trả tiền tại quán Bờ Kè lúc 21:41; tay áo trong ảnh cuối không phải áo mưa tím của chị.
 
@@ -3369,16 +3403,16 @@ Mảnh chén men lam của vợ ông Khương là dấu phân biệt cây thật
 | Tên file | EV | Mục đích suy luận | Góc chụp | Bối cảnh | Bắt buộc thấy rõ (x%, y%) | Tỷ lệ |
 |---|---|---|---|---|---|---|
 | case-001-dem-mua-ben-co-chin_EV002_01.png | EV002 | Không có thao tác tưới; gốc trơn; có cành vừa cắt | Ngang tầm chậu, hơi chúi xuống | Sáng sớm sau mưa, đất ướt, mương phía sau | Kính lúp cán gỗ và đèn pin đã tắt nằm trên vành chậu (24%, 70%); Gốc phía nam: đất mới bị bới, đoạn rễ lộ ra trơn nhẵn, không có vật gì kẹt trong rễ (47%, 63%); Vòi tưới còn cuộn gọn trên giá (82%, 44%); Một mặt cắt cành còn mới ở phía sau tán cây (61%, 24%) | 4:3 |
-| case-001-dem-mua-ben-co-chin_EV005_01.png | EV005 | Mốc nhận dạng cây thật | Chính diện, toàn cây, gốc đủ lớn để thấy rễ | Ảnh gia đình ngày Tết, nắng, ông bà đứng cạnh, quay mặt nghiêng; trang phục theo bảng Appearance riêng cho EV005, chân dung NV01 chỉ tham chiếu khuôn mặt và vóc dáng | Mảnh sứ men lam kẹt giữa hai rễ ở gốc phía nam (50%, 68%); Người phụ nữ cầm bình tưới nhỏ, đứng sát chậu (30%, 42%); Dải giấy đỏ ngày Tết treo trên cành (76%, 18%) | 4:3 |
-| case-001-dem-mua-ben-co-chin_EV019_01.png | EV019 | Cây thật đang ở vườn mái lưới đen | Thấp, hướng vào gốc, lấy cả mái | Ban ngày, vườn bên | Mảnh sứ men lam nằm trong kẽ rễ ở gốc cây (46%, 66%); Phía trên là mái che bằng lưới đen (50%, 8%); Chiếc lu da bò sứt một mảng ở miệng (83%, 58%); Bình xịt thuốc và cuộn dây kẽm uốn cành đặt trên nền đất (14%, 80%) | 4:3 |
-| case-001-dem-mua-ben-co-chin_EV020_01.png | EV020 | Ảnh chụp trước mưa; đồng hồ tay phải | Tự chụp bằng tay trái, mặt cắt khỏi khung từ cằm trở lên | Chiều tối, hiên đám giỗ, sân khô | Sân gạch và mấy chiếc ghế nhựa ngoài hiên đều khô (22%, 82%); Nồi lẩu trên bàn, rổ rau còn đầy, chén đũa chưa dùng (52%, 62%); Người mặc sơ mi nâu đang tự chụp, tay phải nâng ly, cổ tay đeo đồng hồ dây đen (72%, 44%); Một điện thoại để úp và hộp quẹt cạnh đĩa gỏi (38%, 54%) | 3:4 |
+| case-001-dem-mua-ben-co-chin_EV005_01.png | EV005 | Mốc nhận dạng cây thật | Chính diện, toàn cây, gốc đủ lớn để thấy rễ | Ảnh gia đình ngày Tết, nắng, ông bà đứng cạnh, quay mặt nghiêng; trang phục theo bảng Appearance riêng cho EV005, chân dung NV01 chỉ tham chiếu khuôn mặt và vóc dáng | Mảnh sứ men lam kẹt giữa hai rễ ở gốc phía nam (52%, 69%); Người phụ nữ cầm bình tưới nhỏ, đứng sát chậu (23%, 45%); Dải giấy đỏ ngày Tết treo trên cành (71%, 25%) | 4:3 |
+| case-001-dem-mua-ben-co-chin_EV019_01.png | EV019 | Cây thật đang ở vườn mái lưới đen | Thấp, hướng vào gốc, lấy cả mái | Ban ngày, vườn bên | Mảnh sứ men lam nằm trong kẽ rễ ở gốc cây (50%, 72%); Phía trên là mái che bằng lưới đen (50%, 8%); Chiếc lu da bò sứt một mảng ở miệng (83%, 58%); Bình xịt thuốc và cuộn dây kẽm uốn cành đặt trên nền đất (14%, 80%) | 4:3 |
+| case-001-dem-mua-ben-co-chin_EV020_01.png | EV020 | Ảnh chụp trước mưa; đồng hồ tay phải | Tự chụp bằng tay trái, mặt cắt khỏi khung từ cằm trở lên | 19:48, trời đã tối, hiên đám giỗ, sân khô | Sân gạch và mấy chiếc ghế nhựa ngoài hiên đều khô (22%, 82%); Nồi lẩu trên bàn, rổ rau còn đầy, chén đũa chưa dùng (52%, 62%); Người mặc sơ mi nâu đang tự chụp, tay phải nâng ly, cổ tay đeo đồng hồ dây đen (72%, 44%); Một điện thoại để úp và hộp quẹt cạnh đĩa gỏi (38%, 54%) | 3:4 |
 | case-001-dem-mua-ben-co-chin_EV023_01.png | EV023 | Người đứng sát ông; gốc không có mảnh chén | Cận gốc, đèn flash | Đêm mưa, hạt mưa và lá ướt | Đoạn rễ ở gốc phía nam trơn nhẵn, không có vật gì kẹt trong rễ (45%, 64%); Tay áo xanh ướt nước, cổ tay áo có vạch phản quang (82%, 30%); Cổ tay phải đeo đồng hồ dây đen, bàn tay cầm đèn pin (77%, 39%); Kính lúp cán gỗ đặt trên vành chậu (18%, 74%) | 4:3 |
-| case-001-dem-mua-ben-co-chin_EV004_01.png | EV004 | Đặt Quân ở cổng | Camera cao ở cổng, nhìn chéo xuống | 20:22, mưa, đèn cổng | Bán tải trắng sát cổng; người sơ mi sáng màu che đầu chạy vào, không thấy mặt | 4:3 |
+| case-001-dem-mua-ben-co-chin_EV004_01.png | EV004 | Đặt Quân ở cổng | Camera cao trong sân, nhìn chéo ra cổng | 20:22, mưa, đèn cổng | Bán tải trắng đã vào sân, đậu sát cổng; người sơ mi sáng màu che đầu chạy qua cổng vào sân, không thấy mặt | 4:3 |
 | case-001-dem-mua-ben-co-chin_EV004_02.png | EV004 | Quân rời đi | Cùng vị trí frame 1 | 20:55, mưa | Người khoác áo mưa xanh có vạch sáng ở cổ tay lên bán tải trắng | 4:3 |
 | case-001-dem-mua-ben-co-chin_EV004_03.png | EV004 | Phúc vào hẻm | Camera cao ở quán, nhìn dọc hẻm | 21:05, mưa, đèn đường | Xe đỏ có hình dán con trâu; áo mưa xanh; bao dẹt kẹp theo xe | 4:3 |
 | case-001-dem-mua-ben-co-chin_EV004_04.png | EV004 | Phúc ra hẻm | Cùng vị trí frame 3, xe đi ngược lại | 21:31, mưa | Cùng xe đỏ và hình trâu; bao sau yên đã căng | 4:3 |
 
-Ảnh không chứa chữ, số, timestamp hay logo. Sau khi tạo, kiểm tra riêng: EV005 và EV019 phải có mảnh sứ; EV002 và EV023 không được có; đồng hồ ở đúng tay phải (AI hay lật gương).
+Ảnh không chứa chữ, số, timestamp hay logo. EV005 và EV019 chụp trước đêm 12/12 nên vết cành cũ phải sẫm, khô; chỉ EV002 có mặt cắt còn mới. Sau khi tạo, kiểm tra riêng: EV005 và EV019 phải có mảnh sứ; EV002 và EV023 không được có; đồng hồ ở đúng tay phải (AI hay lật gương).
 
 ### C5b. Chân dung nhân vật
 
@@ -3416,7 +3450,7 @@ Khung chung: chính diện, vai trở lên, nền trơn, ánh sáng đều, 3:4,
 | t5-goc | nhin-ro | ev002, ev005, ev014, ev015, ev016 | Xem lại ông nhìn được đến đâu vào từng thời điểm, và gốc cây xưa có gì đặc biệt. | 1) Hãy hỏi: hôm đó có gì ở ông đã khác so với những ngày trước, và ông tìm thứ gì ở gốc. 2) Đối chiếu hồ sơ khám bệnh với sổ chăm mai, rồi so hai tấm ảnh chụp gốc cây ở hai thời điểm. |
 | t6-quan | ST03 → ev017 | ev017 | Hãy tìm trao đổi giữa hai bên mua bán, không chỉ lời mỗi bên tự khai. | 1) Kiểm tra xem việc bán cây đã đi xa hơn mức bàn bạc hay chưa. 2) Đọc cuộc trò chuyện của người hỏi mua từ ngày 22/11. |
 | t7-coinguon | nv05 | ev003, ev006, ev009, ev011, ev013, ev018, ev019 | Đừng dựa vào một dấu duy nhất. Tìm người khớp cùng lúc nơi chụp, tên tài khoản và cách gọi cây. | 1) Người bán giấu tên, nhưng cách gọi cây, nơi chụp ảnh và nơi nhận tiền đều để lại dấu. 2) So nền tấm ảnh được gửi với lời kể về những cái lu và sơ đồ khu vườn bên, rồi xét tên tài khoản bị che. |
-| t8-thinh | ST04 → ev020/ev021; ST05 → ev024; ST06 → ev002/ev005/ev019/ev023 | ev020, ev021, ev024, ev002, ev005, ev019, ev023 | Mỗi câu cần một chứng cứ bác đúng nội dung của câu đó. | 1) Với mỗi câu, tìm dữ liệu được tạo ra độc lập với lời của ông. 2) Chú ý giờ tạo tệp, máy của nạn nhân và hình dáng gốc cây. |
+| t8-thinh | ST04 → ev020/ev021/ev013; ST05 → ev024; ST06 → ev002/ev005/ev019/ev023 | ev020, ev021, ev013, ev024, ev002, ev005, ev019, ev023 | Mỗi câu cần một chứng cứ bác đúng nội dung của câu đó. | 1) Với mỗi câu, tìm dữ liệu được tạo ra độc lập với lời của ông. 2) Chú ý giờ tạo tệp, máy của nạn nhân và hình dáng gốc cây. |
 | t9-ketluan | trao-cay · nv05 · ev023 | ev023 (nộp) + ev004, ev007, ev013, ev020, ev022, ev024 | Kiểm tra lại người bạn chọn có khớp cả đặc điểm trong ảnh lẫn khung giờ không, và chứng cứ nộp có ghi lại người đó ở sát nạn nhân không. | 1) Xác định ai đứng sát ông lúc cuối, rồi mới suy ra vì sao. Một đặc điểm trên người có thể khớp nhiều hơn một người. 2) So cổ tay trong tấm ảnh cuối với thói quen đeo đồng hồ của từng người, rồi loại theo giờ quanh 21:41. |
 
 Gợi ý, `wrongMessage` và `explain` riêng của từng câu khai nằm trong C2.

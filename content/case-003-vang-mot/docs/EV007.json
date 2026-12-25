@@ -1,0 +1,42 @@
+{
+  "id": "EV007",
+  "mau": "mau-ghi-am-video",
+  "data": {
+    "m": {
+      "kind": "video",
+      "src": "video/case-003-vang-mot_EV007_01.mp4",
+      "title": "Cô Khanh điểm danh, bàn cuối nhìn lên",
+      "device": "Điện thoại chị Diễm, 19:52 ngày 06/08/2016",
+      "dur": "00:10",
+      "lines": [
+        [
+          "00:00",
+          "",
+          "[Nhìn từ sau lưng khách. Cô Khanh đứng trên bục, tay cầm cuốn sổ bìa xanh đã sờn.]",
+          "n"
+        ],
+        [
+          "00:01",
+          "Cô Khanh",
+          "Nguyễn Hoài Lâm?"
+        ],
+        [
+          "00:03",
+          "Cả lớp",
+          "Có!"
+        ],
+        [
+          "00:04",
+          "",
+          "[Tiếng vỗ tay, có người sụt sịt. Cô không cười. Cô nhìn từ bàn này qua bàn khác.]",
+          "n"
+        ],
+        [
+          "00:08",
+          "Cô Khanh",
+          "Các em chắc không?"
+        ]
+      ]
+    }
+  }
+}

@@ -111,7 +111,7 @@ Trong block `sign`: `"stamp":false` để bỏ mộc, `"stamp":"TÊN TRÊN MỘC
 
 | Loại | Mẫu | Block dữ liệu | Chi tiết làm cho thật (không được bỏ) | Gợi ý giao diện |
 |---|---|---|---|---|
-| Ảnh hiện trường, ảnh chụp vật dụng | `mau-anh-hien-truong.html` | Biến `p`: `src`, `time`, `device`, `scale`, `tags` (số thẻ, vị trí x y theo %, nhãn) | Thẻ số vật chứng vàng, thước đo, giờ chụp chèn bằng HTML, chú thích chỉ mô tả vật nhìn thấy, **không diễn giải kết luận**; ảnh AI luôn "no text" | Ảnh có viền giấy, thẻ vàng, chú thích hai cột bên dưới |
+| Ảnh hiện trường, ảnh chụp vật dụng | `mau-anh-hien-truong.html` | Biến `p`: `src`, `time`, `device`, `scale`, `tags` (số thẻ, vị trí x y theo %, nhãn), `frame` (`treo-tuong` = ảnh lồng khung treo trong nhà, `dien-thoai` = ảnh nộp từ điện thoại; bỏ trống = ảnh in hồ sơ). Game không hiện `tags`: manh mối phải nhìn thấy ngay trong ảnh | Thẻ số vật chứng vàng, thước đo, giờ chụp chèn bằng HTML, chú thích chỉ mô tả vật nhìn thấy, **không diễn giải kết luận**; ảnh AI luôn "no text" | Ảnh có viền giấy, thẻ vàng, chú thích hai cột bên dưới |
 | Ghi âm cuộc gọi, ghi âm hiện trường, video camera, video điện thoại | `mau-ghi-am-video.html` | Biến `m`: `kind` (audio, video), `src`, `dur`, `lines` = [giờ, người nói, lời, `"n"` nếu là ghi chú âm thanh] | Gỡ băng chép đúng lời, có chỗ im lặng và tiếng động nền, bấm dòng để tua, thời lượng khớp tệp | Trình phát tối màu + sóng âm + bản gỡ băng bên dưới |
 
 ## 5. Loại chưa có mẫu

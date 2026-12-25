@@ -38,13 +38,14 @@
         { "id": "Cổng vườn", "from": [10.8, 7.4], "to": [11.5, 7.4], "kind": "side", "state": "open" }
       ],
       "windows": [
-        { "id": "Cửa sổ buồng cụ", "from": [7.5, 3.1], "to": [8.5, 3.1], "state": "trông ra vườn" }
+        { "id": "Cửa sổ sau buồng cụ", "from": [7.5, 3.1], "to": [8.5, 3.1], "state": "trông ra vườn" },
+        { "id": "Cửa sổ trước buồng cụ", "from": [8, 5.2], "to": [9, 5.2], "state": "trông ra sân" }
       ],
       "furniture": [
         { "name": "Giường", "x": 7.5, "y": 3.5, "w": 1.3, "h": 0.8 },
         { "name": "Tủ", "x": 7.3, "y": 4.5, "w": 0.5, "h": 0.35 },
-        { "name": "Cơi trầu · đài", "x": 5.1, "y": 3.35, "w": 1.4, "h": 0.35 },
-        { "name": "Dây phơi", "x": 0.6, "y": 3.2, "w": 1.4, "h": 0.25 }
+        { "name": "Cơi trầu · đài", "x": 8, "y": 4.5, "w": 1.2, "h": 0.35 },
+        { "name": "Dây phơi", "x": 2.5, "y": 5.5, "w": 1.4, "h": 0.25 }
       ],
       "cameras": [
         { "id": "CAM 01", "at": [1.1, 8], "angle": -8, "fov": 48, "range": 3 }
@@ -61,7 +62,8 @@
       ],
       "notes": [
         "Vẽ phác họa theo mô tả trong hồ sơ, không theo tỷ lệ.",
-        "Lối từ nhà ra cầu ao và lối vườn ra đường đê không đi qua tầm quay camera đầu ngõ."
+        "Lối từ nhà ra cầu ao và lối vườn ra đường đê không đi qua tầm quay camera đầu ngõ.",
+        "Đứng ở đầu ngõ nhìn chéo qua sân thấy được cửa sổ trước buồng cụ."
       ]
     }
   }

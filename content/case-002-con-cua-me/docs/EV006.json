@@ -20,41 +20,41 @@
       "address": "Lấy chồng xa, đang đưa con về nhà mẹ đẻ tại thôn Đông Trại",
       "role": "Con gái của nạn nhân · SĐT: 0900 000 004"
     },
-    "opening": "Em… tôi xin lỗi, tôi khóc từ sáng. Tôi sẽ cố nói cho rõ.",
+    "opening": "Em xin lỗi, em khóc từ sáng tới giờ. Để em cố nói cho rõ ạ.",
     "pages": [
       [
         {
           "q": "Tối qua sau bữa cơm chị làm gì?",
-          "a": "Tôi cho cháu đi rửa ráy rồi vào buồng sau. Tôi nằm với cháu đến hơn mười giờ. Con bé lạ nhà, không có mẹ là nó không chịu ngủ."
+          "a": "Em cho cháu đi rửa ráy rồi hai mẹ con vào buồng sau. Em nằm với cháu đến hơn mười giờ. Con bé lạ nhà, không có mẹ bên cạnh là nhất định không ngủ, khổ thế cơ ạ."
         },
         {
           "q": "Chị có vào buồng bà cụ không?",
-          "a": "Tối ấy tôi không vào buồng mẹ. Giá mà tôi vào thì có khi…"
+          "a": "Không ạ. Tối ấy em không vào buồng mẹ. Giá mà em vào thì có khi…"
         },
         {
           "q": "Sau mười giờ chị có ra ngoài không?",
-          "a": "Có. Trăng đẹp quá, tôi ra sân chụp một tấm định đăng lên trang bán hàng. Ảnh còn trong máy, máy ghi mười giờ mười lăm, tôi gửi cán bộ luôn."
+          "a": "Có ạ. Trăng đẹp quá, em ra sân, ghé cả xuống vườn rau mới lấy được ngọn cau, chụp một tấm định đăng lên trang bán hàng cho có tương tác. Ảnh còn trong máy, máy ghi mười giờ mười lăm đây ạ, em gửi cán bộ luôn."
         }
       ],
       [
         {
           "q": "Trong nhà có cái đài của bà cụ, chị biết gì về nó?",
-          "a": "Đài ấy chú Khang mua. Hồi chiều chị Liên bê xuống bếp, tôi ngồi nhặt rau ngay cạnh, được nghe ké mấy đoạn cải lương."
+          "a": "Đài ấy chú Khang mua cho mẹ. Hồi chiều đài để dưới bếp, mấy chị em ngồi nhặt rau, em vừa trả lời khách vừa nghe được mấy đoạn cải lương."
         },
         {
-          "q": "Trong nhà ai hay dọn dẹp, sắp xếp đồ?",
-          "a": "Chị Liên gọn gàng. Anh Dũng thì khỏi nói, đi bộ đội về cái gì cũng xếp ngay, cái điếu cày cũng phải đúng góc."
+          "q": "Nhà cửa gọn gàng thế này, ai hay dọn?",
+          "a": "Anh Dũng thì khỏi nói rồi ạ, đi bộ đội về là cái gì cũng xếp ngay, cái điếu cày cũng phải đúng góc. Khách đến chơi còn tưởng doanh trại."
         },
         {
           "q": "Lúc chú Khang đi, chị có để ý chú ấy mặc gì không?",
-          "a": "Cái áo gió xám. Tết tôi mua hai cái y hệt nhau cho hai ông anh em, giờ treo lẫn lộn, mẹ cứ mắng suốt."
+          "a": "Cái áo gió xám ạ. Hồi Tết em nhập được hai cái y hệt nhau, cho hai ông anh em mỗi người một cái. Giờ treo lẫn lộn, mẹ cứ mắng suốt."
         },
         {
           "q": "Gần đây bà cụ có nói gì về tài sản không?",
-          "a": "Mẹ chỉ bảo mẹ tính cả rồi. Tôi đi lấy chồng, nói nhiều người ta bảo về tranh phần."
+          "a": "Mẹ chỉ bảo mẹ tính cả rồi. Em là gái đi lấy chồng, hỏi nhiều người ta lại bảo về tranh phần, nên em cũng thôi."
         }
       ]
     ],
-    "closing": "Tôi đã đọc lại và ký. Cháu nhà tôi còn bé, có hỏi gì cháu xin cho tôi ngồi cạnh."
+    "closing": "Em đọc lại rồi, đúng ạ. Cháu nhà em còn bé, có hỏi gì cháu xin cho em ngồi cạnh."
   }
 }

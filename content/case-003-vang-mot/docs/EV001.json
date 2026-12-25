@@ -1,0 +1,117 @@
+{
+  "id": "EV001",
+  "mau": "mau-giay-to-co-quan",
+  "parts": [
+    {
+      "label": "Đơn trình báo",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "letterhead",
+              "left": [
+                "CỘNG ĐỒNG LỚP 12A3 KHÓA 1993–1996"
+              ],
+              "date": "Hòa Khê, ngày 08/08/2016"
+            },
+            {
+              "t": "title",
+              "text": "Đơn trình báo",
+              "sub": "Về việc quỹ Hoài Lâm bị chiếm đoạt"
+            },
+            {
+              "t": "p",
+              "text": "Kính gửi: Công an thị xã Hòa Khê."
+            },
+            {
+              "t": "p",
+              "text": "Tôi là Đỗ Quang Vinh, sinh năm 1978, lớp trưởng lớp 12A3 trường THPT Hòa Khê, khóa 1993–1996."
+            },
+            {
+              "t": "p",
+              "text": "Từ ngày 19/06 tới 26/06/2016, bốn mươi anh em trong lớp góp 105.000.000đ lập quỹ mang tên Nguyễn Hoài Lâm, bạn học của chúng tôi, đã mất cuối năm 2015. Quỹ dự tính trao cho vợ con Lâm sau buổi họp lớp tối 06/08/2016. Chị Phạm Thu Hà giữ tài khoản."
+            },
+            {
+              "t": "p",
+              "text": "Tối 06/08, vợ Lâm không tới. Đúng 20:00, điện thoại đặt trên ghế dành cho Lâm hiện bài đăng xin khép lại trang. Sáng 07/08, tôi nhờ người quen ở cả bốn phường hỏi giùm, không nơi nào biết gia đình này. Tôi hỏi lại chị Hà thì tài khoản quỹ còn 0đ."
+            },
+            {
+              "t": "p",
+              "text": "Tôi giao nộp kèm theo đơn: một điện thoại cũ đang khóa, một khung ảnh lớp, một tấm ảnh chụp chiếc ghế."
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Người viết đơn: Đỗ Quang Vinh"
+              ],
+              "stamp": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Giấy trả lời của trường",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "letterhead",
+              "left": [
+                "TRƯỜNG THPT HÒA KHÊ",
+                "Số: 47/CV-HK"
+              ],
+              "date": "Hòa Khê, ngày 10/08/2016"
+            },
+            {
+              "t": "title",
+              "text": "Về việc xác minh học sinh",
+              "sub": "Trả lời công văn của Công an thị xã Hòa Khê"
+            },
+            {
+              "t": "p",
+              "text": "Nhà trường đã tra học bạ và sổ đăng bộ các khóa từ 1990 tới 2000, trả lời như sau:"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Nội dung hỏi",
+                  "Trả lời"
+                ],
+                [
+                  "Học sinh tên Nguyễn Hoài Lâm",
+                  "Không có trong bất kỳ khóa nào."
+                ],
+                [
+                  "Lớp 12A3, năm học 1995–1996",
+                  "40 học sinh, theo sổ đã chốt cuối năm. Chủ nhiệm: cô Nguyễn Lệ Khanh."
+                ],
+                [
+                  "Chỗ ngồi học ngoài trời được nhắc trong các bài đăng",
+                  "Cây phượng cạnh cổng chính do khóa 1998–2001 trồng tặng trường, tháng 5/2001. Trước đó chỗ này là nhà để xe."
+                ],
+                [
+                  "Hoạt động văn nghệ, trực nhật, kiểm tra",
+                  "Không còn giấy tờ để đối chiếu."
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Các sổ gốc năm 1996 cất ở kho cũ, nhà trường đang cho người tìm."
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Hiệu trưởng: Bùi Thanh Hòa"
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

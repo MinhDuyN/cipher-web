@@ -1,0 +1,153 @@
+{
+  "id": "EV006",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "Từ máy đã học",
+          "sub": "Trích từ bàn phím, tính từ ngày cài máy"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Cụm từ",
+              "Số lần gõ"
+            ],
+            [
+              "các em",
+              "64"
+            ],
+            [
+              "cô nhắc",
+              "31"
+            ],
+            [
+              "mở sách",
+              "18"
+            ],
+            [
+              "nộp bài",
+              "12"
+            ],
+            [
+              "dạ em",
+              "11"
+            ],
+            [
+              "anh Lâm",
+              "9"
+            ]
+          ]
+        },
+        {
+          "t": "title",
+          "text": "Máy đoán chữ",
+          "sub": "Ba gợi ý hiện ra sau mỗi cụm từ"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Cụm từ",
+              "Máy đoán tiếp"
+            ],
+            [
+              "(mở đầu)",
+              "Các, Cô, Dạ"
+            ],
+            [
+              "Các",
+              "em, anh chị, bạn"
+            ],
+            [
+              "em",
+              "mở, nộp, ngồi"
+            ],
+            [
+              "mở",
+              "sách, vở"
+            ],
+            [
+              "nộp",
+              "bài, vở"
+            ],
+            [
+              "ngồi",
+              "trật tự, xuống"
+            ],
+            [
+              "Cô",
+              "nhắc, hỏi, dặn"
+            ],
+            [
+              "nhắc",
+              "các em, lại"
+            ],
+            [
+              "hỏi",
+              "các em, lại"
+            ],
+            [
+              "dặn",
+              "các em, nhớ"
+            ],
+            [
+              "các em",
+              "chắc không, mở, nộp"
+            ],
+            [
+              "Dạ",
+              "em, cảm ơn"
+            ],
+            [
+              "cảm ơn",
+              "các anh chị, các em"
+            ],
+            [
+              "anh chị",
+              "12A3, nào"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "t": "title",
+          "text": "Ghi chú"
+        },
+        {
+          "t": "p",
+          "text": "20/05 · Kính để ở bếp. Nhớ uống thuốc tối."
+        },
+        {
+          "t": "p",
+          "text": "22/05 · Ảnh quét rồi. Nhớ cắt mép phải trước khi đăng."
+        },
+        {
+          "t": "p",
+          "text": "06/06 · Năm người trả lời. Chưa ai hỏi."
+        },
+        {
+          "t": "p",
+          "text": "27/06 · Hơn trăm triệu. Phải nói trước khi trao. Không để tiền đi đâu hết."
+        },
+        {
+          "t": "p",
+          "text": "05/08 · Mai nhớ bỏ cuốn sổ bìa xanh vô túi. Sạc máy đầy."
+        },
+        {
+          "t": "title",
+          "text": "Bản nháp trên Vòng Bạn",
+          "sub": "Chưa đăng, sửa lần cuối 20:55 ngày 06/06/2016"
+        },
+        {
+          "t": "p",
+          "text": "Ai lấy tiền năm đó, giờ nói ra vẫn còn kịp."
+        }
+      ]
+    ]
+  }
+}

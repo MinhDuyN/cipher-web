@@ -1,0 +1,118 @@
+{
+  "id": "EV013",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "parts": [
+    {
+      "label": "Sổ điểm 12A3",
+      "mau": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "pages": [
+          {
+            "paper": "ruled",
+            "ink": "#1f3a6e",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "Lớp 12A3 · Năm học 1995–1996"
+              },
+              {
+                "t": "s",
+                "text": "Sĩ số: 41"
+              },
+              {
+                "t": "text",
+                "text": "Sĩ số cuối năm: 40"
+              },
+              {
+                "t": "text",
+                "text": "1. Nguyễn Hữu An"
+              },
+              {
+                "t": "text",
+                "text": "2. Trần Quốc Bảo"
+              },
+              {
+                "t": "text",
+                "text": "5. Lê Ngọc Diễm"
+              },
+              {
+                "t": "text",
+                "text": "11. Phạm Thu Hà"
+              },
+              {
+                "t": "text",
+                "text": "28. Ngô Thị Sương"
+              },
+              {
+                "t": "text",
+                "text": "34. Phan Thanh Tùng"
+              },
+              {
+                "t": "text",
+                "text": "40. Đỗ Quang Vinh"
+              },
+              {
+                "t": "s",
+                "text": "41. ▇▇▇▇▇ ▇▇▇ ▇▇▇▇"
+              },
+              {
+                "t": "i",
+                "text": "Chuyển đến đầu học kỳ II, từ Bình Định. Xóa tên ngày 17/05/1996."
+              },
+              {
+                "t": "sg",
+                "text": "GVCN: Nguyễn Lệ Khanh"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "Biên bản họp lớp",
+      "mau": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "pages": [
+          {
+            "paper": "ruled",
+            "ink": "#2b2b2b",
+            "blocks": [
+              {
+                "t": "dt",
+                "text": "Biên bản họp lớp · Thứ năm 16/05/1996"
+              },
+              {
+                "t": "text",
+                "text": "Nội dung: mất quỹ lớp. Tiền để trong phong bì, cất ở tủ phòng Đoàn, tổng cộng 1.240.000đ. Sáng thứ sáu 10/05 mở tủ thì không còn."
+              },
+              {
+                "t": "text",
+                "text": "Chìa phòng Đoàn có ba cái, giao cho Vinh, Hà, Bảo. Cửa ra vào còn khóa, không bị cạy."
+              },
+              {
+                "t": "text",
+                "text": "Một bạn giữ chìa nói cửa sổ phía sau hư chốt từ lâu, ai trèo vô cũng được."
+              },
+              {
+                "t": "text",
+                "text": "Có bạn nói chiều thứ năm thấy bạn mới chuyển vào đứng gần phòng Đoàn. Bạn ấy nói đứng chờ mưa tạnh."
+              },
+              {
+                "t": "text",
+                "text": "Cô hỏi cả lớp ai cũng nghĩ là bạn ấy thì giơ tay. Đếm được 40."
+              },
+              {
+                "t": "text",
+                "text": "Bạn ấy không nói gì thêm."
+              },
+              {
+                "t": "sg",
+                "text": "Thư ký: Phạm Thu Hà"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

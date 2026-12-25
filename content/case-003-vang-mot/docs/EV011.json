@@ -1,0 +1,95 @@
+{
+  "id": "EV011",
+  "mau": "mau-anh-hien-truong",
+  "parts": [
+    {
+      "label": "Ảnh gốc",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "p": {
+          "title": "Ảnh lớp 12A3, phần mép phải đã bị cắt khi đăng",
+          "src": "images/case-003-vang-mot_EV011_01.png",
+          "cropAt": 70,
+          "time": "Chụp ngày 14/05/1996, bản quét",
+          "desc": "Ảnh đen trắng cũ, chỉ thấy nửa bên phải của ảnh lớp. Hàng cuối ngoài cùng bên phải là một nam sinh gầy, tóc ngắn, áo sơ mi trắng. Sát lề là một cô giáo mặc áo dài trắng.",
+          "tags": [
+            {
+              "n": 1,
+              "x": 58,
+              "y": 34,
+              "label": "Hàng cuối, ngoài cùng bên phải: người trong bài đăng gọi là Hoài Lâm"
+            },
+            {
+              "n": 2,
+              "x": 84,
+              "y": 48,
+              "label": "Cô giáo chủ nhiệm, đứng ở phần đã bị cắt khỏi ảnh đăng"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Chữ bên lề",
+      "mau": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "pages": [
+          {
+            "paper": "plain",
+            "ink": "#2b2b2b",
+            "blocks": [
+              {
+                "t": "text",
+                "text": "Bảo chụp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "Ghi chú kỹ thuật",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Ghi chú khi khôi phục",
+              "sub": "Phòng kỹ thuật, Công an thị xã Hòa Khê"
+            },
+            {
+              "t": "table",
+              "rows": [
+                [
+                  "Mục",
+                  "Kết quả"
+                ],
+                [
+                  "Tên tệp",
+                  "lop12a3_quet.jpg"
+                ],
+                [
+                  "Bản đã đăng",
+                  "Bị cắt mép phải"
+                ],
+                [
+                  "Người trong bản gốc",
+                  "40 học sinh và một cô giáo"
+                ],
+                [
+                  "Phần hiện ở đây",
+                  "Nửa bên phải, phóng to cho rõ mặt"
+                ],
+                [
+                  "Chữ trên ảnh",
+                  "Một dòng viết tay ở lề phải"
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1155 @@
+{
+  "id": "case-003-vang-mot",
+  "code": "VM-003",
+  "title": "Vắng Một",
+  "place": "Thị xã Hòa Khê (hư cấu), tỉnh Phú Yên",
+  "public": {
+    "code": "CASE_003",
+    "title": "Vắng Một",
+    "subtitle": "BỐN MƯƠI NGƯỜI NHỚ MỘT NGƯỜI",
+    "version": "1.0",
+    "status": "available",
+    "difficulty": "challenging",
+    "locationLabel": "Phú Yên · Việt Nam (thị xã hư cấu)",
+    "eraLabel": "Thị xã ven biển · Tháng 8/2016",
+    "teaser": "Bốn mươi người cùng nhớ về một người bạn đã mất. Nhà trường thì không.",
+    "coverCaption": "Hồ sơ tại thị xã Hòa Khê",
+    "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
+    "featured": false,
+    "tags": [
+      "Chơi đơn",
+      "Suy luận chứng cứ",
+      "Hồ sơ hư cấu"
+    ],
+    "estimatedDuration": "50–70 phút",
+    "publicBriefing": [
+      "Lớp 12A3 họp mặt sau 20 năm và chừa một ghế trống cho Nguyễn Hoài Lâm.",
+      "Đúng 20:00, chiếc điện thoại trên ghế sáng lên.",
+      "Hai hôm sau, quỹ 105 triệu góp cho gia đình Lâm không còn một đồng."
+    ],
+    "investigationScope": [
+      "3 chặng điều tra nối tiếp.",
+      "8 nhân vật liên quan cần đối chiếu.",
+      "5 thiết bị mở được ngay trong hồ sơ."
+    ],
+    "publicCharacters": [
+      {
+        "id": "nv01",
+        "code": "NV01",
+        "displayName": "Nguyễn Hoài Lâm",
+        "publicRole": "Chủ tài khoản · Bạn học được cho là đã mất",
+        "publicNote": "18 tuổi",
+        "assetNote": "Chân dung Nguyễn Hoài Lâm",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Đỗ Quang Vinh",
+        "publicRole": "Lớp trưởng · Người trình báo",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Đỗ Quang Vinh",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv03",
+        "code": "NV03",
+        "displayName": "Phạm Thu Hà",
+        "publicRole": "Thủ quỹ lớp · Kế toán",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Phạm Thu Hà",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv04",
+        "code": "NV04",
+        "displayName": "Lê Ngọc Diễm",
+        "publicRole": "Bạn học · Viết báo tự do",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Lê Ngọc Diễm",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv05",
+        "code": "NV05",
+        "displayName": "Trần Quốc Bảo",
+        "publicRole": "Bạn học · Chủ tiệm ảnh",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Trần Quốc Bảo",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv06",
+        "code": "NV06",
+        "displayName": "Nguyễn Lệ Khanh",
+        "publicRole": "Cô chủ nhiệm · Đã nghỉ hưu",
+        "publicNote": "66 tuổi",
+        "assetNote": "Chân dung Nguyễn Lệ Khanh",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv07",
+        "code": "NV07",
+        "displayName": "Trịnh Văn Đông",
+        "publicRole": "Thợ âm thanh ở nhà hàng",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Trịnh Văn Đông",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv08",
+        "code": "NV08",
+        "displayName": "Lương Chí Hiếu",
+        "publicRole": "Cán bộ điều tra",
+        "publicNote": "Cán bộ điều tra",
+        "assetNote": "Chân dung cán bộ điều tra · Lương Chí Hiếu",
+        "portraitAssetUrl": "/thamtu.jpg",
+        "isCanonPendingSync": false
+      }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Có thể chơi ngay · Chơi đơn",
+      "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
+      "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
+    },
+    "canonNotice": "Toàn bộ nhân vật, tổ chức, thị xã, trường học và mạng xã hội trong hồ sơ này đều hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": {
+    "wrong": 150,
+    "wrongEvidence": 75,
+    "hint": 50
+  },
+  "intro": [
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "Hòa Khê, tối 06/08/2016. Lớp 12A3 họp mặt sau hai mươi năm. Bàn đầu có một chiếc ghế trống."
+    },
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "20:00, chiếc điện thoại trên ghế sáng lên. Người bạn đã mất vừa đăng bài cảm ơn cả lớp."
+    },
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "Hai hôm sau, quỹ góp cho gia đình anh không còn đồng nào. Trường lục sổ rồi trả lời: chưa từng có học sinh nào tên Nguyễn Hoài Lâm."
+    },
+    {
+      "speaker": "Điều tra viên Lương Chí Hiếu",
+      "text": "Bốn mươi người nhớ cùng một gương mặt. Giờ tôi giữ điện thoại của người đó. Ta mở máy trước đã."
+    }
+  ],
+  "people": [
+    {
+      "id": "nv01",
+      "name": "Nguyễn Hoài Lâm",
+      "role": "Chủ tài khoản · Bạn học được cho là đã mất",
+      "victim": true,
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv02",
+      "name": "Đỗ Quang Vinh",
+      "role": "Lớp trưởng · Người trình báo",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv03",
+      "name": "Phạm Thu Hà",
+      "role": "Thủ quỹ lớp · Kế toán",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv04",
+      "name": "Lê Ngọc Diễm",
+      "role": "Bạn học · Viết báo tự do",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv05",
+      "name": "Trần Quốc Bảo",
+      "role": "Bạn học · Chủ tiệm ảnh",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv06",
+      "name": "Nguyễn Lệ Khanh",
+      "role": "Cô chủ nhiệm · Đã nghỉ hưu",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv07",
+      "name": "Trịnh Văn Đông",
+      "role": "Thợ âm thanh ở nhà hàng",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv08",
+      "name": "Lương Chí Hiếu",
+      "role": "Cán bộ điều tra",
+      "suspect": false,
+      "stage": 0
+    }
+  ],
+  "folders": [
+    {
+      "id": "characters",
+      "code": "NV",
+      "title": "Hồ sơ nhân vật"
+    },
+    {
+      "id": "hs01",
+      "code": "HS-01",
+      "title": "Hồ sơ vụ việc"
+    },
+    {
+      "id": "tb01",
+      "code": "TB-01",
+      "title": "Điện thoại trên ghế trống",
+      "device": "phone",
+      "description": "Chiếc điện thoại nằm trên ghế trống trong buổi họp lớp. Máy còn pin, đang khóa.",
+      "passwordHint": "Bốn số, ngày rồi tháng: ngày chụp hình.",
+      "password": "1405",
+      "lock": "keypad"
+    },
+    {
+      "id": "tb02",
+      "code": "TB-02",
+      "title": "Máy tính của Hà",
+      "device": "laptop",
+      "description": "Chị Hà tự nguyện giao, đã mở khóa sẵn."
+    },
+    {
+      "id": "tb03",
+      "code": "TB-03",
+      "title": "Kho camera",
+      "device": "dvr",
+      "description": "Bản sao từ nhà hàng Sông Trăng và ngân hàng Duyên Hải."
+    },
+    {
+      "id": "tb04",
+      "code": "TB-04",
+      "title": "Ổ lưu trữ tiệm ảnh",
+      "device": "drive",
+      "description": "Bản sao ổ lưu trữ của tiệm, lấy để xem phim buổi họp lớp."
+    },
+    {
+      "id": "tb05",
+      "code": "TB-05",
+      "title": "Hộp thư dự phòng",
+      "device": "mailbox",
+      "description": "Hộp thư nhận mã đăng nhập của tài khoản Hoài Lâm. Nhà cung cấp không có tên chủ.",
+      "passwordHint": "Bốn số, ngày rồi tháng: ngày bắt đầu.",
+      "password": "1105",
+      "lock": "keypad"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "char-nv01",
+      "code": "NV01",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Nguyễn Hoài Lâm · Nạn nhân",
+      "summary": "18 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Nguyễn Hoài Lâm · Nạn nhân · 18 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv02",
+      "code": "NV02",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Đỗ Quang Vinh",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Đỗ Quang Vinh · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv03",
+      "code": "NV03",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phạm Thu Hà",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Phạm Thu Hà · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv04",
+      "code": "NV04",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Lê Ngọc Diễm",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Lê Ngọc Diễm · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv05",
+      "code": "NV05",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Quốc Bảo",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trần Quốc Bảo · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv06",
+      "code": "NV06",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Nguyễn Lệ Khanh",
+      "summary": "66 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Nguyễn Lệ Khanh · 66 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv07",
+      "code": "NV07",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trịnh Văn Đông",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trịnh Văn Đông · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv08",
+      "code": "NV08",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Lương Chí Hiếu · Cán bộ điều tra",
+      "summary": "41 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Lương Chí Hiếu · Cán bộ điều tra · 41 tuổi",
+      "assets": []
+    },
+    {
+      "id": "ev001",
+      "code": "EV001",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Đơn trình báo và giấy trả lời của trường",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV001.json"
+      },
+      "summary": "Đơn của anh Vinh và văn bản trường gửi công an.",
+      "documentTypeLabel": "Giấy tờ cơ quan",
+      "timestampLabel": "08–10/08/2016",
+      "contentMarkdown": "Đơn của anh Vinh và văn bản trường gửi công an.",
+      "assets": []
+    },
+    {
+      "id": "ev002",
+      "code": "EV002",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "document",
+      "title": "Lời khai ban đầu",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV002.json"
+      },
+      "summary": "Lời khai của sáu người có mặt tối họp lớp.",
+      "documentTypeLabel": "Biên bản lời khai",
+      "timestampLabel": "08–09/08/2016",
+      "contentMarkdown": "Lời khai của sáu người có mặt tối họp lớp.",
+      "assets": []
+    },
+    {
+      "id": "ev003",
+      "code": "EV003",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh chiếc ghế trống",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV003.json"
+      },
+      "summary": "Ảnh anh Vinh chụp trước giờ khai tiệc.",
+      "documentTypeLabel": "Ảnh hiện trường",
+      "timestampLabel": "06/08/2016 19:40",
+      "contentMarkdown": "Ảnh anh Vinh chụp trước giờ khai tiệc.",
+      "assets": []
+    },
+    {
+      "id": "ev004",
+      "code": "EV004",
+      "folder": "tb01",
+      "stage": 0,
+      "type": "chat",
+      "title": "Trang của Hoài Lâm",
+      "app": "social",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV004.json"
+      },
+      "summary": "Các bài đăng và bình luận trên trang cá nhân.",
+      "documentTypeLabel": "Mạng xã hội",
+      "timestampLabel": "05/06–06/08/2016",
+      "contentMarkdown": "Các bài đăng và bình luận trên trang cá nhân.",
+      "assets": []
+    },
+    {
+      "id": "ev005",
+      "code": "EV005",
+      "folder": "tb01",
+      "stage": 0,
+      "type": "document",
+      "title": "Hộp thư trong điện thoại",
+      "app": "mail",
+      "template": "mau-email",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV005.json"
+      },
+      "summary": "Mười ba thư còn lưu trong máy.",
+      "documentTypeLabel": "Email",
+      "timestampLabel": "14/05–06/08/2016",
+      "contentMarkdown": "Mười ba thư còn lưu trong máy.",
+      "assets": []
+    },
+    {
+      "id": "ev006",
+      "code": "EV006",
+      "folder": "tb01",
+      "stage": 0,
+      "type": "document",
+      "title": "Bàn phím và ghi chú",
+      "app": "keyboard",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV006.json"
+      },
+      "summary": "Từ máy đã học, ghi chú và một bản nháp chưa đăng.",
+      "documentTypeLabel": "Ghi chú điện thoại",
+      "timestampLabel": "20/05–06/08/2016",
+      "contentMarkdown": "Từ máy đã học, ghi chú và một bản nháp chưa đăng.",
+      "assets": []
+    },
+    {
+      "id": "ev007",
+      "code": "EV007",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "video",
+      "title": "Clip điểm danh",
+      "template": "mau-ghi-am-video",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV007.json"
+      },
+      "summary": "Clip chị Diễm quay bằng điện thoại, gửi vào nhóm lớp.",
+      "documentTypeLabel": "Video",
+      "timestampLabel": "06/08/2016 19:52",
+      "contentMarkdown": "Clip chị Diễm quay bằng điện thoại, gửi vào nhóm lớp.",
+      "assets": []
+    },
+    {
+      "id": "ev008",
+      "code": "EV008",
+      "folder": "tb02",
+      "stage": 1,
+      "type": "chat",
+      "title": "Hà và chị Mận",
+      "app": "chat",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV008.json"
+      },
+      "summary": "Đoạn chat riêng giữa thủ quỹ và tài khoản Hoài Lâm.",
+      "documentTypeLabel": "Tin nhắn",
+      "timestampLabel": "28/06–17/07/2016",
+      "contentMarkdown": "Đoạn chat riêng giữa thủ quỹ và tài khoản Hoài Lâm.",
+      "assets": []
+    },
+    {
+      "id": "ev009",
+      "code": "EV009",
+      "folder": "tb02",
+      "stage": 1,
+      "type": "document",
+      "title": "Sao kê quỹ Hoài Lâm",
+      "app": "bank",
+      "template": "mau-sao-ke-ngan-hang",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV009.json"
+      },
+      "summary": "Tài khoản do chị Hà đứng tên giữ quỹ.",
+      "documentTypeLabel": "Sao kê ngân hàng",
+      "timestampLabel": "19/06–06/08/2016",
+      "contentMarkdown": "Tài khoản do chị Hà đứng tên giữ quỹ.",
+      "assets": []
+    },
+    {
+      "id": "ev010",
+      "code": "EV010",
+      "folder": "tb01",
+      "stage": 1,
+      "type": "log",
+      "title": "Cài đặt tài khoản và nhật ký máy",
+      "app": "settings",
+      "template": "mau-nhat-ky-he-thong",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV010.json"
+      },
+      "summary": "Phần kỹ thuật vừa trích xong từ điện thoại.",
+      "documentTypeLabel": "Nhật ký hệ thống",
+      "timestampLabel": "06/06–06/08/2016",
+      "contentMarkdown": "Phần kỹ thuật vừa trích xong từ điện thoại.",
+      "assets": []
+    },
+    {
+      "id": "ev011",
+      "code": "EV011",
+      "folder": "tb01",
+      "stage": 1,
+      "type": "photo",
+      "title": "Ảnh lớp bản gốc",
+      "app": "photos",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV011.json"
+      },
+      "summary": "Ảnh quét nằm trong mục đã xóa, vừa khôi phục.",
+      "documentTypeLabel": "Ảnh khôi phục",
+      "timestampLabel": "Chụp ngày 14/05/1996",
+      "contentMarkdown": "Ảnh quét nằm trong mục đã xóa, vừa khôi phục.",
+      "assets": []
+    },
+    {
+      "id": "ev012",
+      "code": "EV012",
+      "folder": "tb03",
+      "stage": 1,
+      "type": "camera",
+      "title": "Camera nhà hàng và ATM",
+      "app": "camera",
+      "template": "mau-camera-giam-sat",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV012.json"
+      },
+      "summary": "Bản sao từ nhà hàng Sông Trăng và ngân hàng Duyên Hải.",
+      "documentTypeLabel": "Camera giám sát",
+      "timestampLabel": "04/07–06/08/2016",
+      "contentMarkdown": "Bản sao từ nhà hàng Sông Trăng và ngân hàng Duyên Hải.",
+      "assets": []
+    },
+    {
+      "id": "ev013",
+      "code": "EV013",
+      "folder": "hs01",
+      "stage": 1,
+      "type": "document",
+      "title": "Sổ điểm và biên bản họp lớp 1996",
+      "template": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV013.json"
+      },
+      "summary": "Hai trang trường tìm được trong kho.",
+      "documentTypeLabel": "Sổ ghi chép",
+      "timestampLabel": "05/1996",
+      "contentMarkdown": "Hai trang trường tìm được trong kho.",
+      "assets": []
+    },
+    {
+      "id": "ev014",
+      "code": "EV014",
+      "folder": "hs01",
+      "stage": 2,
+      "type": "document",
+      "title": "Lời khai bổ sung",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV014.json"
+      },
+      "summary": "Năm người khai lần thứ hai.",
+      "documentTypeLabel": "Biên bản lời khai",
+      "timestampLabel": "12/08/2016",
+      "contentMarkdown": "Năm người khai lần thứ hai.",
+      "assets": []
+    },
+    {
+      "id": "ev015",
+      "code": "EV015",
+      "folder": "hs01",
+      "stage": 2,
+      "type": "document",
+      "title": "Hợp đồng âm thanh và lời khai bà Mận",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV015.json"
+      },
+      "summary": "Giấy tờ từ Tuy Hải và lời người đứng tên thẻ.",
+      "documentTypeLabel": "Giấy tờ xác minh",
+      "timestampLabel": "11–12/08/2016",
+      "contentMarkdown": "Giấy tờ từ Tuy Hải và lời người đứng tên thẻ.",
+      "assets": []
+    },
+    {
+      "id": "ev016",
+      "code": "EV016",
+      "folder": "tb04",
+      "stage": 2,
+      "type": "document",
+      "title": "Trang giới thiệu và sổ dịch vụ",
+      "app": "web",
+      "template": "mau-trinh-duyet",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV016.json"
+      },
+      "summary": "Trang web của tiệm và mấy trang sổ chụp lại.",
+      "documentTypeLabel": "Tệp trong ổ lưu trữ",
+      "timestampLabel": "05–08/2016",
+      "contentMarkdown": "Trang web của tiệm và mấy trang sổ chụp lại.",
+      "assets": []
+    },
+    {
+      "id": "ev017",
+      "code": "EV017",
+      "folder": "tb04",
+      "stage": 2,
+      "type": "video",
+      "title": "Phim gốc buổi họp lớp",
+      "app": "files",
+      "template": "mau-ghi-am-video",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV017.json"
+      },
+      "summary": "Đoạn phim chưa cắt, kèm thông tin hai tệp.",
+      "documentTypeLabel": "Video",
+      "timestampLabel": "06/08/2016 19:59",
+      "contentMarkdown": "Đoạn phim chưa cắt, kèm thông tin hai tệp.",
+      "assets": []
+    },
+    {
+      "id": "ev018",
+      "code": "EV018",
+      "folder": "tb05",
+      "stage": 2,
+      "type": "document",
+      "title": "Thư trong hộp thư dự phòng",
+      "app": "mail",
+      "template": "mau-email",
+      "data": {
+        "source": "content/case-003-vang-mot/docs/EV018.json"
+      },
+      "summary": "Mười ba thư còn lưu trong hộp.",
+      "documentTypeLabel": "Email",
+      "timestampLabel": "14/05–06/08/2016",
+      "contentMarkdown": "Mười ba thư còn lưu trong hộp.",
+      "assets": []
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-0",
+      "title": "Người chưa từng đi học",
+      "leadIn": "Sáu người có mặt tối đó đã khai. Chiếc điện thoại trên ghế trống còn khóa, bên cạnh là khung ảnh lớp chụp năm 1996.",
+      "tasks": [
+        {
+          "id": "t0-1",
+          "type": "choice",
+          "question": "Chi tiết nào về Lâm bị giấy tờ của trường bác bỏ?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lâm hay hát trong các đêm văn nghệ của lớp."
+            },
+            {
+              "id": "b",
+              "label": "Lâm cho cả bàn mượn vở trước kỳ kiểm tra."
+            },
+            {
+              "id": "c",
+              "label": "Lâm ngồi học dưới cây phượng cạnh cổng."
+            },
+            {
+              "id": "d",
+              "label": "Lâm ở lại trực nhật thay cho bạn bị bệnh."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            "Tìm một thứ trong ký ức mà ngày nay vẫn còn ở trường.",
+            "So các bình luận trong EV004 với năm được ghi trong giấy trả lời của trường."
+          ],
+          "wrongMessage": "Chi tiết này nghe lạ nhưng giấy của trường không nói gì về nó.",
+          "explain": "Trường trồng cây phượng cạnh cổng năm 2001. Lớp 12A3 ra trường từ năm 1996."
+        },
+        {
+          "id": "t0-2",
+          "type": "choice",
+          "question": "Vì sao nhiều người cùng nhớ sai một chi tiết giống nhau?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Họ nhớ theo bài đăng đã đọc trước đó."
+            },
+            {
+              "id": "b",
+              "label": "Họ hẹn nhau kể giống để giữ tiền quỹ."
+            },
+            {
+              "id": "c",
+              "label": "Họ nhầm với cây phượng ở sân sau trường."
+            },
+            {
+              "id": "d",
+              "label": "Họ nghe cô chủ nhiệm kể lại từ nhiều năm."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            "Xếp bài đăng và bình luận theo giờ.",
+            "Trong EV004, bài đăng lúc 19:30 ngày 05/06 có trước mọi bình luận."
+          ],
+          "wrongMessage": "Hãy xem ai nói ra chi tiết đó đầu tiên, và vào lúc nào.",
+          "explain": "Trước bài đăng ngày 05/06, không ai nhắc tới Lâm. Sau đó ai cũng kể đúng những gì bài đăng đã kể, kể cả chỗ sai."
+        },
+        {
+          "id": "t0-3",
+          "type": "confront",
+          "person": "nv04",
+          "question": "Diễm khai chưa đúng ở đâu? Chọn tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Diễm ngồi cạnh Lâm chớ ai, nhớ như in luôn.",
+              "source": "EV002 · Lời khai ban đầu",
+              "answer": [
+                "ev001"
+              ],
+              "explain": "Trường xác nhận chưa từng có học sinh tên Nguyễn Hoài Lâm. Diễm bịa ký ức để có một bài báo hay.",
+              "wrongMessage": "Tài liệu này chưa cho biết Lâm có học ở trường hay không.",
+              "hints": [
+                "Cần một nơi giữ danh sách học sinh, không phải trí nhớ của ai.",
+                "Đọc phần trả lời của trường trong EV001."
+              ]
+            }
+          ],
+          "explain": "Trường xác nhận chưa từng có học sinh tên Nguyễn Hoài Lâm. Diễm bịa ký ức để có một bài báo hay.",
+          "wrongMessage": "Tài liệu này chưa cho biết Lâm có học ở trường hay không."
+        },
+        {
+          "id": "t0-4",
+          "type": "person",
+          "question": "Ai là người gõ chiếc điện thoại này hằng ngày?",
+          "answer": "nv06",
+          "hints": [
+            "Máy đoán chữ tiếp theo dựa vào những gì đã được gõ nhiều lần.",
+            "Ghi chú ngày 05/08 trong EV006 nhắc một món đồ. Xem ai cầm món đó trong EV007."
+          ],
+          "wrongMessage": "Người này không gõ theo kiểu đó. Hãy thử bàn phím của máy.",
+          "explain": "Bàn phím ghi nhớ thói quen của người dùng: \"các em\", \"cô nhắc\", \"nộp bài\". Ghi chú nhắc cuốn sổ bìa xanh, đúng cuốn cô Khanh cầm lúc điểm danh."
+        }
+      ],
+      "outro": "Nguyễn Hoài Lâm chưa từng đi học. Cả lớp nhớ một người chỉ có trong một bài đăng. Chiếc điện thoại mang tên Lâm lại quen tay một cô giáo.",
+      "explain": "Trường không có Lâm, còn chiếc điện thoại thì có người gõ mỗi ngày.",
+      "wrongMessage": "Chưa khớp. So lại bài đăng với giấy của trường."
+    },
+    {
+      "id": "stage-1",
+      "title": "Hai người trong một máy",
+      "leadIn": "Hà đã giao máy tính của mình. Nhà hàng và ngân hàng gửi bản sao camera. Trường cũng tìm được sổ điểm năm 1996.",
+      "tasks": [
+        {
+          "id": "t1-1",
+          "type": "confront",
+          "person": "nv06",
+          "question": "Cô Khanh khai chưa đúng ở đâu? Chọn tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Cô chưa cầm tới chiếc điện thoại đó lần nào.",
+              "source": "EV002 · Lời khai ban đầu",
+              "answer": [
+                "ev012",
+                "ev006"
+              ],
+              "explain": "19:12, camera quay được cô lấy điện thoại từ túi vải, đặt lên ghế trống. Bàn phím của máy cũng quen lối xưng hô của cô.",
+              "wrongMessage": "Tài liệu này không cho thấy ai đã cầm chiếc điện thoại.",
+              "hints": [
+                "Chiếc điện thoại không tự nằm trên ghế.",
+                "Kéo kho camera nhà hàng về trước giờ khai tiệc."
+              ]
+            }
+          ],
+          "explain": "19:12, camera quay được cô lấy điện thoại từ túi vải, đặt lên ghế trống. Bàn phím của máy cũng quen lối xưng hô của cô.",
+          "wrongMessage": "Tài liệu này không cho thấy ai đã cầm chiếc điện thoại."
+        },
+        {
+          "id": "t1-2",
+          "type": "confront",
+          "person": "nv02",
+          "question": "Vinh khai chưa đúng ở đâu? Chọn tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Mình chưa đụng tới một đồng nào của quỹ.",
+              "source": "EV002 · Lời khai ban đầu",
+              "answer": [
+                "ev009"
+              ],
+              "explain": "Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Vinh trả lương thợ và chưa bù lại. Ba khoản còn lại không đi qua anh.",
+              "wrongMessage": "Tài liệu này chưa cho biết tiền quỹ đi đâu.",
+              "hints": [
+                "Quỹ hụt 105 triệu, nhưng không phải do một người.",
+                "Trong EV009, tìm khoản có số tiền khác các khoản kia."
+              ]
+            }
+          ],
+          "explain": "Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Vinh trả lương thợ và chưa bù lại. Ba khoản còn lại không đi qua anh.",
+          "wrongMessage": "Tài liệu này chưa cho biết tiền quỹ đi đâu."
+        },
+        {
+          "id": "t1-3",
+          "type": "choice",
+          "question": "Vì sao đoạn chat xin tiền còn trên máy Hà mà không có trên điện thoại?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cô Khanh nhắn lúc nửa đêm rồi tự xóa hết."
+            },
+            {
+              "id": "b",
+              "label": "Hà tự dựng đoạn chat trên máy của mình."
+            },
+            {
+              "id": "c",
+              "label": "Người khác nhắn từ một máy lạ rồi xóa đi."
+            },
+            {
+              "id": "d",
+              "label": "Điện thoại cũ đầy bộ nhớ nên mất tin nhắn."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            "Mở hai thiết bị cạnh nhau, xem giờ trước khi xem chữ.",
+            "So giờ trong EV008 với lịch tắt máy và các phiên đăng nhập trong EV010."
+          ],
+          "wrongMessage": "Hãy so giờ của từng tin nhắn với lúc điện thoại đang bật hay tắt.",
+          "explain": "Điện thoại tự tắt từ 21:30, còn tin xin tiền gửi từ 22:14. Đúng những tối đó, tài khoản mở trên một trình duyệt lạ. Có hai người dùng chung cái tên Lâm."
+        },
+        {
+          "id": "t1-4",
+          "type": "choice",
+          "question": "Đặt ảnh gốc cạnh sổ lớp thì thấy điều gì?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đủ 40 người trong sổ đều có mặt trong ảnh."
+            },
+            {
+              "id": "b",
+              "label": "Có một người đã bị gạch khỏi sổ đứng chung trong ảnh."
+            },
+            {
+              "id": "c",
+              "label": "Có hai người trong sổ đã vắng hôm chụp ảnh."
+            },
+            {
+              "id": "d",
+              "label": "Có một người khách đứng chung với lớp hôm đó."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            "Trong mọi tấm ảnh tập thể đều có một người không hiện mặt.",
+            "Đọc chữ bên lề ảnh ở EV011, rồi tìm tên đó trong sổ EV013."
+          ],
+          "wrongMessage": "Hai con số bằng nhau chưa chắc là cùng những người đó.",
+          "explain": "Sổ có 40 người, ảnh có 40 gương mặt, tưởng là khớp. Nhưng Bảo là học sinh trong sổ và đang cầm máy. Vậy trong ảnh có một người không còn trong sổ."
+        },
+        {
+          "id": "t1-5",
+          "type": "person",
+          "question": "Gương mặt được gọi là Lâm thật ra là của ai?",
+          "answer": "nv07",
+          "hints": [
+            "Dòng 41 không đọc được tên, nhưng còn ghi nơi chuyển đến.",
+            "So dòng 41 trong EV013 với phần lý lịch của những người đã khai ở EV002."
+          ],
+          "wrongMessage": "Người này vẫn còn tên trong sổ lớp, hoặc không khớp với dòng bị gạch.",
+          "explain": "Người thứ 41 bị gạch tên, chỉ còn đọc được là chuyển đến từ Bình Định. Trong những người có mặt tối đó, chỉ anh thợ âm thanh quê Bình Định. Anh ngồi ngó tấm phông cả buổi mà không nói gì."
+        },
+        {
+          "id": "t1-6",
+          "type": "confront",
+          "person": "nv07",
+          "question": "Đông khai chưa đúng ở đâu? Chọn tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Tôi dọn loa xong là về, không lấy gì của ai.",
+              "source": "EV002 · Lời khai ban đầu",
+              "answer": [
+                "ev012"
+              ],
+              "explain": "22:47, camera sảnh quay được Đông gỡ tấm chân dung \"Lâm\" và kẹp dưới tay mang đi.",
+              "wrongMessage": "Tài liệu này không quay lại lúc dọn dẹp cuối buổi.",
+              "hints": [
+                "Có một món đồ trong sảnh biến mất sau khi khách về.",
+                "Kéo kho camera nhà hàng tới sau 22:30."
+              ]
+            }
+          ],
+          "explain": "22:47, camera sảnh quay được Đông gỡ tấm chân dung \"Lâm\" và kẹp dưới tay mang đi.",
+          "wrongMessage": "Tài liệu này không quay lại lúc dọn dẹp cuối buổi."
+        }
+      ],
+      "outro": "Tài khoản Lâm có hai người dùng. Gương mặt Lâm là của Trịnh Văn Đông, người bị cả lớp giơ tay đuổi năm 1996. Tối họp lớp, Đông đứng ngay trong sảnh và mang tấm ảnh đi.",
+      "explain": "Gương mặt trong ảnh có một cái tên khác.",
+      "wrongMessage": "Chưa khớp. Đặt giờ giấc của các thiết bị cạnh nhau rồi thử lại."
+    },
+    {
+      "id": "stage-2",
+      "title": "Người thứ hai",
+      "leadIn": "Năm người được mời khai lần thứ hai. Ổ lưu trữ của tiệm ảnh được sao chép để lấy phim buổi họp lớp. Nhà cung cấp cũng cho biết tài khoản Lâm có một hộp thư dự phòng đang khóa, chưa rõ của ai.",
+      "tasks": [
+        {
+          "id": "t2-1",
+          "type": "choice",
+          "question": "Điều gì chứng minh Đông không phải người rút tiền?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Người ở cây ATM đội mũ bảo hiểm, không đội mũ lưỡi trai."
+            },
+            {
+              "id": "b",
+              "label": "Tối 11/07 anh đang chạy âm thanh ở Tuy Hải."
+            },
+            {
+              "id": "c",
+              "label": "Bà Mận nói người thuê mình có giọng người vùng này."
+            },
+            {
+              "id": "d",
+              "label": "Tối 04/07 và 18/07 anh đều ngủ ở nhà trọ phường 4."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            "Có ba tối rút tiền. Chỉ cần loại được một tối.",
+            "So nhật ký ATM trong EV012 với giờ ký nhận trong EV015."
+          ],
+          "wrongMessage": "Hãy tìm một buổi tối mà anh không thể có mặt ở cây ATM.",
+          "explain": "Tiền bị rút ở Hòa Khê lúc 21:26 ngày 11/07. Đông ở Tuy Hải từ 18:00 tới 23:00, cách đó 60 km, có ký nhận từng giờ."
+        },
+        {
+          "id": "t2-2",
+          "type": "choice",
+          "question": "Người viết bình luận đã xóa ngày 06/06 biết điều gì?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chiếc điện thoại đang nằm trong tay cô Khanh."
+            },
+            {
+              "id": "b",
+              "label": "Gương mặt trong ảnh là của người bị xóa tên."
+            },
+            {
+              "id": "c",
+              "label": "Cây phượng được trồng sau khi lớp ra trường."
+            },
+            {
+              "id": "d",
+              "label": "Quỹ của lớp sẽ được lập trong tháng sáu này."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            "Tìm trong hộp thư của điện thoại thứ mà trang của Lâm không còn hiện.",
+            "Trong EV005, tìm chữ \"học kỳ\", rồi so với dòng 41 ở EV013."
+          ],
+          "wrongMessage": "Bình luận này không còn trên trang, nhưng máy đã gửi thư báo.",
+          "explain": "Bài đăng nói Lâm học đủ ba năm. Bình luận đã xóa lại nói \"vô có một học kỳ\", đúng thời gian của người ở dòng 41. Người viết đã nhận ra gương mặt thật."
+        },
+        {
+          "id": "t2-3",
+          "type": "choice",
+          "question": "Phim gốc cho biết điều gì về người cầm máy quay?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Người đó bỏ lỡ đúng lúc điện thoại vừa sáng."
+            },
+            {
+              "id": "b",
+              "label": "Người đó quay sang ghế vì nghe khách la lên."
+            },
+            {
+              "id": "c",
+              "label": "Người đó rời chân máy trong lúc bài được đăng."
+            },
+            {
+              "id": "d",
+              "label": "Người đó biết trước điện thoại sắp sáng lên."
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            "Bản gửi cho lớp bắt đầu muộn hơn phim gốc vài giây.",
+            "Xem EV017 từ 19:59:51 tới 20:00:01, rồi so với lời khai ở EV002."
+          ],
+          "wrongMessage": "Hãy tua chậm và nhìn màn hình điện thoại ngay khi ống kính bắt đầu phóng.",
+          "explain": "Ống kính phóng vào ghế lúc 19:59:52. Tám giây sau điện thoại mới sáng. Bản gửi cho lớp đã cắt mất đoạn đó."
+        },
+        {
+          "id": "t2-4",
+          "type": "choice",
+          "question": "Năm 1996, vì sao người chụp ảnh lớp nói máy là mượn của cậu?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Máy là đồ của trường, nói ra thì bị thầy cô la."
+            },
+            {
+              "id": "b",
+              "label": "Máy là đồ người ta cầm, nói ra thì sợ bị đòi lại."
+            },
+            {
+              "id": "c",
+              "label": "Máy có được ngay sau hôm quỹ mất, sợ bị hỏi."
+            },
+            {
+              "id": "d",
+              "label": "Máy mãi tới sau ngày chụp ảnh lớp mới mua được."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            "Trang giới thiệu của tiệm ảnh kể lại ngày có chiếc máy đầu tiên.",
+            "So ngày trong EV016 với biên bản họp lớp ở EV013 và lời chị Hà ở EV014."
+          ],
+          "wrongMessage": "Hãy đặt ngày mất quỹ, ngày có máy và ngày chụp ảnh lên cùng một dòng thời gian.",
+          "explain": "Quỹ mất ngày 10/05/1996. Hôm sau chủ tiệm có chiếc máy ảnh đầu tiên. Ba hôm sau nữa, người chụp ảnh lớp lại nói máy mượn của cậu."
+        },
+        {
+          "id": "t2-5",
+          "type": "choice",
+          "question": "Hộp thư dự phòng có gì khớp với ba tối rút tiền?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sau mỗi lần rút, chủ hộp thư trả xong một món nợ."
+            },
+            {
+              "id": "b",
+              "label": "Đúng giờ rút tiền, hộp thư nhận một mã đăng nhập."
+            },
+            {
+              "id": "c",
+              "label": "Trước mỗi lần rút, hộp thư nhận tin tiền đã vào thẻ."
+            },
+            {
+              "id": "d",
+              "label": "Sau mỗi lần rút, chủ hộp thư hẹn giờ một bài đăng."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            "Phải mở TB-05 trước. Nhiều người có một \"ngày bắt đầu\", hãy tìm ai đang kể lại ngày đó.",
+            "Trang giới thiệu trong EV016 có ngày cần tìm. Mở xong, so EV018 với nhật ký ATM trong EV012."
+          ],
+          "wrongMessage": "Hãy xếp ngày của từng lá thư bên cạnh nhật ký ATM.",
+          "explain": "Thẻ bị rút tối 04, 11 và 18/07. Hộp thư nhận tin trả xong nợ ngày 05, 12 và 20/07, tổng cộng 63.000.000đ. Mã đăng nhập thì tới từ tối hôm trước mỗi lần chuyển tiền."
+        },
+        {
+          "id": "t2-6",
+          "type": "choice",
+          "question": "Quỹ Hoài Lâm đã bị lấy bằng cách nào? Chọn người lấy 75 triệu và hai chứng cứ: một là thứ nằm trong hộp thư dự phòng, một cho biết hộp thư là của ai.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đoán được mật khẩu của Lâm rồi giả làm chị Mận."
+            },
+            {
+              "id": "b",
+              "label": "Lấy mã từ hộp thư dự phòng rồi giả làm chị Mận."
+            },
+            {
+              "id": "c",
+              "label": "Lập một trang giống hệt Lâm rồi giả làm chị Mận."
+            },
+            {
+              "id": "d",
+              "label": "Mở trộm điện thoại lúc khuya rồi giả làm chị Mận."
+            }
+          ],
+          "answer": "b",
+          "suspectAnswer": "nv05",
+          "submitEvidence": {
+            "ids": [
+              "ev018",
+              "ev016"
+            ],
+            "min": 2
+          },
+          "hints": [
+            "Hộp thư mở bằng ngày bắt đầu của ai thì là của người đó.",
+            "So ngày vừa mở TB-05 với trang giới thiệu trong EV016, rồi so giờ các thư ở EV018 với EV010."
+          ],
+          "wrongMessage": "Kiểm tra cả ba phần: cách vào tài khoản, người lấy tiền, và hai chứng cứ về hộp thư dự phòng.",
+          "explain": "Hộp thư dự phòng mở bằng \"ngày bắt đầu\" ghi trên trang tiệm ảnh Sao Mai của Bảo. Từ hộp thư đó anh lấy mã, vào tài khoản sau khi điện thoại đã tắt, xin tiền rồi hẹn giờ bài chia tay."
+        }
+      ],
+      "outro": "Người quay phim biết trước lúc điện thoại sáng, vì chính anh đã hẹn giờ. Hai mươi năm trước, cũng chính anh đứng sau ống kính khi chụp gương mặt Đông.",
+      "explain": "Người biết trước lúc điện thoại sáng cũng là người giữ chìa hộp thư.",
+      "wrongMessage": "Chưa khớp. Xem lại thứ gì xảy ra trước, thứ gì xảy ra sau."
+    }
+  ],
+  "ending": [
+    {
+      "title": "Người lấy tiền",
+      "text": "Bảo nhận ra Đông ngay từ tấm ảnh đầu tiên. Anh hiểu Lâm không có thật, nên sẽ không ai tới đòi tiền. Hộp thư của tiệm cho anh lối vào, sau khi máy cô Khanh đã tắt. Anh khai tháng bảy chạy năm đám cưới, sổ của tiệm chỉ ghi một."
+    },
+    {
+      "title": "Tám giây",
+      "text": "Bảo hẹn bài đăng lúc 20:00 để mình có mặt trước mọi người. Nhưng tay máy lâu năm không nỡ bỏ lỡ một khung hình đẹp. Anh phóng ống kính sớm tám giây."
+    },
+    {
+      "title": "Người tạo ra Lâm",
+      "text": "Cửa sổ phòng Đoàn đã đóng đinh từ trước, nên lời khai năm xưa là bịa. Cô Khanh dựng ra một cái tên sai, chờ một người sửa lại cho đúng. Không ai sửa."
+    },
+    {
+      "title": "Những lời nói dối nhỏ",
+      "text": "Vinh mượn quỹ trả lương thợ, sau đó bán xe bù lại. Diễm gỡ bài báo. Hà nhận mình đã thấy gương mặt ấy quen, mà không dám hỏi."
+    },
+    {
+      "title": "Dòng 41",
+      "text": "Đông mang tấm chân dung tới trả. Cô Khanh mở sổ cũ, đọc: \"Trịnh Văn Đông?\" Cả phòng im. Rồi có một tiếng \"Có\" rất nhỏ, từ phía bàn âm thanh."
+    }
+  ]
+}
