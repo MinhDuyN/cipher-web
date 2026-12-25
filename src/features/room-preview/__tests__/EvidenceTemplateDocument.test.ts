@@ -267,4 +267,35 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(zaloMarkup).toContain('Ảnh chụp màn hình từ điện thoại Trần Thị Hoa');
     expect(zaloMarkup).toContain('Bà ra sau rồi');
   });
+
+  it('skips an empty part instead of crashing the whole document', () => {
+    const markup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: {
+          template: 'mau-giay-to-co-quan',
+          templateData: { parts: [null, { data: { pages: [[{ t: 'p', text: 'Phần còn lại' }]] } }] },
+        },
+      }),
+    );
+    expect(markup).toContain('Phần còn lại');
+  });
+
+  it('shows a missing photo as missing, not as the photo of another part', () => {
+    const expires = Date.now() + 60_000;
+    const deliveryUrl = `/api/sessions/s1/assets/ev1-1?expires=${expires}&token=${'a'.repeat(64)}`;
+    const markup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        assetUrl: deliveryUrl,
+        item: {
+          template: 'mau-anh-hien-truong',
+          templateData: { parts: [{ data: { desc: 'Ảnh cổng trước' } }, { data: { desc: 'Ảnh cổng sau' } }] },
+          assets: [
+            { assetId: 'ev1-1', category: 'evidence', deliveryType: 'private_signed', deliveryUrl, expiresAt: new Date(expires).toISOString(), altText: 'Ảnh' },
+          ],
+        },
+      }),
+    );
+    expect(markup.match(/<img[^>]*assets\/ev1-1/g)).toHaveLength(1);
+    expect(markup).toContain('Ảnh cổng sau');
+  });
 });

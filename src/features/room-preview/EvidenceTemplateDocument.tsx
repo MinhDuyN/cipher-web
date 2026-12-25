@@ -33,6 +33,7 @@ interface TemplateProps {
 /** Chọn khung hiển thị theo tên `mau-*`; mọi mẫu khác dùng `data.pages`. */
 function TemplateBody({ item, assetUrl, activePage = null, expandedFrames }: TemplateProps) {
   const data = item.templateData;
+  if (!data) return null;
   const assets = item.assets ?? [];
 
   const parts = [data.parts, data.data?.parts].find(Array.isArray);
@@ -94,16 +95,17 @@ function TemplateParts({
   let photoIndex = 0;
   const entries = parts.map((part, index) => {
     const template: string | undefined = part?.mau ?? item.template;
-    // Mỗi phần ảnh lấy một ảnh theo thứ tự.
-    const photo =
-      template === 'mau-anh-hien-truong' ? item.assets?.[photoIndex++] : undefined;
-    return { part, template, photo, index };
+    // Mỗi phần ảnh lấy một ảnh theo thứ tự; hết ảnh thì báo thiếu, không mượn ảnh của phần khác.
+    const isPhoto = template === 'mau-anh-hien-truong';
+    const photo = isPhoto ? item.assets?.[photoIndex++] : undefined;
+    const partUrl = isPhoto ? (photo ? getValidatedAssetDeliveryUrl(photo) : null) : assetUrl;
+    return { part, template, photo, partUrl, index };
   });
   const current = typeof activePage === 'number' ? entries[activePage] : undefined;
 
   return (
     <div className="space-y-6">
-      {(current ? [current] : entries).map(({ part, template, photo, index }) => (
+      {(current ? [current] : entries).map(({ part, template, photo, partUrl, index }) => (
         <HighlightPage key={index} index={index}>
           <section className="space-y-3">
             {part?.label && (
@@ -116,7 +118,7 @@ function TemplateParts({
                 templateData: part?.data ?? part,
                 assets: photo ? [photo] : item.assets,
               }}
-              assetUrl={photo ? getValidatedAssetDeliveryUrl(photo) : assetUrl}
+              assetUrl={partUrl}
               expandedFrames={expandedFrames}
             />
           </section>
