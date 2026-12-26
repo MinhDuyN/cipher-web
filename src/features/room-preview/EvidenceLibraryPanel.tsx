@@ -11,10 +11,10 @@ import type {
 } from '@/types/domain';
 
 interface EvidenceLibraryPanelProps {
-  /** Tài liệu chưa nằm trên bảng, kèm các mục còn khóa. */
+  /** Mọi tài liệu của phiên, kèm các mục còn khóa. */
   evidenceItems: readonly PlayerEvidenceDTO[];
-  /** Số tài liệu đã ghim ra bảng, không còn trong danh sách này. */
-  onBoardCount: number;
+  /** Mã các tài liệu đang ở trên bảng: xếp nhóm riêng, không tính là mới. */
+  onBoardIds: readonly string[];
   evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
   /** Các chứng cứ đã đóng dấu khi đang tìm chứng cứ; `null` là chơi bình thường. */
   pickedIds?: readonly string[] | null;
@@ -26,8 +26,8 @@ interface EvidenceLibraryPanelProps {
 type LibraryFilter = 'all' | 'new';
 
 const FILTERS: readonly { key: LibraryFilter; label: string; empty: string }[] = [
-  { key: 'all', label: 'Tất cả', empty: 'Mọi tài liệu đã mở đều ở trên bảng.' },
-  { key: 'new', label: 'Mới', empty: 'Bạn đã đọc hết tài liệu mới.' },
+  { key: 'all', label: 'Tất cả', empty: 'Chưa có tài liệu nào được mở.' },
+  { key: 'new', label: 'Mới', empty: 'Mọi tài liệu đều đã đọc hoặc đang ở trên bảng.' },
 ];
 
 /** Bỏ dấu để gõ "so truc" vẫn ra "Sổ trực". */
@@ -40,7 +40,7 @@ const toSearchKey = (text: string) =>
 
 export function EvidenceLibraryPanel({
   evidenceItems,
-  onBoardCount,
+  onBoardIds,
   evidenceStates,
   pickedIds = null,
   onOpenViewer,
@@ -50,7 +50,9 @@ export function EvidenceLibraryPanel({
   const [filter, setFilter] = useState<LibraryFilter>('all');
   const [query, setQuery] = useState('');
 
-  const isNew = (item: UnlockedPlayerEvidenceDTO) => isUnread(item, evidenceStates[item.id]);
+  const isOnBoard = (item: UnlockedPlayerEvidenceDTO) => onBoardIds.includes(item.id);
+  const isNew = (item: UnlockedPlayerEvidenceDTO) =>
+    !isOnBoard(item) && isUnread(item, evidenceStates[item.id]);
 
   const unlocked = useMemo(
     () =>
@@ -71,16 +73,17 @@ export function EvidenceLibraryPanel({
     toSearchKey(`${item.code} ${item.title}`).includes(searchKey),
   );
 
-  // Tài liệu chưa đọc lên đầu, phần còn lại xếp theo loại; loại trống không hiện.
+  // Tài liệu chưa đọc lên đầu, rồi xếp theo loại, cuối cùng là nhóm trên bảng; nhóm trống không hiện.
   const sections = [
     { key: 'new', label: 'Chưa đọc', items: visible.filter(isNew) },
     ...EVIDENCE_CATEGORY_META.map((category) => ({
       key: category.key,
       label: category.label,
       items: visible.filter(
-        (item) => item.category === category.key && !isNew(item),
+        (item) => item.category === category.key && !isNew(item) && !isOnBoard(item),
       ),
     })),
+    { key: 'board', label: 'Trên bảng', items: visible.filter(isOnBoard) },
   ].filter((section) => section.items.length > 0);
 
   return (
@@ -146,6 +149,7 @@ export function EvidenceLibraryPanel({
                   key={item.id}
                   item={item}
                   isNew={section.key === 'new'}
+                  isOnBoard={section.key === 'board'}
                   pick={
                     !pickedIds || item.category === 'character'
                       ? null
@@ -162,10 +166,10 @@ export function EvidenceLibraryPanel({
         </ul>
       )}
 
-      {onBoardCount > 0 && (
+      {onBoardIds.length > 0 && (
         <p className="mt-5 flex items-start gap-2 text-sm text-ink-muted">
           <Pin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          {onBoardCount} tài liệu đang ở trên bảng. Mở thẻ rồi bấm “Bỏ ghim” để đưa về đây.
+          {onBoardIds.length} tài liệu đang ở trên bảng. Mở ra rồi bấm “Bỏ ghim” để gỡ khỏi bảng.
         </p>
       )}
       {lockedCount > 0 && (
@@ -181,12 +185,13 @@ export function EvidenceLibraryPanel({
 interface LibraryRowProps {
   item: UnlockedPlayerEvidenceDTO;
   isNew: boolean;
+  isOnBoard: boolean;
   pick: 'candidate' | 'chosen' | null;
   onOpenViewer: (id: string) => void;
   onTogglePin: (id: string) => void;
 }
 
-function LibraryRow({ item, isNew, pick, onOpenViewer, onTogglePin }: LibraryRowProps) {
+function LibraryRow({ item, isNew, isOnBoard, pick, onOpenViewer, onTogglePin }: LibraryRowProps) {
   const isCharacter = item.category === 'character';
 
   return (
@@ -233,16 +238,23 @@ function LibraryRow({ item, isNew, pick, onOpenViewer, onTogglePin }: LibraryRow
             </span>
           )}
         </span>
+        {isOnBoard && (
+          <span className="shrink-0 rounded-full border border-hairline-strong px-2.5 py-0.5 text-xs leading-5 text-ink-secondary">
+            Trên bảng
+          </span>
+        )}
       </button>
-      <button
-        type="button"
-        onClick={() => onTogglePin(item.id)}
-        aria-label={`Ghim ${item.title} lên bảng`}
-        title="Ghim lên bảng"
-        className="flex w-12 shrink-0 items-center justify-center rounded-r-[10px] border-l border-hairline text-ink-secondary transition-colors hover:bg-slate-hover hover:text-brass"
-      >
-        <Pin className="h-5 w-5" aria-hidden="true" />
-      </button>
+      {!isOnBoard && (
+        <button
+          type="button"
+          onClick={() => onTogglePin(item.id)}
+          aria-label={`Ghim ${item.title} lên bảng`}
+          title="Ghim lên bảng"
+          className="flex w-12 shrink-0 items-center justify-center rounded-r-[10px] border-l border-hairline text-ink-secondary transition-colors hover:bg-slate-hover hover:text-brass"
+        >
+          <Pin className="h-5 w-5" aria-hidden="true" />
+        </button>
+      )}
     </li>
   );
 }

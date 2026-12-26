@@ -10,11 +10,12 @@ const evidence = (id: string, title: string, category: string, status = 'VIEWED'
 const render = (
   evidenceItems: PlayerEvidenceDTO[],
   evidenceStates: Record<string, SessionEvidenceState> = {},
+  onBoardIds: string[] = [],
 ) =>
   renderToStaticMarkup(
     createElement(EvidenceLibraryPanel, {
       evidenceItems,
-      onBoardCount: 0,
+      onBoardIds,
       evidenceStates,
       onOpenViewer: () => undefined,
       onTogglePin: () => undefined,
@@ -43,6 +44,27 @@ describe('EvidenceLibraryPanel', () => {
 
     expect(state(null)).toContain('MỚI');
     expect(state('2026-12-25T00:00:00.000Z')).not.toContain('MỚI');
+  });
+
+  it('keeps documents on the board listed last, without a pin button or a new mark', () => {
+    const markup = render(
+      [
+        evidence('nv01', 'Bà Mai', 'character', 'NEW'),
+        evidence('ev001', 'Sổ trực', 'documents_records'),
+        evidence('ev002', 'Ảnh cổng sau', 'scene_photos', 'NEW'),
+      ],
+      {},
+      ['nv01', 'ev001'],
+    );
+
+    expect(markup).toContain('Tất cả (3)');
+    expect(markup).toContain('Mới (1)');
+    expect(markup).toContain('Trên bảng (2)');
+    expect(markup.indexOf('Trên bảng (2)')).toBeGreaterThan(markup.indexOf('Ảnh cổng sau'));
+    expect(markup.indexOf('Sổ trực')).toBeGreaterThan(markup.indexOf('Trên bảng (2)'));
+    expect(markup.match(/aria-label="Ghim /g)).toHaveLength(1);
+    expect(markup.match(/MỚI/g)).toHaveLength(1);
+    expect(markup).toContain('2 tài liệu đang ở trên bảng.');
   });
 
   it('only counts locked documents, without listing them', () => {

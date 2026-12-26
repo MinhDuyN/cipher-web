@@ -12,8 +12,8 @@ const EVIDENCE_OPERATIONS = [
   },
   {
     name: 'Ghim, bỏ ghim',
-    mouse: 'Tài liệu ghim ra bảng thì rời khỏi Hồ sơ. Mở thẻ rồi bấm “Bỏ ghim” để đưa về Hồ sơ.',
-    touch: 'Tài liệu ghim ra bảng thì rời khỏi Hồ sơ. Mở thẻ rồi bấm “Bỏ ghim” để đưa về Hồ sơ.',
+    mouse: 'Tài liệu ghim ra bảng vẫn có trong Hồ sơ, ở nhóm “Trên bảng”. Mở ra rồi bấm “Bỏ ghim” để gỡ khỏi bảng.',
+    touch: 'Tài liệu ghim ra bảng vẫn có trong Hồ sơ, ở nhóm “Trên bảng”. Mở ra rồi bấm “Bỏ ghim” để gỡ khỏi bảng.',
   },
   {
     name: 'Nộp chứng cứ',

@@ -939,12 +939,13 @@ function RoomPreviewWorkspace({
       (part) => (states[part.id]?.status ?? 'PINNED') === 'PINNED',
     );
 
-  // Ghim ra bảng thì rời khỏi Hồ sơ, bỏ ghim thì quay lại.
-  const libraryItems = evidenceItems.filter(
-    (item) => !isUnlockedEvidence(item) || !isOnBoard(boardState.evidenceStates, item.id),
-  );
-  const newEvidenceCount = libraryItems.filter(
-    (item) => isUnlockedEvidence(item) && isUnread(item, boardState.evidenceStates[item.id]),
+  const onBoardIds = unlockedEvidence
+    .filter((item) => isOnBoard(boardState.evidenceStates, item.id))
+    .map((item) => item.id);
+  // Thẻ nhân vật tự ghim khi chưa đọc, nên chỉ đếm tài liệu chưa ở trên bảng.
+  const newEvidenceCount = unlockedEvidence.filter(
+    (item) =>
+      !onBoardIds.includes(item.id) && isUnread(item, boardState.evidenceStates[item.id]),
   ).length;
 
   useEffect(() => {
@@ -1250,15 +1251,9 @@ function RoomPreviewWorkspace({
     if (!target) return;
 
     playPaperSound();
-    // Mở từ Hồ sơ chỉ đưa thẻ ra bảng, thẻ vẫn "MỚI"; bấm vào thẻ trên bảng mới hết.
+    // Mở từ đâu cũng tự ghim lên bảng và hết "MỚI".
     commitBoardState((prev) =>
-      updateBoardEvidenceStatus(
-        prev,
-        id,
-        'PINNED',
-        new Date().toISOString(),
-        isOnBoard(prev.evidenceStates, id),
-      ),
+      updateBoardEvidenceStatus(prev, id, 'PINNED', new Date().toISOString(), true),
     );
     setSelectedEvidenceId(id);
     setViewerEvidenceId(id);
@@ -1667,9 +1662,9 @@ function RoomPreviewWorkspace({
 
         {activePanel === 'library' && (
           <EvidenceLibraryPanel
-            evidenceItems={libraryItems}
+            evidenceItems={evidenceItems}
             pickedIds={pickedIds}
-            onBoardCount={evidenceItems.length - libraryItems.length}
+            onBoardIds={onBoardIds}
             evidenceStates={boardState.evidenceStates}
             onOpenViewer={handleReadDocument}
             onTogglePin={handleTogglePin}
