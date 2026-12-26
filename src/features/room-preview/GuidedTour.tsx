@@ -36,7 +36,7 @@ const STEPS: readonly { target: TourTarget; title: string; body: ReactNode }[] =
   {
     target: 'mission',
     title: 'Nhiệm vụ',
-    body: 'Câu hỏi bạn đang phải giải nằm ở đây. Bấm vào để xem cả chặng. Có đáp án rồi thì bấm “Trả lời”.',
+    body: 'Câu hỏi bạn đang phải giải nằm ở đây. Có đáp án rồi thì bấm “Trả lời”. Câu nào cần chứng cứ thì bấm ô trống trong khung trả lời, mở tài liệu bạn chọn rồi nhấn giữ con dấu.',
   },
   {
     target: 'library',

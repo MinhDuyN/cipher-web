@@ -13,6 +13,7 @@ describe('GuidedTour', () => {
     const markup = renderToStaticMarkup(createElement(GuidedTour, { onFinish: () => undefined }));
     expect(markup).toContain('Bước 1/4');
     expect(markup).toContain('Nhiệm vụ');
+    expect(markup).toContain('con dấu');
     expect(markup).toContain('Bỏ qua');
   });
 

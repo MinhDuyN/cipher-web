@@ -19,7 +19,7 @@ export const HOW_TO_PLAY_STEPS: HowToPlayStep[] = [
     stepNumber: '03',
     title: 'Ghép bằng chứng thành lập luận',
     description:
-      'Nối ít nhất hai dữ kiện độc lập để trả lời câu hỏi của nhiệm vụ. Chọn bằng chứng chỉ khi hồ sơ thực sự hỗ trợ lập luận.',
+      'Nối các dữ kiện để trả lời câu hỏi của nhiệm vụ. Chọn bằng chứng chỉ khi hồ sơ thực sự hỗ trợ lập luận.',
     detail: 'Có câu cần kèm chứng cứ. Trả lời sai hoặc mở gợi ý sẽ bị trừ điểm; số điểm ghi ngay cạnh nút.',
   },
   {
