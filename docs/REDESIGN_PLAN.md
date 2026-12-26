@@ -140,7 +140,7 @@ Giữ nguyên `server/engine.mjs`, `server/server.mjs`, `server/assets.mjs`, `se
 
 | Khóa lưu | Nội dung |
 |---|---|
-| `cipher:investigation:<caseId>` | Phiên chơi, hết hạn sau 60 phút không hoạt động |
+| `cipher:investigation:<caseId>` | Phiên chơi, hết hạn sau 30 ngày không hoạt động |
 | `cipher_ev_highlights_v1:<caseId>` | Đoạn tô sáng |
 | `cipher:reader-tip-seen` | Đã xem mẹo tô sáng (thêm ở giai đoạn 3) |
 | `cipher_detective_notebook_v1:<caseId>` | Sổ tay |
@@ -400,7 +400,7 @@ Sau mỗi giai đoạn: chạy kiểm tra kiểu, test giao diện, test máy ch
 | # | Vấn đề | Quyết định |
 |---|---|---|
 | 1 | Mở tài liệu tự ghim lên bảng | **Giữ như hiện nay.** Tài liệu đã gỡ sẽ được ghim lại khi mở lần nữa. |
-| 2 | Thời hạn 60 phút của phiên | **Giữ**, ghi rõ cho người chơi. Hạn tính từ lần lưu gần nhất, không phải tổng thời gian chơi. |
+| 2 | Thời hạn 30 ngày của phiên | **Đổi** ngày 26/12/2026 (trước đó ngắn hơn), bằng thời hạn cookie của link mời; ghi rõ cho người chơi. Hạn tính từ lần lưu gần nhất, không phải tổng thời gian chơi. |
 | 3 | Số thứ tự câu hỏi "Câu 2/4" | **Hiện.** Chỉ đọc giá trị API đã có. |
 | 4 | Số điểm bị trừ | **Hiện số cụ thể.** Máy chủ gửi thêm mức trừ từ `penalty` của vụ án. |
 | 5 | Font | **Đóng gói cùng dự án** bằng gói `@fontsource/*`. |

@@ -16,7 +16,7 @@ export function ExitSessionDialog({
   return (
     <Dialog title="Bạn muốn làm gì tiếp?" closeLabel="Tiếp tục điều tra" onClose={onContinue}>
       <p className="text-base leading-[26px] text-ink-secondary">
-        Tiến trình được lưu trên trình duyệt này. Quay lại trong vòng 60 phút để chơi tiếp;
+        Tiến trình được lưu trên trình duyệt này. Quay lại trong vòng 30 ngày để chơi tiếp;
         lâu hơn, vụ án sẽ bắt đầu lại từ đầu.
       </p>
       <div className="mt-5 grid gap-2.5">

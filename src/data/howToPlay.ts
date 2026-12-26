@@ -27,6 +27,6 @@ export const HOW_TO_PLAY_STEPS: HowToPlayStep[] = [
     title: 'Thu hẹp nghi phạm và kết án',
     description:
       'Mỗi lần trả lời có căn cứ sẽ mở thêm một lát cắt mới. Tiếp tục loại trừ các giả thuyết mâu thuẫn cho đến khi chốt lời giải cuối.',
-    detail: 'Tiến trình được giữ trên trình duyệt này trong 60 phút kể từ lần chơi gần nhất.',
+    detail: 'Tiến trình được giữ trên trình duyệt này trong 30 ngày kể từ lần chơi gần nhất.',
   },
 ];

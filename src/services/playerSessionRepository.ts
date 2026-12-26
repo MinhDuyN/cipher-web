@@ -650,7 +650,8 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
 export type ServerView = GameView;
 
 const RESUME_STORAGE_PREFIX = 'cipher:investigation:';
-const RESUME_TTL_MS = 60 * 60 * 1000;
+/** Bằng thời hạn cookie của link mời. */
+const RESUME_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 interface StoredResumeRecord {
   sessionId: string;

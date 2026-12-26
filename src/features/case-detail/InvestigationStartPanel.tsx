@@ -46,7 +46,7 @@ export function InvestigationStartPanel({
       <p className="mt-3 text-sm leading-[22px] text-ink-secondary">
         {progress
           ? `Đang dở: ${formatProgress(progress)}.`
-          : 'Không cần đăng ký. Tiến trình được giữ trên trình duyệt này trong 60 phút kể từ lần chơi gần nhất.'}
+          : 'Không cần đăng ký. Tiến trình được giữ trên trình duyệt này trong 30 ngày kể từ lần chơi gần nhất.'}
       </p>
     </div>
   );

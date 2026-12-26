@@ -115,6 +115,7 @@ describe('findSavedProgress', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   const MINUTE = 60_000;
+  const DAY = 24 * 60;
   const record = (sessionId: string, minutesAgo: number, introSeen = true) =>
     JSON.stringify({
       sessionId,
@@ -150,7 +151,7 @@ describe('findSavedProgress', () => {
 
   it('chọn phiên gần nhất còn hạn và không ghi gì vào bộ nhớ', async () => {
     const storage = stub(
-      { a: record('sa', 30), b: record('sb', 5), c: record('sc', 61), d: 'hỏng' },
+      { a: record('sa', 30), b: record('sb', 5), c: record('sc', 30 * DAY + 1), d: 'hỏng' },
       { sa: {}, sb: { stage: 1, score: 900, task: { index: 2, count: 4 } }, sc: {} },
     );
     await expect(findSavedProgress(['a', 'b', 'c', 'd'])).resolves.toEqual({
@@ -164,10 +165,15 @@ describe('findSavedProgress', () => {
     expect(storage.removeItem).not.toHaveBeenCalled();
   });
 
+  it.each([61, 29 * DAY])('nghỉ %i phút vẫn chơi tiếp được với đúng điểm', async (minutes) => {
+    stub({ a: record('sa', minutes) }, { sa: { score: 850 } });
+    await expect(findSavedProgress(['a'])).resolves.toMatchObject({ caseSlug: 'a', score: 850 });
+  });
+
   it('bỏ qua phiên hết hạn, chưa qua lời dẫn, đã xong, đã thua hoặc đã mất', async () => {
     stub(
       {
-        expired: record('s1', 60),
+        expired: record('s1', 30 * DAY),
         fresh: record('s2', 1, false),
         done: record('s3', 1),
         lost: record('s4', 1),
