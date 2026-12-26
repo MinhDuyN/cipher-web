@@ -136,7 +136,9 @@ export function DocumentViewerModal({
     useState<FloatingSelectionState | null>(null);
   const [quickNoteComposerOpen, setQuickNoteComposerOpen] = useState(false);
   const [quickNoteComment, setQuickNoteComment] = useState('');
-  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
+  /** Việc đang chờ người chơi đồng ý bỏ ghi chú viết dở; `null` là không hỏi gì. */
+  const [pendingDiscard, setPendingDiscard] = useState<{ then?: () => void } | null>(null);
+  const selectionToolbarRef = useRef<HTMLDivElement | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   const readingContainerRef = useRef<HTMLDivElement | null>(null);
@@ -271,17 +273,33 @@ export function DocumentViewerModal({
   }, [savedNotice]);
 
   const discardQuickNote = () => {
-    setConfirmingDiscard(false);
+    setPendingDiscard(null);
     setSelectionToolbar(null);
     setQuickNoteComposerOpen(false);
     setQuickNoteComment('');
   };
 
-  /** Đang viết dở thì hỏi lại, ô trống thì đóng ngay. */
-  const handleCloseQuickNote = () => {
-    if (quickNoteComposerOpen && quickNoteComment.trim()) setConfirmingDiscard(true);
-    else discardQuickNote();
+  /** Đang viết dở thì hỏi lại, ô trống thì đóng ngay. `then` là việc làm tiếp sau khi đóng ô. */
+  const handleCloseQuickNote = (then?: () => void) => {
+    if (quickNoteComposerOpen && quickNoteComment.trim()) {
+      // Đang hỏi thì giữ việc đầu tiên: nhả chuột sau khi giữ con dấu cũng tính là bấm ra nền.
+      setPendingDiscard((current) => current ?? { then });
+      return;
+    }
+    discardQuickNote();
+    then?.();
   };
+
+  // Ô ghi chú cao hơn thanh công cụ, nên đo rồi đẩy lại cho nằm trọn trong màn hình.
+  useLayoutEffect(() => {
+    const toolbar = selectionToolbarRef.current;
+    if (!toolbar) return;
+    toolbar.style.marginTop = '';
+    if (selectionToolbar?.docked) return;
+    const { top, bottom } = toolbar.getBoundingClientRect();
+    const shift = Math.max(8 - top, Math.min(0, window.innerHeight - 8 - bottom));
+    toolbar.style.marginTop = `${shift}px`;
+  }, [selectionToolbar, quickNoteComposerOpen]);
 
   const dialogRef = useDialogFocus<HTMLDivElement>(() => {
     if (selectionToolbar) {
@@ -609,7 +627,7 @@ export function DocumentViewerModal({
       return {
         label: `Mục ${word}`,
         title: sibling.title,
-        go: () => onSelectDocument?.(sibling.id),
+        go: () => handleCloseQuickNote(() => onSelectDocument?.(sibling.id)),
       };
     }
     const neighbor = direction === 1 ? nextDocument : previousDocument;
@@ -617,7 +635,7 @@ export function DocumentViewerModal({
       ? {
           label: `${isCharacter ? 'Người' : 'Tài liệu'} ${word}`,
           title: neighbor.title,
-          go: () => onSelectDocument?.(neighbor.id),
+          go: () => handleCloseQuickNote(() => onSelectDocument?.(neighbor.id)),
         }
       : null;
   };
@@ -647,10 +665,7 @@ export function DocumentViewerModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Trình đọc tài liệu — ${item.code}`}
-      onClick={() => {
-        setSelectionToolbar(null);
-        onClose();
-      }}
+      onClick={() => handleCloseQuickNote(onClose)}
     >
       <div
         className={[
@@ -741,7 +756,7 @@ export function DocumentViewerModal({
             )}
             {isPinned ? 'Bỏ ghim' : 'Ghim'}
           </Button>
-          <Button variant="icon" onClick={onClose} aria-label="Đóng tài liệu">
+          <Button variant="icon" onClick={() => handleCloseQuickNote(onClose)} aria-label="Đóng tài liệu">
             <X className="h-5 w-5" aria-hidden="true" />
           </Button>
         </header>
@@ -857,7 +872,7 @@ export function DocumentViewerModal({
         )}
 
         {sealTarget && onSeal && onRemoveSeal && !isCharacter && (
-          <SealStrip key={item.id} target={sealTarget} onSeal={onSeal} onRemove={onRemoveSeal} />
+          <SealStrip key={item.id} target={sealTarget} onSeal={() => handleCloseQuickNote(onSeal)} onRemove={onRemoveSeal} />
         )}
 
         {(previousStep || nextStep) && (
@@ -895,6 +910,7 @@ export function DocumentViewerModal({
       {/* Floating Selection Toolbar: Tô sáng & Ghi chú nhanh */}
       {selectionToolbar && (
         <div
+          ref={selectionToolbarRef}
           data-no-zoom="true"
           style={
             selectionToolbar.docked
@@ -959,7 +975,7 @@ export function DocumentViewerModal({
                 </span>
                 <button
                   type="button"
-                  onClick={handleCloseQuickNote}
+                  onClick={() => handleCloseQuickNote()}
                   aria-label="Đóng ghi chú"
                   className="-my-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-secondary hover:bg-slate-hover hover:text-ink-primary"
                 >
@@ -997,15 +1013,18 @@ export function DocumentViewerModal({
         </div>
       )}
 
-      {confirmingDiscard && (
+      {pendingDiscard && (
         // Bấm trong hộp hỏi không được lan ra nền, vì bấm nền là đóng tài liệu.
         <div onClick={(event) => event.stopPropagation()}>
           <ConfirmDialog
             title="Bỏ phần đang viết?"
             confirmLabel="Bỏ ghi chú"
             cancelLabel="Viết tiếp"
-            onConfirm={discardQuickNote}
-            onCancel={() => setConfirmingDiscard(false)}
+            onConfirm={() => {
+              discardQuickNote();
+              pendingDiscard.then?.();
+            }}
+            onCancel={() => setPendingDiscard(null)}
           >
             <p>Ghi chú bạn đang viết chưa được lưu vào Sổ tay.</p>
           </ConfirmDialog>
