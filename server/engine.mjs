@@ -41,6 +41,34 @@ const devicesOf = (c, s) => {
   return devices.length > 0 ? { devices } : {};
 };
 
+// Đáp án và lời giải thích từng câu. Chỉ gọi cho chặng đã xong.
+const reviewsOf = (c, stage, stageIndex) => {
+  const evidenceNames = (ids) => ids
+    .map(id => c.evidence.find(e => e.id === id && e.stage <= stageIndex))
+    .filter(Boolean).map(e => `${e.code} ${e.title}`);
+  const personName = (id) => c.people.find(p => p.id === id)?.name;
+  return stage.tasks.flatMap(t => {
+    if (t.type === 'confront') return t.statements.map(st => {
+      const names = evidenceNames(st.answer);
+      return {
+        question: `${personName(t.person) ?? 'Người khai'} khai: “${st.text}”`,
+        conclusion: 'Lời khai này không đúng.',
+        ...(names.length > 0 ? { proof: `Bác được bằng${names.length > 1 ? ' một trong các tài liệu' : ''}: ${names.join('; ')}` } : {}),
+        explain: st.explain ?? t.explain,
+      };
+    });
+    const choice = t.type === 'person' ? personName(t.answer) : t.options?.find(o => o.id === t.answer)?.label;
+    const conclusion = [personName(t.suspectAnswer), choice].filter(Boolean).join(': ');
+    const names = evidenceNames(t.submitEvidence?.ids ?? []);
+    return [{
+      question: t.question,
+      ...(conclusion ? { conclusion } : {}),
+      ...(names.length > 0 ? { proof: `Chứng cứ: ${names.join('; ')}` } : {}),
+      explain: t.explain,
+    }];
+  });
+};
+
 export function view(c, s) {
   const t = s.done ? null : task(c, s);
   if (s.lost) s.done = false;
@@ -86,7 +114,9 @@ export function view(c, s) {
       hints: hints.slice(0, used), hintsLeft: hints.length - used,
     },
     recaps: c.stages.slice(0, s.done ? c.stages.length : s.stage)
-      .map(({ title, outro, explain }) => ({ title, outro, explain })),
+      .map((stage, index) => ({
+        title: stage.title, outro: stage.outro, explain: stage.explain, reviews: reviewsOf(c, stage, index),
+      })),
     ending: s.done ? c.ending : null,
   };
 }

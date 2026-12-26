@@ -64,6 +64,8 @@ Thử trên bản sao tạm của `main`, cổng 3901 tới 3903, cơ sở dữ 
 
 **A7, sửa thêm theo yêu cầu của chủ dự án sau đợt đầu: xong.** Đang viết ghi chú nhanh mà bấm nền tối, dấu X của tài liệu, nút chuyển tài liệu hoặc niêm phong chứng cứ thì cũng hỏi lại; "Bỏ ghi chú" rồi mới làm tiếp việc đó. Ô ghi chú tự đẩy vào trong khi bôi đen chữ sát mép trên, đã đo ở 1440×900 và 1024×600. Chạy lại mọi lệnh kiểm: 393 và 47 test đạt.
 
+**A4, đổi theo quyết định của chủ dự án ngày 26/12/2026.** Không còn khung giải thích sau từng câu đúng: hiện "CHÍNH XÁC" rồi tự sang câu kế. Lời giải thích chuyển vào nút "Xem giải thích" ở màn cuối chặng và "Xem giải thích từng câu" ở màn kết, kèm đáp án và chứng cứ. Lý do: tham khảo DOSSIER và Case404, đỡ ngắt mạch và đỡ lộ trước manh mối. Máy chủ chỉ gửi phần này cho chặng đã xong.
+
 ## Dung lượng ở vụ 1
 
 Kịch bản: vào phòng, ghim hết, mở lại tài liệu 6 lần, đúng 1 câu, tải lại trang. Khi tải lại, file trong `/assets/` tải 0 byte qua mạng, nên cache đang bật.

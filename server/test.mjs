@@ -131,6 +131,33 @@ test('chơi hết fixture bổ sung hồ sơ, không lộ đáp án', () => {
   assert.equal(s.score, 1250);
 });
 
+test('lời giải thích từng câu chỉ gửi khi đã xong chặng, không nhắc tài liệu chặng sau', () => {
+  const c = createSupplementEngineFixture();
+  c.stages[0].tasks[0].explain = 'Ổ khóa không có vết cạy.';
+  c.stages[1].tasks[1].statements[0].explain = 'Camera quay được Nam quay lại.';
+  c.stages[1].tasks[1].statements[0].answer = ['s2', 's1'];
+  const s = newState(c);
+  a.open(c, s, { folderId: 'hs1' });
+  assert.deepEqual(view(c, s).recaps, []);
+  a.answer(c, s, { taskId: 't1', choice: 'key' });
+  assert.deepEqual(view(c, s).recaps.map(r => r.reviews), [[{
+    question: 'Cửa kho mở bằng cách nào?',
+    conclusion: 'Mở bằng chìa khóa dự phòng',
+    explain: 'Ổ khóa không có vết cạy.',
+  }]]);
+  a.answer(c, s, { taskId: 't2', choice: 'nam' });
+  assert.equal(view(c, s).recaps.length, 1);
+  assert.doesNotMatch(JSON.stringify(view(c, s)), /Camera quay được Nam/);
+  a.open(c, s, { folderId: 'hs1' });
+  a.answer(c, s, { taskId: 't3', statement: 1, evidenceId: 's2' });
+  assert.deepEqual(view(c, s).recaps[1].reviews[1], {
+    question: 'Trần Văn Nam khai: “Khóa cửa xong tôi về nhà và không quay lại.”',
+    conclusion: 'Lời khai này không đúng.',
+    proof: 'Bác được bằng một trong các tài liệu: EV02 Camera đầu hẻm; EV01 Biên bản N1',
+    explain: 'Camera quay được Nam quay lại.',
+  });
+});
+
 test('mật khẩu khóa nhiệm vụ và hồ sơ, task password tiến sang chặng kế tiếp', () => {
   const c = {
     id: 'password-case',

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { StoryFrame } from '@/features/room-preview/StoryFrame';
@@ -17,6 +18,8 @@ interface NarrativeOverlayProps {
   onContinue: () => void;
   /** Có khi còn trang sau: bỏ qua cả chuỗi để vào thẳng bảng. */
   onSkip?: () => void;
+  /** Nút phụ, đứng trước nút đi tiếp. */
+  extraAction?: ReactNode;
 }
 
 export function NarrativeOverlay({
@@ -27,6 +30,7 @@ export function NarrativeOverlay({
   continueLabel,
   onContinue,
   onSkip,
+  extraAction,
 }: NarrativeOverlayProps) {
   return (
     <StoryFrame
@@ -41,6 +45,7 @@ export function NarrativeOverlay({
               Bỏ qua lời dẫn
             </Button>
           )}
+          {extraAction}
           <Button autoFocus onClick={onContinue}>
             {continueLabel}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

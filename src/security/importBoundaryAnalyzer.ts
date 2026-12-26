@@ -146,6 +146,7 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/features/room-preview/DetectiveNotebookModal.tsx',
   'src/features/room-preview/DocumentViewerModal.tsx',
   'src/features/room-preview/EndingSequence.tsx',
+  'src/features/room-preview/StageReview.tsx',
   'src/features/room-preview/DocumentPreview.tsx',
   'src/features/room-preview/EvidenceTemplateDocument.tsx',
   'src/features/room-preview/evidence-templates/DocTable.tsx',

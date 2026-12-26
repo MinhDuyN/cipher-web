@@ -84,6 +84,19 @@ export interface SessionResumeState {
   readonly pendingTransitionStage: number | 'ending' | null;
 }
 
+/** Chặng đã xong: lời kết và từng câu kèm đáp án, lời giải thích. */
+export interface StageRecap {
+  readonly title: string;
+  readonly outro: string;
+  readonly explain: string;
+  readonly reviews: readonly {
+    readonly question: string;
+    readonly conclusion?: string;
+    readonly proof?: string;
+    readonly explain?: string;
+  }[];
+}
+
 export interface SessionGameFlow {
   readonly stage: number;
   readonly stageTitle: string;
@@ -98,7 +111,7 @@ export interface SessionGameFlow {
     readonly transitions: readonly PublicPlayerAssetRef[];
     readonly ending: readonly PlayerAssetRef[];
   };
-  readonly recaps: readonly { title: string; outro: string; explain: string }[];
+  readonly recaps: readonly StageRecap[];
   readonly ending: readonly { title: string; text: string }[] | null;
   readonly task: PlayerTaskView | null;
   readonly result?: {

@@ -117,7 +117,11 @@ export interface GameView {
     requiresSuspect: boolean;
     hints: string[]; hintsLeft: number;
   };
-  recaps: { title: string; outro: string; explain: string }[];
+  /** Chỉ gồm chặng đã xong. `reviews` là từng câu kèm đáp án và lời giải thích. */
+  recaps: {
+    title: string; outro: string; explain: string;
+    reviews: { question: string; conclusion?: string; proof?: string; explain?: string }[];
+  }[];
   ending: null | { title: string; text: string }[];
   result?: { correct?: boolean; unlocked?: boolean; folderId?: string; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string; explain?: string };
 }

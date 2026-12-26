@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { StageReviewButton } from '@/features/room-preview/StageReview';
 import { StoryFrame } from '@/features/room-preview/StoryFrame';
+import type { StageRecap } from '@/services/playerSessionRepository';
 import type { PlayerAssetRef } from '@/types/domain/asset';
 
 interface EndingEntry {
@@ -19,6 +21,7 @@ interface EndingSequenceProps {
   entries: readonly EndingEntry[];
   asset?: PlayerAssetRef;
   score: number;
+  recaps: readonly StageRecap[];
   /** Đóng màn kết, xem lại bảng chứng cứ. */
   onFinish: () => void;
   onExit: () => void;
@@ -64,7 +67,7 @@ function splitParagraph(value: string): string[] {
   return beats;
 }
 
-export function EndingSequence({ entries, asset, score, onFinish, onExit }: EndingSequenceProps) {
+export function EndingSequence({ entries, asset, score, recaps, onFinish, onExit }: EndingSequenceProps) {
   const [activeBeat, setActiveBeat] = useState(0);
   const beats = useMemo<EndingBeat[]>(
     () => entries.flatMap((entry, sectionIndex) => {
@@ -147,6 +150,11 @@ export function EndingSequence({ entries, asset, score, onFinish, onExit }: Endi
           </p>
         )}
       </div>
+      {isLastBeat && (
+        <div className="mt-2 -ml-4">
+          <StageReviewButton recaps={recaps} label="Xem giải thích từng câu" />
+        </div>
+      )}
     </StoryFrame>
   );
 }

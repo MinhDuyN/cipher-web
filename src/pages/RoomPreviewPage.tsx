@@ -45,6 +45,7 @@ import { EvidencePickBar, placeInSlot, type SealTarget } from '@/features/room-p
 import { NewFilesDialog } from '@/features/room-preview/NewFilesDialog';
 import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
+import { StageReviewButton } from '@/features/room-preview/StageReview';
 import { EndingSequence } from '@/features/room-preview/EndingSequence';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
 import {
@@ -667,7 +668,7 @@ function RoomPreviewWorkspace({
       done,
       stageCleared: result.stageCleared,
     };
-    return { correct: true, explain: result.explain };
+    return { correct: true };
   };
 
   const handleAnswerContinue = () => {
@@ -1920,6 +1921,12 @@ function RoomPreviewWorkspace({
           asset={bundle.gameFlow.uiAssets.transitions[activeStory.stage]}
           continueLabel="Vào bảng chứng cứ"
           onContinue={handleContinueStory}
+          extraAction={
+            <StageReviewButton
+              recaps={bundle.gameFlow.recaps.slice(activeStory.stage - 1, activeStory.stage)}
+              label="Xem giải thích"
+            />
+          }
         />
       )}
 
@@ -1928,6 +1935,7 @@ function RoomPreviewWorkspace({
           entries={bundle.gameFlow.ending ?? []}
           asset={bundle.gameFlow.uiAssets.ending[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
           score={bundle.gameFlow.score}
+          recaps={bundle.gameFlow.recaps}
           onFinish={handleContinueStory}
           onExit={() => navigate('/cases')}
         />
