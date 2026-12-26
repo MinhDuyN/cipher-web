@@ -13,7 +13,7 @@ Làm theo [VIEC_CAN_SUA.md](VIEC_CAN_SUA.md), thẳng trên `main`, chưa push.
 | A4 | `f01e40f` | Màn giải thích sau câu đúng |
 | A5 | `fefcdce`, `288cc36` | Câu báo trước; commit thứ hai bổ sung `SCHEMA_EXAMPLES.md` |
 | A6 | `963897d` | Chữ trong "Cách chơi" và hướng dẫn lần đầu |
-| A7 | `0ea680c` | Hỏi lại trước khi bỏ ghi chú nhanh |
+| A7 | `0ea680c`, `899e404` | Hỏi lại trước khi bỏ ghi chú nhanh; commit thứ hai là phần sửa thêm |
 | B1 | `431502c` | Giữ ván 30 ngày |
 | B2 | `800c387` | Nhãn "MỚI" và nhóm "Trên bảng" trong Hồ sơ |
 
@@ -62,6 +62,8 @@ Thử trên bản sao tạm của `main`, cổng 3901 tới 3903, cơ sở dữ 
 
 **B2: xong.** Đọc EV001 từ Hồ sơ rồi đóng: thẻ hết "MỚI", tìm vẫn ra, tab "Tất cả" vẫn 23. Số trên tab "Mới" luôn bằng số trên nút Hồ sơ khi đọc, ghim và bỏ ghim. Nộp chứng cứ từ Hồ sơ chạy ở cả ba vụ.
 
+**A7, sửa thêm theo yêu cầu của chủ dự án sau đợt đầu: xong.** Đang viết ghi chú nhanh mà bấm nền tối, dấu X của tài liệu, nút chuyển tài liệu hoặc niêm phong chứng cứ thì cũng hỏi lại; "Bỏ ghi chú" rồi mới làm tiếp việc đó. Ô ghi chú tự đẩy vào trong khi bôi đen chữ sát mép trên, đã đo ở 1440×900 và 1024×600. Chạy lại mọi lệnh kiểm: 393 và 47 test đạt.
+
 ## Dung lượng ở vụ 1
 
 Kịch bản: vào phòng, ghim hết, mở lại tài liệu 6 lần, đúng 1 câu, tải lại trang. Khi tải lại, file trong `/assets/` tải 0 byte qua mạng, nên cache đang bật.
@@ -89,8 +91,6 @@ Vụ 1 và vụ 3 ở 1440×900, vụ 2 ở 375×812: tới màn kết, rồi "K
 
 ## Thấy nhưng không sửa
 
-1. Bôi đen chữ ở sát mép trên tài liệu rồi chọn "Ghi chú": ô ghi chú tràn lên trên màn hình, che mất dấu X. Có từ trước.
-2. Đang viết ghi chú nhanh mà bấm ra nền tối thì tài liệu đóng, mất chữ, không hỏi (đã thử). Theo mã, dấu X của tài liệu và nút chuyển tài liệu cũng vậy. A7 chỉ yêu cầu Escape và dấu X của ô ghi chú.
-3. Nếu địa chỉ được làm mới đúng lúc đang phát clip thì theo mã, clip có thể quay về đầu. Chỉ xảy ra khi địa chỉ còn dưới 5 phút. Chưa thử.
-4. `docs/REDESIGN_PLAN.md` còn hai chỗ ghi "60 phút" ở phần mô tả hiện trạng cũ (dòng 204, 205). Đã giữ vì mục B1 chỉ cho sửa hai chỗ.
-5. Thiếu `favicon.ico`.
+1. Nếu địa chỉ được làm mới đúng lúc đang phát clip thì theo mã, clip có thể quay về đầu. Chỉ xảy ra khi địa chỉ còn dưới 5 phút. Chưa thử.
+2. `docs/REDESIGN_PLAN.md` còn hai chỗ ghi "60 phút" ở phần mô tả hiện trạng cũ (dòng 204, 205). Đã giữ vì mục B1 chỉ cho sửa hai chỗ.
+3. Thiếu `favicon.ico`.
