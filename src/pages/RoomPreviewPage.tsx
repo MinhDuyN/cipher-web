@@ -26,8 +26,9 @@ import {
 import { ExitSessionDialog } from '@/features/room-preview/ExitSessionDialog';
 import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
 import { RoomMobileNav } from '@/features/room-preview/RoomMobileNav';
-import { PasswordDigitRoller } from '@/features/room-preview/PasswordDigitRoller';
 import { PhonePasscodeInput } from '@/features/room-preview/PhonePasscodeInput';
+import { ChestLock } from '@/features/room-preview/ChestLock';
+import { LockedPhoneDialog } from '@/features/room-preview/LockedPhoneDialog';
 import { PhoneLockScreen } from '@/features/room-preview/devices/PhoneLockScreen';
 import {
   BOARD_CARD_HEIGHT,
@@ -81,6 +82,8 @@ import type {
 } from '@/types/domain';
 import type { ActiveRoomPanel, RoomSettings } from '@/types/roomPreview';
 
+/** Đủ cho nắp tráp mở hoặc màn khóa trượt lên. */
+const UNLOCK_SCENE_MS = 1100;
 const ASSET_CHECK_INTERVAL_MS = 60_000;
 /** Còn ít hơn chừng này thì xin địa chỉ ảnh mới. */
 const ASSET_REFRESH_MARGIN_MS = 5 * 60_000;
@@ -384,6 +387,8 @@ function RoomPreviewWorkspace({
   const [folderPassword, setFolderPassword] = useState('');
   const [folderPasswordError, setFolderPasswordError] = useState<string | null>(null);
   const [isUnlockingFolder, setIsUnlockingFolder] = useState(false);
+  /** Vừa mở đúng mã, đang diễn cảnh nắp tráp hoặc màn khóa mở ra. */
+  const [openedFolderId, setOpenedFolderId] = useState<string | null>(null);
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [detectiveNotes, setDetectiveNotes] = useState<DetectiveNoteEntry[]>(() =>
     loadDetectiveNotebook(initialBundle.session.caseId),
@@ -718,6 +723,7 @@ function RoomPreviewWorkspace({
   const usesDialLock = activePasswordFolder?.lock === 'dial';
 
   const handleClosePasswordModal = () => {
+    if (openedFolderId) return;
     setActivePasswordFolderId(null);
     setFolderPassword('');
     setFolderPasswordError(null);
@@ -743,6 +749,10 @@ function RoomPreviewWorkspace({
         code,
         { folderId: folder.id },
       );
+      if (!deviceIds.has(folder.id) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setOpenedFolderId(folder.id);
+        await new Promise((resolve) => window.setTimeout(resolve, UNLOCK_SCENE_MS));
+      }
       setFolderPassword('');
       setActivePasswordFolderId(null);
       applyUpdatedBundle(updatedBundle);
@@ -752,8 +762,15 @@ function RoomPreviewWorkspace({
         error instanceof Error ? error.message : 'Không thể xác thực mật khẩu.',
       );
     } finally {
+      setOpenedFolderId(null);
       setIsUnlockingFolder(false);
     }
+  };
+
+  const handlePasscodeChange = (value: string) => {
+    setFolderPassword(value);
+    setFolderPasswordError(null);
+    if (value.length === passwordDigitLength) void handleFolderPasswordUnlock(value);
   };
 
   const handleStartNew = async () => {
@@ -1486,29 +1503,46 @@ function RoomPreviewWorkspace({
           {activePasswordFolder.passwordHint}
         </p>
       )}
-      {folderPasswordError && (
-        <p role="alert" className="mt-3 text-center text-sm text-danger">
-          {folderPasswordError}
-        </p>
-      )}
-      <label
-        htmlFor={usesDialLock ? undefined : 'folder-password'}
-        className="mt-4 block text-center text-sm text-ink-secondary"
-      >
-        {usesDialLock ? 'Xoay từng vòng số để đặt mã' : 'Nhập mã khóa'}. Nhập sai không bị trừ điểm.
-      </label>
       {usesDialLock ? (
-        <PasswordDigitRoller value={folderPassword} onChange={setFolderPassword} />
+        <>
+          <ChestLock
+            value={folderPassword}
+            hasError={Boolean(folderPasswordError)}
+            opened={openedFolderId === activePasswordFolder.id}
+            disabled={isUnlockingFolder}
+            onChange={(value) => {
+              setFolderPassword(value);
+              setFolderPasswordError(null);
+            }}
+          />
+          {/* Một chỗ cho cả hướng dẫn và báo lỗi, để tráp không nhảy khi nhập sai. */}
+          <p
+            role={folderPasswordError ? 'alert' : undefined}
+            className={`mt-2 text-center text-sm leading-[22px] ${folderPasswordError ? 'font-semibold text-danger' : 'text-ink-secondary'}`}
+          >
+            {folderPasswordError ?? 'Kéo từng vòng số hoặc bấm mũi tên. Nhập sai không bị trừ điểm.'}
+          </p>
+        </>
       ) : (
-        <PhonePasscodeInput
-          value={folderPassword}
-          onChange={(value) => {
-            setFolderPassword(value);
-            if (folderPasswordError) setFolderPasswordError(null);
-          }}
-          length={passwordDigitLength}
-          hasError={Boolean(folderPasswordError)}
-        />
+        <>
+          {folderPasswordError && (
+            <p role="alert" className="mt-3 text-center text-sm text-danger">
+              {folderPasswordError}
+            </p>
+          )}
+          <label htmlFor="folder-password" className="mt-4 block text-center text-sm text-ink-secondary">
+            Nhập mã khóa. Nhập sai không bị trừ điểm.
+          </label>
+          <PhonePasscodeInput
+            value={folderPassword}
+            onChange={(value) => {
+              setFolderPassword(value);
+              if (folderPasswordError) setFolderPasswordError(null);
+            }}
+            length={passwordDigitLength}
+            hasError={Boolean(folderPasswordError)}
+          />
+        </>
       )}
     </form>
   );
@@ -1731,11 +1765,7 @@ function RoomPreviewWorkspace({
               hint={activePasswordFolder?.passwordHint}
               error={folderPasswordError}
               busy={isUnlockingFolder}
-              onChange={(value) => {
-                setFolderPassword(value);
-                if (folderPasswordError) setFolderPasswordError(null);
-                if (value.length === passwordDigitLength) void handleFolderPasswordUnlock(value);
-              }}
+              onChange={handlePasscodeChange}
               onCancel={handleCloseDevice}
             />
           ) : (
@@ -1838,7 +1868,23 @@ function RoomPreviewWorkspace({
         />
       )}
 
-      {!activeStory && activePasswordFolder && !deviceIds.has(activePasswordFolder.id) && (
+      {!activeStory && activePasswordFolder && !deviceIds.has(activePasswordFolder.id) && !usesDialLock && (
+        <LockedPhoneDialog
+          code={activePasswordFolder.code}
+          title={activePasswordFolder.title}
+          description={activePasswordFolder.description}
+          hint={activePasswordFolder.passwordHint}
+          value={folderPassword}
+          length={passwordDigitLength}
+          error={folderPasswordError}
+          busy={isUnlockingFolder}
+          opened={openedFolderId === activePasswordFolder.id}
+          onChange={handlePasscodeChange}
+          onClose={handleClosePasswordModal}
+        />
+      )}
+
+      {!activeStory && activePasswordFolder && !deviceIds.has(activePasswordFolder.id) && usesDialLock && (
         <Dialog
           eyebrow={`Hồ sơ bị khóa · ${activePasswordFolder.code}`}
           title={activePasswordFolder.title}
@@ -1854,7 +1900,7 @@ function RoomPreviewWorkspace({
                 form="folder-password-form"
                 disabled={folderPassword.length < passwordDigitLength || isUnlockingFolder}
               >
-                {isUnlockingFolder ? 'Đang xác thực…' : 'Mở hồ sơ'}
+                {openedFolderId === activePasswordFolder.id ? 'Đã mở' : isUnlockingFolder ? 'Đang thử mã…' : 'Mở khóa'}
               </Button>
             </>
           }

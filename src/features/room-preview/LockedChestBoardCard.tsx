@@ -103,23 +103,29 @@ export function LockedChestBoardCard({
       {isPhoneLock ? (
         <span
           aria-hidden="true"
-          className="mx-auto mt-3 grid h-[150px] w-[88px] grid-cols-3 content-end justify-items-center gap-x-1 gap-y-2 rounded-[16px] border-2 border-control bg-obsidian px-3 pt-3 pb-4"
+          className="wet-phone-screen mx-auto mt-3 grid h-[164px] w-[88px] grid-cols-3 content-end justify-items-center gap-x-1 gap-y-1.5 overflow-hidden rounded-[17px] border-4 border-[#0b0b0c] px-2.5 pb-4 text-white shadow-[0_0_0_1.5px_#565a60,0_8px_18px_rgb(0_0_0/0.5)]"
         >
-          <Lock className="col-span-3 mb-2 h-5 w-5 text-brass" />
-          {Array.from({ length: 9 }, (_, index) => (
-            <span key={index} className="h-3 w-3 rounded-full bg-control" />
+          <span className="absolute top-1.5 left-1/2 h-1.5 w-6 -translate-x-1/2 rounded-full bg-black" />
+          <Lock className="relative col-span-3 mb-1.5 h-4 w-4" />
+          {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((digit) => (
+            <span
+              key={digit}
+              className="relative flex h-[18px] w-[18px] items-center justify-center rounded-full bg-white/25 text-[10px] leading-none last:col-start-2"
+            >
+              {digit}
+            </span>
           ))}
-          <span className="col-start-2 h-3 w-3 rounded-full bg-control" />
         </span>
       ) : (
         <span
           aria-hidden="true"
-          className="relative mt-3 flex h-[120px] w-full items-center justify-center rounded-md border border-[#93633a] bg-[linear-gradient(160deg,#6b4426,#422817_45%,#28180f)]"
+          className="chest-wood relative mt-3 flex h-[124px] w-full items-end justify-center rounded-[5px] border border-[#150a06] pb-5 shadow-[0_10px_16px_rgb(0_0_0/0.5)]"
         >
-          <span className="absolute inset-x-0 top-0 h-6 rounded-t-md border-b-2 border-[#28180f] bg-[#7a5130]" />
-          <span className="relative mt-3 flex gap-1 rounded-md border border-brass-muted bg-obsidian p-1.5">
+          <span className="absolute inset-x-0 top-9 h-[3px] bg-black/75 shadow-[0_1px_0_rgb(226_160_110/0.35)]" />
+          <span className="chest-steel absolute top-5 left-1/2 h-11 w-7 -translate-x-1/2 rounded-[3px]" />
+          <span className="relative flex gap-[3px] rounded-[5px] bg-[#141617] p-1.5 shadow-[0_0_0_1px_#050505,0_3px_8px_rgb(0_0_0/0.6)]">
             {Array.from({ length: 4 }, (_, index) => (
-              <span key={index} className="h-7 w-5 rounded-[2px] bg-kraft" />
+              <span key={index} className="h-7 w-[18px] rounded-[2px] bg-[linear-gradient(180deg,#2b2e30,#c6cacc_40%_60%,#2b2e30)]" />
             ))}
           </span>
         </span>

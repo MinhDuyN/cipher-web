@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Lock } from 'lucide-react';
+import { Lock, LockOpen } from 'lucide-react';
 
 const KEYS = [
   ['1', ''], ['2', 'ABC'], ['3', 'DEF'],
@@ -13,13 +13,15 @@ interface PhoneLockScreenProps {
   hint?: string;
   error: string | null;
   busy: boolean;
+  /** Vừa mở đúng, chờ màn khóa trượt đi. */
+  unlocked?: boolean;
   /** Đủ số thì máy tự mở, như điện thoại thật. */
   onChange: (value: string) => void;
   onCancel: () => void;
 }
 
 /** Màn hình nhập mật mã của điện thoại. */
-export function PhoneLockScreen({ value, length, hint, error, busy, onChange, onCancel }: PhoneLockScreenProps) {
+export function PhoneLockScreen({ value, length, hint, error, busy, unlocked = false, onChange, onCancel }: PhoneLockScreenProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const update = (next: string) => {
     if (!busy) onChange(next.replace(/\D/g, '').slice(0, length));
@@ -31,7 +33,7 @@ export function PhoneLockScreen({ value, length, hint, error, busy, onChange, on
       type="button"
       onClick={() => update(value + digit)}
       aria-label={`Số ${digit}`}
-      className="flex h-[clamp(54px,9dvh,74px)] w-[clamp(54px,9dvh,74px)] flex-col items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/30 active:bg-white/50"
+      className="flex h-[clamp(54px,9dvh,74px)] w-[clamp(54px,9dvh,74px)] flex-col items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-[background-color,scale] duration-150 hover:bg-white/30 active:scale-95 active:bg-white/60 active:duration-0"
     >
       <span className="text-[30px] leading-8 font-light">{digit}</span>
       {letters && (
@@ -40,10 +42,12 @@ export function PhoneLockScreen({ value, length, hint, error, busy, onChange, on
     </button>
   );
 
+  const LockIcon = unlocked ? LockOpen : Lock;
+
   return (
     <div className="flex min-h-full flex-col items-center justify-evenly gap-3 px-5 py-2 text-center text-white">
       <div className="w-full">
-        <Lock className="mx-auto h-6 w-6" aria-hidden="true" />
+        <LockIcon className="mx-auto h-6 w-6" aria-hidden="true" />
         <label htmlFor="folder-password" className="mt-3 block text-xl leading-7">
           Nhập mật mã
         </label>

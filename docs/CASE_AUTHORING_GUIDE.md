@@ -40,7 +40,7 @@ content/<case-id>/
 Case JSON chứa `id`, `code`, `title`, `place`, `public`, `startScore`, `penalty`, `intro`, `people[]`, `folders[]`, `evidence[]`, `stages[]`, `ending[]` (có thể đặt `"hidden": true` khi cần ẩn tạm thời khỏi danh mục công khai):
 
 - `people[]`: `id`, `name`, `role`, `stage` (chỉ số stage bắt đầu từ 0); nạn nhân có `victim: true`. Người không phải nghi phạm (điều tra viên, nhân chứng độc lập) đặt `suspect: false` để không xuất hiện trong lựa chọn nghi phạm ở modal kết luận.
-- `folders[]`: `id`, `code`, `title` (luôn có folder `characters`); nếu khóa mật khẩu thì thêm `password` (chỉ gồm chữ số, tối đa 8), `lock` (không bắt buộc: `keypad` là bàn phím số, mặc định; `dial` là ổ khóa xoay, chỉ dùng với mã 4 số), `description` (bối cảnh vật thể khóa trong cốt truyện) và `passwordHint` (gợi ý tinh tế).
+- `folders[]`: `id`, `code`, `title` (luôn có folder `characters`); nếu khóa mật khẩu thì thêm `password` (chỉ gồm chữ số, tối đa 8), `lock` (không bắt buộc: `keypad` là mặc định, hiện thành điện thoại đang khóa; `dial` hiện thành tráp gỗ có ổ khóa bốn vòng số, chỉ dùng với mã 4 số), `description` (bối cảnh vật thể khóa trong cốt truyện) và `passwordHint` (gợi ý tinh tế).
 - **Thiết bị (không bắt buộc):** folder có thêm `device` thì hiện ở góc bảng như một máy thật, thay cho folder giấy.
   - `folders[].device`: `phone`, `laptop`, `dvr`, `drive` hoặc `mailbox`.
   - `evidence[].app`: bắt buộc cho mọi tài liệu nằm trong thiết bị, và chỉ dùng ở đó. Nhận `social`, `mail`, `keyboard`, `settings`, `photos`, `chat`, `bank`, `camera`, `files`, `web`.
