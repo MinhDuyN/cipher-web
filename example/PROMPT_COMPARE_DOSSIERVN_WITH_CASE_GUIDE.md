@@ -1,6 +1,6 @@
 # PROMPT — ĐỐI CHIẾU DOSSIERVN DESIGN SNAPSHOT VỚI HƯỚNG DẪN TẠO CASE
 
-Sao chép prompt này khi muốn rà soát và cải tiến `docs/huong-dan-tao-case.html` dựa trên snapshot DossierVN.
+Sao chép prompt này khi muốn rà soát và cải tiến `docs/tao-case.html` dựa trên snapshot DossierVN.
 
 ---
 
@@ -13,7 +13,7 @@ Bạn là **Lead Game Narrative Designer, Detective-Game UX Designer và Case Pi
 Đọc đúng phiên bản hiện tại của các tài liệu sau, không dựa vào trí nhớ hoặc bản trích dẫn cũ:
 
 1. `DOSSIERVN_CASE01_DESIGN_SNAPSHOT.md` — snapshot trải nghiệm đã quan sát trực tiếp.
-2. `docs/huong-dan-tao-case.html` — hướng dẫn tạo case cần đánh giá và có thể chỉnh sửa.
+2. `docs/tao-case.html` — hướng dẫn tạo case cần đánh giá và có thể chỉnh sửa.
 3. `docs/CASE_AUTHORING_GUIDE.md` — quy tắc biên soạn case và giới hạn runtime.
 4. `docs/SCHEMA_EXAMPLES.md` — schema JSON thực tế đang dùng.
 5. `docs/TEMPLATE_CATALOG.md` — các mẫu tài liệu hiện có.
@@ -117,7 +117,7 @@ Sau khi hoàn tất bảng so sánh và tối đa 7 đề xuất:
 
 ### 6. GIAI ĐOẠN D — CHỈNH SỬA SAU KHI ĐƯỢC DUYỆT
 
-Khi tôi phê duyệt (hoặc chỉ rõ các sửa đổi cần thực hiện), hãy chỉnh trực tiếp `docs/huong-dan-tao-case.html` theo các quy tắc:
+Khi tôi phê duyệt (hoặc chỉ rõ các sửa đổi cần thực hiện), hãy chỉnh trực tiếp `docs/tao-case.html` theo các quy tắc:
 
 1. Giữ nguyên bố cục, CSS, JavaScript, navigation, nút Copy, ID của section và prompt không liên quan.
 2. Chỉ sửa đúng các section/prompt đã được phê duyệt.
@@ -148,7 +148,7 @@ Sau khi được duyệt: file HTML đã chỉnh, bản diff, báo cáo kiểm t
 
 ## CÁCH DÙNG
 
-1. Đính kèm snapshot này và bản mới nhất của `docs/huong-dan-tao-case.html`.
+1. Đính kèm snapshot này và bản mới nhất của `docs/tao-case.html`.
 2. Đính kèm thêm `CASE_AUTHORING_GUIDE.md`, `SCHEMA_EXAMPLES.md`, `TEMPLATE_CATALOG.md` nếu muốn kiểm tra tương thích sâu.
 3. Dán toàn bộ prompt ở trên.
 4. Đọc bảng audit và chọn các sửa đổi cần thực hiện.

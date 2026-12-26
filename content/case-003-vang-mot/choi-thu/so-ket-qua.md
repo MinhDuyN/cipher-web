@@ -3,7 +3,7 @@
 > Tài liệu này có lời giải, không đưa cho người chơi.
 
 Ba lượt chơi, mỗi lượt một người chơi mới chỉ đọc file không có đáp án. Người chơi là AI, chưa có người thật chơi thử.
-Bản trả lời: `ket-qua-lan-1.md`, `ket-qua-lan-2.md`, `ket-qua.md` (lượt 3).
+Bản trả lời: `ket-qua-lan-1.md`, `ket-qua-lan-2.md`, `ket-qua.md` (lượt 3). Đã xóa ngày 26/12/2026, còn trong lịch sử git.
 
 ## Tổng quan
 
@@ -65,7 +65,7 @@ Các sửa đổi sau lượt 3 chưa được chơi thử lại từ đầu.
 ## Lượt 4, ngày 25/12/2026
 
 Ba người chơi AI, chơi đúng luật game, có xem ảnh thật và khung hình trích từ hai video. Cả ba đúng 16/16 câu, 0 gợi ý, khó 5/10, lạ 8/10. Không có lỗi chặn chơi.
-Bản trả lời: `ket-qua-lan-4-an.md`, `ket-qua-lan-4-binh.md`, `ket-qua-lan-4-chi.md`.
+Bản trả lời: `ket-qua-lan-4-an.md`, `ket-qua-lan-4-binh.md`, `ket-qua-lan-4-chi.md`. Đã xóa ngày 26/12/2026, còn trong lịch sử git.
 
 | Lỗi | Sửa ở đâu |
 |---|---|

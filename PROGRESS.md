@@ -53,7 +53,7 @@ Kết quả lệnh ngày 25/12/2026: typecheck, build, security:check qua. Vites
 - Đã đối chiếu bằng script: lệnh, đường dẫn, field trong prompt đều có trong project (trừ file do chính quy trình tạo ra).
 - Đã thử trên bản sao dự án: thêm case thứ ba chép từ case-002, không sửa code, validate và 30 test server qua, API liệt kê đủ 3 case.
 - Đã bấm thử trang trong trình duyệt ở 375px và 1100px. Chưa chạy prompt nào với agent thật, đó là việc của giai đoạn 4.
-- `docs/CASE_AUTHORING_GUIDE.md` và `server/README.md` trỏ sang file mới. Hai bản cũ `docs/huong-dan-cipher.html`, `docs/huong-dan-tao-case.html` còn nguyên, chờ chủ dự án quyết xóa hay giữ.
+- `docs/CASE_AUTHORING_GUIDE.md` và `server/README.md` trỏ sang file mới. Hai bản hướng dẫn cũ đã xóa ngày 26/12/2026, còn trong lịch sử git.
 
 ## Giai đoạn 4 đã làm
 

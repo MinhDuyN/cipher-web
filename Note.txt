@@ -1,5 +1,0 @@
-Giữ cho cùng run
-Server
-node server/server.mjs
-Front-end
-pnpm dev

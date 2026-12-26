@@ -1,7 +1,7 @@
 # DOSSIERVN — DESIGN SNAPSHOT
 ## Case 01: Mâm cơm giỗ cuối cùng
 
-**Mục đích:** Lưu lại cách case công khai này dẫn dắt người chơi, phân phối chứng cứ, đặt câu hỏi, dùng gợi ý, xử lý trả lời sai, tổ chức đối chất và khép lại vụ án. Tài liệu này dùng làm benchmark để thiết kế case mới và đối chiếu với quy trình `huong-dan-tao-case.html` của Cipher.
+**Mục đích:** Lưu lại cách case công khai này dẫn dắt người chơi, phân phối chứng cứ, đặt câu hỏi, dùng gợi ý, xử lý trả lời sai, tổ chức đối chất và khép lại vụ án. Tài liệu này dùng làm benchmark để thiết kế case mới và đối chiếu với quy trình `tao-case.html` của Cipher.
 
 **Nguồn:** Các ảnh chụp màn hình do người dùng trực tiếp cung cấp trong một lượt chơi trên DossierVN. Đây là snapshot từ lượt chơi đã hoàn thành, không phải tài liệu nội bộ hoặc schema của DossierVN.
 
