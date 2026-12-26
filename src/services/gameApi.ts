@@ -1,3 +1,4 @@
+import { isAbortError } from '@/services/asyncTypes';
 import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
 import type { DeviceApp, PlayerDevice } from '@/types/domain/evidence';
 
@@ -14,13 +15,28 @@ async function call<T = GameView>(
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
-  const res = await fetch(url, {
+  const init: RequestInit = {
     ...(body === undefined
       ? {}
       : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
     signal,
-  });
-  const data = await res.json() as { error?: unknown };
+  };
+  let res: Response;
+  try {
+    res = await fetch(url, init);
+  } catch (error) {
+    if (isAbortError(error)) throw error;
+    throw new GameApiError(0, 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
+  }
+  let data: { error?: unknown };
+  try {
+    data = await res.json() as { error?: unknown };
+  } catch (error) {
+    if (isAbortError(error)) throw error;
+    // Luôn là mã 0, kể cả khi HTTP 404: đường hầm tắt cũng trả trang HTML 404,
+    // mà mã 404 thật thì khiến ván đang lưu bị xóa.
+    throw new GameApiError(0, 'Máy chủ chưa sẵn sàng. Bạn thử lại sau ít phút.');
+  }
   if (!res.ok) {
     throw new GameApiError(
       res.status,

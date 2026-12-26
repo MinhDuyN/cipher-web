@@ -295,3 +295,47 @@ describe('làm mới địa chỉ ảnh', () => {
     expect(withRefreshedAssets(bundle, { ...fresh, sessionId: 's2' })).toBe(bundle);
   });
 });
+
+describe('lỗi mạng', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const load = (respond: () => Promise<Response>) => {
+    vi.stubGlobal('fetch', vi.fn(respond));
+    return gameApi.load('s1').then(
+      () => { throw new Error('Đáng lẽ phải lỗi'); },
+      (error: unknown) => error,
+    );
+  };
+  const html = (status: number) => async () =>
+    new Response('<!DOCTYPE html><html></html>', { status, headers: { 'content-type': 'text/html' } });
+
+  it('mất mạng thì báo bằng tiếng Việt', async () => {
+    expect(await load(async () => { throw new TypeError('Failed to fetch'); })).toMatchObject({
+      name: 'GameApiError',
+      status: 0,
+      message: 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.',
+    });
+  });
+
+  it.each([502, 404])('trang HTML %i có mã 0, để không xóa ván đang lưu', async (status) => {
+    expect(await load(html(status))).toMatchObject({
+      name: 'GameApiError',
+      status: 0,
+      message: 'Máy chủ chưa sẵn sàng. Bạn thử lại sau ít phút.',
+    });
+  });
+
+  it('lỗi 404 dạng JSON giữ mã và câu chữ của máy chủ', async () => {
+    expect(
+      await load(async () => new Response(JSON.stringify({ error: 'Không tìm thấy phiên chơi' }), { status: 404 })),
+    ).toMatchObject({ name: 'GameApiError', status: 404, message: 'Không tìm thấy phiên chơi' });
+  });
+
+  it('hủy yêu cầu thì ném lại đúng lỗi hủy, cả khi đang đọc phản hồi', async () => {
+    const aborted = new DOMException('Aborted', 'AbortError');
+    expect(await load(async () => { throw aborted; })).toBe(aborted);
+    expect(
+      await load(async () => ({ ok: true, status: 200, json: async () => { throw aborted; } }) as unknown as Response),
+    ).toBe(aborted);
+  });
+});
