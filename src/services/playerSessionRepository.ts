@@ -141,6 +141,13 @@ export interface PlayerSessionBundle {
   readonly gameFlow?: SessionGameFlow;
 }
 
+/** Địa chỉ ảnh mới của một phiên, theo mã tài liệu. */
+export interface RefreshedAssets {
+  readonly sessionId: string;
+  readonly evidence: Readonly<Record<string, readonly PlayerAssetRef[]>>;
+  readonly uiAssets: SessionGameFlow['uiAssets'];
+}
+
 export interface PlayerMissionSubmissionResult extends MissionSubmissionResponse {
   readonly correct: boolean;
   readonly wrongMessage?: string;
@@ -160,6 +167,8 @@ export interface PlayerMissionSubmissionResult extends MissionSubmissionResponse
  * - Preview session state is kept strictly in memory (no localStorage persistence).
  */
 export interface PlayerSessionRepository {
+  /** Chỉ xin lại địa chỉ ảnh sắp hết hạn. Không ghi bản lưu, không đụng tới bảng. */
+  refreshAssets?(sessionId: string, options?: RequestOptions): Promise<RefreshedAssets>;
   startOrLoadPreviewSession(
     caseSlug: string,
     options?: RequestOptions & { forceNew?: boolean },
@@ -1033,7 +1042,54 @@ async function openAvailableFolders(
   }
 }
 
+/** Hạn sớm nhất trong các địa chỉ ảnh có chữ ký; không có ảnh nào thì là vô hạn. */
+export function earliestAssetExpiry(bundle: PlayerSessionBundle): number {
+  const refs: readonly PlayerAssetRef[] = [
+    ...bundle.evidenceItems.flatMap((item) => (item.status === 'LOCKED' ? [] : item.assets)),
+    ...(bundle.gameFlow?.uiAssets.ending ?? []),
+  ];
+  return refs.reduce(
+    (earliest, { expiresAt }) => (expiresAt ? Math.min(earliest, Date.parse(expiresAt)) : earliest),
+    Infinity,
+  );
+}
+
+/** Thay địa chỉ ảnh, giữ nguyên mọi thứ khác. Phiên đã đổi thì trả lại đúng bản đang có. */
+export function withRefreshedAssets(
+  bundle: PlayerSessionBundle,
+  fresh: RefreshedAssets,
+): PlayerSessionBundle {
+  if (bundle.session.id !== fresh.sessionId) return bundle;
+  const { gameFlow } = bundle;
+  return {
+    ...bundle,
+    evidenceItems: bundle.evidenceItems.map((item) => {
+      if (item.status === 'LOCKED') return item;
+      const assets = fresh.evidence[item.id];
+      return assets ? { ...item, assets } : item;
+    }),
+    ...(gameFlow && {
+      gameFlow: {
+        ...gameFlow,
+        uiAssets: {
+          ...fresh.uiAssets,
+          // Xin địa chỉ trước lúc phá án mà nhận sau đó thì chưa có ảnh kết.
+          ending: fresh.uiAssets.ending.length > 0 ? fresh.uiAssets.ending : gameFlow.uiAssets.ending,
+        },
+      },
+    }),
+  };
+}
+
 const serverPlayerSessionRepository: PlayerSessionRepository = {
+  async refreshAssets(sessionId, options) {
+    const view = await gameApi.load(sessionId, options?.signal);
+    return {
+      sessionId: view.sessionId,
+      evidence: Object.fromEntries(view.evidence.map((item) => [item.id, item.assets])),
+      uiAssets: view.case.uiAssets,
+    };
+  },
   async startOrLoadPreviewSession(caseSlug, options) {
     assertNotAborted(options?.signal);
     let record = options?.forceNew ? null : readResumeRecord(caseSlug);

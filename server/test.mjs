@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { actions as a, newState, view } from './engine.mjs';
 import {
+  assetExpiresAt,
   fileEtag,
   getCaseAssetsForCode,
   getCaseMediaAssetsForCode,
@@ -397,6 +398,17 @@ test('bản build chỉ phục vụ file trong dist, không ra tới file case',
     assert.equal(resolveWebFile(join(project, 'chua-build'), '/'), null);
   } finally {
     rmSync(project, { recursive: true, force: true });
+  }
+});
+
+test('hạn địa chỉ ảnh giữ nguyên trong cùng cửa sổ và luôn còn từ 6 tới 12 giờ', () => {
+  const hour = 60 * 60 * 1000;
+  const start = Math.floor(Date.UTC(2026, 11, 26, 5) / (6 * hour)) * 6 * hour;
+  assert.equal(assetExpiresAt(start), assetExpiresAt(start + 6 * hour - 1));
+  assert.notEqual(assetExpiresAt(start), assetExpiresAt(start + 6 * hour));
+  for (let offset = 0; offset < 12 * hour; offset += 7 * 60 * 1000) {
+    const left = assetExpiresAt(start + offset) - (start + offset);
+    assert.ok(left >= 6 * hour && left <= 12 * hour, `còn ${left} ms`);
   }
 });
 

@@ -100,6 +100,16 @@ export function getPublicCaseAsset(contentDir, caseId, assetId, publicCharacterC
   ) ?? null;
 }
 
+const ASSET_WINDOW_MS = 6 * 60 * 60 * 1000;
+
+/**
+ * Hạn của địa chỉ ảnh có chữ ký, làm tròn theo cửa sổ để địa chỉ không đổi ở mỗi phản hồi.
+ * Địa chỉ sống từ 6 tới 12 giờ.
+ */
+export function assetExpiresAt(now = Date.now()) {
+  return (Math.floor(now / ASSET_WINDOW_MS) + 2) * ASSET_WINDOW_MS;
+}
+
 /** ETag theo kích thước và giờ sửa file, dùng chung cho ảnh chứng cứ và bản build. */
 export function fileEtag({ size, mtimeMs }) {
   return `"${size.toString(16)}-${Math.trunc(mtimeMs).toString(16)}"`;

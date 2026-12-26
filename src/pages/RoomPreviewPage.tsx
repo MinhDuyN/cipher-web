@@ -59,6 +59,8 @@ import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
 import { rememberLastPlayedCaseSlug } from '@/services/lastPlayedCase';
 import {
+  earliestAssetExpiry,
+  withRefreshedAssets,
   type PlayerSessionBundle,
 } from '@/services/playerSessionRepository';
 import { playerSessionRepository } from '@/services/playerSessionRepository';
@@ -77,6 +79,10 @@ import type {
   UnlockedPlayerEvidenceDTO,
 } from '@/types/domain';
 import type { ActiveRoomPanel, RoomSettings } from '@/types/roomPreview';
+
+const ASSET_CHECK_INTERVAL_MS = 60_000;
+/** Còn ít hơn chừng này thì xin địa chỉ ảnh mới. */
+const ASSET_REFRESH_MARGIN_MS = 5 * 60_000;
 
 function isUnlockedEvidence(
   item: PlayerEvidenceDTO,
@@ -407,6 +413,51 @@ function RoomPreviewWorkspace({
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
+    };
+  }, []);
+
+  const bundleRef = useRef(bundle);
+  useEffect(() => {
+    bundleRef.current = bundle;
+  }, [bundle]);
+
+  // Tab có thể mở qua đêm. Hỏi giờ đều đặn thay vì hẹn một lần dài, vì máy ngủ làm hẹn bị lệch.
+  useEffect(() => {
+    const controller = new AbortController();
+    let isRefreshing = false;
+    const refreshExpiringAssets = async () => {
+      const current = bundleRef.current;
+      if (isRefreshing || !playerSessionRepository.refreshAssets) return;
+      if (earliestAssetExpiry(current) - Date.now() >= ASSET_REFRESH_MARGIN_MS) return;
+      isRefreshing = true;
+      try {
+        const fresh = await playerSessionRepository.refreshAssets(current.session.id, {
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        setBundle((prev) => withRefreshedAssets(prev, fresh));
+        const pending = pendingCorrectRef.current;
+        if (pending) {
+          pendingCorrectRef.current = {
+            ...pending,
+            bundle: withRefreshedAssets(pending.bundle, fresh),
+          };
+        }
+      } catch {
+        // Im lặng: lượt sau thử lại.
+      } finally {
+        isRefreshing = false;
+      }
+    };
+    const timer = window.setInterval(() => void refreshExpiringAssets(), ASSET_CHECK_INTERVAL_MS);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') void refreshExpiringAssets();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 

@@ -133,7 +133,7 @@ Giữ nguyên `server/engine.mjs`, `server/server.mjs`, `server/assets.mjs`, `se
 - Cách so đáp án, bộ chứng cứ phải khớp, tối đa 2 chứng cứ.
 - Đúng cộng 200; điểm trừ lấy từ `penalty`; về 0 là thua.
 - Điều kiện qua chặng, mở ngăn, mật khẩu; đáp án chỉ nằm trên máy chủ.
-- Các API và địa chỉ tài nguyên có chữ ký, hết hạn sau 15 phút.
+- Các API và địa chỉ tài nguyên có chữ ký, sống từ 6 tới 12 giờ; phòng điều tra tự xin địa chỉ mới trước khi hết hạn.
 - Ngoại lệ đã duyệt: dữ liệu trả về được thêm ba mức điểm trừ để hiển thị (giai đoạn 4). Cách chấm và mức trừ không đổi.
 
 ### 3.4. Lưu tiến độ

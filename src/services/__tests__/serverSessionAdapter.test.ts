@@ -1,6 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  earliestAssetExpiry,
   mapServerViewToPlayerSessionBundle,
+  withRefreshedAssets,
   type ServerView,
 } from '@/services/playerSessionRepository';
 import { gameApi } from '@/services/gameApi';
@@ -218,5 +220,78 @@ describe('server session asset mapping', () => {
     }
     expect(character.isVictim).toBe(true);
     expect(bundle.session.caseId).toBe('case-next');
+  });
+});
+
+describe('làm mới địa chỉ ảnh', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  const asset = (assetId: string, expires: number) => ({
+    assetId,
+    category: 'scene' as const,
+    deliveryType: 'private_signed' as const,
+    deliveryUrl: `/api/sessions/s1/assets/${assetId}?expires=${expires}&token=${'a'.repeat(64)}`,
+    expiresAt: new Date(expires).toISOString(),
+    altText: assetId,
+  });
+  const view = (expires: number, patch: Partial<ServerView> = {}) => ({
+    sessionId: 's1', stage: 0, score: 900, done: false, board: {}, stageTitle: 'Chặng một',
+    case: {
+      id: 'c', code: 'C', title: 'C', stageCount: 1, intro: [],
+      uiAssets: { intro: [], transitions: [], ending: [asset('ending-1', expires + 1000)] },
+    },
+    folders: [], people: [], progress: { viewed: 0, total: 1 },
+    evidence: [{
+      id: 'ev001', code: 'EV001', folder: 'hs01', stage: 0, type: 'photo', title: 'Ảnh', summary: '',
+      documentTypeLabel: '', timestampLabel: '', contentMarkdown: '', isNew: true,
+      assets: [asset('ev1-1', expires)],
+    }],
+    task: null, recaps: [], ending: null,
+    ...patch,
+  }) as unknown as ServerView;
+
+  it('lấy địa chỉ mới từ máy chủ mà không ghi vào bộ nhớ trình duyệt', async () => {
+    const localStorage = { getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn() };
+    const later = Date.now() + 60 * 60 * 1000;
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify(view(later)), { status: 200 }));
+    vi.stubGlobal('window', { localStorage });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.resetModules();
+    const { playerSessionRepository } = await import('@/services/playerSessionRepository');
+
+    const fresh = await playerSessionRepository.refreshAssets?.('s1');
+
+    expect(fresh?.sessionId).toBe('s1');
+    expect(fresh?.evidence.ev001).toEqual([asset('ev1-1', later)]);
+    expect(fresh?.uiAssets.ending).toEqual([asset('ending-1', later + 1000)]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith('/api/sessions/s1', expect.not.objectContaining({ method: 'POST' }));
+    expect(localStorage.setItem).not.toHaveBeenCalled();
+    expect(localStorage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it('chỉ thay địa chỉ ảnh, bỏ qua khi phiên đã khác', () => {
+    const soon = Date.now() + 60_000;
+    const later = soon + 60 * 60 * 1000;
+    const bundle = mapServerViewToPlayerSessionBundle(view(soon));
+    expect(earliestAssetExpiry(bundle)).toBe(soon);
+
+    const fresh = {
+      sessionId: 's1',
+      evidence: { ev001: [asset('ev1-1', later)] },
+      uiAssets: { intro: [], transitions: [], ending: [] },
+    };
+    const updated = withRefreshedAssets(bundle, fresh);
+    const item = updated.evidenceItems[0];
+    if (!item || item.status === 'LOCKED') throw new Error('Expected unlocked evidence');
+    expect(item.assets).toEqual(fresh.evidence.ev001);
+    expect({ ...item, assets: null }).toEqual({ ...bundle.evidenceItems[0], assets: null });
+    // Danh sách ảnh kết rỗng không được xóa ảnh kết đang có.
+    expect(updated.gameFlow).toEqual(bundle.gameFlow);
+    expect(updated.boardState).toBe(bundle.boardState);
+    expect(withRefreshedAssets(bundle, { ...fresh, sessionId: 's2' })).toBe(bundle);
   });
 });

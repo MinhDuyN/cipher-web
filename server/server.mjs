@@ -10,6 +10,7 @@ import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
 import { serveWebApp } from './webApp.mjs';
 import { createShareGuard } from './shareGuard.mjs';
 import {
+  assetExpiresAt,
   fileEtag,
   getCaseAssetsForCode,
   getCaseMediaAssetsForCode,
@@ -71,7 +72,7 @@ const detectiveAssetRef = (caseId, altText) => ({
   deliveryUrl: `/api/assets/public/${caseId}/detective-portrait`, expiresAt: null, altText,
 });
 const privateAssetRef = (asset, sessionId, category, altText) => {
-  const expires = Date.now() + 15 * 60 * 1000;
+  const expires = assetExpiresAt();
   const token = createHmac('sha256', assetSigningSecret)
     .update(`${sessionId}\n${asset.assetId}\n${expires}`)
     .digest('hex');
@@ -291,7 +292,8 @@ const server = createServer(async (req, res) => {
         ...getCaseAssetsForCode(content, c.id, assetCode),
         ...getCaseMediaAssetsForCode(content, c.id, assetCode),
       ].find(item => item.assetId === assetId);
-      return asset ? deliverAsset(req, res, asset, 0) : send(res, 404, { error: 'Không có tư liệu được mở khóa' });
+      const maxAge = Math.max(0, Math.floor((Number(expires) - Date.now()) / 1000));
+      return asset ? deliverAsset(req, res, asset, maxAge) : send(res, 404, { error: 'Không có tư liệu được mở khóa' });
     }
 
     if (root === 'files') {
