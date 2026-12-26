@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { AssetImage } from '@/components/ui/AssetImage';
@@ -135,6 +136,7 @@ export function DocumentViewerModal({
     useState<FloatingSelectionState | null>(null);
   const [quickNoteComposerOpen, setQuickNoteComposerOpen] = useState(false);
   const [quickNoteComment, setQuickNoteComment] = useState('');
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   const readingContainerRef = useRef<HTMLDivElement | null>(null);
@@ -268,10 +270,22 @@ export function DocumentViewerModal({
     return () => window.clearTimeout(timer);
   }, [savedNotice]);
 
+  const discardQuickNote = () => {
+    setConfirmingDiscard(false);
+    setSelectionToolbar(null);
+    setQuickNoteComposerOpen(false);
+    setQuickNoteComment('');
+  };
+
+  /** Đang viết dở thì hỏi lại, ô trống thì đóng ngay. */
+  const handleCloseQuickNote = () => {
+    if (quickNoteComposerOpen && quickNoteComment.trim()) setConfirmingDiscard(true);
+    else discardQuickNote();
+  };
+
   const dialogRef = useDialogFocus<HTMLDivElement>(() => {
     if (selectionToolbar) {
-      setSelectionToolbar(null);
-      setQuickNoteComposerOpen(false);
+      handleCloseQuickNote();
       return;
     }
     onClose();
@@ -945,10 +959,7 @@ export function DocumentViewerModal({
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    setQuickNoteComposerOpen(false);
-                    setSelectionToolbar(null);
-                  }}
+                  onClick={handleCloseQuickNote}
                   aria-label="Đóng ghi chú"
                   className="-my-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-secondary hover:bg-slate-hover hover:text-ink-primary"
                 >
@@ -983,6 +994,21 @@ export function DocumentViewerModal({
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {confirmingDiscard && (
+        // Bấm trong hộp hỏi không được lan ra nền, vì bấm nền là đóng tài liệu.
+        <div onClick={(event) => event.stopPropagation()}>
+          <ConfirmDialog
+            title="Bỏ phần đang viết?"
+            confirmLabel="Bỏ ghi chú"
+            cancelLabel="Viết tiếp"
+            onConfirm={discardQuickNote}
+            onCancel={() => setConfirmingDiscard(false)}
+          >
+            <p>Ghi chú bạn đang viết chưa được lưu vào Sổ tay.</p>
+          </ConfirmDialog>
         </div>
       )}
     </div>
