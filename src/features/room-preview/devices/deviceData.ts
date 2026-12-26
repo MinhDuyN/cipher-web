@@ -1,4 +1,5 @@
 import type { DeviceApp, DeviceKind } from '@/types/domain';
+import { readPhoneClock } from '../evidence-templates/phoneDates';
 
 /*
  * Đọc dữ liệu tài liệu thành dạng các ứng dụng cần. Chỉ là hàm thuần để viết kiểm thử được.
@@ -80,11 +81,14 @@ export interface FlashComment {
 export function readSocialPosts(data: any): {
   owner: string;
   bio: string;
+  /** Trang được chụp lúc nào; thiếu thì để trống. */
+  captured: string;
   posts: SocialPost[];
   flash: FlashComment | null;
 } {
   const chat = inner(data)?.chat ?? data?.chat ?? {};
   const owner = String(chat.me ?? chat.title ?? '');
+  const phone = readPhoneClock(chat.captured);
   const posts: SocialPost[] = [];
   let day = '';
   let bio = '';
@@ -95,7 +99,8 @@ export function readSocialPosts(data: any): {
       continue;
     }
     if (block?.t === 'day') {
-      day = String(block.text ?? '').replace(/^.*?,\s*/, '');
+      const text = String(block.text ?? '').replace(/^.*?,\s*/, '');
+      day = phone?.dayLabel(text) ?? text;
       continue;
     }
     const isOwner = block?.from === 'me';
@@ -118,7 +123,7 @@ export function readSocialPosts(data: any): {
     chat.flash?.sender && chat.flash?.text
       ? { author: String(chat.flash.sender), text: String(chat.flash.text) }
       : null;
-  return { owner, bio, posts: posts.reverse(), flash };
+  return { owner, bio, captured: phone?.note ?? '', posts: posts.reverse(), flash };
 }
 
 export interface CameraEvent {

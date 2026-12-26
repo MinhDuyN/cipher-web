@@ -62,8 +62,32 @@ Bản trả lời: `ket-qua-lan-1.md`, `ket-qua-lan-2.md`, `ket-qua.md` (lượt
 
 Các sửa đổi sau lượt 3 chưa được chơi thử lại từ đầu.
 
+## Lượt 4, ngày 25/12/2026
+
+Ba người chơi AI, chơi đúng luật game, có xem ảnh thật và khung hình trích từ hai video. Cả ba đúng 16/16 câu, 0 gợi ý, khó 5/10, lạ 8/10. Không có lỗi chặn chơi.
+Bản trả lời: `ket-qua-lan-4-an.md`, `ket-qua-lan-4-binh.md`, `ket-qua-lan-4-chi.md`.
+
+| Lỗi | Sửa ở đâu |
+|---|---|
+| Mở đầu ghi "Hai hôm sau", đơn trình báo cho thấy là hôm sau | Tóm tắt và lời dẫn |
+| Lời giải nói mọi người kể đúng những gì bài đăng kể | T0-2 |
+| Lời giải nói trước chuyện Vinh trả lương thợ | T1-2 |
+| "Không ai sửa", trong khi có bình luận sửa lại rồi bị xóa | Đoạn kết |
+| "Bảo chụp" ghi ở lề phải, trên ảnh không có | EV011, đổi sang mặt sau ảnh |
+| "Thẻ tên in sẵn", trên ảnh thẻ để trắng | EV003 |
+| Lời khai đá banh của Vinh không được kiểm | EV014, chủ sân đã xác nhận |
+| Ghế trắng quay lưng, thiếu hoa và điện thoại | Clip EV007, đã tạo lại và soi khung hình |
+
+Các chữ sửa ở lượt này chưa được người chơi mới đọc lại.
+
+## Chơi trong trình duyệt, ngày 25/12/2026
+
+Claude chơi hết ba chặng trên bản dựng mới, tới màn "Khép hồ sơ". Cố ý trả lời sai một câu để xem phần báo sai. Hai clip phát được, nút lùi, tới một khung và chậm 1/4 chạy đúng. Hai mã khóa mở được. Chưa nghe được tiếng.
+Đã sửa: thẻ clip trên bảng ghi "Chưa có tệp phát" dù clip có thật, nay hiện khung phát.
+
 ## Biết mà để nguyên
 
-- Lời khai đá banh của Vinh không được kiểm. Không câu hỏi nào dựa vào nó.
+- Lúc 20:00, điện thoại dựng đứng trong ảnh EV012 nhưng nằm phẳng trong phim EV017.
+- Ảnh lớp trong khung ở EV003 trông khác bản gốc EV011.
 - Cô Khanh nhờ đúng tiệm Bảo quét ảnh và cài máy. Chưa tài liệu nào hỏi vì sao.
 - Tên chặng và tên thiết bị ở chặng 3 nhắc tới tiệm ảnh. Lúc này người chơi phải thu hẹp về một người.

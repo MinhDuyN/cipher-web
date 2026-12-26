@@ -157,6 +157,42 @@ function registerIds(items, kind, file, ids, { optional = false } = {}) {
   }
 }
 
+/** Giờ chụp màn hình phải đúng dạng và không sớm hơn bất kỳ mốc nào trên máy, vì game tính "Hôm qua" từ đó. */
+function checkCaptured(file, label, sourceData) {
+  const key = (day, month, year, clock) => `${year}${month.padStart(2, '0')}${day.padStart(2, '0')}${clock.padStart(5, '0')}`;
+  for (const part of [sourceData, ...(sourceData?.parts ?? [])]) {
+    const phone = part?.data?.chat ?? part?.data;
+    if (phone?.captured === undefined) {
+      if (['mau-tin-nhan-chat', 'mau-cuoc-goi-sms'].includes(part?.mau) && part.data) {
+        addError(file, `${label}: ${part.mau} thiếu captured (lúc chụp màn hình), ví dụ "13/12/2026 09:12"`);
+      }
+      continue;
+    }
+    const match = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})$/.exec(phone.captured);
+    if (!match) {
+      addError(file, `${label}: captured phải có dạng "13/12/2026 09:12"`);
+      continue;
+    }
+    const [, day, month, year, clock] = match;
+    const captured = key(day, month, year, clock);
+    const checkMoment = (dateText, time) => {
+      const found = /(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?/.exec(dateText ?? '');
+      if (!found) {
+        addError(file, `${label}: có captured thì mốc "${dateText}" phải ghi ngày`);
+      } else if (key(found[1], found[2], found[3] ?? year, time ?? '00:00') > captured) {
+        addError(file, `${label}: captured ${phone.captured} sớm hơn mốc ${found[0]} ${time ?? ''}`);
+      }
+    };
+    let date;
+    for (const block of phone.blocks ?? []) {
+      if (block.t === 'day') checkMoment(date = block.text);
+      else if (date && block.time) checkMoment(date, block.time);
+    }
+    for (const [time] of phone.call ?? []) checkMoment(time, /\d{1,2}:\d{2}/.exec(time)?.[0]);
+    for (const [time, sender] of phone.sms ?? []) checkMoment(sender, time);
+  }
+}
+
 function validateStageNumber(value, label, stageCount, file) {
   if (!Number.isInteger(value) || value < 0 || value >= stageCount) {
     addError(file, `${label} phải là chỉ số stage 0–${Math.max(stageCount - 1, 0)}`);
@@ -354,6 +390,7 @@ for (const { name, file, value: c } of parsedCases) {
       for (const ref of mediaRefs(sourceData, `${label}.data.source`)) {
         validateMediaPath(file, ref.label, ref.value, caseIds, c.id);
       }
+      checkCaptured(file, `${label} (${evidence.code})`, sourceData);
       const flash = sourceData?.data?.chat?.flash;
       if (flash !== undefined) {
         if (evidence.app !== 'social') {

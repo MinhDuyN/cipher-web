@@ -158,6 +158,7 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/features/room-preview/evidence-templates/Testimony.tsx',
   'src/features/room-preview/evidence-templates/highlight.tsx',
   'src/features/room-preview/evidence-templates/paper.tsx',
+  'src/features/room-preview/evidence-templates/phoneDates.ts',
   'src/features/room-preview/evidence-templates/planLabels.ts',
   'src/features/room-preview/EvidenceThumb.tsx',
   'src/features/room-preview/EvidenceBoard.tsx',

@@ -183,7 +183,7 @@ Giờ ở EV010 và EV018 phải khớp. Thư gửi mã tới trước phiên đ
 - **EV006:** không có chữ "chủ nhiệm", không ghi tên cô Khanh, không ghi Lâm là bịa.
 - **EV009:** không ghi người đứng sau tài khoản tên Mận.
 - **EV010:** chỉ ghi "trình duyệt web, máy tính, Hòa Khê".
-- **EV003, EV011:** game không hiện ghi chú gắn trên ảnh, nên ngày chụp, chữ bên lề và số người phải nằm ở phần chữ riêng.
+- **EV003, EV011:** game không hiện ghi chú gắn trên ảnh, nên ngày chụp, chữ mặt sau và số người phải nằm ở phần chữ riêng.
 - **EV011:** ảnh trong game chỉ hiện phần mép phải từng bị cắt. Con số 40 nằm trong ghi chú kỹ thuật, để không phụ thuộc vào việc công cụ vẽ đúng số người.
 - **EV013:** không ghi tên Đông ở cả hai trang, chỉ gọi là "bạn mới chuyển vào".
 - **EV014:** cô Khanh không cho tên người cài máy. Bảo chỉ được hỏi như mọi người khác, không ai buộc tội.
@@ -231,7 +231,7 @@ Khi viết tài liệu phải giữ nguyên từng chữ.
 - D. Họ nghe cô chủ nhiệm kể lại từ nhiều năm.
 
 - **Tài liệu chứng minh:** EV004
-- **Giải thích:** Trước bài đăng ngày 05/06, không ai nhắc tới Lâm. Sau đó ai cũng kể đúng những gì bài đăng đã kể, kể cả chỗ sai.
+- **Giải thích:** Trước bài đăng ngày 05/06, không ai nhắc tới Lâm. Đọc xong, ai cũng nhớ ra Lâm, nhớ cả cây phượng mà hồi đó chưa trồng. Rồi mỗi người tự thêm một kỷ niệm.
 - **Báo sai:** Hãy xem ai nói ra chi tiết đó đầu tiên, và vào lúc nào.
 - **Gợi ý 1:** Xếp bài đăng và bình luận theo giờ.
 - **Gợi ý 2:** Trong EV004, bài đăng lúc 19:30 ngày 05/06 có trước mọi bình luận.
@@ -284,7 +284,7 @@ Khi viết tài liệu phải giữ nguyên từng chữ.
 **Câu khai:** "Mình chưa đụng tới một đồng nào của quỹ." (EV002)
 
 - **Đáp án:** EV009
-- **Giải thích:** Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Vinh trả lương thợ và chưa bù lại. Ba khoản còn lại không đi qua anh.
+- **Giải thích:** Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Ba khoản còn lại không đi qua anh.
 - **Báo sai:** Tài liệu này chưa cho biết tiền quỹ đi đâu.
 - **Gợi ý 1:** Quỹ hụt 105 triệu, nhưng không phải do một người.
 - **Gợi ý 2:** Trong EV009, tìm khoản có số tiền khác các khoản kia.
@@ -317,7 +317,7 @@ Khi viết tài liệu phải giữ nguyên từng chữ.
 - **Giải thích:** Sổ có 40 người, ảnh có 40 gương mặt, tưởng là khớp. Nhưng Bảo là học sinh trong sổ và đang cầm máy. Vậy trong ảnh có một người không còn trong sổ.
 - **Báo sai:** Hai con số bằng nhau chưa chắc là cùng những người đó.
 - **Gợi ý 1:** Trong mọi tấm ảnh tập thể đều có một người không hiện mặt.
-- **Gợi ý 2:** Đọc chữ bên lề ảnh ở EV011, rồi tìm tên đó trong sổ EV013.
+- **Gợi ý 2:** Đọc chữ ở mặt sau ảnh trong EV011, rồi tìm tên đó trong sổ EV013.
 
 #### T1-5 · person
 
@@ -463,7 +463,7 @@ Chỉ khi mở được TB-05 mới biết chủ của nó. Gợi ý trên khóa
 
 - **Tên:** Vắng Một
 - **Câu giới thiệu:** Bốn mươi người cùng nhớ về một người bạn đã mất. Nhà trường thì không.
-- **Tóm tắt công khai:** Lớp 12A3 họp mặt sau 20 năm và chừa một ghế trống cho Nguyễn Hoài Lâm. Đúng 20:00, chiếc điện thoại trên ghế sáng lên. Hai hôm sau, quỹ 105 triệu góp cho gia đình Lâm không còn một đồng.
+- **Tóm tắt công khai:** Lớp 12A3 họp mặt sau 20 năm và chừa một ghế trống cho Nguyễn Hoài Lâm. Đúng 20:00, chiếc điện thoại trên ghế sáng lên. Hôm sau mới hay, quỹ 105 triệu góp cho gia đình Lâm không còn một đồng.
 
 ### Mở đầu
 
@@ -471,7 +471,7 @@ Chỉ khi mở được TB-05 mới biết chủ của nó. Gợi ý trên khóa
 >
 > 20:00, chiếc điện thoại trên ghế sáng lên. Người bạn đã mất vừa đăng bài cảm ơn cả lớp.
 >
-> Hai hôm sau, quỹ góp cho gia đình anh không còn đồng nào. Trường lục sổ rồi trả lời: chưa từng có học sinh nào tên Nguyễn Hoài Lâm.
+> Hôm sau mới hay, quỹ góp cho gia đình anh không còn đồng nào. Trường lục sổ rồi trả lời: chưa từng có học sinh nào tên Nguyễn Hoài Lâm.
 >
 > **Điều tra viên Lương Chí Hiếu:** Bốn mươi người nhớ cùng một gương mặt. Giờ tôi giữ điện thoại của người đó. Ta mở máy trước đã.
 
@@ -479,7 +479,7 @@ Chỉ khi mở được TB-05 mới biết chủ của nó. Gợi ý trên khóa
 
 1. **Người lấy tiền.** Bảo nhận ra Đông ngay từ tấm ảnh đầu tiên. Anh hiểu Lâm không có thật, nên sẽ không ai tới đòi tiền. Hộp thư của tiệm cho anh lối vào, sau khi máy cô Khanh đã tắt. Anh khai tháng bảy chạy năm đám cưới, sổ của tiệm chỉ ghi một.
 2. **Tám giây.** Bảo hẹn bài đăng lúc 20:00 để mình có mặt trước mọi người. Nhưng tay máy lâu năm không nỡ bỏ lỡ một khung hình đẹp. Anh phóng ống kính sớm tám giây.
-3. **Người tạo ra Lâm.** Cửa sổ phòng Đoàn đã đóng đinh từ trước, nên lời khai năm xưa là bịa. Cô Khanh dựng ra một cái tên sai, chờ một người sửa lại cho đúng. Không ai sửa.
+3. **Người tạo ra Lâm.** Cửa sổ phòng Đoàn đã đóng đinh từ trước, nên lời khai năm xưa là bịa. Cô Khanh dựng ra một cái tên sai, chờ một người sửa lại cho đúng. Chỉ một người nhận ra, rồi xóa lời mình đi.
 4. **Những lời nói dối nhỏ.** Vinh mượn quỹ trả lương thợ, sau đó bán xe bù lại. Diễm gỡ bài báo. Hà nhận mình đã thấy gương mặt ấy quen, mà không dám hỏi.
 5. **Dòng 41.** Đông mang tấm chân dung tới trả. Cô Khanh mở sổ cũ, đọc: "Trịnh Văn Đông?" Cả phòng im. Rồi có một tiếng "Có" rất nhỏ, từ phía bàn âm thanh.
 

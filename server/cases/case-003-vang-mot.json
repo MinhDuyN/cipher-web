@@ -25,7 +25,7 @@
     "publicBriefing": [
       "Lớp 12A3 họp mặt sau 20 năm và chừa một ghế trống cho Nguyễn Hoài Lâm.",
       "Đúng 20:00, chiếc điện thoại trên ghế sáng lên.",
-      "Hai hôm sau, quỹ 105 triệu góp cho gia đình Lâm không còn một đồng."
+      "Hôm sau mới hay, quỹ 105 triệu góp cho gia đình Lâm không còn một đồng."
     ],
     "investigationScope": [
       "3 chặng điều tra nối tiếp.",
@@ -131,7 +131,7 @@
     },
     {
       "speaker": "Người dẫn chuyện",
-      "text": "Hai hôm sau, quỹ góp cho gia đình anh không còn đồng nào. Trường lục sổ rồi trả lời: chưa từng có học sinh nào tên Nguyễn Hoài Lâm."
+      "text": "Hôm sau mới hay, quỹ góp cho gia đình anh không còn đồng nào. Trường lục sổ rồi trả lời: chưa từng có học sinh nào tên Nguyễn Hoài Lâm."
     },
     {
       "speaker": "Điều tra viên Lương Chí Hiếu",
@@ -420,7 +420,7 @@
       },
       "summary": "Các bài đăng và bình luận trên trang cá nhân.",
       "documentTypeLabel": "Mạng xã hội",
-      "timestampLabel": "05/06–06/08/2016",
+      "timestampLabel": "10/08/2016 15:12",
       "contentMarkdown": "Các bài đăng và bình luận trên trang cá nhân.",
       "assets": []
     },
@@ -491,7 +491,7 @@
       },
       "summary": "Đoạn chat riêng giữa thủ quỹ và tài khoản Hoài Lâm.",
       "documentTypeLabel": "Tin nhắn",
-      "timestampLabel": "28/06–17/07/2016",
+      "timestampLabel": "09/08/2016 09:00",
       "contentMarkdown": "Đoạn chat riêng giữa thủ quỹ và tài khoản Hoài Lâm.",
       "assets": []
     },
@@ -737,7 +737,7 @@
             "Trong EV004, bài đăng lúc 19:30 ngày 05/06 có trước mọi bình luận."
           ],
           "wrongMessage": "Hãy xem ai nói ra chi tiết đó đầu tiên, và vào lúc nào.",
-          "explain": "Trước bài đăng ngày 05/06, không ai nhắc tới Lâm. Sau đó ai cũng kể đúng những gì bài đăng đã kể, kể cả chỗ sai."
+          "explain": "Trước bài đăng ngày 05/06, không ai nhắc tới Lâm. Đọc xong, ai cũng nhớ ra Lâm, nhớ cả cây phượng mà hồi đó chưa trồng. Rồi mỗi người tự thêm một kỷ niệm."
         },
         {
           "id": "t0-3",
@@ -820,7 +820,7 @@
               "answer": [
                 "ev009"
               ],
-              "explain": "Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Vinh trả lương thợ và chưa bù lại. Ba khoản còn lại không đi qua anh.",
+              "explain": "Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Ba khoản còn lại không đi qua anh.",
               "wrongMessage": "Tài liệu này chưa cho biết tiền quỹ đi đâu.",
               "hints": [
                 "Quỹ hụt 105 triệu, nhưng không phải do một người.",
@@ -828,7 +828,7 @@
               ]
             }
           ],
-          "explain": "Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Vinh trả lương thợ và chưa bù lại. Ba khoản còn lại không đi qua anh.",
+          "explain": "Ngày 12/07, quỹ chuyển 30.000.000đ cho Đỗ Quang Vinh. Ba khoản còn lại không đi qua anh.",
           "wrongMessage": "Tài liệu này chưa cho biết tiền quỹ đi đâu."
         },
         {
@@ -886,7 +886,7 @@
           "answer": "b",
           "hints": [
             "Trong mọi tấm ảnh tập thể đều có một người không hiện mặt.",
-            "Đọc chữ bên lề ảnh ở EV011, rồi tìm tên đó trong sổ EV013."
+            "Đọc chữ ở mặt sau ảnh trong EV011, rồi tìm tên đó trong sổ EV013."
           ],
           "wrongMessage": "Hai con số bằng nhau chưa chắc là cùng những người đó.",
           "explain": "Sổ có 40 người, ảnh có 40 gương mặt, tưởng là khớp. Nhưng Bảo là học sinh trong sổ và đang cầm máy. Vậy trong ảnh có một người không còn trong sổ."
@@ -1141,7 +1141,7 @@
     },
     {
       "title": "Người tạo ra Lâm",
-      "text": "Cửa sổ phòng Đoàn đã đóng đinh từ trước, nên lời khai năm xưa là bịa. Cô Khanh dựng ra một cái tên sai, chờ một người sửa lại cho đúng. Không ai sửa."
+      "text": "Cửa sổ phòng Đoàn đã đóng đinh từ trước, nên lời khai năm xưa là bịa. Cô Khanh dựng ra một cái tên sai, chờ một người sửa lại cho đúng. Chỉ một người nhận ra, rồi xóa lời mình đi."
     },
     {
       "title": "Những lời nói dối nhỏ",

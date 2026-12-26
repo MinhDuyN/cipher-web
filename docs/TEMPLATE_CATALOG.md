@@ -9,7 +9,7 @@ Field dưới đây được đối chiếu với src/features/room-preview/Evid
 | mau-anh-hien-truong.html | Ảnh hiện trường, vật dụng, dấu vết | mau-anh-hien-truong | photo | data.p hoặc data; p.title, src, time, tags[] | Có, một ảnh. |
 | mau-bien-ban-loi-khai.html | Lời khai, đối chất, tường trình | mau-bien-ban-loi-khai | document | agency[], no, title, sub, start, place, officer, person, opening, pages[][] q/a, closing | Không. |
 | mau-camera-giam-sat.html | Khung camera và log sự kiện | mau-camera-giam-sat | camera | cam.blocks[]; frame: cam/time/src, corner (câu mô tả in dưới hình); log: title/rows; app, note tùy chọn | Có, mỗi frame một ảnh. |
-| mau-cuoc-goi-sms.html | Cuộc gọi, SMS, OTP thường | mau-cuoc-goi-sms | document | title, sec, call[][], sms[][]; clock, battery tùy chọn | Không; không dùng cho chat. |
+| mau-cuoc-goi-sms.html | Cuộc gọi, SMS, OTP thường | mau-cuoc-goi-sms | document | title, sec, call[][], sms[][]; captured, clock, battery tùy chọn | Không; không dùng cho chat. |
 | mau-don-thuoc-benh-an.html | Đơn thuốc, bệnh án, phiếu khám | mau-don-thuoc-benh-an | document | Generic data.pages; block t/text/sub/left/date/rows/who/time; t: letterhead/title/h/p/table/rx/sign | Không; mộc đỏ tự đóng theo tên cơ sở khám. |
 | mau-email.html | Email, chuỗi thư | mau-email | document | m.mails[]: subject, body[], from, to, cc, bcc, date, flag, quote, att[] | Không; att chỉ là tên/kích thước. |
 | mau-ghi-am-video.html | Ghi âm/video, bản gỡ băng | mau-ghi-am-video | audio hoặc video | m.kind/title/src/lines[]; dur, device tùy chọn | Có, file media tương ứng. |
@@ -22,7 +22,7 @@ Field dưới đây được đối chiếu với src/features/room-preview/Evid
 | mau-so-do-mat-bang.html | Sơ đồ mặt bằng/tầng/hiện trường | mau-so-do-mat-bang | document | plan: title, code, by, date, size, rooms, walls, doors, windows, furniture, cameras, sensors, paths, measures, annotations, notes | Không; vẽ từ dữ liệu. |
 | mau-thu-tay-so-ghi-chep.html | Thư tay, sổ ghi chép, giấy nhắn | mau-thu-tay-so-ghi-chep | document | pages[]: paper, ink, blocks[]; block t/text/x/y; t: dt/sg/s/i/blot hoặc chữ mặc định | Không. |
 | mau-thuoc-tinh-tep.html | Metadata tệp/ảnh, dấu vết chỉnh sửa | mau-thuoc-tinh-tep | document | Generic data.pages với block t/text/sub/left/date/rows/who/time | Không; object f trong HTML không được đọc. |
-| mau-tin-nhan-chat.html | Zalo, Messenger, ứng dụng chat | mau-tin-nhan-chat | chat | chat.title/sub/me/clock/battery/blocks[]; t: day, sys, msg, reply, recall, voice, file; có thể ở data.chat; hỗ trợ parts[] | Không; ảnh đính kèm cần evidence/asset riêng. |
+| mau-tin-nhan-chat.html | Zalo, Messenger, ứng dụng chat | mau-tin-nhan-chat | chat | chat.title/sub/me/captured/fullDates/clock/battery/blocks[]; t: day, sys, msg, reply, recall, voice, file; có thể ở data.chat; hỗ trợ parts[] | Không; ảnh đính kèm cần evidence/asset riêng. |
 | mau-trinh-duyet.html | Lịch sử tìm kiếm/truy cập/tải xuống | mau-trinh-duyet | document | Generic data.pages với block t/text/sub/left/date/rows/who/time | Không; object h trong HTML không được đọc. |
 | mau-ve-dat-cho.html | Vé xe/tàu/máy bay, đặt chỗ | mau-ve-dat-cho | document | Generic data.pages với block t/text/sub/left/date/rows/who/time | Không; object t trong HTML không được đọc. |
 | mau-vi-tri-gps.html | Lịch sử vị trí, hành trình | mau-vi-tri-gps | document | Generic data.pages với block t/text/sub/left/date/rows/who/time | Không; object g trong HTML không được đọc. |

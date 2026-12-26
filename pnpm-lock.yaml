@@ -33,6 +33,9 @@ importers:
       '@fontsource/patrick-hand':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/square-peg':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@tailwindcss/vite':
         specifier: ^4.1.8
         version: 4.3.5(vite@6.4.6(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0))
@@ -313,6 +316,9 @@ packages:
 
   '@fontsource/patrick-hand@5.3.1':
     resolution: {integrity: sha512-09gcMbAZtSC6L2zNQbG8gzk/F/899zlTAHTaKZk0J3YepQf0q1XLgWlWztijKfXyg/wTOG2psBgsMd+aPMAkAw==}
+
+  '@fontsource/square-peg@5.3.1':
+    resolution: {integrity: sha512-3+LrmvaHupeH9ttMG5Z33lbyexmN8OyZqGwV+PNB0Wh/8XZ/SvfkAFsRI32MAoEywrFxl53jNfSKUI48LoETNg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1270,6 +1276,8 @@ snapshots:
   '@fontsource/noto-serif@5.3.1': {}
 
   '@fontsource/patrick-hand@5.3.1': {}
+
+  '@fontsource/square-peg@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

@@ -7,6 +7,8 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-dossier: "Noto Serif", "Times New Roman", Georgia, serif;
   --font-handwriting: "Patrick Hand", "Segoe Print", cursive;
+  /* Nét bút trên tài liệu vụ án. Sổ tay của người chơi vẫn dùng --font-handwriting. */
+  --font-pen: "Square Peg", "Patrick Hand", "Segoe Print", cursive;
 
   /* Cỡ chữ nhỏ nhất của giao diện là 13px. */
   --text-xs: 13px;
@@ -133,13 +135,13 @@
   background-image: var(--ev-stains);
 }
 
-/* Giấy kẻ dòng 34 px, có lề đỏ bên trái. */
+/* Giấy kẻ dòng 44 px (bằng leading của NoteSheet), có lề đỏ bên trái. */
 .ev-ruled-paper {
   background-image:
     linear-gradient(to right, transparent 39px, rgb(155 34 25 / 0.45) 39px 40px, transparent 40px),
-    repeating-linear-gradient(transparent 0 33px, rgb(31 63 120 / 0.28) 33px 34px),
+    repeating-linear-gradient(transparent 0 43px, rgb(31 63 120 / 0.2) 43px 44px),
     var(--ev-stains);
-  background-position: 0 0, 0 26px, 0 0;
+  background-position: 0 0, 0 18px, 0 0;
 }
 
 /* Tài liệu thu nhỏ trên thẻ: ẩn nút, bảng và sơ đồ co vừa khung thay vì cuộn. */
@@ -163,6 +165,11 @@
 .ev-thumb .ev-note {
   max-width: none;
   min-height: 880px;
+}
+
+/* Tô đậm nét bút một chút để dấu tiếng Việt rõ ở cỡ 100%. Không dùng filter ở đây: nó làm nhòe dấu. */
+.ev-note > :is(p, header, h3):not(.font-sans) {
+  -webkit-text-stroke: 0.35px currentColor;
 }
 
 .ev-ink-blot {
@@ -306,6 +313,18 @@
 
 .room-lock-digit {
   animation: room-lock-digit-roll 160ms ease-out;
+}
+
+/* Thanh đếm giờ của dải vụ án ở trang chủ: chạy hết là sang vụ kế tiếp. */
+.slide-timer {
+  transform-origin: left;
+  animation: slide-timer 4s linear both;
+}
+
+@keyframes slide-timer {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 @keyframes room-lock-digit-roll {

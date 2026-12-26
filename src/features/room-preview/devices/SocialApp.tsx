@@ -94,7 +94,7 @@ function Comment({ author, text, quote, stamp }: { author: string; text: string;
 
 /** Trang cá nhân: bài mới nhất ở trên, bình luận nằm dưới từng bài. */
 export function SocialApp({ data, flashKey }: { data: unknown; flashKey: string }) {
-  const { owner, bio, posts, flash } = readSocialPosts(data);
+  const { owner, bio, captured, posts, flash } = readSocialPosts(data);
   const { phase, anchorRef } = useFlashComment(flash, flashKey);
   return (
     <div className="min-h-full bg-[#e8ebf0] pb-6 font-sans text-base leading-6 text-[#1c2430]">
@@ -107,6 +107,7 @@ export function SocialApp({ data, flashKey }: { data: unknown; flashKey: string 
         </div>
         <h2 className="mt-1 text-xl leading-7 font-bold">{owner}</h2>
         {bio && <p className="px-4 text-sm leading-5 text-[#4a5666]">{ht(bio)}</p>}
+        {captured && <p className="mt-1 px-4 text-sm leading-5 font-semibold">{ht(captured)}</p>}
       </header>
       <ol className="mt-2 space-y-2">
         {posts.map((post, postIndex) => {

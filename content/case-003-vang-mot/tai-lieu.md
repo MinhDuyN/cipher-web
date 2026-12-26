@@ -210,7 +210,7 @@ Tả ảnh: Một chiếc ghế bọc vải trắng để trống ở bàn đầ
 1. Điện thoại cũ, màn hình đen, viền trầy
 2. Khung ảnh lớp phóng lại
 3. Bó cúc trắng
-4. Thẻ tên in sẵn, giống thẻ của mọi khách
+4. Thẻ tên để trắng
 
 ### Mặt sau khung ảnh · mau-thu-tay-so-ghi-chep
 
@@ -220,7 +220,7 @@ Chụp ngày 14/05/1996
 
 ## EV004 · Trang của Hoài Lâm · mau-tin-nhan-chat
 
-Hoài Lâm · Trang cá nhân trên mạng Vòng Bạn, mở bằng chiếc điện thoại trên ghế trống · máy của Hoài Lâm
+Hoài Lâm · Trang cá nhân trên mạng Vòng Bạn, mở bằng chiếc điện thoại trên ghế trống · máy của Hoài Lâm · chụp lúc 15:12 ngày 10/08/2016
 
 _Lớp 12A3 trường THPT Hòa Khê, khóa 1993–1996_
 **Chủ nhật, 05/06/2016**
@@ -393,7 +393,7 @@ Cô Khanh điểm danh, bàn cuối nhìn lên · Điện thoại chị Diễm, 
 
 ## EV008 · Hà và chị Mận · mau-tin-nhan-chat
 
-Hoài Lâm (chị Mận) · Trích từ máy tính của Hà, mạng Vòng Bạn · máy của Phạm Thu Hà
+Hoài Lâm (chị Mận) · Trích từ máy tính của Hà, mạng Vòng Bạn · máy của Phạm Thu Hà · chụp lúc 09:00 ngày 09/08/2016
 
 **Thứ ba, 28/06/2016**
 - 21:52 · Phạm Thu Hà: Chị Mận ơi, em là Hà, thủ quỹ lớp 12A3 của anh Lâm. Chiều nay ban liên lạc ngồi cà phê nhắc chị hoài. Dạo này mẹ con chị sao rồi?
@@ -452,7 +452,6 @@ Vòng Bạn · Cài đặt tài khoản · Tài khoản Hoài Lâm, trích từ 
 - Báo khi có đăng nhập lạ · Tắt từ 22:40 ngày 06/06/2016
 - Mật khẩu · Chưa đổi lần nào
 - Hẹn giờ nguồn của máy · Tắt 21:30, bật 05:30, mỗi ngày
-- Lần cuối tắt theo lịch · 06/08/2016 21:30
 
 - 06/06 21:30 · Điện thoại này · Hòa Khê · Tắt nguồn theo lịch
 - 06/06 22:38 · Trình duyệt web · Hòa Khê, máy tính · Đăng nhập bằng mã, 24 phút
@@ -485,7 +484,7 @@ Tả ảnh: Ảnh đen trắng cũ, chỉ thấy nửa bên phải của ảnh l
 1. Hàng cuối, ngoài cùng bên phải: người trong bài đăng gọi là Hoài Lâm
 2. Cô giáo chủ nhiệm, đứng ở phần đã bị cắt khỏi ảnh đăng
 
-### Chữ bên lề · mau-thu-tay-so-ghi-chep
+### Mặt sau ảnh · mau-thu-tay-so-ghi-chep
 
 Bảo chụp
 
@@ -499,7 +498,7 @@ Bảo chụp
 | Bản đã đăng | Bị cắt mép phải |
 | Người trong bản gốc | 40 học sinh và một cô giáo |
 | Phần hiện ở đây | Nửa bên phải, phóng to cho rõ mặt |
-| Chữ trên ảnh | Một dòng viết tay ở lề phải |
+| Chữ trên ảnh | Một dòng viết tay ở mặt sau |
 
 ## EV012 · Camera nhà hàng và ATM · mau-camera-giam-sat
 
@@ -682,6 +681,10 @@ Lần thứ hai, 14:00 ngày 12/08/2016, Trụ sở Công an thị xã Hòa Khê
 **Hỏi:** Ba tối 04, 11 và 18/07 anh ở đâu?
 
 **Đáp:** Ba bữa đó thứ mấy? Thứ hai thì mình đá banh, tuần nào cũng đá, xong ngồi lại uống nước. Anh hỏi chủ sân giùm.
+
+**Hỏi:** Tôi vừa gọi chủ sân. Ông ấy nói cả ba tối anh đều ngồi lại tới mười giờ.
+
+**Đáp:** Thì đó. Bữa nào mình cũng về sau cùng, trả tiền nước luôn.
 
 **Hỏi:** Năm 1996 anh có nói cửa sổ phòng Đoàn hư chốt không?
 

@@ -26,7 +26,7 @@
 
 **Thủ đoạn:**
 
-1. 21:18, Liên mang thuốc vào buồng. Bà đang ở ngoài. Chị đọc trang 1 trong cơi trầu rồi cất lại.
+1. Khoảng 21:15, Liên mang thuốc vào buồng. Bà đang ở ngoài. Chị đọc trang 1 trong cơi trầu rồi cất lại.
 2. 21:40, chị ra cầu ao hỏi cho ra lẽ. Bà nói "Con chưa đọc hết".
 3. Liên nắm cổ tay trái bà kéo lại. Bà giật ra, ngã, đập sau đầu vào bậc gạch rồi chìm (khoảng 21:45).
 4. Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên. Quần ướt đến đùi, gấu dính bèo tấm và đất đỏ kè ao.
@@ -60,7 +60,7 @@
 | 20:52 | Khang phóng xe ra ngõ | EV010 |
 | 20:57 | Dũng ra lối vườn gặp ông Lộc (người mua đất) | EV014 |
 | 21:05 | Khang đến mộ bố | EV013, EV017 |
-| 21:18–21:25 | Liên đưa thuốc, đọc trang 1, rồi xuống bếp | EV004, EV012 |
+| 21:15–21:25 | Liên đưa thuốc, đọc trang 1, rồi xuống bếp | EV004, EV012 |
 | 21:34 | Xem ranh đất xong, Dũng ngồi sau xe ông Lộc, vòng qua đầu ngõ mua thuốc rồi lên đê | EV010 |
 | 21:35 | Bà ra cầu ao | EV009, EV015 |
 | 21:38–22:19 | Dũng và ông Lộc ở quán Gốc Gạo | EV016 |
@@ -468,7 +468,7 @@ Phục vụ: T0.1 (đôi dép quá gọn); đối sánh đất đỏ lẫn trấ
         { "name": "Buồng bà Tần", "x": 7, "y": 3.1, "w": 2.3, "h": 2.1 },
         { "name": "Sân gạch", "x": 2.3, "y": 5.3, "w": 7, "h": 1.6, "fill": "#eee8dd" },
         { "name": "Bếp", "x": 0.2, "y": 5, "w": 2, "h": 1.9 },
-        { "name": "Nhà bà Nhài", "x": 9.7, "y": 3.2, "w": 2, "h": 1.9 },
+        { "name": "Nhà bà Nhài", "x": 9.6, "y": 3.2, "w": 1.6, "h": 1.9 },
         { "name": "Đường đê", "x": 4.3, "y": 8.5, "w": 4.2, "h": 0.8, "fill": "#ece8df" },
         { "name": "Gò Son", "x": 9, "y": 8.5, "w": 2.5, "h": 0.8, "fill": "#e8e4dc" }
       ],
@@ -504,7 +504,7 @@ Phục vụ: T0.1 (đôi dép quá gọn); đối sánh đất đỏ lẫn trấ
       "sensors": [],
       "paths": [
         { "label": "Lối ra cổng chính", "points": [[5.7, 5.7], [5.7, 7.8], [4.8, 8.4]] },
-        { "label": "Ra đường đê", "points": [[9.5, 1.8], [10.9, 2.8], [11.1, 7.3], [8.4, 8.7]] }
+        { "label": "Ra đường đê", "points": [[9.5, 1.8], [10.9, 2.5], [11.6, 3.1], [11.6, 5.4], [11.1, 7.3], [8.4, 8.7]] }
       ],
       "measures": [],
       "annotations": [
@@ -1095,7 +1095,7 @@ Phục vụ: T1.1, T2.3; mảnh khóa 1.
       "title": "Zalo · Ngân",
       "sub": "Trích xuất từ điện thoại Trần Văn Khang (0900 000 005)",
       "me": "Trần Văn Khang",
-      "clock": "10:20",
+      "captured": "23/11/2026 10:20",
       "battery": "31%",
       "blocks": [
         {
@@ -1217,27 +1217,28 @@ Phục vụ: Minh oan Khang (21:41, 22:38).
   "data": {
     "title": "Điện thoại cá nhân · Trần Văn Dũng",
     "sec": "SIM di động · 0900 000 003",
+    "captured": "23/11/2026 09:00",
     "call": [
       [
-        "07:05",
+        "22/11 07:05",
         "in",
         "Chủ nhà xóm Trại (công trình)",
         "01:12"
       ],
       [
-        "11:48",
+        "22/11 11:48",
         "out",
         "0900 000 002 · Nguyễn Thị Liên",
         "00:21"
       ],
       [
-        "16:30",
+        "22/11 16:30",
         "missed",
         "Cửa hàng vật liệu Tám Hòa",
         ""
       ],
       [
-        "20:55",
+        "22/11 20:55",
         "in",
         "anh Lộc đất",
         "00:18"
@@ -1288,9 +1289,9 @@ Phục vụ: T1.3, T1.4, T2.2.
   "data": {
     "chat": {
       "title": "Zalo · Bố Bi",
-      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004) · Đoạn ngày 22/11",
+      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004) · Chỉ chụp phần tin nhắn hôm trước",
       "me": "Trần Thị Hoa",
-      "clock": "10:05",
+      "captured": "23/11/2026 10:05",
       "battery": "54%",
       "blocks": [
         {
@@ -1318,7 +1319,7 @@ Phục vụ: T1.3, T1.4, T2.2.
         {
           "t": "msg",
           "from": "me",
-          "text": "Chứ gì nữa. Em chỉ sợ mai bà chia hết cho mấy ông anh, cái sổ tiết kiệm cũng chả đến lượt",
+          "text": "Chứ gì nữa. Em chỉ sợ mai bà chia hết cho anh Dũng với cậu út, cái sổ tiết kiệm cũng chả đến lượt",
           "time": "21:22"
         },
         {
@@ -1637,7 +1638,8 @@ Phục vụ: Chứng cứ nộp ở T2.4; T2.2.
       "title": "Zalo · Vợ",
       "sub": "Khôi phục từ lịch sử thông báo trong điện thoại anh Lê Văn Toản, chồng chị Trần Thị Hoa (0900 000 009)",
       "me": "Lê Văn Toản",
-      "clock": "15:20",
+      "captured": "23/11/2026 15:20",
+      "fullDates": true,
       "battery": "72%",
       "blocks": [
         {
@@ -2330,7 +2332,7 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
       },
       "summary": "Đoạn trò chuyện trích từ điện thoại anh Khang.",
       "documentTypeLabel": "Trích xuất Zalo · Trần Văn Khang",
-      "timestampLabel": "22/11/2026",
+      "timestampLabel": "23/11/2026 10:20",
       "contentMarkdown": "Đoạn trò chuyện trích từ điện thoại anh Khang.",
       "assets": []
     },
@@ -2347,7 +2349,7 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
       },
       "summary": "Cuộc gọi và tin nhắn thường trong ngày.",
       "documentTypeLabel": "Nhật ký điện thoại · Trần Văn Dũng",
-      "timestampLabel": "22/11/2026",
+      "timestampLabel": "23/11/2026 09:00",
       "contentMarkdown": "Cuộc gọi và tin nhắn thường trong ngày.",
       "assets": []
     },
@@ -2364,7 +2366,7 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
       },
       "summary": "Đoạn trò chuyện của chị Hoa với chồng.",
       "documentTypeLabel": "Ảnh chụp Zalo · Trần Thị Hoa",
-      "timestampLabel": "22/11/2026",
+      "timestampLabel": "23/11/2026 10:05",
       "contentMarkdown": "Đoạn trò chuyện của chị Hoa với chồng.",
       "assets": []
     },
@@ -2415,7 +2417,7 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
       },
       "summary": "Ba tin nhắn khôi phục từ điện thoại chồng chị Hoa.",
       "documentTypeLabel": "Khôi phục Zalo · Lê Văn Toản",
-      "timestampLabel": "22/11 – 23/11/2026",
+      "timestampLabel": "23/11/2026 15:20",
       "contentMarkdown": "Ba tin nhắn khôi phục từ điện thoại chồng chị Hoa.",
       "assets": []
     },
@@ -2672,7 +2674,7 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
   "ending": [
     {
       "title": "Tái dựng đêm 22/11",
-      "text": "Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM, hai chị em vừa nhặt rau vừa nghe cải lương (EV006). 19:00 cả nhà ăn cơm (EV008). Tối ấy chị mặc chiếc quần nâu may cùng mảnh vải với quần của mẹ (EV018). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014). Hai người đi xem ranh đất tới 21:34 thì vòng qua đầu ngõ mua bao thuốc rồi lên quán ngoài đê (EV010).\n\nKhoảng 21:18, chị Liên mang thuốc vào buồng, thấy vắng mẹ và đọc trang một trong cơi trầu; chị khai lùi thành 21:15 và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.\n\n21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). Bếp vẫn đỏ lửa nên ai cũng tưởng chị ngồi đó suốt (EV015). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017)."
+      "text": "Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM, hai chị em vừa nhặt rau vừa nghe cải lương (EV006). 19:00 cả nhà ăn cơm (EV008). Tối ấy chị mặc chiếc quần nâu may cùng mảnh vải với quần của mẹ (EV018). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014). Hai người đi xem ranh đất tới 21:34 thì vòng qua đầu ngõ mua bao thuốc rồi lên quán ngoài đê (EV010).\n\nKhoảng 21:15, chị Liên mang thuốc vào buồng. Mẹ còn ở ngoài sân, chị đọc được trang một trong cơi trầu; lúc khai, chị giấu chuyện này và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.\n\n21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). Bếp vẫn đỏ lửa nên ai cũng tưởng chị ngồi đó suốt (EV015). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017)."
     },
     {
       "title": "Phân định vai trò",
@@ -2718,7 +2720,7 @@ Case không còn câu đối chất. Mỗi chặng có hai câu, người chơi 
 
 Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM, hai chị em vừa nhặt rau vừa nghe cải lương (EV006). 19:00 cả nhà ăn cơm (EV008). Tối ấy chị mặc chiếc quần nâu may cùng mảnh vải với quần của mẹ (EV018). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014). Hai người đi xem ranh đất tới 21:34 thì vòng qua đầu ngõ mua bao thuốc rồi lên quán ngoài đê (EV010).
 
-Khoảng 21:18, chị Liên mang thuốc vào buồng, thấy vắng mẹ và đọc trang một trong cơi trầu; chị khai lùi thành 21:15 và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.
+Khoảng 21:15, chị Liên mang thuốc vào buồng. Mẹ còn ở ngoài sân, chị đọc được trang một trong cơi trầu; lúc khai, chị giấu chuyện này và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.
 
 21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). Bếp vẫn đỏ lửa nên ai cũng tưởng chị ngồi đó suốt (EV015). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017).
 
@@ -2808,7 +2810,7 @@ Hung thủ: Nguyễn Thị Liên (`nv02`). Chứng cứ nộp duy nhất: **EV01
 | 4 | Không EV mồ côi | ✅ |
 | 5 | C6 khớp A6 và C2 | ✅ (ST01 nhận thêm EV004 vì cũng bác được; phương án D của t2-3 đã sửa theo A6) |
 | 6 | JSON hợp lệ, không field lạ | ✅ cú pháp; `explain`, `wrongMessage` ở task/statement theo yêu cầu C2, `answer` của task `person` không có trong ví dụ mục A |
-| 7 | Giờ giấc ở B khớp A4 | ✅ (21:15 trong EV004 là lời khai lệch có chủ ý) |
+| 7 | Giờ giấc ở B khớp A4 | ✅ (21:15 trong EV004 khớp A4; Liên chỉ giấu việc đọc trang 1) |
 | 8 | SĐT không có chữ x, không dùng tên cơ sở thật | ✅ |
 | 9 | Định dạng ngày/giờ/tiền | ✅ |
 | 11 | Không còn mã NVxx trong chữ hiển thị của case | ✅ |

@@ -614,7 +614,7 @@
       },
       "summary": "Hai cuộc trò chuyện trong tối 12/12.",
       "documentTypeLabel": "Ảnh chụp màn hình Zalo",
-      "timestampLabel": "12/12/2026",
+      "timestampLabel": "13/12/2026",
       "contentMarkdown": "Hai cuộc trò chuyện trong tối 12/12.",
       "assets": []
     },
@@ -631,7 +631,7 @@
       },
       "summary": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "documentTypeLabel": "Ảnh chụp màn hình Zalo",
-      "timestampLabel": "22/11 – 12/12/2026",
+      "timestampLabel": "13/12/2026 16:05",
       "contentMarkdown": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "assets": []
     },
@@ -648,7 +648,7 @@
       },
       "summary": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "documentTypeLabel": "Ảnh chụp màn hình Zalo",
-      "timestampLabel": "08/12 – 10/12/2026",
+      "timestampLabel": "13/12/2026 16:11",
       "contentMarkdown": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "assets": []
     },
@@ -682,7 +682,7 @@
       },
       "summary": "Ảnh chụp tại đám giỗ nhà ông Trương Văn Lợi.",
       "documentTypeLabel": "Tin nhắn nhóm Zalo · Ảnh mâm giỗ",
-      "timestampLabel": "12/12/2026 22:03",
+      "timestampLabel": "13/12/2026 08:05",
       "contentMarkdown": "Ảnh chụp tại đám giỗ nhà ông Trương Văn Lợi.",
       "assets": []
     },
@@ -750,7 +750,7 @@
       },
       "summary": "Cuộc gọi và tin nhắn trong ngày.",
       "documentTypeLabel": "Nhật ký điện thoại · Tạ Văn Khương",
-      "timestampLabel": "12/12/2026",
+      "timestampLabel": "14/12/2026 08:30",
       "contentMarkdown": "Cuộc gọi và tin nhắn trong ngày.",
       "assets": []
     },
@@ -944,7 +944,7 @@
               ],
               "hints": [
                 "Tìm dấu hiệu tiền đã được chuyển trước khi có sự việc.",
-                "Xem tin nhắn ngày 22/11 và 09/12 giữa người bán và người mua."
+                "Xem tin nhắn ngày 22/11 và hôm Thứ Tư giữa người bán và người mua."
               ],
               "explain": "Đã có tiền cọc và lời dặn đừng để ông Khương coi kỹ cây.",
               "wrongMessage": "Lời khai của người mua chưa chắc đúng. Hãy xem trao đổi riêng giữa hai người."
@@ -1019,6 +1019,7 @@
               "answer": [
                 "ev002",
                 "ev005",
+                "ev016",
                 "ev019",
                 "ev023"
               ],
@@ -1048,7 +1049,7 @@
             },
             {
               "id": "cat-canh",
-              "label": "Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che dấu."
+              "label": "Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che giấu."
             },
             {
               "id": "trao-cay",

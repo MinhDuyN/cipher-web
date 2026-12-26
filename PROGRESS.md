@@ -15,10 +15,10 @@ Quy tắc: xong mỗi giai đoạn thì dừng, chờ chủ dự án duyệt. Tr
 
 ## Bước kế tiếp
 
-1. Case-003 "Vắng Một" (`case-003-vang-mot`, 2016, kiểu screenlife). Xong 25/12/2026: truyện, spec, 18 tài liệu, JSON, ba lượt chơi thử mù bằng AI, màn hình thiết bị F1 tới F9, `anh.md`. Chưa commit.
-2. Đã có đủ 19 ảnh, nội dung đạt, đã chuyển định dạng và nén (bản gốc ở `anh-goc/`, git bỏ qua). Chủ dự án còn tạo 2 video theo mục 6 của `content/case-003-vang-mot/anh.md`. Chưa có thì `pnpm validate:cases` báo 2 file thiếu.
-3. Có video rồi thì chạy bước kiểm tra cuối trong `docs/tao-case.html`. K1 tới K5 đã dò xong.
-4. Cho người thật chơi thử. Ba lượt vừa rồi đều đúng 16/16 câu, độ khó 5/10, còn dễ hơn mức "trung bình khó" đã định. Chi tiết ở `choi-thu/so-ket-qua.md`.
+1. Case-003 "Vắng Một" (`case-003-vang-mot`, 2016, kiểu screenlife). Xong 25/12/2026: truyện, spec, 18 tài liệu, JSON, bốn lượt chơi thử mù bằng AI, màn hình thiết bị F1 tới F9, `anh.md`. Chưa commit.
+2. Đã có đủ 19 ảnh và 2 video, `pnpm validate:cases` không báo lỗi. Bản gốc của ảnh ở `anh-goc/`, git bỏ qua.
+3. Đã chơi hết vụ trong trình duyệt ngày 25/12/2026, hai clip phát được. Chủ dự án còn nghe lại lời thoại trong hai clip.
+4. Cho người thật chơi thử. Các lượt AI chơi thử đều đúng 16/16 câu, độ khó 5/10, còn dễ hơn mức "trung bình khó" đã định. Chi tiết ở `choi-thu/so-ket-qua.md`.
 
 Kết quả lệnh ngày 25/12/2026: typecheck, build, security:check qua. Vitest 357/357, kiểm thử máy chủ 42/42. Case-001, 002, 003 chơi trọn qua API; case-003 chơi bằng trình duyệt ở 1024x768 và xem các màn thiết bị ở 375x812.
 

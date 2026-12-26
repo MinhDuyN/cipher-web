@@ -196,13 +196,13 @@ Ngoại lệ duy nhất của quy tắc một bộ trang phục. Vợ ông Khư�
 **Câu khai T8**
 1. “Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó.” → `ev020`, `ev021`
 2. “Từ chiều anh Sáu không gọi cho tui cuộc nào.” → `ev024`
-3. “Tui trả đúng cổ về, nguyên vẹn như bữa chở đi.” → `ev002`, `ev005`, `ev019`, `ev023`
+3. “Tui trả đúng cổ về, nguyên vẹn như bữa chở đi.” → `ev002`, `ev005`, `ev016`, `ev019`, `ev023`
 
 Ở Phần B, lời khai EV006 phải chứa đúng ba ý này.
 
 **Options T9**
 - a. Cãi nhau vì bán cây, xô ông ngã rồi dựng cảnh tai nạn.
-- b. Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che dấu.
+- b. Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che giấu.
 - c. Bị phát hiện tráo cây, xô ông ngã rồi dựng cảnh tưới đêm. ✔
 - d. Giằng co vì tiền cọc, xô ông ngã rồi quay về quán ngồi.
 
@@ -1453,7 +1453,7 @@ Phục vụ: Mảnh khóa 2; mảnh chén; ai từng chạm cây (T5, T7).
           "title": "Zalo · Hậu Cành Chiết",
           "sub": "Ảnh chụp màn hình Zalo từ điện thoại Lê Hoàng Phúc (0900 000 004)",
           "me": "Lê Hoàng Phúc",
-          "clock": "09:12",
+          "captured": "13/12/2026 13:50",
           "battery": "41%",
           "blocks": [
             {
@@ -1517,9 +1517,9 @@ Phục vụ: Mảnh khóa 2; mảnh chén; ai từng chạm cây (T5, T7).
       "data": {
         "chat": {
           "title": "Zalo · Vợ",
-          "sub": "Ảnh chụp màn hình Zalo từ điện thoại Võ Đăng Khoa",
+          "sub": "Ảnh chụp màn hình Zalo do Võ Đăng Khoa gửi từ điện thoại của mình",
           "me": "Võ Đăng Khoa",
-          "clock": "22:40",
+          "captured": "13/12/2026 09:40",
           "battery": "63%",
           "blocks": [
             {
@@ -1589,7 +1589,7 @@ Phục vụ: T4 (Phúc cắt cành), T5 (mối ghép), Hân nói dối; mảnh k
       "title": "Zalo · Tạ Minh Quân",
       "sub": "Ảnh chụp màn hình Zalo từ điện thoại Ngô Bích Liên (0900 000 006)",
       "me": "Ngô Bích Liên",
-      "clock": "16:05",
+      "captured": "13/12/2026 16:05",
       "battery": "57%",
       "blocks": [
         {
@@ -1684,7 +1684,7 @@ Phục vụ: T6; Quân và Liên khai gian.
       "title": "Zalo · Vườn Cội Nguồn",
       "sub": "Ảnh chụp màn hình Zalo từ điện thoại Ngô Bích Liên (0900 000 006)",
       "me": "Ngô Bích Liên",
-      "clock": "16:11",
+      "captured": "13/12/2026 16:11",
       "battery": "55%",
       "blocks": [
         {
@@ -1805,7 +1805,7 @@ Phục vụ: T7, T8 (câu 3): cây thật đang ở nơi khác.
       "title": "Zalo · Nhóm Xóm Rạch Mai",
       "sub": "Trích xuất nhóm Zalo từ điện thoại Đoàn Văn Thịnh (0900 000 005)",
       "me": "Đoàn Văn Thịnh",
-      "clock": "22:04",
+      "captured": "13/12/2026 08:05",
       "battery": "48%",
       "blocks": [
         {
@@ -2122,6 +2122,7 @@ Phục vụ: Chứng cứ nộp kết luận (T9); T8 câu 3.
   "data": {
     "title": "Điện thoại cá nhân · Tạ Văn Khương",
     "sec": "SIM di động · 0900 000 001",
+    "captured": "14/12/2026 08:30",
     "call": [
       [
         "12/12 09:05",
@@ -2235,7 +2236,7 @@ Phục vụ: T8 (câu 2): cuộc gọi 21:12.
 **t9-ketluan** (`nộp kết luận`): Đêm đó chuyện gì đã xảy ra bên gốc mai? Chọn kết luận, người gây ra và một chứng cứ quyết định.
 
 - `ban-cay`: Cãi nhau vì bán cây, xô ông ngã rồi dựng cảnh tai nạn.
-- `cat-canh`: Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che dấu.
+- `cat-canh`: Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che giấu.
 - `trao-cay`: Bị phát hiện tráo cây, xô ông ngã rồi dựng cảnh tưới đêm.
 - `tien-coc`: Giằng co vì tiền cọc, xô ông ngã rồi quay về quán ngồi.
 
@@ -2860,7 +2861,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       },
       "summary": "Hai cuộc trò chuyện trong tối 12/12.",
       "documentTypeLabel": "Ảnh chụp màn hình Zalo",
-      "timestampLabel": "12/12/2026",
+      "timestampLabel": "13/12/2026",
       "contentMarkdown": "Hai cuộc trò chuyện trong tối 12/12.",
       "assets": []
     },
@@ -2877,7 +2878,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       },
       "summary": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "documentTypeLabel": "Ảnh chụp màn hình Zalo",
-      "timestampLabel": "22/11 – 12/12/2026",
+      "timestampLabel": "13/12/2026 16:05",
       "contentMarkdown": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "assets": []
     },
@@ -2894,7 +2895,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       },
       "summary": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "documentTypeLabel": "Ảnh chụp màn hình Zalo",
-      "timestampLabel": "08/12 – 10/12/2026",
+      "timestampLabel": "13/12/2026 16:11",
       "contentMarkdown": "Trích xuất từ điện thoại Ngô Bích Liên.",
       "assets": []
     },
@@ -2928,7 +2929,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       },
       "summary": "Ảnh chụp tại đám giỗ nhà ông Trương Văn Lợi.",
       "documentTypeLabel": "Tin nhắn nhóm Zalo · Ảnh mâm giỗ",
-      "timestampLabel": "12/12/2026 22:03",
+      "timestampLabel": "13/12/2026 08:05",
       "contentMarkdown": "Ảnh chụp tại đám giỗ nhà ông Trương Văn Lợi.",
       "assets": []
     },
@@ -2996,7 +2997,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       },
       "summary": "Cuộc gọi và tin nhắn trong ngày.",
       "documentTypeLabel": "Nhật ký điện thoại · Tạ Văn Khương",
-      "timestampLabel": "12/12/2026",
+      "timestampLabel": "14/12/2026 08:30",
       "contentMarkdown": "Cuộc gọi và tin nhắn trong ngày.",
       "assets": []
     },
@@ -3190,7 +3191,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
               ],
               "hints": [
                 "Tìm dấu hiệu tiền đã được chuyển trước khi có sự việc.",
-                "Xem tin nhắn ngày 22/11 và 09/12 giữa người bán và người mua."
+                "Xem tin nhắn ngày 22/11 và hôm Thứ Tư giữa người bán và người mua."
               ],
               "explain": "Đã có tiền cọc và lời dặn đừng để ông Khương coi kỹ cây.",
               "wrongMessage": "Lời khai của người mua chưa chắc đúng. Hãy xem trao đổi riêng giữa hai người."
@@ -3265,6 +3266,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
               "answer": [
                 "ev002",
                 "ev005",
+                "ev016",
                 "ev019",
                 "ev023"
               ],
@@ -3294,7 +3296,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
             },
             {
               "id": "cat-canh",
-              "label": "Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che dấu."
+              "label": "Bị bắt gặp cắt cành, xô ông ngã rồi bật bơm che giấu."
             },
             {
               "id": "trao-cay",
@@ -3356,7 +3358,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
 | ST03 | Tạ Minh Quân | EV008 | “Tôi chỉ bàn với ba, chưa nhận tiền hay hứa giao cây cho ai.” | Sai | ev017 | Không chứng minh Quân tráo cây hay gây ra cái chết. |
 | ST04 | Đoàn Văn Thịnh | EV006 | “Tui ngồi giỗ suốt, hơn mười giờ còn gửi hình mâm cơm lên nhóm đó.” | Sai | ev020, ev021, ev013 | Ảnh cũ không tự đặt Thịnh ở vườn lúc 21:41. |
 | ST05 | Đoàn Văn Thịnh | EV006 | “Từ chiều anh Sáu không gọi cho tui cuộc nào.” | Sai | ev024 | Cuộc gọi không chứng minh Thịnh đã sang. |
-| ST06 | Đoàn Văn Thịnh | EV006 | “Tui trả đúng cổ về, nguyên vẹn như bữa chở đi.” | Sai | ev002, ev005, ev019, ev023 | Cây bị thay chưa đủ để nói ai gây ra cái chết. |
+| ST06 | Đoàn Văn Thịnh | EV006 | “Tui trả đúng cổ về, nguyên vẹn như bữa chở đi.” | Sai | ev002, ev005, ev016, ev019, ev023 | Cây bị thay chưa đủ để nói ai gây ra cái chết. |
 
 ## C4. Briefing & Epilogue
 
@@ -3450,7 +3452,7 @@ Khung chung: chính diện, vai trở lên, nền trơn, ánh sáng đều, 3:4,
 | t5-goc | nhin-ro | ev002, ev005, ev014, ev015, ev016 | Xem lại ông nhìn được đến đâu vào từng thời điểm, và gốc cây xưa có gì đặc biệt. | 1) Hãy hỏi: hôm đó có gì ở ông đã khác so với những ngày trước, và ông tìm thứ gì ở gốc. 2) Đối chiếu hồ sơ khám bệnh với sổ chăm mai, rồi so hai tấm ảnh chụp gốc cây ở hai thời điểm. |
 | t6-quan | ST03 → ev017 | ev017 | Hãy tìm trao đổi giữa hai bên mua bán, không chỉ lời mỗi bên tự khai. | 1) Kiểm tra xem việc bán cây đã đi xa hơn mức bàn bạc hay chưa. 2) Đọc cuộc trò chuyện của người hỏi mua từ ngày 22/11. |
 | t7-coinguon | nv05 | ev003, ev006, ev009, ev011, ev013, ev018, ev019 | Đừng dựa vào một dấu duy nhất. Tìm người khớp cùng lúc nơi chụp, tên tài khoản và cách gọi cây. | 1) Người bán giấu tên, nhưng cách gọi cây, nơi chụp ảnh và nơi nhận tiền đều để lại dấu. 2) So nền tấm ảnh được gửi với lời kể về những cái lu và sơ đồ khu vườn bên, rồi xét tên tài khoản bị che. |
-| t8-thinh | ST04 → ev020/ev021/ev013; ST05 → ev024; ST06 → ev002/ev005/ev019/ev023 | ev020, ev021, ev013, ev024, ev002, ev005, ev019, ev023 | Mỗi câu cần một chứng cứ bác đúng nội dung của câu đó. | 1) Với mỗi câu, tìm dữ liệu được tạo ra độc lập với lời của ông. 2) Chú ý giờ tạo tệp, máy của nạn nhân và hình dáng gốc cây. |
+| t8-thinh | ST04 → ev020/ev021/ev013; ST05 → ev024; ST06 → ev002/ev005/ev016/ev019/ev023 | ev020, ev021, ev013, ev024, ev002, ev005, ev016, ev019, ev023 | Mỗi câu cần một chứng cứ bác đúng nội dung của câu đó. | 1) Với mỗi câu, tìm dữ liệu được tạo ra độc lập với lời của ông. 2) Chú ý giờ tạo tệp, máy của nạn nhân và hình dáng gốc cây. |
 | t9-ketluan | trao-cay · nv05 · ev023 | ev023 (nộp) + ev004, ev007, ev013, ev020, ev022, ev024 | Kiểm tra lại người bạn chọn có khớp cả đặc điểm trong ảnh lẫn khung giờ không, và chứng cứ nộp có ghi lại người đó ở sát nạn nhân không. | 1) Xác định ai đứng sát ông lúc cuối, rồi mới suy ra vì sao. Một đặc điểm trên người có thể khớp nhiều hơn một người. 2) So cổ tay trong tấm ảnh cuối với thói quen đeo đồng hồ của từng người, rồi loại theo giờ quanh 21:41. |
 
 Gợi ý, `wrongMessage` và `explain` riêng của từng câu khai nằm trong C2.

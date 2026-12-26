@@ -66,6 +66,12 @@ const broken = [
     for (const e of c.evidence) if (e.folder === c.folders[1].id) e.app = 'chat';
     c.evidence.find(e => e.app === 'chat').data.source = 'content/case-003-vang-mot/docs/EV004.json';
   }, /chat\.flash chỉ dùng trong app social/],
+  ['ảnh chụp chat thiếu giờ chụp', c => {
+    c.evidence.find(e => e.type !== 'character').data.source = 'content/case-mau/docs/EV006.json';
+  }, /mau-tin-nhan-chat thiếu captured/],
+  ['ảnh chụp cuộc gọi thiếu giờ chụp', c => {
+    c.evidence.find(e => e.type !== 'character').data.source = 'content/case-mau/docs/EV007.json';
+  }, /mau-cuoc-goi-sms thiếu captured/],
   ['ids rỗng', c => { final(c).submitEvidence = { ids: [], min: 0 }; }, /1 hoặc 2 evidence ID/],
   ['min khác số ids', c => {
     final(c).submitEvidence = { ids: c.evidence.filter(e => e.type !== 'character').slice(0, 2).map(e => e.id), min: 1 };

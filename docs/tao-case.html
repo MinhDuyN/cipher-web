@@ -114,7 +114,7 @@ Không có tài liệu nào tóm tắt hộ người chơi hoặc nói thẳng a
 - Thẻ nhân vật trong game chỉ có tên và tuổi, nên nghề nghiệp, quan hệ với nạn nhân, SĐT phải có trong lời khai chặng 1.
 - Camera: mô tả từng khung hình theo thứ tự (tên camera, giờ, thấy gì), không ghi tên người.
 - Ảnh hiện trường: mô tả ảnh và 3-4 điểm chú thích, có cả chi tiết không liên quan. Ảnh chụp luôn dùng mau-anh-hien-truong, kể cả ảnh gửi qua điện thoại.
-- Zalo, Messenger dùng mau-tin-nhan-chat, ghi rõ chụp từ máy của ai. Cuộc gọi và SMS dùng mau-cuoc-goi-sms.
+- Zalo, Messenger dùng mau-tin-nhan-chat. Cuộc gọi và SMS dùng mau-cuoc-goi-sms. Cả hai ghi rõ chụp từ máy của ai và chụp lúc nào (ngày, giờ), hợp với lúc điều tra viên có được máy đó và không sớm hơn tin hay cuộc gọi cuối. Vẫn ghi ngày đầy đủ cho từng ngày nhắn; game tự đổi thành “Hôm qua”, thứ trong tuần hoặc ngày tháng năm theo lúc chụp.
 
 Cuối cùng tự soát mọi giờ, số tiền, tên với spec.md. Các câu khai dùng để đối chất phải giữ nguyên từng chữ. Lệch, hoặc phải thêm dữ kiện mà spec.md chưa có, thì báo tôi, đừng tự sửa spec.md.
 
@@ -146,6 +146,7 @@ Case JSON:
 - Task cuối thêm suspectAnswer (people id) và submitEvidence {"ids":["evXXX"],"min":1}. min luôn bằng số ID trong ids.
 - Mọi ID không trùng nhau trong cả case.
 
+Zalo, Messenger, cuộc gọi, SMS: luôn có captured dạng "13/12/2026 09:12" lấy từ lúc chụp trong tai-lieu.md, không dùng clock. Block day ghi ngày đầy đủ, giờ gọi kèm ngày. Tin khôi phục, trích xuất thêm fullDates: true. Gợi ý và giải thích phải gọi ngày đúng như người chơi nhìn thấy, ví dụ “hôm Thứ Tư”.
 Chữ gạch bỏ: khuôn không có định dạng này. Trong sổ tay, tách phần gạch thành block riêng có t là "s". Ở mẫu khác, dùng ký tự gạch ngang Unicode (U+0336) sau từng chữ cái.
 Ảnh hiện trường: tả ảnh để trong field desc, người chơi không thấy nhưng bước chơi thử và bước ảnh cần.
 Ảnh: ghi sẵn src dạng "images/{id}_EVxxx_01.png". Camera nhiều khung thì đánh _01, _02 theo thứ tự.
@@ -226,7 +227,7 @@ pnpm security:check
 Chỉ sửa lỗi kỹ thuật trong file của case này. Không sửa code, test hay validate.mjs để cho qua. Lệnh nào chưa chạy được thì nói rõ là chưa chạy.`},
 
 {name:'Tự chơi',where:'Cùng chat với bước 9',
-note:'Server đọc lại case ở mỗi lần tải, nên sửa case xong chỉ cần tải lại trang và chơi lại từ đầu, không phải tắt server. Tự chơi từ đầu tới kết, thử cả một lần trả lời sai, một gợi ý, tải lại trang giữa chừng và chơi trên điện thoại cùng Wi-Fi.',
+note:'Server đọc lại case ở mỗi lần tải, nên sửa case xong chỉ cần tải lại trang và chơi lại từ đầu, không phải tắt server. Tự chơi từ đầu tới kết, thử cả một lần trả lời sai, một gợi ý, tải lại trang giữa chừng và chơi trên điện thoại cùng Wi-Fi. Chơi xong, muốn bạn bè vào được case này qua link: thêm {id} vào SHARED_CASES trong server/share.mjs, tắt pnpm share rồi chạy lại.',
 ok:'bạn đã tự chơi tới màn kết, đọc thấy điểm và phần giải thích, không còn gì khó hiểu.',
 bad:['Chữ hoặc giờ giấc sai: về bước 3.','Câu hỏi khó chịu hoặc không công bằng: về bước 2.','Ảnh sai: về bước 8.','Sửa xong phải qua lại bước 9.'],
 text:`Tôi muốn tự chơi case {id}. Chạy pnpm start ở nền. Nếu cổng 3001 đang bận thì báo tôi biết tiến trình nào giữ cổng, đừng tự tắt.

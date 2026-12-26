@@ -30,7 +30,7 @@
       }
     },
     {
-      "label": "Chữ bên lề",
+      "label": "Mặt sau ảnh",
       "mau": "mau-thu-tay-so-ghi-chep",
       "data": {
         "pages": [
@@ -83,7 +83,7 @@
                 ],
                 [
                   "Chữ trên ảnh",
-                  "Một dòng viết tay ở lề phải"
+                  "Một dòng viết tay ở mặt sau"
                 ]
               ]
             }

@@ -1,7 +1,7 @@
 import { Globe, MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { DocTable, type TableLook } from './DocTable';
-import { HandwritingFrame, NoteSheet } from './HandwrittenNotes';
+import { NoteSheet } from './HandwrittenNotes';
 import { HighlightPage, ht } from './highlight';
 import { DocFooter, InkStamp, Letterhead, Paper, Signatures, type SealText } from './paper';
 
@@ -282,15 +282,15 @@ function NoteBlocks({ page, ...footer }: SheetProps) {
       {page.map((block, index) => {
         if (block.t === 'title') {
           return (
-            <header key={index} className="pb-[34px]">
-              <h2 className="text-[1.2em] leading-[34px] font-bold">{ht(block.text)}</h2>
+            <header key={index} className="pb-[44px]">
+              <h2 className="text-[1.2em] leading-[44px] font-bold">{ht(block.text)}</h2>
               {block.sub && <p>{ht(block.sub)}</p>}
             </header>
           );
         }
         if (block.t === 'h') {
           return (
-            <h3 key={index} className="pt-[34px] font-bold underline underline-offset-4">
+            <h3 key={index} className="pt-[44px] font-bold underline underline-offset-4">
               {ht(block.text)}
             </h3>
           );
@@ -342,17 +342,15 @@ export function PagedDocument({
 
   if (template === 'mau-lich-ghi-chu') {
     return (
-      <HandwritingFrame>
-        {(fontClass) =>
-          visible.map((sheet) => (
-            <HighlightPage key={sheet.pageNumber} index={sheet.pageNumber - 1}>
-              <NoteSheet fontClass={fontClass}>
-                <NoteBlocks {...sheet} />
-              </NoteSheet>
-            </HighlightPage>
-          ))
-        }
-      </HandwritingFrame>
+      <div className="space-y-4">
+        {visible.map((sheet) => (
+          <HighlightPage key={sheet.pageNumber} index={sheet.pageNumber - 1}>
+            <NoteSheet>
+              <NoteBlocks {...sheet} />
+            </NoteSheet>
+          </HighlightPage>
+        ))}
+      </div>
     );
   }
 

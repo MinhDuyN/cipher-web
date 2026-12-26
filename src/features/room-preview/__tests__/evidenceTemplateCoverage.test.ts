@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { hasHeaderRow } from '../evidence-templates/DocTable';
 import { overlapArea, placeLabels } from '../evidence-templates/planLabels';
 import { DocumentPreview } from '../DocumentPreview';
+import { splitScreens } from '../evidence-templates/Messages';
+import { readPhoneClock } from '../evidence-templates/phoneDates';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
 import {
   addHighlights,
@@ -73,12 +75,44 @@ function strings(value: unknown): string[] {
   return [];
 }
 
+/** Máy có giờ chụp thì mốc ngày được đổi theo giờ đó, nên so với chữ người chơi thật sự thấy. */
+function asSeenOnPhone(value: any): any {
+  if (Array.isArray(value)) return value.map(asSeenOnPhone);
+  if (!value || typeof value !== 'object') return value;
+  const phone = readPhoneClock(value.captured, value.fullDates === true);
+  if (!phone) return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, asSeenOnPhone(child)]));
+  return {
+    ...value,
+    captured: phone.note,
+    blocks: value.blocks?.map((block: any) => (block.t === 'day' ? { ...block, text: phone.dayLabel(block.text) } : block)),
+    sms: value.sms?.map(([time, from, text]: string[]) => {
+      const [day, sender] = from!.split(/ · (.*)/s);
+      return [`${phone.dayLabel(day!)} ${time}`, sender, text];
+    }),
+  };
+}
+
 describe('mỗi mẫu hiện đủ dữ liệu', () => {
+  it('đổi ngày của cuộc gọi và SMS theo giờ chụp', () => {
+    const text = visibleText(
+      render('mau-cuoc-goi-sms', {
+        title: 'Máy A',
+        captured: '14/12/2026 08:30',
+        call: [['12/12 09:05', 'in', 'Bình', '0:52'], ['13/12 10:00', 'out', 'Chi', '1:00']],
+        sms: [['10:22', '01/12/2026 · Gửi: An', 'chào']],
+      }),
+    );
+    for (const seen of ['Chụp lúc 08:30, Thứ Hai 14/12/2026', 'Thứ Bảy 09:05', 'Hôm qua 10:00', 'Gửi: An', '01/12/2026 10:22']) {
+      expect(text).toContain(seen);
+    }
+    expect(text).not.toContain('12/12');
+  });
+
   it.each(docFiles)('%s', (file) => {
     const doc = JSON.parse(readFileSync(join(contentDir, file), 'utf8'));
     const markup = render(doc.mau, doc);
     const text = visibleText(markup).toLowerCase();
-    const missing = strings(doc)
+    const missing = strings(asSeenOnPhone(doc))
       .filter((value) => !TRANSLATED.has(value))
       .filter((value) => !text.includes(value.toLowerCase()));
     expect(missing).toEqual([]);
@@ -174,9 +208,44 @@ describe('bảng và tô sáng', () => {
     expect(highlightRanges('Bật rồi Bật', ['bật']).map(({ start, end }) => [start, end])).toEqual([[0, 3], [8, 11]]);
   });
 
-  it('thư tay và lịch có nút xem dạng chữ in', () => {
-    expect(render('mau-thu-tay-so-ghi-chep', { pages: [{ blocks: [{ t: 'text', text: 'a' }] }] })).toContain('Xem dạng chữ in');
-    expect(render('mau-lich-ghi-chu', UNUSED_TEMPLATE_FIXTURES['mau-lich-ghi-chu'])).toContain('Xem dạng chữ in');
+  it('thư tay và lịch luôn hiện chữ viết tay, không có nút đổi kiểu chữ', () => {
+    for (const markup of [
+      render('mau-thu-tay-so-ghi-chep', { pages: [{ blocks: [{ t: 'text', text: 'a' }] }] }),
+      render('mau-lich-ghi-chu', UNUSED_TEMPLATE_FIXTURES['mau-lich-ghi-chu']),
+    ]) {
+      expect(markup).toContain('font-pen');
+      expect(markup).not.toContain('<button');
+    }
+  });
+});
+
+describe('ảnh chụp điện thoại', () => {
+  it('chia đều nội dung dài, đủ và đúng thứ tự, mốc ngày đi cùng tin sau nó', () => {
+    const items = ['ngày', ...Array.from({ length: 9 }, (_, i) => `a${i}`), 'ngày 2', 'b'];
+    const screens = splitScreens(items, () => 90, (item) => item.startsWith('ngày'));
+    expect(screens.flat()).toEqual(items);
+    expect(screens).toHaveLength(2);
+    expect(Math.abs(screens[0]!.length - screens[1]!.length)).toBeLessThanOrEqual(2);
+    expect(screens.every((screen) => !screen[screen.length - 1]!.startsWith('ngày'))).toBe(true);
+    expect(splitScreens([], () => 1)).toEqual([]);
+
+    // Hai ngày đều vừa một màn hình: ngắt đúng ở ranh giới ngày, dù chia không đều.
+    const days = ['ngày 1', 'a', 'ngày 2', 'b', 'c', 'd', 'e'];
+    expect(splitScreens(days, () => 100, (item) => item.startsWith('ngày'))).toEqual([days.slice(0, 2), days.slice(2)]);
+  });
+
+  it('chat dài thành nhiều ảnh; cuộc gọi và SMS mỗi bên một máy', () => {
+    const blocks = Array.from({ length: 16 }, (_, i) => ({ t: 'msg', from: 'me', text: `tin số ${i}.`, time: '20:00' }));
+    const long = render('mau-tin-nhan-chat', { chat: { title: 'Zalo · A', blocks } });
+    expect(long).toContain('Ảnh 1/2');
+    for (const { text } of blocks) expect(long.split(text)).toHaveLength(2);
+    expect(render('mau-tin-nhan-chat', { chat: { title: 'Zalo · A', blocks: blocks.slice(0, 3) } })).not.toContain('Ảnh 1/');
+
+    const day = { t: 'day', text: 'Thứ Bảy' };
+    expect(render('mau-tin-nhan-chat', { chat: { title: 'Zalo · A', blocks: [day, ...blocks] } }).match(/Thứ Bảy/g)).toHaveLength(2);
+
+    const phone = render('mau-cuoc-goi-sms', { title: 'Máy A', call: [['09:05', 'in', 'A', '0:52']], sms: [['10:00', 'B', 'chào']] });
+    expect(phone.match(/<section/g)).toHaveLength(2);
   });
 });
 

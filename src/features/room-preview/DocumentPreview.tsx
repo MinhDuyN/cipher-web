@@ -5,7 +5,7 @@ import { PAPER_CLASS, PreviewContext } from './evidence-templates/paper';
 const PREVIEW_WIDTH = 212;
 const PREVIEW_MAX_HEIGHT = 268;
 const PHONE_PREVIEW_WIDTH = 164;
-const PHONE_WIDTH = 420;
+const PHONE_WIDTH = 360;
 
 export const isPhoneTemplate = (template?: string) =>
   template === 'mau-tin-nhan-chat' || template === 'mau-cuoc-goi-sms';

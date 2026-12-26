@@ -4,9 +4,9 @@
   "data": {
     "chat": {
       "title": "Zalo · Bố Bi",
-      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004) · Đoạn ngày 22/11",
+      "sub": "Ảnh chụp màn hình từ điện thoại Trần Thị Hoa (0900 000 004) · Chỉ chụp phần tin nhắn hôm trước",
       "me": "Trần Thị Hoa",
-      "clock": "10:05",
+      "captured": "23/11/2026 10:05",
       "battery": "54%",
       "blocks": [
         {
@@ -34,7 +34,7 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Chứ gì nữa. Em chỉ sợ mai bà chia hết cho mấy ông anh, cái sổ tiết kiệm cũng chả đến lượt",
+          "text": "Chứ gì nữa. Em chỉ sợ mai bà chia hết cho anh Dũng với cậu út, cái sổ tiết kiệm cũng chả đến lượt",
           "time": "21:22"
         },
         {

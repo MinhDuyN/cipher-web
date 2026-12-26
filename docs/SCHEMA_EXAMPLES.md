@@ -191,15 +191,19 @@ template mau-camera-giam-sat · type camera · cần một ảnh mỗi frame
 ### 5. Tin nhắn chat
 template mau-tin-nhan-chat · type chat · không cần media
 
+`captured` là lúc chụp màn hình, bắt buộc, không sớm hơn tin cuối. Block `day` luôn ghi ngày đầy đủ; game tự đổi thành "Hôm nay", "Hôm qua", thứ hoặc ngày tháng năm và tự tách đoạn chat dài thành nhiều màn hình. Tin khôi phục, trích xuất thì thêm `"fullDates":true`.
+
 ~~~json
-{"id":"EV006","mau":"mau-tin-nhan-chat","data":{"chat":{"title":"Zalo · Trần Bình","sub":"Ảnh chụp từ điện thoại Nguyễn An","me":"Nguyễn An","clock":"22:35","battery":"76%","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Tôi đã rời trạm.","time":"21:58","st":"Đã xem"},{"t":"msg","from":"them","sender":"Trần Bình","text":"Tôi sẽ kiểm tra nhật ký.","time":"22:01"},{"t":"reply","from":"me","quote":"Tôi sẽ kiểm tra nhật ký.","text":"Anh xem giúp cửa D02.","time":"22:03","st":"Đã xem"},{"t":"sys","text":"Cuộc gọi thoại · 22:05 · 2 phút"},{"t":"recall","from":"them","time":"22:09"},{"t":"voice","from":"them","dur":"0:14","time":"22:10"},{"t":"file","from":"me","name":"kiem_ke.xlsx","size":"84 KB","time":"22:12"}]}}}
+{"id":"EV006","mau":"mau-tin-nhan-chat","data":{"chat":{"title":"Zalo · Trần Bình","sub":"Ảnh chụp từ điện thoại Nguyễn An","me":"Nguyễn An","captured":"23/11/2026 08:15","battery":"76%","blocks":[{"t":"day","text":"Chủ Nhật, 22/11/2026"},{"t":"msg","from":"me","text":"Tôi đã rời trạm.","time":"21:58","st":"Đã xem"},{"t":"msg","from":"them","sender":"Trần Bình","text":"Tôi sẽ kiểm tra nhật ký.","time":"22:01"},{"t":"reply","from":"me","quote":"Tôi sẽ kiểm tra nhật ký.","text":"Anh xem giúp cửa D02.","time":"22:03","st":"Đã xem"},{"t":"sys","text":"Cuộc gọi thoại · 22:05 · 2 phút"},{"t":"recall","from":"them","time":"22:09"},{"t":"voice","from":"them","dur":"0:14","time":"22:10"},{"t":"file","from":"me","name":"kiem_ke.xlsx","size":"84 KB","time":"22:12"}]}}}
 ~~~
 
 ### 6. Cuộc gọi và SMS
 template mau-cuoc-goi-sms · type document · không cần media
 
+`captured` bắt buộc như trên. Giờ gọi phải kèm ngày.
+
 ~~~json
-{"id":"EV007","mau":"mau-cuoc-goi-sms","data":{"title":"Điện thoại cá nhân · Nguyễn An","sec":"SIM di động · 0900 000 001","call":[["22:33","missed","0900 000 003 · Trần Bình",""]],"sms":[["22:05","22/11/2026 · HỆ THỐNG","Cảnh báo thiết bị chưa hoàn kho."]]}}
+{"id":"EV007","mau":"mau-cuoc-goi-sms","data":{"title":"Điện thoại cá nhân · Nguyễn An","sec":"SIM di động · 0900 000 001","captured":"23/11/2026 08:20","call":[["22/11 22:33","missed","0900 000 003 · Trần Bình",""]],"sms":[["22:05","22/11/2026 · HỆ THỐNG","Cảnh báo thiết bị chưa hoàn kho."]]}}
 ~~~
 
 ### 7. Ghi âm hoặc video

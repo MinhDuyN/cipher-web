@@ -1,11 +1,12 @@
-import { useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Heart, Info, MoreHorizontal, Share2, Trash2 } from 'lucide-react';
+import { useContext, useRef, useState, type ReactNode } from 'react';
+import { ChevronLeft, ChevronRight, Heart, Info, MoreHorizontal, Play, Share2, Trash2 } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { PlayerAssetRef } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { getPhotoFrame } from '../detectiveWorkspaceUtils';
 import { SwipeHint } from './DocTable';
 import { ht } from './highlight';
+import { PreviewContext } from './paper';
 
 const DARK_FRAME =
   'overflow-hidden rounded-[6px] border border-hairline-strong bg-charcoal font-sans text-base leading-[26px] text-ink-primary shadow-paper';
@@ -282,6 +283,7 @@ export function AudioVideoTranscript({
 }) {
   const mediaRef = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const [failed, setFailed] = useState(false);
+  const isPreview = useContext(PreviewContext);
   const record = data?.m ?? data?.data?.m ?? data;
   const isVideo = record?.kind === 'video';
   const asset = assets.find((item) => item.category === 'audio') ?? assets[0];
@@ -342,6 +344,11 @@ export function AudioVideoTranscript({
           ) : (
             <audio {...player} className="w-full" />
           )
+        ) : isPreview ? (
+          // Thẻ thu nhỏ không tải tệp, nên chỉ vẽ khung phát thay vì báo thiếu tệp.
+          <div className={`flex items-center justify-center rounded-[4px] bg-black text-white/80 ${isVideo ? 'aspect-video' : 'h-14'}`}>
+            <Play className="h-12 w-12" aria-hidden="true" />
+          </div>
         ) : (
           <p className="rounded-[4px] border border-hairline-strong bg-obsidian px-4 py-3 text-ink-secondary">
             {failed

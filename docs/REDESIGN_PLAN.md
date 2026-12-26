@@ -286,7 +286,8 @@ Giữ bốn font hiện có vì đều có bộ ký tự tiếng Việt. Không 
 | Tiêu đề, giấy tờ | Noto Serif | 400, 600, 700, nghiêng |
 | Giao diện | Be Vietnam Pro | 400, 500, 600, 700 |
 | Mã, giờ, số tiền | JetBrains Mono | 400, 600 |
-| Thư tay, ghi chú | Patrick Hand | 400, từ 18 px |
+| Thư tay, chữ ký trên tài liệu | Square Peg | 400, 40 px (điện thoại 34 px) |
+| Sổ tay của người chơi | Patrick Hand | 400, từ 18 px |
 
 Chuỗi thử bắt buộc: `Nguyễn Thị Hằng · Ưỡn ẹo · Kỳ quặc · ĐẶNG VĂN KHUỶU · 23:45 ngày 07/11`.
 
@@ -346,8 +347,8 @@ Khung chung là giấy rộng tối đa 760 px, lề trong 48 px (điện thoạ
 | Hóa đơn, biên nhận | Giấy ngả ố hẹp 420 px, mép xé, số căn phải |
 | Điện nước, sao kê | Dải tiêu đề, bảng số đơn cách |
 | Vé, đặt chỗ | Vé ngang có đường xé và cuống |
-| Thư tay, lịch ghi chú | Giấy kẻ ngả ố, bút xanh, có nút "Xem dạng chữ in" |
-| Chat, SMS, email, trình duyệt | Khung thiết bị, giữ màu quen thuộc của ứng dụng |
+| Thư tay, lịch ghi chú | Giấy kẻ ngả ố, bút xanh, luôn là chữ viết tay |
+| Chat, SMS, email, trình duyệt | Khung thiết bị, giữ màu quen thuộc của ứng dụng. Chat dài tự chia thành nhiều ảnh chụp; cuộc gọi và SMS nằm ở hai màn hình riêng. Mốc ngày tính theo giờ chụp (`captured`): hôm nay, hôm qua, thứ, từ 7 ngày mới ghi ngày tháng năm |
 | Camera, ghi âm | Khung tối, giờ và tên camera nằm trên hình |
 | Ảnh | Ảnh in viền trắng, thẻ số vàng |
 | Nhật ký, thuộc tính tệp | Bảng kỹ thuật, dòng xen kẽ |

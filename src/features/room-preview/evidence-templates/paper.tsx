@@ -111,8 +111,8 @@ export function SignatureMark({ name }: { name: string }) {
         y="34"
         textAnchor="middle"
         fill="currentColor"
-        className="font-handwriting"
-        fontSize="24"
+        className="font-pen"
+        fontSize="34"
       >
         {shortName}
       </text>
