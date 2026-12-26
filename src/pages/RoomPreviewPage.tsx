@@ -667,7 +667,7 @@ function RoomPreviewWorkspace({
       done,
       stageCleared: result.stageCleared,
     };
-    return { correct: true };
+    return { correct: true, explain: result.explain };
   };
 
   const handleAnswerContinue = () => {
@@ -763,6 +763,8 @@ function RoomPreviewWorkspace({
         session.caseSlug,
         { forceNew: true },
       );
+      // Kết quả đang chờ là của ván cũ.
+      pendingCorrectRef.current = null;
       applyUpdatedBundle(freshBundle);
       setGameLost(false);
       setShowGameStartMenu(false);
@@ -1428,6 +1430,11 @@ function RoomPreviewWorkspace({
 
   // Còn câu cần chứng cứ thì về bảng vẫn đóng dấu được, khỏi phải quay lại khung trả lời.
   const handleCloseAnswer = () => {
+    // Đã trả lời đúng thì đóng khung cũng là đi tiếp, nếu không sẽ kẹt ở câu cũ.
+    if (pendingCorrectRef.current) {
+      handleAnswerContinue();
+      return;
+    }
     setAnswerPanelOpen(false);
     if (!currentTask || evidenceNeeded === 0) return;
     const filled = currentDraft.evidenceIds.length;

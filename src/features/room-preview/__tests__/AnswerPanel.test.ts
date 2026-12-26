@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
-import { AnswerPanel, EMPTY_ANSWER_DRAFT, type AnswerDraft } from '../AnswerPanel';
+import { AnswerExplanation, AnswerPanel, EMPTY_ANSWER_DRAFT, type AnswerDraft } from '../AnswerPanel';
 import { placeInSlot } from '../EvidenceSeal';
 
 const task = (patch: Partial<PlayerTaskView> = {}): PlayerTaskView => ({
@@ -110,5 +110,23 @@ describe('AnswerPanel', () => {
     const markup = render(task({ requiresPassword: true }));
     expect(markup).toContain('Nhập sai mật khẩu không bị trừ điểm.');
     expect(markup).not.toContain('Kết luận một');
+  });
+
+  it('explains a correct answer with one way forward and nothing left to submit', () => {
+    const markup = renderToStaticMarkup(
+      createElement(AnswerExplanation, {
+        eyebrow: 'Trả lời · Câu 1/3',
+        question: 'Ai đã mở cửa kho?',
+        explain: 'Sổ trực ghi chìa khóa được trả lúc 21 giờ.',
+        onContinue: () => undefined,
+      }),
+    );
+    expect(markup).toContain('Ai đã mở cửa kho?');
+    expect(markup).toContain('Sổ trực ghi chìa khóa được trả lúc 21 giờ.');
+    // Dấu X và nút "Tiếp tục", không còn nút nào khác.
+    expect(markup.match(/<button/g)).toHaveLength(2);
+    expect(markup).toContain('Tiếp tục');
+    for (const text of ['Gửi câu trả lời', 'gợi ý', 'Sai trừ', 'Xem lại bảng'])
+      expect(markup).not.toContain(text);
   });
 });

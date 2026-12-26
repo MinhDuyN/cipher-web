@@ -26,6 +26,8 @@ export const EMPTY_ANSWER_DRAFT: AnswerDraft = {
 
 export interface AnswerOutcome {
   readonly correct: boolean;
+  /** Lời giải thích của máy chủ, chỉ có khi trả lời đúng. */
+  readonly explain?: string;
 }
 
 /** Số chứng cứ câu này cần: đối chất luôn là một, nộp kết luận theo vụ án. */
@@ -99,6 +101,33 @@ function ChoiceGroup({
   );
 }
 
+/** Vì sao đáp án vừa rồi đúng. Rời màn này bằng cách nào cũng là đi tiếp. */
+export function AnswerExplanation({
+  eyebrow,
+  question,
+  explain,
+  onContinue,
+}: {
+  eyebrow: string;
+  question: string;
+  explain: string;
+  onContinue: () => void;
+}) {
+  return (
+    <Dialog
+      size="lg"
+      eyebrow={eyebrow}
+      title={question}
+      closeLabel="Đóng lời giải thích và đi tiếp"
+      onClose={onContinue}
+      footer={<Button onClick={onContinue}>Tiếp tục</Button>}
+    >
+      <p className="text-sm font-semibold text-success">Chính xác</p>
+      <p className="mt-2 text-base leading-[26px] whitespace-pre-line text-ink-primary">{explain}</p>
+    </Dialog>
+  );
+}
+
 /** Hộp trả lời giữa màn hình, chung cho mọi loại nhiệm vụ. Đóng ra xem bảng thì lựa chọn vẫn còn. */
 export function AnswerPanel({
   task,
@@ -120,6 +149,7 @@ export function AnswerPanel({
   const [isWrong, setIsWrong] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stamp, setStamp] = useState<{ id: number; tone: 'correct' | 'wrong' } | null>(null);
+  const [explanation, setExplanation] = useState<string | null>(null);
 
   const isConfront = task.type === 'confront';
   const needsPassword = (task.requiresPassword || task.type === 'password') && !task.passwordUnlocked;
@@ -154,10 +184,11 @@ export function AnswerPanel({
   };
 
   /** Đóng dấu xong mới đi tiếp, để dấu không đè lên lời dẫn hay câu sau. */
-  const finishCorrect = async () => {
+  const finishCorrect = async (explain?: string) => {
     setStamp({ id: Date.now(), tone: 'correct' });
     await new Promise((resolve) => window.setTimeout(resolve, STAMP_DURATION_MS));
-    onContinue();
+    if (explain) setExplanation(explain);
+    else onContinue();
   };
 
   const handleUnlock = (event: FormEvent) => {
@@ -175,7 +206,7 @@ export function AnswerPanel({
     void run(async () => {
       const outcome = await onSubmit(draft);
       if (outcome.correct) {
-        await finishCorrect();
+        await finishCorrect(outcome.explain);
         return;
       }
       setIsWrong(true);
@@ -188,6 +219,17 @@ export function AnswerPanel({
   };
 
   const eyebrow = `${task.requiresEvidence ? 'Nộp kết luận' : 'Trả lời'} · Câu ${task.index}/${task.count}`;
+
+  if (explanation) {
+    return (
+      <AnswerExplanation
+        eyebrow={eyebrow}
+        question={task.question}
+        explain={explanation}
+        onContinue={onContinue}
+      />
+    );
+  }
 
   let status: ReactNode = null;
   if (error) {
