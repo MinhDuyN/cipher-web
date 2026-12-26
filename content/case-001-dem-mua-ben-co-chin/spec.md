@@ -2369,6 +2369,7 @@ File: `server/cases/case-001-dem-mua-ben-co-chin.json`
       "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
       "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
     },
+    "contentNotice": "Hồ sơ có ảnh hiện trường chụp thi thể nạn nhân.",
     "canonNotice": "Nhân vật, cơ sở kinh doanh và sự việc trong hồ sơ này là hư cấu."
   },
   "startScore": 1000,

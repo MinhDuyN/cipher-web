@@ -117,7 +117,7 @@ const publicCase = c => {
     }, publicBriefing: c.public?.publicBriefing ?? [], investigationScope: c.public?.investigationScope ?? [],
     publicCharacters, playModesNotice: c.public?.playModesNotice ?? {
       supportedNow: 'Chơi ngay', guestNote: 'Không cần đăng ký.', accountNote: 'Tiến trình theo phiên chơi.',
-    }, canonNotice: c.public?.canonNotice,
+    }, canonNotice: c.public?.canonNotice, contentNotice: c.public?.contentNotice,
   };
 };
 const hydrateEvidence = (e, c, sessionId) => {

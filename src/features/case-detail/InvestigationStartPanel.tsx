@@ -9,15 +9,25 @@ interface InvestigationStartPanelProps {
   playable: boolean;
   /** Phiên đang chơi dở của chính vụ này. */
   progress: SavedCaseProgress | null;
+  /** Báo trước nội dung có thể gây sốc. */
+  contentNotice?: string;
 }
 
-export function InvestigationStartPanel({ slug, playable, progress }: InvestigationStartPanelProps) {
+export function InvestigationStartPanel({
+  slug,
+  playable,
+  progress,
+  contentNotice,
+}: InvestigationStartPanelProps) {
   if (!playable) {
     return <p className="text-base text-ink-secondary">Vụ án này chưa mở để chơi.</p>;
   }
 
   return (
     <div>
+      {contentNotice && (
+        <p className="mb-3 text-base leading-[26px] text-ink-primary">{contentNotice}</p>
+      )}
       <div className="flex flex-col gap-3 sm:flex-row">
         <Link
           to={roomPath(slug)}

@@ -55,6 +55,22 @@ describe('Đường vào vụ án', () => {
     expect(panel(null, false)).not.toContain('<a ');
   });
 
+  it('báo trước có ảnh thi thể ngay trên nút, vụ không khai báo thì không có gì', () => {
+    const contentNotice = 'Hồ sơ có ảnh hiện trường chụp thi thể nạn nhân.';
+    const panel = (saved: SavedCaseProgress | null, notice?: string) =>
+      render(
+        createElement(InvestigationStartPanel, {
+          slug: 'vu-a', playable: true, progress: saved, contentNotice: notice,
+        }),
+      );
+    for (const [saved, button] of [[null, 'Bắt đầu điều tra'], [progress, 'Chơi tiếp']] as const) {
+      const markup = panel(saved, contentNotice);
+      expect(markup).toContain(contentNotice);
+      expect(markup.indexOf(contentNotice)).toBeLessThan(markup.indexOf(button));
+      expect(panel(saved)).toBe(markup.replace(/<p[^>]*>Hồ sơ có ảnh[^<]*<\/p>/, ''));
+    }
+  });
+
   it('menu: hết điểm thì không cho chơi tiếp, phá án rồi thì xem lại kết án', () => {
     const menu = (status: 'playing' | 'solved' | 'lost') =>
       render(

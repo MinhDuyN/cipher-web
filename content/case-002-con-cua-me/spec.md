@@ -1916,6 +1916,7 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
       "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
       "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
     },
+    "contentNotice": "Hồ sơ có ảnh hiện trường chụp thi thể nạn nhân.",
     "canonNotice": "Toàn bộ nhân vật, tổ chức và địa danh cấp thôn, xã trong hồ sơ này đều hư cấu."
   },
   "startScore": 1000,

@@ -47,6 +47,7 @@ export function CaseDetailHero({ caseDetail, progress }: CaseDetailHeroProps) {
                 slug={caseDetail.slug}
                 playable={isPlayable(caseDetail.status)}
                 progress={progress}
+                contentNotice={caseDetail.contentNotice}
               />
             </div>
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5">
