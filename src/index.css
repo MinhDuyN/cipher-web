@@ -406,6 +406,17 @@
   animation: mission-callout 1.3s ease-in-out 4;
 }
 
+/* Nhắc người chơi mới bấm vào câu hỏi; chạy tới khi bấm lần đầu. */
+@keyframes mission-remind {
+  0%, 100% { background-color: #2d2517; box-shadow: 0 0 0 0 rgb(208 168 92 / 0); }
+  50% { background-color: #5c4823; box-shadow: 0 0 0 4px rgb(208 168 92 / 0.6), 0 0 28px 4px rgb(208 168 92 / 0.6); }
+}
+
+.mission-remind {
+  box-shadow: 0 0 0 4px rgb(208 168 92 / 0.6);
+  animation: mission-remind 1.3s ease-in-out infinite;
+}
+
 /* Ảnh treo tường: vách vôi cũ, khung gỗ có đường chỉ vàng, giấy lót và mặt kính. */
 .photo-wall {
   background: url("/textures/vach-voi.webp") center / cover #b9ad8a;
@@ -459,6 +470,7 @@
   .file-drop,
   .seal-pulse,
   .mission-callout,
+  .mission-remind,
   .answer-stamp,
   .score-bump {
     animation: none;

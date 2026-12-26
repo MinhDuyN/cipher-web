@@ -30,7 +30,7 @@
     "investigationScope": [
       "3 chặng điều tra nối tiếp.",
       "8 nhân vật liên quan cần đối chiếu.",
-      "24 tài liệu, có một thư mục khóa."
+      "25 tài liệu, có một thư mục khóa."
     ],
     "publicCharacters": [
       {
@@ -361,6 +361,23 @@
       "documentTypeLabel": "Biên bản khám nghiệm",
       "timestampLabel": "13/12/2026",
       "contentMarkdown": "Ghi nhận sơ bộ về nạn nhân, thời tiết và vật thu giữ.",
+      "assets": []
+    },
+    {
+      "id": "ev025",
+      "code": "EV025",
+      "folder": "hien-truong",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh hiện trường · Vị trí nạn nhân dưới mương",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-001-dem-mua-ben-co-chin/docs/EV025.json"
+      },
+      "summary": "Ông Khương dưới mương, chụp trước khi đưa lên bờ.",
+      "documentTypeLabel": "Ảnh hiện trường",
+      "timestampLabel": "13/12/2026 06:20",
+      "contentMarkdown": "Ông Khương dưới mương, chụp trước khi đưa lên bờ.",
       "assets": []
     },
     {
@@ -1083,20 +1100,28 @@
   ],
   "ending": [
     {
-      "title": "Tái dựng diễn biến",
-      "text": "Từ 14/11 đến 05/12, Cô Chín được đưa sang vườn Đoàn Văn Thịnh dưỡng nấm rễ (sổ chăm mai). Ngày 28/11 ông Khương định qua thăm thì Thịnh can. Cây trả về đúng cái chậu cũ, lúc mắt ông gần như không nhìn rõ. Ngày 08/12 ông mổ mắt, cùng ngày tài khoản “Vườn Cội Nguồn” bắt đầu rao “em gái cổ”. Chiều 12/12 ông tái khám và nhìn rõ lại.\n\nĐoàn Văn Thịnh chụp mâm giỗ lúc 19:48, khi sân còn khô. Trời mưa từ khoảng 20:05. Tạ Minh Quân về vườn lúc 20:22 và đi lúc 20:55. Lê Hoàng Phúc vào hẻm lúc 21:05 và ra lúc 21:31. Lúc 21:12 ông Khương gọi Thịnh. Thịnh rời bàn giỗ, đi sang vườn. Lúc 21:41 ông chụp gốc cây, trong ảnh có tay áo mưa xanh và cổ tay phải đeo đồng hồ của người đang cầm đèn. Ngay sau đó ông bị xô, gáy va bờ kè và ngạt nước dưới mương. Lúc 21:58 bơm được bật tại trụ. Lúc 22:03 tấm ảnh cũ được gửi lên nhóm xóm. Hơn 22 giờ Thịnh quay lại bàn và xin khăn lau đầu. 05:40 hôm sau, chính ông báo tin."
+      "title": "Buổi chiều sáng mắt",
+      "text": "Chiều hôm ấy ông Khương vui lắm. Ông vừa được bỏ miếng che mắt, đeo cặp kính mới, gọi cho con gái khoe đã thấy rõ từng cái lá. Lâu lắm rồi Hân mới nghe ba cười như vậy. Hai cha con nói chuyện hơn sáu phút. Đó là lần cuối cùng.\n\nThứ ông muốn nhìn nhất là cây mai chín chi. Ba mươi bốn năm trước, ông rước nó về đúng bữa cúng đầy tháng Hân, và vợ ông nói nhà mình có thêm một đứa con gái. Cái chén kiểu của bà bể, ông nhét một mảnh dưới gốc, rễ ôm riết rồi cứng ngắc. Từ ngày bà mất, ông ra ngồi cạnh cái cây nhiều hơn ngồi trong nhà.\n\nTối đó, ông ra soi lại gốc cây bằng cặp mắt vừa sáng. Ông quỳ xuống, lấy tay bới đất tìm mảnh chén của vợ. Đoạn rễ trơn láng. Trong đúng cái chậu cũ của Cô Chín là một cái cây khác."
     },
     {
-      "title": "Vai trò từng người",
-      "text": "Đoàn Văn Thịnh là người duy nhất tráo cây, rao bán cây thật, gây ra cái chết và dựng cảnh tai nạn. Vườn sắp bị giải tỏa và ông cần tiền dời vườn. Hồ sơ không cho thấy đồng phạm hay người biết trước.\n\nVợ ông, bà Phan Thị Nhàn, đứng tên được che một phần ở nơi nhận cọc; không có chứng cứ bà biết chuyện. Tạ Minh Quân và Ngô Bích Liên mua bán lén một cây mà chủ chưa đồng ý, nhưng không tham gia tráo cây hay gây ra cái chết. Bà Dương Thị Mười và ông Trương Văn Lợi là người làm chứng."
+      "title": "Người bạn sát vách",
+      "text": "Gần một tháng trước, Thịnh chở Cô Chín qua vườn mình, nói là để trị nấm rễ. Ông Khương đòi qua thăm thì Thịnh cản, viện cớ trời mưa trơn, mắt ông lại kém. Ngày cây về, ông chỉ còn biết rờ. Đủ chín chi, đúng cái chậu cũ, ông yên lòng viết vào sổ: cám ơn Út. Lời cám ơn đó gửi cho người vừa lừa ông.\n\nCô Chín thật vẫn nằm bên kia vách, dưới mái lưới đen, cạnh cái lu sứt miệng ông Lợi cho. Một tài khoản giấu tên đem cây ra rao bán. Nhưng người bán quen miệng gọi cái cây là “cổ”, y như Thịnh vẫn gọi, còn tiền cọc thì chạy vào tài khoản mang tên vợ Thịnh. Và trong tấm hình rao bán, mảnh chén men lam vẫn nằm nguyên giữa kẽ rễ.\n\nThịnh đâu có ghét ông Khương. Vườn của Thịnh sắp bị giải tỏa làm đường, mấy trăm chậu kiểng chưa biết dời đi đâu, tiền thì không có. Đúng lúc đó, người bạn già sát vách lại không còn nhìn thấy gì. Ông Khương giao cái cây quý nhất đời mình vì tin bạn. Thịnh lấy được nó cũng chỉ nhờ niềm tin ấy."
     },
     {
-      "title": "Bốn lời nói dối khác",
-      "text": "Tạ Minh Quân giấu khoản cọc 200.000.000đ nên chối việc về nhà. Anh rời cổng lúc 20:55, đổ dầu cách vườn khoảng 14 km lúc 21:36, và đeo đồng hồ ở tay trái.\n\nLê Hoàng Phúc giấu việc cắt cành đem bán. Mặt cắt mới trên cây và cái bao căng là của việc đó. Anh ra khỏi hẻm lúc 21:31 và trả tiền cháo cách vườn khoảng 6 km lúc 21:42.\n\nNgô Bích Liên giấu việc đã cọc và còn hỏi mua ở một mối khác. Chị trả tiền tại quán Bờ Kè lúc 21:41; tay áo trong ảnh cuối không phải áo mưa tím của chị.\n\nTạ Thị Ngọc Hân giấu việc về lấy sổ đỏ để vay tiền. Chị mua thuốc cho con lúc 21:47, cách vườn khoảng 5 km, rồi mới đến khi bơm đã chạy."
+      "title": "Chưa đầy hai phút",
+      "text": "Biết cây bị tráo, ông Khương không gọi công an, cũng không la lên cho cả xóm hay. Ông gọi cho Thịnh. Hai người nói với nhau chưa đầy hai phút. Có lẽ tới lúc đó, ông vẫn muốn nghe bạn mình nói một câu cho phải.\n\nThịnh rời mâm giỗ, nói ra sau gọi điện, rồi đi lối bờ mương, nơi không có camera nào nhìn tới. Ông Khương cúi chụp đoạn rễ trơn, và tấm hình dính luôn người đứng cạnh. Một ống tay áo mưa xanh, một bàn tay cầm đèn, chiếc đồng hồ dây đen bên cổ tay phải.\n\nPhúc cũng có chiếc áo xanh ấy, cũng đeo đồng hồ tay phải. Nhưng một phút sau tấm hình, cậu đang trả tiền tô cháo cách đó sáu cây số. Quân thì đeo tay trái, và xe anh đã đi xa. Chỉ còn lại người thuận tay trái, người mà ông Lợi phải xếp ngồi đầu bàn giỗ cho khỏi đụng cùi chỏ khách.\n\nRồi một cái xô. Ông Khương ngã, gáy đập vào bờ kè, người chìm xuống mương. Cú ngã chưa lấy mạng ông, chính nước mới lấy. Giữa hai điều đó có một khoảng rất ngắn, đủ để một người bạn đưa tay ra. Thịnh đã không đưa."
     },
     {
-      "title": "Những dấu còn lại",
-      "text": "Mảnh chén men lam của vợ ông Khương là dấu phân biệt cây thật với cây thế. Cách gọi “cổ”, cái lu sứt và mái lưới đen đưa người bán giấu mặt về đúng khu vườn bên. Chiếc xe đen đi ngang đầu hẻm lúc 21:50 không rẽ vào; con trai ông Lợi cũng chạy xe đen chở đồ giỗ suốt tối. Chiếc Wave đen mà Ngọc Hân thấy sau hè lúc ông Thịnh đang ở vườn khớp với chiếc xe ông Lợi kể ông Thịnh chạy qua đám giỗ. Con trai ông Lợi cũng có chiếc y hệt, nên chiếc xe tự nó không chỉ ra ai."
+      "title": "Cảnh dựng trong mưa",
+      "text": "Thịnh bật máy bơm, để sáng ra ai cũng nghĩ ông Khương trượt chân lúc tưới cây. Nhưng vòi nước vẫn cuộn gọn trên giá. Mùa mai nuôi nụ, ông Khương cấm tưới chiều tối, mới hồi chiều Phúc lỡ tay còn bị ông la. Người chăm cây kỹ như vậy không ra tưới giữa đêm mưa.\n\nVề lại bàn giỗ, Thịnh xin cái khăn lau đầu, rồi gửi lên nhóm xóm tấm hình mâm cơm kèm câu “Tui còn ngồi đây nghen”. Trong hình, cái sân còn khô, mà trời đã mưa hai tiếng rồi. Tấm hình đó chụp từ trước cơn mưa. Nó được gửi đi để giữ chỗ cho một người đã vắng mặt.\n\nSáng hôm sau, cũng chính Thịnh là người báo tin. Ông nói với công an: “Phải chi ảnh kêu một tiếng thì tui chạy qua rồi”. Ông Khương đã kêu. Người ông kêu là Thịnh, và Thịnh đã chạy qua thật."
+    },
+    {
+      "title": "Ai cũng từng ở rất gần",
+      "text": "Tối đó khu vườn không hề vắng. Quân ghé về, giận vì ba không chịu ký bán cây, mà cũng không dám nói mình đã lỡ nhận cọc hai trăm triệu. Xe anh vừa ra khỏi cổng hai phút thì ba gọi theo. Anh không bắt máy. Sau này anh nói đồng hồ trên tay rung suốt ngày, hơi đâu mà để ý.\n\nPhúc lẻn vào cắt trộm một cành đem bán, thấy chỗ ghép còn xanh lè thì lấy làm lạ. Cậu đã cầm trong tay dấu vết của cái cây giả mà không hay. Chị Liên ngồi đợi ngoài quán, đã đưa cọc cho người con, lại đưa cọc cho cả người hàng xóm. Người nào cũng dặn chị đừng để lộ, và chị không hỏi vì sao.\n\nHân chạy đi mua thuốc cho con, rồi vòng qua lối hông lấy sổ đỏ của ba để vay tiền. Cô nghe tiếng máy bơm, tưởng ba đang tưới cây. Cô không dám vô chào. Lúc đó ba cô đã nằm dưới mương rồi.\n\nKhông ai trong mấy người này giết ông. Mỗi người chỉ giấu một chuyện của riêng mình, và ai cũng tính để bữa khác rồi nói. Vì vậy mà người nào cũng tới, rồi người nào cũng vội đi. Ông Khương ở lại một mình với người duy nhất quay lại."
+    },
+    {
+      "title": "Cuộc gọi nhỡ",
+      "text": "Buổi sáng hôm đó, Thịnh thức dậy đâu có định giết bạn mình. Ông chỉ nói dối một câu về chuyện nấm rễ, rồi phải nói thêm câu nữa để giữ câu trước. Tới khi bị hỏi thẳng, ông thấy mình chỉ còn hai đường, hoặc mất hết, hoặc làm cho câu hỏi im đi. Thật ra lúc đó vẫn còn đường thứ ba. Nó là ba chữ “tui sai rồi”.\n\nCái cây sẽ sống thêm nhiều mùa Tết nữa. Mảnh chén vẫn nằm trong kẽ rễ, chỗ một người chồng đặt vào cho vợ. Còn trong máy của Quân, cuộc gọi nhỡ của ba vẫn nằm đó, và anh sẽ không bao giờ biết ba định nói gì.\n\nQuân đâu biết đó là lần cuối. Có ai biết trước được đâu. Nếu đọc tới đây mà bạn chợt nhớ ra một người mình chưa gọi lại, thì gọi đi. Bên kia vẫn còn người bắt máy."
     }
   ]
 }

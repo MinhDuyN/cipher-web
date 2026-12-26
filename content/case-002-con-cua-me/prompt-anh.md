@@ -99,3 +99,27 @@ Realistic night-time security camera still. 4:3. No text, numbers, timestamp, lo
 ```
 
 **Kiểm tra trước khi dùng:** chỉ tóc người ngồi sau thay đổi; vẫn thấy quần xanh rêu và dép quai hậu đen; không thấy mặt ai.
+
+# Đợt 3 (26/12/2026): ảnh nạn nhân tại hiện trường, tài liệu mới EV020
+
+**Lưu tên mới:** `images/case-002-con-cua-me_EV020_01.png` (4:3, từ 1448 × 1086)
+
+Ảnh đội khám nghiệm chụp lúc 06:05, trước khi đưa bà Tần lên bờ. Phải khớp biên bản EV001 (áo len tím cổ tim, quần nâu gụ, chân không) và ảnh cầu ao EV002 chụp lúc 06:25.
+
+**Đính kèm:**
+1. `images/case-002-con-cua-me_EV002_01.png` (ảnh gốc, giữ nguyên khung cảnh)
+2. `images/case-002-con-cua-me_NV01_01.jpg` (đúng mái tóc, khăn vấn, áo len)
+
+```text
+Edit image 1. It is a police crime scene photograph for a fictional detective game, restrained and non-graphic. Keep the camera angle, brick steps, pair of brown slippers, blue plastic dipper, bar of soap, retaining wall, red earth with rice husks, tyre marks, plants and soft early morning light exactly as they are.
+
+Add only this: in the pond, close to the foot of the brick steps, just beyond the slippers, a small, thin elderly woman about 1.50 m tall floats face down among the duckweed. She has thin silver-grey hair and the black velvet headband of the woman in image 2, slightly loosened. She wears the same dark purple V-neck knitted sweater and plain dark brown cotton trousers, both soaked, and she is barefoot. The sweater covers the waistband of her trousers. Her face is turned down into the water and cannot be seen. Her arms and hands are under the duckweed and not visible. She looks still, almost asleep. No blood, no wounds, no bruises, no discoloured skin.
+
+The duckweed has parted around her, leaving a narrow edge of dark water, and small green fronds cling to the wet sweater.
+
+Do not add any safety pin, key, phone, radio, paper, footprints, other people, police tape or evidence markers.
+
+Realistic documentary photograph, natural colours. 4:3. No text, numbers, timestamp, logo or watermark.
+```
+
+**Kiểm tra trước khi dùng:** không thấy mặt, máu hay vết bầm; đôi dép vẫn đặt sát nhau, cùng hướng, đúng chỗ như EV002; không lộ kim băng ở cạp quần, vì đó là manh mối ở tài liệu khác.

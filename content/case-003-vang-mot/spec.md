@@ -477,11 +477,55 @@ Chỉ khi mở được TB-05 mới biết chủ của nó. Gợi ý trên khóa
 
 ### Màn kết
 
-1. **Người lấy tiền.** Bảo nhận ra Đông ngay từ tấm ảnh đầu tiên. Anh hiểu Lâm không có thật, nên sẽ không ai tới đòi tiền. Hộp thư của tiệm cho anh lối vào, sau khi máy cô Khanh đã tắt. Anh khai tháng bảy chạy năm đám cưới, sổ của tiệm chỉ ghi một.
-2. **Tám giây.** Bảo hẹn bài đăng lúc 20:00 để mình có mặt trước mọi người. Nhưng tay máy lâu năm không nỡ bỏ lỡ một khung hình đẹp. Anh phóng ống kính sớm tám giây.
-3. **Người tạo ra Lâm.** Cửa sổ phòng Đoàn đã đóng đinh từ trước, nên lời khai năm xưa là bịa. Cô Khanh dựng ra một cái tên sai, chờ một người sửa lại cho đúng. Chỉ một người nhận ra, rồi xóa lời mình đi.
-4. **Những lời nói dối nhỏ.** Vinh mượn quỹ trả lương thợ, sau đó bán xe bù lại. Diễm gỡ bài báo. Hà nhận mình đã thấy gương mặt ấy quen, mà không dám hỏi.
-5. **Dòng 41.** Đông mang tấm chân dung tới trả. Cô Khanh mở sổ cũ, đọc: "Trịnh Văn Đông?" Cả phòng im. Rồi có một tiếng "Có" rất nhỏ, từ phía bàn âm thanh.
+**Người bạn chưa từng có**
+
+Không có ai tên Nguyễn Hoài Lâm. Trường chưa từng nhận một học sinh nào tên ấy. Cây phượng mà cả lớp nhớ Lâm trưa nào cũng ra ngồi, phải năm năm sau khi lớp ra trường mới có người trồng.
+
+Vậy mà chỉ cần một tấm hình và vài dòng của “vợ Lâm”, ký ức kéo về ầm ầm. Vinh nhớ gốc phượng. Diễm nhớ giọng hát trầm, rồi viết hẳn một bài báo kể mình từng ngồi cạnh Lâm. Người khác nhớ được Lâm cho mượn vở, nhớ được Lâm trực nhật thay. Không ai định lừa ai, người sau chỉ gật theo người trước rồi thêm vào một chút.
+
+Hà là người hiếm hoi nói thật. Chị thấy gương mặt ấy quen, quen lắm, mà nghĩ hoài không ra tên. Chị đem hỏi Vinh. Vinh cười, nói bà già rồi. Thế là chị thôi không hỏi nữa.
+
+**Gương mặt ở hàng cuối**
+
+Hà thấy quen là đúng, vì cái tên thì giả mà gương mặt thì thật. Đó là Trịnh Văn Đông, cậu học trò từ Bình Định chuyển vào, học với lớp đúng một học kỳ. Năm ấy lớp mất quỹ. Một bạn giữ chìa khóa nói cửa sổ phòng Đoàn hư chốt, ai trèo vô cũng được. Có người thấy Đông đứng gần đó, còn Đông nói mình chờ mưa tạnh.
+
+Cô Khanh hỏi cả lớp, ai nghĩ là bạn ấy thì giơ tay. Bốn mươi cánh tay đưa lên. Đông không nói gì thêm. Hôm sau, dòng bốn mươi mốt trong sổ điểm bị gạch đè cho tới khi không còn đọc được tên.
+
+Mười chín năm sau, trường sửa căn phòng ấy, thợ gỡ cánh cửa sổ xuống. Đinh đóng từ mùa hè trước khi mất quỹ vẫn còn nguyên, sơn phủ kín. Chưa từng có ai trèo qua đó. Người lấy tiền phải có chìa khóa, mà Đông thì không có. Năm xưa cô chỉ cần đi ra coi một lần, và cô đã không đi.
+
+Cô không dám hỏi thẳng, vì sợ học trò lại im. Cô lấy gương mặt Đông, đặt cho một cái tên khác, kể sai đủ thứ, rồi ngồi chờ. Cô chờ một người nói với cô: đây là Đông mà. Chiếc điện thoại trên ghế trống vẫn quen gõ “các em”, “mở sách”, “nộp bài”, như thể lớp học năm nào chưa tan.
+
+**Người đã nhận ra**
+
+Có một người nhận ra. Một dòng bình luận hiện lên rồi biến mất: “Nó vô có một học kỳ mà tụi bây nhớ dữ.” Tên người viết là Sao Mai, cũng là tên tiệm ảnh của Bảo. Hôm sau Bảo viết lại bằng tên thật của mình: “Nhớ Lâm quá bạn ơi.” Giữa hai câu đó, anh đã kịp tính xong một chuyện khác.
+
+Lâm không có thật thì sẽ chẳng có gia đình nào tới hỏi tiền. Chính Bảo bán cho cô Khanh chiếc điện thoại, cài giùm cô, và để hộp thư của tiệm làm chìa khóa dự phòng. Tối nào cần, anh chờ máy cô tự tắt rồi vào bằng lối ấy, giả làm vợ Lâm nhắn xin tiền Hà. Bảy mươi lăm triệu đi ra ba lần, và sau mỗi lần, tiệm ảnh lại trả được một món nợ.
+
+Đêm họp lớp, anh hẹn sẵn một lời từ biệt lúc tám giờ. Nhưng tay máy lâu năm không nỡ bỏ lỡ một khung hình đẹp. Ống kính của anh phóng vào chiếc ghế trống khi màn hình điện thoại còn tối đen, sớm tám giây. Chỉ người đã hẹn giờ mới biết nơi đó sắp sáng lên.
+
+Hai mươi năm trước cũng là anh đứng sau ống kính. Quỹ lớp mất hôm trước, hôm sau Bảo có chiếc máy ảnh đầu tiên trong đời. Anh nói với bạn là máy mượn của cậu, rồi dùng nó chụp cả lớp. Trong khung ngắm hôm ấy, ở hàng cuối, có cậu học trò sắp bị đuổi thay cho anh.
+
+**Tiếng “Có” đồng thanh**
+
+Những người còn lại không ai lấy cắp gì. Vinh chỉ mượn quỹ trả lương cho thợ, rồi giấu, sau phải bán xe bù lại. Hà thấy trên trang thì viết không dám nhận, trong tin nhắn thì lại xin, mà người ta dặn đừng nói ai thì chị cũng không nói. Mỗi người đều có một lúc thấy sai sai trong bụng. Rồi ai cũng bỏ qua cái lúc đó.
+
+Đêm ấy cô Khanh đọc: “Nguyễn Hoài Lâm?”. Cả phòng hô “Có!”, có người còn sụt sịt. Cô nhìn từng bàn một rồi hỏi: “Các em chắc không?” Đó là cơ hội cuối cô dành cho lớp mình. Không ai trả lời.
+
+Cách đó mấy bước, sau bàn âm thanh, Đông ngồi nhìn gương mặt mình năm mười tám tuổi, treo dưới tên một người chết. Cả lớp khóc thương gương mặt đó. Còn người mang nó đang ngồi ngay trong phòng, và không một ai quay lại. Tan tiệc, anh gỡ tấm chân dung mang về. Khi bị hỏi, anh chỉ nói: “Hình tôi mà.”
+
+**Một cánh tay giơ lên**
+
+Bốn mươi học trò năm ấy đâu phải người ác. Có em giơ tay vì tin là thật. Có em giơ vì thấy bạn bên cạnh đã giơ. Đưa một cánh tay lên mất chừng một giây, nhẹ tới mức hai mươi năm sau, chẳng mấy ai nhớ mình từng làm vậy. Chỉ người ngồi nhìn những cánh tay đó là phải mang theo cả đời.
+
+Hai lần cả lớp đồng thanh, hai lần đều sai. Lần đầu họ gán một cái tội cho người có thật. Lần sau họ tặng cả một thời áo trắng cho người không có thật. Cả hai lần, chỉ cần một người nói: khoan, để coi lại đã.
+
+Rồi sẽ có lúc bạn ngồi giữa một đám đông đang rất chắc chắn, ngoài đời hay trên mạng, và thấy tay mình sắp giơ lên theo. Lúc đó, thử dừng lại một nhịp. Đi ra coi cánh cửa sổ trước đã.
+
+**Dòng bốn mươi mốt**
+
+Khi mọi chuyện khép lại, lớp ngồi với nhau thêm một lần. Đông mang tấm chân dung tới trả. Cô Khanh mở cuốn sổ bìa xanh đã sờn, lật tới dòng bị gạch. Tên không còn đọc được nữa, nhưng cô chưa từng quên. Cô đọc: “Trịnh Văn Đông?”
+
+Cả phòng im. Lần này không ai trả lời thay. Rồi từ phía bàn âm thanh có một tiếng “Có”, rất nhỏ. Lớp 12A3 đủ bốn mươi mốt người.
 
 ## 8. Tính năng thiết bị
 

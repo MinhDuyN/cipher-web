@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
+import type { TourTarget } from '@/features/room-preview/GuidedTour';
 import type { ActiveRoomPanel } from '@/types/roomPreview';
 
 interface RoomMobileNavProps {
@@ -40,13 +41,15 @@ interface NavItemProps {
   badge?: number;
   /** Nháy cho tới khi được mở. */
   attention?: boolean;
+  tour?: TourTarget;
   onClick: () => void;
 }
 
-function NavItem({ icon: Icon, label, ariaLabel, expanded, badge = 0, attention = false, onClick }: NavItemProps) {
+function NavItem({ icon: Icon, label, ariaLabel, expanded, badge = 0, attention = false, tour, onClick }: NavItemProps) {
   return (
     <button
       type="button"
+      data-tour={tour}
       onClick={onClick}
       aria-label={badge > 0 ? `${ariaLabel} (${badge})` : ariaLabel}
       aria-expanded={expanded}
@@ -107,6 +110,7 @@ export function RoomMobileNav({
           icon={FolderOpen}
           label="Hồ sơ"
           ariaLabel="Mở hồ sơ"
+          tour="library"
           expanded={activePanel === 'library'}
           badge={newEvidenceCount}
           attention={libraryAttention}
@@ -126,6 +130,7 @@ export function RoomMobileNav({
           icon={BookOpen}
           label="Sổ tay"
           ariaLabel="Mở sổ tay"
+          tour="notebook"
           expanded={notebookOpen}
           badge={notebookCount}
           onClick={onToggleNotebook}
@@ -134,6 +139,7 @@ export function RoomMobileNav({
           icon={MoreHorizontal}
           label="Thêm"
           ariaLabel="Mở thêm lựa chọn"
+          tour="help"
           expanded={moreOpen}
           onClick={() => setMoreOpen(true)}
         />

@@ -1,0 +1,23 @@
+{
+  "id": "EV025",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh hiện trường · Vị trí ông Khương dưới mương",
+    "src": "images/case-001-dem-mua-ben-co-chin_EV025_01.png",
+    "time": "13/12/2026 06:20",
+    "tags": [
+      {
+        "n": 1,
+        "x": 60,
+        "y": 38,
+        "label": "Nạn nhân dưới mương, sát chân bờ kè"
+      },
+      {
+        "n": 2,
+        "x": 77,
+        "y": 82,
+        "label": "Một chiếc dép nhựa xanh rêu còn trên bờ"
+      }
+    ]
+  }
+}

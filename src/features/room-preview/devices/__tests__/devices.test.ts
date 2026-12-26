@@ -3,9 +3,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { EvidenceTemplateDocument } from '../../EvidenceTemplateDocument';
+import { BankApp } from '../BankApp';
 import { CameraArchive } from '../CameraArchive';
+import { ChatDesktopApp } from '../ChatDesktopApp';
 import { DeviceDock } from '../DeviceDock';
 import { DeviceModal } from '../DeviceModal';
+import { PhoneLockScreen } from '../PhoneLockScreen';
 import {
   eventAt,
   readCameraArchive,
@@ -162,6 +165,47 @@ describe('device screens', () => {
     expect(app).toContain('Tìm trong thư');
     expect(app).toContain('Ghim lên bảng');
     expect(app).toContain('Đọc bản in');
+  });
+
+  it('asks for the passcode on the phone itself and announces a wrong one', () => {
+    const lock = (error: string | null, value = '') =>
+      renderToStaticMarkup(
+        createElement(PhoneLockScreen, {
+          value, length: 4, hint: 'Ngày chụp hình.', error, busy: false,
+          onChange: () => undefined, onCancel: () => undefined,
+        }),
+      );
+    expect(lock(null)).toContain('Ngày chụp hình.');
+    expect(lock(null)).toContain('Hủy');
+    expect(lock(null, '14')).toContain('Xóa');
+    expect(lock('Sai mã')).toContain('role="alert"');
+  });
+
+  it('keeps every message and system line in the computer chat', () => {
+    const markup = renderToStaticMarkup(
+      createElement(ChatDesktopApp, {
+        data: { chat: { title: 'Chị Mận', me: 'Hà', blocks: [
+          { t: 'msg', from: 'them', text: 'Chào em.', time: '22:14' },
+          { t: 'msg', from: 'me', text: 'Dạ chị.', time: '22:15' },
+          { t: 'sys', text: 'Tài khoản đã tắt nhận tin.' },
+        ] } },
+      }),
+    );
+    for (const text of ['Chị Mận', 'Chào em.', 'Dạ chị.', '22:14', 'Tài khoản đã tắt nhận tin.']) {
+      expect(markup).toContain(text);
+    }
+  });
+
+  it('shows the running balance after each bank transaction', () => {
+    const markup = renderToStaticMarkup(
+      createElement(BankApp, {
+        data: { st: { bank: 'Ngân hàng thử', open: 1000000, rows: [['19/06', 'gop quy', 500000], ['20/06', 'rut', -300000]] } },
+      }),
+    );
+    expect(markup).toContain('+500.000đ');
+    expect(markup).toContain('Còn 1.500.000đ');
+    expect(markup).toContain('−300.000đ');
+    expect(markup).toContain('Còn 1.200.000đ');
   });
 
   it('starts the camera archive before the first event', () => {

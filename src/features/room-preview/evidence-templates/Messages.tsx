@@ -142,6 +142,41 @@ function PhoneScreens({ caption, children }: { caption?: ReactNode; children: Re
   );
 }
 
+/** Thanh trạng thái có lỗ camera. Dữ liệu không ghi giờ hay pin thì để trống. */
+export function PhoneStatusBar({ clock, battery, className }: { clock?: string; battery?: string; className: string }) {
+  const level = Math.min(100, Math.max(0, Number.parseInt(battery ?? '', 10) || 0));
+  return (
+    <div className={`relative flex h-11 shrink-0 items-center justify-between px-6 text-sm font-semibold ${className}`}>
+      <span className="tabular-nums">{ht(clock)}</span>
+      <span
+        className="absolute top-2.5 left-1/2 h-6 w-20 -translate-x-1/2 rounded-full bg-black"
+        aria-hidden="true"
+      />
+      <span className="flex items-center gap-1.5">
+        <Signal className="h-4 w-4" aria-hidden="true" />
+        <Wifi className="h-4 w-4" aria-hidden="true" />
+        {battery && (
+          <>
+            <span className="text-xs tabular-nums">{ht(battery)}</span>
+            <span className="h-3 w-6 rounded-[3px] border border-current p-px" aria-hidden="true">
+              <span className="block h-full rounded-[1px] bg-current" style={{ width: `${level}%` }} />
+            </span>
+          </>
+        )}
+      </span>
+    </div>
+  );
+}
+
+/** Vạch vuốt ở đáy màn hình. */
+export function PhoneHomeBar({ className }: { className: string }) {
+  return (
+    <div className={`flex shrink-0 justify-center pt-2 pb-2 ${className}`} aria-hidden="true">
+      <span className="h-1 w-32 rounded-full bg-current opacity-60" />
+    </div>
+  );
+}
+
 /** Thân máy: viền đen, thanh trạng thái và lỗ camera, vạch vuốt ở đáy. Dữ liệu không ghi giờ thì để trống. */
 function PhoneFrame({
   label,
@@ -159,33 +194,12 @@ function PhoneFrame({
   baseClass: string;
   children: ReactNode;
 }) {
-  const level = Math.min(100, Math.max(0, Number.parseInt(battery ?? '', 10) || 0));
   return (
     <div className="flex w-full max-w-[360px] flex-col">
       <section className="flex min-h-[780px] flex-1 flex-col overflow-hidden rounded-[44px] border-[9px] border-[#0b0b0c] shadow-paper ring-2 ring-[#565a60]">
-        <div className={`relative flex h-11 shrink-0 items-center justify-between px-6 text-sm font-semibold ${barClass}`}>
-          <span className="tabular-nums">{ht(clock)}</span>
-          <span
-            className="absolute top-2.5 left-1/2 h-6 w-20 -translate-x-1/2 rounded-full bg-black"
-            aria-hidden="true"
-          />
-          <span className="flex items-center gap-1.5">
-            <Signal className="h-4 w-4" aria-hidden="true" />
-            <Wifi className="h-4 w-4" aria-hidden="true" />
-            {battery && (
-              <>
-                <span className="text-xs tabular-nums">{ht(battery)}</span>
-                <span className="h-3 w-6 rounded-[3px] border border-current p-px" aria-hidden="true">
-                  <span className="block h-full rounded-[1px] bg-current" style={{ width: `${level}%` }} />
-                </span>
-              </>
-            )}
-          </span>
-        </div>
+        <PhoneStatusBar clock={clock} battery={battery} className={barClass} />
         {children}
-        <div className={`flex justify-center pt-2 pb-2 ${baseClass}`} aria-hidden="true">
-          <span className="h-1 w-32 rounded-full bg-current opacity-60" />
-        </div>
+        <PhoneHomeBar className={baseClass} />
       </section>
       {label && <p className="ev-provenance mt-2.5 text-center text-sm leading-5 text-ink-secondary">{label}</p>}
     </div>
@@ -193,11 +207,11 @@ function PhoneFrame({
 }
 
 const PLAIN_SENDERS = ['me', 'them', 'other'];
-const senderOf = (block: any): string | null =>
+export const senderOf = (block: any): string | null =>
   block?.sender ?? (block?.from && !PLAIN_SENDERS.includes(block.from) ? block.from : null);
 
 /** Phần thân của một tin theo loại: chữ, trả lời, thu hồi, tin thoại, tệp. */
-function MessageBody({ block, quoteClass }: { block: any; quoteClass: string }) {
+export function MessageBody({ block, quoteClass }: { block: any; quoteClass: string }) {
   if (block.t === 'recall') {
     return <p className="italic opacity-75">{ht(block.text ?? 'Tin nhắn đã được thu hồi')}</p>;
   }

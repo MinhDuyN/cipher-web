@@ -105,6 +105,7 @@ Folder: `characters`; **HS-01** (hiện trường và lời khai); **HS-02** (đ
 | EV016 | HS-03 | 2 | mau-hoa-don-bien-nhan | document | Dũng | Phiếu tính tiền quán Gốc Gạo | Bàn "anh Lộc + 1 khách", 21:38–22:19 | Ông Lộc và một người ở quán lúc bà ngã | Không ghi tên Dũng; phải ghép SMS và camera |
 | EV017 | HS-03 | 2 | mau-giay-to-co-quan | document | Liên, Khang, Hoa | Giám định đối sánh, trích pháp y | M1: cùng vải với quần bà, còn ẩm, có bèo tấm, đất đỏ lẫn trấu, sợi len tím, kim băng xước. M2: đất đỏ lẫn tro vàng mã. M3: đất vườn nâu. Pháp y: ngạt nước, 21:30–22:30, cổ tay bị nắm kéo | Người mặc quần nâu đã lội ao; đất ở giày Khang và quần Hoa khác đất kè (người chơi tự so) | Không ghi chủ quần, giờ ướt |
 | EV019 | HS-03 | 2 | mau-tin-nhan-chat | chat | Hoa | Ba tin bị thu hồi, khôi phục từ máy chồng | 21:43 bà nói với ai ngoài ao; 21:46 "ùm"; 21:55 đài tắt | Giờ ngã; đài bật sau khi bà ngã; lý do Hoa giấu | Tin tự kể, phải ghép EV009 và EV017 |
+| EV020 | HS-01 | 0 | mau-anh-hien-truong | photo | Tần | Bà Tần dưới cầu ao, 06:05 | Áo len tím, quần nâu, chân không, dép xếp gọn trên bậc | Khớp EV001, EV002 | Không cho biết có ai ở đó |
 | EV018 | **HS-04 (khóa)** | 2 | mau-thu-tay-so-ghi-chep | document | Tần, Liên | Trang 2 trong tráp | Vườn và tiền tiết kiệm cho Liên; "Nó mới là con gái của mẹ"; mảnh vải nâu chỉ cắt đủ hai quần, cho bà và Liên | Giải nghĩa "Con chưa đọc hết" | Không chứng minh ai ra ao |
 
 ## A6. ANSWER KEY [SECRET]
@@ -2133,6 +2134,23 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
       "assets": []
     },
     {
+      "id": "ev020",
+      "code": "EV020",
+      "folder": "hs01",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh hiện trường · Vị trí nạn nhân dưới cầu ao",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-002-con-cua-me/docs/EV020.json"
+      },
+      "summary": "Bà Tần dưới cầu ao, chụp trước khi đưa lên bờ.",
+      "documentTypeLabel": "Ảnh hiện trường",
+      "timestampLabel": "23/11/2026 06:05",
+      "contentMarkdown": "Bà Tần dưới cầu ao, chụp trước khi đưa lên bờ.",
+      "assets": []
+    },
+    {
       "id": "ev002",
       "code": "EV002",
       "folder": "hs01",
@@ -2673,28 +2691,28 @@ leadIn: Phiếu tính tiền, kết quả giám định và mấy tin nhắn ch�
   ],
   "ending": [
     {
-      "title": "Tái dựng đêm 22/11",
-      "text": "Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM, hai chị em vừa nhặt rau vừa nghe cải lương (EV006). 19:00 cả nhà ăn cơm (EV008). Tối ấy chị mặc chiếc quần nâu may cùng mảnh vải với quần của mẹ (EV018). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014). Hai người đi xem ranh đất tới 21:34 thì vòng qua đầu ngõ mua bao thuốc rồi lên quán ngoài đê (EV010).\n\nKhoảng 21:15, chị Liên mang thuốc vào buồng. Mẹ còn ở ngoài sân, chị đọc được trang một trong cơi trầu; lúc khai, chị giấu chuyện này và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.\n\n21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). Bếp vẫn đỏ lửa nên ai cũng tưởng chị ngồi đó suốt (EV015). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017)."
+      "title": "Trang giấy đọc dở",
+      "text": "Cụ Tần viết cho các con hai trang giấy. Trang đầu để ngôi nhà cho Khang, đứa út chưa có chỗ chui ra chui vào. Cuối trang, câu văn đứt giữa chừng: “Còn mảnh vườn sau với cuốn sổ tiết kiệm, mẹ”. Phần còn lại nằm ở trang sau, và trang sau cụ khóa trong chiếc tráp dưới gầm giường.\n\nTối ấy Liên mang thuốc vào buồng cho mẹ chồng, thấy trang đầu trong cơi trầu. Mười lăm năm làm dâu, chị đổ bô, thức đêm, đứng ra lo cỗ, chưa kêu với mẹ một câu. Chị đọc từ trên xuống dưới. Có Khang, có Dũng, có Hoa. Không có chị.\n\nThật ra trong trang giấy ấy có chị. Cụ viết số mở tráp là ngày mẹ có thêm đứa con gái. Liên đọc qua dòng đó mà không biết người được nhắc đến là mình."
     },
     {
-      "title": "Phân định vai trò",
-      "text": "Nguyễn Thị Liên là người duy nhất giằng co với cụ Tần, bỏ mặc cụ dưới ao và dàn dựng hiện trường. Việc không được tính trước. Không có chủ mưu, không có đồng phạm, không ai biết trước.\n\nTrần Văn Dũng, Trần Thị Hoa và Trần Văn Khang không biết chuyện xảy ra ở cầu ao. Anh Dũng nhận lời làm chứng lúc mười giờ vì chính anh cũng cần người khác tin mình ở nhà. Sáng ra vợ dặn khai như thế, anh tưởng chị đỡ lời cho mình chuyện tiền cọc. Cháu Lê Bảo An và bà Phạm Thị Nhài chỉ là người nghe, người thấy."
+      "title": "Bên cầu ao",
+      "text": "Chị ra cầu ao hỏi cho ra lẽ. Cụ Tần đang rửa chân trước khi đi nằm, như mọi tối. Cụ nói to hơn thường ngày: “Con chưa đọc hết.” Bé Bi nằm giả vờ ngủ trong buồng nghe rõ câu ấy, nhưng không biết bà nói với ai. Trong nhà này, ai bà cũng gọi là con.\n\nĐó là câu trả lời cho nỗi tủi của cả mười lăm năm, chỉ thiếu một trang giấy nữa. Liên đang giận quá nên không nghe ra. Chị nắm cổ tay mẹ kéo lại. Cụ giằng ra, ngã, đầu đập vào bậc gạch rồi chìm xuống ao. Vết bầm trên cổ tay trái của cụ vẫn giữ nguyên hình cái nắm tay ấy.\n\nLiên có lội xuống. Chị cố kéo mẹ lên mà không nhấc nổi. Rồi chị hoảng, và chị bỏ lên bờ. Trong nhà lúc ấy vẫn có người, bên kia tường là hàng xóm, chỉ cần một tiếng kêu. Chị đã không kêu."
     },
     {
-      "title": "Anh Khang: người đã về đến đầu ngõ",
-      "text": "Anh giấu việc mất việc và xấu hổ vì câu đã nói với mẹ. 21:05 anh ra mộ bố trên Gò Son, 21:41 còn nhắn đang ngồi với bố (EV013). Đất trên giày lẫn tro vàng mã và cỏ may, không có trấu hay bèo như đất kè (EV017); mộ vừa được đắp lại bằng đất đỏ (EV005). 22:36 anh dựng xe ngoài đê, đi bộ về đầu ngõ, nghe đài hát, tưởng mẹ còn thức rồi quay đi (EV010, EV013)."
+      "title": "Những thói quen để lại dấu",
+      "text": "Sau đó đôi tay chị làm những việc chúng vẫn quen làm. Chị xếp đôi dép của mẹ ngay ngắn, hai mũi cùng một hướng. Cụ Tần cả đời đi dép đến đâu là đá mỗi nơi một chiếc. Còn khách sang chơi thì lúc về lần nào cũng thấy dép mình đã quay mũi ra sẵn, chả biết đứa nào xếp.\n\nChị vào buồng bật đài, để ai nghe cũng tưởng cụ còn thức. Nhưng chiều hôm ấy mấy chị em nhặt rau dưới bếp đã gạt đài sang nghe cải lương. Đêm xuống, đài hát tiếp đúng thứ cụ Tần hễ nghe là tắt. Cụ chỉ mê chèo, những vở chèo cậu út chép sẵn vào thẻ cho mẹ.\n\nChị thay chiếc quần ướt, vắt lên dây phơi cạnh bếp. Hoa ra sân chụp trăng, và tấm ảnh trăng lấy luôn cả chiếc quần còn nhỏ nước, cái kim băng ở cạp bắt sáng. Quần của cụ thì cụ đang mặc. Mảnh vải nâu năm ấy chỉ cắt đủ hai chiếc, mẹ một chiếc, Liên một chiếc. Món quà cụ dành riêng cho chị lại là thứ gọi tên chị ra."
     },
     {
-      "title": "Anh Dũng và chị Hoa",
-      "text": "Anh Dũng lén nhận 150.000.000đ tiền cọc. 21:34 anh đi, ngồi quán Gốc Gạo từ 21:38 đến 22:19 và 22:27 mới về (EV010, EV014, EV016). Vệt xe ở lối vườn là của cuộc hẹn này. Cụ chưa ký, anh phải tự giải quyết số cọc với người mua.\n\nChị Hoa lục tủ tìm sổ tiết kiệm từ 21:41 đến 21:55, nghe bà nói với ai đó ngoài ao rồi nghe tiếng “ùm” mà tưởng cá quẫy. Sáng ra chị thu hồi ba tin nhắn, vì kể ra là phải nhận mình đã lục buồng mẹ (EV015, EV019). Quần jeans của chị chỉ bám đất vườn, không có bèo hay trấu như ở ao (EV017). Quần nâu cũng không thể là của chị: mảnh vải chỉ cắt đủ hai chiếc cho bà và chị Liên, còn chiếc của bà đang ở trên người bà (EV001, EV017, EV018)."
+      "title": "Ba người con ở rất gần",
+      "text": "Khang mất việc mà không dám nói với ai. Trong lúc cãi nhau, anh hỏi mẹ có định giữ đất để mang theo xuống lỗ không. Nói xong anh bỏ đi, ra ngồi bên mộ bố, nên giày mới dính đất đỏ lẫn tro vàng mã.\n\nKhuya, anh đi bộ về tới đầu ngõ, thấy đèn phòng mẹ còn sáng, đài hát to. Ngân nhắn cho anh: thì vào đi anh. Anh bảo thôi, mai tính. Lúc ấy mẹ anh đã nằm dưới ao gần một tiếng.\n\nHoa lục tủ của mẹ tìm cuốn sổ tiết kiệm. Cô nghe mẹ nói chuyện với ai ngoài ao, rồi nghe một tiếng ùm. Cô nhắn cho chồng rằng chắc cá quẫy. Cô không dám ló ra cửa sổ, vì sợ mẹ bắt gặp mình đang lục đồ. Sáng ra cô thu hồi mấy tin nhắn, còn tiếng ùm ấy thì không thu hồi được.\n\nDũng lén ra quán nhận một trăm năm mươi triệu tiền cọc, cho mảnh đất mẹ chưa ký bán. Để giấu chuyện đó, anh khai mình ngồi nhà cả tối, còn vợ thì ở dưới bếp ninh xương. Anh tưởng hai vợ chồng đỡ lời cho nhau. Anh không biết mình đang che cho cái chết của mẹ."
     },
     {
-      "title": "Những chi tiết còn lại",
-      "text": "Anh Dũng nổi tiếng ngăn nắp (EV006), nhưng lúc ấy anh đang ở quán. Người vẫn lặng lẽ xếp dép cho khách mà bà Nhài không biết là ai (EV008) chính là chị Liên. Đài ở FM vì buổi chiều nghe cải lương, thứ cụ Tần không bao giờ bật. Vết xước trên thân kim băng là chỗ chị vẫn móc chìa khóa tủ thuốc (EV004), đã tháo ra trước khi phơi; kim băng của bà thì nhỏ, còn kẹp tiền cho cháu (EV009, EV017). Sợi len tím không đủ để xác định nguồn áo nên không dùng để buộc tội ai. Hai chiếc áo gió xám giống nhau là do chị Hoa mua cho hai anh em. Gáo và xà phòng là đồ rửa ráy hằng ngày; ô cửa còn sáng là buồng cụ, nơi chị Hoa vừa lục đồ."
+      "title": "Trang thứ hai",
+      "text": "Chiếc tráp mở bằng một ngày tháng. Ngày ấy không phải sinh nhật Hoa, cô con gái cụ đẻ ra. Đó là ngày mười tám tháng mười hai, ngày Liên về làm dâu. Cụ vẫn khoe với bà Nhài hàng xóm: đẻ một đứa, rước một đứa, hai đứa con gái.\n\nTrang hai viết nốt câu bỏ dở: “để cả cho con Liên”. Vườn để chị trồng gì thì trồng, tiền để chị phòng lúc ốm đau. Cụ xin chị đừng chấp những lần mẹ gắt, những lần mẹ chê canh mặn, vì mẹ không quen nói ngọt. Và có một câu cụ chưa từng nói ra miệng với chị: “Nó mới là con gái của mẹ.”\n\nLiên đọc đến dòng cuối. Lần này chị đọc hết. Chị ngồi rất lâu, rồi xin được khai lại từ đầu."
     },
     {
-      "title": "Con của mẹ",
-      "text": "Số của chiếc tráp là 18/12, ngày chị Liên về làm dâu, cũng là ngày cụ Tần coi như mình có thêm một đứa con gái. Trang hai để vườn và sổ tiết kiệm cho chị, kèm lời dặn giữ lấy mà phòng lúc ốm đau (EV018).\n\nChị Liên đọc đến dòng cuối, nơi cụ viết chị mới là con gái của mẹ. Chị ngồi rất lâu rồi xin được khai lại từ đầu. Vụ việc được chuyển Cơ quan CSĐT Công an tỉnh xử lý theo quy định."
+      "title": "Lời để dành",
+      "text": "Đứng ngoài nhìn vào, ta thấy giữa hai người đàn bà ấy chỉ cách nhau một trang giấy. Một người có lời thương mà đem khóa trong tráp. Một người có nỗi tủi mà nuốt suốt mười lăm năm. Họ ăn chung một mâm, may quần chung một mảnh vải, và người này cứ chờ người kia tự hiểu.\n\nGiá mà Liên hỏi thêm một câu: còn trang nữa hả mẹ. Giá mà Hoa ló đầu ra cửa sổ, chịu bị mắng một trận. Giá mà Khang đi nốt đoạn ngõ. Đêm ấy có nhiều cửa để rẽ sang hướng khác, và cửa nào cũng chỉ cần một việc rất nhỏ.\n\nLúc giận, ai cũng tin là mình đã đọc hết. Nếu có ngày bạn đứng ở chỗ của Liên, tay đang nắm chặt tay một người, thì buông ra trước đã, rồi hỏi lại sau. Còn nếu bạn đang giữ một lời thương như cụ Tần, đừng khóa kỹ quá. Biết đâu người cần nghe nó đang rửa bát ngay dưới bếp nhà mình."
     }
   ]
 }
@@ -2716,39 +2734,55 @@ Case không còn câu đối chất. Mỗi chặng có hai câu, người chơi 
 
 ### Epilogue [SECRET]
 
-**Tái dựng đêm 22/11**
+**Trang giấy đọc dở**
 
-Buổi chiều, chị Liên bê đài xuống bếp và gạt sang FM, hai chị em vừa nhặt rau vừa nghe cải lương (EV006). 19:00 cả nhà ăn cơm (EV008). Tối ấy chị mặc chiếc quần nâu may cùng mảnh vải với quần của mẹ (EV018). Từ 20:00 đến 20:45 anh Khang cãi mẹ; 20:52 anh phóng xe đi (EV008, EV010). 20:57 người mua đất đến cổng vườn (EV014). Hai người đi xem ranh đất tới 21:34 thì vòng qua đầu ngõ mua bao thuốc rồi lên quán ngoài đê (EV010).
+Cụ Tần viết cho các con hai trang giấy. Trang đầu để ngôi nhà cho Khang, đứa út chưa có chỗ chui ra chui vào. Cuối trang, câu văn đứt giữa chừng: “Còn mảnh vườn sau với cuốn sổ tiết kiệm, mẹ”. Phần còn lại nằm ở trang sau, và trang sau cụ khóa trong chiếc tráp dưới gầm giường.
 
-Khoảng 21:15, chị Liên mang thuốc vào buồng. Mẹ còn ở ngoài sân, chị đọc được trang một trong cơi trầu; lúc khai, chị giấu chuyện này và nói xong việc là xuống bếp ngay (EV004, EV012). 21:35 bà ra cầu ao. 21:40 chị ra hỏi cho ra lẽ. Bà bảo “Con chưa đọc hết” (EV009). Chị nắm cổ tay trái kéo lại, bà giật ra, ngã đập đầu vào bậc gạch rồi chìm (EV001, EV017, EV019). Chị lội xuống kéo nhưng không nhấc nổi, hoảng quá bỏ lên.
+Tối ấy Liên mang thuốc vào buồng cho mẹ chồng, thấy trang đầu trong cơi trầu. Mười lăm năm làm dâu, chị đổ bô, thức đêm, đứng ra lo cỗ, chưa kêu với mẹ một câu. Chị đọc từ trên xuống dưới. Có Khang, có Dũng, có Hoa. Không có chị.
 
-21:47 chị xếp đôi dép của bà (EV002). 21:50 chị thay quần đen, giũ quần nâu rồi phơi cạnh bếp. 21:59 chị vào buồng bật đài, vẫn ở nấc FM (EV001, EV008). Bếp vẫn đỏ lửa nên ai cũng tưởng chị ngồi đó suốt (EV015). 22:15 chiếc quần lọt vào ảnh trăng (EV011). 05:00 sáng hôm sau chị cất quần vào hòm, nơi nó được thu giữ (EV017).
+Thật ra trong trang giấy ấy có chị. Cụ viết số mở tráp là ngày mẹ có thêm đứa con gái. Liên đọc qua dòng đó mà không biết người được nhắc đến là mình.
 
-**Phân định vai trò**
+**Bên cầu ao**
 
-Nguyễn Thị Liên là người duy nhất giằng co với cụ Tần, bỏ mặc cụ dưới ao và dàn dựng hiện trường. Việc không được tính trước. Không có chủ mưu, không có đồng phạm, không ai biết trước.
+Chị ra cầu ao hỏi cho ra lẽ. Cụ Tần đang rửa chân trước khi đi nằm, như mọi tối. Cụ nói to hơn thường ngày: “Con chưa đọc hết.” Bé Bi nằm giả vờ ngủ trong buồng nghe rõ câu ấy, nhưng không biết bà nói với ai. Trong nhà này, ai bà cũng gọi là con.
 
-Trần Văn Dũng, Trần Thị Hoa và Trần Văn Khang không biết chuyện xảy ra ở cầu ao. Anh Dũng nhận lời làm chứng lúc mười giờ vì chính anh cũng cần người khác tin mình ở nhà. Sáng ra vợ dặn khai như thế, anh tưởng chị đỡ lời cho mình chuyện tiền cọc. Cháu Lê Bảo An và bà Phạm Thị Nhài chỉ là người nghe, người thấy.
+Đó là câu trả lời cho nỗi tủi của cả mười lăm năm, chỉ thiếu một trang giấy nữa. Liên đang giận quá nên không nghe ra. Chị nắm cổ tay mẹ kéo lại. Cụ giằng ra, ngã, đầu đập vào bậc gạch rồi chìm xuống ao. Vết bầm trên cổ tay trái của cụ vẫn giữ nguyên hình cái nắm tay ấy.
 
-**Anh Khang: người đã về đến đầu ngõ**
+Liên có lội xuống. Chị cố kéo mẹ lên mà không nhấc nổi. Rồi chị hoảng, và chị bỏ lên bờ. Trong nhà lúc ấy vẫn có người, bên kia tường là hàng xóm, chỉ cần một tiếng kêu. Chị đã không kêu.
 
-Anh giấu việc mất việc và xấu hổ vì câu đã nói với mẹ. 21:05 anh ra mộ bố trên Gò Son, 21:41 còn nhắn đang ngồi với bố (EV013). Đất trên giày lẫn tro vàng mã và cỏ may, không có trấu hay bèo như đất kè (EV017); mộ vừa được đắp lại bằng đất đỏ (EV005). 22:36 anh dựng xe ngoài đê, đi bộ về đầu ngõ, nghe đài hát, tưởng mẹ còn thức rồi quay đi (EV010, EV013).
+**Những thói quen để lại dấu**
 
-**Anh Dũng và chị Hoa**
+Sau đó đôi tay chị làm những việc chúng vẫn quen làm. Chị xếp đôi dép của mẹ ngay ngắn, hai mũi cùng một hướng. Cụ Tần cả đời đi dép đến đâu là đá mỗi nơi một chiếc. Còn khách sang chơi thì lúc về lần nào cũng thấy dép mình đã quay mũi ra sẵn, chả biết đứa nào xếp.
 
-Anh Dũng lén nhận 150.000.000đ tiền cọc. 21:34 anh đi, ngồi quán Gốc Gạo từ 21:38 đến 22:19 và 22:27 mới về (EV010, EV014, EV016). Vệt xe ở lối vườn là của cuộc hẹn này. Cụ chưa ký, anh phải tự giải quyết số cọc với người mua.
+Chị vào buồng bật đài, để ai nghe cũng tưởng cụ còn thức. Nhưng chiều hôm ấy mấy chị em nhặt rau dưới bếp đã gạt đài sang nghe cải lương. Đêm xuống, đài hát tiếp đúng thứ cụ Tần hễ nghe là tắt. Cụ chỉ mê chèo, những vở chèo cậu út chép sẵn vào thẻ cho mẹ.
 
-Chị Hoa lục tủ tìm sổ tiết kiệm từ 21:41 đến 21:55, nghe bà nói với ai đó ngoài ao rồi nghe tiếng “ùm” mà tưởng cá quẫy. Sáng ra chị thu hồi ba tin nhắn, vì kể ra là phải nhận mình đã lục buồng mẹ (EV015, EV019). Quần jeans của chị chỉ bám đất vườn, không có bèo hay trấu như ở ao (EV017). Quần nâu cũng không thể là của chị: mảnh vải chỉ cắt đủ hai chiếc cho bà và chị Liên, còn chiếc của bà đang ở trên người bà (EV001, EV017, EV018).
+Chị thay chiếc quần ướt, vắt lên dây phơi cạnh bếp. Hoa ra sân chụp trăng, và tấm ảnh trăng lấy luôn cả chiếc quần còn nhỏ nước, cái kim băng ở cạp bắt sáng. Quần của cụ thì cụ đang mặc. Mảnh vải nâu năm ấy chỉ cắt đủ hai chiếc, mẹ một chiếc, Liên một chiếc. Món quà cụ dành riêng cho chị lại là thứ gọi tên chị ra.
 
-**Những chi tiết còn lại**
+**Ba người con ở rất gần**
 
-Anh Dũng nổi tiếng ngăn nắp (EV006), nhưng lúc ấy anh đang ở quán. Người vẫn lặng lẽ xếp dép cho khách mà bà Nhài không biết là ai (EV008) chính là chị Liên. Đài ở FM vì buổi chiều nghe cải lương, thứ cụ Tần không bao giờ bật. Vết xước trên thân kim băng là chỗ chị vẫn móc chìa khóa tủ thuốc (EV004), đã tháo ra trước khi phơi; kim băng của bà thì nhỏ, còn kẹp tiền cho cháu (EV009, EV017). Sợi len tím không đủ để xác định nguồn áo nên không dùng để buộc tội ai. Hai chiếc áo gió xám giống nhau là do chị Hoa mua cho hai anh em. Gáo và xà phòng là đồ rửa ráy hằng ngày; ô cửa còn sáng là buồng cụ, nơi chị Hoa vừa lục đồ.
+Khang mất việc mà không dám nói với ai. Trong lúc cãi nhau, anh hỏi mẹ có định giữ đất để mang theo xuống lỗ không. Nói xong anh bỏ đi, ra ngồi bên mộ bố, nên giày mới dính đất đỏ lẫn tro vàng mã.
 
-**Con của mẹ**
+Khuya, anh đi bộ về tới đầu ngõ, thấy đèn phòng mẹ còn sáng, đài hát to. Ngân nhắn cho anh: thì vào đi anh. Anh bảo thôi, mai tính. Lúc ấy mẹ anh đã nằm dưới ao gần một tiếng.
 
-Số của chiếc tráp là 18/12, ngày chị Liên về làm dâu, cũng là ngày cụ Tần coi như mình có thêm một đứa con gái. Trang hai để vườn và sổ tiết kiệm cho chị, kèm lời dặn giữ lấy mà phòng lúc ốm đau (EV018).
+Hoa lục tủ của mẹ tìm cuốn sổ tiết kiệm. Cô nghe mẹ nói chuyện với ai ngoài ao, rồi nghe một tiếng ùm. Cô nhắn cho chồng rằng chắc cá quẫy. Cô không dám ló ra cửa sổ, vì sợ mẹ bắt gặp mình đang lục đồ. Sáng ra cô thu hồi mấy tin nhắn, còn tiếng ùm ấy thì không thu hồi được.
 
-Chị Liên đọc đến dòng cuối, nơi cụ viết chị mới là con gái của mẹ. Chị ngồi rất lâu rồi xin được khai lại từ đầu. Vụ việc được chuyển Cơ quan CSĐT Công an tỉnh xử lý theo quy định.
+Dũng lén ra quán nhận một trăm năm mươi triệu tiền cọc, cho mảnh đất mẹ chưa ký bán. Để giấu chuyện đó, anh khai mình ngồi nhà cả tối, còn vợ thì ở dưới bếp ninh xương. Anh tưởng hai vợ chồng đỡ lời cho nhau. Anh không biết mình đang che cho cái chết của mẹ.
+
+**Trang thứ hai**
+
+Chiếc tráp mở bằng một ngày tháng. Ngày ấy không phải sinh nhật Hoa, cô con gái cụ đẻ ra. Đó là ngày mười tám tháng mười hai, ngày Liên về làm dâu. Cụ vẫn khoe với bà Nhài hàng xóm: đẻ một đứa, rước một đứa, hai đứa con gái.
+
+Trang hai viết nốt câu bỏ dở: “để cả cho con Liên”. Vườn để chị trồng gì thì trồng, tiền để chị phòng lúc ốm đau. Cụ xin chị đừng chấp những lần mẹ gắt, những lần mẹ chê canh mặn, vì mẹ không quen nói ngọt. Và có một câu cụ chưa từng nói ra miệng với chị: “Nó mới là con gái của mẹ.”
+
+Liên đọc đến dòng cuối. Lần này chị đọc hết. Chị ngồi rất lâu, rồi xin được khai lại từ đầu.
+
+**Lời để dành**
+
+Đứng ngoài nhìn vào, ta thấy giữa hai người đàn bà ấy chỉ cách nhau một trang giấy. Một người có lời thương mà đem khóa trong tráp. Một người có nỗi tủi mà nuốt suốt mười lăm năm. Họ ăn chung một mâm, may quần chung một mảnh vải, và người này cứ chờ người kia tự hiểu.
+
+Giá mà Liên hỏi thêm một câu: còn trang nữa hả mẹ. Giá mà Hoa ló đầu ra cửa sổ, chịu bị mắng một trận. Giá mà Khang đi nốt đoạn ngõ. Đêm ấy có nhiều cửa để rẽ sang hướng khác, và cửa nào cũng chỉ cần một việc rất nhỏ.
+
+Lúc giận, ai cũng tin là mình đã đọc hết. Nếu có ngày bạn đứng ở chỗ của Liên, tay đang nắm chặt tay một người, thì buông ra trước đã, rồi hỏi lại sau. Còn nếu bạn đang giữ một lời thương như cụ Tần, đừng khóa kỹ quá. Biết đâu người cần nghe nó đang rửa bát ngay dưới bếp nhà mình.
 
 ## C5. Danh sách ảnh hiện trường và camera
 

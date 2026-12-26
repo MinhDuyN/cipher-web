@@ -27,8 +27,13 @@ interface EndingSequenceProps {
 const MAX_BEAT_CHARACTERS = 430;
 const MAX_BEAT_SENTENCES = 5;
 
-function splitEndingEntry(entry: EndingEntry): string[] {
-  const text = entry.text.trim();
+/** Mỗi đoạn văn (cách nhau một dòng trống) mở một trang mới; đoạn quá dài thì tách tiếp theo câu. */
+export function splitEndingText(value: string): string[] {
+  return value.split(/\r?\n\s*\n/u).flatMap(splitParagraph);
+}
+
+function splitParagraph(value: string): string[] {
+  const text = value.trim();
   if (!text) return [];
 
   const sentences = text
@@ -63,7 +68,7 @@ export function EndingSequence({ entries, asset, score, onFinish, onExit }: Endi
   const [activeBeat, setActiveBeat] = useState(0);
   const beats = useMemo<EndingBeat[]>(
     () => entries.flatMap((entry, sectionIndex) => {
-      const sectionBeats = splitEndingEntry(entry);
+      const sectionBeats = splitEndingText(entry.text);
       return sectionBeats.map((text, index) => ({
         title: entry.title,
         text,

@@ -77,7 +77,7 @@ export function SystemLog({ data }: { data: any }) {
   );
 }
 
-function formatVnd(amount: number): string {
+export function formatVnd(amount: number): string {
   return `${amount < 0 ? '−' : ''}${Math.abs(amount).toLocaleString('vi-VN')}`;
 }
 

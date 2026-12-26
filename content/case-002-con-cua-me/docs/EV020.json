@@ -1,0 +1,23 @@
+{
+  "id": "EV020",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Ảnh hiện trường · Vị trí bà Tần dưới cầu ao",
+    "src": "images/case-002-con-cua-me_EV020_01.png",
+    "time": "23/11/2026 06:05",
+    "tags": [
+      {
+        "n": 1,
+        "x": 76,
+        "y": 37,
+        "label": "Nạn nhân dưới nước, sát chân cầu ao"
+      },
+      {
+        "n": 2,
+        "x": 38,
+        "y": 60,
+        "label": "Đôi dép nhựa nâu trên bậc gạch"
+      }
+    ]
+  }
+}

@@ -2,18 +2,24 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { BookOpenText, ChevronLeft, Pin, PinOff, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
-import type { PlayerDevice, UnlockedPlayerEvidenceDTO } from '@/types/domain';
+import type { DeviceApp, PlayerDevice, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { SealStrip, type SealTarget } from '../EvidenceSeal';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
 import { Chat } from '../evidence-templates/Messages';
+import { BankApp } from './BankApp';
 import { CameraArchive } from './CameraArchive';
+import { ChatDesktopApp } from './ChatDesktopApp';
+import { ComputerScreen } from './ComputerScreen';
 import { APP_LABEL, DEVICE_LABEL, readParts } from './deviceData';
-import { APP_ICON, DEVICE_ICON } from './deviceIcons';
+import { DESK_APP_ICON, PHONE_APP_ICON, PHONE_WALLPAPER } from './deviceIcons';
 import { KeyboardApp } from './KeyboardApp';
 import { MailApp } from './MailApp';
+import { PhoneBody } from './PhoneBody';
 import { PhotosApp } from './PhotosApp';
+import { SettingsApp } from './SettingsApp';
 import { SocialApp } from './SocialApp';
+import { readPhoneClock } from '../evidence-templates/phoneDates';
 
 const WIDE_QUERY = '(min-width: 768px)';
 const subscribeWide = (notify: () => void) => {
@@ -59,12 +65,14 @@ function PrintedApp({ item }: { item: UnlockedPlayerEvidenceDTO }) {
 function AppScreen({
   sessionId,
   item,
+  onPhone,
   wide,
   isPinned,
   onTogglePin,
 }: {
   sessionId: string;
   item: UnlockedPlayerEvidenceDTO;
+  onPhone: boolean;
   wide: boolean;
   isPinned: boolean;
   onTogglePin: () => void;
@@ -82,18 +90,53 @@ function AppScreen({
       return (
         <CameraArchive data={item.templateData} assets={item.assets} isPinned={isPinned} onSaveFrame={onTogglePin} />
       );
+    case 'settings':
+      return onPhone && item.template === 'mau-nhat-ky-he-thong' ? (
+        <SettingsApp data={item.templateData} />
+      ) : (
+        <PrintedApp item={item} />
+      );
     case 'chat':
       // Nhiều đoạn chat thì cần thẻ để chuyển, nên dùng khung chung.
       return readParts(item.templateData).length > 1 ? (
         <PrintedApp item={item} />
+      ) : !onPhone && item.assets.length === 0 ? (
+        <ChatDesktopApp data={item.templateData} />
       ) : (
         <div className="min-h-full bg-[#111720]">
           <Chat data={item.templateData} assets={item.assets} framed={false} />
         </div>
       );
+    case 'bank':
+      return item.template === 'mau-sao-ke-ngan-hang' ? (
+        <BankApp data={item.templateData} />
+      ) : (
+        <PrintedApp item={item} />
+      );
     default:
       return <PrintedApp item={item} />;
   }
+}
+
+/** Màu thanh trên của điện thoại theo ứng dụng, để liền với phần thân của ứng dụng đó. */
+const PHONE_BAR: Partial<Record<DeviceApp, string>> = {
+  social: 'bg-white text-[#1c2430]',
+  mail: 'bg-[#f4f6f9] text-[#1c2430]',
+  keyboard: 'bg-[#f7f3e8] text-[#2a251c]',
+  settings: 'bg-[#f2f2f7] text-[#1c1c1e]',
+  photos: 'bg-[#111315] text-white',
+  chat: 'bg-[#111720] text-white',
+};
+
+/** Giờ và pin trên thanh trạng thái, lấy từ tài liệu có ghi lúc chụp. */
+function readPhoneStatus(items: readonly UnlockedPlayerEvidenceDTO[]): { clock?: string; battery?: string } {
+  for (const item of items) {
+    const data: any = item.templateData;
+    const chat = data?.data?.chat ?? data?.chat;
+    const clock = readPhoneClock(chat?.captured)?.clock;
+    if (clock) return { clock, battery: chat.battery };
+  }
+  return {};
 }
 
 interface DeviceModalProps {
@@ -132,12 +175,13 @@ export function DeviceModal({
   onSeal,
   onRemoveSeal,
 }: DeviceModalProps) {
-  const goBack = () => (openItem ? onOpenItem(null) : onClose());
+  // Máy chỉ có một ứng dụng thì mở thẳng vào đó, nên lùi lại là đóng máy.
+  const goBack = () => (openItem && items.length > 1 ? onOpenItem(null) : onClose());
   const containerRef = useDialogFocus<HTMLDivElement>(goBack);
   const screenRef = useRef<HTMLDivElement>(null);
   const wideScreen = useWideScreen();
   const isPhone = device.device === 'phone';
-  const DeviceIcon = DEVICE_ICON[device.device];
+  const icons = { ...DESK_APP_ICON, ...PHONE_APP_ICON };
   const appLabel = openItem?.app ? APP_LABEL[openItem.app] : '';
   const viewKey = device.locked ? 'lock' : openItem?.id ?? 'home';
 
@@ -148,6 +192,145 @@ export function DeviceModal({
 
   const pinned = openItem ? isPinned(openItem.id) : false;
 
+  const screen = (
+    <div ref={screenRef} key={viewKey} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
+      {device.locked ? (
+        isPhone ? (
+          lockScreen
+        ) : (
+          <div className="mx-auto flex min-h-full max-w-[420px] flex-col justify-center px-5 py-6">{lockScreen}</div>
+        )
+      ) : openItem ? (
+        <AppScreen
+          sessionId={sessionId}
+          item={openItem}
+          onPhone={isPhone}
+          wide={wideScreen && !isPhone}
+          isPinned={pinned}
+          onTogglePin={() => onTogglePin(openItem.id)}
+        />
+      ) : (
+        <div className="min-h-full px-4 py-6 text-white">
+          <ul className="grid grid-cols-4 gap-y-6">
+            {items.map((item) => {
+              if (!item.app) return null;
+              const { icon: AppIcon, color } = icons[item.app];
+              const unread = isUnread(item);
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenItem(item.id)}
+                    aria-label={`${APP_LABEL[item.app]}, ${item.title}${unread ? ', chưa mở' : ''}`}
+                    className="flex w-full flex-col items-center gap-2 rounded-[12px] py-2 hover:bg-white/10"
+                  >
+                    <span
+                      className="relative flex h-16 w-16 items-center justify-center rounded-[16px] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_14px_rgb(0_0_0/0.35)]"
+                      style={{ background: color }}
+                    >
+                      <AppIcon className="h-8 w-8" aria-hidden="true" />
+                      {unread && (
+                        <span
+                          className="absolute -top-1.5 -right-1.5 rounded-full bg-seal px-1.5 text-xs leading-5 font-bold text-on-seal"
+                          aria-hidden="true"
+                        >
+                          MỚI
+                        </span>
+                      )}
+                    </span>
+                    <span className="text-center text-sm leading-[18px]">{APP_LABEL[item.app]}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+  const footer = openItem && !device.locked && (
+      <footer className="shrink-0 border-t border-white/15 bg-charcoal pb-[env(safe-area-inset-bottom)]">
+        <div className="flex flex-wrap items-center justify-center gap-x-2">
+          <Button variant="ghost" onClick={() => onTogglePin(openItem.id)}>
+            {pinned ? <PinOff className="h-4 w-4" aria-hidden="true" /> : <Pin className="h-4 w-4" aria-hidden="true" />}
+            {pinned ? 'Gỡ khỏi bảng' : 'Ghim lên bảng'}
+          </Button>
+          <Button variant="ghost" onClick={() => onReadPrinted(openItem.id)}>
+            <BookOpenText className="h-4 w-4" aria-hidden="true" />
+            Đọc bản in
+          </Button>
+        </div>
+        {sealTarget && (
+          <SealStrip key={openItem.id} target={sealTarget} onSeal={() => onSeal(openItem.id)} onRemove={onRemoveSeal} />
+        )}
+      </footer>
+    );
+  const closeButton = (
+    <button
+      type="button"
+      onClick={onClose}
+      aria-label="Đóng thiết bị"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-white/15"
+    >
+      <X className="h-5 w-5" aria-hidden="true" />
+    </button>
+  );
+
+  if (isPhone) {
+    const bar = (openItem?.app && PHONE_BAR[openItem.app]) || 'bg-[#23282d] text-white';
+    return (
+      <div
+        ref={containerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${DEVICE_LABEL[device.device]}: ${device.title}`}
+        tabIndex={-1}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0d0f] text-white md:bg-[rgb(8_7_6/0.86)] outline-none md:p-5"
+      >
+        <div className="flex h-full w-full flex-col md:grid md:h-auto md:w-auto md:grid-cols-[390px_260px] md:grid-rows-[auto_1fr] md:gap-x-6">
+          <header className="flex shrink-0 items-start gap-2 py-1 pl-4 md:col-start-2 md:row-start-1 md:pt-6 md:pl-0">
+            <div className="min-w-0 flex-1 max-md:self-center">
+              <p className="text-base leading-6 font-semibold max-md:truncate">
+                {device.title}
+                <span className="ml-2 font-mono text-[13px] font-normal text-white/75">{openItem?.code ?? device.code}</span>
+              </p>
+              {device.description && device.locked && (
+                <p className="mt-2 text-[15px] leading-[22px] text-white/80 max-md:hidden">{device.description}</p>
+              )}
+            </div>
+            {closeButton}
+          </header>
+          <div className="flex min-h-0 flex-1 flex-col md:col-start-1 md:row-span-2 md:row-start-1">
+            <PhoneBody
+              {...readPhoneStatus(items)}
+              chromeClass={openItem ? bar : 'text-white'}
+              screenClass={openItem ? '' : PHONE_WALLPAPER}
+            >
+              {openItem && (
+                <div className={`relative flex h-11 shrink-0 items-center justify-center ${bar}`}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenItem(null)}
+                    aria-label="Về màn hình chính"
+                    className="absolute left-1 flex h-11 w-11 items-center justify-center rounded-full hover:bg-current/10"
+                  >
+                    <ChevronLeft className="h-7 w-7" aria-hidden="true" />
+                  </button>
+                  <p className="text-[17px] leading-6 font-semibold">{appLabel}</p>
+                </div>
+              )}
+              {screen}
+            </PhoneBody>
+          </div>
+          {footer && (
+            <div className="shrink-0 overflow-hidden md:col-start-2 md:row-start-2 md:mt-4 md:self-start md:rounded-[10px]">{footer}</div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const showsRecorder = openItem?.app === 'camera' && !device.locked;
   return (
     <div
       ref={containerRef}
@@ -155,114 +338,34 @@ export function DeviceModal({
       aria-modal="true"
       aria-label={`${DEVICE_LABEL[device.device]}: ${device.title}`}
       tabIndex={-1}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(8_7_6/0.82)] outline-none md:p-5"
+      className="fixed inset-0 z-50 flex justify-center bg-[#0b0d0f] text-white outline-none md:bg-[rgb(8_7_6/0.95)] md:p-4"
     >
-      <div
-        className={`flex h-full w-full flex-col overflow-hidden bg-[#0b0d0f] shadow-dialog ${
-          isPhone
-            ? 'md:max-h-[880px] md:max-w-[440px] md:rounded-[34px] md:border-[10px] md:border-[#24282d]'
-            : 'md:max-w-[1120px] md:rounded-[12px] md:border-[6px] md:border-[#2b3036]'
-        }`}
-      >
-        <header className="flex min-h-12 shrink-0 items-center gap-1 bg-[#15181b] px-1 text-white">
-          {openItem ? (
-            <button
-              type="button"
-              onClick={() => onOpenItem(null)}
-              aria-label="Về màn hình chính"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-white/15"
-            >
-              <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-            </button>
-          ) : (
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center text-white/75">
-              <DeviceIcon className="h-5 w-5" aria-hidden="true" />
-            </span>
-          )}
-          <p className="min-w-0 flex-1 truncate text-[15px] leading-5 font-medium">
-            {openItem ? appLabel : device.title}
-            <span className="ml-2 font-mono text-[13px] text-white/65">{openItem?.code ?? device.code}</span>
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Đóng thiết bị"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-white/15"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </header>
-
-        <div ref={screenRef} key={viewKey} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
-          {device.locked ? (
-            <div className="mx-auto flex min-h-full max-w-[420px] flex-col justify-center px-5 py-6">{lockScreen}</div>
-          ) : openItem ? (
-            <AppScreen
-              sessionId={sessionId}
-              item={openItem}
-              wide={wideScreen && !isPhone}
-              isPinned={pinned}
-              onTogglePin={() => onTogglePin(openItem.id)}
-            />
-          ) : (
-            <div className="min-h-full bg-[radial-gradient(120%_90%_at_20%_0%,#34475a,#1b242d_55%,#12171c)] px-6 py-8 text-white">
-              {device.description && !isPhone && (
-                <p className="mb-8 max-w-[56ch] text-[15px] leading-[22px] text-white/80">{device.description}</p>
-              )}
-              <ul className={`grid gap-x-3 gap-y-6 ${isPhone ? 'grid-cols-3' : 'grid-cols-3 sm:grid-cols-5'}`}>
-                {items.map((item) => {
-                  if (!item.app) return null;
-                  const { icon: AppIcon, color } = APP_ICON[item.app];
-                  const unread = isUnread(item);
-                  return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        onClick={() => onOpenItem(item.id)}
-                        aria-label={`${APP_LABEL[item.app]}, ${item.title}${unread ? ', chưa mở' : ''}`}
-                        className="flex w-full flex-col items-center gap-2 rounded-[12px] p-2 hover:bg-white/10"
-                      >
-                        <span
-                          className="relative flex h-16 w-16 items-center justify-center rounded-[16px] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_14px_rgb(0_0_0/0.35)]"
-                          style={{ background: color }}
-                        >
-                          <AppIcon className="h-8 w-8" aria-hidden="true" />
-                          {unread && (
-                            <span
-                              className="absolute -top-1.5 -right-1.5 rounded-full bg-seal px-1.5 text-xs leading-5 font-bold text-on-seal"
-                              aria-hidden="true"
-                            >
-                              MỚI
-                            </span>
-                          )}
-                        </span>
-                        <span className="text-center text-sm leading-[18px]">{APP_LABEL[item.app]}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-        </div>
-
-        {openItem && !device.locked && (
-          <footer className="shrink-0 border-t border-white/15 bg-charcoal pb-[env(safe-area-inset-bottom)]">
-            <div className="flex flex-wrap items-center justify-center gap-x-2">
-              <Button variant="ghost" onClick={() => onTogglePin(openItem.id)}>
-                {pinned ? <PinOff className="h-4 w-4" aria-hidden="true" /> : <Pin className="h-4 w-4" aria-hidden="true" />}
-                {pinned ? 'Gỡ khỏi bảng' : 'Ghim lên bảng'}
-              </Button>
-              <Button variant="ghost" onClick={() => onReadPrinted(openItem.id)}>
-                <BookOpenText className="h-4 w-4" aria-hidden="true" />
-                Đọc bản in
-              </Button>
-            </div>
-            {sealTarget && (
-              <SealStrip key={openItem.id} target={sealTarget} onSeal={() => onSeal(openItem.id)} onRemove={onRemoveSeal} />
+      <div className="flex h-full w-full flex-col [scrollbar-color:rgb(120_120_128/0.6)_transparent] md:max-h-[900px] [&_*]:[scrollbar-width:thin] md:max-w-[1240px] md:self-center">
+        <header className="flex shrink-0 items-center gap-2 py-1 pl-4 md:pl-9">
+          <p className="min-w-0 flex-1 text-base leading-6 font-semibold max-md:truncate">
+            {device.title}
+            <span className="ml-2 font-mono text-[13px] font-normal text-white/75">{openItem?.code ?? device.code}</span>
+            {device.description && (
+              <span className="ml-4 text-[15px] font-normal text-white/80 max-lg:hidden">{device.description}</span>
             )}
-          </footer>
+          </p>
+          {closeButton}
+        </header>
+        {showsRecorder ? (
+          screen
+        ) : (
+          <ComputerScreen
+            title={device.title}
+            clock={readPhoneStatus(items).clock}
+            items={items}
+            openItem={device.locked ? null : openItem}
+            isUnread={isUnread}
+            onOpenItem={onOpenItem}
+          >
+            {device.locked || openItem ? screen : null}
+          </ComputerScreen>
         )}
+        {footer && <div className="shrink-0 overflow-hidden md:mx-9 md:mt-3 md:rounded-[10px]">{footer}</div>}
       </div>
     </div>
   );

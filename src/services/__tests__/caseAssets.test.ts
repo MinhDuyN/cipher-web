@@ -42,7 +42,7 @@ describe('dynamic case image resolution', () => {
     );
     const runtimeAssets = listCaseAssets(contentDir, 'case-002-con-cua-me');
 
-    expect(runtimeAssets).toHaveLength(18);
+    expect(runtimeAssets).toHaveLength(19);
     for (const code of ['NV01', 'NV02', 'NV03', 'NV04', 'NV05', 'NV06', 'NV07']) {
       expect(
         getCaseAssetsForCode(contentDir, 'case-002-con-cua-me', code).map(

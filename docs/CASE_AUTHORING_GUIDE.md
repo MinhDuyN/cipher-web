@@ -49,7 +49,7 @@ Case JSON chứa `id`, `code`, `title`, `place`, `public`, `startScore`, `penalt
   - Ví dụ đầy đủ: `content/case-003-vang-mot/`.
 - `evidence[]`: gồm các thẻ ảnh nhân vật `char-nvXX` (`type: "character"`, `folder: "characters"`, chỉ ghi gọn Họ tên + Tuổi; mọi chức vụ/SĐT/lý lịch đưa vào EV lời khai Stage 0) và các tài liệu `evXXX` có `id`, `code`, `folder`, `stage` (chỉ số từ 0), `type`, `template` + `data.source` trỏ tương đối từ root project (ví dụ `content/case-mau/docs/EV001.json`). Giữ `assets: []`; backend tự phân giải asset theo evidence code.
 - `stages[]`: `title`, `tasks[]`, `outro`, `explain` (`leadIn`, `wrongMessage` tùy chọn). Task có `id`, `type`, `question`; `choice` tham chiếu `options[].id` (các option cần cân bằng độ dài, không tự nhồi lời giải thích vào đáp án đúng và có ít nhất 2 phương án nhiễu dựa trên tình tiết thật), `confront` dùng `person` (trỏ `people[].id`) và `statements[].answer` chứa mảng evidence IDs (`["ev006"]`). Với case độ khó **Trung bình / Khó**, mỗi task và mỗi `statement` nên có **2 gợi ý phân tầng trong `hints[]`** (hint 1 định hướng mâu thuẫn, hint 2 thu hẹp nguồn/khung giờ cần đối chiếu). Nhiệm vụ nộp kết luận dùng `submitEvidence.ids` (tối đa 2) và `suspectAnswer` (trỏ `people[].id`).
-- `ending[]`: các mục `{title,text}` hiển thị sau khi phá án thành công.
+- `ending[]`: các mục `{title,text}` hiển thị sau khi phá án thành công. Kể bằng giọng người ngoài nhìn được cả vụ, tả chính món đồ thay cho mã EV. Trong `text`, mỗi đoạn cách nhau một dòng trống là một trang (3 đến 5 câu, tối đa 430 ký tự).
 
 Các ID của `people`, `folders`, `evidence`, `stages` (nếu khai báo ID) và `tasks` phải duy nhất trong một case. Mọi liên kết tham chiếu phải dùng đúng ID; `stage` là số nguyên bắt đầu từ `0`.
 

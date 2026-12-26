@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   BookOpen,
   FolderOpen,
@@ -13,6 +14,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { SettingsPopover } from '@/features/room-preview/SettingsPopover';
 import type { PlayerRoomCaseHeader, PlayerTaskView } from '@/services/playerSessionRepository';
+import type { TourTarget } from '@/features/room-preview/GuidedTour';
 import type { ActiveRoomPanel, RoomSettings } from '@/types/roomPreview';
 
 interface CommandBarProps {
@@ -21,6 +23,8 @@ interface CommandBarProps {
   newEvidenceCount: number;
   /** Vừa có tài liệu mới mà chưa mở Hồ sơ. */
   libraryAttention: boolean;
+  /** Người chơi chưa bấm vào câu hỏi lần nào. */
+  missionAttention: boolean;
   activePanel: ActiveRoomPanel;
   settingsOpen: boolean;
   settings: RoomSettings;
@@ -47,13 +51,15 @@ interface ToolButtonProps {
   badge?: number;
   /** Nháy cho tới khi được mở. */
   attention?: boolean;
+  tour?: TourTarget;
   onClick: () => void;
 }
 
-function ToolButton({ icon: Icon, label, ariaLabel, expanded, badge = 0, attention = false, onClick }: ToolButtonProps) {
+function ToolButton({ icon: Icon, label, ariaLabel, expanded, badge = 0, attention = false, tour, onClick }: ToolButtonProps) {
   return (
     <button
       type="button"
+      data-tour={tour}
       onClick={onClick}
       aria-label={badge > 0 ? `${ariaLabel} (${badge})` : ariaLabel}
       aria-expanded={expanded}
@@ -88,6 +94,7 @@ export function CommandBar({
   task,
   newEvidenceCount,
   libraryAttention,
+  missionAttention,
   activePanel,
   settingsOpen,
   settings,
@@ -107,6 +114,15 @@ export function CommandBar({
   const progressLabel = task
     ? `${caseHeader.currentStageLabel} · Câu ${task.index}/${task.count}`
     : caseHeader.currentStageLabel;
+  const questionKey = `${progressLabel}:${caseHeader.currentMissionTitle}`;
+  // Câu đã được nhắc thì bấm vào là tắt hẳn, không nháy thêm nhịp báo đổi câu.
+  const [remindedKey, setRemindedKey] = useState<string | null>(null);
+  if (missionAttention && remindedKey !== questionKey) setRemindedKey(questionKey);
+  const flashClass = missionAttention
+    ? 'mission-remind'
+    : remindedKey === questionKey
+      ? ''
+      : 'mission-callout';
 
   return (
     <header className="relative z-40 shrink-0 border-b border-hairline-strong bg-obsidian">
@@ -128,8 +144,9 @@ export function CommandBar({
 
         <div className="flex min-w-0 flex-1 justify-center">
           <div
-            key={`${progressLabel}:${caseHeader.currentMissionTitle}`}
-            className="mission-callout flex w-full max-w-[860px] items-center gap-3 rounded-[10px] border-2 border-brass bg-[#2d2517] lg:pr-3"
+            key={questionKey}
+            data-tour="mission"
+            className={`${flashClass} flex w-full max-w-[860px] items-center gap-3 rounded-[10px] border-2 border-brass bg-[#2d2517] lg:pr-3`}
           >
             <button
               type="button"
@@ -170,6 +187,7 @@ export function CommandBar({
             icon={FolderOpen}
             label="Hồ sơ"
             ariaLabel="Mở hồ sơ"
+            tour="library"
             expanded={activePanel === 'library'}
             badge={newEvidenceCount}
             attention={libraryAttention}
@@ -179,6 +197,7 @@ export function CommandBar({
             icon={BookOpen}
             label="Sổ tay"
             ariaLabel="Mở sổ tay"
+            tour="notebook"
             expanded={notebookOpen}
             badge={notebookCount}
             onClick={onToggleNotebook}
@@ -186,6 +205,7 @@ export function CommandBar({
           <ToolButton
             icon={HelpCircle}
             ariaLabel="Hướng dẫn thao tác"
+            tour="help"
             expanded={activePanel === 'operations'}
             onClick={() => onTogglePanel('operations')}
           />

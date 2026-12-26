@@ -28,6 +28,7 @@ import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
 import { RoomMobileNav } from '@/features/room-preview/RoomMobileNav';
 import { PasswordDigitRoller } from '@/features/room-preview/PasswordDigitRoller';
 import { PhonePasscodeInput } from '@/features/room-preview/PhonePasscodeInput';
+import { PhoneLockScreen } from '@/features/room-preview/devices/PhoneLockScreen';
 import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
@@ -46,6 +47,13 @@ import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
 import { EndingSequence } from '@/features/room-preview/EndingSequence';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
+import {
+  GuidedTour,
+  hasOpenedMission,
+  hasSeenRoomTour,
+  markMissionOpened,
+  markRoomTourSeen,
+} from '@/features/room-preview/GuidedTour';
 import type { RoomEntryState } from '@/constants/caseEntry';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
@@ -350,6 +358,8 @@ function RoomPreviewWorkspace({
   const [undo, setUndo] = useState<{ id: number; message: string; restore: () => void } | null>(
     null,
   );
+  const [missionUnopened, setMissionUnopened] = useState(() => !hasOpenedMission());
+  const [tourPending, setTourPending] = useState(() => !hasSeenRoomTour());
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [activeStory, setActiveStory] = useState<ActiveStory>(() => getInitialStory(initialBundle));
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -670,15 +680,15 @@ function RoomPreviewWorkspace({
     setNewPasswordFolderIds((current) => new Set([...current].filter((id) => id !== folderId)));
   };
 
-  const handleFolderPasswordUnlock = async () => {
+  const handleFolderPasswordUnlock = async (code = folderPassword) => {
     const folder = activePasswordFolder;
-    if (!folder || !folderPassword.trim() || isUnlockingFolder) return;
+    if (!folder || !code.trim() || isUnlockingFolder) return;
     setIsUnlockingFolder(true);
     setFolderPasswordError(null);
     try {
       const updatedBundle = await playerSessionRepository.unlockPassword(
         session.id,
-        folderPassword,
+        code,
         { folderId: folder.id },
       );
       setFolderPassword('');
@@ -800,8 +810,17 @@ function RoomPreviewWorkspace({
 
   // Đợi lời dẫn và menu đóng lại mới báo, để người chơi đang nhìn vào bảng.
   const boardVisible = !activeStory && !showGameStartMenu;
+  // Chỉ cho người mới ở câu đầu tiên; ai đang chơi dở thì đã biết các nút.
+  const tourOpen =
+    tourPending &&
+    boardVisible &&
+    !confirming &&
+    bundle.gameFlow?.stage === 0 &&
+    bundle.gameFlow.task?.index === 1;
+  // Hướng dẫn xong mới báo tài liệu mới, để hai khung không chồng nhau.
+  const canAnnounceFiles = boardVisible && !tourOpen;
   useEffect(() => {
-    if (!boardVisible) return;
+    if (!canAnnounceFiles) return;
     const fresh = answerEvidence.filter(
       (item) => !announcedFilesRef.current.has(`${session.id}:${item.id}`),
     );
@@ -812,7 +831,7 @@ function RoomPreviewWorkspace({
     setNewFileIds(toAnnounce.map((item) => item.id));
     setLibraryAttention(true);
     playPaperSound();
-  }, [answerEvidence, boardVisible, openDeviceState?.id, session.id]);
+  }, [answerEvidence, canAnnounceFiles, openDeviceState?.id, session.id]);
 
   useEffect(() => {
     if (activePanel === 'library') setLibraryAttention(false);
@@ -1010,7 +1029,14 @@ function RoomPreviewWorkspace({
     [boardState.connections, editingConnectionId],
   );
 
+  const stopMissionReminder = () => {
+    if (!missionUnopened) return;
+    markMissionOpened();
+    setMissionUnopened(false);
+  };
+
   const handleTogglePanel = (panel: Exclude<ActiveRoomPanel, null>) => {
+    if (panel === 'mission') stopMissionReminder();
     setSettingsOpen(false);
     if (activePanel !== panel) {
       playPaperSound();
@@ -1342,6 +1368,7 @@ function RoomPreviewWorkspace({
   );
 
   const handleOpenSubmit = () => {
+    stopMissionReminder();
     setSettingsOpen(false);
     playPaperSound();
     setActivePanel(null);
@@ -1487,6 +1514,7 @@ function RoomPreviewWorkspace({
         task={bundle.gameFlow?.task ?? null}
         newEvidenceCount={newEvidenceCount}
         libraryAttention={libraryAttention}
+        missionAttention={missionUnopened && canAnnounceFiles && Boolean(bundle.gameFlow?.task)}
         activePanel={activePanel}
         settingsOpen={settingsOpen}
         settings={settings}
@@ -1642,7 +1670,21 @@ function RoomPreviewWorkspace({
           openItem={openDeviceItem}
           isUnread={(item) => isUnread(item, boardState.evidenceStates[item.id])}
           isPinned={(id) => isOnBoard(boardState.evidenceStates, id)}
-          lockScreen={
+          lockScreen={openDevice.device === 'phone' ? (
+            <PhoneLockScreen
+              value={folderPassword}
+              length={passwordDigitLength}
+              hint={activePasswordFolder?.passwordHint}
+              error={folderPasswordError}
+              busy={isUnlockingFolder}
+              onChange={(value) => {
+                setFolderPassword(value);
+                if (folderPasswordError) setFolderPasswordError(null);
+                if (value.length === passwordDigitLength) void handleFolderPasswordUnlock(value);
+              }}
+              onCancel={handleCloseDevice}
+            />
+          ) : (
             <>
               {passwordForm}
               <Button
@@ -1654,7 +1696,7 @@ function RoomPreviewWorkspace({
                 {isUnlockingFolder ? 'Đang xác thực…' : 'Mở khóa'}
               </Button>
             </>
-          }
+          )}
           onOpenItem={handleOpenDeviceItem}
           onTogglePin={handleTogglePin}
           onReadPrinted={handleOpenViewer}
@@ -1869,7 +1911,16 @@ function RoomPreviewWorkspace({
         </ConfirmDialog>
       )}
 
-      {boardVisible && newFileIds.length > 0 && (
+      {tourOpen && (
+        <GuidedTour
+          onFinish={() => {
+            markRoomTourSeen();
+            setTourPending(false);
+          }}
+        />
+      )}
+
+      {canAnnounceFiles && newFileIds.length > 0 && (
         <NewFilesDialog
           items={answerEvidence.filter((item) => newFileIds.includes(item.id))}
           lockedCount={[...newPasswordFolderIds].filter((id) => !deviceIds.has(id)).length}

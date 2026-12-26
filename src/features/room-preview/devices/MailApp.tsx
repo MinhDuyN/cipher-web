@@ -103,7 +103,15 @@ export function MailApp({ data, wide }: { data: unknown; wide: boolean }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col font-sans">
-      <h2 className="bg-[#223047] px-4 py-2.5 text-sm leading-5 font-semibold text-white">{app}</h2>
+      <h2
+        className={
+          wide
+            ? 'bg-[#223047] px-4 py-2.5 text-sm leading-5 font-semibold text-white'
+            : 'bg-[#f4f6f9] px-4 pt-2 text-lg leading-[26px] font-bold text-[#1c2430]'
+        }
+      >
+        {app}
+      </h2>
       {wide ? (
         <div className="grid min-h-0 flex-1 grid-cols-[minmax(260px,340px)_minmax(0,1fr)] divide-x divide-[#dbe1ea]">
           {list}

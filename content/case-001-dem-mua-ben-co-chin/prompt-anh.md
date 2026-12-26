@@ -47,3 +47,29 @@ Realistic photograph of a flower-growing village in the Mekong Delta, Vietnam. N
 ```
 
 **Kiểm tra trước khi dùng:** không còn đốm vàng nào, kể cả ở hậu cảnh mờ; ảnh 03 không còn miếng nhãn trên lưng ghế. Riêng ảnh Tết 2019 (EV005) giữ nguyên hoa vàng.
+
+# Đợt 2 (26/12/2026): ảnh nạn nhân tại hiện trường, tài liệu mới EV025
+
+**Lưu tên mới:** `images/case-001-dem-mua-ben-co-chin_EV025_01.png` (3:2, từ 1536 × 1024)
+
+Ảnh đội khám nghiệm chụp lúc 06:20, trước khi đưa ông Khương lên bờ. Phải khớp biên bản EV001 (áo thun xám, quần lửng nâu, một chiếc dép xanh rêu trên bờ) và ảnh gốc mai EV002 chụp lúc 06:40.
+
+**Đính kèm:**
+1. `images/case-001-dem-mua-ben-co-chin_EV002_01.png` (đúng con mương, bờ kè, nền gạch, chậu mai)
+2. `images/case-001-dem-mua-ben-co-chin_NV01_01.jpg` (đúng mái tóc, vóc người, áo)
+
+```text
+Create a new photo of the same place as image 1, a few steps to the side: a police crime scene photograph for a fictional detective game, restrained and non-graphic.
+
+Early morning after a night of rain, soft grey daylight. The camera stands on the wet red brick paving and looks down at an angle into the narrow canal beside the old brick embankment. The water is murky grey-green and calm, with a few fallen green leaves on it.
+
+In the middle of the frame, an elderly man floats face down in the shallow water, close against the foot of the embankment. He is slim, about 1.64 m tall, with the short silver-grey hair of the man in image 2. He wears a plain grey crew-neck short-sleeved T-shirt and brown knee-length shorts, both soaked, and he is barefoot. His face is turned down into the water and cannot be seen. His arms are partly under the surface and his hands are not visible. He looks still, almost asleep. No blood, no wounds, no discoloured skin.
+
+In the lower right of the frame, one single moss-green plastic slipper lies on the wet brick edge. There is only one slipper; the other one is missing. In the upper left corner, the rim of the same large dark brown glazed pot from image 1 is partly visible, with no objects on it in view.
+
+Do not show any phone, glasses, magnifying glass, flashlight, raincoat, broken pottery, watering hose, footprints, other people, police tape or evidence markers.
+
+Realistic documentary photograph, natural colours, sharp focus. 3:2. No text, numbers, timestamp, logo or watermark.
+```
+
+**Kiểm tra trước khi dùng:** không thấy mặt, máu hay vết thương; áo xám trơn, quần lửng nâu; chỉ một chiếc dép xanh rêu trên bờ; không có điện thoại, kính, kính lúp hay mảnh sứ, vì đó là manh mối ở tài liệu khác.
