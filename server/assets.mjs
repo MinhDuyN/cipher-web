@@ -100,6 +100,20 @@ export function getPublicCaseAsset(contentDir, caseId, assetId, publicCharacterC
   ) ?? null;
 }
 
+/** ETag theo kích thước và giờ sửa file, dùng chung cho ảnh chứng cứ và bản build. */
+export function fileEtag({ size, mtimeMs }) {
+  return `"${size.toString(16)}-${Math.trunc(mtimeMs).toString(16)}"`;
+}
+
+/** Trình duyệt đã có đúng bản này chưa. If-None-Match có thể gồm nhiều mã, và proxy có thể thêm W/. */
+export function matchesEtag(ifNoneMatch, etag) {
+  if (typeof ifNoneMatch !== 'string') return false;
+  return ifNoneMatch.split(',').some(value => {
+    const candidate = value.trim();
+    return candidate === '*' || candidate.replace(/^W\//, '') === etag;
+  });
+}
+
 export function isEvidenceAssetUnlocked(state, evidenceId) {
   return Array.isArray(state?.revealed) && state.revealed.includes(evidenceId);
 }

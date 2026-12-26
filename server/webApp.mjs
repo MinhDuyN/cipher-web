@@ -1,6 +1,7 @@
 import { createReadStream, statSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream';
+import { fileEtag, matchesEtag } from './assets.mjs';
 
 // Phục vụ bản build trong dist/ cùng cổng với API. Chỉ đọc trong dist/,
 // nên file case, spec và code server không bao giờ ra tới trình duyệt.
@@ -63,16 +64,27 @@ export function resolveWebFile(distDirectory, pathname) {
   return fileStat(index) ? index : null;
 }
 
+const cacheControlFor = pathname => {
+  if (pathname.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
+  if (pathname.startsWith('/audio/')) return 'private, max-age=86400';
+  return 'no-cache';
+};
+
 export function serveWebApp(req, res, distDirectory, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
   const file = resolveWebFile(distDirectory, pathname);
   if (!file) return false;
-  const immutable = pathname.startsWith('/assets/');
+  const stat = fileStat(file);
+  const etag = fileEtag(stat);
+  const headers = { ...SECURITY_HEADERS, etag, 'cache-control': cacheControlFor(pathname) };
+  if (matchesEtag(req.headers['if-none-match'], etag)) {
+    res.writeHead(304, headers).end();
+    return true;
+  }
   res.writeHead(200, {
-    ...SECURITY_HEADERS,
+    ...headers,
     'content-type': WEB_MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
-    'content-length': String(fileStat(file).size),
-    'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',
+    'content-length': String(stat.size),
   });
   if (req.method === 'HEAD') res.end();
   else pipeline(createReadStream(file), res, () => {});

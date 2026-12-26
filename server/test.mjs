@@ -1,19 +1,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { actions as a, newState, view } from './engine.mjs';
 import {
+  fileEtag,
   getCaseAssetsForCode,
   getCaseMediaAssetsForCode,
   getPublicCaseAsset,
   listCaseAssets,
   listCaseMediaAssets,
+  matchesEtag,
 } from './assets.mjs';
 import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
-import { resolveWebFile } from './webApp.mjs';
+import { resolveWebFile, serveWebApp } from './webApp.mjs';
 
 function createSupplementEngineFixture() {
   return {
@@ -395,6 +397,56 @@ test('bản build chỉ phục vụ file trong dist, không ra tới file case',
     assert.equal(resolveWebFile(join(project, 'chua-build'), '/'), null);
   } finally {
     rmSync(project, { recursive: true, force: true });
+  }
+});
+
+test('ETag giữ nguyên khi file không đổi, khác khi đổi kích thước hoặc giờ sửa', () => {
+  const file = { size: 1200, mtimeMs: 1_790_000_000_000.25 };
+  const etag = fileEtag(file);
+  assert.match(etag, /^"[^"]+"$/);
+  assert.equal(fileEtag({ ...file }), etag);
+  assert.notEqual(fileEtag({ ...file, size: 1201 }), etag);
+  assert.notEqual(fileEtag({ ...file, mtimeMs: file.mtimeMs + 1000 }), etag);
+
+  assert.equal(matchesEtag(etag, etag), true);
+  assert.equal(matchesEtag(`"khac", W/${etag}`, etag), true);
+  assert.equal(matchesEtag('"khac"', etag), false);
+  assert.equal(matchesEtag(undefined, etag), false);
+});
+
+test('bản build trả 304 khi trình duyệt đã có đúng file, vẫn đủ header bảo mật', () => {
+  const dist = mkdtempSync(join(tmpdir(), 'cipher-etag-'));
+  try {
+    mkdirSync(join(dist, 'audio'));
+    mkdirSync(join(dist, 'assets'));
+    writeFileSync(join(dist, 'index.html'), '<div id="root"></div>');
+    writeFileSync(join(dist, 'audio', 'sfx.mp3'), 'tieng');
+    writeFileSync(join(dist, 'assets', 'app.js'), '');
+    const request = (path, ifNoneMatch, method = 'HEAD') => {
+      const out = {};
+      const res = {
+        writeHead(status, headers) { Object.assign(out, { status, headers }); return res; },
+        end(body) { out.body = body; },
+      };
+      assert.equal(serveWebApp({ method, headers: { 'if-none-match': ifNoneMatch } }, res, dist, path), true);
+      return out;
+    };
+
+    const first = request('/audio/sfx.mp3');
+    assert.equal(first.status, 200);
+    assert.equal(first.headers.etag, fileEtag(statSync(join(dist, 'audio', 'sfx.mp3'))));
+    assert.equal(first.headers['cache-control'], 'private, max-age=86400');
+    assert.equal(request('/').headers['cache-control'], 'no-cache');
+    assert.equal(request('/assets/app.js').headers['cache-control'], 'public, max-age=31536000, immutable');
+
+    const again = request('/audio/sfx.mp3', first.headers.etag, 'GET');
+    assert.equal(again.status, 304);
+    assert.equal(again.body, undefined);
+    assert.equal(again.headers.etag, first.headers.etag);
+    for (const name of ['content-security-policy', 'x-content-type-options', 'referrer-policy', 'x-frame-options', 'permissions-policy'])
+      assert.equal(again.headers[name], first.headers[name], name);
+  } finally {
+    rmSync(dist, { recursive: true, force: true });
   }
 });
 

@@ -28,4 +28,6 @@ export function getPublicCaseAsset(
   assetId: string,
   publicCharacterCodes?: readonly string[],
 ): ResolvedCaseAsset | null;
+export function fileEtag(stat: { size: number; mtimeMs: number }): string;
+export function matchesEtag(ifNoneMatch: string | undefined, etag: string): boolean;
 export function isEvidenceAssetUnlocked(state: unknown, evidenceId: string): boolean;

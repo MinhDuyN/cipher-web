@@ -10,10 +10,12 @@ import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
 import { serveWebApp } from './webApp.mjs';
 import { createShareGuard } from './shareGuard.mjs';
 import {
+  fileEtag,
   getCaseAssetsForCode,
   getCaseMediaAssetsForCode,
   getPublicCaseAsset,
   isEvidenceAssetUnlocked,
+  matchesEtag,
   normalizeAssetCode,
 } from './assets.mjs';
 
@@ -199,15 +201,23 @@ const isValidAssetSignature = (sessionId, assetId, expires, token) => {
   const supplied = Buffer.from(token, 'hex');
   return expected.length === supplied.length && timingSafeEqual(expected, supplied);
 };
-const deliverAsset = (req, res, asset) => {
-  const size = statSync(asset.filePath).size;
+const PUBLIC_ASSET_MAX_AGE = 3600;
+const deliverAsset = (req, res, asset, maxAge) => {
+  const stat = statSync(asset.filePath);
+  const { size } = stat;
+  const etag = fileEtag(stat);
   const contentType = MIME[asset.extension] ?? 'application/octet-stream';
   const baseHeaders = {
     'content-type': contentType,
     'accept-ranges': 'bytes',
-    'cache-control': 'private, no-store',
+    'cache-control': `private, max-age=${maxAge}`,
+    etag,
     'x-content-type-options': 'nosniff',
   };
+  if (matchesEtag(req.headers['if-none-match'], etag)) {
+    res.writeHead(304, baseHeaders);
+    return res.end();
+  }
   const rangeHeader = typeof req.headers.range === 'string' ? req.headers.range : '';
   const rangeMatch = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
   if (rangeMatch && size > 0) {
@@ -251,14 +261,16 @@ const server = createServer(async (req, res) => {
           c.public?.publicCharacters?.some(character => character.publicRole === 'Cán bộ điều tra')) {
         const sharedImage = resolve(dir, '..', 'public', 'thamtu.jpg');
         if (existsSync(sharedImage)) {
-          return deliverAsset(req, res, { filePath: sharedImage, extension: '.jpg' });
+          return deliverAsset(req, res, { filePath: sharedImage, extension: '.jpg' }, PUBLIC_ASSET_MAX_AGE);
         }
       }
       const publicCharacterCodes = c?.public?.publicCharacters?.map(character => character.code) ?? [];
       const asset = c && released(c)
         ? getPublicCaseAsset(content, c.id, assetId, publicCharacterCodes)
         : null;
-      return asset ? deliverAsset(req, res, asset) : send(res, 404, { error: 'Không có ảnh công khai' });
+      return asset
+        ? deliverAsset(req, res, asset, PUBLIC_ASSET_MAX_AGE)
+        : send(res, 404, { error: 'Không có ảnh công khai' });
     }
 
     if (root === 'api' && a === 'sessions' && id && action === 'assets' && assetId && req.method === 'GET') {
@@ -279,7 +291,7 @@ const server = createServer(async (req, res) => {
         ...getCaseAssetsForCode(content, c.id, assetCode),
         ...getCaseMediaAssetsForCode(content, c.id, assetCode),
       ].find(item => item.assetId === assetId);
-      return asset ? deliverAsset(req, res, asset) : send(res, 404, { error: 'Không có tư liệu được mở khóa' });
+      return asset ? deliverAsset(req, res, asset, 0) : send(res, 404, { error: 'Không có tư liệu được mở khóa' });
     }
 
     if (root === 'files') {
