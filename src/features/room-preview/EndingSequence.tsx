@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, Clock, FileText, HelpCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { StageReviewButton } from '@/features/room-preview/StageReview';
 import { StoryFrame } from '@/features/room-preview/StoryFrame';
-import type { StageRecap } from '@/services/playerSessionRepository';
+import type { SessionStats, StageRecap } from '@/services/playerSessionRepository';
 import type { PlayerAssetRef } from '@/types/domain/asset';
 
 interface EndingEntry {
@@ -17,11 +17,21 @@ interface EndingBeat extends EndingEntry {
   sectionBeatCount: number;
 }
 
+export interface EpilogueDossierItem {
+  readonly id: string;
+  readonly code: string;
+  readonly title: string;
+  readonly summary?: string;
+}
+
 interface EndingSequenceProps {
   entries: readonly EndingEntry[];
   asset?: PlayerAssetRef;
   score: number;
+  stats?: SessionStats;
   recaps: readonly StageRecap[];
+  epilogueItems?: readonly EpilogueDossierItem[];
+  onReadEpilogue?: (evidenceId: string) => void;
   /** Đóng màn kết, xem lại bảng chứng cứ. */
   onFinish: () => void;
   onExit: () => void;
@@ -29,6 +39,38 @@ interface EndingSequenceProps {
 
 const MAX_BEAT_CHARACTERS = 430;
 const MAX_BEAT_SENTENCES = 5;
+
+export function computeDetectiveRank(
+  score: number,
+  stats?: SessionStats,
+): { title: string; grade: 'S' | 'A' | 'B' | 'C' } {
+  const wrong = stats?.wrongCount ?? 0;
+  const hints = stats?.hintsUsed ?? 0;
+  if (score > 0 && wrong === 0 && hints === 0) {
+    return { grade: 'S', title: 'Điều tra viên xuất sắc' };
+  }
+  if (score > 0 && wrong <= 2 && hints <= 1) {
+    return { grade: 'A', title: 'Điều tra viên giỏi' };
+  }
+  if (score > 0 && wrong <= 5) {
+    return { grade: 'B', title: 'Điều tra viên vững vàng' };
+  }
+  return { grade: 'C', title: 'Điều tra viên kiên trì' };
+}
+
+export function formatPlayDuration(
+  startedAt: number | null | undefined,
+  finishedAt: number | null | undefined,
+): string | null {
+  if (typeof startedAt !== 'number' || typeof finishedAt !== 'number' || finishedAt < startedAt) {
+    return null;
+  }
+  const totalMinutes = Math.max(1, Math.round((finishedAt - startedAt) / 60_000));
+  if (totalMinutes < 60) return `${totalMinutes} phút`;
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return minutes === 0 ? `${hours} giờ` : `${hours} giờ ${minutes} phút`;
+}
 
 /** Mỗi đoạn văn (cách nhau một dòng trống) mở một trang mới; đoạn quá dài thì tách tiếp theo câu. */
 export function splitEndingText(value: string): string[] {
@@ -67,7 +109,17 @@ function splitParagraph(value: string): string[] {
   return beats;
 }
 
-export function EndingSequence({ entries, asset, score, recaps, onFinish, onExit }: EndingSequenceProps) {
+export function EndingSequence({
+  entries,
+  asset,
+  score,
+  stats,
+  recaps,
+  epilogueItems,
+  onReadEpilogue,
+  onFinish,
+  onExit,
+}: EndingSequenceProps) {
   const [activeBeat, setActiveBeat] = useState(0);
   const beats = useMemo<EndingBeat[]>(
     () => entries.flatMap((entry, sectionIndex) => {
@@ -84,6 +136,8 @@ export function EndingSequence({ entries, asset, score, recaps, onFinish, onExit
   );
   const current = beats[activeBeat];
   const isLastBeat = activeBeat >= beats.length - 1;
+  const rank = computeDetectiveRank(score, stats);
+  const durationLabel = formatPlayDuration(stats?.startedAt, stats?.finishedAt);
 
   if (!current) return null;
 
@@ -142,12 +196,103 @@ export function EndingSequence({ entries, asset, score, recaps, onFinish, onExit
       <div aria-live="polite">
         <p className="mt-4 font-serif text-lg leading-[30px] whitespace-pre-line">{current.text}</p>
         {isLastBeat && (
-          <p className="mt-6 flex items-baseline gap-3 border-t border-hairline pt-4">
-            <span className="text-sm text-ink-secondary">Điểm điều tra</span>
-            <span className="font-mono text-[28px] leading-9 font-semibold text-brass-soft">
-              {score.toLocaleString('vi-VN')}
-            </span>
-          </p>
+          <section
+            aria-label="Tổng kết vụ án"
+            className="mt-6 rounded-[8px] border border-brass/55 bg-obsidian/90 p-4 shadow-card"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brass bg-brass/15 font-serif text-lg font-bold text-brass-soft">
+                  {rank.grade}
+                </span>
+                <div>
+                  <p className="text-xs text-ink-muted">Xếp hạng</p>
+                  <p className="flex items-center gap-1.5 font-serif text-base font-semibold text-ink-primary">
+                    <Award className="h-4 w-4 text-brass" aria-hidden="true" />
+                    {rank.title}
+                  </p>
+                </div>
+              </div>
+              <span className="ev-seal -rotate-6 rounded-[4px] border-2 border-paper-stamp bg-paper-white/90 px-2.5 py-0.5 font-sans text-xs font-extrabold tracking-widest text-paper-stamp uppercase">
+                Đã khép án
+              </span>
+            </div>
+            <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div>
+                <dt className="text-xs text-ink-muted">Điểm điều tra</dt>
+                <dd className="font-mono text-2xl leading-8 font-semibold text-brass-soft">
+                  {score.toLocaleString('vi-VN')}
+                </dd>
+              </div>
+              {durationLabel && (
+                <div>
+                  <dt className="flex items-center gap-1 text-xs text-ink-muted">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Thời gian
+                  </dt>
+                  <dd className="font-mono text-lg leading-8 font-semibold text-ink-primary">
+                    {durationLabel}
+                  </dd>
+                </div>
+              )}
+              {stats && (
+                <>
+                  <div>
+                    <dt className="flex items-center gap-1 text-xs text-ink-muted">
+                      <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Lần sai
+                    </dt>
+                    <dd className="font-mono text-lg leading-8 font-semibold text-ink-primary">
+                      {stats.wrongCount}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="flex items-center gap-1 text-xs text-ink-muted">
+                      <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Gợi ý
+                    </dt>
+                    <dd className="font-mono text-lg leading-8 font-semibold text-ink-primary">
+                      {stats.hintsUsed}
+                    </dd>
+                  </div>
+                </>
+              )}
+            </dl>
+          </section>
+        )}
+        {isLastBeat && epilogueItems && epilogueItems.length > 0 && onReadEpilogue && (
+          <section
+            aria-label="Hồ sơ hậu truyện"
+            className="mt-4 rounded-[8px] border border-brass/50 bg-kraft/10 p-4 shadow-card"
+          >
+            <p className="font-sans text-xs font-semibold tracking-wider text-brass-soft uppercase">
+              Hồ sơ hậu truyện
+            </p>
+            <div className="mt-2.5 space-y-2">
+              {epilogueItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onReadEpilogue(item.id)}
+                  className="flex min-h-11 w-full items-center justify-between gap-3 rounded-md border border-brass/45 bg-obsidian/80 px-3 py-2 text-left transition-colors hover:border-brass hover:bg-slate-hover"
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <FileText className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block font-mono text-xs text-brass-soft">{item.code}</span>
+                      <span className="block truncate font-serif text-sm font-semibold text-ink-primary">
+                        {item.title}
+                      </span>
+                    </span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-brass-soft">
+                    Mở đọc
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
         )}
       </div>
       {isLastBeat && (

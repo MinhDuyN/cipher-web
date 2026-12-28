@@ -21,6 +21,8 @@ export function Testimony({ data, activePage }: { data: any; activePage?: number
   const firstNumber = (pageIndex: number) =>
     pages.slice(0, pageIndex).reduce((sum, page) => sum + (page?.length ?? 0), 1);
 
+  const fold = record?.fold === 'half' || record?.fold === 'tri' ? record.fold : undefined;
+
   return (
     <div className="space-y-6">
       {pages.map((questions, index) => {
@@ -31,6 +33,7 @@ export function Testimony({ data, activePage }: { data: any; activePage?: number
               pageNumber={index + 1}
               pageCount={pages.length}
               docCode={record.no}
+              fold={fold}
             >
               {index === 0 ? (
                 <div className="space-y-5 border-b border-paper-ink/25 pb-5">

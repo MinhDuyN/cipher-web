@@ -5,14 +5,22 @@ const CASE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 const IMAGE_PATTERN = /\.(?:png|jpe?g|webp)$/i;
 const AUDIO_PATTERN = /\.(?:mp3|wav|ogg|m4a)$/i;
 const VIDEO_PATTERN = /\.(?:mp4|webm)$/i;
-const PUBLIC_PRESENTATION_CODES = new Set(['intro', 'transition']);
+const PUBLIC_PRESENTATION_CODES = new Set(['intro', 'transition', 'intro-audio']);
 
 export function normalizeAssetCode(code) {
   const match = typeof code === 'string' ? /^([a-z]+)0*(\d+)$/i.exec(code) : null;
   return match ? `${match[1].toUpperCase()}${Number(match[2])}` : code?.toLowerCase();
 }
 
-function scanAssetDirectory(contentDir, caseId, subdir, filenamePattern, extPattern, mediaKind) {
+function scanAssetDirectory(
+  contentDir,
+  caseId,
+  subdir,
+  filenamePattern,
+  extPattern,
+  mediaKind,
+  codeTransform = normalizeAssetCode,
+) {
   if (typeof caseId !== 'string' || !CASE_ID_PATTERN.test(caseId)) return [];
 
   const caseDir = resolve(contentDir, caseId);
@@ -35,7 +43,7 @@ function scanAssetDirectory(contentDir, caseId, subdir, filenamePattern, extPatt
     const match = filenamePattern.exec(filename.slice(prefix.length));
     if (!match) return [];
 
-    const code = normalizeAssetCode(match[1]);
+    const code = codeTransform(match[1]);
     const index = Number(match[2]);
     return [{
       assetId: `${code}-${index}`.toLowerCase(),
@@ -67,9 +75,10 @@ export function listCaseMediaAssets(contentDir, caseId) {
       contentDir,
       caseId,
       'audio',
-      /^(EV0*\d+)_(\d+)\.(?:mp3|wav|ogg|m4a)$/i,
+      /^(EV0*\d+|intro)_(\d+)\.(?:mp3|wav|ogg|m4a)$/i,
       AUDIO_PATTERN,
       'audio',
+      raw => (raw.toLowerCase() === 'intro' ? 'intro-audio' : normalizeAssetCode(raw)),
     ),
     ...scanAssetDirectory(
       contentDir,
@@ -94,7 +103,7 @@ export function getCaseMediaAssetsForCode(contentDir, caseId, code) {
 
 export function getPublicCaseAsset(contentDir, caseId, assetId, publicCharacterCodes = []) {
   const publicCodes = new Set(publicCharacterCodes.map(normalizeAssetCode));
-  return listCaseAssets(contentDir, caseId).find(asset =>
+  return [...listCaseAssets(contentDir, caseId), ...listCaseMediaAssets(contentDir, caseId)].find(asset =>
     asset.assetId === assetId &&
     (asset.code === 'cover' || PUBLIC_PRESENTATION_CODES.has(asset.code) || publicCodes.has(asset.code)),
   ) ?? null;

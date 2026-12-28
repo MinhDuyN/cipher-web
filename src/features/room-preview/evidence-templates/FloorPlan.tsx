@@ -215,7 +215,7 @@ export function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
           ))}
           <Button
             variant="secondary"
-            className="border-paper-ink/50! text-paper-ink! hover:bg-kraft/50! sm:hidden!"
+            className="ml-auto border-paper-ink/50! text-paper-ink! hover:bg-kraft/50!"
             onClick={() => setFitted(!fitted)}
           >
             {fitted ? (

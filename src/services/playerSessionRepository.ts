@@ -26,7 +26,17 @@ import type {
   SessionEvidenceState,
 } from '@/types/domain';
 import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
-import { GameApiError, gameApi, type GameView } from '@/services/gameApi';
+import {
+  GameApiError,
+  gameApi,
+  type GameView,
+  type GameViewTaskExcerpt,
+  type GameViewTaskFill,
+  type GameViewTaskTimeline,
+  type GameViewTaskVerdict,
+  type TaskType,
+  type VerdictValue,
+} from '@/services/gameApi';
 import type {
   PreviewConclusionOption,
   PreviewSuspectOption,
@@ -48,12 +58,16 @@ export interface PlayerRoomCaseHeader {
 
 export interface PlayerTaskView {
   readonly id: string;
-  readonly type: 'choice' | 'person' | 'confront' | 'password';
+  readonly type: TaskType;
   readonly question: string;
   /** Thứ tự câu trong chặng, tính từ 1. */
   readonly index: number;
   readonly count: number;
   readonly options?: readonly { id: string; label: string }[];
+  readonly verdict?: GameViewTaskVerdict;
+  readonly timeline?: GameViewTaskTimeline;
+  readonly fill?: GameViewTaskFill;
+  readonly excerpts?: readonly GameViewTaskExcerpt[];
   readonly statement: {
     readonly index: number;
     readonly count: number;
@@ -75,6 +89,9 @@ export interface PlayerTaskView {
 
 export interface PlayerTaskAnswerOptions extends RequestOptions {
   readonly statement?: number;
+  readonly verdicts?: Readonly<Record<string, VerdictValue>>;
+  readonly placements?: Readonly<Record<string, string>>;
+  readonly fields?: Readonly<Record<string, string>>;
 }
 
 export interface SessionResumeState {
@@ -97,6 +114,22 @@ export interface StageRecap {
   }[];
 }
 
+export interface SealedFolderItem {
+  readonly id: string;
+  readonly code: string;
+  readonly title: string;
+  readonly description?: string;
+  readonly sealed: number;
+  readonly supplement: boolean;
+}
+
+export interface SessionStats {
+  readonly startedAt: number | null;
+  readonly finishedAt: number | null;
+  readonly wrongCount: number;
+  readonly hintsUsed: number;
+}
+
 export interface SessionGameFlow {
   readonly stage: number;
   readonly stageTitle: string;
@@ -104,10 +137,13 @@ export interface SessionGameFlow {
   readonly score: number;
   readonly done: boolean;
   readonly lost: boolean;
+  readonly progress?: { readonly viewed: number; readonly total: number };
+  readonly stats?: SessionStats;
   readonly intro: readonly { speaker: string; text: string }[];
   readonly uiAssets: {
     readonly cover?: readonly PublicPlayerAssetRef[];
     readonly intro: readonly PublicPlayerAssetRef[];
+    readonly introAudio?: readonly PublicPlayerAssetRef[];
     readonly transitions: readonly PublicPlayerAssetRef[];
     readonly ending: readonly PlayerAssetRef[];
   };
@@ -137,6 +173,7 @@ export interface PlayerSessionBundle {
   readonly missions: readonly PlayerMissionDTO[];
   readonly evidenceItems: readonly PlayerEvidenceDTO[];
   readonly boardState: SessionBoardState;
+  readonly sealedFolders: readonly SealedFolderItem[];
   readonly passwordFolders: readonly {
     id: string;
     code: string;
@@ -185,6 +222,11 @@ export interface PlayerSessionRepository {
   startOrLoadPreviewSession(
     caseSlug: string,
     options?: RequestOptions & { forceNew?: boolean },
+  ): Promise<PlayerSessionBundle>;
+  openFolder?(
+    sessionId: string,
+    folderId: string,
+    options?: RequestOptions,
   ): Promise<PlayerSessionBundle>;
   answerCurrentTask?(
     sessionId: string,
@@ -595,6 +637,7 @@ export const mockPlayerSessionRepository: PlayerSessionRepository = {
       missions,
       evidenceItems: buildPlayerEvidenceDTOs(boardState),
       boardState: cloneBoardState(boardState),
+      sealedFolders: [],
       passwordFolders: [],
       connectionLabelPresets: [...CONNECTION_LABEL_PRESETS],
       suspectOptions: PREVIEW_SUSPECT_OPTIONS.map((opt) => ({ ...opt })),
@@ -910,6 +953,7 @@ export function mapServerViewToPlayerSessionBundle(
     timestampLabel: item.timestampLabel,
     contentMarkdown: item.contentMarkdown,
     isVictim: item.isVictim,
+    ...(item.epilogue ? { epilogue: true } : {}),
     template: item.template,
     templateData: item.templateData,
     ...(item.app && deviceIds.has(item.folder) ? { deviceId: item.folder, app: item.app } : {}),
@@ -987,6 +1031,8 @@ export function mapServerViewToPlayerSessionBundle(
       score: v.score,
       done: v.done,
       lost: v.lost ?? false,
+      progress: v.progress,
+      ...(v.stats ? { stats: v.stats } : {}),
       intro: v.case.intro,
       uiAssets: v.case.uiAssets,
       recaps: v.recaps,
@@ -999,6 +1045,10 @@ export function mapServerViewToPlayerSessionBundle(
             index: v.task.index,
             count: v.task.count,
             options: v.task.options,
+            ...(v.task.verdict ? { verdict: v.task.verdict } : {}),
+            ...(v.task.timeline ? { timeline: v.task.timeline } : {}),
+            ...(v.task.fill ? { fill: v.task.fill } : {}),
+            ...(v.task.excerpts ? { excerpts: v.task.excerpts } : {}),
             statement: v.task.statement,
             requiresPassword: v.task.requiresPassword,
             passwordUnlocked: v.task.passwordUnlocked,
@@ -1007,9 +1057,13 @@ export function mapServerViewToPlayerSessionBundle(
             requiresSuspect: v.task.requiresSuspect,
             hints: v.task.hints,
             hintsLeft: v.task.hintsLeft,
-            // Đối chất và nộp kết luận trừ theo mức chứng cứ, giống cách máy chủ chấm.
+            // Đối chất, nộp kết luận và phiếu tương tác nhiều ô trừ theo mức chứng cứ.
             wrongPenalty:
-              v.task.type === 'confront' || v.task.requiresEvidence
+              v.task.type === 'confront' ||
+              v.task.type === 'verdict' ||
+              v.task.type === 'timeline' ||
+              v.task.type === 'fill' ||
+              v.task.requiresEvidence
                 ? v.penalty?.wrongEvidence
                 : v.penalty?.wrong,
             hintPenalty: v.penalty?.hint,
@@ -1024,6 +1078,16 @@ export function mapServerViewToPlayerSessionBundle(
       },
     },
     ...(v.devices ? { devices: v.devices } : {}),
+    sealedFolders: v.folders
+      .filter(folder => folder.sealed > 0 && !folder.requiresPassword && !folder.device && folder.id !== 'characters')
+      .map(({ id, code, title, description, sealed, supplement }) => ({
+        id,
+        code,
+        title,
+        ...(description ? { description } : {}),
+        sealed,
+        supplement,
+      })),
     passwordFolders: v.folders
       .filter(folder => folder.requiresPassword && !folder.passwordUnlocked)
       .map(({ id, code, title, description, passwordHint, passwordLength, lock }) => ({
@@ -1045,9 +1109,11 @@ async function openAvailableFolders(
   let currentView = initialView;
   const openedFolders = new Set<string>();
   while (true) {
+    // Chỉ tự mở hồ sơ nhân vật và thiết bị đã mở khóa; túi giấy hồ sơ giữ nguyên niêm phong để người chơi tự bóc.
     const nextFolder = currentView.folders.find(
       (folder) => folder.sealed > 0 &&
         (!folder.requiresPassword || folder.passwordUnlocked) &&
+        (folder.id === 'characters' || Boolean(folder.device)) &&
         !openedFolders.has(folder.id),
     );
     if (!nextFolder) return currentView;
@@ -1087,6 +1153,7 @@ export function withRefreshedAssets(
         ...gameFlow,
         uiAssets: {
           ...fresh.uiAssets,
+          introAudio: fresh.uiAssets.introAudio ?? gameFlow.uiAssets.introAudio,
           // Xin địa chỉ trước lúc phá án mà nhận sau đó thì chưa có ảnh kết.
           ending: fresh.uiAssets.ending.length > 0 ? fresh.uiAssets.ending : gameFlow.uiAssets.ending,
         },
@@ -1144,6 +1211,20 @@ const serverPlayerSessionRepository: PlayerSessionRepository = {
     writeResumeRecord(caseSlug, record);
     return mapServerViewToPlayerSessionBundle(currentView, record, wasResumed);
   },
+  async openFolder(sessionId, folderId, options) {
+    assertNotAborted(options?.signal);
+    const updated = await gameApi.open(sessionId, folderId, options?.signal);
+    const existing = readResumeRecord(updated.case.id);
+    const record: StoredResumeRecord = {
+      sessionId,
+      lastActivity: Date.now(),
+      introSeen: existing?.introSeen ?? true,
+      boardInitialized: existing?.boardInitialized ?? false,
+      pendingTransitionStage: existing?.pendingTransitionStage ?? null,
+    };
+    writeResumeRecord(updated.case.id, record);
+    return mapServerViewToPlayerSessionBundle(updated, record, true);
+  },
   async answerCurrentTask(sessionId, taskId, choice, evidenceIds, options) {
     assertNotAborted(options?.signal);
     let updated: ServerView = evidenceIds !== undefined && options?.statement === undefined
@@ -1155,6 +1236,9 @@ const serverPlayerSessionRepository: PlayerSessionRepository = {
           ...(options?.statement !== undefined && evidenceIds?.[0]
             ? { evidenceId: evidenceIds[0] }
             : {}),
+          ...(options?.verdicts ? { verdicts: options.verdicts } : {}),
+          ...(options?.placements ? { placements: options.placements } : {}),
+          ...(options?.fields ? { fields: options.fields } : {}),
         }, options?.signal);
     const result = updated.result;
     updated = await openAvailableFolders(updated, options?.signal);

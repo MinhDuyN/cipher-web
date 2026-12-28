@@ -314,6 +314,7 @@ for (const { name, file, value: c } of parsedCases) {
     const evidence = evidenceById.get(id);
     if (!evidence) return null;
     if (evidence.type === 'character') return `"${id}" là hồ sơ nhân vật nên không chọn được`;
+    if (evidence.epilogue) return `"${id}" là hồ sơ hậu truyện (chỉ mở sau khi phá án) nên không chọn được`;
     if (evidence.stage > stageIndex) {
       return `"${id}" tới stage ${evidence.stage} mới mở, câu hỏi ở stage ${stageIndex}`;
     }
@@ -368,7 +369,12 @@ for (const { name, file, value: c } of parsedCases) {
     if (!isRecord(evidence)) continue;
     const label = `evidence[${index}]`;
     checkReference(file, `${label}.folder`, evidence.folder, folderIds);
-    validateStageNumber(evidence.stage, `${label}.stage`, collections.stages.length, file);
+    if (evidence.epilogue !== undefined && typeof evidence.epilogue !== 'boolean') {
+      addError(file, `${label}.epilogue phải là boolean`);
+    }
+    if (!evidence.epilogue || evidence.stage !== undefined) {
+      validateStageNumber(evidence.stage, `${label}.stage`, collections.stages.length, file);
+    }
     if (evidence.type !== 'character' && !evidence.template) {
       addError(file, `${evidence.code ?? evidence.id}: thiếu template`);
     }
@@ -405,7 +411,7 @@ for (const { name, file, value: c } of parsedCases) {
   for (const { task, stageIndex, taskIndex } of taskEntries) {
     if (!isRecord(task)) continue;
     const label = `stages[${stageIndex}].tasks[${taskIndex}]`;
-    if (!['choice', 'person', 'confront', 'password'].includes(task.type)) {
+    if (!['choice', 'person', 'confront', 'password', 'verdict', 'timeline', 'fill', 'excerpt'].includes(task.type)) {
       addError(file, `${label}.type không được hỗ trợ: ${JSON.stringify(task.type)}`);
     }
     if (typeof task.question !== 'string' || task.question.length === 0) {
@@ -466,6 +472,126 @@ for (const { name, file, value: c } of parsedCases) {
             }
           }
         });
+      }
+    } else if (task.type === 'verdict') {
+      if (!Array.isArray(task.claims) || task.claims.length === 0) {
+        addError(file, `${label}.claims phải là array không rỗng`);
+      } else {
+        const claimIds = new Set();
+        task.claims.forEach((claim, claimIndex) => {
+          const claimLabel = `${label}.claims[${claimIndex}]`;
+          if (!isRecord(claim) || !isText(claim.id)) {
+            addError(file, `${claimLabel}.id phải là chuỗi không rỗng`);
+          } else if (claimIds.has(claim.id)) {
+            addError(file, `${claimLabel}.id bị trùng: "${claim.id}"`);
+          } else {
+            claimIds.add(claim.id);
+          }
+          if (!isText(claim?.text)) {
+            addError(file, `${claimLabel}.text phải là chuỗi không rỗng`);
+          }
+          if (!['proven', 'refuted', 'unproven'].includes(claim?.answer)) {
+            addError(file, `${claimLabel}.answer phải là "proven", "refuted" hoặc "unproven"`);
+          }
+        });
+      }
+    } else if (task.type === 'timeline') {
+      const cardIds = new Set();
+      if (!Array.isArray(task.cards) || task.cards.length === 0) {
+        addError(file, `${label}.cards phải là array không rỗng`);
+      } else {
+        task.cards.forEach((card, cardIndex) => {
+          const cardLabel = `${label}.cards[${cardIndex}]`;
+          if (!isRecord(card) || !isText(card.id)) {
+            addError(file, `${cardLabel}.id phải là chuỗi không rỗng`);
+          } else if (cardIds.has(card.id)) {
+            addError(file, `${cardLabel}.id bị trùng: "${card.id}"`);
+          } else {
+            cardIds.add(card.id);
+          }
+          if (!isText(card?.label)) {
+            addError(file, `${cardLabel}.label phải là chuỗi không rỗng`);
+          }
+          if (card?.personId !== undefined) {
+            checkReference(file, `${cardLabel}.personId`, card.personId, peopleIds);
+            const person = peopleById.get(card.personId);
+            if (person && person.stage > stageIndex) {
+              addError(file, `${cardLabel}.personId: "${card.personId}" tới stage ${person.stage} mới xuất hiện, câu hỏi ở stage ${stageIndex}`);
+            }
+          }
+        });
+      }
+      if (!Array.isArray(task.slots) || task.slots.length === 0) {
+        addError(file, `${label}.slots phải là array không rỗng`);
+      } else {
+        const slotIds = new Set();
+        const usedAnswers = new Set();
+        task.slots.forEach((slot, slotIndex) => {
+          const slotLabel = `${label}.slots[${slotIndex}]`;
+          if (!isRecord(slot) || !isText(slot.id)) {
+            addError(file, `${slotLabel}.id phải là chuỗi không rỗng`);
+          } else if (slotIds.has(slot.id)) {
+            addError(file, `${slotLabel}.id bị trùng: "${slot.id}"`);
+          } else {
+            slotIds.add(slot.id);
+          }
+          if (!isText(slot?.time)) {
+            addError(file, `${slotLabel}.time phải là chuỗi không rỗng`);
+          }
+          if (!isText(slot?.answer) || !cardIds.has(slot.answer)) {
+            addError(file, `${slotLabel}.answer phải tham chiếu cards[].id hợp lệ`);
+          } else if (usedAnswers.has(slot.answer)) {
+            addError(file, `${slotLabel}.answer bị trùng với khung giờ khác: "${slot.answer}"`);
+          } else {
+            usedAnswers.add(slot.answer);
+          }
+        });
+      }
+    } else if (task.type === 'fill') {
+      if (!Array.isArray(task.fields) || task.fields.length === 0) {
+        addError(file, `${label}.fields phải là array không rỗng`);
+      } else {
+        const fieldIds = new Set();
+        task.fields.forEach((field, fieldIndex) => {
+          const fieldLabel = `${label}.fields[${fieldIndex}]`;
+          if (!isRecord(field) || !isText(field.id)) {
+            addError(file, `${fieldLabel}.id phải là chuỗi không rỗng`);
+          } else if (fieldIds.has(field.id)) {
+            addError(file, `${fieldLabel}.id bị trùng: "${field.id}"`);
+          } else {
+            fieldIds.add(field.id);
+          }
+          if (!isText(field?.label)) {
+            addError(file, `${fieldLabel}.label phải là chuỗi không rỗng`);
+          }
+          if (!Array.isArray(field?.accept) || field.accept.length === 0 || !field.accept.every(isText)) {
+            addError(file, `${fieldLabel}.accept phải là array chuỗi không rỗng`);
+          }
+          if (field?.match !== undefined && !['exact', 'includes'].includes(field.match)) {
+            addError(file, `${fieldLabel}.match phải là "exact" hoặc "includes"`);
+          }
+        });
+      }
+    } else if (task.type === 'excerpt') {
+      if (!Array.isArray(task.excerpts) || task.excerpts.length === 0) {
+        addError(file, `${label}.excerpts phải là array không rỗng`);
+      } else {
+        const excerptIds = new Set();
+        task.excerpts.forEach((excerpt, excerptIndex) => {
+          const excerptLabel = `${label}.excerpts[${excerptIndex}]`;
+          if (!isRecord(excerpt) || !isText(excerpt.id)) {
+            addError(file, `${excerptLabel}.id phải là chuỗi không rỗng`);
+          } else if (excerptIds.has(excerpt.id)) {
+            addError(file, `${excerptLabel}.id bị trùng: "${excerpt.id}"`);
+          } else {
+            excerptIds.add(excerpt.id);
+          }
+          if (!isText(excerpt?.source)) addError(file, `${excerptLabel}.source phải là chuỗi không rỗng`);
+          if (!isText(excerpt?.quote)) addError(file, `${excerptLabel}.quote phải là chuỗi không rỗng`);
+        });
+        if (!isText(task.answer) || !excerptIds.has(task.answer)) {
+          addError(file, `${label}.answer phải khớp excerpts[].id`);
+        }
       }
     } else if (task.type === 'password' &&
       typeof task.password !== 'string' && typeof task.answer !== 'string') {

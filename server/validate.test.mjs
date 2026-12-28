@@ -96,6 +96,28 @@ const broken = [
   ['ảnh public không tồn tại', c => {
     c.public.publicCharacters.find(p => p.portraitAssetUrl).portraitAssetUrl = '/khong-co.jpg';
   }, /không theo route server/],
+  ['verdict có answer không hợp lệ', c => {
+    const task = c.stages[0].tasks[0];
+    task.type = 'verdict'; delete task.options; delete task.answer;
+    task.claims = [{ id: 'c1', text: 'Nhận định', answer: 'maybe' }];
+  }, /proven.*refuted.*unproven/],
+  ['timeline trùng answer giữa hai khung giờ', c => {
+    const task = c.stages[0].tasks[0];
+    task.type = 'timeline'; delete task.options; delete task.answer;
+    task.cards = [{ id: 'k1', label: 'Thẻ 1' }, { id: 'k2', label: 'Thẻ 2' }];
+    task.slots = [{ id: 's1', time: '21:00', answer: 'k1' }, { id: 's2', time: '22:00', answer: 'k1' }];
+  }, /bị trùng với khung giờ khác/],
+  ['fill có accept rỗng', c => {
+    const task = c.stages[0].tasks[0];
+    task.type = 'fill'; delete task.options; delete task.answer;
+    task.fields = [{ id: 'f1', label: 'Vật chứng', accept: [] }];
+  }, /accept phải là array chuỗi không rỗng/],
+  ['excerpt có answer không khớp id', c => {
+    const task = c.stages[0].tasks[0];
+    task.type = 'excerpt'; delete task.options;
+    task.excerpts = [{ id: 'e1', source: 'EV001', quote: 'Trích đoạn' }];
+    task.answer = 'khong-co';
+  }, /answer phải khớp excerpts/],
 ];
 for (const [name, mutate, message] of broken) {
   test(`bắt lỗi: ${name}`, () => {
@@ -104,6 +126,72 @@ for (const [name, mutate, message] of broken) {
     assert.match(output, message);
   });
 }
+
+test('chấp nhận schema hợp lệ cho verdict, timeline, fill, excerpt', () => {
+  const { code, output } = validate(c => {
+    const stage = c.stages[0];
+    const pId = c.people.find(p => p.stage === 0)?.id;
+    stage.tasks.push(
+      { id: 'v-ok', type: 'verdict', question: 'Đóng dấu', claims: [{ id: 'c1', text: 'A', answer: 'proven' }] },
+      {
+        id: 'tl-ok', type: 'timeline', question: 'Xếp giờ',
+        cards: [{ id: 'k1', label: 'Sự kiện', ...(pId ? { personId: pId } : {}) }],
+        slots: [{ id: 's1', time: '21:00', answer: 'k1' }],
+      },
+      { id: 'f-ok', type: 'fill', question: 'Điền', fields: [{ id: 'f1', label: 'Tên', accept: ['Chìa khóa'], match: 'includes' }] },
+      { id: 'ex-ok', type: 'excerpt', question: 'Chọn', excerpts: [{ id: 'e1', source: 'EV001', quote: 'Lời khai' }], answer: 'e1' },
+    );
+  });
+  assert.equal(code, 0, output);
+});
+
+test('chấp nhận hồ sơ hậu truyện không cần stage và chặn đưa vào đáp án nhiệm vụ', () => {
+  const valid = validate(c => {
+    c.evidence.push({
+      id: 'ev-epilogue',
+      code: 'EV99',
+      folder: c.folders[0].id,
+      epilogue: true,
+      type: 'document',
+      title: 'Lời khai bổ sung',
+      template: 'mau-giay-to-co-quan',
+    });
+  });
+  assert.equal(valid.code, 0, valid.output);
+
+  const inSubmit = validate(c => {
+    c.evidence.push({
+      id: 'ev-epilogue',
+      code: 'EV99',
+      folder: c.folders[0].id,
+      epilogue: true,
+      type: 'document',
+      title: 'Lời khai bổ sung',
+      template: 'mau-giay-to-co-quan',
+    });
+    final(c).submitEvidence = { ids: ['ev-epilogue'], min: 1 };
+  });
+  assert.equal(inSubmit.code, 1);
+  assert.match(inSubmit.output, /hồ sơ hậu truyện/);
+
+  const inConfront = validate(c => {
+    c.evidence.push({
+      id: 'ev-epilogue',
+      code: 'EV99',
+      folder: c.folders[0].id,
+      epilogue: true,
+      type: 'document',
+      title: 'Lời khai bổ sung',
+      template: 'mau-giay-to-co-quan',
+    });
+    const task = c.stages[0].tasks[0];
+    task.type = 'confront'; delete task.options; delete task.answer;
+    task.person = c.people.find(p => p.suspect).id;
+    task.statements = [{ text: 'Câu khai', source: 'EV', answer: ['ev-epilogue'] }];
+  });
+  assert.equal(inConfront.code, 1);
+  assert.match(inConfront.output, /hồ sơ hậu truyện/);
+});
 
 test('bắt lỗi: tên file khác case.id', () => {
   assert.match(validate(undefined, 'ten-khac.json').output, /tên file phải là/);

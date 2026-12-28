@@ -24,7 +24,9 @@ import {
   type DetectiveNoteEntry,
 } from '@/features/room-preview/detectiveWorkspaceUtils';
 import { ExitSessionDialog } from '@/features/room-preview/ExitSessionDialog';
-import { EvidenceBoard } from '@/features/room-preview/EvidenceBoard';
+import { EvidenceBoard, arrangePinnedByCategory } from '@/features/room-preview/EvidenceBoard';
+import { EnvelopeUnsealModal } from '@/features/room-preview/EnvelopeUnsealModal';
+import { SealedEnvelopeDock } from '@/features/room-preview/SealedEnvelopeDock';
 import { RoomMobileNav } from '@/features/room-preview/RoomMobileNav';
 import { PhonePasscodeInput } from '@/features/room-preview/PhonePasscodeInput';
 import { ChestLock } from '@/features/room-preview/ChestLock';
@@ -380,6 +382,9 @@ function RoomPreviewWorkspace({
   );
   const [gameLost, setGameLost] = useState(Boolean(initialBundle.gameFlow?.lost));
   const [activePasswordFolderId, setActivePasswordFolderId] = useState<string | null>(null);
+  const [activeEnvelopeId, setActiveEnvelopeId] = useState<string | null>(null);
+  const [isOpeningEnvelope, setIsOpeningEnvelope] = useState(false);
+  const [envelopeError, setEnvelopeError] = useState<string | null>(null);
   const [newPasswordFolderIds, setNewPasswordFolderIds] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -658,14 +663,19 @@ function RoomPreviewWorkspace({
         task.id,
         draft.choice,
         task.type === 'confront' ? draft.evidenceIds : undefined,
-        { statement: task.statement?.index },
+        {
+          statement: task.statement?.index,
+          ...(task.type === 'verdict' ? { verdicts: draft.verdicts } : {}),
+          ...(task.type === 'timeline' ? { placements: draft.placements } : {}),
+          ...(task.type === 'fill' ? { fields: draft.fields } : {}),
+        },
       );
     }
 
     const result = updatedBundle.gameFlow?.result;
     if (!result?.correct) {
       applyUpdatedBundle(updatedBundle);
-      return { correct: false };
+      return { correct: false, wrongMessage: result?.wrongMessage };
     }
     const done = Boolean(updatedBundle.gameFlow?.done);
     pendingCorrectRef.current = {
@@ -673,7 +683,29 @@ function RoomPreviewWorkspace({
       done,
       stageCleared: result.stageCleared,
     };
-    return { correct: true };
+    return {
+      correct: true,
+      explain: result.explain,
+      stageCleared: result.stageCleared,
+      done,
+    };
+  };
+
+  const handleUnsealFolder = async (folderId: string) => {
+    if (!playerSessionRepository.openFolder || isOpeningEnvelope) return;
+    setIsOpeningEnvelope(true);
+    setEnvelopeError(null);
+    try {
+      const updatedBundle = await playerSessionRepository.openFolder(session.id, folderId);
+      setActiveEnvelopeId(null);
+      applyUpdatedBundle(updatedBundle);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Không thể bóc túi hồ sơ lúc này.';
+      setEnvelopeError(message);
+      throw error;
+    } finally {
+      setIsOpeningEnvelope(false);
+    }
   };
 
   const handleAnswerContinue = () => {
@@ -872,6 +904,11 @@ function RoomPreviewWorkspace({
   const unlockedEvidence = useMemo(
     () => evidenceItems.filter(isUnlockedEvidence),
     [evidenceItems],
+  );
+
+  const epilogueItems = useMemo(
+    () => unlockedEvidence.filter((item) => item.epilogue),
+    [unlockedEvidence],
   );
 
   const answerEvidence = useMemo(
@@ -1595,6 +1632,30 @@ function RoomPreviewWorkspace({
     setEvidencePick({ taskKey: currentTaskKey, slot: evidenceIds.length });
   };
 
+  const activeEnvelope = activeEnvelopeId
+    ? bundle.sealedFolders.find((folder) => folder.id === activeEnvelopeId) ?? null
+    : null;
+
+  const handleOpenEnvelope = (folderId: string) => {
+    setEnvelopeError(null);
+    setActiveEnvelopeId(folderId);
+  };
+
+  const handleArrangeByCategory = () => {
+    if (pinnedItems.length <= 1) return;
+    const previous = boardStateRef.current;
+    playPaperSound();
+    commitBoardState((prev) => ({
+      ...prev,
+      evidenceStates: arrangePinnedByCategory(pinnedItems, prev.evidenceStates),
+      updatedAt: new Date().toISOString(),
+    }));
+    setResetViewSignal((prev) => prev + 1);
+    offerUndo('Đã xếp lại thẻ theo nhóm.', () => {
+      commitBoardState(() => previous);
+    });
+  };
+
   return (
     <div className="room-preview-theme flex h-dvh w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
       <CommandBar
@@ -1615,6 +1676,7 @@ function RoomPreviewWorkspace({
         onOpenExit={handleOpenExit}
         submissionRequired={submissionRequired}
         score={bundle.gameFlow?.score ?? 1000}
+        progress={bundle.gameFlow?.progress}
         notebookOpen={notebookOpen}
         notebookCount={detectiveNotes.length}
         onToggleNotebook={handleToggleNotebook}
@@ -1652,7 +1714,15 @@ function RoomPreviewWorkspace({
           onOpenLockedFolder={handleOpenPasswordFolder}
           onAddConnection={handleAddConnection}
           onEditConnection={setEditingConnectionId}
+          onArrangeByCategory={handleArrangeByCategory}
         />
+
+        {!activeStory && !showGameStartMenu && !activePick && bundle.sealedFolders.length > 0 && (
+          <SealedEnvelopeDock
+            folders={bundle.sealedFolders}
+            onSelect={handleOpenEnvelope}
+          />
+        )}
 
         {!activeStory && (
           <DeviceDock
@@ -1701,6 +1771,9 @@ function RoomPreviewWorkspace({
             pickedIds={pickedIds}
             onBoardIds={onBoardIds}
             evidenceStates={boardState.evidenceStates}
+            progress={bundle.gameFlow?.progress}
+            sealedFolders={bundle.sealedFolders}
+            onOpenSealedFolder={handleOpenEnvelope}
             onOpenViewer={handleReadDocument}
             onTogglePin={handleTogglePin}
             onClose={() => setActivePanel(null)}
@@ -1717,6 +1790,8 @@ function RoomPreviewWorkspace({
             task={currentTask}
             score={bundle.gameFlow?.score ?? 0}
             evidence={answerEvidence}
+            referenceEvidence={unlockedEvidence}
+            sealedFoldersCount={bundle.sealedFolders.length}
             suspectOptions={bundle.suspectOptions}
             draft={currentDraft}
             onDraftChange={(value) => setAnswerDraft({ taskKey: currentTaskKey, value })}
@@ -1909,6 +1984,19 @@ function RoomPreviewWorkspace({
         </Dialog>
       )}
 
+      {!showGameStartMenu && !activeStory && activeEnvelope && (
+        <EnvelopeUnsealModal
+          folder={activeEnvelope}
+          isOpening={isOpeningEnvelope}
+          error={envelopeError}
+          onUnseal={handleUnsealFolder}
+          onClose={() => {
+            setActiveEnvelopeId(null);
+            setEnvelopeError(null);
+          }}
+        />
+      )}
+
       {exitDialogOpen && (
         <ExitSessionDialog
           onContinue={() => setExitDialogOpen(false)}
@@ -1924,6 +2012,7 @@ function RoomPreviewWorkspace({
           title={caseHeader.caseTitle}
           entries={bundle.gameFlow.intro}
           asset={bundle.gameFlow.uiAssets.intro[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
+          audioAsset={bundle.gameFlow.uiAssets.introAudio?.[0]}
           continueLabel={hasOpeningTransition ? 'Tiếp tục' : 'Vào bảng chứng cứ'}
           onContinue={handleContinueStory}
           onSkip={hasOpeningTransition ? handleSkipIntro : undefined}
@@ -1934,6 +2023,7 @@ function RoomPreviewWorkspace({
         <NarrativeOverlay
           key={`transition-${activeStory.stage}`}
           eyebrow={activeStory.stage === 0 ? 'Bắt đầu điều tra' : 'Sang chặng mới'}
+          stampLabel={activeStory.stage > 0 ? `CHẶNG ${String(activeStory.stage + 1).padStart(2, '0')}` : undefined}
           title={
             bundle.gameFlow.stageLeadIn
               ? bundle.gameFlow.stageTitle
@@ -1981,7 +2071,13 @@ function RoomPreviewWorkspace({
           entries={bundle.gameFlow.ending ?? []}
           asset={bundle.gameFlow.uiAssets.ending[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
           score={bundle.gameFlow.score}
+          stats={bundle.gameFlow.stats}
           recaps={bundle.gameFlow.recaps}
+          epilogueItems={epilogueItems}
+          onReadEpilogue={(evidenceId) => {
+            handleContinueStory();
+            handleReadDocument(evidenceId);
+          }}
           onFinish={handleContinueStory}
           onExit={() => navigate('/cases')}
         />

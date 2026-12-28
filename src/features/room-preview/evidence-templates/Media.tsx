@@ -1,5 +1,5 @@
 import { useContext, useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Heart, Info, MoreHorizontal, Play, Share2, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Heart, Info, MoreHorizontal, Pause, Play, Share2, Trash2 } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { PlayerAssetRef } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
@@ -265,6 +265,11 @@ export function CameraFrames({
 /** Phần lớn điện thoại và máy quay ghi 25–30 hình một giây. */
 const VIDEO_FRAME_SECONDS = 1 / 25;
 const SLOW_RATE = 0.25;
+const SPEED_RATES = [0.75, 1, 1.25] as const;
+const WAVEFORM_BARS = [
+  24, 42, 65, 38, 78, 92, 54, 40, 72, 86, 60, 32, 48, 84,
+  96, 68, 44, 58, 76, 88, 52, 36, 64, 74, 46, 56, 38, 28,
+] as const;
 const VIDEO_TOOL =
   'inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-medium hover:border-brass hover:bg-slate-hover';
 
@@ -272,6 +277,13 @@ function parseTranscriptSeconds(value: string): number {
   const parts = value.split(':').map(Number);
   if (parts.some(Number.isNaN)) return 0;
   return parts.reduce((total, part) => total * 60 + part, 0);
+}
+
+function formatSeconds(value: number): string {
+  const safe = Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
 export function AudioVideoTranscript({
@@ -283,6 +295,11 @@ export function AudioVideoTranscript({
 }) {
   const mediaRef = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [rateIndex, setRateIndex] = useState(1);
+  const [slow, setSlow] = useState(false);
   const isPreview = useContext(PreviewContext);
   const record = data?.m ?? data?.data?.m ?? data;
   const isVideo = record?.kind === 'video';
@@ -290,11 +307,15 @@ export function AudioVideoTranscript({
   const url = asset ? getValidatedAssetDeliveryUrl(asset) : null;
   const playable = Boolean(url) && !failed;
   const lines: unknown[][] = Array.isArray(record?.lines) ? record.lines : [];
+  const rate = SPEED_RATES[rateIndex] ?? 1;
+  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   const playFrom = (time: string) => {
     const media = mediaRef.current;
     if (!media) return;
-    media.currentTime = parseTranscriptSeconds(time);
+    const seconds = parseTranscriptSeconds(time);
+    media.currentTime = seconds;
+    setCurrentTime(seconds);
     void media.play().catch(() => {});
   };
 
@@ -305,10 +326,24 @@ export function AudioVideoTranscript({
     media.pause();
     media.currentTime = Math.max(0, media.currentTime + direction * VIDEO_FRAME_SECONDS);
   };
-  const [slow, setSlow] = useState(false);
   const toggleSlow = () => {
     if (mediaRef.current) mediaRef.current.playbackRate = slow ? 1 : SLOW_RATE;
     setSlow(!slow);
+  };
+  const togglePlay = () => {
+    const media = mediaRef.current;
+    if (!media) return;
+    if (media.paused) void media.play().catch(() => {});
+    else media.pause();
+  };
+  const handleScrub = (nextTime: number) => {
+    setCurrentTime(nextTime);
+    if (mediaRef.current) mediaRef.current.currentTime = nextTime;
+  };
+  const cycleSpeed = () => {
+    const nextIndex = (rateIndex + 1) % SPEED_RATES.length;
+    setRateIndex(nextIndex);
+    if (mediaRef.current) mediaRef.current.playbackRate = SPEED_RATES[nextIndex] ?? 1;
   };
 
   const player = {
@@ -323,7 +358,7 @@ export function AudioVideoTranscript({
     <section className={`${DARK_FRAME} mx-auto w-full max-w-[680px]`}>
       <header className="space-y-3 border-b border-hairline-strong px-4 py-4 sm:px-6">
         <h2 className="font-semibold">{ht(record?.title)}</h2>
-        {playable ? (
+        {!isPreview && playable ? (
           isVideo ? (
             <>
               <video {...player} playsInline className="w-full rounded-[4px] bg-black" />
@@ -342,7 +377,64 @@ export function AudioVideoTranscript({
               </div>
             </>
           ) : (
-            <audio {...player} className="w-full" />
+            <div className="rounded-[6px] border border-hairline-strong bg-obsidian px-3 py-2.5 sm:px-4">
+              <audio
+                ref={mediaRef}
+                preload="metadata"
+                src={url ?? undefined}
+                onError={() => setFailed(true)}
+                onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)}
+                onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                onEnded={() => setPlaying(false)}
+                className="sr-only"
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  aria-label={playing ? 'Tạm dừng ghi âm' : 'Phát ghi âm'}
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brass/70 bg-brass/15 text-brass-soft hover:bg-brass hover:text-on-brass"
+                >
+                  {playing ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="h-5 w-5 pl-0.5" aria-hidden="true" />}
+                </button>
+                <div className="relative flex h-11 min-w-[140px] flex-1 items-center gap-[3px]" aria-hidden="true">
+                  {WAVEFORM_BARS.map((height, barIndex) => {
+                    const threshold = ((barIndex + 1) / WAVEFORM_BARS.length) * 100;
+                    const active = progressPct >= threshold - 1.5 && currentTime > 0;
+                    return (
+                      <span
+                        key={barIndex}
+                        className={`flex-1 rounded-full transition-colors ${active ? 'bg-brass' : 'bg-control/50'}`}
+                        style={{ height: `${Math.max(18, Math.round(height * 0.85))}%` }}
+                      />
+                    );
+                  })}
+                  <input
+                    type="range"
+                    min={0}
+                    max={duration > 0 ? duration : 100}
+                    step={0.1}
+                    value={duration > 0 ? currentTime : 0}
+                    onChange={(event) => handleScrub(Number(event.target.value))}
+                    aria-label="Tua đoạn ghi âm"
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  />
+                </div>
+                <span className="shrink-0 font-mono text-xs text-ink-secondary tabular-nums">
+                  {formatSeconds(currentTime)} / {duration > 0 ? formatSeconds(duration) : (record?.dur ?? '--:--')}
+                </span>
+                <button
+                  type="button"
+                  onClick={cycleSpeed}
+                  aria-label="Tốc độ phát"
+                  className="inline-flex min-h-11 min-w-12 shrink-0 items-center justify-center rounded-md border border-control px-2 font-mono text-xs font-semibold text-brass-soft hover:border-brass hover:bg-slate-hover"
+                >
+                  {rate}×
+                </button>
+              </div>
+            </div>
           )
         ) : isPreview ? (
           // Thẻ thu nhỏ không tải tệp, nên chỉ vẽ khung phát thay vì báo thiếu tệp.
@@ -378,7 +470,7 @@ export function AudioVideoTranscript({
           return (
             <li key={index} className="flex items-start gap-1 py-1.5">
               {/* Chỉ mốc giờ là nút, để lời thoại vẫn bôi đen và tô sáng được. */}
-              {playable && time ? (
+              {!isPreview && playable && time ? (
                 <button
                   type="button"
                   onClick={() => playFrom(time)}

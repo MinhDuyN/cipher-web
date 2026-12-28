@@ -5,8 +5,9 @@ import type {
   PointerEvent as ReactPointerEvent,
 } from 'react';
 import { flushSync } from 'react-dom';
-import { Link2, Lock, Maximize2, Minus, Plus, X } from 'lucide-react';
+import { LayoutGrid, Link2, Lock, Maximize2, Minus, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
 import {
   BOARD_CARD_HEIGHT,
   BOARD_CARD_WIDTH,
@@ -42,6 +43,7 @@ interface EvidenceBoardProps {
   onOpenLockedFolder: (id: string) => void;
   onAddConnection: (fromId: string, toId: string) => 'created' | 'duplicate' | 'self';
   onEditConnection: (connectionId: string) => void;
+  onArrangeByCategory?: () => void;
 }
 
 const MIN_ZOOM = 0.5;
@@ -130,6 +132,40 @@ export function spreadLabels(labels: readonly Point[]): Point[] {
   return placed;
 }
 
+/** Gom thẻ trên bảng theo đúng nhóm danh mục, chừa khoảng đều để dây chỉ không rối. */
+export function arrangePinnedByCategory(
+  pinnedItems: readonly UnlockedPlayerEvidenceDTO[],
+  evidenceStates: Readonly<Record<string, SessionEvidenceState>>,
+): Record<string, SessionEvidenceState> {
+  const next: Record<string, SessionEvidenceState> = { ...evidenceStates };
+  const startX = 120;
+  let currentY = 120;
+  const stepX = BOARD_CARD_WIDTH + 32;
+  const rowStepY = BOARD_CARD_HEIGHT + 56;
+  const maxCols = 5;
+
+  for (const category of EVIDENCE_CATEGORY_META) {
+    const group = pinnedItems.filter((item) => item.category === category.key && next[item.id]);
+    if (group.length === 0) continue;
+    group.forEach((item, index) => {
+      const col = index % maxCols;
+      const row = Math.floor(index / maxCols);
+      const current = next[item.id]!;
+      next[item.id] = {
+        ...current,
+        boardPosition: {
+          x: startX + col * stepX,
+          y: currentY + row * rowStepY,
+          rotation: 0,
+        },
+      };
+    });
+    const rows = Math.ceil(group.length / maxCols);
+    currentY += rows * rowStepY + 24;
+  }
+  return next;
+}
+
 const distanceBetween = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export function EvidenceBoard({
@@ -148,6 +184,7 @@ export function EvidenceBoard({
   onOpenLockedFolder,
   onAddConnection,
   onEditConnection,
+  onArrangeByCategory,
 }: EvidenceBoardProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const boardPlaneRef = useRef<HTMLDivElement | null>(null);
@@ -644,11 +681,20 @@ export function EvidenceBoard({
               fill="none"
             >
               <path d={path} stroke="transparent" strokeWidth={24} />
-              <path d={path} stroke="#000" strokeOpacity={0.5} strokeWidth={3} transform="translate(0 3)" />
+              <path d={path} stroke="#000" strokeOpacity={0.38} strokeWidth={4} strokeLinecap="round" transform="translate(1 5)" />
               <path
                 d={path}
                 strokeWidth={3}
+                strokeLinecap="round"
                 className="stroke-seal-hover transition-colors group-hover:stroke-danger"
+              />
+              <path
+                d={path}
+                stroke="#ffb3a8"
+                strokeOpacity={0.35}
+                strokeWidth={1}
+                strokeLinecap="round"
+                transform="translate(0 -0.6)"
               />
             </g>
           ))}
@@ -815,6 +861,19 @@ export function EvidenceBoard({
           <Link2 className="h-4 w-4" aria-hidden="true" />
           Nối dây
         </Button>
+        {onArrangeByCategory && (
+          <Button
+            variant="ghost"
+            className="border-l border-hairline-strong"
+            disabled={pinnedItems.length <= 1}
+            onClick={onArrangeByCategory}
+            title="Xếp lại các thẻ trên bảng theo nhóm danh mục"
+          >
+            <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            <span className="max-sm:hidden">Xếp theo nhóm</span>
+            <span className="sr-only sm:hidden">Xếp theo nhóm</span>
+          </Button>
+        )}
       </div>
 
       {/* Màn hẹp: hồ sơ khóa thường nằm ngoài khung nhìn nên cần lối mở luôn thấy được */}

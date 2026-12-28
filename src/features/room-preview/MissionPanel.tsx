@@ -20,6 +20,10 @@ function describeTask(task: PlayerTaskView): string {
   if (task.requiresPassword && !task.passwordUnlocked) return 'Cần mật khẩu để mở nhiệm vụ này.';
   if (task.type === 'password') return 'Tìm mật khẩu trong hồ sơ.';
   if (task.type === 'confront') return 'Chọn một chứng cứ bác được lời khai.';
+  if (task.type === 'verdict') return 'Đóng dấu 3 trạng thái cho từng nhận định trên phiếu.';
+  if (task.type === 'timeline') return 'Xếp đúng thẻ sự kiện vào từng khung giờ.';
+  if (task.type === 'fill') return 'Điền thông tin xác minh vào các dòng trên phiếu.';
+  if (task.type === 'excerpt') return 'Chọn một trích đoạn mâu thuẫn được ghim trên bảng.';
   const evidence = task.requiresEvidence ? ` và ${task.minEvidence} chứng cứ` : '';
   return task.requiresSuspect
     ? `Chọn người chịu trách nhiệm, kết luận${evidence}.`

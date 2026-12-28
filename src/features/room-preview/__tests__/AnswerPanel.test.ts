@@ -96,8 +96,29 @@ describe('AnswerPanel', () => {
     expect(markup).toContain('Mở gợi ý: −50 điểm (còn 2)');
   });
 
-  it('warns when the next mistake ends the case', () => {
-    expect(render(task(), {}, 75)).toContain('sẽ thua vụ án');
+  it('warns that score stops at floor 0 and player can keep investigating', () => {
+    const markup = render(task(), {}, 75);
+    expect(markup).toContain('dừng ở sàn 0');
+    expect(markup).not.toContain('thua vụ án');
+  });
+
+  it('renders taped Polaroid suspect cards and stamps NGHI VẤN when selected', () => {
+    const markup = render(
+      task({
+        type: 'person',
+        requiresSuspect: false,
+        requiresEvidence: false,
+        options: [
+          { id: 'nv02', label: 'Người A' },
+          { id: 'nv03', label: 'Người B' },
+        ],
+      }),
+      { choice: 'nv02' },
+    );
+    expect(markup).toContain('polaroid-tape');
+    expect(markup).toContain('Nghi vấn');
+    expect(markup).toContain('Người A');
+    expect(markup).toContain('Người B');
   });
 
   it('still warns about a cost when the server does not send amounts', () => {

@@ -116,6 +116,125 @@ describe('server session asset mapping', () => {
       code: 'HS-02',
       title: 'Hồ sơ mật',
     }]);
+    expect(bundle.sealedFolders).toEqual([]);
+  });
+
+  it('keeps non-password paper dossier folders sealed and maps progress and stats', () => {
+    const serverView: ServerView = {
+      sessionId: 's-envelopes',
+      stage: 0,
+      score: 1000,
+      done: false,
+      board: {},
+      stageTitle: 'Chặng 1',
+      stats: { startedAt: 1000, finishedAt: null, wrongCount: 1, hintsUsed: 0 },
+      case: {
+        id: 'c-env',
+        code: 'ENV',
+        title: 'Envelope Case',
+        stageCount: 2,
+        intro: [],
+        uiAssets: { intro: [], transitions: [], ending: [] },
+      },
+      folders: [
+        { id: 'characters', code: 'NV', title: 'Nhân vật', sealed: 3, supplement: false, requiresPassword: false, passwordUnlocked: true },
+        { id: 'hs01', code: 'HS-01', title: 'Hiện trường', sealed: 4, supplement: true, requiresPassword: false, passwordUnlocked: true },
+        { id: 'tb02', code: 'TB-02', title: 'Laptop', device: 'laptop', sealed: 2, supplement: false, requiresPassword: false, passwordUnlocked: true },
+        { id: 'hs02', code: 'HS-02', title: 'Túi khóa', sealed: 1, supplement: false, requiresPassword: true, passwordUnlocked: false },
+      ],
+      people: [],
+      progress: { viewed: 2, total: 10 },
+      evidence: [],
+      task: null,
+      recaps: [],
+      ending: null,
+    };
+
+    const bundle = mapServerViewToPlayerSessionBundle(serverView);
+    expect(bundle.sealedFolders).toEqual([
+      { id: 'hs01', code: 'HS-01', title: 'Hiện trường', sealed: 4, supplement: true },
+    ]);
+    expect(bundle.gameFlow?.progress).toEqual({ viewed: 2, total: 10 });
+    expect(bundle.gameFlow?.stats).toEqual({ startedAt: 1000, finishedAt: null, wrongCount: 1, hintsUsed: 0 });
+  });
+
+  it('maps verdict, timeline, fill, excerpt tasks and forwards structured answer payloads', async () => {
+    const fetchMock = vi.fn().mockImplementation(async () =>
+      new Response(JSON.stringify({}), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      await gameApi.answer('s-p2', {
+        taskId: 't-verdict',
+        verdicts: { c1: 'proven' },
+        placements: { s1: 'k1' },
+        fields: { item: 'Chìa khóa' },
+      });
+      expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual({
+        taskId: 't-verdict',
+        verdicts: { c1: 'proven' },
+        placements: { s1: 'k1' },
+        fields: { item: 'Chìa khóa' },
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
+    const base: ServerView = {
+      sessionId: 's-p2',
+      stage: 0,
+      score: 1000,
+      done: false,
+      board: {},
+      stageTitle: 'Chặng 1',
+      penalty: { wrong: 150, wrongEvidence: 50, hint: 50 },
+      case: {
+        id: 'c-p2',
+        code: 'P2',
+        title: 'Phase 2',
+        stageCount: 1,
+        intro: [],
+        uiAssets: { intro: [], transitions: [], ending: [] },
+      },
+      folders: [],
+      people: [],
+      progress: { viewed: 0, total: 0 },
+      evidence: [],
+      task: {
+        id: 't-verdict',
+        type: 'verdict',
+        question: 'Đóng dấu',
+        index: 1,
+        count: 1,
+        verdict: { formCode: 'RS-03', claims: [{ id: 'c1', text: 'A' }] },
+        statement: null,
+        requiresPassword: false,
+        passwordUnlocked: false,
+        requiresEvidence: false,
+        minEvidence: 0,
+        requiresSuspect: false,
+        hints: [],
+        hintsLeft: 0,
+      },
+      recaps: [],
+      ending: null,
+    };
+
+    const bundle = mapServerViewToPlayerSessionBundle(base);
+    expect(bundle.gameFlow?.task?.verdict).toEqual({ formCode: 'RS-03', claims: [{ id: 'c1', text: 'A' }] });
+    expect(bundle.gameFlow?.task?.wrongPenalty).toBe(50);
+
+    const excerptBundle = mapServerViewToPlayerSessionBundle({
+      ...base,
+      task: {
+        ...base.task!,
+        id: 't-excerpt',
+        type: 'excerpt',
+        verdict: undefined,
+        excerpts: [{ id: 'e1', source: 'EV001', quote: 'Câu A' }],
+      },
+    });
+    expect(excerptBundle.gameFlow?.task?.excerpts).toEqual([{ id: 'e1', source: 'EV001', quote: 'Câu A' }]);
+    expect(excerptBundle.gameFlow?.task?.wrongPenalty).toBe(150);
   });
 
   it('keeps the device and app of a document only when the folder is a device', () => {

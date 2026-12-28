@@ -1,9 +1,10 @@
 import { Fragment, useMemo, useState } from 'react';
-import { Check, Lock, Pin, Search, Stamp } from 'lucide-react';
+import { Check, Lock, PackageOpen, Pin, Search, Stamp } from 'lucide-react';
 import { SidePanel } from '@/components/ui/SidePanel';
 import { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
 import { isUnread } from '@/features/room-preview/detectiveWorkspaceUtils';
 import { EvidenceThumb } from '@/features/room-preview/EvidenceThumb';
+import type { SealedFolderItem } from '@/services/playerSessionRepository';
 import type {
   PlayerEvidenceDTO,
   SessionEvidenceState,
@@ -16,6 +17,11 @@ interface EvidenceLibraryPanelProps {
   /** Mã các tài liệu đang ở trên bảng: xếp nhóm riêng, không tính là mới. */
   onBoardIds: readonly string[];
   evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
+  /** Tiến độ đọc tài liệu của chặng hiện tại. */
+  progress?: { readonly viewed: number; readonly total: number };
+  /** Túi hồ sơ giấy kraft chưa bóc niêm phong. */
+  sealedFolders?: readonly SealedFolderItem[];
+  onOpenSealedFolder?: (folderId: string) => void;
   /** Các chứng cứ đã đóng dấu khi đang tìm chứng cứ; `null` là chơi bình thường. */
   pickedIds?: readonly string[] | null;
   onOpenViewer: (id: string) => void;
@@ -42,6 +48,9 @@ export function EvidenceLibraryPanel({
   evidenceItems,
   onBoardIds,
   evidenceStates,
+  progress,
+  sealedFolders = [],
+  onOpenSealedFolder,
   pickedIds = null,
   onOpenViewer,
   onTogglePin,
@@ -89,6 +98,44 @@ export function EvidenceLibraryPanel({
   return (
     <SidePanel side="right" title="Hồ sơ" closeLabel="Đóng hồ sơ" onClose={onClose}>
       <div className="space-y-3">
+        {progress && progress.total > 0 && (
+          <p className="flex items-center justify-between rounded-md border border-hairline bg-obsidian px-3 py-2 text-sm text-ink-secondary">
+            <span>Tiến độ đọc hồ sơ</span>
+            <span className="font-mono font-semibold text-brass-soft">
+              Đã xem {progress.viewed}/{progress.total} tài liệu
+            </span>
+          </p>
+        )}
+
+        {sealedFolders.length > 0 && onOpenSealedFolder && (
+          <section aria-label="Túi hồ sơ chưa bóc" className="space-y-2">
+            <h3 className="text-xs font-semibold tracking-wide text-brass-soft uppercase">
+              Túi giấy chưa bóc ({sealedFolders.length})
+            </h3>
+            {sealedFolders.map((folder) => (
+              <button
+                key={folder.id}
+                type="button"
+                onClick={() => onOpenSealedFolder(folder.id)}
+                className="kraft-pouch flex w-full items-center justify-between gap-3 rounded-[6px] border border-[#846437] px-3 py-2.5 text-left text-[#21180d] transition-transform hover:-translate-y-0.5 hover:ring-2 hover:ring-brass"
+              >
+                <span className="min-w-0">
+                  <span className="block font-mono text-xs font-bold text-[#4f3818]">
+                    {folder.code} · {folder.sealed} tài liệu
+                  </span>
+                  <span className="block truncate font-serif text-[15px] font-bold">
+                    {folder.title}
+                  </span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-[3px] border border-paper-stamp bg-paper-white/65 px-2 py-1 text-xs font-bold text-paper-stamp">
+                  <PackageOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                  Bóc túi
+                </span>
+              </button>
+            ))}
+          </section>
+        )}
+
         <label className="relative block">
           <span className="sr-only">Tìm theo mã hoặc tên tài liệu</span>
           <Search

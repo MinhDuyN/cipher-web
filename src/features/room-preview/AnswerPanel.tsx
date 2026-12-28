@@ -1,11 +1,19 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Send } from 'lucide-react';
+import { ArrowRight, BookOpenText, CheckCircle2, MessageSquareWarning, Send } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { AnswerFeedbackStamp, STAMP_DURATION_MS } from '@/features/room-preview/AnswerFeedbackStamp';
-import { EvidenceSlots } from '@/features/room-preview/EvidenceSeal';
+import { EvidenceSlots, placeInSlot } from '@/features/room-preview/EvidenceSeal';
+import { ExcerptPinBoard } from '@/features/room-preview/mission-views/ExcerptPinBoard';
+import { MissionReferenceDrawer } from '@/features/room-preview/mission-views/MissionReferenceDrawer';
+import { TimelineSlotBoard } from '@/features/room-preview/mission-views/TimelineSlotBoard';
+import { VerdictStampSheet } from '@/features/room-preview/mission-views/VerdictStampSheet';
+import { VerificationFormSheet } from '@/features/room-preview/mission-views/VerificationFormSheet';
+import { SuspectCardGrid } from '@/features/room-preview/SuspectCardGrid';
 import { TaskHintSection } from '@/features/room-preview/TaskHintSection';
+import type { VerdictValue } from '@/services/gameApi';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
+import { playStampSound } from '@/services/roomAudio';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import type { PreviewSuspectOption } from '@/types/roomPreview';
 
@@ -15,6 +23,9 @@ export interface AnswerDraft {
   readonly suspectId: string;
   readonly evidenceIds: readonly string[];
   readonly note: string;
+  readonly verdicts?: Readonly<Record<string, VerdictValue>>;
+  readonly placements?: Readonly<Record<string, string>>;
+  readonly fields?: Readonly<Record<string, string>>;
 }
 
 export const EMPTY_ANSWER_DRAFT: AnswerDraft = {
@@ -22,20 +33,40 @@ export const EMPTY_ANSWER_DRAFT: AnswerDraft = {
   suspectId: '',
   evidenceIds: [],
   note: '',
+  verdicts: {},
+  placements: {},
+  fields: {},
 };
 
 export interface AnswerOutcome {
   readonly correct: boolean;
+  readonly wrongMessage?: string;
+  readonly explain?: string;
+  readonly stageCleared?: number;
+  readonly done?: boolean;
 }
 
 /** Số chứng cứ câu này cần: đối chất luôn là một, nộp kết luận theo vụ án. */
 export const requiredEvidenceCount = (task: PlayerTaskView): number =>
   task.type === 'confront' ? 1 : task.requiresEvidence ? task.minEvidence : 0;
 
+const CHECKING_MIN_MS = 420;
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 interface AnswerPanelProps {
   task: PlayerTaskView;
   score: number;
   evidence: readonly UnlockedPlayerEvidenceDTO[];
+  /** Toàn bộ tài liệu đã mở (gồm cả nhân vật) để tra cứu song song; nếu thiếu thì dùng `evidence`. */
+  referenceEvidence?: readonly UnlockedPlayerEvidenceDTO[];
+  sealedFoldersCount?: number;
   suspectOptions: readonly PreviewSuspectOption[];
   draft: AnswerDraft;
   onDraftChange: (draft: AnswerDraft) => void;
@@ -104,6 +135,8 @@ export function AnswerPanel({
   task,
   score,
   evidence,
+  referenceEvidence,
+  sealedFoldersCount = 0,
   suspectOptions,
   draft,
   onDraftChange,
@@ -116,47 +149,96 @@ export function AnswerPanel({
   onClose,
 }: AnswerPanelProps) {
   const [password, setPassword] = useState('');
-  const [isBusy, setIsBusy] = useState(false);
+  const [phase, setPhase] = useState<'idle' | 'checking' | 'verified'>('idle');
+  const [referenceOpen, setReferenceOpen] = useState(false);
   const [isWrong, setIsWrong] = useState(false);
+  const [wrongMessage, setWrongMessage] = useState<string | null>(null);
+  const [verifiedExplain, setVerifiedExplain] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [stamp, setStamp] = useState<{ id: number; tone: 'correct' | 'wrong' } | null>(null);
 
+  const isBusy = phase === 'checking';
+  const isVerified = phase === 'verified';
   const isConfront = task.type === 'confront';
+  const isPersonTask = task.type === 'person';
+  const isVerdictTask = task.type === 'verdict' && Boolean(task.verdict);
+  const isTimelineTask = task.type === 'timeline' && Boolean(task.timeline);
+  const isFillTask = task.type === 'fill' && Boolean(task.fill);
+  const isExcerptTask = task.type === 'excerpt' && Boolean(task.excerpts?.length);
   const needsPassword = (task.requiresPassword || task.type === 'password') && !task.passwordUnlocked;
   const evidenceCount = requiredEvidenceCount(task);
-  const options = isConfront ? [] : task.options ?? [];
+  const options = isConfront || isVerdictTask || isTimelineTask || isFillTask || isExcerptTask ? [] : task.options ?? [];
+
+  const verdicts = draft.verdicts ?? {};
+  const placements = draft.placements ?? {};
+  const fillFields = draft.fields ?? {};
 
   const missing: string[] = [];
   if (task.requiresSuspect && !draft.suspectId) missing.push('người chịu trách nhiệm');
-  if (options.length > 0 && !draft.choice) missing.push('một đáp án');
+  if (options.length > 0 && !draft.choice) missing.push(isPersonTask ? 'một nghi phạm' : 'một đáp án');
+  if (isVerdictTask && task.verdict) {
+    const remaining = task.verdict.claims.filter((claim) => !verdicts[claim.id]).length;
+    if (remaining > 0) missing.push(`${remaining} nhận định chưa đóng dấu`);
+  }
+  if (isTimelineTask && task.timeline) {
+    const remaining = task.timeline.slots.filter((slot) => !placements[slot.id]).length;
+    if (remaining > 0) missing.push(`${remaining} khung giờ chưa xếp`);
+  }
+  if (isFillTask && task.fill) {
+    const remaining = task.fill.fields.filter((field) => !fillFields[field.id]?.trim()).length;
+    if (remaining > 0) missing.push(`${remaining} mục chưa điền`);
+  }
+  if (isExcerptTask && !draft.choice) {
+    missing.push('một trích đoạn');
+  }
   if (draft.evidenceIds.length < evidenceCount) {
     missing.push(`${evidenceCount - draft.evidenceIds.length} chứng cứ`);
   }
 
+  const submitLabel = isVerdictTask
+    ? 'Ký & trình phiếu'
+    : isTimelineTask
+      ? 'Gửi trục thời gian'
+      : isFillTask
+        ? 'Gửi yêu cầu xác minh'
+        : 'Gửi câu trả lời';
+
   const update = (patch: Partial<AnswerDraft>) => {
     setIsWrong(false);
+    setWrongMessage(null);
     setError(null);
     onDraftChange({ ...draft, ...patch });
   };
 
   const run = async (action: () => Promise<void>, fallback: string) => {
     if (isBusy) return;
-    setIsBusy(true);
+    setPhase('checking');
     setError(null);
     setIsWrong(false);
+    setWrongMessage(null);
     try {
       await action();
     } catch (caught) {
+      setPhase('idle');
       setError(caught instanceof Error ? caught.message : fallback);
-    } finally {
-      setIsBusy(false);
     }
   };
 
-  /** Đóng dấu xong mới đi tiếp, để dấu không đè lên lời dẫn hay câu sau. */
-  const finishCorrect = async () => {
+  /** Đóng dấu xong mới hiện thẻ giải thích hoặc chuyển câu để không đè lên nhau. */
+  const finishCorrect = async (outcome?: AnswerOutcome) => {
+    playStampSound('correct');
     setStamp({ id: Date.now(), tone: 'correct' });
-    await new Promise((resolve) => window.setTimeout(resolve, STAMP_DURATION_MS));
+    const stampWait = prefersReducedMotion() ? 0 : STAMP_DURATION_MS;
+    await new Promise((resolve) => window.setTimeout(resolve, stampWait));
+    const shouldHoldInsight =
+      Boolean(outcome?.explain) && outcome?.stageCleared === undefined && !outcome?.done;
+    if (shouldHoldInsight && outcome?.explain) {
+      setReferenceOpen(false);
+      setVerifiedExplain(outcome.explain);
+      setPhase('verified');
+      return;
+    }
+    setPhase('idle');
     onContinue();
   };
 
@@ -166,25 +248,41 @@ export function AnswerPanel({
     void run(async () => {
       await onUnlockPassword(password);
       setPassword('');
-      if (task.type === 'password') await finishCorrect();
+      if (task.type === 'password') {
+        await finishCorrect();
+        return;
+      }
+      setPhase('idle');
     }, 'Không thể kiểm tra mật khẩu. Vui lòng thử lại.');
   };
 
   const handleSubmit = () => {
     if (missing.length > 0) return;
     void run(async () => {
-      const outcome = await onSubmit(draft);
+      const delayMs = prefersReducedMotion() ? 0 : CHECKING_MIN_MS;
+      const [outcome] = await Promise.all([
+        onSubmit(draft),
+        new Promise((resolve) => window.setTimeout(resolve, delayMs)),
+      ]);
       if (outcome.correct) {
-        await finishCorrect();
+        await finishCorrect(outcome);
         return;
       }
+      playStampSound('wrong');
+      setPhase('idle');
       setIsWrong(true);
+      setWrongMessage(outcome.wrongMessage ?? null);
       setStamp({ id: Date.now(), tone: 'wrong' });
     }, 'Không thể gửi câu trả lời. Vui lòng thử lại.');
   };
 
   const handleClose = () => {
-    if (!isBusy) onClose();
+    if (isBusy) return;
+    if (isVerified) {
+      onContinue();
+      return;
+    }
+    onClose();
   };
 
   const eyebrow = `${task.requiresEvidence ? 'Nộp kết luận' : 'Trả lời'} · Câu ${task.index}/${task.count}`;
@@ -192,16 +290,39 @@ export function AnswerPanel({
   let status: ReactNode = null;
   if (error) {
     status = <p role="alert" className="text-danger">{error}</p>;
-  } else if (isWrong) {
-    // Chỉ báo sai và điểm trừ. Manh mối chỉ có ở phần Gợi ý.
+  } else if (isBusy) {
     status = (
-      <p role="alert" className="font-semibold text-danger">
-        Chưa chính xác{task.wrongPenalty === undefined ? '' : `, đã trừ ${task.wrongPenalty} điểm`}.
+      <p
+        role="status"
+        className="checking-scan rounded-md border border-brass/50 bg-obsidian px-3 py-2 text-center font-medium text-brass-soft"
+      >
+        Đã tiếp nhận báo cáo · Đang đối chiếu hồ sơ…
       </p>
+    );
+  } else if (isWrong) {
+    status = (
+      <div
+        role="alert"
+        className="flex items-start gap-2.5 rounded-md border border-seal bg-[#2a1514] px-3.5 py-2.5 text-ink-primary"
+      >
+        <MessageSquareWarning className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden="true" />
+        <div className="min-w-0">
+          <p className="font-semibold text-danger">
+            Chưa khớp{task.wrongPenalty === undefined ? '' : ` · trừ ${task.wrongPenalty} điểm`}
+          </p>
+          {wrongMessage && (
+            <p className="mt-0.5 text-sm leading-[22px] text-ink-primary">
+              “{wrongMessage}”
+            </p>
+          )}
+        </div>
+      </div>
     );
   }
 
-  const isLastChance = task.wrongPenalty !== undefined && task.wrongPenalty >= score;
+  const hitsZeroFloor = task.wrongPenalty !== undefined && task.wrongPenalty >= score;
+  const drawerDocs = referenceEvidence ?? evidence;
+  const canOpenReference = !isVerified && !needsPassword && drawerDocs.length > 0;
 
   return (
     <>
@@ -214,149 +335,257 @@ export function AnswerPanel({
         title={task.question}
         closeLabel="Đóng khung trả lời"
         onClose={handleClose}
-        footer={
-          <div className="w-full space-y-3 text-sm leading-[22px]">
-            {status}
-            {needsPassword ? (
-              <p className="text-ink-secondary">Nhập sai mật khẩu không bị trừ điểm.</p>
-            ) : (
-              <>
-                <p className="flex flex-wrap justify-between gap-x-4 text-ink-secondary">
-                  <span className={isLastChance ? 'font-semibold text-danger' : ''}>
-                    {task.wrongPenalty === undefined
-                      ? 'Trả lời sai bị trừ điểm'
-                      : isLastChance
-                        ? `Sai trừ ${task.wrongPenalty} điểm: sẽ thua vụ án`
-                        : `Sai trừ ${task.wrongPenalty} điểm`}
-                  </span>
-                  <span>
-                    Đang có{' '}
-                    <span className="font-mono font-semibold text-brass-soft">
-                      {score.toLocaleString('vi-VN')}
-                    </span>{' '}
-                    điểm
-                  </span>
-                </p>
-                <div className="flex flex-col-reverse gap-2 sm:flex-row">
-                  <Button variant="secondary" disabled={isBusy} onClick={handleClose}>
-                    Xem lại bảng
-                  </Button>
-                  <Button
-                    variant="seal"
-                    className="flex-1"
-                    disabled={missing.length > 0 || isBusy}
-                    onClick={handleSubmit}
-                  >
-                    {missing.length === 0 && <Send className="h-4 w-4" aria-hidden="true" />}
-                    {isBusy
-                      ? 'Đang kiểm tra…'
-                      : missing.length > 0
-                        ? `Còn thiếu ${missing.join(', ')}`
-                        : 'Gửi câu trả lời'}
-                  </Button>
-                </div>
-              </>
-            )}
-          </div>
+        headerActions={
+          canOpenReference ? (
+            <Button
+              variant={referenceOpen ? 'primary' : 'secondary'}
+              className="min-h-10! px-3! text-xs!"
+              aria-pressed={referenceOpen}
+              onClick={() => setReferenceOpen((open) => !open)}
+            >
+              <BookOpenText className="h-4 w-4" aria-hidden="true" />
+              <span className="max-sm:hidden">{referenceOpen ? 'Ẩn hồ sơ' : 'Xem hồ sơ'}</span>
+              <span className="sm:hidden">{referenceOpen ? 'Ẩn' : 'Hồ sơ'}</span>
+            </Button>
+          ) : undefined
         }
-      >
-        <div className="space-y-6">
-          {task.statement && (
-            <blockquote className="rounded-[10px] border border-brass/50 bg-obsidian p-4">
-              <p className="text-sm text-brass-soft">
-                Lời khai {task.statement.index}/{task.statement.count} · {task.statement.source}
-              </p>
-              <p className="mt-2 text-base leading-[26px] text-ink-primary">“{task.statement.text}”</p>
-            </blockquote>
-          )}
-
-          {needsPassword && (
-            <form onSubmit={handleUnlock}>
-              <label htmlFor="mission-password" className="block text-base font-semibold text-ink-primary">
-                Mật khẩu
-              </label>
-              <div className="mt-2 flex gap-2">
-                <input
-                  id="mission-password"
-                  type="text"
-                  autoComplete="off"
-                  autoCapitalize="off"
-                  spellCheck={false}
-                  value={password}
-                  onChange={(event) => {
-                    setPassword(event.target.value);
-                    setError(null);
-                  }}
-                  className="min-h-11 min-w-0 flex-1 rounded-md border border-control bg-obsidian px-3 font-mono text-base text-ink-primary"
-                />
-                <Button type="submit" className="shrink-0" disabled={!password.trim() || isBusy}>
-                  {isBusy ? 'Đang kiểm tra…' : 'Mở khóa'}
-                </Button>
-              </div>
-            </form>
-          )}
-
-          {!needsPassword && task.requiresSuspect && (
-            <ChoiceGroup
-              legend="Người chịu trách nhiệm"
-              name="answer-suspect"
-              options={suspectOptions.map(({ id, label, roleNote }) => ({ id, label, note: roleNote }))}
-              value={draft.suspectId}
-              columns
-              onChange={(suspectId) => update({ suspectId })}
-            />
-          )}
-
-          {!needsPassword && options.length > 0 && (
-            <ChoiceGroup
-              legend={task.requiresEvidence ? 'Kết luận' : 'Chọn một đáp án'}
-              name="answer-choice"
-              options={options}
-              value={draft.choice}
-              onChange={(choice) => update({ choice })}
-            />
-          )}
-
-          {!needsPassword && evidenceCount > 0 && (
-            <EvidenceSlots
-              title={isConfront ? 'Chứng cứ bác lời khai' : 'Chứng cứ chứng minh'}
-              count={evidenceCount}
-              evidenceIds={draft.evidenceIds}
-              evidence={evidence}
-              onPick={onPickEvidence}
-              onRead={onReadEvidence}
-              onRemove={(slot) =>
-                onDraftChange({
-                  ...draft,
+        sidePane={
+          referenceOpen && canOpenReference ? (
+            <MissionReferenceDrawer
+              evidence={drawerDocs}
+              canAddEvidence={evidenceCount > 0}
+              maxEvidence={evidenceCount}
+              selectedEvidenceIds={draft.evidenceIds}
+              sealedFoldersCount={sealedFoldersCount}
+              onAddEvidence={(id) => {
+                const nextSlot =
+                  draft.evidenceIds.length < evidenceCount
+                    ? draft.evidenceIds.length
+                    : Math.max(0, evidenceCount - 1);
+                update({ evidenceIds: placeInSlot(draft.evidenceIds, nextSlot, id) });
+              }}
+              onRemoveEvidence={(slot) =>
+                update({
                   evidenceIds: draft.evidenceIds.filter((_, index) => index !== slot),
                 })
               }
             />
-          )}
-
-          <TaskHintSection
-            hints={task.hints}
-            hintsLeft={task.hintsLeft}
-            penalty={task.hintPenalty}
-            score={score}
-            onRequestHint={onRequestHint}
-          />
-
-          {!needsPassword && task.requiresEvidence && (
-            <div>
-              <label htmlFor="answer-note" className="block text-base font-semibold text-ink-primary">
-                Ghi chú lập luận <span className="font-normal text-ink-muted">(không bắt buộc)</span>
-              </label>
-              <textarea
-                id="answer-note"
-                rows={2}
-                value={draft.note}
-                onChange={(event) => update({ note: event.target.value })}
-                className="mt-2 w-full rounded-md border border-control bg-obsidian px-3 py-2 text-base text-ink-primary"
-              />
+          ) : undefined
+        }
+        footer={
+          isVerified ? (
+            <div className="flex w-full justify-end">
+              <Button variant="primary" autoFocus onClick={onContinue}>
+                Câu tiếp theo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
             </div>
-          )}
-        </div>
+          ) : (
+            <div className="w-full space-y-3 text-sm leading-[22px]">
+              {status}
+              {needsPassword ? (
+                <p className="text-ink-secondary">Nhập sai mật khẩu không bị trừ điểm.</p>
+              ) : (
+                <>
+                  <p className="flex flex-wrap justify-between gap-x-4 text-ink-secondary">
+                    <span className={hitsZeroFloor ? 'font-semibold text-warning' : ''}>
+                      {task.wrongPenalty === undefined
+                        ? 'Trả lời sai bị trừ điểm'
+                        : hitsZeroFloor
+                          ? `Sai trừ ${task.wrongPenalty} điểm · dừng ở sàn 0, vẫn tiếp tục được`
+                          : `Sai trừ ${task.wrongPenalty} điểm`}
+                    </span>
+                    <span>
+                      Đang có{' '}
+                      <span className="font-mono font-semibold text-brass-soft">
+                        {score.toLocaleString('vi-VN')}
+                      </span>{' '}
+                      điểm
+                    </span>
+                  </p>
+                  <div className="flex flex-col-reverse gap-2 sm:flex-row">
+                    <Button variant="secondary" disabled={isBusy} onClick={handleClose}>
+                      Xem lại bảng
+                    </Button>
+                    <Button
+                      variant="seal"
+                      className="flex-1"
+                      disabled={missing.length > 0 || isBusy}
+                      onClick={handleSubmit}
+                    >
+                      {missing.length === 0 && <Send className="h-4 w-4" aria-hidden="true" />}
+                      {isBusy
+                        ? 'Đang đối chiếu…'
+                        : missing.length > 0
+                          ? `Còn thiếu ${missing.join(', ')}`
+                          : submitLabel}
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+          )
+        }
+      >
+        {isVerified ? (
+          <div className="story-line-enter space-y-4 rounded-[10px] border border-success/60 bg-obsidian p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="inline-flex items-center gap-2 text-sm font-semibold text-success">
+                <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                Nhận định đã được xác nhận
+              </p>
+              <span className="ev-seal -rotate-3 rounded-[3px] border-2 border-success px-2.5 py-0.5 font-serif text-xs font-bold tracking-widest text-success uppercase">
+                Trùng khớp
+              </span>
+            </div>
+            <p className="font-serif text-lg leading-[30px] whitespace-pre-line text-ink-primary">
+              {verifiedExplain}
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {task.statement && (
+              <blockquote className="rounded-[10px] border border-brass/50 bg-obsidian p-4">
+                <p className="text-sm text-brass-soft">
+                  Lời khai {task.statement.index}/{task.statement.count} · {task.statement.source}
+                </p>
+                <p className="mt-2 text-base leading-[26px] text-ink-primary">“{task.statement.text}”</p>
+              </blockquote>
+            )}
+
+            {needsPassword && (
+              <form onSubmit={handleUnlock}>
+                <label htmlFor="mission-password" className="block text-base font-semibold text-ink-primary">
+                  Mật khẩu
+                </label>
+                <div className="mt-2 flex gap-2">
+                  <input
+                    id="mission-password"
+                    type="text"
+                    autoComplete="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    value={password}
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                      setError(null);
+                    }}
+                    className="min-h-11 min-w-0 flex-1 rounded-md border border-control bg-obsidian px-3 font-mono text-base text-ink-primary"
+                  />
+                  <Button type="submit" className="shrink-0" disabled={!password.trim() || isBusy}>
+                    {isBusy ? 'Đang kiểm tra…' : 'Mở khóa'}
+                  </Button>
+                </div>
+              </form>
+            )}
+
+            {!needsPassword && task.requiresSuspect && (
+              <SuspectCardGrid
+                legend="Người chịu trách nhiệm"
+                name="answer-suspect"
+                options={suspectOptions.map(({ id, label, roleNote }) => ({ id, label, note: roleNote }))}
+                value={draft.suspectId}
+                evidence={drawerDocs}
+                onChange={(suspectId) => update({ suspectId })}
+              />
+            )}
+
+            {!needsPassword && isVerdictTask && task.verdict && (
+              <VerdictStampSheet
+                verdict={task.verdict}
+                value={verdicts}
+                onChange={(nextVerdicts) => update({ verdicts: nextVerdicts })}
+              />
+            )}
+
+            {!needsPassword && isTimelineTask && task.timeline && (
+              <TimelineSlotBoard
+                timeline={task.timeline}
+                value={placements}
+                evidence={drawerDocs}
+                onChange={(nextPlacements) => update({ placements: nextPlacements })}
+              />
+            )}
+
+            {!needsPassword && isFillTask && task.fill && (
+              <VerificationFormSheet
+                fill={task.fill}
+                value={fillFields}
+                onChange={(nextFields) => update({ fields: nextFields })}
+              />
+            )}
+
+            {!needsPassword && isExcerptTask && task.excerpts && (
+              <ExcerptPinBoard
+                name="answer-excerpt"
+                excerpts={task.excerpts}
+                value={draft.choice}
+                onChange={(choice) => update({ choice })}
+              />
+            )}
+
+            {!needsPassword && options.length > 0 && (
+              isPersonTask ? (
+                <SuspectCardGrid
+                  legend="Chọn nghi phạm"
+                  name="answer-choice"
+                  options={options}
+                  value={draft.choice}
+                  evidence={drawerDocs}
+                  onChange={(choice) => update({ choice })}
+                />
+              ) : (
+                <ChoiceGroup
+                  legend={task.requiresEvidence ? 'Kết luận' : 'Chọn một đáp án'}
+                  name="answer-choice"
+                  options={options}
+                  value={draft.choice}
+                  onChange={(choice) => update({ choice })}
+                />
+              )
+            )}
+
+            {!needsPassword && evidenceCount > 0 && (
+              <EvidenceSlots
+                title={isConfront ? 'Chứng cứ bác lời khai' : 'Chứng cứ chứng minh'}
+                count={evidenceCount}
+                evidenceIds={draft.evidenceIds}
+                evidence={evidence}
+                onPick={onPickEvidence}
+                onRead={onReadEvidence}
+                onRemove={(slot) =>
+                  onDraftChange({
+                    ...draft,
+                    evidenceIds: draft.evidenceIds.filter((_, index) => index !== slot),
+                  })
+                }
+              />
+            )}
+
+            <TaskHintSection
+              hints={task.hints}
+              hintsLeft={task.hintsLeft}
+              penalty={task.hintPenalty}
+              score={score}
+              onRequestHint={onRequestHint}
+            />
+
+            {!needsPassword && task.requiresEvidence && (
+              <div>
+                <label htmlFor="answer-note" className="block text-base font-semibold text-ink-primary">
+                  Ghi chú lập luận <span className="font-normal text-ink-muted">(không bắt buộc)</span>
+                </label>
+                <textarea
+                  id="answer-note"
+                  rows={2}
+                  value={draft.note}
+                  onChange={(event) => update({ note: event.target.value })}
+                  className="mt-2 w-full rounded-md border border-control bg-obsidian px-3 py-2 text-base text-ink-primary"
+                />
+              </div>
+            )}
+          </div>
+        )}
       </Dialog>
     </>
   );

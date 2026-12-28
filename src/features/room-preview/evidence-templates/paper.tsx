@@ -31,21 +31,31 @@ export function DocFooter({
   );
 }
 
+export type PaperFold = 'half' | 'tri';
+
 export function Paper({
   children,
   pageNumber,
   pageCount,
   docCode,
+  fold,
+  clipped,
   className = '',
 }: {
   children: ReactNode;
   pageNumber: number;
   pageCount: number;
   docCode?: string;
+  fold?: PaperFold;
+  clipped?: boolean;
   className?: string;
 }) {
+  const showClip = clipped ?? (pageCount > 1 && pageNumber === 1);
+  const foldClass = fold === 'half' ? 'ev-fold-half' : fold === 'tri' ? 'ev-fold-tri' : '';
   return (
-    <article className={`${PAPER_CLASS} flex flex-col sm:min-h-[1075px] ${className}`}>
+    <article
+      className={`${PAPER_CLASS} flex flex-col sm:min-h-[1075px] ${showClip ? 'ev-paperclip' : ''} ${foldClass} ${className}`}
+    >
       <div className="flex-1">{children}</div>
       <DocFooter docCode={docCode} pageNumber={pageNumber} pageCount={pageCount} />
     </article>

@@ -50,7 +50,7 @@ function visibleText(markup: string): string {
 /** Khóa kỹ thuật hoặc giá trị được dịch sang chữ khác, không in nguyên văn. */
 const NOT_PRINTED = new Set([
   'id', 'mau', 't', 'src', 'kind', 'paper', 'ink', 'from', 'state', 'type', 'fill', 'swing', 'call', 'code',
-  'attachmentEvidenceId',
+  'attachmentEvidenceId', 'fold', 'hand', 'highlightCells',
   // Kiểu khung ảnh, và ghi chú trên ảnh chỉ dành cho người viết vụ án.
   'frame', 'tags',
   // Bình luận biến mất: chỉ hiện trên màn hình điện thoại vài giây, không phải manh mối nên không in.

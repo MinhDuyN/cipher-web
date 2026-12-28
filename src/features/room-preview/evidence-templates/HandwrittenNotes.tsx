@@ -5,20 +5,30 @@ const SHEET = {
   ruled: 'ev-aged ev-ruled-paper max-w-[720px] pr-5 pl-13 sm:pr-10 sm:pl-18',
   plain: 'ev-aged max-w-[720px] px-5 sm:px-10',
   sticky: 'max-w-sm bg-paper-mark px-6',
+  spiral: 'ev-aged ev-ruled-paper ev-spiral-paper max-w-[720px] pr-5 pl-14 sm:pr-10 sm:pl-20',
+} as const;
+
+const HAND_STYLE = {
+  default: 'font-pen text-[34px] leading-[44px] sm:text-[40px]',
+  neat: 'font-handwriting text-[22px] leading-[44px] tracking-normal sm:text-[25px]',
+  rushed: 'font-pen italic tracking-[-0.02em] -skew-x-3 text-[34px] leading-[44px] sm:text-[40px]',
+  slant: 'font-pen tracking-[0.02em] -skew-x-6 text-[34px] leading-[44px] sm:text-[40px]',
 } as const;
 
 export function NoteSheet({
   paper = 'ruled',
+  hand = 'default',
   ink,
   children,
 }: {
   paper?: keyof typeof SHEET;
+  hand?: keyof typeof HAND_STYLE;
   ink?: string;
   children: ReactNode;
 }) {
   return (
     <article
-      className={`ev-note font-pen relative mx-auto w-full pt-7 pb-6 text-[34px] leading-[44px] text-paper-pen shadow-paper sm:text-[40px] ${SHEET[paper]}`}
+      className={`ev-note relative mx-auto w-full pt-7 pb-6 text-paper-pen shadow-paper ${HAND_STYLE[hand]} ${SHEET[paper]}`}
       style={ink ? { color: ink } : undefined}
     >
       {children}
@@ -47,7 +57,16 @@ export function HandwrittenNotes({
       {entries.map(({ page, index: pageIndex }) => (
         <HighlightPage key={pageIndex} index={pageIndex}>
           <NoteSheet
-            paper={page?.paper === 'sticky' || page?.paper === 'plain' ? page.paper : 'ruled'}
+            paper={
+              page?.paper === 'sticky' || page?.paper === 'plain' || page?.paper === 'spiral'
+                ? page.paper
+                : 'ruled'
+            }
+            hand={
+              page?.hand === 'neat' || page?.hand === 'rushed' || page?.hand === 'slant'
+                ? page.hand
+                : 'default'
+            }
             ink={page?.ink}
           >
             {page?.blocks?.map((block: any, index: number) => {

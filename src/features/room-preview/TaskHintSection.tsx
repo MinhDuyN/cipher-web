@@ -60,7 +60,7 @@ export function TaskHintSection({ hints, hintsLeft, penalty, score, onRequestHin
         </Button>
       )}
       {hintsLeft > 0 && penalty !== undefined && penalty >= score && (
-        <p className="mt-2 text-sm text-danger">Mở lúc này sẽ hết điểm và thua vụ án.</p>
+        <p className="mt-2 text-sm text-warning">Điểm dừng ở sàn 0, vẫn có thể tiếp tục điều tra.</p>
       )}
       {error && (
         <p role="alert" className="mt-2 text-sm text-danger">{error}</p>

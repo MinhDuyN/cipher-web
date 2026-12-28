@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getInitialBoardView, getThreadGeometry, spreadLabels, zoomAround } from '../EvidenceBoard';
+import type { SessionEvidenceState, UnlockedPlayerEvidenceDTO } from '@/types/domain';
+import { arrangePinnedByCategory, getInitialBoardView, getThreadGeometry, spreadLabels, zoomAround } from '../EvidenceBoard';
 
 describe('getInitialBoardView', () => {
   const cards = [{ x: 416, y: 120 }, { x: 120, y: 120 }, { x: 0, y: 900 }];
@@ -49,5 +50,34 @@ describe('getThreadGeometry', () => {
     const [first, second] = spreadLabels([{ x: 256, y: 774 }, { x: 260, y: 774 }]);
     expect(first).toEqual({ x: 256, y: 774 });
     expect(second).toEqual({ x: 260, y: 744 });
+  });
+});
+
+describe('arrangePinnedByCategory', () => {
+  it('groups characters in the first row and documents in a separate row below', () => {
+    const makeItem = (id: string, category: UnlockedPlayerEvidenceDTO['category']) =>
+      ({ id, category } as UnlockedPlayerEvidenceDTO);
+    const makeState = (id: string, x: number, y: number): SessionEvidenceState => ({
+      sessionId: 's1',
+      evidenceId: id,
+      status: 'PINNED',
+      boardPosition: { x, y, rotation: 2 },
+      unlockedAt: null,
+      viewedAt: null,
+      pinnedAt: null,
+    });
+    const arranged = arrangePinnedByCategory(
+      [makeItem('d1', 'documents_records'), makeItem('c1', 'character'), makeItem('c2', 'character')],
+      {
+        d1: makeState('d1', 900, 100),
+        c1: makeState('c1', 50, 700),
+        c2: makeState('c2', 400, 800),
+      },
+    );
+    expect(arranged.c1?.boardPosition.y).toBe(120);
+    expect(arranged.c2?.boardPosition.y).toBe(120);
+    expect(arranged.c2!.boardPosition.x).toBeGreaterThan(arranged.c1!.boardPosition.x);
+    expect(arranged.d1!.boardPosition.y).toBeGreaterThan(arranged.c1!.boardPosition.y);
+    expect(arranged.d1?.boardPosition.x).toBe(120);
   });
 });

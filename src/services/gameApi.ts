@@ -64,6 +64,7 @@ export interface Evidence {
   assets: readonly PlayerAssetRef[];
   isNew: boolean;
   isVictim?: boolean;
+  epilogue?: boolean;
   app?: DeviceApp;
 }
 export interface PublicCaseDTO {
@@ -82,10 +83,33 @@ export interface PublicCaseDTO {
     portraitAssetUrl: string | null;
   }[];
 }
+export type VerdictValue = 'proven' | 'refuted' | 'unproven';
+export type TaskType = 'choice' | 'person' | 'confront' | 'password' | 'verdict' | 'timeline' | 'fill' | 'excerpt';
+
+export interface GameViewTaskVerdict {
+  formCode?: string;
+  claims: { id: string; text: string }[];
+}
+export interface GameViewTaskTimeline {
+  subtitle?: string;
+  slots: { id: string; time: string; source?: string }[];
+  cards: { id: string; label: string; detail?: string; personId?: string }[];
+}
+export interface GameViewTaskFill {
+  formCode?: string;
+  fields: { id: string; label: string; placeholder?: string }[];
+}
+export interface GameViewTaskExcerpt {
+  id: string;
+  source: string;
+  quote: string;
+}
+
 export interface GameView {
   sessionId: string; stage: number; score: number; done: boolean; lost?: boolean; board: Record<string, unknown>;
   /** Thiếu khi máy chủ là bản cũ. */
   penalty?: { wrong: number; wrongEvidence: number; hint: number };
+  stats?: { startedAt: number | null; finishedAt: number | null; wrongCount: number; hintsUsed: number };
   stageTitle: string;
   stageLeadIn?: string | null;
   case: {
@@ -94,13 +118,14 @@ export interface GameView {
     uiAssets: {
       cover?: readonly PublicPlayerAssetRef[];
       intro: readonly PublicPlayerAssetRef[];
+      introAudio?: readonly PublicPlayerAssetRef[];
       transitions: readonly PublicPlayerAssetRef[];
       ending: readonly PlayerAssetRef[];
     };
   };
   people: { id: string; name: string; role: string; victim?: boolean; suspect?: boolean }[];
   folders: {
-    id: string; code: string; title: string; description?: string; passwordHint?: string; sealed: number; supplement: boolean;
+    id: string; code: string; title: string; device?: PlayerDevice['device']; description?: string; passwordHint?: string; sealed: number; supplement: boolean;
     requiresPassword: boolean; passwordUnlocked: boolean; passwordLength?: number; lock?: 'keypad' | 'dial';
   }[];
   /** Chỉ có khi vụ án có thiết bị mở được. */
@@ -108,8 +133,12 @@ export interface GameView {
   evidence: Evidence[];
   progress: { viewed: number; total: number };
   task: null | {
-    id: string; type: 'choice' | 'person' | 'confront' | 'password'; question: string; index: number; count: number;
+    id: string; type: TaskType; question: string; index: number; count: number;
     options?: { id: string; label: string }[];
+    verdict?: GameViewTaskVerdict;
+    timeline?: GameViewTaskTimeline;
+    fill?: GameViewTaskFill;
+    excerpts?: GameViewTaskExcerpt[];
     statement: null | { index: number; count: number; personId: string; text: string; source: string };
     requiresPassword: boolean; passwordUnlocked: boolean;
     requiresEvidence: boolean;
@@ -143,7 +172,15 @@ export const gameApi = {
     call<GameView>(`${s(id)}/hint`, {}, signal),
   answer: (
     id: string,
-    a: { taskId: string; choice?: string; statement?: number; evidenceId?: string },
+    a: {
+      taskId: string;
+      choice?: string;
+      statement?: number;
+      evidenceId?: string;
+      verdicts?: Readonly<Record<string, VerdictValue>>;
+      placements?: Readonly<Record<string, string>>;
+      fields?: Readonly<Record<string, string>>;
+    },
     signal?: AbortSignal,
   ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; wrongMessage?: string; explain?: string } }>(
     `${s(id)}/answer`,

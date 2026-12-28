@@ -12,8 +12,10 @@ import {
 import type { HighlightEntry } from './detectiveWorkspaceUtils';
 import { AudioVideoTranscript, CameraFrames, Photo } from './evidence-templates/Media';
 import { Chat, EmailDocument, SmsLog } from './evidence-templates/Messages';
+import { Newspaper } from './evidence-templates/Newspaper';
 import { PagedDocument, type Page } from './evidence-templates/PagedDocument';
 import { BankStatement, SystemLog } from './evidence-templates/Records';
+import { Spreadsheet } from './evidence-templates/Spreadsheet';
 import { Testimony } from './evidence-templates/Testimony';
 
 interface TemplateItem {
@@ -71,14 +73,20 @@ function TemplateBody({ item, assetUrl, activePage = null, expandedFrames }: Tem
       return <EmailDocument data={data} activePage={activePage} />;
     case 'mau-so-do-mat-bang':
       return <FloorPlan data={data.data?.plan ?? data.plan} docCode={data.id ?? item.code} />;
+    case 'mau-bang-tinh':
+      return <Spreadsheet data={data} docCode={data.id ?? item.code} />;
+    case 'mau-bai-bao':
+      return <Newspaper data={data} assetUrl={assetUrl} docCode={data.id ?? item.code} />;
     default: {
       const pages: unknown[] = data.data?.pages ?? data.pages ?? [];
+      const rawFold = data.data?.fold ?? data.fold;
       return (
         <PagedDocument
           template={item.template}
           pages={pages.filter((page): page is Page => Array.isArray(page))}
           activePage={activePage}
           docCode={data.id ?? item.code}
+          fold={rawFold === 'half' || rawFold === 'tri' ? rawFold : undefined}
         />
       );
     }

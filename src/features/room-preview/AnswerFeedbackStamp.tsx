@@ -28,13 +28,15 @@ export function AnswerFeedbackStamp({ tone, onDone }: AnswerFeedbackStampProps) 
     >
       <div
         className={[
-          'answer-stamp flex items-center gap-3 rounded-[10px] border-[3px] bg-obsidian px-7 py-4 shadow-dialog outline-2 -outline-offset-8',
-          isWrong ? 'border-danger text-danger outline-danger/50' : 'border-success text-success outline-success/50',
+          'answer-stamp relative flex items-center gap-3 rounded-[6px] border-[4px] bg-paper-white/95 px-7 py-3.5 shadow-dialog outline-2 outline-offset-4',
+          isWrong
+            ? 'border-paper-stamp text-paper-stamp outline-paper-stamp/60'
+            : 'border-[#1f5a33] text-[#1f5a33] outline-[#1f5a33]/60',
         ].join(' ')}
       >
-        <Icon className="h-9 w-9 shrink-0" strokeWidth={3.5} aria-hidden="true" />
-        <p className="font-serif text-[26px] leading-9 font-bold tracking-wide sm:text-[32px]">
-          {isWrong ? 'CHƯA ĐÚNG' : 'CHÍNH XÁC'}
+        <Icon className="h-8 w-8 shrink-0" strokeWidth={3.5} aria-hidden="true" />
+        <p className="font-serif text-[26px] leading-9 font-bold tracking-widest sm:text-[32px]">
+          {isWrong ? 'CHƯA KHỚP' : 'TRÙNG KHỚP'}
         </p>
       </div>
     </div>

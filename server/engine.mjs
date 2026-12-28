@@ -3,11 +3,12 @@ export class GameError extends Error {}
 const must = (ok, msg) => { if (!ok) throw new GameError(msg); };
 
 export const newState = (c) => ({ stage: 0, task: 0, statement: 0, score: c.startScore ?? 1000,
-  revealed: [], viewed: [], hints: {}, board: {}, passwords: {}, submissions: {}, done: false, lost: false });
+  revealed: [], viewed: [], hints: {}, board: {}, passwords: {}, submissions: {}, done: false, lost: false,
+  startedAt: Date.now(), finishedAt: null, wrongCount: 0, hintsUsed: 0 });
 
 const task = (c, s) => c.stages[s.stage].tasks[s.task];
 const key = (c, s) => `${task(c, s).id}:${s.statement}`;
-const available = (c, s) => c.evidence.filter(e => e.stage <= s.stage);
+const available = (c, s) => c.evidence.filter(e => (e.epilogue ? Boolean(s.done) : e.stage <= s.stage));
 // Mức trừ của vụ án, hoặc mức mặc định. Client chỉ dùng để báo trước cho người chơi.
 const penaltyOf = (c) => ({
   wrong: c.penalty?.wrong ?? 250,
@@ -17,15 +18,21 @@ const penaltyOf = (c) => ({
 const people = (c, s) => c.people.filter(p => p.stage <= s.stage);
 const deduct = (s, amount) => {
   s.score = Math.max(0, s.score - amount);
-  if (s.score === 0) s.lost = true;
 };
 const advanceTask = (c, s) => {
   s.statement = 0;
   if (++s.task < c.stages[s.stage].tasks.length) return {};
   s.task = 0;
   const stageCleared = s.stage;
-  if (stageCleared === c.stages.length - 1) s.done = true;
-  else s.stage++;
+  if (stageCleared === c.stages.length - 1) {
+    s.done = true;
+    s.finishedAt = Date.now();
+    for (const e of c.evidence) {
+      if (e.epilogue && !s.revealed.includes(e.id)) s.revealed.push(e.id);
+    }
+  } else {
+    s.stage++;
+  }
   return { stageCleared };
 };
 
@@ -40,6 +47,24 @@ const devicesOf = (c, s) => {
     }));
   return devices.length > 0 ? { devices } : {};
 };
+
+const VERDICT_VALUES = new Set(['proven', 'refuted', 'unproven']);
+const VERDICT_LABEL = {
+  proven: 'Đã chứng minh',
+  refuted: 'Bị bác bỏ',
+  unproven: 'Chưa đủ căn cứ',
+};
+
+/** Chuẩn hóa câu trả lời điền tự do tiếng Việt: bỏ dấu, chữ thường, chuyển đ→d, gom khoảng trắng. */
+export function normalizeFillAnswer(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[đĐ]/g, 'd')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
 
 // Đáp án và lời giải thích từng câu. Chỉ gọi cho chặng đã xong.
 const reviewsOf = (c, stage, stageIndex) => {
@@ -57,6 +82,37 @@ const reviewsOf = (c, stage, stageIndex) => {
         explain: st.explain ?? t.explain,
       };
     });
+    if (t.type === 'verdict') {
+      return [{
+        question: t.question,
+        conclusion: t.claims.map(cl => `${cl.text} → ${VERDICT_LABEL[cl.answer] ?? cl.answer}`).join(' · '),
+        explain: t.explain,
+      }];
+    }
+    if (t.type === 'timeline') {
+      return [{
+        question: t.question,
+        conclusion: t.slots
+          .map(sl => `${sl.time}: ${t.cards.find(cd => cd.id === sl.answer)?.label ?? sl.answer}`)
+          .join(' · '),
+        explain: t.explain,
+      }];
+    }
+    if (t.type === 'fill') {
+      return [{
+        question: t.question,
+        conclusion: t.fields.map(f => `${f.label}: ${f.accept?.[0] ?? ''}`).join(' · '),
+        explain: t.explain,
+      }];
+    }
+    if (t.type === 'excerpt') {
+      const ex = t.excerpts.find(item => item.id === t.answer);
+      return [{
+        question: t.question,
+        ...(ex ? { conclusion: `${ex.source}: “${ex.quote}”` } : {}),
+        explain: t.explain,
+      }];
+    }
     const choice = t.type === 'person' ? personName(t.answer) : t.options?.find(o => o.id === t.answer)?.label;
     const conclusion = [personName(t.suspectAnswer), choice].filter(Boolean).join(': ');
     const names = evidenceNames(t.submitEvidence?.ids ?? []);
@@ -71,20 +127,26 @@ const reviewsOf = (c, stage, stageIndex) => {
 
 export function view(c, s) {
   const t = s.done ? null : task(c, s);
-  if (s.lost) s.done = false;
   const st = t?.type === 'confront' ? t.statements[s.statement] : null;
   const hints = t ? (st ?? t).hints ?? [] : [];
   const used = t ? s.hints[key(c, s)] ?? 0 : 0;
   return {
     case: { id: c.id, code: c.code, title: c.title, stageCount: c.stages.length, intro: c.intro },
-    stage: s.stage, score: s.score, done: s.done, lost: s.lost ?? false, board: s.board,
+    stage: s.stage, score: s.score, done: s.done, lost: false, board: s.board,
     penalty: penaltyOf(c),
+    stats: {
+      startedAt: s.startedAt ?? null,
+      finishedAt: s.finishedAt ?? null,
+      wrongCount: s.wrongCount ?? 0,
+      hintsUsed: s.hintsUsed ?? 0,
+    },
     people: people(c, s),
     folders: c.folders.map(f => {
       const all = available(c, s).filter(e => e.folder === f.id);
       const sealed = all.filter(e => !s.revealed.includes(e.id)).length;
       return {
         id: f.id, code: f.code, title: f.title,
+        ...(f.device ? { device: f.device } : {}),
         ...(f.description ? { description: f.description } : {}),
         ...(f.passwordHint ? { passwordHint: f.passwordHint } : {}),
         sealed,
@@ -104,6 +166,32 @@ export function view(c, s) {
       id: t.id, type: t.type, question: t.question, index: s.task + 1, count: c.stages[s.stage].tasks.length,
       options: t.type === 'choice' ? t.options
         : t.type === 'person' ? people(c, s).filter(p => !p.victim).map(p => ({ id: p.id, label: p.name })) : undefined,
+      ...(t.type === 'verdict' ? {
+        verdict: {
+          ...(t.formCode ? { formCode: t.formCode } : {}),
+          claims: t.claims.map(({ id, text }) => ({ id, text })),
+        },
+      } : {}),
+      ...(t.type === 'timeline' ? {
+        timeline: {
+          ...(t.subtitle ? { subtitle: t.subtitle } : {}),
+          slots: t.slots.map(({ id, time, source }) => ({ id, time, ...(source ? { source } : {}) })),
+          cards: t.cards.map(({ id, label, detail, personId }) => ({
+            id, label, ...(detail ? { detail } : {}), ...(personId ? { personId } : {}),
+          })),
+        },
+      } : {}),
+      ...(t.type === 'fill' ? {
+        fill: {
+          ...(t.formCode ? { formCode: t.formCode } : {}),
+          fields: t.fields.map(({ id, label, placeholder }) => ({
+            id, label, ...(placeholder ? { placeholder } : {}),
+          })),
+        },
+      } : {}),
+      ...(t.type === 'excerpt' ? {
+        excerpts: t.excerpts.map(({ id, source, quote }) => ({ id, source, quote })),
+      } : {}),
       statement: st && { index: s.statement + 1, count: t.statements.length, personId: t.person, text: st.text, source: st.source },
       requiresPassword: Boolean(t.password) || t.type === 'password',
       passwordUnlocked: Boolean(s.passwords[t.id]),
@@ -131,7 +219,7 @@ export const actions = {
       return { unlocked: true, folderId };
     }
 
-    must(!s.done && !s.lost, 'Điều tra đã kết thúc');
+    must(!s.done, 'Điều tra đã kết thúc');
     const t = task(c, s);
     const expectedPassword = t?.password ?? (t?.type === 'password' ? t.answer : undefined);
     must(typeof expectedPassword === 'string' && expectedPassword.length > 0, 'Nhiệm vụ này không yêu cầu mật khẩu');
@@ -156,18 +244,17 @@ export const actions = {
   },
   hint(c, s) {
     must(!s.done, 'Vụ án đã kết thúc');
-    must(!s.lost, 'Điều tra đã kết thúc do hết điểm');
     const t = task(c, s);
     const list = (t.type === 'confront' ? t.statements[s.statement] : t).hints ?? [];
     const k = key(c, s), used = s.hints[k] ?? 0;
     must(used < list.length, 'Hết gợi ý');
     s.hints[k] = used + 1;
+    s.hintsUsed = (s.hintsUsed ?? 0) + 1;
     deduct(s, penaltyOf(c).hint);
-    return s.lost ? { lost: true } : {};
+    return {};
   },
-  answer(c, s, { taskId, statement, choice, evidenceId }) {
+  answer(c, s, { taskId, statement, choice, evidenceId, verdicts, placements, fields }) {
     must(!s.done, 'Vụ án đã kết thúc');
-    must(!s.lost, 'Điều tra đã kết thúc do hết điểm');
     const t = task(c, s);
     // chặn bấm đúp / tab cũ trả lời nhầm câu
     must(t.id === taskId && (t.type !== 'confront' || statement === s.statement + 1), 'Câu hỏi đã thay đổi, hãy tải lại');
@@ -175,18 +262,82 @@ export const actions = {
     must(!t.password || s.passwords[t.id], 'Cần mở khóa nhiệm vụ bằng mật khẩu');
     must(!t.submitEvidence, 'Nhiệm vụ này yêu cầu nộp đáp án và chứng cứ');
     let correct;
+    let penaltyAmount = penaltyOf(c).wrong;
+    let wrongMessage;
+
     if (t.type === 'confront') {
       must(s.revealed.includes(evidenceId), 'Tài liệu chưa được mở');
       correct = t.statements[s.statement].answer.includes(evidenceId);
+      penaltyAmount = penaltyOf(c).wrongEvidence;
+      if (!correct) {
+        wrongMessage = t.statements[s.statement]?.wrongFeedback?.[evidenceId]
+          ?? t.statements[s.statement]?.wrongMessage
+          ?? t.wrongMessage;
+      }
+    } else if (t.type === 'verdict') {
+      must(verdicts && typeof verdicts === 'object', 'Hãy đóng dấu đủ mọi nhận định');
+      for (const cl of t.claims) {
+        must(VERDICT_VALUES.has(verdicts[cl.id]), 'Hãy đóng dấu đủ mọi nhận định');
+      }
+      const wrongClaim = t.claims.find(cl => verdicts[cl.id] !== cl.answer);
+      correct = !wrongClaim;
+      penaltyAmount = penaltyOf(c).wrongEvidence;
+      if (!correct) {
+        wrongMessage = (wrongClaim && t.wrongFeedback?.[wrongClaim.id]) ?? t.wrongMessage;
+      }
+    } else if (t.type === 'timeline') {
+      must(placements && typeof placements === 'object', 'Hãy đặt đủ thẻ vào các khung giờ');
+      const cardIds = new Set(t.cards.map(cd => cd.id));
+      const usedCards = new Set();
+      for (const sl of t.slots) {
+        const cardId = placements[sl.id];
+        must(typeof cardId === 'string' && cardIds.has(cardId), 'Hãy đặt đủ thẻ vào các khung giờ');
+        must(!usedCards.has(cardId), 'Mỗi thẻ chỉ đặt vào một khung giờ');
+        usedCards.add(cardId);
+      }
+      const wrongSlot = t.slots.find(sl => placements[sl.id] !== sl.answer);
+      correct = !wrongSlot;
+      penaltyAmount = penaltyOf(c).wrongEvidence;
+      if (!correct) {
+        wrongMessage = (wrongSlot && t.wrongFeedback?.[wrongSlot.id]) ?? t.wrongMessage;
+      }
+    } else if (t.type === 'fill') {
+      must(fields && typeof fields === 'object', 'Hãy điền đủ các mục trên phiếu');
+      for (const f of t.fields) {
+        must(typeof fields[f.id] === 'string' && fields[f.id].trim().length > 0, 'Hãy điền đủ các mục trên phiếu');
+      }
+      const matches = (f) => {
+        const norm = normalizeFillAnswer(fields[f.id]);
+        if (!norm) return false;
+        return (f.accept ?? []).some((accepted) => {
+          const target = normalizeFillAnswer(accepted);
+          if (!target) return false;
+          return f.match === 'includes' ? norm.includes(target) : norm === target;
+        });
+      };
+      const wrongField = t.fields.find(f => !matches(f));
+      correct = !wrongField;
+      penaltyAmount = penaltyOf(c).wrongEvidence;
+      if (!correct) {
+        wrongMessage = (wrongField && t.wrongFeedback?.[wrongField.id]) ?? t.wrongMessage;
+      }
+    } else if (t.type === 'excerpt') {
+      must(typeof choice === 'string' && t.excerpts.some(ex => ex.id === choice), 'Thiếu trích đoạn');
+      correct = t.answer === choice;
+      penaltyAmount = penaltyOf(c).wrong;
+      if (!correct) wrongMessage = t.wrongFeedback?.[choice] ?? t.wrongMessage;
     } else {
       must(typeof choice === 'string', 'Thiếu đáp án');
       correct = t.answer === choice;
+      penaltyAmount = penaltyOf(c).wrong;
+      if (!correct) wrongMessage = t.wrongFeedback?.[choice] ?? t.wrongMessage;
     }
     if (!correct) {
-      deduct(s, t.type === 'confront' ? penaltyOf(c).wrongEvidence : penaltyOf(c).wrong);
+      s.wrongCount = (s.wrongCount ?? 0) + 1;
+      deduct(s, penaltyAmount);
       return {
         correct,
-        ...(s.lost ? { lost: true } : {}),
+        ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
     const explain = t.type === 'confront'
@@ -200,7 +351,6 @@ export const actions = {
   },
   submit(c, s, { taskId, choice, suspectId, evidenceIds, optionalNote }) {
     must(!s.done, 'Vụ án đã kết thúc');
-    must(!s.lost, 'Điều tra đã kết thúc do hết điểm');
     const t = task(c, s);
     must(t.id === taskId && t.submitEvidence, 'Câu hỏi này không yêu cầu nộp chứng cứ');
     must(!t.password || s.passwords[t.id], 'Cần mở khóa nhiệm vụ bằng mật khẩu');
@@ -215,10 +365,16 @@ export const actions = {
       evidenceIds.length === (t.submitEvidence.ids ?? []).length;
     const correct = choiceCorrect && suspectCorrect && evidenceCorrect;
     if (!correct) {
+      s.wrongCount = (s.wrongCount ?? 0) + 1;
       deduct(s, penaltyOf(c).wrongEvidence);
+      const wrongMessage =
+        (!suspectCorrect && t.wrongSuspectMessage) ||
+        (!evidenceCorrect && t.wrongEvidenceMessage) ||
+        t.wrongFeedback?.[choice] ||
+        t.wrongMessage;
       return {
         correct,
-        ...(s.lost ? { lost: true } : {}),
+        ...(wrongMessage ? { wrongMessage } : {}),
       };
     }
     const explain = t.explain;

@@ -112,8 +112,29 @@ export function stopBgm(): void {
   bgmAudio.currentTime = 0;
 }
 
+let lastPaperPlayedAt = 0;
+let sfxContext: AudioContext | null = null;
+
+function getSfxContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!sfxContext) sfxContext = new AudioCtx();
+    if (sfxContext.state === 'suspended') {
+      void sfxContext.resume().catch(() => {});
+    }
+    return sfxContext;
+  } catch {
+    return null;
+  }
+}
+
 export function playPaperSound(): void {
   if (typeof Audio === 'undefined') return;
+  const now = Date.now();
+  if (now - lastPaperPlayedAt < 150) return;
+  lastPaperPlayedAt = now;
   try {
     if (!paperTemplate) {
       paperTemplate = new Audio(PAPER_SFX_URL);
@@ -126,5 +147,83 @@ export function playPaperSound(): void {
     });
   } catch {
     // Ignore audio errors so UI interactions never break.
+  }
+}
+
+/** Tiếng đóng con dấu cao su: cú nện trầm ngắn kèm tiếng mực chạm giấy. */
+export function playStampSound(tone: 'correct' | 'wrong'): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = tone === 'correct' ? 'triangle' : 'sawtooth';
+    osc.frequency.setValueAtTime(tone === 'correct' ? 140 : 108, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(tone === 'correct' ? 0.16 : 0.12, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.12);
+
+    const bufferSize = Math.floor(ctx.sampleRate * 0.06);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(tone === 'correct' ? 950 : 620, now);
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.08, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noise.start(now);
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
+/** Tiếng xé mép túi giấy kraft khi bóc niêm phong hồ sơ. */
+export function playEnvelopeRipSound(): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const duration = 0.28;
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i += 1) {
+      const progress = i / bufferSize;
+      const flutter = 0.65 + 0.35 * Math.sin(progress * Math.PI * 18);
+      const envelope = Math.sin(Math.min(1, progress / 0.15) * (Math.PI / 2)) * (1 - progress * 0.55);
+      data[i] = (Math.random() * 2 - 1) * flutter * envelope;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.setValueAtTime(1.1, now);
+    filter.frequency.setValueAtTime(1400, now);
+    filter.frequency.exponentialRampToValueAtTime(3200, now + duration);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    source.start(now);
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
   }
 }

@@ -84,19 +84,21 @@ text:`Từ content/{id}/truyen.md, viết content/{id}/spec.md như dưới đâ
 1. Đáp án: ai làm, vì sao, cách làm, sơ hở. Vai trò và bí mật riêng của từng người còn lại, tài liệu nào minh oan cho họ.
 2. Bảng nhân vật: mã NVxx, họ tên, tuổi, vai trò, có phải nghi phạm không, SĐT dạng 0900 000 0NN, ngoại hình, tay thuận, đồng hồ hay trang sức đeo tay nào, và một bộ trang phục cố định để vẽ ảnh. NV01 là nạn nhân. Người cuối cùng là cán bộ điều tra, không phải nghi phạm, bạn tự đặt tên, không cần ảnh. Vai trò hiện công khai từ đầu, nên đừng để nó giải hộ câu hỏi nào.
 3. Dòng thời gian thật.
-4. Bảng tài liệu ({tl} tài liệu, mã EV001 trở đi, mỗi mã tính là một, một mã có thể gồm vài phần cùng loại việc): thuộc folder nào, chặng mấy, template, cho biết gì, KHÔNG chứng minh được gì. Chỉ chọn template có trong docs/TEMPLATE_CATALOG.md. Ghi âm và video chỉ dùng khi tôi nói là có file.
-5. Câu hỏi của {chang} chặng: đáp án, tài liệu chứng minh, giải thích, câu báo sai và 2 gợi ý mỗi câu.
+4. Bảng tài liệu ({tl} tài liệu, mã EV001 trở đi, mỗi mã tính là một, một mã có thể gồm vài phần cùng loại việc): thuộc folder nào, chặng mấy, template, cho biết gì, KHÔNG chứng minh được gì. Chọn template trong docs/TEMPLATE_CATALOG.md (kể cả mẫu mới như mau-bang-tinh, mau-bai-bao nếu hợp truyện; tài liệu giấy có thể thêm fold, sổ tay có thể thêm paper: spiral hoặc nét chữ hand). Ghi âm và video chỉ dùng khi tôi nói là có file. Có thể đề xuất thêm introAudio (ghi âm mở đầu) hoặc hồ sơ hậu truyện epilogue: true khi thật sự hợp với vụ án, không ép dùng cho mọi case.
+5. Câu hỏi của {chang} chặng: đáp án, tài liệu chứng minh, giải thích, câu báo sai (nên viết thêm wrongFeedback riêng cho từng phương án/chứng cứ sai nếu cần gợi hướng tư duy thay vì báo sai chung), và 2 gợi ý mỗi câu.
 6. Folder khóa, nếu có: mật khẩu, manh mối ghép ra mật khẩu nằm ở tài liệu nào, gợi ý trên khóa.
-7. Phần chữ quanh vụ án: tên case, câu giới thiệu không lộ đáp án, lời mở đầu, lời dẫn và lời kết từng chặng, màn kết (diễn biến thật, vai trò từng người, giải thích mọi chi tiết đã gieo).
+7. Phần chữ quanh vụ án: tên case, câu giới thiệu không lộ đáp án, lời mở đầu, lời dẫn và lời kết từng chặng (có thể giữ một giọng dẫn chuyện/cấp trên xuyên suốt nếu hợp tông vụ án), màn kết (diễn biến thật, vai trò từng người, giải thích mọi chi tiết đã gieo).
 
 Luật của game, sai là validate báo lỗi:
-- Loại câu hỏi: choice (chọn phương án), person (chọn người), confront (chọn tài liệu bác lời khai), password (nhập mã).
+- Loại câu hỏi có sẵn (chọn linh hoạt theo từng vụ án, không bắt buộc dùng hết): choice (chọn phương án), person (chọn người), confront (chọn tài liệu bác lời khai), password (nhập mã), verdict (đóng dấu 3 trạng thái: proven/refuted/unproven), timeline (xếp thẻ vào khung giờ), fill (phiếu điền tự do), excerpt (chọn trích đoạn).
 - Mỗi câu chỉ được cần tài liệu và nhân vật đã mở tới chặng đó.
 - Câu person không có nạn nhân trong danh sách chọn.
 - Với confront, liệt kê đủ mọi tài liệu bác được câu khai, vì người chơi chọn một tài liệu bất kỳ trong số đó là đúng. Ghi nguyên văn câu khai. Câu đó phải sai theo mọi cách hiểu: nói “gương trái có băng keo đỏ”, đừng nói “có băng keo đỏ” khi gương phải cũng có. Gợi ý viết riêng cho từng câu khai.
-- Câu cuối của chặng cuối là nộp kết luận: chọn phương án, hung thủ và đúng 1 chứng cứ.
+- Câu cuối của chặng cuối là nộp kết luận: chọn phương án, hung thủ và 1 hoặc 2 chứng cứ (tùy vụ án: 1 chứng cứ thép hoặc 1 cặp mâu thuẫn).
+- Hồ sơ hậu truyện (epilogue: true) chỉ mở sau khi phá án, không được dùng làm đáp án hay chứng cứ nhiệm vụ.
 - Mật khẩu folder chỉ gồm 1-8 chữ số. Khóa kiểu dial (ổ xoay) phải đúng 4 số. Manh mối ghép mật khẩu không được nằm trong chính folder khóa hoặc ở chặng sau.
 
+Mọi cơ chế mới đều là tùy chọn: tôi là người quyết định vụ án cần gì, agent chỉ đề xuất thứ hợp với truyện chứ không ép theo khuôn mẫu cố định.
 Câu hỏi phải cụ thể (“Ai đã tráo thuốc?”). Câu nào chưa mở hồ sơ mà đã đoán được thì viết lại. Các phương án dài gần bằng nhau, phương án sai phải bám vào chuyện có trong tài liệu.
 Xong thì DỪNG chờ tôi duyệt.`},
 
@@ -143,8 +145,9 @@ Case JSON:
 - evidence[]: mỗi người một thẻ id "char-nv01", code "NV01", type "character", folder "characters", title là họ tên (thêm " · Nạn nhân" hoặc " · Cán bộ điều tra" nếu đúng), summary là số tuổi. Mỗi tài liệu có id "ev001", code "EV001", folder, stage, type, title, template, data.source "content/{id}/docs/EV001.json", summary, documentTypeLabel, timestampLabel, contentMarkdown, assets []. title và summary không được nói hộ manh mối.
 - template trong case phải trùng mau trong file docs.
 - stages[]: title, leadIn, tasks[], outro, explain, wrongMessage. stage đếm từ 0, nên chặng 1 là stage 0.
-- Task có id, type, question, explain, wrongMessage, hints[] (2 gợi ý). choice có options[] {id,label} và answer. person có answer là people id. confront có person và statements[] {text,source,answer:["ev001"],explain,wrongMessage,hints}; gợi ý phải nằm trong từng statement, đặt ở ngoài thì người chơi không thấy.
-- Task cuối thêm suspectAnswer (people id) và submitEvidence {"ids":["evXXX"],"min":1}. min luôn bằng số ID trong ids.
+- Task có id, type, question, explain, wrongMessage (có thể thêm wrongFeedback), hints[] (2 gợi ý). choice có options[] {id,label} và answer. person có answer là people id. confront có person và statements[] {text,source,answer:["ev001"],explain,wrongMessage,hints}; gợi ý phải nằm trong từng statement, đặt ở ngoài thì người chơi không thấy. Các loại tùy chọn khác nếu spec.md dùng: verdict (claims[] {id,text,answer: proven|refuted|unproven}), timeline (cards[] {id,label,personId?} và slots[] {id,time,answer}), fill (fields[] {id,label,accept[],match?}), excerpt (excerpts[] {id,source,quote} và answer).
+- Task cuối thêm suspectAnswer (people id) và submitEvidence {"ids":["evXXX"],"min":1} (hoặc 2 ID nếu vụ án dùng cặp chứng cứ). min luôn bằng số ID trong ids.
+- Hồ sơ hậu truyện (nếu có): evidence[] thêm epilogue: true, có thể bỏ qua stage.
 - Mọi ID không trùng nhau trong cả case.
 
 Zalo, Messenger, cuộc gọi, SMS: luôn có captured dạng "13/12/2026 09:12" lấy từ lúc chụp trong tai-lieu.md, không dùng clock. Block day ghi ngày đầy đủ, giờ gọi kèm ngày. Tin khôi phục, trích xuất thêm fullDates: true. Gợi ý và giải thích phải gọi ngày đúng như người chơi nhìn thấy, ví dụ “hôm Thứ Tư”.
@@ -164,7 +167,7 @@ text:`Từ server/cases/{id}.json và content/{id}/docs/, tạo thư mục conte
 - Câu chọn người: liệt kê mọi người trừ nạn nhân. Câu nộp kết luận: danh sách nghi phạm bỏ nạn nhân và cán bộ điều tra, ghi rõ phải chọn phương án, một nghi phạm và mấy chứng cứ (bằng số ID trong submitEvidence.ids).
 
 Giữ nguyên văn tài liệu. Ảnh và camera: ghi phần chữ người chơi thấy, thêm một dòng “Trong ảnh thấy: ...” lấy từ desc, vì người chơi thử không xem được ảnh.
-Bỏ hết: answer, suspectAnswer, submitEvidence.ids, password, hints, explain, wrongMessage, ending, và câu nào trong outro nói trước đáp án của chặng sau.
+Bỏ hết: answer, suspectAnswer, submitEvidence.ids, accept, password, hints, explain, wrongMessage, wrongFeedback, ending, tài liệu epilogue: true, và câu nào trong outro nói trước đáp án của chặng sau.
 Không chép gì từ spec.md, truyen.md, tai-lieu.md.
 Xong thì dò lại từng file xem còn sót đáp án hoặc mật khẩu ở phần câu hỏi không. Báo tôi danh sách file, không kể nội dung.`},
 
@@ -199,6 +202,7 @@ text:`Đọc content/{id}/spec.md, server/cases/{id}.json, content/{id}/docs/, s
 - Ảnh hiện trường: {id}_EVxxx_01.png, 4:3. Camera mỗi khung một ảnh _01, _02 theo đúng thứ tự khung, 4:3. Tên phải trùng src trong content/{id}/docs/.
 - Bìa: {id}_cover_01.jpg, 16:9, không lộ đáp án.
 - Nền màn mở đầu, trước chặng 1: {id}_intro_01.jpg, 16:9, không lộ đáp án. Thiếu ảnh này game vẫn chạy, chỉ là không có nền.
+- Ghi âm mở đầu (tùy chọn nếu case dùng introAudio): content/{id}/audio/{id}_intro_01.mp3 (hoặc .wav/.ogg/.m4a).
 - Mở đầu mỗi chặng: {id}_transition_01.jpg cho chặng 1, _02 cho chặng 2, 16:9, không lộ manh mối của chặng.
 - Kết: {id}_ending_01.jpg, 16:9.
 

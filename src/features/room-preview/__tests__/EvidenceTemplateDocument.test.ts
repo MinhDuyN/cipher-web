@@ -298,4 +298,143 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(markup.match(/<img[^>]*assets\/ev1-1/g)).toHaveLength(1);
     expect(markup).toContain('Ảnh cổng sau');
   });
+
+  it('renders mau-bang-tinh spreadsheet and mau-bai-bao newspaper with zero controls in preview', async () => {
+    const { DocumentPreview } = await import('../DocumentPreview');
+    const sheetData = {
+      sheet: {
+        fileName: 'so-quy.xlsx',
+        sheetName: 'Thang 12',
+        activeCell: 'B2',
+        formula: '=15000000',
+        columns: ['Ngày', 'Số tiền'],
+        rows: [['24/12', '15.000.000']],
+        highlightCells: ['B2'],
+        note: 'Bản gốc từ máy kế toán',
+      },
+    };
+    const sheetMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { code: 'EV20', template: 'mau-bang-tinh', templateData: sheetData },
+      }),
+    );
+    expect(sheetMarkup).toContain('so-quy.xlsx');
+    expect(sheetMarkup).toContain('=15000000');
+    expect(sheetMarkup).toContain('data-cell="B2"');
+    expect(sheetMarkup).toContain('ring-paper-stamp/60');
+    expect(sheetMarkup).toContain('tabular-nums');
+
+    const sheetPreview = renderToStaticMarkup(
+      createElement(DocumentPreview, {
+        item: { id: 'ev20', code: 'EV20', title: 'Sổ quỹ', template: 'mau-bang-tinh', templateData: sheetData, assets: [] } as never,
+      }),
+    );
+    expect(sheetPreview).not.toMatch(/<(button|input|select|textarea|audio|video|a)[\s>]/);
+
+    const newsData = {
+      article: {
+        paperName: 'BÁO ĐÊM MẪU',
+        date: '12/04/2018',
+        issue: 'Số 88',
+        headline: 'Vụ mất điện bí ẩn tại trạm bơm số 3',
+        paragraphs: ['Đoạn mở đầu bài báo.', 'Đoạn thứ hai của bài báo.'],
+      },
+    };
+    const newsMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { code: 'EV21', template: 'mau-bai-bao', templateData: newsData },
+      }),
+    );
+    expect(newsMarkup).toContain('ev-newsprint');
+    expect(newsMarkup).toContain('BÁO ĐÊM MẪU');
+    expect(newsMarkup).toContain('sm:columns-2');
+
+    const newsPreview = renderToStaticMarkup(
+      createElement(DocumentPreview, {
+        item: { id: 'ev21', code: 'EV21', title: 'Báo cũ', template: 'mau-bai-bao', templateData: newsData, assets: [] } as never,
+      }),
+    );
+    expect(newsPreview).not.toMatch(/<(button|input|select|textarea|audio|video|a)[\s>]/);
+  });
+
+  it('supports handwriting variants, spiral notebook, paper fold creases, and page-1 paperclip', () => {
+    const noteMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: {
+          template: 'mau-thu-tay-so-ghi-chep',
+          templateData: {
+            pages: [
+              { paper: 'spiral', hand: 'neat', blocks: [{ t: 'text', text: 'Chữ nắn nót' }] },
+              { paper: 'ruled', hand: 'rushed', blocks: [{ t: 'text', text: 'Chữ vội' }] },
+              { paper: 'plain', hand: 'slant', blocks: [{ t: 'text', text: 'Chữ nghiêng' }] },
+            ],
+          },
+        },
+      }),
+    );
+    expect(noteMarkup).toContain('ev-spiral-paper');
+    expect(noteMarkup).toContain('font-handwriting');
+    expect(noteMarkup).toContain('-skew-x-3');
+    expect(noteMarkup).toContain('-skew-x-6');
+    expect(noteMarkup).not.toContain('<button');
+
+    const folded = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: {
+          template: 'mau-giay-to-co-quan',
+          templateData: {
+            fold: 'tri',
+            pages: [[{ t: 'p', text: 'Trang 1' }], [{ t: 'p', text: 'Trang 2' }]],
+          },
+        },
+      }),
+    );
+    expect(folded.match(/ev-paperclip/g)).toHaveLength(1);
+    expect(folded.match(/ev-fold-tri/g)).toHaveLength(2);
+    expect(folded.indexOf('ev-paperclip')).toBeLessThan(folded.indexOf('Trang 2'));
+  });
+
+  it('exposes FloorPlan fit toggle on desktop and AudioVideoTranscript waveform controls outside preview', async () => {
+    const { DocumentPreview } = await import('../DocumentPreview');
+    const planData = { plan: { title: 'Mặt bằng tầng 1', size: [10, 8], rooms: [{ name: 'Sảnh', x: 1, y: 1, w: 4, h: 4 }] } };
+    const planMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, { item: { template: 'mau-so-do-mat-bang', templateData: planData } }),
+    );
+    expect(planMarkup).toContain('Vừa khung');
+    expect(planMarkup).not.toContain('sm:hidden!');
+
+    const planPreview = renderToStaticMarkup(
+      createElement(DocumentPreview, {
+        item: { id: 'p1', code: 'EV30', title: 'Sơ đồ', template: 'mau-so-do-mat-bang', templateData: planData, assets: [] } as never,
+      }),
+    );
+    expect(planPreview).not.toMatch(/<(button|input|select|textarea|audio|video|a)[\s>]/);
+
+    const expires = Date.now() + 60_000;
+    const audioAsset = {
+      assetId: 'ev11-1',
+      category: 'audio' as const,
+      deliveryType: 'private_signed' as const,
+      deliveryUrl: `/api/sessions/s1/assets/ev11-1?expires=${expires}&token=${'a'.repeat(64)}`,
+      expiresAt: new Date(expires).toISOString(),
+      altText: 'EV011 audio',
+    };
+    const audioData = { m: { title: 'Ghi âm thử', dur: '00:42', lines: [['00:05', 'Nam', 'Alo']] } };
+    const audioMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: { template: 'mau-ghi-am-video', templateData: audioData, assets: [audioAsset] },
+      }),
+    );
+    expect(audioMarkup).toContain('<audio');
+    expect(audioMarkup).toContain('aria-label="Phát ghi âm"');
+    expect(audioMarkup).toContain('aria-label="Tua đoạn ghi âm"');
+    expect(audioMarkup).toContain('aria-label="Tốc độ phát"');
+
+    const audioPreview = renderToStaticMarkup(
+      createElement(DocumentPreview, {
+        item: { id: 'a1', code: 'EV11', title: 'Ghi âm', template: 'mau-ghi-am-video', templateData: audioData, assets: [audioAsset] } as never,
+      }),
+    );
+    expect(audioPreview).not.toMatch(/<(button|input|select|textarea|audio|video|a)[\s>]/);
+  });
 });

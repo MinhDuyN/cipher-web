@@ -11,6 +11,7 @@ import {
   getCaseAssetsForCode,
   getCaseMediaAssetsForCode,
   getPublicCaseAsset,
+  isEvidenceAssetUnlocked,
   listCaseAssets,
   listCaseMediaAssets,
   matchesEtag,
@@ -246,16 +247,190 @@ test('view gửi mức điểm trừ của vụ án, thiếu thì dùng đúng m
   assert.equal(s.score, score - penalty.wrong);
 });
 
-test('khi điểm về 0 thì vụ án chuyển sang trạng thái thua', () => {
+test('khi điểm về 0 thì dừng ở sàn 0 và vẫn chơi tiếp được', () => {
   const c = createSupplementEngineFixture();
   c.startScore = 250;
-  c.penalty = { wrong: 250 };
+  c.penalty = { wrong: 250, wrongEvidence: 100, hint: 50 };
+  c.stages[0].tasks[0].hints = ['Gợi ý kiểm thử'];
   const s = newState(c);
   const result = a.answer(c, s, { taskId: 't1', choice: 'break' });
   assert.equal(result.correct, false);
-  assert.equal(result.lost, true);
+  assert.equal(result.lost, undefined);
   assert.equal(s.score, 0);
-  assert.equal(view(c, s).lost, true);
+  assert.equal(view(c, s).lost, false);
+
+  a.hint(c, s);
+  assert.equal(s.score, 0);
+  assert.equal(view(c, s).stats.hintsUsed, 1);
+
+  const ok = a.answer(c, s, { taskId: 't1', choice: 'key' });
+  assert.equal(ok.correct, true);
+  assert.equal(ok.stageCleared, 0);
+  assert.equal(s.score, 200);
+});
+
+test('trả về wrongMessage khi sai mà không lộ trong view, đồng thời ghi nhận stats', () => {
+  const c = createSupplementEngineFixture();
+  c.folders[0].device = 'phone';
+  c.stages[0].tasks[0].wrongMessage = 'Chưa đúng hướng.';
+  c.stages[0].tasks[0].wrongFeedback = { break: 'Ổ khóa không hề có vết cạy.' };
+  c.stages[1].tasks[1].statements[0].wrongMessage = 'Biên bản này không bác được câu khai.';
+  c.stages[1].tasks[1].statements[0].wrongFeedback = { s1: 'Biên bản N1 chỉ ghi lại lời khai cũ.' };
+  c.stages[1].tasks[0].submitEvidence = { ids: ['s2'], min: 1 };
+  c.stages[1].tasks[0].wrongEvidenceMessage = 'Thiếu chứng cứ trực tiếp.';
+
+  const s = newState(c);
+  assert.equal(view(c, s).folders[0].device, 'phone');
+  assert.doesNotMatch(JSON.stringify(view(c, s)), /wrongMessage|wrongFeedback|Ổ khóa không hề|Thiếu chứng cứ trực tiếp/);
+
+  a.open(c, s, { folderId: 'hs1' });
+  assert.equal(a.answer(c, s, { taskId: 't1', choice: 'break' }).wrongMessage, 'Ổ khóa không hề có vết cạy.');
+  assert.equal(a.answer(c, s, { taskId: 't1', choice: 'other' }).wrongMessage, 'Chưa đúng hướng.');
+  assert.equal(view(c, s).stats.wrongCount, 2);
+  assert.equal(typeof view(c, s).stats.startedAt, 'number');
+  assert.equal(view(c, s).stats.finishedAt, null);
+
+  a.answer(c, s, { taskId: 't1', choice: 'key' });
+  a.open(c, s, { folderId: 'hs1' });
+  assert.equal(a.submit(c, s, { taskId: 't2', choice: 'nam', evidenceIds: ['s1'] }).wrongMessage, 'Thiếu chứng cứ trực tiếp.');
+  a.submit(c, s, { taskId: 't2', choice: 'nam', evidenceIds: ['s2'] });
+  assert.equal(
+    a.answer(c, s, { taskId: 't3', statement: 1, evidenceId: 's1' }).wrongMessage,
+    'Biên bản N1 chỉ ghi lại lời khai cũ.',
+  );
+  a.hint(c, s);
+  a.answer(c, s, { taskId: 't3', statement: 1, evidenceId: 's2' });
+
+  const finalView = view(c, s);
+  assert.equal(finalView.done, true);
+  assert.equal(finalView.stats.wrongCount, 4);
+  assert.equal(finalView.stats.hintsUsed, 1);
+  assert.equal(typeof finalView.stats.finishedAt, 'number');
+  assert.ok(finalView.stats.finishedAt >= finalView.stats.startedAt);
+});
+
+test('hỗ trợ 4 kiểu nhiệm vụ mới (verdict, timeline, fill, excerpt), không lộ đáp án và chấm đúng', () => {
+  const c = {
+    id: 'phase2-fixture',
+    title: 'Kiểm thử 4 cơ chế mới',
+    startScore: 1000,
+    penalty: { wrong: 100, wrongEvidence: 50, hint: 50 },
+    people: [
+      { id: 'nv1', name: 'Trần Minh', role: 'Nghi phạm', suspect: true, stage: 0 },
+      { id: 'nv2', name: 'Lê Hà', role: 'Nhân chứng', suspect: true, stage: 0 },
+    ],
+    folders: [],
+    evidence: [],
+    stages: [
+      {
+        title: 'Chặng tổng hợp',
+        tasks: [
+          {
+            id: 't-verdict',
+            type: 'verdict',
+            formCode: 'RS-03',
+            question: 'Đóng dấu từng nhận định sau',
+            claims: [
+              { id: 'c1', text: 'Cửa bị cạy từ ngoài.', answer: 'refuted' },
+              { id: 'c2', text: 'Đèn tắt lúc 22:00.', answer: 'proven' },
+              { id: 'c3', text: 'Minh đi một mình.', answer: 'unproven' },
+            ],
+            wrongFeedback: { c1: 'Kiểm tra lại bản ảnh ổ khóa.' },
+            wrongMessage: 'Có dấu chưa khớp.',
+            explain: 'Chỉ có mốc 22:00 được xác thực.',
+          },
+          {
+            id: 't-timeline',
+            type: 'timeline',
+            subtitle: 'Đêm 24/12',
+            question: 'Xếp đúng thẻ vào khung giờ',
+            slots: [
+              { id: 's1', time: '21:30', source: 'EV01' },
+              { id: 's2', time: '22:00', source: 'EV02' },
+            ],
+            cards: [
+              { id: 'card-a', label: 'Trần Minh rời phòng', personId: 'nv1' },
+              { id: 'card-b', label: 'Lê Hà nghe tiếng động', personId: 'nv2' },
+            ],
+            wrongFeedback: { s1: 'Mốc 21:30 chưa đúng người.' },
+            explain: 'Minh rời đi trước khi Hà nghe tiếng động.',
+          },
+          {
+            id: 't-fill',
+            type: 'fill',
+            formCode: 'ĐN-XM',
+            question: 'Điền phiếu đề nghị xác minh',
+            fields: [
+              { id: 'item', label: 'Vật bị mất', accept: ['Đồng hồ vàng'], placeholder: 'Ghi tên vật...' },
+              { id: 'who', label: 'Người giữ chìa', accept: ['Tran Minh'], match: 'includes' },
+            ],
+            wrongFeedback: { item: 'Xem lại biên bản kiểm kê.' },
+            explain: 'Chiếc đồng hồ vàng bị cất bởi Trần Minh.',
+          },
+          {
+            id: 't-excerpt',
+            type: 'excerpt',
+            question: 'Chọn trích đoạn mâu thuẫn',
+            excerpts: [
+              { id: 'e1', source: 'EV01', quote: 'Tôi ngủ say từ 21 giờ.' },
+              { id: 'e2', source: 'EV02', quote: 'Tôi ra sân lúc 21 giờ 30.' },
+            ],
+            answer: 'e2',
+            wrongFeedback: { e1: 'Câu này khớp với nhân chứng khác.' },
+            explain: 'Lời khai ra sân lúc 21:30 tự mâu thuẫn với camera.',
+          },
+        ],
+      },
+    ],
+    ending: [{ title: 'Kết', text: 'Hoàn tất.' }],
+  };
+  c.stages[0].tasks[1].slots[0].answer = 'card-a';
+  c.stages[0].tasks[1].slots[1].answer = 'card-b';
+
+  const s = newState(c);
+  // 1. verdict
+  const v1 = JSON.stringify(view(c, s));
+  assert.doesNotMatch(v1, /"refuted"|"proven"|"unproven"|"wrongFeedback"/);
+  assert.throws(() => a.answer(c, s, { taskId: 't-verdict', verdicts: { c1: 'refuted' } }), /đóng dấu đủ/);
+  const r1Bad = a.answer(c, s, { taskId: 't-verdict', verdicts: { c1: 'proven', c2: 'proven', c3: 'unproven' } });
+  assert.equal(r1Bad.correct, false);
+  assert.equal(r1Bad.wrongMessage, 'Kiểm tra lại bản ảnh ổ khóa.');
+  assert.equal(s.score, 950);
+  assert.equal(a.answer(c, s, { taskId: 't-verdict', verdicts: { c1: 'refuted', c2: 'proven', c3: 'unproven' } }).correct, true);
+
+  // 2. timeline
+  const v2 = JSON.stringify(view(c, s));
+  assert.doesNotMatch(v2, /"answer"/);
+  assert.throws(() => a.answer(c, s, { taskId: 't-timeline', placements: { s1: 'card-a', s2: 'card-a' } }), /một khung giờ/);
+  const r2Bad = a.answer(c, s, { taskId: 't-timeline', placements: { s1: 'card-b', s2: 'card-a' } });
+  assert.equal(r2Bad.correct, false);
+  assert.equal(r2Bad.wrongMessage, 'Mốc 21:30 chưa đúng người.');
+  assert.equal(a.answer(c, s, { taskId: 't-timeline', placements: { s1: 'card-a', s2: 'card-b' } }).correct, true);
+
+  // 3. fill
+  const v3 = JSON.stringify(view(c, s));
+  assert.doesNotMatch(v3, /"accept"|Đồng hồ vàng/);
+  assert.throws(() => a.answer(c, s, { taskId: 't-fill', fields: { item: '  ', who: 'Minh' } }), /điền đủ/);
+  const r3Bad = a.answer(c, s, { taskId: 't-fill', fields: { item: 'nhẫn bạc', who: 'Trần Minh' } });
+  assert.equal(r3Bad.correct, false);
+  assert.equal(r3Bad.wrongMessage, 'Xem lại biên bản kiểm kê.');
+  assert.equal(a.answer(c, s, { taskId: 't-fill', fields: { item: '  đồng  hồ  vang ', who: 'Ông Trần Minh' } }).correct, true);
+
+  // 4. excerpt
+  const v4 = JSON.stringify(view(c, s));
+  assert.doesNotMatch(v4, /"answer"/);
+  const r4Bad = a.answer(c, s, { taskId: 't-excerpt', choice: 'e1' });
+  assert.equal(r4Bad.correct, false);
+  assert.equal(r4Bad.wrongMessage, 'Câu này khớp với nhân chứng khác.');
+  assert.equal(a.answer(c, s, { taskId: 't-excerpt', choice: 'e2' }).stageCleared, 0);
+
+  const finalView = view(c, s);
+  assert.equal(finalView.done, true);
+  assert.equal(finalView.recaps[0].reviews.length, 4);
+  assert.match(finalView.recaps[0].reviews[0].conclusion, /Bị bác bỏ/);
+  assert.match(finalView.recaps[0].reviews[1].conclusion, /21:30: Trần Minh rời phòng/);
+  assert.match(finalView.recaps[0].reviews[2].conclusion, /Vật bị mất: Đồng hồ vàng/);
+  assert.match(finalView.recaps[0].reviews[3].conclusion, /EV02/);
 });
 
 test('bộ mẫu content/case-mau mở đúng chứng cứ theo stage, password, confront và chỉ chấm đáp án trên server', () => {
@@ -519,4 +694,63 @@ test('thiết bị báo khóa hay mở, giữ kín nội dung cho tới khi mở
   const opened = view(c, s);
   assert.equal(opened.devices[0].locked, false);
   assert.equal(opened.evidence.find(e => e.id === 's1').app, 'mail');
+});
+
+test('hồ sơ hậu truyện (epilogue) ẩn trước khi phá án và tự mở khi done === true', () => {
+  const c = createSupplementEngineFixture();
+  c.evidence.push({
+    id: 'ev_epi',
+    code: 'EV99',
+    folder: 'hs1',
+    epilogue: true,
+    type: 'document',
+    title: 'Lời khai bổ sung hậu truyện',
+  });
+  const s = newState(c);
+  const initialView = view(c, s);
+  assert.equal(initialView.progress.total, 1);
+  assert.equal(initialView.evidence.some(e => e.id === 'ev_epi'), false);
+  assert.equal(initialView.folders.find(f => f.id === 'hs1').sealed, 1);
+  assert.doesNotMatch(JSON.stringify(initialView), /ev_epi|Lời khai bổ sung hậu truyện/);
+  assert.equal(isEvidenceAssetUnlocked(s, 'ev_epi'), false);
+
+  a.open(c, s, { folderId: 'hs1' });
+  a.answer(c, s, { taskId: 't1', choice: 'key' });
+  assert.equal(view(c, s).progress.total, 2);
+  assert.equal(isEvidenceAssetUnlocked(s, 'ev_epi'), false);
+
+  a.answer(c, s, { taskId: 't2', choice: 'nam' });
+  a.open(c, s, { folderId: 'hs1' });
+  a.answer(c, s, { taskId: 't3', statement: 1, evidenceId: 's2' });
+
+  const finalView = view(c, s);
+  assert.equal(finalView.done, true);
+  assert.equal(finalView.progress.total, 3);
+  assert.equal(finalView.evidence.find(e => e.id === 'ev_epi')?.epilogue, true);
+  assert.equal(isEvidenceAssetUnlocked(s, 'ev_epi'), true);
+});
+
+test('intro-audio tách biệt khỏi ảnh intro-1 và phục vụ công khai qua getPublicCaseAsset', () => {
+  const contentDir = mkdtempSync(join(tmpdir(), 'cipher-intro-audio-'));
+  try {
+    mkdirSync(join(contentDir, 'demo', 'images'), { recursive: true });
+    mkdirSync(join(contentDir, 'demo', 'audio'), { recursive: true });
+    writeFileSync(join(contentDir, 'demo', 'images', 'demo_intro_01.jpg'), 'img');
+    writeFileSync(join(contentDir, 'demo', 'audio', 'demo_intro_01.mp3'), 'aud');
+
+    const images = listCaseAssets(contentDir, 'demo');
+    const media = listCaseMediaAssets(contentDir, 'demo');
+    assert.equal(images[0].assetId, 'intro-1');
+    assert.equal(media[0].assetId, 'intro-audio-1');
+    assert.equal(media[0].code, 'intro-audio');
+    assert.equal(media[0].mediaKind, 'audio');
+
+    const publicImage = getPublicCaseAsset(contentDir, 'demo', 'intro-1');
+    const publicAudio = getPublicCaseAsset(contentDir, 'demo', 'intro-audio-1');
+    assert.equal(publicImage?.mediaKind, 'image');
+    assert.equal(publicAudio?.mediaKind, 'audio');
+    assert.equal(getCaseMediaAssetsForCode(contentDir, 'demo', 'intro-audio').length, 1);
+  } finally {
+    rmSync(contentDir, { recursive: true, force: true });
+  }
 });

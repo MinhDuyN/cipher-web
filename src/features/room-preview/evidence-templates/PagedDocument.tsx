@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { DocTable, type TableLook } from './DocTable';
 import { NoteSheet } from './HandwrittenNotes';
 import { HighlightPage, ht } from './highlight';
-import { DocFooter, InkStamp, Letterhead, Paper, Signatures, type SealText } from './paper';
+import { DocFooter, InkStamp, Letterhead, Paper, Signatures, type PaperFold, type SealText } from './paper';
 
 export type Block = {
   t: string;
@@ -130,6 +130,7 @@ interface SheetProps {
   readonly seal?: SealText;
   /** Giấy ngả ố; `false` khi cơ quan nhà nước cấp. */
   readonly aged?: boolean;
+  readonly fold?: PaperFold;
   readonly page: Page;
   readonly pageNumber: number;
   readonly pageCount: number;
@@ -141,18 +142,18 @@ function splitLead(page: Page): { lead: Block | null; rest: Page } {
   return page[0]?.t === 'title' ? { lead: page[0], rest: page.slice(1) } : { lead: null, rest: page };
 }
 
-function OfficialSheet({ page, seal, aged, ...footer }: SheetProps) {
+function OfficialSheet({ page, seal, aged, fold, ...footer }: SheetProps) {
   return (
-    <Paper {...footer} className={aged ? 'ev-aged' : ''}>
+    <Paper {...footer} fold={fold} className={aged ? 'ev-aged' : ''}>
       <Blocks blocks={page} look="grid" seal={seal} />
     </Paper>
   );
 }
 
-function MedicalSheet({ page, seal, aged, ...footer }: SheetProps) {
+function MedicalSheet({ page, seal, aged, fold, ...footer }: SheetProps) {
   const { lead, rest } = splitLead(page);
   return (
-    <Paper {...footer} className={`border-t-8 border-paper-pen ${aged ? 'ev-aged' : ''}`}>
+    <Paper {...footer} fold={fold} className={`border-t-8 border-paper-pen ${aged ? 'ev-aged' : ''}`}>
       {lead && (
         <header className="mb-5 flex items-center gap-4 border-b-2 border-paper-pen pb-4">
           <svg viewBox="0 0 40 40" className="h-11 w-11 shrink-0 text-paper-pen" aria-hidden="true">
@@ -321,11 +322,13 @@ export function PagedDocument({
   pages,
   activePage,
   docCode,
+  fold,
 }: {
   template?: string;
   pages: readonly Page[];
   activePage?: number | null;
   docCode?: string;
+  fold?: PaperFold;
 }) {
   const seal = findSeal(template, pages);
   const aged = !isStatePaper(pages);
@@ -337,6 +340,7 @@ export function PagedDocument({
       docCode,
       seal,
       aged,
+      fold,
     }))
     .filter(({ pageNumber }) => activePage == null || pageNumber === activePage + 1);
 

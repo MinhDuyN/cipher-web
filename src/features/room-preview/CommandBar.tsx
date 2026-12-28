@@ -37,6 +37,7 @@ interface CommandBarProps {
   onOpenExit: () => void;
   submissionRequired: boolean;
   score: number;
+  progress?: { readonly viewed: number; readonly total: number };
   notebookOpen: boolean;
   notebookCount: number;
   onToggleNotebook: () => void;
@@ -107,6 +108,7 @@ export function CommandBar({
   onOpenExit,
   submissionRequired,
   score,
+  progress,
   notebookOpen,
   notebookCount,
   onToggleNotebook,
@@ -171,6 +173,15 @@ export function CommandBar({
             )}
           </div>
         </div>
+
+        {progress && progress.total > 0 && (
+          <p
+            className="hidden shrink-0 items-center rounded-md border border-hairline-strong bg-charcoal px-2.5 py-1 font-mono text-xs font-medium text-ink-secondary lg:inline-flex"
+            title="Tiến độ đọc tài liệu"
+          >
+            Đã xem {progress.viewed}/{progress.total}
+          </p>
+        )}
 
         <p
           key={score}

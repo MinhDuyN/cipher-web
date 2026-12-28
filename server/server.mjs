@@ -113,7 +113,7 @@ const publicCase = c => {
     coverAssetUrl: coverRef?.deliveryUrl,
     featured: Boolean(c.public?.featured), tags: c.public?.tags ?? [], metrics: {
       characterCount: c.people?.length ?? 0, missionCount: c.stages?.length ?? 0,
-      evidenceCount: c.evidence?.length ?? 0, estimatedDuration: c.public?.estimatedDuration ?? '30–45 phút',
+      evidenceCount: c.evidence?.filter(e => !e.epilogue).length ?? 0, estimatedDuration: c.public?.estimatedDuration ?? '30–45 phút',
     }, publicBriefing: c.public?.publicBriefing ?? [], investigationScope: c.public?.investigationScope ?? [],
     publicCharacters, playModesNotice: c.public?.playModesNotice ?? {
       supportedNow: 'Chơi ngay', guestNote: 'Không cần đăng ký.', accountNote: 'Tiến trình theo phiên chơi.',
@@ -180,6 +180,9 @@ const caseUiAssets = (c, state, sessionId) => ({
   ),
   intro: getCaseAssetsForCode(content, c.id, 'intro').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · mở đầu ${index + 1}`),
+  ),
+  introAudio: getCaseMediaAssetsForCode(content, c.id, 'intro-audio').map((asset, index) =>
+    publicAssetRef(asset, 'audio', `${c.title} · ghi âm mở đầu ${index + 1}`),
   ),
   transitions: getCaseAssetsForCode(content, c.id, 'transition').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · chuyển cảnh ${index + 1}`),

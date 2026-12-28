@@ -91,6 +91,7 @@ export type PlayerEvidenceDTO =
       timestampLabel: string;
       contentMarkdown: string;
       isVictim?: boolean;
+      epilogue?: boolean;
       template?: string;
       templateData?: unknown;
       /** Thiết bị chứa tài liệu và ứng dụng để mở nó; thiếu thì là giấy tờ thường. */

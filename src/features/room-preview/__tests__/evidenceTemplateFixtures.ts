@@ -69,4 +69,35 @@ export const UNUSED_TEMPLATE_FIXTURES: Record<string, unknown> = {
       ]],
     },
   },
+  'mau-bang-tinh': {
+    sheet: {
+      fileName: 'so-chi-tieu-thang-11.xlsx',
+      sheetName: 'Chi tiêu',
+      activeCell: 'C3',
+      formula: '=SUM(C2:C3)',
+      columns: ['Ngày', 'Khoản mục', 'Số tiền', 'Ghi chú'],
+      rows: [
+        ['18/11', 'Bảo trì cửa từ', '1.200.000', 'Hóa đơn đủ'],
+        ['21/11', 'Thanh toán tiền mặt', '18.500.000', 'Thiếu chứng từ'],
+      ],
+      highlightCells: ['C3'],
+      note: 'Tệp trích xuất từ thư mục Tạm.',
+    },
+  },
+  'mau-bai-bao': {
+    article: {
+      paperName: 'BÁO ĐÔ THỊ MẪU',
+      section: 'Thời sự',
+      date: '14/05/2016',
+      issue: 'Số 412',
+      headline: 'Cháy kho vật tư cũ bên bờ sông trong đêm mưa',
+      subhead: 'Ngọn lửa bùng phát lúc rạng sáng khiến nhiều hồ sơ lưu trữ bị thiêu rụi.',
+      byline: 'Phóng viên Trần B',
+      paragraphs: [
+        'Khoảng 2 giờ sáng ngày 13/05/2016, người dân sống gần khu vực bến cũ phát hiện khói đen bốc lên từ nhà kho số 4.',
+        'Lực lượng cứu hỏa đã có mặt sau 15 phút và khống chế đám cháy trước khi lan sang khu dân cư liền kề.',
+      ],
+      note: 'Bản cắt lưu trong hộc bàn làm việc.',
+    },
+  },
 };
