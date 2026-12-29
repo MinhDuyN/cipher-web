@@ -8,6 +8,15 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/licorice':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/mynerve':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/oooh-baby':
+        specifier: ^6.0.1
+        version: 6.0.1
       lucide-react:
         specifier: ^0.511.0
         version: 0.511.0(react@19.3.1)
@@ -317,8 +326,17 @@ packages:
   '@fontsource/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
 
+  '@fontsource/licorice@6.0.1':
+    resolution: {integrity: sha512-01vcv5rvkmIAEy49WHTX94HffpvuEFdZggWrZef1LLP+0f1uq0iYQymFTIHpktSoH1XFB+Q/vGWLq3saAKuk0w==}
+
+  '@fontsource/mynerve@6.0.1':
+    resolution: {integrity: sha512-2M2E3AOlCo+nhSEvLjS+AsddPCu1q4XzZISRNTQxGrnjN4P4wuscsz3fuSxXvbjzjx9qZ96ZhGwQwjsbcbATTA==}
+
   '@fontsource/noto-serif@5.3.1':
     resolution: {integrity: sha512-jcyHu5i85asa4Vy7wo80f54W1qHqc5fDon2xbxBkM3yRkVn4KEsuTAOXPmRbvTH3D7ZSASl0Hz5d7/I24yVjLA==}
+
+  '@fontsource/oooh-baby@6.0.1':
+    resolution: {integrity: sha512-iu4W9b2pBiFGIjcJkC8mlyVuaieh8AX7YOZOfbg7I7ARUBkfYaORwzJX+MocbJv9EY6jnrb8N0FPT75C9SNIaA==}
 
   '@fontsource/patrick-hand@5.3.1':
     resolution: {integrity: sha512-09gcMbAZtSC6L2zNQbG8gzk/F/899zlTAHTaKZk0J3YepQf0q1XLgWlWztijKfXyg/wTOG2psBgsMd+aPMAkAw==}
@@ -1281,7 +1299,13 @@ snapshots:
 
   '@fontsource/jetbrains-mono@5.3.1': {}
 
+  '@fontsource/licorice@6.0.1': {}
+
+  '@fontsource/mynerve@6.0.1': {}
+
   '@fontsource/noto-serif@5.3.1': {}
+
+  '@fontsource/oooh-baby@6.0.1': {}
 
   '@fontsource/patrick-hand@5.3.1': {}
 

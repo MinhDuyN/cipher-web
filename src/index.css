@@ -754,7 +754,6 @@
 /* Mở đầu như phim. */
 @keyframes intro-push { from { transform: scale(1); } to { transform: scale(1.14); } }
 .intro-push { animation: intro-push 22s ease-out both; }
-.intro-push-poster { transform-origin: 74% 34%; animation: intro-push 16s ease-out both; }
 @keyframes intro-boot { 0% { opacity: 0; } 30% { opacity: 0.7; } 42% { opacity: 0.15; } 100% { opacity: 1; } }
 .intro-boot { animation: intro-boot 900ms linear both; }
 @keyframes intro-pop { from { opacity: 0; transform: translateY(28px) scale(0.94); } }
@@ -848,7 +847,6 @@
   .score-bump,
   .story-line-enter,
   .intro-push,
-  .intro-push-poster,
   .intro-boot,
   .intro-pop,
   .intro-photo,
@@ -879,4 +877,107 @@
   0%, 100% { transform: translateX(0); }
   18%, 54%, 82% { transform: translateX(-7px); }
   36%, 70%, 94% { transform: translateX(7px); }
+}
+
+/* Giấy tờ chụp bằng điện thoại. Mọi cỡ tính theo bề ngang tờ giấy, nên phóng to thu nhỏ vẫn khớp dòng kẻ. */
+.paper-photo {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5%;
+  background: linear-gradient(118deg, #6d5138, #4a3524 55%, #35261a);
+}
+
+.paper-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at 28% 14%, rgb(255 246 222 / 0.2), transparent 60%),
+    linear-gradient(142deg, transparent 52%, rgb(22 14 6 / 0.34));
+}
+
+.paper-sheet {
+  position: relative;
+  background-color: #eceae4;
+  background-size: 100% 100%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 6px 12px 26px rgb(0 0 0 / 0.5);
+}
+
+.paper-scale {
+  mix-blend-mode: multiply;
+  container-type: inline-size;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.paper-sheet-ruled {
+  aspect-ratio: 536 / 684;
+  background-image: url("/textures/giay-ke.webp");
+}
+
+.paper-sheet-plain {
+  aspect-ratio: 1000 / 1440;
+  background-image: url("/textures/giay-trang.webp");
+}
+
+.paper-lines {
+  padding: 6.4cqw 3.5cqw 0 18cqw;
+  line-height: 6.575cqw;
+  filter: url("#net-muc");
+}
+
+.paper-form {
+  position: relative;
+  height: 144cqw;
+  padding: 7cqw 7cqw 9cqw;
+  font-family: var(--font-dossier);
+  font-size: 2.35cqw;
+  line-height: 1.5;
+  color: #22314f;
+}
+
+.paper-pen { color: #20357c; mix-blend-mode: multiply; }
+.paper-pencil { color: #54524e; opacity: 0.9; mix-blend-mode: multiply; }
+
+.hand-vy { font-family: "Mynerve", var(--font-handwriting); font-size: 4.6cqw; }
+.hand-le { font-family: "Oooh Baby", var(--font-handwriting); font-size: 4.7cqw; font-weight: 400; -webkit-text-stroke: 0.09cqw currentColor; }
+.hand-thu { font-family: "Licorice", var(--font-handwriting); font-size: 5.8cqw; -webkit-text-stroke: 0.06cqw currentColor; }
+.hand-bacsi { font-family: var(--font-pen); font-size: 5cqw; line-height: 3.9cqw; }
+.paper-form .hand-thu { font-size: 4.6cqw; }
+
+/* Chiều cao dòng chỉ lấy theo đoạn văn, không theo từng kiểu chữ, nên dòng nào cũng khớp dòng kẻ. */
+.paper-lines p > span:not(.paper-signature),
+.paper-lines span span { line-height: 0; }
+.paper-sign > span:not(.paper-signature),
+.paper-signs p > span:not(.paper-signature) { line-height: 6.575cqw !important; }
+
+.paper-title { text-align: center; }
+.paper-title > span { font-size: 6cqw; }
+.paper-text { text-indent: 5cqw; }
+.paper-date { text-align: right; }
+.paper-sign { margin-left: 30cqw; text-align: center; }
+.paper-sign > span, .paper-signs p > span { display: block; }
+.paper-signs { display: flex; justify-content: space-around; gap: 3cqw; text-align: center; }
+.paper-signature { white-space: nowrap; font-size: 6.8cqw; line-height: 13.15cqw; transform: rotate(-4deg); }
+.paper-form .paper-signature { display: block; font-size: 7cqw; line-height: 8cqw; }
+.paper-margin { margin-left: -12cqw; margin-top: 6.575cqw; transform: rotate(-1.5deg); }
+.paper-field { display: flex; gap: 1.6cqw; align-items: baseline; margin-top: 0.8cqw; }
+.paper-field dt { flex-shrink: 0; }
+.paper-field dd { flex: 1; min-width: 0; border-bottom: 1px dotted #22314f; line-height: 3.9cqw; }
+.paper-corner { position: absolute; left: 6cqw; bottom: 5cqw; width: 42cqw; line-height: 4.6cqw; transform: rotate(-5deg); }
+.paper-lines p.paper-received > span { line-height: 3.6cqw; }
+.paper-received {
+  width: fit-content;
+  margin-left: 2cqw;
+  padding: 1cqw 2.4cqw;
+  border: 0.5cqw solid #a62a2a;
+  color: #a62a2a;
+  font: 700 2.5cqw/3.6cqw var(--font-sans);
+  text-align: center;
+  opacity: 0.82;
+  transform: rotate(-6deg);
+  mix-blend-mode: multiply;
 }

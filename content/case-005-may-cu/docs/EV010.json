@@ -141,18 +141,25 @@
         {
           "t": "msg",
           "from": "them",
-          "text": "Hồi đó chị có làm cái đơn. Chị gửi cưng coi cho biết đầu đuôi\n[Tệp: Don to cao 14-11.pdf]",
-          "time": "13:41"
+          "text": "Hồi đó chị có làm cái đơn. Chị gửi cưng coi cho biết đầu đuôi",
+          "time": "13:41",
+          "file": "Don to cao 14-11.pdf"
         },
         {
           "t": "msg",
           "from": "me",
-          "text": "Tối nay lại có hình mới nè chị\n[Hình: chụp màn hình thư mục Ảnh]",
-          "time": "21:15"
+          "text": "Tối nay lại có hình mới nè chị",
+          "time": "21:15",
+          "attachmentEvidenceId": "ev014",
+          "attachmentIndex": 1
         },
         {
           "t": "day",
           "text": "Thứ năm, 10/12/2026"
+        },
+        {
+          "t": "sys",
+          "text": "05:46 · Cuộc gọi nhỡ từ Chị Lệ"
         },
         {
           "t": "msg",

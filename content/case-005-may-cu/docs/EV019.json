@@ -15,6 +15,10 @@
           "text": "Chủ nhật, 13/12/2026"
         },
         {
+          "t": "sys",
+          "text": "12:16 · Cuộc gọi đi, không ai nghe"
+        },
+        {
           "t": "msg",
           "from": "me",
           "text": "Chị Vy ơi em tên Yên. Em có vài chuyện về chị Thư muốn hỏi chị",
@@ -93,8 +97,16 @@
         {
           "t": "msg",
           "from": "them",
-          "text": "Tui có viết giấy mượn đàng hoàng nha. Đừng nói tui ăn chung\n[Hình: giấy mượn tiền, 11/11/2025, Trần Khánh Vy ký]",
-          "time": "14:42"
+          "text": "Tui có viết giấy mượn đàng hoàng nha. Đừng nói tui ăn chung",
+          "time": "14:42",
+          "paper": {
+            "title": "Giấy mượn tiền",
+            "lines": [
+              "Tôi tên Trần Khánh Vy, có mượn của chị ruột là Trần Khánh Thư số tiền 20.000.000đ (hai mươi triệu đồng).",
+              "Long Thủy, ngày 11/11/2025"
+            ],
+            "sign": "Trần Khánh Vy", "hand": "vy"
+          }
         },
         {
           "t": "msg",
@@ -159,6 +171,10 @@
           "from": "them",
           "text": "Coi chưa",
           "time": "02:14"
+        },
+        {
+          "t": "sys",
+          "text": "02:16 · Cuộc gọi nhỡ từ Vy"
         }
       ]
     }

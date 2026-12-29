@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Headphones, Pause, Play, Search, SkipForward } from 'lucide-react';
+import { ArrowRight, Headphones, Pause, Play, SkipForward } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import { Button } from '@/components/ui/Button';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
@@ -14,7 +14,6 @@ import { WindowsIcon } from './windowsIcons';
 /** Nhạc nền nhỏ lại khi có người đọc. */
 const DUCKED_BGM = 0.1;
 const GAP_AFTER_VOICE_MS = 450;
-const TYPING_MS = 1400;
 
 /** Chưa có tệp giọng đọc thì phụ đề đứng đủ lâu để đọc hết. */
 export const readingMs = (text: string): number => Math.max(2600, 1100 + text.length * 62);
@@ -100,7 +99,7 @@ function PhotoWindow({ url, title, order, fresh }: { url: string | null; title: 
     >
       <figcaption className="flex h-9 shrink-0 items-center gap-2 px-3 text-sm">
         <WindowsIcon name="photos" className="h-4.5 w-4.5" />
-        <span className="truncate">Điện thoại của Thư – Ảnh</span>
+        <span className="truncate">Điện thoại đã kết nối – Ảnh</span>
       </figcaption>
       <AssetImage
         src={url}
@@ -112,48 +111,12 @@ function PhotoWindow({ url, title, order, fresh }: { url: string | null; title: 
   );
 }
 
-function SearchWindow({ query, result }: { query: string; result?: UnlockedPlayerEvidenceDTO }) {
-  const [typed, setTyped] = useState(0);
-  useEffect(() => {
-    const timer = window.setInterval(
-      () => setTyped((count) => Math.min(query.length, count + 1)),
-      TYPING_MS / query.length,
-    );
-    return () => window.clearInterval(timer);
-  }, [query]);
-  return (
-    <div className="intro-pop absolute inset-x-[4%] top-[6%] mx-auto flex h-[70%] max-w-[900px] flex-col overflow-hidden rounded-[8px] bg-white font-sans text-[#1b1f24] shadow-[0_0_0_1px_rgb(0_0_0/0.35),0_24px_60px_rgb(0_0_0/0.55)]">
-      <p className="flex h-10 shrink-0 items-center gap-2 bg-[#eaeef3] px-3 text-sm">
-        <WindowsIcon name="web" className="h-4.5 w-4.5" />
-        Tìm kiếm – Trình duyệt
-      </p>
-      <div className="p-5 sm:p-8">
-        <p className="flex min-h-12 items-center gap-3 rounded-full border border-[#b9c1ca] px-5 text-lg">
-          <Search className="h-5 w-5 shrink-0 text-[#4f5a66]" aria-hidden="true" />
-          <span className="truncate">
-            {query.slice(0, typed)}
-            <span className="intro-caret ml-px inline-block h-5 w-0.5 translate-y-1 bg-[#0067c0]" />
-          </span>
-        </p>
-        {typed >= query.length && result && (
-          <div className="story-line-enter mt-7">
-            <p className="text-sm text-[#4f5a66]">{String((result.templateData as { url?: unknown } | undefined)?.url ?? '')}</p>
-            <p className="mt-0.5 text-[22px] leading-8 text-[#1a4fb4]">{result.title}: {query}</p>
-            <p className="mt-1 text-base leading-6">{result.summary}</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 interface LaptopIntroProps {
   sessionId: string;
   title: string;
   lines: readonly IntroLine[];
   audio?: readonly PublicPlayerAssetRef[];
   roomAsset?: PublicPlayerAssetRef;
-  posterAsset?: PublicPlayerAssetRef;
   desktop: DesktopSetup;
   /** Tài liệu trong máy, để màn hình trong phim giống hệt màn hình lúc chơi. */
   items: readonly UnlockedPlayerEvidenceDTO[];
@@ -171,7 +134,6 @@ export function LaptopIntro({
   lines,
   audio,
   roomAsset,
-  posterAsset,
   desktop,
   items,
   locks,
@@ -188,7 +150,6 @@ export function LaptopIntro({
   const loadedRef = useRef(-1);
   const frameRef = useDialogFocus<HTMLDivElement>(onDone);
   const [roomUrl] = useState(() => (roomAsset ? getValidatedAssetDeliveryUrl(roomAsset) : null));
-  const [posterUrl] = useState(() => (posterAsset ? getValidatedAssetDeliveryUrl(posterAsset) : null));
 
   const line = lines[index]!;
   const scene = line.scene ?? 'room';
@@ -260,7 +221,7 @@ export function LaptopIntro({
   };
   const clock = [...lines.slice(0, index + 1)].reverse().find((entry) => entry.at)?.at;
   const newDay = scene === 'photo' && photos.length > 1;
-  const onLaptop = scene === 'desktop' || scene === 'photo' || scene === 'search';
+  const onLaptop = scene === 'desktop' || scene === 'photo';
   const sender = characters.find((item) => item.id === `char-${line.person}`)?.assets[0];
 
   return (
@@ -281,10 +242,9 @@ export function LaptopIntro({
 
       {!onLaptop && (
         <AssetImage
-          key={scene === 'poster' ? 'poster' : 'room'}
-          src={scene === 'poster' ? posterUrl : roomUrl}
+          src={roomUrl}
           alt=""
-          className={`absolute inset-0 h-full w-full object-cover ${scene === 'poster' ? 'intro-push-poster object-[78%_30%]' : started ? 'intro-push object-[62%_30%]' : 'object-[62%_30%]'}`}
+          className={`absolute inset-0 h-full w-full object-cover object-[62%_30%] ${started ? 'intro-push' : ''}`}
           fallback={null}
         />
       )}
@@ -306,18 +266,14 @@ export function LaptopIntro({
             onCloseLock={() => {}}
             onShutDown={() => {}}
           />
-          {scene !== 'search' &&
-            photos.map((entry, order) => (
-              <PhotoWindow
-                key={`${entry.evidence}-${entry.photo}`}
-                {...photoOf(entry)}
-                order={order}
-                fresh={entry === line}
-              />
-            ))}
-          {scene === 'search' && (
-            <SearchWindow query={line.query ?? ''} result={items.find((item) => item.id === line.evidence)} />
-          )}
+          {photos.map((entry, order) => (
+            <PhotoWindow
+              key={`${entry.evidence}-${entry.photo}`}
+              {...photoOf(entry)}
+              order={order}
+              fresh={entry === line}
+            />
+          ))}
           {scene === 'photo' && <div key={index} className="intro-flash absolute inset-0 bg-white" />}
           {newDay && <div key={`day-${index}`} className="intro-day absolute inset-0 bg-black" />}
         </div>

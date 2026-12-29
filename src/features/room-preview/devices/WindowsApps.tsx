@@ -5,6 +5,7 @@ import type { PlayerAssetRef, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { ht } from '../evidence-templates/highlight';
 import { readParts } from './deviceData';
+import { MissingPersonPage } from './MissingPersonPage';
 import { portraitFor } from './portraits';
 
 interface WindowsPhoto {
@@ -206,28 +207,6 @@ export function WindowsPhotos({
   );
 }
 
-/** Danh bạ: thẻ của từng người trong vụ. */
-export function WindowsPeople({ item }: { item: UnlockedPlayerEvidenceDTO }) {
-  const [name = item.title, ...details] = item.contentMarkdown.split(' · ');
-  const portrait = item.assets[0];
-  return (
-    <div className="mx-auto flex max-w-[620px] flex-col items-center gap-6 px-5 py-8 font-sans text-[#1b1f24] sm:flex-row sm:items-start sm:px-8">
-      <AssetImage
-        src={portrait ? getValidatedAssetDeliveryUrl(portrait) : null}
-        alt={`Chân dung ${name}`}
-        className="aspect-[3/4] w-56 shrink-0 rounded-[8px] object-cover"
-        fallback={<span className="flex aspect-[3/4] w-56 shrink-0 items-center justify-center rounded-[8px] bg-[#dfe4ea] text-6xl font-semibold text-[#4f5a66]">{name.trim().split(/\s+/).at(-1)?.charAt(0)}</span>}
-      />
-      <div className="text-center sm:pt-3 sm:text-left">
-        <h3 className="text-[28px] leading-9 font-semibold">{name}</h3>
-        <ul className="mt-3 space-y-1.5 text-lg leading-7">
-          {details.map((detail) => <li key={detail}>{detail}</li>)}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
 /** Ghi chú: mỗi ngày một tờ. Bảng ba cột là trang dùng chung, ghi rõ dòng nào viết từ máy nào. */
 export function WindowsNotes({ data, assets = [] }: { data: any; assets?: readonly PlayerAssetRef[] }) {
   const pages: any[] = data?.data?.pages ?? data?.pages ?? [];
@@ -337,7 +316,7 @@ export function WindowsSettings({ data }: { data: any }) {
 }
 
 /** Trang mở trong trình duyệt: bài báo, thông báo của xã phường, bài đăng tìm người, bảng đăng công khai. */
-export function WindowsWeb({ data, people = [] }: { data: any; people?: readonly UnlockedPlayerEvidenceDTO[] }) {
+export function WindowsWeb({ data, assets = [], people = [] }: { data: any; assets?: readonly PlayerAssetRef[]; people?: readonly UnlockedPlayerEvidenceDTO[] }) {
   const site = String(data?.url ?? '').split('/')[0]?.replace(/\.example$/, '') ?? '';
   const record = data?.data ?? data ?? {};
   const article = record.article;
@@ -365,31 +344,6 @@ export function WindowsWeb({ data, people = [] }: { data: any; people?: readonly
       </table>
     </div>
   );
-  const missing = (sub: unknown) => {
-    const person = people.find((entry) => String(sub ?? '').startsWith(entry.title.split(' · ')[0]!));
-    return person?.assets[0] ? (
-      <AssetImage src={getValidatedAssetDeliveryUrl(person.assets[0])} alt={`Ảnh ${person.title.split(' · ')[0]}`} className="mt-4 block w-[280px] max-w-full" fallback={null} />
-    ) : null;
-  };
-  /** Dòng dạng "Tên: lời" nằm sau tiêu đề bình luận. */
-  const comment = (text: string, index: number) => {
-    const [, name = '', words = text] = /^([^:]{2,40}): (.*)$/s.exec(text) ?? [];
-    const face = portraitFor(name, people.filter((entry) => entry.title.startsWith(name)));
-    const letter = <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7a8b9c] font-semibold text-white" aria-hidden="true">{name.charAt(0)}</span>;
-    return (
-      <div key={index} className="flex items-start gap-2.5">
-        {face ? <AssetImage src={getValidatedAssetDeliveryUrl(face)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-top" fallback={letter} /> : letter}
-        <p className="rounded-[14px] bg-[#eef1f4] px-3.5 py-2 leading-[23px]">
-          <span className="block text-[15px] font-semibold">{name}</span>
-          {ht(words)}
-        </p>
-      </div>
-    );
-  };
-  const renderPage = (page: any[]) => {
-    const start = page.findIndex((entry) => entry?.t === 'h' && /^Bình luận/.test(String(entry.text)));
-    return page.map((entry, index) => (start >= 0 && index > start && entry?.t === 'p' ? comment(String(entry.text), index) : block(entry, index)));
-  };
   const block = (entry: any, index: number) => {
     switch (entry?.t) {
       case 'letterhead':
@@ -403,7 +357,6 @@ export function WindowsWeb({ data, people = [] }: { data: any; people?: readonly
           <div key={index}>
             <h3 className="text-[26px] leading-8 font-bold">{ht(entry.text)}</h3>
             {entry.sub && <p className="mt-1 text-lg leading-[26px]">{ht(entry.sub)}</p>}
-            {missing(entry.sub)}
           </div>
         );
       case 'h':
@@ -414,6 +367,11 @@ export function WindowsWeb({ data, people = [] }: { data: any; people?: readonly
         return <p key={index}>{ht(entry?.text)}</p>;
     }
   };
+  const notice = pages[0]?.find((entry) => entry?.t === 'title' && entry.facts);
+  if (notice) {
+    const missing = portraitFor(String(notice.sub).split(',')[0]!, people);
+    return <MissingPersonPage site={site} blocks={pages[0]!} assets={assets.length > 0 ? assets : missing ? [missing] : []} people={people} />;
+  }
   const sheet = 'space-y-3 bg-white px-5 py-6 shadow-[0_0_0_1px_rgb(0_0_0/0.08)] sm:rounded-[8px] sm:px-8';
 
   return (
@@ -442,7 +400,7 @@ export function WindowsWeb({ data, people = [] }: { data: any; people?: readonly
           </article>
         )}
         {pages.map((page, index) => (
-          <article key={index} className={sheet}>{renderPage(page)}</article>
+          <article key={index} className={sheet}>{page.map(block)}</article>
         ))}
         {rows.length > 0 && (
           <article className={sheet}>

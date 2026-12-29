@@ -869,15 +869,54 @@ test('mục nằm trong máy Windows khóa riêng, và máy không báo trước
   c.stages[0].goals = ['Việc một'];
   c.folders.push({ id: 'nm', code: 'NM', title: 'Nắng Mai', device: 'laptop', within: 'hs1', app: 'files', password: '1806', passwordHint: 'Gợi ý' });
   c.evidence.push({ id: 's3', code: 'EV03', folder: 'nm', stage: 1, type: 'document', title: 'Sổ' });
+  c.evidence.push({ id: 'nv', code: 'NV01', folder: 'hs1', stage: 0, type: 'character', title: 'Khôi', contact: { phone: '0900', calls: [
+    { stage: 0, at: '05/12/2026 14:05', kind: 'out' }, { stage: 1, at: '11/12/2026 20:16', kind: 'missed' },
+  ] } });
   const s = newState(c);
+  s.revealed.push('nv');
+  const contactOf = () => view(c, s).evidence.find(e => e.id === 'nv').templateData.contact;
+  assert.deepEqual(contactOf().calls, [{ at: '05/12/2026 14:05', kind: 'out' }]);
   const [host, nested] = view(c, s).devices;
   assert.deepEqual(host.desktop, { user: 'Thư', clock: '07/12/2026 21:35', goals: ['Việc một'], stage: 0, notices: [c.folders[0].desktop.notices[0]] });
   assert.deepEqual([nested.within, nested.app, nested.locked, nested.pending], ['hs1', 'files', true, true]);
   // Chưa tới lúc thì chưa cho biết gợi ý mật khẩu.
   assert.equal(JSON.stringify(view(c, s)).includes('Gợi ý'), false);
   s.stage = 1;
+  assert.equal(contactOf().calls.length, 2);
   const later = view(c, s).devices;
   assert.equal(later[0].desktop.notices.length, 2);
   assert.equal(later[0].desktop.clock, '11/12/2026 20:50');
   assert.equal('pending' in later[1], false);
+});
+
+test('gợi ý đến từ người quen và trang tìm được, và chỉ lộ sau khi hỏi', () => {
+  const c = createSupplementEngineFixture();
+  c.penalty = { wrong: 100, wrongEvidence: 50, hint: 50 };
+  c.talk = [{ person: 'nv06', name: 'Khôi', stages: [0], evidence: [], small: ['Anh chịu á em'] }];
+  c.stages[0].tasks[0].hints = [
+    { via: 'chat', person: 'nv06', ask: 'Trang trình duyệt bị tắt mở lại được hông anh?', reply: ['Được chớ', 'Bấm khôi phục'] },
+    { via: 'search', query: 'ảnh cưới của ai', title: 'Tìm chủ ảnh cưới', answers: [['Ba Khía', 'Phóng to phông nền']] },
+  ];
+  const s = newState(c), start = s.score;
+  const before = JSON.stringify(view(c, s));
+  assert.equal(before.includes('Bấm khôi phục') || before.includes('Phóng to'), false);
+  assert.equal(view(c, s).task.leadsLeft, 2);
+  assert.throws(() => a.hint(c, s), /Hết gợi ý/);
+
+  a.message(c, s, { person: 'nv06', text: 'chào anh' });
+  assert.equal(s.score, start);
+  assert.equal(view(c, s).talk[0].messages.at(-1).text, 'Anh chịu á em');
+  a.message(c, s, { person: 'nv06', text: 'trình duyệt tắt rồi mở lại sao' });
+  assert.equal(s.score, start - 50);
+  assert.deepEqual(view(c, s).talk[0].messages.slice(-2).map(m => m.text), ['Được chớ', 'Bấm khôi phục']);
+  assert.deepEqual(view(c, s).talk[0].suggestions, []);
+  assert.throws(() => a.message(c, s, { person: 'nv01', text: 'alo' }), /Chưa nhắn được/);
+
+  a.search(c, s, { query: 'thời tiết hôm nay' });
+  assert.equal(view(c, s).search.found.length, 0);
+  a.search(c, s, { query: 'ảnh cưới của ai' });
+  a.search(c, s, { query: 'ảnh cưới của ai' });
+  assert.equal(view(c, s).search.found.length, 1);
+  assert.equal(s.score, start - 100);
+  assert.equal('leadsLeft' in view(c, s).task, false);
 });

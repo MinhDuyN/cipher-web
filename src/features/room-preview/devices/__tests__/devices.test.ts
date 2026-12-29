@@ -6,6 +6,7 @@ import { EvidenceTemplateDocument } from '../../EvidenceTemplateDocument';
 import { BankApp } from '../BankApp';
 import { CameraArchive } from '../CameraArchive';
 import { ChatDesktopApp } from '../ChatDesktopApp';
+import { ContactsApp, readContact } from '../ContactsApp';
 import { DeviceDock } from '../DeviceDock';
 import { DeviceModal } from '../DeviceModal';
 import { PhoneLockScreen } from '../PhoneLockScreen';
@@ -286,7 +287,7 @@ describe('vụ chơi trọn trong laptop', () => {
     contentMarkdown: 'Phan Đình Khôi · Chủ tiệm máy cũ · 27 tuổi',
   } as unknown as UnlockedPlayerEvidenceDTO;
   const shell = {
-    notebookCount: 2, onOpenNotebook: () => {}, volume: 0.5, onVolumeChange: () => {},
+    talk: [], onSendMessage: async () => {}, onSearchWeb: async () => {}, notebookCount: 2, onOpenNotebook: () => {}, volume: 0.5, onVolumeChange: () => {},
     task: { label: 'Câu 1/4', question: 'Tiền đi đâu?', action: 'Trả lời', onAction: () => {} },
   };
   const show = (openItem: UnlockedPlayerEvidenceDTO | null) =>
@@ -312,5 +313,65 @@ describe('vụ chơi trọn trong laptop', () => {
     expect(voiceForLine(audio, 0)).toBeUndefined();
     expect(readingMs('Một câu rất dài '.repeat(6))).toBeGreaterThan(readingMs('Ngắn'));
     expect(isCinematicIntro([{ speaker: 'A', text: 'B' }])).toBe(false);
+  });
+});
+
+describe('danh bạ và ảnh trong tin nhắn', () => {
+  const contact = {
+    contact: {
+      phone: '0900 000 022',
+      calls: [
+        { at: '05/12/2026 21:42', kind: 'missed' },
+        { at: '07/12/2026 15:52', kind: 'in', minutes: 1 },
+        { at: '05/12/2026 22:31', kind: 'out' },
+      ],
+    },
+  };
+
+  it('xếp cuộc gọi mới nhất lên đầu và ghi rõ chiều gọi', () => {
+    expect(readContact(contact).calls.map((call) => call.at.slice(0, 2))).toEqual(['07', '05', '05']);
+    const markup = renderToStaticMarkup(
+      createElement(ContactsApp, {
+        item: { id: 'char-nv02', title: 'Đặng Văn Phong', contentMarkdown: 'Đặng Văn Phong · Thợ điện nước', assets: [], templateData: contact } as unknown as UnlockedPlayerEvidenceDTO,
+      }),
+    );
+    for (const seen of ['0900 000 022', 'Cuộc gọi đến', '1 phút', 'Không ai nghe', 'Cuộc gọi nhỡ']) expect(markup).toContain(seen);
+  });
+
+  it('mỗi tin có ảnh lấy đúng tấm của mình', () => {
+    const photo = (name: string) => ({ assetId: name, deliveryType: 'public_static', expiresAt: null, deliveryUrl: `https://anh.example/${name}.png`, category: 'scene', altText: name }) as unknown as PublicPlayerAssetRef;
+    const markup = renderToStaticMarkup(
+      createElement(ChatDesktopApp, {
+        bare: true,
+        assets: [photo('mot'), photo('hai')],
+        data: { chat: { title: 'Phong', blocks: [
+          { t: 'msg', from: 'me', time: '21:42', text: 'tấm đầu', attachmentEvidenceId: 'ev007', attachmentIndex: 0 },
+          { t: 'msg', from: 'me', time: '21:33', text: 'tấm sau', attachmentEvidenceId: 'ev027', attachmentIndex: 0 },
+        ] } },
+      }),
+    );
+    expect(markup.indexOf('mot.png')).toBeGreaterThan(markup.indexOf('tấm đầu'));
+    expect(markup.indexOf('hai.png')).toBeGreaterThan(markup.indexOf('tấm sau'));
+  });
+
+  it('nhắn tiếp nối sau đoạn chat cũ, và hiện câu muốn hỏi', () => {
+    const markup = renderToStaticMarkup(
+      createElement(ChatDesktopApp, {
+        bare: true,
+        onSend: async () => {},
+        thread: {
+          person: 'nv06', name: 'Khôi', evidence: [], canReply: true, suggestions: ['Mở lại được hông anh?'],
+          messages: [
+            { me: true, text: 'hỏi hôm trước', at: '05/12/2026 21:20' },
+            { me: false, text: 'trả lời hôm sau', at: '15/12/2026 21:50' },
+          ],
+        },
+        data: { chat: { title: 'Khôi', captured: '11/12/2026 20:40', blocks: [{ t: 'msg', from: 'them', time: '19:06', text: 'chat cũ', paper: { title: 'Giấy mượn tiền', lines: ['Tôi tên Vy'], sign: 'Vy', hand: 'vy' } }] } },
+      }),
+    );
+    const order = ['Thứ Bảy', 'hỏi hôm trước', 'chat cũ', 'trả lời hôm sau', 'Mở lại được hông anh?'].map((text) => markup.slice(markup.indexOf('<section')).indexOf(text));
+    expect(order.every((at) => at >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(markup).toContain('paper-sheet-ruled');
   });
 });

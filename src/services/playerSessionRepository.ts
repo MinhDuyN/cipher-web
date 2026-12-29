@@ -37,6 +37,8 @@ import {
   type IntroLine,
   type TaskType,
   type VerdictValue,
+  type TalkThread,
+  type WebSearch,
 } from '@/services/gameApi';
 import type {
   PreviewConclusionOption,
@@ -84,6 +86,8 @@ export interface PlayerTaskView {
   readonly finalDecision?: boolean;
   readonly hints: readonly string[];
   readonly hintsLeft: number;
+  /** Gợi ý phải đi hỏi người quen hoặc tìm trên trình duyệt. */
+  readonly leadsLeft?: number;
   /** Điểm trừ khi trả lời sai và khi mở một gợi ý; thiếu khi máy chủ là bản cũ. */
   readonly wrongPenalty?: number;
   readonly hintPenalty?: number;
@@ -155,6 +159,8 @@ export interface SessionGameFlow {
   readonly ending: readonly { title: string; text: string }[] | null;
   readonly endingMeta?: { readonly id: string; readonly label: string; readonly tone?: 'secret' | 'true' | 'bittersweet' | 'bad' } | null;
   readonly task: PlayerTaskView | null;
+  readonly talk?: readonly TalkThread[];
+  readonly search?: WebSearch;
   readonly result?: {
     correct?: boolean;
     unlocked?: boolean;
@@ -247,6 +253,12 @@ export interface PlayerSessionRepository {
   ): Promise<PlayerSessionBundle>;
   requestTaskHint?(
     sessionId: string,
+    options?: RequestOptions,
+  ): Promise<PlayerSessionBundle>;
+  /** Nhắn cho người quen, hoặc tìm trên trình duyệt trong máy. */
+  askAround?(
+    sessionId: string,
+    ask: { readonly person: string; readonly text: string } | { readonly query: string },
     options?: RequestOptions,
   ): Promise<PlayerSessionBundle>;
   saveSessionProgress?(
@@ -1043,6 +1055,8 @@ export function mapServerViewToPlayerSessionBundle(
       uiAssets: v.case.uiAssets,
       recaps: v.recaps,
       ending: v.ending,
+      ...(v.talk ? { talk: v.talk } : {}),
+      ...(v.search ? { search: v.search } : {}),
       ...(v.endingMeta ? { endingMeta: v.endingMeta } : {}),
       task: v.task
         ? {
@@ -1065,6 +1079,7 @@ export function mapServerViewToPlayerSessionBundle(
             ...(v.task.finalDecision ? { finalDecision: true } : {}),
             hints: v.task.hints,
             hintsLeft: v.task.hintsLeft,
+            ...(v.task.leadsLeft ? { leadsLeft: v.task.leadsLeft } : {}),
             // Đối chất, nộp kết luận và phiếu tương tác nhiều ô trừ theo mức chứng cứ.
             wrongPenalty:
               v.task.type === 'confront' ||
@@ -1168,6 +1183,19 @@ export function withRefreshedAssets(
       },
     }),
   };
+}
+
+function bundleAfterAsking(sessionId: string, updated: GameView): PlayerSessionBundle {
+  const existing = readResumeRecord(updated.case.id);
+  const record: StoredResumeRecord = {
+    sessionId,
+    lastActivity: Date.now(),
+    introSeen: existing?.introSeen ?? true,
+    boardInitialized: existing?.boardInitialized ?? false,
+    pendingTransitionStage: existing?.pendingTransitionStage ?? null,
+  };
+  writeResumeRecord(updated.case.id, record);
+  return mapServerViewToPlayerSessionBundle(updated, record, true);
 }
 
 const serverPlayerSessionRepository: PlayerSessionRepository = {
@@ -1293,17 +1321,16 @@ const serverPlayerSessionRepository: PlayerSessionRepository = {
   },
   async requestTaskHint(sessionId, options) {
     assertNotAborted(options?.signal);
-    const updated = await gameApi.hint(sessionId, options?.signal);
-    const existing = readResumeRecord(updated.case.id);
-    const record: StoredResumeRecord = {
+    return bundleAfterAsking(sessionId, await gameApi.hint(sessionId, options?.signal));
+  },
+  async askAround(sessionId, ask, options) {
+    assertNotAborted(options?.signal);
+    return bundleAfterAsking(
       sessionId,
-      lastActivity: Date.now(),
-      introSeen: existing?.introSeen ?? true,
-      boardInitialized: existing?.boardInitialized ?? false,
-      pendingTransitionStage: existing?.pendingTransitionStage ?? null,
-    };
-    writeResumeRecord(updated.case.id, record);
-    return mapServerViewToPlayerSessionBundle(updated, record, true);
+      'query' in ask
+        ? await gameApi.search(sessionId, ask.query, options?.signal)
+        : await gameApi.message(sessionId, ask.person, ask.text, options?.signal),
+    );
   },
   saveSessionProgress(caseId, sessionId, progress) {
     const existing = readResumeRecord(caseId);

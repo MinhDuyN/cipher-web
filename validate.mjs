@@ -18,7 +18,7 @@ const warnings = [];
 const parsedCases = [];
 const sourceCache = new Map();
 const MEDIA_EXTENSION = /\.(?:png|jpe?g|webp|mp3|wav|ogg|m4a|mp4|webm)$/i;
-const INTRO_SCENES = ['room', 'voice', 'desktop', 'photo', 'search', 'poster'];
+const INTRO_SCENES = ['room', 'voice', 'desktop', 'photo'];
 const MEDIA_FIELD = /(?:src|url|path|asset|cover|image|audio|video|file)/i;
 const rendererSource = readFileSync(rendererFile, 'utf8');
 const RENDERER_TEMPLATES = new Set(
@@ -360,6 +360,46 @@ for (const { name, file, value: c } of parsedCases) {
     }
   };
 
+  for (const [index, evidence] of collections.evidence.entries()) {
+    if (evidence?.contact === undefined) continue;
+    const label = `evidence[${index}].contact`;
+    if (evidence.type !== 'character') addError(file, `${label} chỉ dùng cho hồ sơ nhân vật`);
+    if (!isText(evidence.contact?.phone)) addError(file, `${label}.phone phải là chuỗi không rỗng`);
+    for (const [order, call] of (evidence.contact?.calls ?? []).entries()) {
+      const name = `${label}.calls[${order}]`;
+      validateStageNumber(call?.stage, `${name}.stage`, collections.stages.length, file);
+      if (!['in', 'out', 'missed'].includes(call?.kind)) addError(file, `${name}.kind phải là in, out hoặc missed`);
+      if (!/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(call?.at)) addError(file, `${name}.at phải có dạng "13/12/2026 09:12"`);
+    }
+  }
+
+  // Người quen nhắn tin được, và gợi ý nằm trong lời họ hoặc trong trang tìm được.
+  const talks = Array.isArray(c.talk) ? c.talk : [];
+  for (const [index, talk] of talks.entries()) {
+    const label = `talk[${index}]`;
+    if (!collections.people.some(person => person?.id === talk?.person)) addError(file, `${label}.person không tồn tại`);
+    if (!isText(talk?.name)) addError(file, `${label}.name phải là chuỗi không rỗng`);
+    if (!Array.isArray(talk?.small) || talk.small.length === 0 || !talk.small.every(isText)) addError(file, `${label}.small cần ít nhất một câu`);
+    for (const stage of talk?.stages ?? []) validateStageNumber(stage, `${label}.stages`, collections.stages.length, file);
+    for (const id of talk?.evidence ?? []) checkReference(file, `${label}.evidence`, id, evidenceIds);
+  }
+  for (const [stage, entry] of collections.stages.entries()) {
+    for (const task of entry?.tasks ?? []) {
+      for (const lead of [task, ...(task?.statements ?? [])].flatMap(part => part?.hints ?? [])) {
+        if (typeof lead !== 'object') continue;
+        const label = `${task.id}.hints`;
+        if (lead.via === 'chat') {
+          if (!talks.some(talk => talk.person === lead.person && talk.stages?.includes(stage))) addError(file, `${label}: ${lead.person} chưa nhắn được ở chặng ${stage}`);
+          if (!isText(lead.ask) || !Array.isArray(lead.reply) || !lead.reply.length || !lead.reply.every(isText)) addError(file, `${label}: cần ask và reply`);
+        } else if (lead.via === 'search') {
+          if (!isText(lead.query) || !isText(lead.title) || !(lead.answers ?? []).length || !lead.answers.every(answer => answer.length === 2 && answer.every(isText))) {
+            addError(file, `${label}: cần query, title và answers dạng [tên, câu trả lời]`);
+          }
+        } else addError(file, `${label}.via phải là chat hoặc search`);
+      }
+    }
+  }
+
   // Lời dẫn dựng như phim: cảnh nào cần ảnh, trang web hay người gửi thì phải trỏ đúng chỗ.
   for (const [index, line] of (Array.isArray(c.intro) ? c.intro : []).entries()) {
     if (line?.scene === undefined) continue;
@@ -369,7 +409,7 @@ for (const { name, file, value: c } of parsedCases) {
     if (line.at !== undefined && !/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(line.at)) {
       addError(file, `${label}.at phải có dạng "13/12/2026 09:12"`);
     }
-    if (line.scene === 'photo' || line.scene === 'search') {
+    if (line.scene === 'photo') {
       checkReference(file, `${label}.evidence`, line.evidence, evidenceIds);
       const problem = evidenceProblem(line.evidence, 0);
       if (problem) addError(file, `${label}.evidence: ${problem}`);
@@ -377,7 +417,6 @@ for (const { name, file, value: c } of parsedCases) {
     if (line.scene === 'photo' && !(Number.isInteger(line.photo) && line.photo > 0)) {
       addError(file, `${label}.photo phải là số nguyên từ 1`);
     }
-    if (line.scene === 'search' && !isText(line.query)) addError(file, `${label}.query phải là chuỗi không rỗng`);
     if (line.scene === 'voice' && !c.people?.some(person => person?.id === line.person)) {
       addError(file, `${label}.person phải là ID trong people`);
     }

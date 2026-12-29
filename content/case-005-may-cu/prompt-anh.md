@@ -2,11 +2,11 @@
 
 > Có lời giải, không đưa cho người chơi.
 
-Cần **25 ảnh** và **22 câu thoại** kèm 6 tiếng động, và **12 câu giọng đọc** cho màn mở đầu (mục 7). Mọi đường dẫn tính từ `G:\cipher-web\`. Thư mục đã tạo sẵn.
+Cần **25 ảnh** và **22 câu thoại** kèm 6 tiếng động, và **7 câu giọng đọc** cho màn mở đầu (mục 7). Mọi đường dẫn tính từ `G:\cipher-web\`. Thư mục đã tạo sẵn.
 
 - Làm theo số thứ tự, vì ảnh sau có khi phải đính kèm ảnh trước. Khi prompt ghi "image 1", đó là ảnh đính kèm đầu tiên.
 - Lưu **đúng tên**. Đuôi `.png`, `.jpg` hay `.webp` đều được. Mỗi tên chỉ giữ một tệp.
-- Nhóm nhiều ảnh (EV003, EV007, EV014, EV023) phải đủ bộ, vì game ghép ảnh theo thứ tự. Thiếu một tấm thì các tấm sau lệch chỗ.
+- Nhóm nhiều ảnh (EV003, EV014, EV023, EV027) phải đủ bộ, vì game ghép ảnh theo thứ tự. Thiếu một tấm thì các tấm sau lệch chỗ.
 - Chữ tiếng Việt trong ảnh hay bị sai dấu. Ảnh nào ưng mà chỉ sai chữ thì giữ lại, tôi sửa chữ được.
 - Hình nền laptop có mục riêng, số 25, lưu ở `public/textures/`.
 
@@ -102,7 +102,7 @@ Photorealistic head-and-shoulders portrait, 3:4, plain light grey wall, soft day
 
 Ảnh do điện thoại chụp nên càng giống ảnh chụp vội càng tốt. Chữ trong ngoặc kép phải đúng từng dấu.
 
-Tám ảnh EV003, EV007 và EV014 chụp **trước đêm vỡ đê**, nên không được có vệt bùn nào. Vòng chỉ đỏ chỉ có trong ảnh 13.
+Tám ảnh EV003, EV007, EV027 và EV014 chụp **trước đêm vỡ đê**, nên không được có vệt bùn nào. Vòng chỉ đỏ chỉ có trong ảnh 13.
 
 ### 7. Ngày cưới
 
@@ -180,7 +180,7 @@ Ordinary amateur smartphone snapshot, not a professional photo: slightly imperfe
 
 ### 11. Cửa kính xe đò
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV007_02.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV027_01.png`
 - **Tỷ lệ:** 4:3, ví dụ 1448 × 1086
 - **Đính kèm:** không cần
 
@@ -194,7 +194,7 @@ Ordinary amateur smartphone snapshot, not a professional photo: slightly imperfe
 
 ### 12. Chân trên cát
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV007_03.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV027_02.png`
 - **Tỷ lệ:** 4:3, ví dụ 1448 × 1086
 - **Đính kèm:** không cần
 
@@ -495,7 +495,7 @@ Ordinary amateur smartphone snapshot, not a professional photo: slightly imperfe
 
 ## 7. Giọng đọc màn mở đầu
 
-12 tệp, mỗi câu một tệp. Có tệp nào thì câu đó phát tiếng, chưa có thì chạy bằng phụ đề.
+7 tệp, mỗi câu một tệp. Bốn câu đầu giữ nguyên lời cũ. Có tệp nào thì câu đó phát tiếng, chưa có thì chạy bằng phụ đề.
 
 **Lưu vào:** `content/case-005-may-cu/audio/`, đúng tên trong bảng. Dùng MP3. Lưu xong khởi động lại máy chủ.
 
@@ -515,13 +515,201 @@ KHOI (voice message): Vietnamese man, 27, Southern Mekong Delta accent, friendly
 | `case-005-may-cu_intro_02.mp3` | Yên | Tôi là Hải Yên, 23 tuổi, mới ra trường. | bình thường, hơi ngại |
 | `case-005-may-cu_intro_03.mp3` | Yên | Hồi chiều tôi mua lại một cái laptop cũ, sáu triệu rưỡi, để đi xin việc. | kể nhẹ, có chút vui vì mua được máy rẻ |
 | `case-005-may-cu_intro_04.mp3` | **Khôi** | Máy này bao êm nha em. Anh dọn sạch trơn rồi, về cứ mở lên mà xài. | niềm nở, nói lẹ, hơi quá tay |
-| `case-005-may-cu_intro_05.mp3` | Yên | Sạch trơn đâu không thấy. Hình nền còn nguyên một cặp vợ chồng lạ, tài khoản chủ cũ cũng chưa thoát. Trần Khánh Thư. | ngạc nhiên, nói nhỏ như nói một mình |
-| `case-005-may-cu_intro_06.mp3` | Yên | Rồi máy tự hiện lên một tấm ảnh. Gửi từ điện thoại của chị Thư, ngay lúc này. | chậm lại, bắt đầu thấy lạ |
-| `case-005-may-cu_intro_07.mp3` | Yên | Tôi gõ tên chị lên mạng, tính tìm cách trả lại ảnh. | bình thường |
-| `case-005-may-cu_intro_08.mp3` | Yên | Kết quả đầu tiên là một tờ giấy tìm người. Chị Thư đã mất tích mười ba tháng. | khựng lại giữa hai câu |
-| `case-005-may-cu_intro_09.mp3` | Yên | Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Còn chồng chị vẫn đi dán giấy tìm vợ. | thấp giọng, từng chữ rõ |
-| `case-005-may-cu_intro_10.mp3` | Yên | Tối hôm sau, máy lại hiện thêm một tấm. | nhỏ, hồi hộp |
-| `case-005-may-cu_intro_11.mp3` | Yên | Tối sau nữa, thêm một tấm nữa. | nhỏ hơn câu trước |
-| `case-005-may-cu_intro_12.mp3` | Yên | Vậy ai đang gửi những tấm ảnh này? Tôi phải xem trong máy còn gì. | dứt khoát ở câu cuối |
+| `case-005-may-cu_intro_05.mp3` | Yên | Sạch trơn đâu không thấy. Hình nền còn nguyên một cặp vợ chồng lạ, đồ của chủ cũ cũng chưa ai xóa. | ngạc nhiên, nói nhỏ như nói một mình |
+| `case-005-may-cu_intro_06.mp3` | Yên | Rồi máy tự hiện lên một tấm ảnh. Có chiếc điện thoại nào đó vừa gửi vô, ngay lúc này. | chậm lại, bắt đầu thấy lạ |
+| `case-005-may-cu_intro_07.mp3` | Yên | Máy này trước đây của ai? Tôi phải tự tìm coi. | tò mò, dứt khoát ở câu cuối |
 
-**Soi lại:** đầu và cuối tệp chỉ để trống dưới nửa giây. Số tiền đọc là "sáu triệu rưỡi", "một phẩy hai mươi sáu tỷ đồng". Ngày đọc là "mùng năm tháng mười hai năm hai ngàn không trăm hai mươi sáu".
+**Soi lại:** đầu và cuối tệp chỉ để trống dưới nửa giây. Số tiền đọc là "sáu triệu rưỡi". Ngày đọc là "mùng năm tháng mười hai năm hai ngàn không trăm hai mươi sáu".
+
+## 8. Giấy tờ viết tay, chụp lại (không bắt buộc)
+
+Game đang tự viết những tờ này lên nền giấy kẻ bạn đưa, nên **chưa có ảnh vẫn chơi được**. Muốn dùng ảnh chụp thật hoặc ảnh AI thì lưu đúng tên dưới đây, ảnh sẽ thay chỗ. Cách giống thật nhất là chép tay ra giấy rồi chụp bằng điện thoại. Riêng sáu tờ giấy nhận tiền và ba tờ đơn phải đủ bộ.
+
+**Tỷ lệ:** 3:4 dọc. Số tiền, ngày và tên phải đúng từng chữ.
+
+### Giấy mượn tiền của Vy
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV019_01.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Giấy mượn tiền
+Tôi tên Trần Khánh Vy, có mượn của chị ruột là Trần Khánh Thư số tiền 20.000.000đ (hai mươi triệu đồng).
+Long Thủy, ngày 11/11/2025
+Người mượn
+Signature: Trần Khánh Vy
+```
+
+### Giấy nhận tiền số 01
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_01.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Giấy nhận tiền
+Số 01
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Long Thủy, ngày 18/06/2025
+Signature: Người giao: Trần Khánh Thư
+Signature: Người nhận: Hồ Thị Mỹ Lệ
+Pencil note in a different handwriting: “Tờ đầu tiên. Chị Hai cười, nói em kỹ quá”
+```
+
+### Giấy nhận tiền số 02
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_02.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Giấy nhận tiền
+Số 02
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Long Thủy, ngày 09/07/2025
+Signature: Người giao: Trần Khánh Thư
+Signature: Người nhận: Hồ Thị Mỹ Lệ
+Pencil note in a different handwriting: “Ký tại quầy”
+```
+
+### Giấy nhận tiền số 03
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_03.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Giấy nhận tiền
+Số 03
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Long Thủy, ngày 01/08/2025
+Signature: Người giao: Trần Khánh Thư
+Signature: Người nhận: Hồ Thị Mỹ Lệ
+Pencil note in a different handwriting: “Chị Hai nói tài khoản công ty còn khóa”
+```
+
+### Giấy nhận tiền số 04
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_04.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Giấy nhận tiền
+Số 04
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Long Thủy, ngày 27/08/2025
+Signature: Người giao: Trần Khánh Thư
+Signature: Người nhận: Hồ Thị Mỹ Lệ
+Pencil note in a different handwriting: “Đếm hai lần, đủ”
+```
+
+### Giấy nhận tiền số 05
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_05.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Giấy nhận tiền
+Số 05
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Long Thủy, ngày 24/09/2025
+Signature: Người giao: Trần Khánh Thư
+Signature: Người nhận: Hồ Thị Mỹ Lệ
+Pencil note in a different handwriting: “Chị Hai quên viết, mình nhắc”
+```
+
+### Giấy nhận tiền số 06
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_06.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Giấy nhận tiền
+Số 06
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Long Thủy, ngày 20/10/2025
+Signature: Người giao: Trần Khánh Thư
+Signature: Người nhận: Hồ Thị Mỹ Lệ
+Pencil note in a different handwriting: “Đủ 14 nhà. Hỏi ngày bay, chỉ nói gần rồi”
+```
+
+### Đơn tố cáo, tờ 1
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_01.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+Long Thủy, ngày 14 tháng 11 năm 2025
+Đơn tố cáo
+Kính gửi: Công an phường Long Thủy
+Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, giám đốc trung tâm tư vấn lao động Nắng Mai, đường Kinh Nhì. Điện thoại 0900 000 023.
+Tôi làm đơn này tố cáo cô Trần Khánh Thư, kế toán của trung tâm, chiếm đoạt tiền cọc của khách.
+```
+
+### Đơn tố cáo, tờ 2
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_02.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+1. Từ tháng 6 tới tháng 10 năm 2025, mười bốn gia đình đóng tiền cọc vào tài khoản riêng của cô Thư, tổng cộng 1.260.000.000đ. Cô Thư nói với tôi là để tiện theo dõi. Tôi tin nên không kiểm tra.
+2. Tối 12/11/2025, lúc 19:40, cô Thư gọi điện cho tôi xin nghỉ việc. Cuộc gọi chưa tới hai phút. Tôi có hỏi lý do nhưng cô ấy không nói rõ.
+3. Sáng 13/11, tôi qua trung tâm thì tủ hồ sơ đã trống. Mười bốn cuốn hộ chiếu của khách và máy tính làm việc đều không còn.
+```
+
+### Đơn tố cáo, tờ 3
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_03.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+4. Cô Thư thường đi riêng với anh Lê Hữu Toàn, tài xế, trên chiếc bán tải trắng 67C-310.27 của trung tâm. Tôi không dám kết luận, chỉ trình bày để cơ quan công an nắm.
+Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.
+Kính mong cơ quan công an sớm làm rõ để trả lại công bằng cho bà con.
+Signature: Người làm đơn: Hồ Thị Mỹ Lệ
+Red rubber stamp: Công an phường Long Thủy, 08:35 ngày 14/11/2025
+```
+
+### Phiếu khám
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV012_01.png`
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one printed Vietnamese clinic form on plain white paper, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The labels are printed, the answers are handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure. The whole sheet is visible. No hands, no watermark.
+
+Text on the paper:
+PHÒNG KHÁM ĐA KHOA AN LÀNH
+Phường Long Thủy, An Giang · Phiếu khám
+Họ tên: Trần Khánh Thư · Năm sinh: 1994 · Điện thoại: 0900 000 021
+Ngày khám: Chủ nhật, 02/11/2025, 15:20
+Lý do tới khám: Trượt chân ở cầu thang nhà kho nơi làm việc lúc khiêng thùng hồ sơ, chống tay trái xuống nền
+Khám: Cổ tay trái sưng, bầm tím mặt trong. Cử động đau. Không gãy xương
+Chẩn đoán: Bong gân cổ tay trái
+Xử trí: Chườm lạnh. Tháo nhẫn ngón áp út tay trái vì ngón sưng, giao lại người bệnh giữ. Từ ngày thứ ba băng thun cổ tay, thay băng mỗi ngày, trong hai tuần
+Thuốc
+Thuốc | Số lượng | Cách dùng
+Thuốc giảm đau, kháng viêm | 10 viên | Ngày 2 lần sau ăn
+Gel bôi giảm sưng | 1 tuýp | Ngày 3 lần, không bôi chỗ trầy
+Người đưa tới: Lê Hữu Toàn, đồng nghiệp
+Chi phí: 385.000đ
+Hẹn tái khám: 16/11/2025
+Signature: Bác sĩ Nguyễn Thị Thu Sương
+Pencil note in the corner: “Chị Hai nói để chị trả, khỏi làm bảo hiểm. Thôi cứ giữ.”
+```

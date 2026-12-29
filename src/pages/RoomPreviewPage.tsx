@@ -862,6 +862,11 @@ function RoomPreviewWorkspace({
     applyUpdatedBundle(updatedBundle);
   };
 
+  const handleAskAround = async (ask: { person: string; text: string } | { query: string }) => {
+    if (!playerSessionRepository.askAround) throw new Error('Phiên xem trước không nhắn tin được.');
+    applyUpdatedBundle(await playerSessionRepository.askAround(session.id, ask));
+  };
+
   const hasOpeningTransition = Boolean(bundle.gameFlow?.uiAssets.transitions[0]);
 
   const handleContinueStory = () => {
@@ -1915,6 +1920,10 @@ function RoomPreviewWorkspace({
           shell={
             laptop
               ? {
+                  talk: bundle.gameFlow?.talk ?? [],
+                  search: bundle.gameFlow?.search,
+                  onSendMessage: (person, text) => handleAskAround({ person, text }),
+                  onSearchWeb: (query) => handleAskAround({ query }),
                   notebookCount: detectiveNotes.length,
                   onOpenNotebook: handleToggleNotebook,
                   volume: settings.bgmVolume,
@@ -2184,7 +2193,6 @@ function RoomPreviewWorkspace({
           lines={bundle.gameFlow.intro}
           audio={bundle.gameFlow.uiAssets.introAudio}
           roomAsset={bundle.gameFlow.uiAssets.intro[0]}
-          posterAsset={bundle.gameFlow.uiAssets.transitions[0]}
           desktop={laptop.desktop}
           items={laptopItems}
           locks={devices.filter((device) => device.within === laptop.id && device.locked)}
@@ -2243,7 +2251,10 @@ function RoomPreviewWorkspace({
                     : []),
                 ]),
           ].filter((entry) => Boolean(entry.text))}
-          asset={bundle.gameFlow.uiAssets.transitions[activeStory.stage]}
+          asset={
+            // Trong laptop, chặng đầu vào thẳng máy nên ảnh chuyển cảnh thứ nhất thuộc về chặng 2.
+            bundle.gameFlow.uiAssets.transitions[laptop ? activeStory.stage - 1 : activeStory.stage]
+          }
           continueLabel={enterLabel}
           onContinue={handleContinueStory}
           extraAction={

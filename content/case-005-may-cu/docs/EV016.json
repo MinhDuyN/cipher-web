@@ -143,8 +143,9 @@
         {
           "t": "msg",
           "from": "them",
-          "text": "Có. Anh với ba thằng bạn vác hàng lên gác tới sáng. Còn cái clip ba thằng nó vừa vác vừa chửi anh nè\n[Video: 00:42]",
-          "time": "20:14"
+          "text": "Có. Anh với ba thằng bạn vác hàng lên gác tới sáng. Còn cái clip ba thằng nó vừa vác vừa chửi anh nè",
+          "time": "20:14",
+          "video": "00:42"
         },
         {
           "t": "msg",

@@ -4,13 +4,27 @@
 
 ## Mật khẩu
 
-| Mở gì | Mật khẩu |
-|---|---|
-| Hộp thư | `2018` |
-| Sổ ghi chú | `map2016` |
-| Nắng Mai | `180625` |
+| Mở gì | Mật khẩu | Tìm ở đâu |
+|---|---|---|
+| Ngân hàng | `111194` | Ngày 11/11 trong tin nhắn “sinh nhật vui” của Mập, năm 1994 trên trang tìm người |
+| Hộp thư | `2018` | Ảnh góc tường trong “Nhà mình”, vạch cao nhất |
+| Sổ ghi chú | `map2016` | Thư gợi ý trong hộp thư, tên “Mập” trong tin nhắn, năm cưới trên ảnh cưới |
+| Nắng Mai | `180625` | Ngày trên tờ nhận tiền số 01 |
 
-## Chặng 1 · Ảnh mới
+## Chặng 1 · Máy của ai?
+
+Lúc này chỉ có Ảnh, Trình duyệt và Danh bạ. Vào Trình duyệt, bấm **Khôi phục** để mở lại hai trang.
+
+**Câu 1. Máy này trước đây của ai, và người trong hình cưới là ai?**
+
+- Chủ cũ của máy: `Trần Khánh Thư`
+- Chồng của người đó: `Đặng Văn Phong`
+
+**Câu 2. Trên mạng có hai bên cùng tìm chị Thư. Họ tìm vì chuyện gì?**
+
+- Chồng tìm vợ mất liên lạc, còn mười bốn gia đình đòi lại tiền cọc
+
+## Chặng 2 · Ảnh mới
 
 **Câu 1. Sau khi vào tài khoản của Thư, 1,26 tỷ đồng tiền cọc đi đâu?**
 
@@ -34,7 +48,7 @@
 - Phong từng theo dõi Thư đi đâu. → **Đã chứng minh**
 - Phong làm Thư bầm tay. → **Chưa đủ căn cứ**
 
-## Chặng 2 · Đừng nói với anh ấy
+## Chặng 3 · Đừng nói với anh ấy
 
 **Câu 1. Vết bầm trên tay Thư do đâu?**
 
@@ -55,7 +69,7 @@
 
 - Lê Hữu Toàn
 
-## Chặng 3 · Người bên kia màn hình
+## Chặng 4 · Người bên kia màn hình
 
 **Câu 1. Ai đã nhận đủ 1,26 tỷ đồng tiền mặt từ tay Thư?**
 
@@ -86,7 +100,7 @@
 - Câu “Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.”: đóng dấu tài liệu này
   - Cài đặt › Lịch sử Wi-Fi của máy
 
-## Chặng 4 · Mười phút
+## Chặng 5 · Mười phút
 
 **Câu 1. Chị Lệ nói mình ở nhà suốt đêm vỡ đê. Chọn một tài liệu bác câu này.**
 
@@ -117,3 +131,31 @@
 - Người chịu trách nhiệm chính: Hồ Thị Mỹ Lệ
 - Nộp: Tệp › Ghi_am_121125_2009.m4a
 - Nộp: Cài đặt › Lịch sử Wi-Fi của máy
+
+## Gợi ý: hỏi ai, tìm gì
+
+Mỗi câu hỏi có hai chỗ để hỏi: nhắn cho một người quen trong Tin nhắn, hoặc tìm trên Trình duyệt (bấm dấu + để mở thẻ mới). Bấm câu có sẵn hoặc tự gõ đều được. Mỗi lần được mách trừ 50 điểm. Nói chuyện thường thì không trừ.
+
+| Chặng · câu | Nhắn cho | Câu hỏi | Tìm trên trình duyệt |
+|---|---|---|---|
+| 1 · 1 | Khôi | Anh ơi, trang trình duyệt trong máy bị tắt hết rồi. Giờ mở lại được hông anh? | làm sao biết ảnh cưới này của ai |
+| 1 · 2 | Khôi | Anh có nghe vụ trung tâm Nắng Mai hông anh? | ai đang tìm chị kế toán Nắng Mai |
+| 2 · 1 | Phong | Anh ơi, ứng dụng ngân hàng của chị Thư hỏi ngày sinh. Chị sinh ngày mấy vậy anh? | cách đọc sao kê ngân hàng nhiều dòng |
+| 2 · 2 | Khôi | Anh ơi, điện thoại bị gắn ứng dụng theo dõi vị trí thì chủ máy có biết hông anh? | ứng dụng theo dõi gia đình gỡ ngày nào |
+| 2 · 3 | Khôi | Anh ơi, máy cũ mà có mấy mục khóa riêng thì người ta hay cất gì trong đó vậy anh? | làm sao biết vợ chồng có chuyện hay không |
+| 2 · 4 | Phong | Anh ơi, hồi đó tay chị Thư sưng, anh có biết vì sao hông? | chắc chắn khác với suy đoán chỗ nào |
+| 3 · 1 | chị Lệ | Chị ơi, hồi chị Thư đau tay, chị ấy có đi khám ở đâu hông chị? | phiếu khám ghi nguyên nhân bị thương ở đâu |
+| 3 · 2 | Khôi | Anh Khôi ơi, đêm vỡ đê có ai đi cứu người hông anh? | đêm vỡ đê 12/11 ai ở đâu |
+| 3 · 3 | Khôi | Anh Khôi ơi, hình anh chép qua chép lại thì ngày chụp còn đúng hông anh? | quán Hiên Mưa sau đêm vỡ đê |
+| 3 · 4 | Khôi | Vậy cái điện thoại anh cứu xong, ai tới lấy về vậy anh? | điện thoại ngâm nước hơn một năm có tự mở lên được không |
+| 4 · 1 | Phong | Anh ơi, chị Thư có hay bắt người ta ký giấy hông anh? | giấy nhận tiền viết tay có giá trị không |
+| 4 · 2 | Vy | Chị Vy ơi, tới tối 11/11 chị Thư còn giữ đồng tiền cọc nào hông chị? | 210 triệu nhân 6 |
+| 4 · 3 | Vy | Chị Thư có hay kể chuyện mười bốn nhà đóng cọc hông chị? | trung tâm Nắng Mai gửi hồ sơ cho công ty nào |
+| 4 · 4 | Phong | Anh còn nhớ góc tường bữa mình ngồi quán Hiên Mưa hông anh? | nhận ra ảnh cũ giả làm ảnh mới |
+| 4 · 5 | Phong | Anh ơi, tin chị Thư nhắn sáng 14/11 năm ngoái có ghi gửi từ đâu hông anh? | xem laptop từng nối Wi-Fi nào |
+| 4 · 6 | Khôi | Anh ơi, laptop có nhớ mấy chỗ nó từng bắt Wi-Fi hông anh? | tên Wi-Fi có biết được nhà ai không |
+| 5 · 1 | Phong | Em mới gửi anh đoạn ghi âm. Anh nghe được khúc nào hông anh? | camera đầu cầu đêm vỡ đê Long Thủy |
+| 5 · 2 | Phong | Anh ơi, bữa đó chị Thư mặc áo gì, anh có biết hông? | nói hớ chi tiết chỉ người có mặt mới biết |
+| 5 · 3 | Khôi | Anh ơi, tên tệp ghi âm toàn số không à, nghĩa là sao anh? | xem giờ trên hình camera |
+| 5 · 4 | Vy | Chị Vy ơi, cái vòng chị tặng chị Thư, chị ấy có tháo ra hông chị? | thông báo tìm thân nhân tháng 11/2025 cuối kinh |
+| 5 · 5 | anh Trị | Dạ em chào anh. Sáng mai em tới trình báo, em cần đem theo gì ạ? | trình báo công an cần chứng cứ gì |

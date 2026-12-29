@@ -50,14 +50,13 @@ async function call<T = GameView>(
 export interface IntroLine {
   speaker: string;
   text: string;
-  scene?: 'room' | 'voice' | 'desktop' | 'photo' | 'search' | 'poster';
+  scene?: 'room' | 'voice' | 'desktop' | 'photo';
   /** Giờ trên máy ở cảnh này, dạng "05/12/2026 21:14". */
   at?: string;
   /** Tài liệu có ảnh cần hiện, hoặc trang web tìm ra. */
   evidence?: string;
   /** Tấm thứ mấy trong tài liệu, đếm từ 1. */
   photo?: number;
-  query?: string;
   /** Người gửi tin nhắn thoại. */
   person?: string;
 }
@@ -121,6 +120,29 @@ export interface GameViewTaskExcerpt {
   quote: string;
 }
 
+/** Cuộc trò chuyện với một người quen: nhắn thêm được, và họ trả lời. */
+export interface TalkThread {
+  readonly person: string;
+  readonly name: string;
+  /** Các đoạn chat cũ với người này; đoạn mới nhất nối tiếp bằng `messages`. */
+  readonly evidence: readonly string[];
+  readonly canReply: boolean;
+  readonly suggestions: readonly string[];
+  readonly messages: readonly { readonly me: boolean; readonly text: string; readonly at: string }[];
+}
+
+/** Trang hỏi đáp người chơi đã tìm ra trên trình duyệt. */
+export interface FoundPage {
+  readonly query: string;
+  readonly title: string;
+  readonly answers: readonly (readonly [string, string])[];
+}
+
+export interface WebSearch {
+  readonly suggestions: readonly string[];
+  readonly found: readonly FoundPage[];
+}
+
 export interface GameView {
   sessionId: string; stage: number; score: number; done: boolean; lost?: boolean; board: Record<string, unknown>;
   /** Thiếu khi máy chủ là bản cũ. */
@@ -148,6 +170,9 @@ export interface GameView {
   devices?: PlayerDevice[];
   evidence: Evidence[];
   progress: { viewed: number; total: number };
+  /** Chỉ có khi vụ án cho nhắn tin và tìm trên trình duyệt để lấy gợi ý. */
+  talk?: TalkThread[];
+  search?: WebSearch;
   task: null | {
     id: string; type: TaskType; question: string; index: number; count: number;
     options?: { id: string; label: string }[];
@@ -162,6 +187,8 @@ export interface GameView {
     requiresSuspect: boolean;
     finalDecision?: boolean;
     hints: string[]; hintsLeft: number;
+    /** Số gợi ý còn chờ người chơi đi hỏi hoặc đi tìm. */
+    leadsLeft?: number;
   };
   /** Chỉ gồm chặng đã xong. `reviews` là từng câu kèm đáp án và lời giải thích. */
   recaps: {
@@ -188,6 +215,10 @@ export const gameApi = {
     call<GameView>(`${s(id)}/view`, { evidenceId }, signal),
   hint: (id: string, signal?: AbortSignal) =>
     call<GameView>(`${s(id)}/hint`, {}, signal),
+  message: (id: string, person: string, text: string, signal?: AbortSignal) =>
+    call<GameView>(`${s(id)}/message`, { person, text }, signal),
+  search: (id: string, query: string, signal?: AbortSignal) =>
+    call<GameView>(`${s(id)}/search`, { query }, signal),
   answer: (
     id: string,
     a: {

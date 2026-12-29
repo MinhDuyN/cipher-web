@@ -30,64 +30,6 @@
           }
         ]
       }
-    },
-    {
-      "label": "Cửa kính xe đò",
-      "mau": "mau-anh-hien-truong",
-      "data": {
-        "title": "Cửa kính xe đò",
-        "time": "Đồng bộ 06/12/2026 21:30 · Ngày trong tệp: 03/12/2026",
-        "desc": "Chụp qua cửa kính xe đò, ngoài trời nắng gắt. Kính phản chiếu bàn tay đang cầm điện thoại, không thấy mặt.\n• Tấm băng rôn ngoài đường: chữ bị cây che, còn đọc được \"Mừng ngày 2/9\".\n• Miếng dán trên kính: \"Long Xuyên - Vũng Tàu\".\n• Lưng ghế trước: một bịch bánh tráng treo lủng lẳng.",
-        "tags": [
-          {
-            "n": 1,
-            "x": 25,
-            "y": 50,
-            "label": "Tấm băng rôn ngoài đường: chữ bị cây che, còn đọc được \"Mừng ngày 2/9\"."
-          },
-          {
-            "n": 2,
-            "x": 50,
-            "y": 50,
-            "label": "Miếng dán trên kính: \"Long Xuyên - Vũng Tàu\"."
-          },
-          {
-            "n": 3,
-            "x": 75,
-            "y": 50,
-            "label": "Lưng ghế trước: một bịch bánh tráng treo lủng lẳng."
-          }
-        ]
-      }
-    },
-    {
-      "label": "Chân trên cát",
-      "mau": "mau-anh-hien-truong",
-      "data": {
-        "title": "Chân trên cát",
-        "time": "Đồng bộ 07/12/2026 21:08 · Ngày trong tệp: 03/12/2026",
-        "desc": "Hai bàn chân trần trên cát ướt, sóng vừa rút. Móng chân sơn đỏ, tróc một ngón.\n• Móng chân sơn đỏ: tróc ở ngón cái bên phải.\n• Đôi dép: cầm trên tay, lọt vào góc ảnh.\n• Dấu chân phía sau: có hai hàng, cỡ bằng nhau.",
-        "tags": [
-          {
-            "n": 1,
-            "x": 25,
-            "y": 50,
-            "label": "Móng chân sơn đỏ: tróc ở ngón cái bên phải."
-          },
-          {
-            "n": 2,
-            "x": 50,
-            "y": 50,
-            "label": "Đôi dép: cầm trên tay, lọt vào góc ảnh."
-          },
-          {
-            "n": 3,
-            "x": 75,
-            "y": 50,
-            "label": "Dấu chân phía sau: có hai hàng, cỡ bằng nhau."
-          }
-        ]
-      }
     }
   ]
 }

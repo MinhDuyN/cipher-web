@@ -11,6 +11,7 @@ import { BankApp } from './BankApp';
 import { CameraArchive } from './CameraArchive';
 import { ChatDesktopApp } from './ChatDesktopApp';
 import { ComputerScreen } from './ComputerScreen';
+import { ContactsApp } from './ContactsApp';
 import { APP_LABEL, DEVICE_LABEL, readParts } from './deviceData';
 import { DESK_APP_ICON, PHONE_APP_ICON, PHONE_WALLPAPER } from './deviceIcons';
 import { KeyboardApp } from './KeyboardApp';
@@ -19,7 +20,8 @@ import { PhoneBody } from './PhoneBody';
 import { PhotosApp } from './PhotosApp';
 import { SettingsApp } from './SettingsApp';
 import { SocialApp } from './SocialApp';
-import { WindowsNotes, WindowsPeople, WindowsPhotos, WindowsSettings, WindowsWeb } from './WindowsApps';
+import { PaperAlbum, PhotographedPapers } from './HandPaper';
+import { WindowsNotes, WindowsPhotos, WindowsSettings, WindowsWeb } from './WindowsApps';
 import { WindowsDesktop, type LaptopShell } from './WindowsDesktop';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
 
@@ -121,31 +123,53 @@ function AppScreen({
   }
 }
 
+/** Giấy tờ viết tay hoặc điền tay thì xem như ảnh chụp. Mỗi trang, hoặc mỗi phần, là một tấm. */
+function readPapers(item: UnlockedPlayerEvidenceDTO): { label: string; blocks: readonly any[] }[] | null {
+  if (item.template !== 'mau-giay-to-co-quan' && item.template !== 'mau-don-thuoc-benh-an') return null;
+  const parts = readParts(item.templateData);
+  if (parts.length > 0) return parts.map((part) => ({ label: part.label, blocks: (part.data as any)?.pages?.[0] ?? [] }));
+  const pages: any[][] = (item.templateData as any)?.data?.pages ?? (item.templateData as any)?.pages ?? [];
+  return pages.map((blocks, index) => ({ label: `Trang ${index + 1}`, blocks }));
+}
+
 /** Trên máy Windows: ảnh, ghi chú và cài đặt có màn hình riêng, giấy tờ nằm trên nền sáng. */
 function WindowsAppScreen({
   library,
   people = [],
+  items = [],
+  shell,
   ...props
 }: Parameters<typeof AppScreen>[0] & {
   library: readonly UnlockedPlayerEvidenceDTO[];
+  /** Mọi tài liệu trong máy. */
+  items?: readonly UnlockedPlayerEvidenceDTO[];
   people?: readonly UnlockedPlayerEvidenceDTO[];
+  shell?: LaptopShell;
 }) {
   const { item } = props;
+  // Có hai đoạn chat với cùng một người thì nhắn tiếp ở đoạn mới nhất.
+  const thread = shell?.talk.find((entry) => entry.evidence.filter((id) => items.some((other) => other.id === id)).at(-1) === item.id);
+  const papers = readPapers(item);
   switch (item.app) {
     case 'photos':
-      return item.template === 'mau-anh-hien-truong' ? <WindowsPhotos item={item} library={library} /> : <PrintedApp item={item} light />;
+      return item.template === 'mau-anh-hien-truong' ? <WindowsPhotos item={item} library={library} />
+        : papers ? <PaperAlbum title={item.title} sheets={papers} photos={item.assets} /> : <PrintedApp item={item} light />;
     case 'keyboard':
       return <WindowsNotes data={item.templateData} assets={item.assets} />;
     case 'settings':
       return <WindowsSettings data={item.templateData} />;
     case 'chat':
-      return <ChatDesktopApp data={item.templateData} assets={item.assets} people={people} bare />;
+      return <ChatDesktopApp data={item.templateData} assets={item.assets} people={people} bare thread={thread} onSend={shell?.onSendMessage} />;
     case 'web':
-      return <WindowsWeb data={item.templateData} people={people} />;
+      return <WindowsWeb data={item.templateData} assets={item.assets} people={people} />;
     case 'files':
-      return <PrintedApp item={item} light />;
+      return papers ? (
+        <div className="min-h-full bg-[#dfe4ea] p-3 sm:p-6">
+          <PhotographedPapers template={item.template} pages={papers.map((sheet) => sheet.blocks)} photos={item.assets} />
+        </div>
+      ) : <PrintedApp item={item} light />;
     case 'people':
-      return <WindowsPeople item={item} />;
+      return <ContactsApp item={item} />;
     case 'camera':
       return (
         <div className="h-full bg-[#0c0f10]">
@@ -423,6 +447,8 @@ export function DeviceModal({
           {openItem && (
             <WindowsAppScreen
               key={openItem.id}
+              shell={shell}
+              items={items}
               library={items.filter((item) => item.app === 'photos')}
               people={items.filter((item) => item.app === 'people')}
               sessionId={sessionId}

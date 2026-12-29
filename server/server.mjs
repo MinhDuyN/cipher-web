@@ -130,19 +130,21 @@ const hydrateEvidence = (e, c, sessionId) => {
       if (error.code !== 'ENOENT') throw error;
     }
   }
-  const attachmentEvidenceIds = [];
+  const attachments = [];
   const collectAttachments = value => {
     if (!value || typeof value !== 'object') return;
     if (Array.isArray(value)) return value.forEach(collectAttachments);
-    if (typeof value.attachmentEvidenceId === 'string') attachmentEvidenceIds.push(value.attachmentEvidenceId);
+    if (typeof value.attachmentEvidenceId === 'string') attachments.push(value);
     Object.values(value).forEach(collectAttachments);
   };
   collectAttachments(templateData);
   const imageAssets = getCaseAssetsForCode(content, c.id, e.code);
   const mediaAssets = getCaseMediaAssetsForCode(content, c.id, e.code);
-  const attachmentAssets = attachmentEvidenceIds.flatMap(id => {
-    const linkedEvidence = c.evidence.find(item => item.id === id);
-    return linkedEvidence ? getCaseAssetsForCode(content, c.id, linkedEvidence.code) : [];
+  // Có attachmentIndex thì chỉ lấy đúng tấm đó, nên thứ tự ảnh khớp thứ tự tin nhắn.
+  const attachmentAssets = attachments.flatMap(({ attachmentEvidenceId, attachmentIndex }) => {
+    const linkedEvidence = c.evidence.find(item => item.id === attachmentEvidenceId);
+    const linked = linkedEvidence ? getCaseAssetsForCode(content, c.id, linkedEvidence.code) : [];
+    return attachmentIndex === undefined ? linked : linked.slice(attachmentIndex, attachmentIndex + 1);
   });
   const caseAssets = [...imageAssets, ...mediaAssets];
   const imageCategory = e.type === 'character' ? 'character' : e.type === 'photo' || e.type === 'camera' ? 'scene' : 'evidence';
@@ -327,6 +329,11 @@ const server = createServer(async (req, res) => {
       const c = row && cases.get(row.case_id);
       if (!c || !released(c)) return send(res, 404, { error: 'Không tìm thấy phiên chơi' });
       const state = JSON.parse(row.state);
+      // Vụ án đổi số câu hỏi thì lượt chơi cũ có thể trỏ vào câu không còn.
+      if (!state.done && !c.stages[state.stage]?.tasks[state.task]) {
+        state.stage = Math.min(state.stage, c.stages.length - 1);
+        Object.assign(state, { task: 0, statement: 0 });
+      }
       let result;
       if (req.method === 'POST') {
         if (!Object.hasOwn(actions, action)) return send(res, 404, { error: 'Sai đường dẫn' });

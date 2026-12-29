@@ -593,6 +593,12 @@ export function AnswerPanel({
               />
             )}
 
+            {Boolean(task.leadsLeft) && (
+              <p className="rounded-[10px] border border-hairline bg-obsidian p-4 text-base leading-[26px] text-ink-secondary">
+                Bí thì nhắn hỏi người quen trong Tin nhắn, hoặc tìm trên Trình duyệt.
+                {task.hintPenalty ? ` Mỗi lần được mách trừ ${task.hintPenalty} điểm.` : ''}
+              </p>
+            )}
             <TaskHintSection
               hints={task.hints}
               hintsLeft={task.hintsLeft}

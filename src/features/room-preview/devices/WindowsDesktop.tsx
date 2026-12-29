@@ -13,6 +13,7 @@ import {
   FileSpreadsheet,
   Lock,
   Minus,
+  Plus,
   Power,
   RotateCw,
   Search,
@@ -21,10 +22,13 @@ import {
   Wifi,
   X,
 } from 'lucide-react';
+import type { TalkThread, WebSearch } from '@/services/gameApi';
 import { playNoticeSound } from '@/services/roomAudio';
 import type { DesktopNotice, DesktopSetup, DeviceApp, PlayerDevice, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { AssetImage } from '@/components/ui/AssetImage';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
+import { BrowserStart } from './BrowserStart';
+import { ChatDesktopApp } from './ChatDesktopApp';
 import { shownTitle, toSearchKey } from './deviceData';
 import { portraitFor } from './portraits';
 import { StartLogo, WindowsIcon, type WindowsGlyph } from './windowsIcons';
@@ -48,6 +52,7 @@ const FIRST_TOAST_MS = 900;
 const TOAST_GAP_MS = 1600;
 const TOAST_STAY_MS = 12_000;
 
+const restoredKey = (sessionId: string) => `cipher:khoi-phuc-trang:${sessionId}`;
 const seenKey = (sessionId: string, stage: number) => `cipher:thong-bao:${sessionId}:${stage}`;
 function hasSeen(key: string): boolean {
   try {
@@ -60,7 +65,7 @@ function markSeen(key: string): void {
   try {
     window.localStorage.setItem(key, '1');
   } catch (error) {
-    console.error('Không thể lưu thông báo đã xem.', error);
+    console.error('Không thể lưu trạng thái của máy.', error);
   }
 }
 
@@ -117,9 +122,9 @@ export function WindowsLock({ folder, length, hint, value, error, busy, onChange
       <button
         type="submit"
         disabled={!ready || busy}
-        className="mt-5 min-h-11 rounded-[6px] bg-[#0067c0] px-4 font-semibold text-white hover:bg-[#005aa8] disabled:bg-[#c3cad2] disabled:text-[#4f5a66]"
+        className={`mt-5 min-h-11 rounded-[6px] px-4 font-semibold text-white disabled:bg-[#c3cad2] disabled:text-[#4f5a66] ${folder.app === 'bank' ? 'bg-[#0d4a57] hover:bg-[#0a3a45]' : 'bg-[#0067c0] hover:bg-[#005aa8]'}`}
       >
-        {busy ? 'Đang kiểm tra…' : 'Mở khóa'}
+        {busy ? 'Đang kiểm tra…' : folder.app === 'bank' ? 'Đăng nhập' : 'Mở khóa'}
       </button>
     </form>
   );
@@ -131,6 +136,11 @@ type Entry =
 
 /** Cả vụ án chơi trong laptop: những thứ vốn nằm quanh bảng được đưa vào máy. */
 export interface LaptopShell {
+  /** Người quen nhắn tin được, và những trang đã tìm ra. */
+  readonly talk: readonly TalkThread[];
+  readonly search?: WebSearch;
+  readonly onSendMessage: (person: string, text: string) => Promise<void>;
+  readonly onSearchWeb: (query: string) => Promise<void>;
   readonly notebookCount: number;
   readonly onOpenNotebook: () => void;
   readonly volume: number;
@@ -191,6 +201,11 @@ export function WindowsDesktop({
   children,
 }: WindowsDesktopProps) {
   const [pendingId, setPendingId] = useState<string | null>(null);
+  /** Trình duyệt đang ở thẻ mới, chưa vào trang nào. */
+  const [newTab, setNewTab] = useState(false);
+  /** Đang mở cuộc trò chuyện mới, chưa có đoạn chat cũ nào. */
+  const [talkWith, setTalkWith] = useState<string | null>(null);
+  const [restored, setRestored] = useState(() => !shell || hasSeen(restoredKey(sessionId)));
   const [running, setRunning] = useState<readonly DeviceApp[]>([]);
   const [lastOpened, setLastOpened] = useState<Partial<Record<DeviceApp, string>>>({});
   const [maximized, setMaximized] = useState(Boolean(shell));
@@ -204,12 +219,15 @@ export function WindowsDesktop({
     ...items.filter((item) => item.app === app).map((item) => ({ kind: 'item' as const, id: item.id, title: shownTitle(item), item })),
     ...locks.filter((folder) => folder.app === app).map((folder) => ({ kind: 'lock' as const, id: folder.id, title: folder.title, folder })),
   ];
-  const apps = APP_ORDER.filter((app) => entriesOf(app).length > 0);
+  // Người đã có đoạn chat cũ thì nhắn tiếp ở đó; người chưa có thì mở cuộc trò chuyện mới.
+  const newTalks = (shell?.talk ?? []).filter((thread) => !thread.evidence.some((id) => items.some((item) => item.id === id)));
+  const openTalk = openItem || activeLockId || pendingId ? undefined : newTalks.find((thread) => thread.person === talkWith);
+  const apps = APP_ORDER.filter((app) => entriesOf(app).length > 0 || (app === 'chat' && newTalks.length > 0));
   const lockFolder = locks.find((folder) => folder.id === (activeLockId ?? pendingId)) ?? null;
-  const openApp = lockFolder?.app ?? openItem?.app ?? null;
-  const openId = lockFolder?.id ?? openItem?.id ?? null;
+  const openApp = lockFolder?.app ?? openItem?.app ?? (openTalk ? 'chat' : newTab ? 'web' : null);
+  const openId = lockFolder?.id ?? openItem?.id ?? (openTalk ? `talk-${openTalk.person}` : newTab ? 'new-tab' : null);
   const entries = openApp ? entriesOf(openApp) : [];
-  const openTitle = lockFolder?.title ?? (openItem ? shownTitle(openItem) : '');
+  const openTitle = lockFolder?.title ?? (openItem ? shownTitle(openItem) : openTalk?.name ?? 'Thẻ mới');
   const people = items.filter((item) => item.app === 'people');
   const unreadIn = (app: DeviceApp) => items.filter((item) => item.app === app && isUnread(item)).length;
   const isNoticeNew = (notice: DesktopNotice) => {
@@ -220,7 +238,7 @@ export function WindowsDesktop({
 
   useEffect(() => {
     if (openApp) setRunning((current) => (current.includes(openApp) ? current : [...current, openApp]));
-    if (openApp && openId) setLastOpened((current) => ({ ...current, [openApp]: openId }));
+    if (openApp && openId && openId !== 'new-tab' && !openTalk) setLastOpened((current) => ({ ...current, [openApp]: openId }));
     // Đổi cửa sổ thì nút vừa bấm có thể biến mất, nên đưa tiêu điểm vào nội dung mới. Ô nhập mã tự nhận tiêu điểm.
     if (!lockFolder || lockFolder.pending) (openId ? bodyRef : homeRef).current?.focus({ preventScroll: true });
   }, [openApp, openId]);
@@ -243,14 +261,40 @@ export function WindowsDesktop({
   }, [sessionId, setup.stage]);
 
   const goHome = () => {
+    setNewTab(false);
+    setTalkWith(null);
     setPendingId(null);
     onCloseLock();
     onOpenItem(null);
   };
+  const rememberRestored = () => {
+    if (restored) return;
+    setRestored(true);
+    markSeen(restoredKey(sessionId));
+  };
+  const openNewTab = () => {
+    setPanel(null);
+    setPendingId(null);
+    onCloseLock();
+    onOpenItem(null);
+    setTalkWith(null);
+    setNewTab(true);
+  };
+  const openTalkWindow = (person: string) => {
+    setPanel(null);
+    setPendingId(null);
+    onCloseLock();
+    onOpenItem(null);
+    setNewTab(false);
+    setTalkWith(person);
+  };
   const openEntry = (entry: Entry) => {
     setPanel(null);
     setQuery('');
+    setNewTab(false);
+    setTalkWith(null);
     if (entry.kind === 'item') {
+      if (entry.item.app === 'web') rememberRestored();
       setPendingId(null);
       onCloseLock();
       onOpenItem(entry.id);
@@ -265,12 +309,14 @@ export function WindowsDesktop({
     }
   };
   const openAppWindow = (app: DeviceApp) => {
+    if (app === 'web' && !restored) return openNewTab();
     const list = entriesOf(app);
     const target =
       list.find((entry) => entry.kind === 'item' && isUnread(entry.item)) ??
       list.find((entry) => entry.id === lastOpened[app]) ??
       list[0];
     if (target) openEntry(target);
+    else if (app === 'chat' && newTalks[0]) openTalkWindow(newTalks[0].person);
   };
   const closeWindow = () => {
     setRunning((current) => current.filter((app) => app !== openApp));
@@ -285,7 +331,7 @@ export function WindowsDesktop({
   const [clockDate = '', clockTime = ''] = (setup.clock ?? '').split(' ');
   const key = toSearchKey(query.trim());
   const found = key
-    ? APP_ORDER.flatMap(entriesOf).filter((entry) =>
+    ? APP_ORDER.filter((app) => app !== 'web' || restored).flatMap(entriesOf).filter((entry) =>
         toSearchKey(`${entry.title} ${WINDOWS_APP[(entry.kind === 'item' ? entry.item.app : entry.folder.app) ?? 'files']}`).includes(key),
       )
     : [];
@@ -349,32 +395,44 @@ export function WindowsDesktop({
     ) : letter;
   };
 
+  const chatButton = (row: { id: string; name: string; date: string; last: string; mine: boolean; unread: boolean; onOpen: () => void }) => (
+    <li key={row.id} className="shrink-0 max-md:w-[230px]">
+      <button
+        type="button"
+        onClick={row.onOpen}
+        aria-current={row.id === openId ? 'true' : undefined}
+        className={`flex w-full items-center gap-3 px-3 py-2.5 text-left ${row.id === openId ? 'bg-[#dbe9fe]' : 'hover:bg-[#f0f2f5]'}`}
+      >
+        {portrait(row.name, 'h-12 w-12 text-lg')}
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline gap-2">
+            <span className={`min-w-0 flex-1 truncate text-[15px] leading-[22px] ${row.unread ? 'font-semibold' : ''}`}>{row.name}</span>
+            <span className="shrink-0 text-xs text-[#4f5a66] tabular-nums">{row.date.slice(0, 5)}</span>
+          </span>
+          <span className={`block truncate text-sm leading-5 ${row.unread ? 'font-semibold' : 'text-[#4f5a66]'}`}>
+            {row.mine ? 'Bạn: ' : ''}
+            {row.last.split('\n')[0]}
+          </span>
+        </span>
+      </button>
+    </li>
+  );
+  const talkRow = (thread: TalkThread) => {
+    const last = thread.messages.at(-1);
+    return chatButton({
+      id: `talk-${thread.person}`, name: thread.name, date: last?.at ?? '', last: last?.text ?? 'Chưa có tin nhắn', mine: Boolean(last?.me), unread: false,
+      onOpen: () => openTalkWindow(thread.person),
+    });
+  };
   const chatRow = (item: UnlockedPlayerEvidenceDTO) => {
     const chat = (item.templateData as any)?.data?.chat ?? (item.templateData as any)?.chat ?? {};
     const last = (chat.blocks ?? []).filter((block: any) => block?.t === 'msg').at(-1);
-    const unread = isUnread(item);
-    return (
-      <li key={item.id} className="shrink-0 max-md:w-[230px]">
-        <button
-          type="button"
-          onClick={() => openEntry({ kind: 'item', id: item.id, title: shownTitle(item), item })}
-          aria-current={item.id === openId ? 'true' : undefined}
-          className={`flex w-full items-center gap-3 px-3 py-2.5 text-left ${item.id === openId ? 'bg-[#dbe9fe]' : 'hover:bg-[#f0f2f5]'}`}
-        >
-          {portrait(shownTitle(item), 'h-12 w-12 text-lg')}
-          <span className="min-w-0 flex-1">
-            <span className="flex items-baseline gap-2">
-              <span className={`min-w-0 flex-1 truncate text-[15px] leading-[22px] ${unread ? 'font-semibold' : ''}`}>{shownTitle(item)}</span>
-              <span className="shrink-0 text-xs text-[#4f5a66] tabular-nums">{String(chat.captured ?? '').slice(0, 5)}</span>
-            </span>
-            <span className={`block truncate text-sm leading-5 ${unread ? 'font-semibold' : 'text-[#4f5a66]'}`}>
-              {last?.from === 'me' ? 'Bạn: ' : ''}
-              {String(last?.text ?? '').split('\n')[0]}
-            </span>
-          </span>
-        </button>
-      </li>
-    );
+    const added = shell?.talk.find((thread) => thread.evidence.filter((id) => items.some((entry) => entry.id === id)).at(-1) === item.id)?.messages.at(-1);
+    return chatButton({
+      id: item.id, name: shownTitle(item), date: added?.at ?? String(chat.captured ?? ''), last: added?.text ?? String(last?.text ?? ''),
+      mine: added ? added.me : last?.from === 'me', unread: isUnread(item),
+      onOpen: () => openEntry({ kind: 'item', id: item.id, title: shownTitle(item), item }),
+    });
   };
   /** Máy có hai tài khoản nhắn tin, mỗi tài khoản một nhóm. */
   const chatList = () => {
@@ -382,11 +440,14 @@ export function WindowsDesktop({
     const owner = (item: UnlockedPlayerEvidenceDTO) => String((item.templateData as any)?.data?.chat?.me ?? '');
     const when = (item: UnlockedPlayerEvidenceDTO) =>
       String((item.templateData as any)?.data?.chat?.captured ?? '').replace(/^(\d+)\/(\d+)\/(\d+)/, '$3$2$1');
-    return [...new Set(chats.map(owner))].reverse().map((name) => (
+    const mine = 'Nguyễn Hải Yên';
+    const owners = [...new Set([...chats.map(owner), ...(newTalks.length > 0 ? [mine] : [])])];
+    return owners.sort((a) => (a === mine ? -1 : 1)).map((name) => (
       <section key={name} className="max-md:shrink-0">
         <h3 className="px-3 pt-3 pb-1 text-[13px] leading-[18px] font-semibold text-[#4f5a66]">{name}</h3>
         <ul className="flex md:flex-col">
           {chats.filter((item) => owner(item) === name).sort((a, b) => when(b).localeCompare(when(a))).map(chatRow)}
+          {name === mine && newTalks.map(talkRow)}
         </ul>
       </section>
     ));
@@ -455,7 +516,7 @@ export function WindowsDesktop({
                     WINDOWS_APP[app],
                     () => openAppWindow(app),
                     unreadIn(app),
-                    entriesOf(app).every((entry) => entry.kind === 'lock'),
+                    entriesOf(app).length > 0 && entriesOf(app).every((entry) => entry.kind === 'lock'),
                   ),
                 )}
                 {locks.filter((folder) => folder.app === 'files').map((folder) =>
@@ -503,14 +564,24 @@ export function WindowsDesktop({
                 )}
                 {isWeb && (
                   <div className="shrink-0">
-                    <ul aria-label="Các trang đang mở" className="flex overflow-x-auto px-2">{entries.map((entry) => entryButton(entry, 'tab'))}</ul>
+                    <ul aria-label="Các trang đang mở" className="flex overflow-x-auto px-2">
+                      {restored && entries.map((entry) => entryButton(entry, 'tab'))}
+                      {openId === 'new-tab' && <li className="flex min-h-11 shrink-0 items-center rounded-t-[8px] bg-white px-4 text-[15px]" aria-current="true">Thẻ mới</li>}
+                      {shell && openId !== 'new-tab' && (
+                        <li className="shrink-0">
+                          <button type="button" onClick={openNewTab} aria-label="Mở thẻ mới" title="Mở thẻ mới" className="flex h-11 w-11 items-center justify-center rounded-[6px] hover:bg-white/60">
+                            <Plus className="h-4.5 w-4.5" aria-hidden="true" />
+                          </button>
+                        </li>
+                      )}
+                    </ul>
                     <div className="flex items-center gap-3 bg-white px-3 py-1.5">
                       <ArrowLeft className="h-4 w-4 shrink-0 text-[#4f5a66]" aria-hidden="true" />
                       <ArrowRight className="h-4 w-4 shrink-0 text-[#a3acb5]" aria-hidden="true" />
                       <RotateCw className="h-4 w-4 shrink-0 text-[#4f5a66]" aria-hidden="true" />
                       <p className="flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-full bg-[#eef1f4] px-3.5 text-sm leading-5">
-                        <Lock className="h-3.5 w-3.5 shrink-0 text-[#4f5a66]" aria-hidden="true" />
-                        <span className="truncate">{address}</span>
+                        {address && <Lock className="h-3.5 w-3.5 shrink-0 text-[#4f5a66]" aria-hidden="true" />}
+                        <span className="truncate">{address || 'Thẻ mới'}</span>
                       </p>
                     </div>
                   </div>
@@ -536,6 +607,23 @@ export function WindowsDesktop({
                       </div>
                     ) : lockFolder ? (
                       lockForm
+                    ) : openTalk ? (
+                      <ChatDesktopApp data={{ chat: { title: openTalk.name } }} people={people} bare thread={openTalk} onSend={shell?.onSendMessage} />
+                    ) : openId === 'new-tab' ? (
+                      <BrowserStart
+                        pages={items.filter((item) => item.app === 'web')}
+                        canRestore={!restored}
+                        search={shell?.search}
+                        onSearch={shell?.onSearchWeb}
+                        onRestore={() => {
+                          const first = entriesOf('web')[0];
+                          if (first) openEntry(first);
+                        }}
+                        onOpen={(id) => {
+                          const entry = entriesOf('web').find((page) => page.id === id);
+                          if (entry) openEntry(entry);
+                        }}
+                      />
                     ) : (
                       children
                     )}

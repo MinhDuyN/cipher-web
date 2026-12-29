@@ -29,8 +29,10 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Nãy 21:14 nó hiện ra tấm hình này\n[Hình: ly cà phê]",
-          "time": "21:42"
+          "text": "Nãy 21:14 nó hiện ra tấm hình này",
+          "time": "21:42",
+          "attachmentEvidenceId": "ev007",
+          "attachmentIndex": 0
         },
         {
           "t": "sys",
@@ -121,8 +123,10 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Tối nay có tấm nữa nè anh\n[Hình: cửa kính xe đò]",
-          "time": "21:33"
+          "text": "Tối nay có tấm nữa nè anh",
+          "time": "21:33",
+          "attachmentEvidenceId": "ev027",
+          "attachmentIndex": 0
         },
         {
           "t": "msg",
@@ -153,10 +157,21 @@
           "time": "12:10"
         },
         {
+          "t": "sys",
+          "text": "15:52 · Cuộc gọi thoại 1 phút"
+        },
+        {
           "t": "msg",
           "from": "them",
-          "text": "hồi nãy anh quên. sáng 14/11 năm ngoái nó nhắn anh cái này. từ đó hông còn gì nữa\n[Hình] Vợ · Thứ sáu, 14/11/2025\n06:44 · Em xin lỗi. Em cần đi một thời gian. Anh đừng tìm.\nGửi từ máy tính",
-          "time": "18:20"
+          "text": "hồi nãy anh quên. sáng 14/11 năm ngoái nó nhắn anh cái này. từ đó hông còn gì nữa",
+          "time": "18:20",
+          "screenshot": {
+            "title": "Vợ",
+            "day": "Thứ sáu, 14/11/2025",
+            "time": "06:44",
+            "text": "Em xin lỗi. Em cần đi một thời gian. Anh đừng tìm.",
+            "note": "Gửi từ máy tính"
+          }
         },
         {
           "t": "msg",
@@ -167,8 +182,10 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Tối nay là hình biển anh ơi\n[Hình: chân trên cát]",
-          "time": "21:10"
+          "text": "Tối nay là hình biển anh ơi",
+          "time": "21:10",
+          "attachmentEvidenceId": "ev027",
+          "attachmentIndex": 1
         },
         {
           "t": "msg",

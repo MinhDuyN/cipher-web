@@ -12,17 +12,18 @@ Chữ người chơi đọc ở đầu vụ, giữa các chặng và lúc kết.
 | Chặng | Bạn nghĩ mình là ai | Mục tiêu |
 |---|---|---|
 | Mở đầu | Người mua máy cũ | Tìm chủ cũ để trả lại ảnh |
-| 1 | Người tốt bụng giúp một người chồng tìm vợ | Biết vì sao Thư bỏ đi |
-| 2 | Người đang che chở cho Thư | Biết Thư trốn ai và đang ở đâu |
-| 3 | Người đã lỡ tin sai | Biết Toàn muốn nói gì, và ai đã viết lời từ biệt |
-| 4 | Nhân chứng | Biết ai bỏ Thư lại, và đưa chị về |
+| 1 | Người mua máy cũ, tò mò | Biết chủ cũ là ai |
+| 2 | Người tốt bụng giúp một người chồng tìm vợ | Biết vì sao Thư bỏ đi |
+| 3 | Người đang che chở cho Thư | Biết Thư trốn ai và đang ở đâu |
+| 4 | Người đã lỡ tin sai | Biết Toàn muốn nói gì, và ai đã viết lời từ biệt |
+| 5 | Nhân chứng | Biết ai bỏ Thư lại, và đưa chị về |
 
 ## 1. Lời giới thiệu ở trang vụ án
 
-- **Dòng phụ:** ẢNH MỚI TỪ MỘT NGƯỜI ĐÃ BIẾN MẤT
-- **Câu mời:** Bạn mua một chiếc laptop cũ. Chủ trước đã mất tích mười ba tháng, vậy mà tối nào máy cũng nhận thêm ảnh từ điện thoại của chị.
+- **Dòng phụ:** ẢNH MỚI TỪ MỘT CHIẾC ĐIỆN THOẠI LẠ
+- **Câu mời:** Bạn mua một chiếc laptop cũ. Ngay tối đầu tiên, máy tự nhận một tấm ảnh từ điện thoại của người chủ trước. Người đó là ai?
 - **Vai của bạn:** Bạn là Hải Yên, 23 tuổi, mới ra trường. Mọi thứ bạn có là chiếc máy này.
-- **Việc của bạn:** Lần theo ảnh, thư, tin nhắn và ghi chú để biết chuyện gì đã xảy ra với Khánh Thư.
+- **Việc của bạn:** Lục lại ảnh, thư, tin nhắn và ghi chú để biết máy này của ai, và chuyện gì đã xảy ra với người đó.
 
 ## 2. Mở đầu
 
@@ -32,22 +33,26 @@ Chạy như phim: mỗi câu một cảnh, có giọng đọc và phụ đề, x
 2. **Phòng trọ tối · Hải Yên:** Tôi là Hải Yên, 23 tuổi, mới ra trường.
 3. **Phòng trọ tối · Hải Yên:** Hồi chiều tôi mua lại một cái laptop cũ, sáu triệu rưỡi, để đi xin việc.
 4. **Tin nhắn thoại, bấm để nghe · Khôi Máy Cũ:** Máy này bao êm nha em. Anh dọn sạch trơn rồi, về cứ mở lên mà xài.
-5. **Màn hình laptop · 05/12/2026 21:13 · Hải Yên:** Sạch trơn đâu không thấy. Hình nền còn nguyên một cặp vợ chồng lạ, tài khoản chủ cũ cũng chưa thoát. Trần Khánh Thư.
-6. **Ảnh mới tự hiện · 05/12/2026 21:14 · Hải Yên:** Rồi máy tự hiện lên một tấm ảnh. Gửi từ điện thoại của chị Thư, ngay lúc này.
-7. **Tìm trên mạng · 05/12/2026 21:20 · Hải Yên:** Tôi gõ tên chị lên mạng, tính tìm cách trả lại ảnh.
-8. **Tờ giấy tìm người · Hải Yên:** Kết quả đầu tiên là một tờ giấy tìm người. Chị Thư đã mất tích mười ba tháng.
-9. **Tờ giấy tìm người · Hải Yên:** Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Còn chồng chị vẫn đi dán giấy tìm vợ.
-10. **Ảnh mới tự hiện · 06/12/2026 21:30 · Hải Yên:** Tối hôm sau, máy lại hiện thêm một tấm.
-11. **Ảnh mới tự hiện · 07/12/2026 21:08 · Hải Yên:** Tối sau nữa, thêm một tấm nữa.
-12. **Màn hình laptop · 07/12/2026 21:35 · Hải Yên:** Vậy ai đang gửi những tấm ảnh này? Tôi phải xem trong máy còn gì.
+5. **Màn hình laptop · 05/12/2026 21:13 · Hải Yên:** Sạch trơn đâu không thấy. Hình nền còn nguyên một cặp vợ chồng lạ, đồ của chủ cũ cũng chưa ai xóa.
+6. **Ảnh mới tự hiện · 05/12/2026 21:14 · Hải Yên:** Rồi máy tự hiện lên một tấm ảnh. Có chiếc điện thoại nào đó vừa gửi vô, ngay lúc này.
+7. **Màn hình laptop · 05/12/2026 21:20 · Hải Yên:** Máy này trước đây của ai? Tôi phải tự tìm coi.
 
-## 3. Chặng 1 · Ảnh mới
+## 3. Chặng 1 · Máy của ai?
 
-Màn mở đầu đã thay cho trang vào chặng.
+Màn mở đầu đã thay cho trang vào chặng. Người chơi tự tìm ra tên chủ máy, người chồng và khoản tiền.
 
-> Trên mạng có hai câu chuyện về chị Thư. Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Chồng chị thì vẫn dán giấy tìm vợ, và anh vừa nhắn lại cho tôi. Tôi phải xem trong máy còn gì, rồi tìm hiểu vì sao chị bỏ đi.
+### Chuyển sang chặng 2 · Ảnh mới
 
-## 4. Chuyển sang chặng 2 · Đừng nói với anh ấy
+**Vừa biết gì**
+> Chủ cũ của máy là chị Trần Khánh Thư. Chị mất liên lạc từ tối 12/11/2025, tính tới nay gần mười ba tháng.
+
+**Câu chốt**
+> Vậy ai đang cầm điện thoại của chị mà gửi ảnh vô đây?
+
+**Tôi đang ở đâu, phải làm gì**
+> Trên mạng có hai câu chuyện về chị Thư. Người ta nói chị ôm tiền bỏ trốn. Còn chồng chị vẫn đăng giấy tìm vợ mỗi năm. Tôi đã nhắn cho anh ngay trong đêm. Hai tối sau, máy lại hiện thêm hai tấm ảnh. Tôi phải xem trong máy còn gì, rồi tìm hiểu vì sao chị bỏ đi.
+
+## 4. Chuyển sang chặng 3 · Đừng nói với anh ấy
 
 **Vừa biết gì**
 > Anh Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng cài ứng dụng theo dõi vợ, từng đạp hư một cánh cửa. Có vẻ chị Thư không trốn vì tiền.
@@ -58,7 +63,7 @@ Màn mở đầu đã thay cho trang vào chặng.
 **Tôi đang ở đâu, phải làm gì**
 > Tôi thôi trả lời anh Phong. Tôi cũng chưa dám báo công an, vì nếu chị Thư đang trốn thì báo tin là chỉ chỗ cho anh ta. Trong danh bạ có chị Lệ, sếp cũ, người chị Thư gọi là "chị Hai". Tôi sẽ hỏi chị, và tìm xem chị Thư đang ở đâu.
 
-## 5. Chuyển sang chặng 3 · Người bên kia màn hình
+## 5. Chuyển sang chặng 4 · Người bên kia màn hình
 
 **Vừa biết gì**
 > Bức tường trong ảnh sạch trơn. Ngoài đời, bức tường ấy có vệt bùn từ đêm vỡ đê. Những tấm ảnh "mới" đều chụp trước đêm đó. Còn anh Phong thì đi cứu người suốt đêm.
@@ -69,7 +74,7 @@ Màn mở đầu đã thay cho trang vào chặng.
 **Tôi đang ở đâu, phải làm gì**
 > Tôi nhắn xin lỗi anh Phong. Anh chỉ hỏi lại: "Còn tấm nào nữa hông em?" Theo lời anh Khôi, điện thoại của chị Thư đang ở chỗ anh Toàn, tài xế cũ của trung tâm. Anh Toàn không nghe máy, nhưng đọc được sổ ghi chú chung. Tôi sẽ hỏi thẳng ở đó, rồi tìm xem anh muốn nói điều gì.
 
-## 6. Chuyển sang chặng 4 · Mười phút
+## 6. Chuyển sang chặng 5 · Mười phút
 
 **Vừa biết gì**
 > Chiếc máy tự nối Wi-Fi nhà chị Lệ, nơi tôi chưa từng tới. Sáng 14/11/2025 nó đã mở ở đây, đúng lúc tin nhắn từ biệt được gửi đi. Chị Thư không viết tin đó.

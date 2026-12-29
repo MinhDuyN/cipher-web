@@ -8,27 +8,50 @@
         {
           "t": "title",
           "text": "Tìm người",
-          "sub": "Trần Khánh Thư, 31 tuổi"
-        },
-        {
-          "t": "p",
-          "text": "Đăng lần đầu 16/11/2025, đăng lại 05/11/2026"
-        },
-        {
-          "t": "p",
-          "text": "Phường Long Thủy, An Giang"
-        },
-        {
-          "t": "h",
-          "text": "Mất liên lạc từ tối 12/11/2025"
-        },
-        {
-          "t": "h",
-          "text": "Không rõ mặc áo gì"
-        },
-        {
-          "t": "p",
-          "text": "Người ốm, cao khoảng 1m57, tóc dài ngang lưng. Tay trái đang băng."
+          "sub": "Trần Khánh Thư, 31 tuổi",
+          "status": "Chưa có tin",
+          "facts": [
+            [
+              "Năm sinh",
+              "1994"
+            ],
+            [
+              "Dáng người",
+              "Ốm, cao khoảng 1m57"
+            ],
+            [
+              "Tóc",
+              "Dài ngang lưng"
+            ],
+            [
+              "Đặc điểm",
+              "Tay trái đang băng"
+            ],
+            [
+              "Quần áo",
+              "Không rõ mặc áo gì"
+            ],
+            [
+              "Mất liên lạc",
+              "Từ tối 12/11/2025"
+            ],
+            [
+              "Nơi ở",
+              "Phường Long Thủy, An Giang"
+            ]
+          ],
+          "contacts": [
+            [
+              "Phong",
+              "Chồng",
+              "0900 000 022"
+            ],
+            [
+              "Vy",
+              "Em gái",
+              "0900 000 025"
+            ]
+          ]
         },
         {
           "t": "p",
@@ -36,11 +59,11 @@
         },
         {
           "t": "p",
-          "text": "Ai gặp xin gọi chồng là Phong, 0900 000 022. Hoặc em gái là Vy, 0900 000 025."
+          "text": "Tui không đòi hỏi gì hết. Chỉ cần biết còn sống."
         },
         {
           "t": "p",
-          "text": "Tui không đòi hỏi gì hết. Chỉ cần biết còn sống."
+          "text": "Đăng lần đầu 16/11/2025, đăng lại 05/11/2026"
         },
         {
           "t": "h",

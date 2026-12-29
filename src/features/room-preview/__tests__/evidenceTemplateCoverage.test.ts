@@ -8,6 +8,8 @@ import { overlapArea, placeLabels } from '../evidence-templates/planLabels';
 import { DocumentPreview } from '../DocumentPreview';
 import { splitScreens } from '../evidence-templates/Messages';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
+import { ChatDesktopApp } from '../devices/ChatDesktopApp';
+import { WindowsWeb } from '../devices/WindowsApps';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
 import {
   addHighlights,
@@ -33,6 +35,14 @@ function render(template: string, templateData: unknown, highlights?: string[]):
   return renderToStaticMarkup(
     createElement(EvidenceTemplateDocument, { item: { template, templateData }, highlights }),
   );
+}
+
+/** Vụ chơi trọn trong laptop: tin nhắn và trang web không có bản in, nên kiểm tra trên chính ứng dụng. */
+function renderInLaptop(file: string, doc: any): string | null {
+  if (!file.startsWith('case-005-may-cu/')) return null;
+  if (doc.data?.chat) return renderToStaticMarkup(createElement(ChatDesktopApp, { data: doc, bare: true }));
+  if (doc.url) return renderToStaticMarkup(createElement(WindowsWeb, { data: doc }));
+  return null;
 }
 
 function visibleText(markup: string): string {
@@ -116,11 +126,16 @@ describe('mỗi mẫu hiện đủ dữ liệu', () => {
 
   it.each(docFiles)('%s', (file) => {
     const doc = JSON.parse(readFileSync(join(contentDir, file), 'utf8'));
-    const markup = render(doc.mau, doc);
+    const inLaptop = renderInLaptop(file, doc);
+    // Danh sách trò chuyện bên trái hiện tên tài khoản và giờ, không nằm trong khung chat.
+    if (inLaptop && doc.data.chat) for (const key of ['me', 'sub', 'captured', 'battery']) delete doc.data.chat[key];
+    const markup = inLaptop ?? render(doc.mau, doc);
     const text = visibleText(markup).toLowerCase();
+    // Trang web tách tên với tuổi, tên với lời bình luận thành hai chỗ.
+    const shown = (value: string) => text.includes(value) || (Boolean(doc.url && inLaptop) && value.split(/, |: /).every((part) => text.includes(part)));
     const missing = strings(asSeenOnPhone(doc))
       .filter((value) => !TRANSLATED.has(value))
-      .filter((value) => !text.includes(value.toLowerCase()));
+      .filter((value) => !shown(value.toLowerCase()));
     expect(missing).toEqual([]);
   });
 

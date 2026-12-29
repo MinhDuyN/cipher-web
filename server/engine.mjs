@@ -8,6 +8,40 @@ export const newState = (c) => ({ stage: 0, task: 0, statement: 0, score: c.star
 
 const task = (c, s) => c.stages[s.stage].tasks[s.task];
 const key = (c, s) => `${task(c, s).id}:${s.statement}`;
+const hintsOf = (c, s) => {
+  const t = s.done ? null : task(c, s);
+  return t ? (t.type === 'confront' ? t.statements[s.statement] : t).hints ?? [] : [];
+};
+// Gợi ý kiểu mới nằm trong lời người quen hoặc trong một trang tìm được, không phải một dòng chữ.
+const isLead = (hint) => typeof hint === 'object';
+const openLeads = (c, s) => hintsOf(c, s)
+  .map((lead, index) => ({ lead, index }))
+  .filter(({ lead, index }) => isLead(lead) && !(s.asked?.[key(c, s)] ?? []).includes(index));
+const FILLER = new Set(('anh chi em oi a da vay ha hong khong co la thi ma gi nao sao duoc cai cho toi minh nguoi nay do '
+  + 'cua va voi trong tren o ra vo noi biet hoi thu khanh phong nha roi luon cach lam').split(' '));
+const plain = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const wordsOf = (text) => [...new Set(plain(text).split(/[^a-z0-9]+/).filter(word => word.length > 1 && !FILLER.has(word)))];
+const ASKS_FOR_HELP = /goi y|giup|bi qua|lam sao|chi em voi|chi giup/;
+/** Phần câu người chơi gõ có mặt trong chữ của gợi ý, từ 0 tới 1. */
+const overlap = (typed, text) => {
+  const words = wordsOf(typed), target = new Set(wordsOf(text));
+  return words.length === 0 ? 0 : words.filter(word => target.has(word)).length / words.length;
+};
+const takeLead = (c, s, index) => {
+  const k = key(c, s);
+  s.asked = { ...s.asked, [k]: [...(s.asked?.[k] ?? []), index] };
+  s.hintsUsed = (s.hintsUsed ?? 0) + 1;
+  deduct(s, penaltyOf(c).hint);
+};
+const talksOf = (c, s) => (c.talk ?? []).filter(talk => talk.stages.includes(s.stage) || s.talk?.[talk.person]);
+// Giờ của máy ở chặng này, cộng thêm mỗi tin một phút.
+const clockAt = (c, s, extra) => {
+  const clocks = c.folders.find(folder => folder.desktop)?.desktop.clocks ?? [];
+  const [day = '', time = '00:00'] = (clocks[s.stage] ?? clocks.at(-1) ?? '').split(' ');
+  const [hour, minute] = time.split(':').map(Number);
+  const total = Math.min(hour * 60 + minute + extra, 23 * 60 + 59);
+  return `${day} ${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+};
 const available = (c, s) => c.evidence.filter(e => (e.epilogue ? Boolean(s.done) : e.stage <= s.stage));
 // Mức trừ của vụ án, hoặc mức mặc định. Client chỉ dùng để báo trước cho người chơi.
 const penaltyOf = (c) => ({
@@ -15,6 +49,13 @@ const penaltyOf = (c) => ({
   wrongEvidence: c.penalty?.wrongEvidence ?? 50,
   hint: c.penalty?.hint ?? 100,
 });
+// Danh bạ chỉ biết những cuộc gọi đã xảy ra tới chặng hiện tại.
+const withContact = (e, s) => {
+  const { contact, ...rest } = e;
+  if (!contact) return rest;
+  const calls = (contact.calls ?? []).filter(call => call.stage <= s.stage).map(({ stage, ...call }) => call);
+  return { ...rest, templateData: { contact: { phone: contact.phone, calls } } };
+};
 const people = (c, s) => c.people.filter(p => p.stage <= s.stage);
 const deduct = (s, amount) => {
   s.score = Math.max(0, s.score - amount);
@@ -183,7 +224,8 @@ const reviewsOf = (c, stage, stageIndex) => {
 export function view(c, s) {
   const t = s.done ? null : task(c, s);
   const st = t?.type === 'confront' ? t.statements[s.statement] : null;
-  const hints = t ? (st ?? t).hints ?? [] : [];
+  const hints = hintsOf(c, s).filter(hint => !isLead(hint));
+  const leads = openLeads(c, s);
   const used = t ? s.hints[key(c, s)] ?? 0 : 0;
   return {
     case: {
@@ -219,10 +261,24 @@ export function view(c, s) {
     }).filter(f => f.sealed > 0),
     ...devicesOf(c, s),
     evidence: available(c, s).filter(e => s.revealed.includes(e.id))
-      .map(e => ({ ...e, isNew: !s.viewed.includes(e.id) })),
+      .map(e => ({ ...withContact(e, s), isNew: !s.viewed.includes(e.id) })),
     progress: { viewed: s.viewed.length, total: available(c, s).length },
     stageTitle: c.stages[s.stage]?.title ?? '',
     stageLeadIn: s.done ? null : (c.stages[s.stage]?.leadIn ?? null),
+    ...(c.talk ? {
+      talk: talksOf(c, s).map(({ person, name, stages, evidence }) => ({
+        person, name, evidence,
+        canReply: !s.done && stages.includes(s.stage),
+        // Chỉ gửi câu để hỏi, chưa gửi câu trả lời.
+        suggestions: stages.includes(s.stage)
+          ? leads.filter(({ lead }) => lead.via === 'chat' && lead.person === person).map(({ lead }) => lead.ask) : [],
+        messages: s.talk?.[person] ?? [],
+      })),
+      search: {
+        suggestions: leads.filter(({ lead }) => lead.via === 'search').map(({ lead }) => lead.query),
+        found: s.found ?? [],
+      },
+    } : {}),
     task: t && {
       id: t.id, type: t.type, question: t.question, index: s.task + 1, count: c.stages[s.stage].tasks.length,
       options: t.type === 'choice' ? t.options
@@ -262,6 +318,7 @@ export function view(c, s) {
       requiresSuspect: t.suspectAnswer !== undefined,
       ...(t.finalDecision ? { finalDecision: true } : {}),
       hints: hints.slice(0, used), hintsLeft: hints.length - used,
+      ...(leads.length > 0 ? { leadsLeft: leads.length } : {}),
     },
     recaps: c.stages.slice(0, s.done ? c.stages.length : s.stage)
       .map((stage, index) => ({
@@ -322,13 +379,47 @@ export const actions = {
   },
   hint(c, s) {
     must(!s.done, 'Vụ án đã kết thúc');
-    const t = task(c, s);
-    const list = (t.type === 'confront' ? t.statements[s.statement] : t).hints ?? [];
+    const list = hintsOf(c, s).filter(hint => !isLead(hint));
     const k = key(c, s), used = s.hints[k] ?? 0;
     must(used < list.length, 'Hết gợi ý');
     s.hints[k] = used + 1;
     s.hintsUsed = (s.hintsUsed ?? 0) + 1;
     deduct(s, penaltyOf(c).hint);
+    return {};
+  },
+  /** Nhắn cho một người quen. Hỏi trúng chuyện đang tìm thì họ mách, còn không thì chỉ nói chuyện thường. */
+  message(c, s, { person, text }) {
+    must(!s.done, 'Vụ án đã kết thúc');
+    const talk = (c.talk ?? []).find(entry => entry.person === person && entry.stages.includes(s.stage));
+    must(talk, 'Chưa nhắn được cho người này');
+    must(typeof text === 'string' && text.trim().length > 0 && text.length <= 300, 'Tin nhắn trống hoặc quá dài');
+    const said = text.trim();
+    const mine = openLeads(c, s).filter(({ lead }) => lead.via === 'chat' && lead.person === person);
+    const hit = mine.find(({ lead }) => lead.ask === said || overlap(said, lead.ask) >= 0.5 || ASKS_FOR_HELP.test(plain(said)));
+    const messages = s.talk?.[person] ?? [];
+    const now = clockAt(c, s, messages.filter(message => message.me && message.stage === s.stage).length);
+    const turn = messages.filter(message => message.me).length;
+    const reply = hit ? hit.lead.reply : [talk.small[turn % talk.small.length]];
+    if (hit) takeLead(c, s, hit.index);
+    s.talk = {
+      ...s.talk,
+      [person]: [
+        ...messages,
+        { me: true, text: said, at: now, stage: s.stage },
+        ...reply.map(line => ({ me: false, text: line, at: now, stage: s.stage })),
+      ].slice(-200),
+    };
+    return {};
+  },
+  /** Tìm trên trình duyệt. Trang nào trúng chuyện đang tìm thì được giữ lại để đọc. */
+  search(c, s, { query }) {
+    must(typeof query === 'string' && query.trim().length > 0 && query.length <= 120, 'Câu tìm trống hoặc quá dài');
+    const hit = openLeads(c, s).find(({ lead }) => lead.via === 'search' &&
+      (lead.query === query.trim() || (wordsOf(query).length > 1 && overlap(query, `${lead.query} ${lead.title}`) >= 0.6)));
+    if (!hit) return {};
+    const { query: asked, title, answers } = hit.lead;
+    takeLead(c, s, hit.index);
+    s.found = [...(s.found ?? []), { query: asked, title, answers }];
     return {};
   },
   answer(c, s, { taskId, statement, choice, evidenceId, verdicts, placements, fields }) {
