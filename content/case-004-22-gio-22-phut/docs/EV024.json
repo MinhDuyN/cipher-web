@@ -1,0 +1,21 @@
+{
+  "id": "EV024",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "p": {
+      "title": "Ảnh báo cáo \"Thảo vẫn ở bến phà đối diện lúc 23:30\"",
+      "src": "images/case-004-22-gio-22-phut_EV024_01.jpg",
+      "time": "13/11/2026 23:30 (nhãn báo cáo)",
+      "desc": "Bức ảnh mờ chụp cô gái mặc áo khoác gió trắng phản quang đứng gần lan can bến phà. Ánh sáng trên viền vai không khớp bóng đèn đường xung quanh.",
+      "inspectable": true,
+      "exif": {
+        "device": "ServiceTablet-NK04 (máy tính bảng công vụ)",
+        "software": "PhotoEditor Tablet v4.2",
+        "createDate": "2026-11-13 20:05:11",
+        "modifyDate": "2026-11-14 00:18:04",
+        "gpsOriginal": "10.0294, 105.7812 (gần trụ sở & kè Cồn Sấu)",
+        "sourceNote": "Cropped from screen capture · layer merged"
+      }
+    }
+  }
+}

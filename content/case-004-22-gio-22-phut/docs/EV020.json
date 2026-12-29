@@ -1,0 +1,30 @@
+{
+  "id": "EV020",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Tin nhắn ẩn danh · Báo cáo gửi bổ sung",
+      "sub": "Bản chụp đính kèm hồ sơ ban đầu (đang xác minh)",
+      "me": "Võ Ngọc Thảo",
+      "captured": "14/11/2026 07:55",
+      "fullDates": true,
+      "blocks": [
+        {
+          "t": "day",
+          "text": "13/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "huynh_huy_cod",
+          "text": "Mày không mang đủ tiền ra trước 22g15 thì đừng trách tao nghe chưa.",
+          "time": "21:58"
+        },
+        {
+          "t": "sys",
+          "text": "Chưa xác minh được thiết bị gốc gửi đoạn tin này."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "EV031",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Trích xuất nhà mạng · Thuê bao Đặng Hoàng Khang",
+    "sec": "Bản sao pháp lý · 0909 711 204",
+    "captured": "14/11/2026 15:40",
+    "call": [
+      [
+        "13/11 22:47",
+        "out",
+        "Mẹ (Đặng Hồng Nhung)",
+        "02:18"
+      ],
+      [
+        "13/11 23:21",
+        "in",
+        "Mẹ (Đặng Hồng Nhung)",
+        "00:46"
+      ]
+    ],
+    "sms": [
+      [
+        "22:46",
+        "13/11 · Đặng Hoàng Khang",
+        "Mẹ ơi nghe máy liền, con lỡ tay ngoài Cồn Sấu rồi."
+      ]
+    ]
+  }
+}

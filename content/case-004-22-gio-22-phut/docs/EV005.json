@@ -1,0 +1,63 @@
+{
+  "id": "EV005",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Zalo · Con gái (Thảo)",
+      "sub": "Chụp màn hình từ điện thoại Võ Minh Tâm",
+      "me": "Võ Minh Tâm",
+      "captured": "14/11/2026 08:28",
+      "battery": "73%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "10/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tháng này tiền trọ ba chuyển đủ chưa con?",
+          "time": "20:14"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Dạ đủ rồi ba, ba đừng làm quá sức nhen.",
+          "time": "20:49"
+        },
+        {
+          "t": "day",
+          "text": "12/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Bữa nào rảnh về nhà ba nấu cơm cho ăn.",
+          "time": "18:30"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Cuối tuần con bận nộp đồ án nhóm, qua tuần con về liền nha ba.",
+          "time": "19:12"
+        },
+        {
+          "t": "day",
+          "text": "13/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ba ngủ sớm đi, pin con sắp hết rồi.",
+          "time": "21:51"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Ừ nhớ giữ gìn sức khỏe, tới phòng nhắn ba.",
+          "time": "21:53"
+        }
+      ]
+    }
+  }
+}

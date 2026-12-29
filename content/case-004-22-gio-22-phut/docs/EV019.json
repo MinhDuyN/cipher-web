@@ -1,0 +1,29 @@
+{
+  "id": "EV019",
+  "mau": "mau-hoa-don-bien-nhan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "GIAO HÀNG NHANH MIỀN TÂY"
+          ],
+          "date": "Mã: CR904"
+        },
+        {
+          "t": "title",
+          "text": "XÁC NHẬN GIAO HÀNG COD"
+        },
+        {
+          "t": "p",
+          "text": "Thời gian nhận: 13/11/2026 22:14 · Địa chỉ: Khu dân cư Nam Long, quận Cái Răng.\nNgười giao: Huỳnh Gia Huy.\nNgười nhận: Nguyễn Minh Khôi (đã ký nhận và thanh toán)."
+        },
+        {
+          "t": "stamp",
+          "text": "ĐÃ GIAO"
+        }
+      ]
+    ]
+  }
+}

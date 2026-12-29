@@ -1,0 +1,49 @@
+{
+  "id": "EV011",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "LiveChat · @bepnuoc_dem",
+      "sub": "Chụp màn hình từ iPad phụ của Thảo",
+      "me": "Võ Ngọc Thảo",
+      "captured": "13/11/2026 20:32",
+      "battery": "61%",
+      "flash": {
+        "sender": "khach_vang_lai_99",
+        "text": "Nghe đồn tối nay nước lên dữ lắm, đừng ra Cồn Sấu một mình nhen!"
+      },
+      "blocks": [
+        {
+          "t": "day",
+          "text": "13/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "huynh_huy_cod",
+          "text": "Em Thảo dễ thương quá, bữa nào rảnh anh qua chở đi uống trà sữa nhen.",
+          "time": "19:52"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ cảm ơn anh, em đang bận gom đồ chút xíu ạ.",
+          "time": "19:54"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "sender": "@mua_sau_ben",
+          "text": "Anh đồng ý lấy bộ gimbal + đèn phụ 4.000.000đ tiền mặt. Tối nay 21:55 ghé kè Bến Phà Cũ / Đê Cồn Sấu gặp anh giao luôn nhen.",
+          "time": "20:18"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ ok anh, em đem đúng bộ máy ra liền.",
+          "time": "20:20"
+        }
+      ]
+    }
+  }
+}

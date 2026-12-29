@@ -1,0 +1,43 @@
+{
+  "id": "EV006",
+  "mau": "mau-trinh-duyet",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "Lịch sử trình duyệt đồng bộ Cloud · iPad Thảo"
+        },
+        {
+          "t": "sub",
+          "text": "Tài khoản: ngoc.thao2006@gmail.com · 08/11 – 13/11/2026"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "13/11 17:42",
+              "bán gimbal cũ cần thơ lấy tiền liền"
+            ],
+            [
+              "13/11 16:05",
+              "tính tiền lãi cầm đồ tiệm bảy sáu"
+            ],
+            [
+              "12/11 23:18",
+              "truyền thuyết bóng áo trắng cồn sấu triều lên"
+            ],
+            [
+              "11/11 22:04",
+              "thủ tục bảo lưu học phần đại học"
+            ],
+            [
+              "09/11 19:50",
+              "đỉnh triều cường cần thơ tháng 11 2026"
+            ]
+          ]
+        }
+      ]
+    ]
+  }
+}

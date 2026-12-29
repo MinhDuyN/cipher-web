@@ -93,6 +93,7 @@ export interface MissionSubmissionRequest {
   readonly conclusionId: string;
   readonly evidenceIds: readonly string[];
   readonly optionalNote: string;
+  readonly confirmFinal?: boolean;
 }
 
 export type MissionSubmissionOutcome =

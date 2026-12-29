@@ -1,0 +1,38 @@
+{
+  "id": "EV014",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. CẦN THƠ",
+      "CÔNG AN PHƯỜNG AN HẬU"
+    ],
+    "no": "04/BB-LK",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Nghi phạm tạm giữ xác minh",
+    "start": "14/11/2026 11:05",
+    "place": "Trụ sở Công an phường An Hậu",
+    "officer": "Thiếu tá Đặng Hồng Nhung",
+    "person": {
+      "code": "NV04",
+      "name": "Huỳnh Gia Huy",
+      "born": "2003",
+      "job": "Tài xế giao hàng COD",
+      "address": "Khu vực Thạnh Phú, quận Cái Răng",
+      "role": "Người bị tình nghi"
+    },
+    "opening": "Tôi chỉ bình luận chọc ghẹo trên mạng, hoàn toàn không gặp Thảo đêm 13/11.",
+    "pages": [
+      [
+        {
+          "q": "Anh có bình luận gạ gẫm Thảo trên livestream đúng không?",
+          "a": "Dạ thưa... em có lỡ miệng chọc bả hai ba câu trên live, chứ em chạy đơn chết bỏ đâu rảnh đi gặp ai. Em từng bị phạt gây rối hồi 2023 nên em sợ bị chụp mũ lắm."
+        },
+        {
+          "q": "Tối 13/11 từ 22:00 đến 22:30 anh ở đâu?",
+          "a": "Dạ em giao liền 3 đơn COD bên quận Cái Răng, cách Cồn Sấu tới hơn 7 cây số. App giao hàng có lưu giờ với chữ ký khách hết trơn."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 11:35 cùng ngày."
+  }
+}

@@ -8,7 +8,7 @@ export interface LockedBoardFolder {
   description?: string;
   passwordHint?: string;
   /** Kiểu ổ khóa; thiếu thì dùng bàn phím số. */
-  lock?: 'keypad' | 'dial';
+  lock?: 'keypad' | 'dial' | 'password';
   isNew?: boolean;
 }
 

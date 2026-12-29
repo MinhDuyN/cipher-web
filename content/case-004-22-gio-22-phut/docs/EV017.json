@@ -1,0 +1,42 @@
+{
+  "id": "EV017",
+  "mau": "mau-bang-tinh",
+  "data": {
+    "sheet": {
+      "fileName": "ke_hoach_chuoc_may_anh.xlsx",
+      "sheetName": "Tháng 11",
+      "activeCell": "C4",
+      "formula": "=SUM(C2:C3)",
+      "columns": [
+        "Hạng mục",
+        "Thời điểm",
+        "Số tiền (đ)",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "Tiền mặt rút ATM 30/4",
+          "13/11 19:15",
+          "8.500.000",
+          "Đang giữ trong balo"
+        ],
+        [
+          "Bán gimbal + đèn cho @mua_sau_ben",
+          "13/11 21:55",
+          "4.000.000",
+          "Hẹn gặp kè Cồn Sấu"
+        ],
+        [
+          "Tổng dự kiến",
+          "13/11 22:00",
+          "12.500.000",
+          "Đủ chuộc gốc 12.000.000đ ở tiệm Bảy Sáu"
+        ]
+      ],
+      "highlightCells": [
+        "C3",
+        "C4"
+      ]
+    }
+  }
+}

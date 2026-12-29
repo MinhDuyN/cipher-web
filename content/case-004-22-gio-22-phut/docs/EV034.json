@@ -1,0 +1,71 @@
+{
+  "id": "EV034",
+  "mau": "mau-so-do-mat-bang",
+  "data": {
+    "plan": {
+      "title": "Sơ đồ Trạm bơm cũ Cồn Sấu & các bể điều tiết",
+      "code": "SD-CS02",
+      "by": "Đội quản lý đê điều",
+      "date": "14/11/2026",
+      "size": [
+        100,
+        70
+      ],
+      "rooms": [
+        {
+          "id": "tb1",
+          "name": "Bể điều tiết TB-01 (khô)",
+          "x": 10,
+          "y": 12,
+          "w": 32,
+          "h": 24
+        },
+        {
+          "id": "tb2",
+          "name": "Bể điều tiết TB-02 (hốc kỹ thuật sâu)",
+          "x": 54,
+          "y": 12,
+          "w": 34,
+          "h": 26
+        },
+        {
+          "id": "gate",
+          "name": "Cửa sắt khóa ngoài",
+          "x": 38,
+          "y": 44,
+          "w": 22,
+          "h": 12
+        }
+      ],
+      "walls": [],
+      "doors": [
+        {
+          "x": 49,
+          "y": 44,
+          "w": 8
+        }
+      ],
+      "windows": [],
+      "furniture": [],
+      "cameras": [],
+      "sensors": [],
+      "paths": [],
+      "measures": [],
+      "annotations": [
+        {
+          "x": 71,
+          "y": 25,
+          "text": "Nơi đồng bộ GPS 10.0298, 105.7819"
+        },
+        {
+          "x": 14,
+          "y": 52,
+          "text": "CAM-CONSAU-02"
+        }
+      ],
+      "notes": [
+        "Triều cường đỉnh 00:15 có thể làm ngập sâu tới 1,8m bên trong TB-02."
+      ]
+    }
+  }
+}

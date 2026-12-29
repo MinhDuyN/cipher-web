@@ -1,0 +1,22 @@
+{
+  "id": "EV008",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "Webmail sinh viên",
+      "mails": [
+        {
+          "subject": "Thông báo xác nhận tạm bảo lưu 02 học phần HK1/2026-2027",
+          "from": "Phòng Đào tạo <daotao@ctu-edu.vn>",
+          "to": "ngoc.thao2006@gmail.com",
+          "date": "04/11/2026 09:15",
+          "body": [
+            "Chào em Võ Ngọc Thảo,",
+            "Phòng Đào tạo đã tiếp nhận đơn xin bảo lưu 02 học phần (Tiếng Anh thương mại 2 và Kỹ năng thuyết trình) theo nguyện vọng cá nhân.",
+            "Lưu ý: gia đình không nhận thông báo tự động cho học phần bảo lưu ngắn hạn."
+          ]
+        }
+      ]
+    }
+  }
+}

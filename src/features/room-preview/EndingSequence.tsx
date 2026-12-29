@@ -26,6 +26,7 @@ export interface EpilogueDossierItem {
 
 interface EndingSequenceProps {
   entries: readonly EndingEntry[];
+  endingMeta?: { readonly id: string; readonly label: string; readonly tone?: 'secret' | 'true' | 'bittersweet' | 'bad' } | null;
   asset?: PlayerAssetRef;
   score: number;
   stats?: SessionStats;
@@ -111,6 +112,7 @@ function splitParagraph(value: string): string[] {
 
 export function EndingSequence({
   entries,
+  endingMeta,
   asset,
   score,
   stats,
@@ -143,7 +145,7 @@ export function EndingSequence({
 
   return (
     <StoryFrame
-      eyebrow={`Kết án · Phần ${current.sectionIndex + 1}/${entries.length}`}
+      eyebrow={`${endingMeta?.label ?? 'Kết án'} · Phần ${current.sectionIndex + 1}/${entries.length}`}
       title={current.title}
       asset={asset}
       footer={

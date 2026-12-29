@@ -1,0 +1,36 @@
+{
+  "id": "EV027",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "Báo cáo truy vết IP · Tổ an ninh mạng",
+    "device": "Dữ liệu xác minh đoạn chat EV020",
+    "range": "14/11/2026 00:10 – 00:40",
+    "cards": [
+      [
+        "Nguồn gửi EV020",
+        "113.168.42.19"
+      ],
+      [
+        "Trùng khớp",
+        "Router nhà riêng NV06"
+      ]
+    ],
+    "rows": [
+      [
+        "00:18:10",
+        "113.168.42.19",
+        "Tải lên ảnh chỉnh sửa",
+        "Khớp EV024",
+        "wn"
+      ],
+      [
+        "00:26:41",
+        "113.168.42.19",
+        "Tạo ảnh chụp đoạn chat giả",
+        "Không phải máy NV04",
+        "wn"
+      ]
+    ],
+    "foot": "Thuê bao IP cố định đăng ký dưới tên Đặng Hồng Nhung, đường 3/2, Ninh Kiều."
+  }
+}

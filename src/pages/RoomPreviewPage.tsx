@@ -31,6 +31,7 @@ import { RoomMobileNav } from '@/features/room-preview/RoomMobileNav';
 import { PhonePasscodeInput } from '@/features/room-preview/PhonePasscodeInput';
 import { ChestLock } from '@/features/room-preview/ChestLock';
 import { LockedPhoneDialog } from '@/features/room-preview/LockedPhoneDialog';
+import { LockedPasswordDialog } from '@/features/room-preview/LockedPasswordDialog';
 import { PhoneLockScreen } from '@/features/room-preview/devices/PhoneLockScreen';
 import {
   BOARD_CARD_HEIGHT,
@@ -652,6 +653,7 @@ function RoomPreviewWorkspace({
         conclusionId: draft.choice,
         evidenceIds: draft.evidenceIds,
         optionalNote: draft.note,
+        ...(draft.confirmFinal ? { confirmFinal: true } : {}),
       });
       updatedBundle = submission.bundle;
     } else {
@@ -753,6 +755,7 @@ function RoomPreviewWorkspace({
   );
   const passwordDigitLength = activePasswordFolder?.passwordLength ?? 6;
   const usesDialLock = activePasswordFolder?.lock === 'dial';
+  const usesPasswordLock = activePasswordFolder?.lock === 'password';
 
   const handleClosePasswordModal = () => {
     if (openedFolderId) return;
@@ -1943,7 +1946,7 @@ function RoomPreviewWorkspace({
         />
       )}
 
-      {!activeStory && activePasswordFolder && !deviceIds.has(activePasswordFolder.id) && !usesDialLock && (
+      {!activeStory && activePasswordFolder && !deviceIds.has(activePasswordFolder.id) && !usesDialLock && !usesPasswordLock && (
         <LockedPhoneDialog
           code={activePasswordFolder.code}
           title={activePasswordFolder.title}
@@ -1955,6 +1958,27 @@ function RoomPreviewWorkspace({
           busy={isUnlockingFolder}
           opened={openedFolderId === activePasswordFolder.id}
           onChange={handlePasscodeChange}
+          onClose={handleClosePasswordModal}
+        />
+      )}
+
+      {!activeStory && activePasswordFolder && !deviceIds.has(activePasswordFolder.id) && usesPasswordLock && (
+        <LockedPasswordDialog
+          code={activePasswordFolder.code}
+          title={activePasswordFolder.title}
+          description={activePasswordFolder.description}
+          hint={activePasswordFolder.passwordHint}
+          value={folderPassword}
+          error={folderPasswordError}
+          busy={isUnlockingFolder}
+          opened={openedFolderId === activePasswordFolder.id}
+          onChange={(val) => {
+            setFolderPassword(val);
+            if (folderPasswordError) setFolderPasswordError(null);
+          }}
+          onSubmit={(pw) => {
+            void handleFolderPasswordUnlock(pw);
+          }}
           onClose={handleClosePasswordModal}
         />
       )}
@@ -2069,6 +2093,7 @@ function RoomPreviewWorkspace({
       {!showGameStartMenu && activeStory?.kind === 'ending' && bundle.gameFlow && (
         <EndingSequence
           entries={bundle.gameFlow.ending ?? []}
+          endingMeta={bundle.gameFlow.endingMeta}
           asset={bundle.gameFlow.uiAssets.ending[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
           score={bundle.gameFlow.score}
           stats={bundle.gameFlow.stats}

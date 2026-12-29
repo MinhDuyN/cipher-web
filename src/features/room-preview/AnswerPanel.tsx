@@ -26,6 +26,7 @@ export interface AnswerDraft {
   readonly verdicts?: Readonly<Record<string, VerdictValue>>;
   readonly placements?: Readonly<Record<string, string>>;
   readonly fields?: Readonly<Record<string, string>>;
+  readonly confirmFinal?: boolean;
 }
 
 export const EMPTY_ANSWER_DRAFT: AnswerDraft = {
@@ -156,6 +157,7 @@ export function AnswerPanel({
   const [verifiedExplain, setVerifiedExplain] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [stamp, setStamp] = useState<{ id: number; tone: 'correct' | 'wrong' } | null>(null);
+  const [confirmingFinal, setConfirmingFinal] = useState(false);
 
   const isBusy = phase === 'checking';
   const isVerified = phase === 'verified';
@@ -195,18 +197,21 @@ export function AnswerPanel({
     missing.push(`${evidenceCount - draft.evidenceIds.length} chứng cứ`);
   }
 
-  const submitLabel = isVerdictTask
-    ? 'Ký & trình phiếu'
-    : isTimelineTask
-      ? 'Gửi trục thời gian'
-      : isFillTask
-        ? 'Gửi yêu cầu xác minh'
-        : 'Gửi câu trả lời';
+  const submitLabel = confirmingFinal
+    ? 'Xác nhận khóa hồ sơ'
+    : isVerdictTask
+      ? 'Ký & trình phiếu'
+      : isTimelineTask
+        ? 'Gửi trục thời gian'
+        : isFillTask
+          ? 'Gửi yêu cầu xác minh'
+          : 'Gửi câu trả lời';
 
   const update = (patch: Partial<AnswerDraft>) => {
     setIsWrong(false);
     setWrongMessage(null);
     setError(null);
+    setConfirmingFinal(false);
     onDraftChange({ ...draft, ...patch });
   };
 
@@ -258,13 +263,18 @@ export function AnswerPanel({
 
   const handleSubmit = () => {
     if (missing.length > 0) return;
+    if (task.finalDecision && !confirmingFinal) {
+      setConfirmingFinal(true);
+      return;
+    }
+    setConfirmingFinal(false);
     void run(async () => {
       const delayMs = prefersReducedMotion() ? 0 : CHECKING_MIN_MS;
       const [outcome] = await Promise.all([
-        onSubmit(draft),
+        onSubmit(task.finalDecision ? { ...draft, confirmFinal: true } : draft),
         new Promise((resolve) => window.setTimeout(resolve, delayMs)),
       ]);
-      if (outcome.correct) {
+      if (outcome.correct || outcome.done) {
         await finishCorrect(outcome);
         return;
       }
@@ -298,6 +308,21 @@ export function AnswerPanel({
       >
         Đã tiếp nhận báo cáo · Đang đối chiếu hồ sơ…
       </p>
+    );
+  } else if (confirmingFinal) {
+    status = (
+      <div
+        role="alert"
+        className="flex items-start gap-2.5 rounded-md border border-brass/70 bg-brass/10 px-3.5 py-2.5 text-ink-primary"
+      >
+        <MessageSquareWarning className="mt-0.5 h-5 w-5 shrink-0 text-brass" aria-hidden="true" />
+        <div className="min-w-0">
+          <p className="font-semibold text-brass-soft">Xác nhận khóa hồ sơ?</p>
+          <p className="text-sm text-ink-secondary">
+            Kết luận này sẽ khép lại vụ án và không thể sửa. Bấm <strong>Xác nhận khóa hồ sơ</strong> nếu bạn đã chắc chắn.
+          </p>
+        </div>
+      </div>
     );
   } else if (isWrong) {
     status = (

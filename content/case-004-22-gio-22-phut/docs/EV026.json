@@ -1,0 +1,49 @@
+{
+  "id": "EV026",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "cam": {
+      "app": "Bản gốc trích xuất · Thanh tra độc lập niêm phong",
+      "blocks": [
+        {
+          "t": "frame",
+          "cam": "CAM-CONSAU-02 · Hướng cửa sắt trạm bơm",
+          "time": "13/11/2026 23:05",
+          "src": "images/case-004-22-gio-22-phut_EV026_01.jpg",
+          "corner": "Khung hình tối do ngược đèn pha xe. Hãy kéo thanh tăng sáng / tương phản để soi biển số và tem trạm.",
+          "inspectable": true,
+          "revealOverlay": [
+            {
+              "text": "65A-482.19",
+              "x": 66,
+              "y": 78,
+              "minBrightness": 170,
+              "minContrast": 115
+            },
+            {
+              "text": "TRẠM 021126",
+              "x": 42,
+              "y": 38,
+              "minBrightness": 155,
+              "minContrast": 110
+            }
+          ]
+        },
+        {
+          "t": "log",
+          "title": "Ghi chú kiểm tra",
+          "rows": [
+            [
+              "23:05:14",
+              "Ô tô dừng trước cửa sắt trạm bơm cũ, người mặc áo khoác gió xám nhạt bước xuống."
+            ],
+            [
+              "23:12:08",
+              "Đèn pha ghe chài rọi qua, người này tắt đèn pin và khóa ổ sắt ngoài."
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

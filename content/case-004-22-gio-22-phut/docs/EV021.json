@@ -1,0 +1,38 @@
+{
+  "id": "EV021",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. CẦN THƠ",
+      "CÔNG AN PHƯỜNG AN HẬU"
+    ],
+    "no": "05/BB-LK",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Nhân chứng độc lập (liên hệ theo SĐT trên EV009)",
+    "start": "14/11/2026 13:10",
+    "place": "Trụ sở Công an quận Ninh Kiều (Thanh tra độc lập tiếp nhận)",
+    "officer": "Phó đội trưởng Lê Quang Hải",
+    "person": {
+      "code": "NV08",
+      "name": "Nguyễn Văn Sáu (Bảy Sáu)",
+      "born": "1965",
+      "job": "Chủ tiệm cầm đồ và sửa ghe",
+      "address": "Ven chợ nổi Cái Răng, TP. Cần Thơ",
+      "role": "Nhân chứng"
+    },
+    "opening": "Tôi giữ chiếc máy ảnh phim của bà Hạnh từ năm 2021, do con Thảo đóng lãi đều đặn.",
+    "pages": [
+      [
+        {
+          "q": "Chiều 13/11 Thảo có ghé tiệm ông không?",
+          "a": "Có chứ, tầm 18:35 lúc ghe hàng còn đậu đông, con nhỏ ghé đóng 1.000.000đ tiền lãi. Nó cười nói khuya nay hoặc sáng mai ghé chuộc hẳn cái máy ảnh của má nó, tiền gốc 12.000.000đ."
+        },
+        {
+          "q": "Chiếc máy ảnh đó có gì đặc biệt?",
+          "a": "Hồi bà Hạnh còn sống bả dặn kỹ lắm: giữ giùm bả tới khi con Thảo tự đứng được trên chân mình. Con nhỏ thương cha nên giấu ông Tâm miết."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 13:40 cùng ngày."
+  }
+}

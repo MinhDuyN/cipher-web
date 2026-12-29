@@ -111,6 +111,7 @@ const SUBMISSION_REQUEST_ALLOWLIST = [
   'conclusionId',
   'evidenceIds',
   'optionalNote',
+  'confirmFinal',
 ] as const;
 
 function joinPath(base: string, segment: string): string {
@@ -613,5 +614,6 @@ export function validateMissionSubmissionRequest(
     conclusionId: value.conclusionId as string,
     evidenceIds: validatedEvidenceIds,
     optionalNote: value.optionalNote as string,
+    ...(typeof value.confirmFinal === 'boolean' ? { confirmFinal: value.confirmFinal } : {}),
   });
 }

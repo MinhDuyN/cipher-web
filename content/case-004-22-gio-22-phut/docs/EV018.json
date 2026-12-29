@@ -1,0 +1,43 @@
+{
+  "id": "EV018",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "Hệ thống Giao Hàng Nhanh Miền Tây",
+    "device": "Tài xế Huỳnh Gia Huy (ID: COD-4418)",
+    "range": "13/11/2026 21:50 – 22:35",
+    "cards": [
+      [
+        "Số đơn hoàn tất",
+        "3 đơn"
+      ],
+      [
+        "Khu vực",
+        "Q. Cái Răng (cách Cồn Sấu 7,4 km)"
+      ]
+    ],
+    "rows": [
+      [
+        "22:02",
+        "Đơn #CR901",
+        "Chợ nổi Cái Răng",
+        "Giao thành công",
+        "ok"
+      ],
+      [
+        "22:14",
+        "Đơn #CR904",
+        "Khu dân cư Nam Long",
+        "Giao thành công",
+        "ok"
+      ],
+      [
+        "22:25",
+        "Đơn #CR908",
+        "Đường Võ Nguyên Giáp",
+        "Giao thành công",
+        "ok"
+      ]
+    ],
+    "foot": "GPS ứng dụng khớp hoàn toàn vị trí giao nhận, không có ngắt kết nối bất thường."
+  }
+}

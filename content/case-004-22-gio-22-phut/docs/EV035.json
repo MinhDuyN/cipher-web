@@ -1,0 +1,22 @@
+{
+  "id": "EV035",
+  "mau": "mau-lich-ghi-chu",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "Bản nháp tin nhắn chưa gửi · Đồng bộ Cloud"
+        },
+        {
+          "t": "sub",
+          "text": "13/11/2026 22:19 · Không gửi được SMS do sóng yếu (-114 dBm)"
+        },
+        {
+          "t": "p",
+          "text": "Ba ơi con lạnh quá, con bị đẩy xuống dưới cống cũ sau trạm bơm rồi, chân con đứng hổng nổi nữa..."
+        }
+      ]
+    ]
+  }
+}

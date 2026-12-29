@@ -1,0 +1,50 @@
+{
+  "id": "EV010",
+  "mau": "mau-sao-ke-ngan-hang",
+  "data": {
+    "st": {
+      "bank": "Ví Điện Tử Nam Bộ",
+      "title": "SAO KÊ GIAO DỊCH THÁNG 11/2026",
+      "no": "SK-44821",
+      "open": 1250000,
+      "info": [
+        [
+          "Chủ ví",
+          "Võ Ngọc Thảo"
+        ],
+        [
+          "Số tài khoản",
+          "0938 *** 219"
+        ]
+      ],
+      "rows": [
+        [
+          "09/11 23:10",
+          "Nhận donate livestream @bepnuoc_dem",
+          3450000
+        ],
+        [
+          "11/11 22:55",
+          "Nhận donate livestream @bepnuoc_dem",
+          4100000
+        ],
+        [
+          "12/11 21:40",
+          "Chuyển khoản · Trần Mỹ Linh (mượn)",
+          -500000
+        ],
+        [
+          "13/11 18:35",
+          "Trả lãi · Tiệm Bảy Sáu",
+          -1000000
+        ],
+        [
+          "13/11 19:15",
+          "Rút tiền mặt · ATM đường 30/4",
+          -8500000
+        ]
+      ],
+      "note": "Tài khoản còn lại dưới 100.000đ sau giao dịch rút tiền mặt 19:15 ngày 13/11/2026."
+    }
+  }
+}

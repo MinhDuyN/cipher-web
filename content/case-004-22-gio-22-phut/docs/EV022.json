@@ -1,0 +1,70 @@
+{
+  "id": "EV022",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "parts": [
+      {
+        "label": "Danh sách phương tiện liên quan",
+        "mau": "mau-giay-to-co-quan",
+        "data": {
+          "pages": [
+            [
+              {
+                "t": "letterhead",
+                "left": [
+                  "CÔNG AN QUẬN NINH KIỀU",
+                  "TỔ THANH TRA ĐỘC LẬP"
+                ],
+                "date": "Số: 112/TT-ĐL"
+              },
+              {
+                "t": "title",
+                "text": "TRÍCH LỤC ĐĂNG KÝ XE Ô TÔ"
+              },
+              {
+                "t": "p",
+                "text": "Biển kiểm soát: 65A-482.19 (Sedan màu xám bạc).\nChủ sở hữu đứng tên: Đặng Hồng Nhung (NV06), địa chỉ thường trú: Đường 3/2, quận Ninh Kiều."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "label": "Biên bản bảo trì camera đầu kè",
+        "mau": "mau-giay-to-co-quan",
+        "data": {
+          "pages": [
+            [
+              {
+                "t": "title",
+                "text": "BIÊN BẢN BẢO TRÌ TRẠM CAMERA ĐẦU KÈ CỒN SẤU"
+              },
+              {
+                "t": "p",
+                "text": "Số hiệu trạm: 02 · Ngày lắp đặt lại đầu ghi DVR: 11/26 (tháng 11/2026).\nMã mở khóa ổ ghi cục bộ: ghép số hiệu trạm + ngày lắp (021126)."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "label": "Biên lai thẻ khách quen kèm xác minh",
+        "mau": "mau-giay-to-co-quan",
+        "data": {
+          "pages": [
+            [
+              {
+                "t": "title",
+                "text": "Ghi nhận thanh toán phụ từ ví gia đình NV06/NV07"
+              },
+              {
+                "t": "p",
+                "text": "Quán cà phê quen giao dịch định kỳ năm 2023 của Đặng Hoàng Khang: BENXANH (đường Hoàng Văn Thụ, Cần Thơ)."
+              }
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

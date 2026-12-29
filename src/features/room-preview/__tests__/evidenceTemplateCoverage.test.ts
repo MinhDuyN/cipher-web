@@ -55,6 +55,8 @@ const NOT_PRINTED = new Set([
   'frame', 'tags',
   // Bình luận biến mất: chỉ hiện trên màn hình điện thoại vài giây, không phải manh mối nên không in.
   'flash',
+  // Metadata và overlay soi sáng: chỉ hiện khi người chơi bấm Soi EXIF hoặc kéo tăng sáng.
+  'exif', 'revealOverlay', 'inspectable',
 ]);
 const TRANSLATED = new Set(['ok', 'wn', 'warn', 'err', 'error', 'n', '(đã ký)']);
 

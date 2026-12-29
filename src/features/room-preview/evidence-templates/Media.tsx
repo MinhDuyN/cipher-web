@@ -7,6 +7,7 @@ import { getPhotoFrame } from '../detectiveWorkspaceUtils';
 import { SwipeHint } from './DocTable';
 import { ht } from './highlight';
 import { PreviewContext } from './paper';
+import { PhotoInspector } from './PhotoInspector';
 
 const DARK_FRAME =
   'overflow-hidden rounded-[6px] border border-hairline-strong bg-charcoal font-sans text-base leading-[26px] text-ink-primary shadow-paper';
@@ -86,7 +87,7 @@ function WallFrame({ children }: { children: ReactNode }) {
 export function Photo({ data, assetUrl }: { data: any; assetUrl?: string | null }) {
   const photo = data?.p ?? data;
   const frame = getPhotoFrame(photo);
-  const image = (
+  const rawImage = (
     <AssetImage
       src={assetUrl ?? null}
       alt={photo?.desc ?? photo?.title ?? 'Ảnh hiện trường'}
@@ -98,6 +99,15 @@ export function Photo({ data, assetUrl }: { data: any; assetUrl?: string | null 
         />
       }
     />
+  );
+  const image = (
+    <PhotoInspector
+      exif={photo?.exif}
+      inspectable={photo?.inspectable}
+      revealOverlay={photo?.revealOverlay}
+    >
+      {rawImage}
+    </PhotoInspector>
   );
 
   if (frame) {
@@ -222,7 +232,13 @@ export function CameraFrames({
       >
         {frames.map(({ frame, asset, index }) => (
           <figure key={index} className="h-full bg-[#101315]">
-            <CctvImage src={getValidatedAssetDeliveryUrl(asset)} cam={frame.cam} time={frame.time} />
+            <PhotoInspector
+              exif={frame.exif}
+              inspectable={frame.inspectable}
+              revealOverlay={frame.revealOverlay}
+            >
+              <CctvImage src={getValidatedAssetDeliveryUrl(asset)} cam={frame.cam} time={frame.time} />
+            </PhotoInspector>
             {frame.corner && <figcaption className="px-4 py-3">{ht(frame.corner)}</figcaption>}
           </figure>
         ))}

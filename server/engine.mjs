@@ -4,7 +4,7 @@ const must = (ok, msg) => { if (!ok) throw new GameError(msg); };
 
 export const newState = (c) => ({ stage: 0, task: 0, statement: 0, score: c.startScore ?? 1000,
   revealed: [], viewed: [], hints: {}, board: {}, passwords: {}, submissions: {}, done: false, lost: false,
-  startedAt: Date.now(), finishedAt: null, wrongCount: 0, hintsUsed: 0 });
+  endingId: null, startedAt: Date.now(), finishedAt: null, wrongCount: 0, hintsUsed: 0 });
 
 const task = (c, s) => c.stages[s.stage].tasks[s.task];
 const key = (c, s) => `${task(c, s).id}:${s.statement}`;
@@ -64,6 +64,42 @@ export function normalizeFillAnswer(value) {
     .replace(/[đĐ]/g, 'd')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
+}
+
+/** Chuẩn hóa mật khẩu chữ/OSINT: bỏ dấu, chữ thường, bỏ khoảng trắng và dấu gạch. */
+export function normalizePassword(value) {
+  return normalizeFillAnswer(value).replace(/\s+/g, '');
+}
+
+const DEFAULT_ENDING_LABELS = {
+  secret: 'Kết thúc bí mật',
+  true: 'Kết thúc thật',
+  bittersweet: 'Kết thúc dang dở',
+  bad: 'Kết thúc xấu',
+};
+
+function getEndingEntries(c, endingId) {
+  if (!endingId || !c.endings) return null;
+  const raw = Array.isArray(c.endings)
+    ? c.endings.find(item => item.id === endingId)
+    : c.endings[endingId];
+  if (!raw) return null;
+  if (Array.isArray(raw)) return { id: endingId, label: DEFAULT_ENDING_LABELS[endingId] ?? endingId, tone: endingId, entries: raw };
+  return {
+    id: raw.id ?? endingId,
+    label: raw.label ?? DEFAULT_ENDING_LABELS[endingId] ?? endingId,
+    tone: raw.tone ?? endingId,
+    entries: raw.entries ?? [],
+  };
+}
+
+function resolveEndingId(c, s, t, { suspectCorrect, evidenceCorrect, choiceCorrect }) {
+  if (!c.endings) return null;
+  if (!suspectCorrect) return 'bad';
+  const maxWrong = c.trueEndingMaxWrong ?? 3;
+  if (!evidenceCorrect || !choiceCorrect || (s.wrongCount ?? 0) > maxWrong) return 'bittersweet';
+  if (c.secretEndingFolder && s.passwords[`folder:${c.secretEndingFolder}`]) return 'secret';
+  return 'true';
 }
 
 // Đáp án và lời giải thích từng câu. Chỉ gọi cho chặng đã xong.
@@ -152,7 +188,10 @@ export function view(c, s) {
         sealed,
         supplement: sealed > 0 && sealed < all.length,
         requiresPassword: Boolean(f.password),
-        ...(f.password ? { passwordLength: f.password.length, lock: f.lock ?? 'keypad' } : {}),
+        ...(f.password ? {
+          lock: f.lock ?? 'keypad',
+          ...(f.lock === 'password' ? {} : { passwordLength: f.password.length }),
+        } : {}),
         passwordUnlocked: !f.password || Boolean(s.passwords[`folder:${f.id}`]),
       };
     }).filter(f => f.sealed > 0),
@@ -199,13 +238,24 @@ export function view(c, s) {
       // chấm đúng y tập ids nên client phải biết cần nộp mấy chứng cứ, có hỏi nghi phạm không
       minEvidence: t.submitEvidence?.ids?.length ?? t.submitEvidence?.min ?? 0,
       requiresSuspect: t.suspectAnswer !== undefined,
+      ...(t.finalDecision ? { finalDecision: true } : {}),
       hints: hints.slice(0, used), hintsLeft: hints.length - used,
     },
     recaps: c.stages.slice(0, s.done ? c.stages.length : s.stage)
       .map((stage, index) => ({
         title: stage.title, outro: stage.outro, explain: stage.explain, reviews: reviewsOf(c, stage, index),
       })),
-    ending: s.done ? c.ending : null,
+    ...(s.done && s.endingId && c.endings
+      ? (() => {
+          const resolved = getEndingEntries(c, s.endingId);
+          return resolved
+            ? {
+                ending: resolved.entries,
+                endingMeta: { id: resolved.id, label: resolved.label, tone: resolved.tone },
+              }
+            : { ending: c.ending ?? null };
+        })()
+      : { ending: s.done ? c.ending : null }),
   };
 }
 
@@ -214,7 +264,10 @@ export const actions = {
     if (folderId !== undefined) {
       const folder = c.folders.find(f => f.id === folderId);
       must(folder?.password, 'Hồ sơ này không yêu cầu mật khẩu');
-      must(typeof password === 'string' && password === folder.password, 'Mật khẩu không đúng');
+      const matches = folder.lock === 'password'
+        ? typeof password === 'string' && normalizePassword(password).length > 0 && normalizePassword(password) === normalizePassword(folder.password)
+        : typeof password === 'string' && password === folder.password;
+      must(matches, 'Mật khẩu không đúng');
       s.passwords[`folder:${folder.id}`] = true;
       return { unlocked: true, folderId };
     }
@@ -223,7 +276,10 @@ export const actions = {
     const t = task(c, s);
     const expectedPassword = t?.password ?? (t?.type === 'password' ? t.answer : undefined);
     must(typeof expectedPassword === 'string' && expectedPassword.length > 0, 'Nhiệm vụ này không yêu cầu mật khẩu');
-    must(typeof password === 'string' && password === expectedPassword, 'Mật khẩu không đúng');
+    const matches = t?.lock === 'password'
+      ? typeof password === 'string' && normalizePassword(password).length > 0 && normalizePassword(password) === normalizePassword(expectedPassword)
+      : typeof password === 'string' && password === expectedPassword;
+    must(matches, 'Mật khẩu không đúng');
     s.passwords[t.id] = true;
     if (t.type === 'password') {
       s.score += 200;
@@ -349,7 +405,7 @@ export const actions = {
     }
     return { correct, ...(explain ? { explain } : {}), ...advanceTask(c, s) };
   },
-  submit(c, s, { taskId, choice, suspectId, evidenceIds, optionalNote }) {
+  submit(c, s, { taskId, choice, suspectId, evidenceIds, optionalNote, confirmFinal }) {
     must(!s.done, 'Vụ án đã kết thúc');
     const t = task(c, s);
     must(t.id === taskId && t.submitEvidence, 'Câu hỏi này không yêu cầu nộp chứng cứ');
@@ -364,6 +420,25 @@ export const actions = {
     const evidenceCorrect = (t.submitEvidence.ids ?? []).every(id => evidenceIds.includes(id)) &&
       evidenceIds.length === (t.submitEvidence.ids ?? []).length;
     const correct = choiceCorrect && suspectCorrect && evidenceCorrect;
+    if (t.finalDecision && confirmFinal === true && c.endings) {
+      s.submissions[t.id] = { choice, suspectId, evidenceIds, optionalNote, confirmFinal: true };
+      s.endingId = resolveEndingId(c, s, t, { suspectCorrect, evidenceCorrect, choiceCorrect });
+      if (correct) s.score += 200;
+      else s.wrongCount = (s.wrongCount ?? 0) + 1;
+      const explain = t.explain;
+      s.done = true;
+      s.finishedAt = Date.now();
+      for (const e of c.evidence) {
+        if (e.epilogue && !s.revealed.includes(e.id)) s.revealed.push(e.id);
+      }
+      return {
+        correct,
+        submitted: true,
+        endingId: s.endingId,
+        stageCleared: s.stage,
+        ...(explain ? { explain } : {}),
+      };
+    }
     if (!correct) {
       s.wrongCount = (s.wrongCount ?? 0) + 1;
       deduct(s, penaltyOf(c).wrongEvidence);
@@ -380,7 +455,17 @@ export const actions = {
     const explain = t.explain;
     s.submissions[t.id] = { choice, suspectId, evidenceIds, optionalNote };
     s.score += 200;
-    return { correct, submitted: true, ...(explain ? { explain } : {}), ...advanceTask(c, s) };
+    const adv = advanceTask(c, s);
+    if (s.done && c.endings && !s.endingId) {
+      s.endingId = resolveEndingId(c, s, t, { suspectCorrect, evidenceCorrect, choiceCorrect });
+    }
+    return {
+      correct,
+      submitted: true,
+      ...(s.endingId ? { endingId: s.endingId } : {}),
+      ...(explain ? { explain } : {}),
+      ...adv,
+    };
   },
   board(c, s, { board }) {
     must(board && typeof board === 'object' && JSON.stringify(board).length < 20000, 'Bàn không hợp lệ');

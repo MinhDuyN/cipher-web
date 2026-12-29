@@ -1,0 +1,38 @@
+{
+  "id": "EV028",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. CẦN THƠ",
+      "CÔNG AN PHƯỜNG AN HẬU"
+    ],
+    "no": "07/BB-LK",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Con trai bà Đặng Hồng Nhung",
+    "start": "14/11/2026 15:00",
+    "place": "Phòng làm việc Thanh tra độc lập quận Ninh Kiều",
+    "officer": "Phó đội trưởng Lê Quang Hải",
+    "person": {
+      "code": "NV07",
+      "name": "Đặng Hoàng Khang",
+      "born": "2004",
+      "job": "Sinh viên năm cuối",
+      "address": "Đường 3/2, quận Ninh Kiều",
+      "role": "Người liên quan"
+    },
+    "opening": "Tôi khẳng định mình không quen biết Thảo và không rời khỏi nhà đêm 13/11.",
+    "pages": [
+      [
+        {
+          "q": "Anh có biết tài khoản @mua_sau_ben không?",
+          "a": "Dạ cháu hổng quen ai tên Thảo hết, cũng hổng xài tài khoản nào tên @mua_sau_ben. Tối qua cháu ngủ ở nhà từ 21:00."
+        },
+        {
+          "q": "Chiếc xe 65A-482.19 tối 13/11 ai dùng?",
+          "a": "Xe đậu trong sân nhà suốt tối. Cháu chỉ hay chạy xe đi quán quen hồi năm 2023 bên BENXANH thôi chứ đâu có đi ra Cồn Sấu."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 15:25 cùng ngày."
+  }
+}

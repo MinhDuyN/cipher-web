@@ -1,0 +1,65 @@
+{
+  "id": "EV003",
+  "mau": "mau-cuoc-goi-sms",
+  "data": {
+    "title": "Điện thoại Võ Minh Tâm",
+    "sec": "SIM 1 · 0913 482 119",
+    "captured": "14/11/2026 08:25",
+    "battery": "74%",
+    "call": [
+      [
+        "13/11 19:02",
+        "out",
+        "Con gái (Thảo)",
+        "01:12"
+      ],
+      [
+        "13/11 21:15",
+        "out",
+        "Con gái (Thảo)",
+        "Không nghe máy"
+      ],
+      [
+        "13/11 22:19",
+        "missed",
+        "Con gái (Thảo)",
+        "Đổ chuông 4 giây"
+      ],
+      [
+        "13/11 22:20",
+        "out",
+        "Con gái (Thảo)",
+        "Thuê bao"
+      ],
+      [
+        "13/11 22:24",
+        "out",
+        "Con gái (Thảo)",
+        "Thuê bao"
+      ],
+      [
+        "14/11 07:10",
+        "out",
+        "Linh (bạn trọ Thảo)",
+        "02:05"
+      ]
+    ],
+    "sms": [
+      [
+        "19:08",
+        "13/11 · Con gái (Thảo)",
+        "Ba đừng chờ cơm nhen, con học nhóm xíu về trễ."
+      ],
+      [
+        "21:20",
+        "13/11 · Võ Minh Tâm",
+        "Mưa rả rích rồi đó con, nhớ mặc áo mưa nha."
+      ],
+      [
+        "22:25",
+        "13/11 · Võ Minh Tâm",
+        "Sao gọi hổng bắt máy vậy con? Về tới nhắn ba liền."
+      ]
+    ]
+  }
+}

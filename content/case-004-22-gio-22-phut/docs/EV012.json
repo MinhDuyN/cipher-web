@@ -1,0 +1,38 @@
+{
+  "id": "EV012",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. CẦN THƠ",
+      "CÔNG AN PHƯỜNG AN HẬU"
+    ],
+    "no": "03/BB-LK",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Bạn trai cũ / cộng sự quay dựng",
+    "start": "14/11/2026 10:20",
+    "place": "Trụ sở Công an phường An Hậu",
+    "officer": "Thiếu tá Đặng Hồng Nhung",
+    "person": {
+      "code": "NV03",
+      "name": "Nguyễn Quốc Bảo",
+      "born": "2002",
+      "job": "Nhân viên quay dựng tự do",
+      "address": "Đường Mậu Thân, quận Ninh Kiều",
+      "role": "Người liên quan (bạn trai cũ)"
+    },
+    "opening": "Tôi và Thảo chia tay đầu tháng 11, chỉ còn vướng ít chuyện chia view và phụ kiện kênh.",
+    "pages": [
+      [
+        {
+          "q": "Anh có cãi nhau với Thảo gần đây không?",
+          "a": "Có. Tui cọc vì bả ôm kênh đi riêng, tui có nhắn dọa báo bản quyền thôi chứ làm gì hại bả."
+        },
+        {
+          "q": "Tối 13/11 từ 21:00 đến 23:00 anh ở đâu?",
+          "a": "Tui dựng clip đám cưới ở quán cà phê 24h đường 30/4 từ 20:00 tới 00:30, có bill tính tiền với camera quán làm chứng."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 10:45 cùng ngày."
+  }
+}

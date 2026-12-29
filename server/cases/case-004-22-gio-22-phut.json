@@ -1,0 +1,345 @@
+{
+  "id": "case-004-22-gio-22-phut",
+  "code": "CT-004",
+  "title": "22 giờ 22 phút",
+  "place": "Phường An Hậu (hư cấu), quận Ninh Kiều & Cồn Sấu, TP. Cần Thơ",
+  "hidden": false,
+  "public": {
+    "code": "CASE_004",
+    "title": "22 giờ 22 phút",
+    "subtitle": "Hồ sơ mất tích · Mùa nước nổi 2026",
+    "version": "1.0",
+    "status": "available",
+    "difficulty": "advanced",
+    "locationLabel": "Cần Thơ (hư cấu)",
+    "eraLabel": "Hiện đại 2026",
+    "teaser": "Điện thoại con gái tắt sóng lúc 22:22 giữa đêm triều cường lên đỉnh ở Cồn Sấu. Những manh mối đầu tiên đều chỉ về một gã bạn mạng — nhưng sự thật nằm ngay trong hồ sơ chính thức.",
+    "coverCaption": "22 giờ 22 phút · Đêm triều lên ở Cồn Sấu",
+    "coverAssetHint": "Cảnh đêm bến sông Cần Thơ mờ sương và ánh đèn pin rọi mặt nước.",
+    "featured": false,
+    "tags": ["Screenlife", "Cần Thơ", "OSINT", "Multi-ending"],
+    "estimatedDuration": "60+ phút",
+    "publicBriefing": [
+      "Võ Ngọc Thảo (20 tuổi) không về phòng trọ suốt đêm 13/11/2026 sau một cuộc gọi nhỡ lúc 22:19.",
+      "Đồng hành cùng người cha qua iPad phụ, laptop, nhật ký mạng, camera kè sông và dữ liệu EXIF để tìm ra chân tướng trước khi triều cường đạt đỉnh."
+    ],
+    "investigationScope": [
+      "4 hồi điều tra, 38 tài liệu số & giấy tờ, 5 thiết bị khóa (gồm khóa mật khẩu chữ OSINT).",
+      "Soi metadata EXIF, tăng sáng camera tối và giải mã tọa độ cứu người.",
+      "4 kết thúc rẽ nhánh dựa trên kết luận cuối, số lần suy luận sai và hộp kỷ niệm ẩn."
+    ],
+    "publicCharacters": [
+      { "id": "nv01", "code": "NV01", "displayName": "Võ Ngọc Thảo", "publicRole": "Nạn nhân", "publicNote": "20 tuổi", "assetNote": "Chân dung NV01", "isCanonPendingSync": false },
+      { "id": "nv02", "code": "NV02", "displayName": "Võ Minh Tâm", "publicRole": "Người trình báo (cha Thảo)", "publicNote": "49 tuổi", "assetNote": "Chân dung NV02", "isCanonPendingSync": false },
+      { "id": "nv03", "code": "NV03", "displayName": "Nguyễn Quốc Bảo", "publicRole": "Bạn trai cũ", "publicNote": "24 tuổi", "assetNote": "Chân dung NV03", "isCanonPendingSync": false },
+      { "id": "nv04", "code": "NV04", "displayName": "Huỳnh Gia Huy", "publicRole": "Tài xế giao hàng COD", "publicNote": "23 tuổi", "assetNote": "Chân dung NV04", "isCanonPendingSync": false },
+      { "id": "nv05", "code": "NV05", "displayName": "Trần Mỹ Linh", "publicRole": "Bạn cùng phòng trọ", "publicNote": "21 tuổi", "assetNote": "Chân dung NV05", "isCanonPendingSync": false },
+      { "id": "nv06", "code": "NV06", "displayName": "Đặng Hồng Nhung", "publicRole": "Thiếu tá phụ trách hồ sơ", "publicNote": "44 tuổi", "assetNote": "Chân dung NV06", "isCanonPendingSync": false },
+      { "id": "nv07", "code": "NV07", "displayName": "Đặng Hoàng Khang", "publicRole": "Con trai bà Nhung", "publicNote": "22 tuổi", "assetNote": "Chân dung NV07", "isCanonPendingSync": false },
+      { "id": "nv08", "code": "NV08", "displayName": "Nguyễn Văn Sáu (Bảy Sáu)", "publicRole": "Chủ tiệm cầm đồ", "publicNote": "61 tuổi", "assetNote": "Chân dung NV08", "isCanonPendingSync": false }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Đang hoàn thiện media (Bước 4)",
+      "guestNote": "Tiến trình lưu trên thiết bị hiện tại.",
+      "accountNote": "Tiến trình gắn với tài khoản khi đăng nhập."
+    },
+    "canonNotice": "Toàn bộ nhân vật, địa danh phường/cồn và tình tiết đều hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": { "wrong": 120, "wrongEvidence": 40, "hint": 60 },
+  "trueEndingMaxWrong": 3,
+  "secretEndingFolder": "mother_box",
+  "intro": [
+    { "speaker": "Võ Minh Tâm", "text": "Tối 13/11 lúc 22:19 con Thảo gọi nhỡ cho tui đúng một cuộc rồi mất hút. Tới 22:22 máy nó ngoại tuyến luôn." },
+    { "speaker": "Hồ sơ", "text": "Sáng 14/11, bạn cùng ông Tâm mở lại iPad cũ con bé để ở phòng trọ và lần theo dấu vết số giữa đêm triều cường Cần Thơ." }
+  ],
+  "people": [
+    { "id": "nv01", "name": "Võ Ngọc Thảo", "role": "Sinh viên năm 3, mất tích", "victim": true, "suspect": false, "stage": 0 },
+    { "id": "nv02", "name": "Võ Minh Tâm", "role": "Cha Thảo, người trình báo", "suspect": false, "stage": 0 },
+    { "id": "nv03", "name": "Nguyễn Quốc Bảo", "role": "Bạn trai cũ, quay dựng tự do", "suspect": true, "stage": 1 },
+    { "id": "nv04", "name": "Huỳnh Gia Huy", "role": "Tài xế giao hàng COD", "suspect": true, "stage": 1 },
+    { "id": "nv05", "name": "Trần Mỹ Linh", "role": "Bạn cùng phòng trọ", "suspect": true, "stage": 0 },
+    { "id": "nv06", "name": "Đặng Hồng Nhung", "role": "Thiếu tá phụ trách hồ sơ", "suspect": true, "stage": 2 },
+    { "id": "nv07", "name": "Đặng Hoàng Khang", "role": "Con trai bà Nhung, sinh viên năm cuối", "suspect": true, "stage": 2 },
+    { "id": "nv08", "name": "Nguyễn Văn Sáu (Bảy Sáu)", "role": "Chủ tiệm cầm đồ & sửa ghe", "suspect": false, "stage": 2 }
+  ],
+  "folders": [
+    { "id": "characters", "code": "NV", "title": "Hồ sơ nhân vật" },
+    { "id": "hs01", "code": "HS-01", "title": "Hồ sơ tiếp nhận & hiện trường" },
+    { "id": "hs02", "code": "HS-02", "title": "Xác minh nhân chứng & mạng xã hội" },
+    { "id": "hs03", "code": "HS-03", "title": "Hồ sơ Thanh tra độc lập" },
+    {
+      "id": "phone",
+      "code": "IPAD",
+      "title": "iPad cũ của Thảo",
+      "device": "phone",
+      "lock": "keypad",
+      "password": "1408",
+      "description": "Máy phụ Thảo để lại trên bàn học phòng trọ, còn đồng bộ Cloud.",
+      "passwordHint": "Ngày má mất mà hai cha con hay nhớ (DDMM)."
+    },
+    {
+      "id": "laptop",
+      "code": "CLOUD",
+      "title": "Laptop & Cloud của Thảo",
+      "lock": "password",
+      "password": "CANHCHUACALINH",
+      "description": "Kho tài liệu và email riêng của Thảo.",
+      "passwordHint": "Món ăn cuối cùng má nấu cho hai cha con trước khi vô viện? (viết liền hoặc có dấu đều được)"
+    },
+    {
+      "id": "mother_box",
+      "code": "KY-NIEM",
+      "title": "Hộp thư kỷ niệm của má",
+      "lock": "password",
+      "password": "TAMHANH",
+      "description": "Tệp mã hóa riêng bà Hạnh để lại cho hai cha con.",
+      "passwordHint": "Tên ghép của ba má (viết liền, không dấu)?"
+    },
+    {
+      "id": "dvr",
+      "code": "DVR-CS",
+      "title": "Đầu ghi trạm xăng đầu kè",
+      "device": "dvr",
+      "lock": "keypad",
+      "password": "021126",
+      "description": "Ổ ghi gốc camera tuyến đường dẫn ra đê Cồn Sấu.",
+      "passwordHint": "Mã trạm điều khiển đầu kè Cồn Sấu (số hiệu trạm + ngày lắp)."
+    },
+    {
+      "id": "social_alt",
+      "code": "ALT",
+      "title": "Tài khoản ẩn @mua_sau_ben",
+      "lock": "password",
+      "password": "BENXANH",
+      "description": "Dữ liệu khôi phục tài khoản ẩn danh hẹn gặp Thảo đêm 13/11.",
+      "passwordHint": "Tên quán cà phê quen nơi Khang hay ngồi đăng bài năm 2023?"
+    }
+  ],
+  "evidence": [
+    { "id": "char-nv01", "code": "NV01", "folder": "characters", "stage": 0, "type": "character", "title": "Võ Ngọc Thảo · 20 tuổi", "summary": "20 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Võ Ngọc Thảo · 20 tuổi", "assets": [] },
+    { "id": "char-nv02", "code": "NV02", "folder": "characters", "stage": 0, "type": "character", "title": "Võ Minh Tâm · 49 tuổi", "summary": "49 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Võ Minh Tâm · 49 tuổi", "assets": [] },
+    { "id": "char-nv03", "code": "NV03", "folder": "characters", "stage": 1, "type": "character", "title": "Nguyễn Quốc Bảo · 24 tuổi", "summary": "24 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Nguyễn Quốc Bảo · 24 tuổi", "assets": [] },
+    { "id": "char-nv04", "code": "NV04", "folder": "characters", "stage": 1, "type": "character", "title": "Huỳnh Gia Huy · 23 tuổi", "summary": "23 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Huỳnh Gia Huy · 23 tuổi", "assets": [] },
+    { "id": "char-nv05", "code": "NV05", "folder": "characters", "stage": 0, "type": "character", "title": "Trần Mỹ Linh · 21 tuổi", "summary": "21 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Trần Mỹ Linh · 21 tuổi", "assets": [] },
+    { "id": "char-nv06", "code": "NV06", "folder": "characters", "stage": 2, "type": "character", "title": "Đặng Hồng Nhung · 44 tuổi", "summary": "44 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Đặng Hồng Nhung · 44 tuổi", "assets": [] },
+    { "id": "char-nv07", "code": "NV07", "folder": "characters", "stage": 2, "type": "character", "title": "Đặng Hoàng Khang · 22 tuổi", "summary": "22 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Đặng Hoàng Khang · 22 tuổi", "assets": [] },
+    { "id": "char-nv08", "code": "NV08", "folder": "characters", "stage": 2, "type": "character", "title": "Nguyễn Văn Sáu (Bảy Sáu) · 61 tuổi", "summary": "61 tuổi", "documentTypeLabel": "Ảnh nhân vật", "timestampLabel": "Hồ sơ nhân vật", "contentMarkdown": "Nguyễn Văn Sáu (Bảy Sáu) · 61 tuổi", "assets": [] },
+
+    { "id": "ev001", "code": "EV001", "folder": "hs01", "stage": 0, "type": "document", "title": "Biên bản lời khai · Võ Minh Tâm", "template": "mau-bien-ban-loi-khai", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV001.json" }, "summary": "Trình báo mất tích sáng 14/11.", "documentTypeLabel": "Biên bản lời khai", "timestampLabel": "14/11/2026 08:15", "contentMarkdown": "Lời khai của ông Võ Minh Tâm.", "assets": [] },
+    { "id": "ev002", "code": "EV002", "folder": "hs01", "stage": 0, "type": "document", "title": "Biên bản lời khai · Trần Mỹ Linh", "template": "mau-bien-ban-loi-khai", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV002.json" }, "summary": "Lời khai bạn cùng phòng trọ.", "documentTypeLabel": "Biên bản lời khai", "timestampLabel": "14/11/2026 09:10", "contentMarkdown": "Lời khai của Trần Mỹ Linh.", "assets": [] },
+    { "id": "ev003", "code": "EV003", "folder": "hs01", "stage": 0, "type": "document", "title": "Nhật ký cuộc gọi & SMS · Võ Minh Tâm", "template": "mau-cuoc-goi-sms", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV003.json" }, "summary": "Cuộc gọi nhỡ cuối lúc 22:19.", "documentTypeLabel": "Cuộc gọi & SMS", "timestampLabel": "14/11/2026 08:25", "contentMarkdown": "Cuộc gọi nhỡ lúc 22:19 từ Thảo.", "assets": [] },
+    { "id": "ev004", "code": "EV004", "folder": "hs01", "stage": 0, "type": "photo", "title": "Bàn học phòng trọ 204 của Thảo", "template": "mau-anh-hien-truong", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV004.json" }, "summary": "Khung ảnh gia đình có mốc ngày 14/08/2021.", "documentTypeLabel": "Ảnh hiện trường", "timestampLabel": "14/11/2026 09:45", "contentMarkdown": "Ảnh bàn học phòng trọ Thảo.", "assets": [] },
+    { "id": "ev005", "code": "EV005", "folder": "hs01", "stage": 0, "type": "chat", "title": "Zalo · Cha và Thảo", "template": "mau-tin-nhan-chat", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV005.json" }, "summary": "Thảo tránh nói chuyện tiền với cha.", "documentTypeLabel": "Tin nhắn chat", "timestampLabel": "13/11/2026 21:53", "contentMarkdown": "Đoạn chat Zalo cha–con.", "assets": [] },
+    { "id": "ev006", "code": "EV006", "folder": "phone", "app": "web", "stage": 0, "type": "document", "title": "Lịch sử trình duyệt đồng bộ", "template": "mau-trinh-duyet", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV006.json" }, "summary": "Tìm kiếm về bán gimbal, cầm đồ và Cồn Sấu.", "documentTypeLabel": "Lịch sử trình duyệt", "timestampLabel": "13/11/2026 17:42", "contentMarkdown": "Lịch sử tìm kiếm trên iPad Thảo.", "assets": [] },
+    { "id": "ev007", "code": "EV007", "folder": "phone", "app": "files", "stage": 0, "type": "document", "title": "Ghi chú Cloud · Mật khẩu & việc cần làm", "template": "mau-lich-ghi-chu", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV007.json" }, "summary": "Gợi ý mật khẩu laptop và mục tiêu chuộc máy ảnh.", "documentTypeLabel": "Ghi chú", "timestampLabel": "13/11/2026 18:02", "contentMarkdown": "Ghi chú đồng bộ Cloud của Thảo.", "assets": [] },
+    { "id": "ev008", "code": "EV008", "folder": "laptop", "stage": 0, "type": "document", "title": "Email xác nhận bảo lưu 2 học phần", "template": "mau-email", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV008.json" }, "summary": "Phòng đào tạo xác nhận Thảo bảo lưu.", "documentTypeLabel": "Email", "timestampLabel": "04/11/2026 09:15", "contentMarkdown": "Email bảo lưu học phần.", "assets": [] },
+    { "id": "ev009", "code": "EV009", "folder": "laptop", "stage": 0, "type": "document", "title": "Phiếu cầm đồ tiệm Bảy Sáu", "template": "mau-hoa-don-bien-nhan", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV009.json" }, "summary": "Gốc chuộc 12.000.000đ + SĐT tiệm + gợi ý hộp thư mẹ.", "documentTypeLabel": "Biên nhận cầm đồ", "timestampLabel": "13/11/2026 18:35", "contentMarkdown": "Phiếu cầm cố máy ảnh của bà Hạnh.", "assets": [] },
+    { "id": "ev010", "code": "EV010", "folder": "laptop", "stage": 0, "type": "document", "title": "Sao kê ví điện tử Thảo", "template": "mau-sao-ke-ngan-hang", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV010.json" }, "summary": "Rút 8.500.000đ lúc 19:15 tối 13/11.", "documentTypeLabel": "Sao kê", "timestampLabel": "13/11/2026 19:15", "contentMarkdown": "Sao kê ví điện tử tháng 11/2026.", "assets": [] },
+
+    { "id": "ev011", "code": "EV011", "folder": "phone", "app": "social", "stage": 1, "type": "chat", "title": "LiveChat · @bepnuoc_dem", "template": "mau-tin-nhan-chat", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV011.json" }, "summary": "Hẹn gặp @mua_sau_ben lúc 21:55 ở kè Cồn Sấu.", "documentTypeLabel": "Tin nhắn mạng xã hội", "timestampLabel": "13/11/2026 20:20", "contentMarkdown": "Bình luận và tin nhắn livestream.", "assets": [] },
+    { "id": "ev012", "code": "EV012", "folder": "hs02", "stage": 1, "type": "document", "title": "Biên bản lời khai · Nguyễn Quốc Bảo", "template": "mau-bien-ban-loi-khai", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV012.json" }, "summary": "Chứng cứ ngoại phạm quán cà phê 24h.", "documentTypeLabel": "Biên bản lời khai", "timestampLabel": "14/11/2026 10:20", "contentMarkdown": "Lời khai của Nguyễn Quốc Bảo.", "assets": [] },
+    { "id": "ev013", "code": "EV013", "folder": "hs02", "stage": 1, "type": "chat", "title": "Messenger · Thảo và Bảo", "template": "mau-tin-nhan-chat", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV013.json" }, "summary": "Mâu thuẫn tiền kênh clip.", "documentTypeLabel": "Tin nhắn chat", "timestampLabel": "08/11/2026 22:14", "contentMarkdown": "Đoạn chat cãi vã Thảo–Bảo.", "assets": [] },
+    { "id": "ev014", "code": "EV014", "folder": "hs02", "stage": 1, "type": "document", "title": "Biên bản lời khai · Huỳnh Gia Huy", "template": "mau-bien-ban-loi-khai", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV014.json" }, "summary": "Huy khai giao COD ở Cái Răng tối 13/11.", "documentTypeLabel": "Biên bản lời khai", "timestampLabel": "14/11/2026 11:05", "contentMarkdown": "Lời khai của Huỳnh Gia Huy.", "assets": [] },
+    { "id": "ev015", "code": "EV015", "folder": "hs02", "stage": 1, "type": "document", "title": "Bài báo lời đồn bóng áo trắng Cồn Sấu", "template": "mau-bai-bao", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV015.json" }, "summary": "Mốc 21:55 và 23:12 khi ghe chài rọi đèn.", "documentTypeLabel": "Bài báo", "timestampLabel": "14/11/2026", "contentMarkdown": "Bài báo về lời đồn Cồn Sấu.", "assets": [] },
+    { "id": "ev016", "code": "EV016", "folder": "hs02", "stage": 1, "type": "document", "title": "Giấy note kẹp trong sách của má Thảo", "template": "mau-thu-tay-so-ghi-chep", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV016.json" }, "summary": "Nhắc mật khẩu hộp thư kỷ niệm TAMHANH.", "documentTypeLabel": "Thư tay", "timestampLabel": "14/08/2021", "contentMarkdown": "Ghi chép tay của bà Hạnh.", "assets": [] },
+    { "id": "ev017", "code": "EV017", "folder": "hs02", "stage": 1, "type": "document", "title": "Bảng tính kế hoạch chuộc máy ảnh", "template": "mau-bang-tinh", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV017.json" }, "summary": "8.500.000đ + 4.000.000đ = 12.500.000đ.", "documentTypeLabel": "Bảng tính", "timestampLabel": "13/11/2026", "contentMarkdown": "Kế hoạch gom tiền chuộc máy ảnh.", "assets": [] },
+    { "id": "ev018", "code": "EV018", "folder": "hs02", "stage": 1, "type": "log", "title": "Log giao hàng COD của Huỳnh Gia Huy", "template": "mau-nhat-ky-he-thong", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV018.json" }, "summary": "3 đơn giao ở Cái Răng 22:02–22:25.", "documentTypeLabel": "Nhật ký hệ thống", "timestampLabel": "13/11/2026 22:25", "contentMarkdown": "Log app giao hàng của Huy.", "assets": [] },
+    { "id": "ev019", "code": "EV019", "folder": "hs02", "stage": 1, "type": "document", "title": "Biên nhận giao hàng #CR904", "template": "mau-hoa-don-bien-nhan", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV019.json" }, "summary": "Xác nhận Huy giao hàng lúc 22:14.", "documentTypeLabel": "Biên nhận", "timestampLabel": "13/11/2026 22:14", "contentMarkdown": "Biên nhận giao hàng có chữ ký khách.", "assets": [] },
+    { "id": "ev020", "code": "EV020", "folder": "hs02", "stage": 1, "type": "chat", "title": "Đoạn chat nghi vấn đổ tội Huy", "template": "mau-tin-nhan-chat", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV020.json" }, "summary": "Dấu hiệu lạ: cách viết giờ '22g15'.", "documentTypeLabel": "Tin nhắn chat", "timestampLabel": "14/11/2026 07:55", "contentMarkdown": "Bản chụp đoạn chat chưa xác minh.", "assets": [] },
+    { "id": "ev037", "code": "EV037", "folder": "mother_box", "stage": 1, "type": "audio", "title": "Cuốn băng kỷ niệm của má Hạnh", "template": "mau-ghi-am-video", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV037.json" }, "summary": "Lời nhắn cuối bà Hạnh gửi hai cha con.", "documentTypeLabel": "Ghi âm kỷ niệm", "timestampLabel": "2021", "contentMarkdown": "Bản ghi âm kỷ niệm trong hộp thư mẹ.", "assets": [] },
+    { "id": "ev038", "code": "EV038", "folder": "mother_box", "stage": 1, "type": "document", "title": "Thư tay của bà Lê Thị Hạnh", "template": "mau-thu-tay-so-ghi-chep", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV038.json" }, "summary": "Giải tỏa món nợ và khoảng cách cha–con.", "documentTypeLabel": "Thư tay", "timestampLabel": "2021", "contentMarkdown": "Bức thư tay của mẹ Thảo.", "assets": [] },
+
+    { "id": "ev021", "code": "EV021", "folder": "hs03", "stage": 2, "type": "document", "title": "Biên bản lời khai · Ông Bảy Sáu", "template": "mau-bien-ban-loi-khai", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV021.json" }, "summary": "Xác nhận Thảo đóng lãi chiều 13/11.", "documentTypeLabel": "Biên bản lời khai", "timestampLabel": "14/11/2026 13:10", "contentMarkdown": "Lời khai của ông Bảy Sáu.", "assets": [] },
+    { "id": "ev022", "code": "EV022", "folder": "hs03", "stage": 2, "type": "document", "title": "Hồ sơ trích lục · Thanh tra độc lập", "template": "mau-giay-to-co-quan", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV022.json" }, "summary": "Xe 65A-482.19, mã DVR 021126 và quán BENXANH.", "documentTypeLabel": "Giấy tờ cơ quan", "timestampLabel": "14/11/2026 13:50", "contentMarkdown": "Ba trích lục niêm phong của Thanh tra độc lập.", "assets": [] },
+    { "id": "ev023", "code": "EV023", "folder": "hs03", "stage": 2, "type": "document", "title": "Biên bản lời khai · Đặng Hồng Nhung", "template": "mau-bien-ban-loi-khai", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV023.json" }, "summary": "Khẳng định ở nhà từ 22g15.", "documentTypeLabel": "Biên bản lời khai", "timestampLabel": "14/11/2026 14:05", "contentMarkdown": "Lời khai của Thiếu tá Đặng Hồng Nhung.", "assets": [] },
+    { "id": "ev024", "code": "EV024", "folder": "hs03", "stage": 2, "type": "photo", "title": "Ảnh báo cáo bến phà 23:30 (có EXIF)", "template": "mau-anh-hien-truong", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV024.json" }, "summary": "Kiểm tra EXIF để phát hiện ảnh chỉnh sửa.", "documentTypeLabel": "Ảnh hiện trường", "timestampLabel": "13/11/2026 23:30", "contentMarkdown": "Ảnh báo cáo Thảo ở bến phà.", "assets": [] },
+    { "id": "ev025", "code": "EV025", "folder": "hs03", "stage": 2, "type": "document", "title": "Log trạm phát sóng BTS điện thoại Thảo", "template": "mau-vi-tri-gps", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV025.json" }, "summary": "Sóng tụt -112 dBm ở Cồn Sấu, mất hẳn 22:22.", "documentTypeLabel": "Vị trí GPS/BTS", "timestampLabel": "13/11/2026 22:22", "contentMarkdown": "Trích xuất BTS tối 13/11.", "assets": [] },
+    { "id": "ev026", "code": "EV026", "folder": "hs03", "stage": 2, "type": "camera", "title": "Camera kè sông 23:05 (bản gốc)", "template": "mau-camera-giam-sat", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV026.json" }, "summary": "Kéo sáng để đọc biển số và mã trạm.", "documentTypeLabel": "Camera giám sát", "timestampLabel": "13/11/2026 23:05", "contentMarkdown": "Khung hình gốc camera kè sông.", "assets": [] },
+    { "id": "ev027", "code": "EV027", "folder": "hs03", "stage": 2, "type": "log", "title": "Log truy vết IP đoạn chat giả EV020", "template": "mau-nhat-ky-he-thong", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV027.json" }, "summary": "IP trùng router nhà riêng NV06.", "documentTypeLabel": "Nhật ký hệ thống", "timestampLabel": "14/11/2026 00:26", "contentMarkdown": "Báo cáo truy vết IP.", "assets": [] },
+    { "id": "ev028", "code": "EV028", "folder": "hs03", "stage": 2, "type": "document", "title": "Biên bản lời khai · Đặng Hoàng Khang", "template": "mau-bien-ban-loi-khai", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV028.json" }, "summary": "Phủ nhận quen Thảo, nhắc quán BENXANH.", "documentTypeLabel": "Biên bản lời khai", "timestampLabel": "14/11/2026 15:00", "contentMarkdown": "Lời khai của Đặng Hoàng Khang.", "assets": [] },
+    { "id": "ev029", "code": "EV029", "folder": "social_alt", "stage": 2, "type": "document", "title": "Thông tin khôi phục @mua_sau_ben", "template": "mau-thuoc-tinh-tep", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV029.json" }, "summary": "IMEI và email trùng với Khang.", "documentTypeLabel": "Thuộc tính tệp", "timestampLabel": "13/11/2026 22:55", "contentMarkdown": "Dữ liệu khôi phục tài khoản ẩn.", "assets": [] },
+    { "id": "ev030", "code": "EV030", "folder": "dvr", "app": "camera", "stage": 2, "type": "camera", "title": "Camera trạm xăng đầu kè (21:48 & 22:39)", "template": "mau-camera-giam-sat", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV030.json" }, "summary": "Xe 65A-482.19 ra đê và quay về.", "documentTypeLabel": "Camera giám sát", "timestampLabel": "13/11/2026 22:39", "contentMarkdown": "Khung hình camera trạm xăng.", "assets": [] },
+
+    { "id": "ev031", "code": "EV031", "folder": "hs03", "stage": 3, "type": "document", "title": "Trích xuất cuộc gọi Khang → Nhung (22:47)", "template": "mau-cuoc-goi-sms", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV031.json" }, "summary": "Khang gọi hoảng loạn lúc 22:47.", "documentTypeLabel": "Cuộc gọi & SMS", "timestampLabel": "13/11/2026 22:47", "contentMarkdown": "Bản sao pháp lý cuộc gọi.", "assets": [] },
+    { "id": "ev032", "code": "EV032", "folder": "hs03", "stage": 3, "type": "audio", "title": "Âm thanh bộ nhớ đệm 22:17", "template": "mau-ghi-am-video", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV032.json" }, "summary": "Tiếng nước rỉ qua van cống và gõ ống sắt.", "documentTypeLabel": "Ghi âm", "timestampLabel": "13/11/2026 22:17", "contentMarkdown": "Bản âm thanh khôi phục.", "assets": [] },
+    { "id": "ev033", "code": "EV033", "folder": "hs03", "stage": 3, "type": "photo", "title": "Ảnh mờ cuối cùng đồng bộ Cloud (22:16)", "template": "mau-anh-hien-truong", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV033.json" }, "summary": "Tăng sáng để đọc ký hiệu trên tường và soi GPS.", "documentTypeLabel": "Ảnh hiện trường", "timestampLabel": "13/11/2026 22:16", "contentMarkdown": "Ảnh mờ cuối cùng từ đáy bể.", "assets": [] },
+    { "id": "ev034", "code": "EV034", "folder": "hs03", "stage": 3, "type": "document", "title": "Sơ đồ Trạm bơm cũ Cồn Sấu", "template": "mau-so-do-mat-bang", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV034.json" }, "summary": "Vị trí TB-01, TB-02 và cửa sắt khóa ngoài.", "documentTypeLabel": "Sơ đồ mặt bằng", "timestampLabel": "14/11/2026", "contentMarkdown": "Sơ đồ kỹ thuật trạm bơm.", "assets": [] },
+    { "id": "ev035", "code": "EV035", "folder": "hs03", "stage": 3, "type": "document", "title": "Bản nháp tin nhắn chưa gửi (22:19)", "template": "mau-lich-ghi-chu", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV035.json" }, "summary": "Thảo cầu cứu từ dưới cống cũ sau trạm bơm.", "documentTypeLabel": "Ghi chú nháp", "timestampLabel": "13/11/2026 22:19", "contentMarkdown": "Bản nháp SMS đồng bộ Cloud.", "assets": [] },
+    { "id": "ev036", "code": "EV036", "folder": "hs03", "stage": 3, "type": "document", "title": "Email nội bộ điều phối sai hướng", "template": "mau-email", "data": { "source": "content/case-004-22-gio-22-phut/docs/EV036.json" }, "summary": "Chỉ đạo rút khỏi Cồn Sấu, lặp cách viết '23g30'.", "documentTypeLabel": "Email", "timestampLabel": "14/11/2026 00:42", "contentMarkdown": "Email công vụ của bà Nhung.", "assets": [] }
+  ],
+  "stages": [
+    {
+      "id": "ST01",
+      "title": "Đêm mất tích & thiết bị đầu tiên",
+      "leadIn": "Bắt đầu từ chiếc iPad cũ Thảo để lại trên bàn học phòng trọ.",
+      "outro": "Thảo không bỏ nhà đi chơi — con bé lén làm thêm để chuộc lại chiếc máy ảnh phim của má.",
+      "explain": "Mở iPad bằng ngày mất của má (1408), rồi mở Laptop/Cloud bằng món canh chua cá linh.",
+      "tasks": [
+        {
+          "id": "s1-q1",
+          "type": "choice",
+          "question": "Cuộc gọi cuối cùng từ điện thoại Thảo đến máy ông Tâm là vào lúc mấy giờ?",
+          "options": [
+            { "id": "2151", "label": "21:51" },
+            { "id": "2219", "label": "22:19" },
+            { "id": "2225", "label": "22:25" }
+          ],
+          "answer": "2219",
+          "hints": ["Xem lại nhật ký cuộc gọi của ông Tâm trong EV003.", "Chú ý cuộc gọi nhỡ đổ chuông 4 giây."]
+        },
+        {
+          "id": "s1-q2",
+          "type": "choice",
+          "question": "Số tiền mặt Thảo rút ra tối 13/11 dùng để làm gì?",
+          "options": [
+            { "id": "study", "label": "Đóng học phí hai học phần mới" },
+            { "id": "pawn", "label": "Gom tiền chuộc lại máy ảnh phim kỷ niệm của má" },
+            { "id": "debt", "label": "Trả nợ app vay tiền giùm Trần Mỹ Linh" }
+          ],
+          "answer": "pawn",
+          "hints": ["Mở iPad (mã 1408) để xem ghi chú Cloud EV007.", "Mở Laptop/Cloud (CANHCHUACALINH) xem phiếu cầm đồ EV009 và sao kê EV010."]
+        }
+      ]
+    },
+    {
+      "id": "ST02",
+      "title": "Đời sống mạng & nghi phạm giả",
+      "leadIn": "Khám phá kênh livestream @bepnuoc_dem và kiểm tra bằng chứng ngoại phạm của Huy.",
+      "outro": "Huỳnh Gia Huy chỉ lỡ miệng trêu trên mạng — anh ta có bằng chứng ngoại phạm vững chắc ở Cái Răng.",
+      "explain": "Log giao hàng EV018 và biên nhận EV019 minh oan cho Huy; đoạn chat EV020 có dấu hiệu bị gài.",
+      "tasks": [
+        {
+          "id": "s2-q1",
+          "type": "confront",
+          "person": "nv04",
+          "question": "Tài liệu nào chứng minh đoạn chat 'dọa bắt cóc' EV020 không khớp với vị trí thật của Huy?",
+          "statements": [
+            {
+              "text": "Dạ em giao liền 3 đơn COD bên quận Cái Răng, cách Cồn Sấu tới hơn 7 cây số. App giao hàng có lưu giờ với chữ ký khách hết trơn.",
+              "source": "EV014 · Biên bản lời khai",
+              "answer": ["ev018", "ev019"],
+              "hints": ["Tìm nhật ký giao hàng trong HS-02.", "EV018 hoặc EV019 đều bác được nghi vấn Huy có mặt ở Cồn Sấu."]
+            }
+          ]
+        },
+        {
+          "id": "s2-q2",
+          "type": "choice",
+          "question": "Thảo hẹn gặp @mua_sau_ben lúc 21:55 để giao dịch món gì nhằm đủ tiền chuộc máy ảnh?",
+          "options": [
+            { "id": "gimbal", "label": "Bán bộ gimbal và đèn phụ giá 4.000.000đ" },
+            { "id": "camera", "label": "Bán chiếc máy ảnh phim cũ của má" },
+            { "id": "ipad", "label": "Bán chiếc iPad để trên bàn học" }
+          ],
+          "answer": "gimbal",
+          "hints": ["Xem lại bảng tính EV017 và đoạn chat EV011."]
+        }
+      ]
+    },
+    {
+      "id": "ST03",
+      "title": "Phản chứng & vết nứt công quyền",
+      "leadIn": "Thanh tra độc lập đã niêm phong hồ sơ gốc. Hãy soi EXIF, kéo sáng camera và truy ra chủ nhân @mua_sau_ben.",
+      "outro": "Người đứng sau @mua_sau_ben là Đặng Hoàng Khang — và người che giấu dấu vết chính là mẹ cậu ta.",
+      "explain": "EXIF EV024 chứng minh ảnh giả; kéo sáng EV026 lộ xe 65A-482.19; EV029 chứng minh Khang dùng @mua_sau_ben.",
+      "tasks": [
+        {
+          "id": "s3-q1",
+          "type": "confront",
+          "person": "nv06",
+          "question": "Chọn chứng cứ bác lời khai bà Nhung rằng bà ở nhà suốt đêm và không ra Cồn Sấu.",
+          "statements": [
+            {
+              "text": "Tôi khẳng định từ 22g15 đến hết đêm tôi ở nhà nghỉ cùng con trai Khang, không hề lái xe ra khu vực Cồn Sấu.",
+              "source": "EV023 · Biên bản lời khai",
+              "answer": ["ev026"],
+              "hints": ["Mở camera kè sông gốc EV026 và kéo tăng sáng để đọc biển số.", "So sánh biển số xe với trích lục EV022."]
+            }
+          ]
+        },
+        {
+          "id": "s3-q2",
+          "type": "choice",
+          "question": "Ai là người đứng sau tài khoản ẩn danh @mua_sau_ben và trực tiếp đẩy Thảo ngã xuống bể?",
+          "options": [
+            { "id": "nv03", "label": "Nguyễn Quốc Bảo" },
+            { "id": "nv04", "label": "Huỳnh Gia Huy" },
+            { "id": "nv07", "label": "Đặng Hoàng Khang" }
+          ],
+          "answer": "nv07",
+          "hints": ["Mở khóa tài khoản @mua_sau_ben bằng quán cà phê quen năm 2023 (BENXANH).", "Xem metadata IMEI và email trong EV029."]
+        }
+      ]
+    },
+    {
+      "id": "ST04",
+      "title": "Triều lên & đối chất cuối",
+      "leadIn": "Nước đang dâng tại Cồn Sấu. Hãy giải mã vị trí Thảo còn sống và nộp kết luận cuối cùng.",
+      "outro": "Hồ sơ đã được chốt.",
+      "explain": "Bà Nhung (nv06) là chủ mưu dàn dựng chứng cứ giả (EV024) và xuất hiện ở hiện trường (EV026); Thảo mắc kẹt tại TB-02.",
+      "tasks": [
+        {
+          "id": "final-submit",
+          "type": "choice",
+          "question": "Ai là người chủ mưu dàn dựng chứng cứ giả, điều phối sai hướng và khóa cửa hiện trường? Chọn đúng vị trí cần giải cứu Thảo và nộp 2 chứng cứ chứng minh bà ta có mặt ở Cồn Sấu đêm 13/11 VÀ tự tay ngụy tạo ảnh Thảo ở bến phà.",
+          "options": [
+            { "id": "tb01", "label": "Bể điều tiết TB-01 (khô)" },
+            { "id": "tb02", "label": "Bể điều tiết TB-02 (hốc kỹ thuật sâu)" },
+            { "id": "ferry", "label": "Bến phà đối diện hướng cầu Cần Thơ" }
+          ],
+          "answer": "tb02",
+          "suspectAnswer": "nv06",
+          "submitEvidence": { "ids": ["ev024", "ev026"], "min": 2 },
+          "finalDecision": true,
+          "hints": [
+            "Tăng sáng tối đa ảnh mờ EV033 để đọc ký hiệu trên vách bê tông và soi tọa độ GPS.",
+            "2 chứng cứ chốt là ảnh giả bến phà (EV024) và camera kè sông gốc (EV026)."
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "secret": {
+      "label": "Kết thúc bí mật · Ánh Đèn Bến Sông",
+      "tone": "secret",
+      "entries": [
+        {
+          "title": "Ánh đèn bến sông",
+          "text": "Đội cứu hộ phá khóa sắt đúng lúc nước mới dâng ngang ngực. Thảo được đưa lên bờ an toàn trước đỉnh triều. Bà Nhung và Khang bị bắt giữ, truy tố đầy đủ theo chứng cứ đã niêm phong.\n\nBa ngày sau, khi Thảo đã ổn định, hai cha con cùng nghe lại cuốn băng kỷ niệm và đọc bức thư tay bà Hạnh để lại. Khoảng cách năm năm giữa hai cha con cuối cùng cũng khép lại."
+        }
+      ]
+    },
+    "true": {
+      "label": "Kết thúc thật · Trước Khi Triều Đứng",
+      "tone": "true",
+      "entries": [
+        {
+          "title": "Trước khi triều đứng",
+          "text": "Đội cứu hộ phá ổ khóa cửa sắt ngoài Trạm bơm cũ Cồn Sấu, tìm thấy Thảo trong hốc kỹ thuật của Bể điều tiết TB-02 ngay trước khi con nước lên đỉnh. Con bé bị gãy chân nhưng qua cơn nguy kịch.\n\nĐặng Hồng Nhung và con trai Đặng Hoàng Khang cúi đầu nhận tội trước bằng chứng camera gốc và metadata chỉnh sửa ảnh."
+        }
+      ]
+    },
+    "bittersweet": {
+      "label": "Kết thúc dang dở · Chậm Một Con Nước",
+      "tone": "bittersweet",
+      "entries": [
+        {
+          "title": "Chậm một con nước",
+          "text": "Chân tướng của bà Nhung và Khang đã bị vạch trần, nhưng vì sai sót hoặc thiếu thông tin cứu hộ trong lúc triều lên, đội tìm kiếm tới TB-02 chậm hơn dự kiến.\n\nThảo vẫn giữ được mạng sống nhưng phải hồi sức kéo dài trong phòng cấp cứu. Ông Tâm nắm chặt tay con gái, lặng lẽ hứa từ nay sẽ không để con chịu đựng một mình nữa."
+        }
+      ]
+    },
+    "bad": {
+      "label": "Kết thúc xấu · Hồ Sơ Đóng Lại",
+      "tone": "bad",
+      "entries": [
+        {
+          "title": "Hồ sơ đóng lại",
+          "text": "Bạn đã khóa hồ sơ nhầm người. Nghi phạm bị bắt oan trong sự ngỡ ngàng, còn vụ việc ở Cồn Sấu nhanh chóng bị khép lại.\n\nĐêm đó triều cường lên đỉnh. Dưới đáy trạm bơm cũ sau cánh cửa sắt khóa kín, điện thoại của Thảo mãi mãi ở trạng thái ngoại tuyến."
+        }
+      ]
+    }
+  }
+}

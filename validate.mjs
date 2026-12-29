@@ -258,7 +258,18 @@ for (const { name, file, value: c } of parsedCases) {
   if (!isText(c.title)) addError(file, 'title phải là chuỗi không rỗng');
   if (!isRecord(c.public)) addError(file, 'thiếu public (thông tin hiện ở danh mục vụ án)');
   requireTextEntries(file, 'intro', c.intro, ['text']);
-  requireTextEntries(file, 'ending', c.ending, ['title', 'text']);
+  if (c.endings !== undefined) {
+    if (!isRecord(c.endings) || Object.keys(c.endings).length === 0) {
+      addError(file, 'endings phải là object không rỗng');
+    } else {
+      for (const [endingId, endingVal] of Object.entries(c.endings)) {
+        const entries = Array.isArray(endingVal) ? endingVal : endingVal?.entries;
+        requireTextEntries(file, `endings.${endingId}`, entries, ['title', 'text']);
+      }
+    }
+  } else {
+    requireTextEntries(file, 'ending', c.ending, ['title', 'text']);
+  }
 
   const collections = {};
   for (const key of ['people', 'folders', 'evidence', 'stages']) {
@@ -331,11 +342,15 @@ for (const { name, file, value: c } of parsedCases) {
       if (folder.lock !== undefined) addError(file, `${label}.lock chỉ dùng khi có password`);
       continue;
     }
-    if (typeof folder.password !== 'string' || !/^\d{1,8}$/.test(folder.password)) {
-      addError(file, `${label}.password phải là chuỗi 1–8 chữ số (bàn phím mở khóa chỉ có số)`);
+    if (folder.lock !== undefined && !['keypad', 'dial', 'password'].includes(folder.lock)) {
+      addError(file, `${label}.lock phải là "keypad", "dial" hoặc "password"`);
     }
-    if (folder.lock !== undefined && !['keypad', 'dial'].includes(folder.lock)) {
-      addError(file, `${label}.lock phải là "keypad" hoặc "dial"`);
+    if (folder.lock === 'password') {
+      if (typeof folder.password !== 'string' || folder.password.trim().length === 0) {
+        addError(file, `${label}.password phải là chuỗi không rỗng khi lock là "password"`);
+      }
+    } else if (typeof folder.password !== 'string' || !/^\d{1,8}$/.test(folder.password)) {
+      addError(file, `${label}.password phải là chuỗi 1–8 chữ số (bàn phím mở khóa chỉ có số)`);
     }
     if (folder.lock === 'dial' && String(folder.password).length !== 4) {
       addError(file, `${label}: khóa "dial" chỉ dùng được với mã 4 chữ số`);

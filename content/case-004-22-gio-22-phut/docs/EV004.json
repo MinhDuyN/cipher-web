@@ -1,0 +1,26 @@
+{
+  "id": "EV004",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "p": {
+      "title": "Góc bàn học phòng trọ 204 của Thảo",
+      "src": "images/case-004-22-gio-22-phut_EV004_01.jpg",
+      "time": "14/11/2026 09:45",
+      "desc": "Bàn học gỗ nhỏ gọn có cuốn lịch bàn đánh dấu vòng tròn đỏ ở ngày 14/08 kèm khung ảnh gia đình ba người và dòng chữ mặt sau \"Ngày má đi 14/08/2021\".",
+      "tags": [
+        [
+          "Khung ảnh gia đình",
+          38,
+          42,
+          "Dòng chữ nhỏ góc dưới khung ảnh: 14/08/2021"
+        ],
+        [
+          "iPad cũ trên bàn",
+          68,
+          56,
+          "Máy phụ đồng bộ Cloud, khóa 4 số"
+        ]
+      ]
+    }
+  }
+}

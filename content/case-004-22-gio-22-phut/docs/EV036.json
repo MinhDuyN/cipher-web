@@ -1,0 +1,21 @@
+{
+  "id": "EV036",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "Email công vụ nội bộ",
+      "mails": [
+        {
+          "subject": "V/v chuyển hướng rà soát vụ mất tích Võ Ngọc Thảo",
+          "from": "Đặng Hồng Nhung <nhung.dh@congan-ct.vn>",
+          "to": "Tổ tuần tra đêm <tuantra@congan-ct.vn>",
+          "date": "14/11/2026 00:42",
+          "body": [
+            "Đề nghị anh em rút khỏi khu vực kè Cồn Sấu trong đêm nay.",
+            "Theo ảnh xác nhận lúc 23g30, đối tượng đã sang bến phà đối diện hướng cầu Cần Thơ. Tập trung rà soát khu vực đó từ sáng mai."
+          ]
+        }
+      ]
+    }
+  }
+}

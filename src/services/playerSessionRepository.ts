@@ -80,6 +80,7 @@ export interface PlayerTaskView {
   readonly requiresEvidence: boolean;
   readonly minEvidence: number;
   readonly requiresSuspect: boolean;
+  readonly finalDecision?: boolean;
   readonly hints: readonly string[];
   readonly hintsLeft: number;
   /** Điểm trừ khi trả lời sai và khi mở một gợi ý; thiếu khi máy chủ là bản cũ. */
@@ -149,6 +150,7 @@ export interface SessionGameFlow {
   };
   readonly recaps: readonly StageRecap[];
   readonly ending: readonly { title: string; text: string }[] | null;
+  readonly endingMeta?: { readonly id: string; readonly label: string; readonly tone?: 'secret' | 'true' | 'bittersweet' | 'bad' } | null;
   readonly task: PlayerTaskView | null;
   readonly result?: {
     correct?: boolean;
@@ -181,7 +183,7 @@ export interface PlayerSessionBundle {
     description?: string;
     passwordHint?: string;
     passwordLength?: number;
-    lock?: 'keypad' | 'dial';
+    lock?: 'keypad' | 'dial' | 'password';
   }[];
   /** Thiết bị mở được trong vụ án này; vụ chỉ có giấy tờ thì không có. */
   readonly devices?: readonly PlayerDevice[];
@@ -1037,6 +1039,7 @@ export function mapServerViewToPlayerSessionBundle(
       uiAssets: v.case.uiAssets,
       recaps: v.recaps,
       ending: v.ending,
+      ...(v.endingMeta ? { endingMeta: v.endingMeta } : {}),
       task: v.task
         ? {
             id: v.task.id,
@@ -1055,6 +1058,7 @@ export function mapServerViewToPlayerSessionBundle(
             requiresEvidence: v.task.requiresEvidence,
             minEvidence: v.task.minEvidence,
             requiresSuspect: v.task.requiresSuspect,
+            ...(v.task.finalDecision ? { finalDecision: true } : {}),
             hints: v.task.hints,
             hintsLeft: v.task.hintsLeft,
             // Đối chất, nộp kết luận và phiếu tương tác nhiều ô trừ theo mức chứng cứ.
@@ -1353,6 +1357,7 @@ const serverPlayerSessionRepository: PlayerSessionRepository = {
         suspectId: request.suspectId,
         evidenceIds: request.evidenceIds,
         optionalNote: request.optionalNote,
+        ...(request.confirmFinal ? { confirmFinal: true } : {}),
       },
       options?.signal,
     );

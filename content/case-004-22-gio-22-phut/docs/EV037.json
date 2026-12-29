@@ -1,0 +1,30 @@
+{
+  "id": "EV037",
+  "mau": "mau-ghi-am-video",
+  "data": {
+    "m": {
+      "title": "Cuốn băng kỷ niệm của má (Lê Thị Hạnh)",
+      "kind": "audio",
+      "dur": "00:42",
+      "device": "Tệp mã hóa trong hộp thư kỷ niệm (TAMHANH)",
+      "src": "audio/case-004-22-gio-22-phut_EV037_01.mp3",
+      "lines": [
+        [
+          "00:00",
+          "Bà Hạnh",
+          "Ông Tâm à, nếu có ngày ông nghe được đoạn này thì đừng giận con Thảo nhen."
+        ],
+        [
+          "00:15",
+          "Bà Hạnh",
+          "Cái máy ảnh phim em gửi chỗ anh Bảy Sáu giữ giúp, mong hai cha con đừng giữ khoảng cách với nhau nữa."
+        ],
+        [
+          "00:30",
+          "Bà Hạnh",
+          "Thảo ơi, ba con thương con nhiều lắm, chỉ là ổng ít nói thôi."
+        ]
+      ]
+    }
+  }
+}

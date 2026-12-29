@@ -1,0 +1,57 @@
+{
+  "id": "EV025",
+  "mau": "mau-vi-tri-gps",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "TRÍCH XUẤT VỊ TRÍ TRẠM PHÁT SÓNG (BTS)"
+        },
+        {
+          "t": "sub",
+          "text": "Thuê bao: 0938 *** 219 (Võ Ngọc Thảo) · Tối 13/11/2026"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "21:55",
+              "BTS-CONSAU-01",
+              "-78 dBm",
+              "Hoạt động bình thường"
+            ],
+            [
+              "22:10",
+              "BTS-CONSAU-02",
+              "-112 dBm",
+              "Sóng tụt rất yếu (bị che chắn bê tông)"
+            ],
+            [
+              "22:16",
+              "BTS-CONSAU-02",
+              "-112 dBm",
+              "Gửi gói dữ liệu ảnh nhỏ lên Cloud"
+            ],
+            [
+              "22:19",
+              "BTS-CONSAU-02",
+              "-114 dBm",
+              "Tín hiệu gọi đi tới 0913 482 119"
+            ],
+            [
+              "22:22",
+              "N/A",
+              "Mất sóng",
+              "Thiết bị tắt nguồn / ngắt kết nối"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Hoàn toàn không ghi nhận thuê bao di chuyển sang trạm khu vực cầu Cần Thơ hoặc bến phà đối diện."
+        }
+      ]
+    ]
+  }
+}

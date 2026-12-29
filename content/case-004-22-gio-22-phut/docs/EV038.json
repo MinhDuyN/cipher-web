@@ -1,0 +1,25 @@
+{
+  "id": "EV038",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#4d2b2b",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "Bến Ninh Kiều · Thư gửi hai cha con"
+          },
+          {
+            "text": "Thương gửi anh Tâm và con gái Ngọc Thảo,\nMón nợ năm xưa má đã dặn anh Bảy Sáu chỉ nhận lại khi nào gia đình dư dả. Hai cha con đừng vì má mà giấu nhau, buồn một mình tội lắm.\nThương hai người nhiều."
+          },
+          {
+            "t": "sg",
+            "text": "Lê Thị Hạnh"
+          }
+        ]
+      }
+    ]
+  }
+}

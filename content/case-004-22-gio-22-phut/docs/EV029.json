@@ -1,0 +1,43 @@
+{
+  "id": "EV029",
+  "mau": "mau-thuoc-tinh-tep",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "THÔNG TIN KHÔI PHỤC TÀI KHOẢN @mua_sau_ben"
+        },
+        {
+          "t": "sub",
+          "text": "Trích xuất từ khóa bảo mật OSINT: BENXANH"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Tên hiển thị",
+              "@mua_sau_ben"
+            ],
+            [
+              "Thiết bị đăng nhập chính",
+              "IMEI 358914092817441 (trùng điện thoại Đặng Hoàng Khang)"
+            ],
+            [
+              "Email dự phòng",
+              "hoangkhang2004@gmail.com"
+            ],
+            [
+              "Thời điểm đổi mật khẩu",
+              "13/11/2026 22:55"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Lịch sử tin nhắn xác nhận Khang dùng @mua_sau_ben để hẹn Thảo ra kè Trạm bơm cũ Cồn Sấu lúc 21:55."
+        }
+      ]
+    ]
+  }
+}

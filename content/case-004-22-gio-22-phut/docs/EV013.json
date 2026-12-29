@@ -1,0 +1,30 @@
+{
+  "id": "EV013",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Messenger · Nguyễn Quốc Bảo",
+      "sub": "Chụp màn hình từ iPad phụ của Thảo",
+      "me": "Võ Ngọc Thảo",
+      "captured": "13/11/2026 20:40",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "08/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em tách kênh thì trả lại anh phần công dựng, hổng thì anh đánh sập kênh.",
+          "time": "22:10"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em bán phụ kiện xong sẽ trả đủ, anh đừng làm phiền ba em nhen.",
+          "time": "22:14"
+        }
+      ]
+    }
+  }
+}

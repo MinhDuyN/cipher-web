@@ -1,0 +1,28 @@
+{
+  "id": "EV033",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "p": {
+      "title": "Ảnh mờ cuối cùng đồng bộ Cloud lúc 22:16",
+      "src": "images/case-004-22-gio-22-phut_EV033_01.jpg",
+      "time": "13/11/2026 22:16",
+      "desc": "Bức ảnh gần như tối đen chụp từ dưới thấp hướng lên vách bê tông ẩm. Kéo tăng sáng và tương phản tối đa để đọc ký hiệu sơn mờ trên tường.",
+      "inspectable": true,
+      "revealOverlay": [
+        {
+          "text": "TB-02",
+          "x": 54,
+          "y": 46,
+          "minBrightness": 195,
+          "minContrast": 120
+        }
+      ],
+      "exif": {
+        "device": "Điện thoại chính Võ Ngọc Thảo",
+        "createDate": "2026-11-13 22:16:08",
+        "gps": "10.0298, 105.7819 (Bể điều tiết số 2, Trạm bơm cũ Cồn Sấu)",
+        "flash": "Off (không đủ pin)"
+      }
+    }
+  }
+}

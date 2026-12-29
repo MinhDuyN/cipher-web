@@ -1,0 +1,31 @@
+{
+  "id": "EV032",
+  "mau": "mau-ghi-am-video",
+  "data": {
+    "m": {
+      "title": "Bản âm thanh bộ nhớ đệm · 13/11/2026 22:17",
+      "kind": "audio",
+      "dur": "00:24",
+      "device": "Đồng bộ đệm từ điện thoại Thảo",
+      "src": "audio/case-004-22-gio-22-phut_EV032_01.mp3",
+      "lines": [
+        [
+          "00:00",
+          "Nền âm thanh",
+          "Tiếng nước rỉ qua van cống và tiếng nước sông vỗ kè rì rào (đầu con nước lên).",
+          true
+        ],
+        [
+          "00:08",
+          "Thảo",
+          "...cóc... cóc... (tiếng gõ ống sắt ba nhịp kêu cứu)"
+        ],
+        [
+          "00:16",
+          "Thảo",
+          "Có ai ở trên bờ hông... chân em đau quá..."
+        ]
+      ]
+    }
+  }
+}

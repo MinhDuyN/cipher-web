@@ -1,0 +1,42 @@
+{
+  "id": "EV002",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. CẦN THƠ",
+      "CÔNG AN PHƯỜNG AN HẬU"
+    ],
+    "no": "02/BB-LK",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Bạn cùng phòng trọ của nạn nhân",
+    "start": "14/11/2026 09:10",
+    "place": "Trụ sở Công an phường An Hậu, quận Ninh Kiều",
+    "officer": "Thiếu tá Đặng Hồng Nhung",
+    "person": {
+      "code": "NV05",
+      "name": "Trần Mỹ Linh",
+      "born": "2005",
+      "job": "Sinh viên năm 3",
+      "address": "Phòng 204, nhà trọ Thanh Hà, Ninh Kiều",
+      "role": "Người liên quan (bạn cùng phòng)"
+    },
+    "opening": "Tôi ở chung phòng trọ với Thảo từ năm nhất, xin trình bày những gì biết về tối 13/11/2026.",
+    "pages": [
+      [
+        {
+          "q": "Thảo rời phòng trọ lúc mấy giờ?",
+          "a": "Dạ tầm 18:10 bả mặc áo khoác gió trắng phản quang, đeo balo xám rồi nói đi học nhóm ở thư viện. Em tưởng bả đi với mấy bạn trong lớp nên hổng hỏi kỹ."
+        },
+        {
+          "q": "Chị có biết Thảo làm thêm hay quen ai dạo gần đây không?",
+          "a": "Dạ thiệt tình em thấy bả hay thức khuya livestream nấu ăn gì đó, nói chuyện nhỏ nhẹ lắm. Có lần bả hỏi mượn em 2 triệu mà em kẹt quá hổng có. À, bả còn cãi nhau với anh Bảo hồi tuần trước chuyện kênh clip gì đó."
+        },
+        {
+          "q": "Tối qua chị ngủ lúc mấy giờ, có nhắn tin với Thảo không?",
+          "a": "Dạ 21:30 em ngủ rồi, tại sáng có tiết sớm. Sáng dậy thấy giường trống trơn, cái iPad cũ bả hay để trên bàn học vẫn còn nằm nguyên."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 09:40 cùng ngày."
+  }
+}

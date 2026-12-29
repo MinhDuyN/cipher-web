@@ -1,0 +1,25 @@
+{
+  "id": "EV030",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "cam": {
+      "app": "Đầu ghi DVR trạm xăng đầu kè Cồn Sấu",
+      "blocks": [
+        {
+          "t": "frame",
+          "cam": "CAM-TRAMXANG-01 · Lối ra đê",
+          "time": "13/11/2026 21:48",
+          "src": "images/case-004-22-gio-22-phut_EV030_01.jpg",
+          "corner": "Xe sedan xám bạc 65A-482.19 chạy hướng về Cồn Sấu (ghế lái là nam thanh niên trẻ)."
+        },
+        {
+          "t": "frame",
+          "cam": "CAM-TRAMXANG-01 · Lối về trung tâm",
+          "time": "13/11/2026 22:39",
+          "src": "images/case-004-22-gio-22-phut_EV030_02.jpg",
+          "corner": "Cùng xe 65A-482.19 quay ngược về trung tâm Ninh Kiều lúc 22:39."
+        }
+      ]
+    }
+  }
+}

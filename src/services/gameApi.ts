@@ -126,7 +126,7 @@ export interface GameView {
   people: { id: string; name: string; role: string; victim?: boolean; suspect?: boolean }[];
   folders: {
     id: string; code: string; title: string; device?: PlayerDevice['device']; description?: string; passwordHint?: string; sealed: number; supplement: boolean;
-    requiresPassword: boolean; passwordUnlocked: boolean; passwordLength?: number; lock?: 'keypad' | 'dial';
+    requiresPassword: boolean; passwordUnlocked: boolean; passwordLength?: number; lock?: 'keypad' | 'dial' | 'password';
   }[];
   /** Chỉ có khi vụ án có thiết bị mở được. */
   devices?: PlayerDevice[];
@@ -144,6 +144,7 @@ export interface GameView {
     requiresEvidence: boolean;
     minEvidence: number;
     requiresSuspect: boolean;
+    finalDecision?: boolean;
     hints: string[]; hintsLeft: number;
   };
   /** Chỉ gồm chặng đã xong. `reviews` là từng câu kèm đáp án và lời giải thích. */
@@ -152,7 +153,8 @@ export interface GameView {
     reviews: { question: string; conclusion?: string; proof?: string; explain?: string }[];
   }[];
   ending: null | { title: string; text: string }[];
-  result?: { correct?: boolean; unlocked?: boolean; folderId?: string; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string; explain?: string };
+  endingMeta?: null | { id: string; label: string; tone?: 'secret' | 'true' | 'bittersweet' | 'bad' };
+  result?: { correct?: boolean; unlocked?: boolean; folderId?: string; lost?: boolean; stageCleared?: number; submitted?: boolean; endingId?: string; wrongMessage?: string; explain?: string };
 }
 
 const s = (id: string) => `/api/sessions/${id}`;
@@ -195,9 +197,10 @@ export const gameApi = {
       suspectId?: string;
       evidenceIds: readonly string[];
       optionalNote?: string;
+      confirmFinal?: boolean;
     },
     signal?: AbortSignal,
-  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; wrongMessage?: string; explain?: string } }>(
+  ) => call<GameView & { result?: { correct: boolean; lost?: boolean; stageCleared?: number; submitted?: boolean; endingId?: string; wrongMessage?: string; explain?: string } }>(
     `${s(id)}/submit`,
     a,
     signal,

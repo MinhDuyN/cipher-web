@@ -1,0 +1,38 @@
+{
+  "id": "EV023",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. CẦN THƠ",
+      "CÔNG AN PHƯỜNG AN HẬU"
+    ],
+    "no": "06/BB-LK",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Cán bộ trực tiếp nhận hồ sơ ban đầu",
+    "start": "14/11/2026 14:05",
+    "place": "Phòng làm việc Thanh tra độc lập quận Ninh Kiều",
+    "officer": "Phó đội trưởng Lê Quang Hải",
+    "person": {
+      "code": "NV06",
+      "name": "Đặng Hồng Nhung",
+      "born": "1982",
+      "job": "Thiếu tá, cán bộ địa bàn",
+      "address": "Đường 3/2, quận Ninh Kiều",
+      "role": "Người bị xác minh lại"
+    },
+    "opening": "Tôi xin trình bày quá trình tiếp nhận hồ sơ mất tích của cháu Võ Ngọc Thảo.",
+    "pages": [
+      [
+        {
+          "q": "Chị xác nhận tối 13/11 từ 22:45 đến 23:30 chị ở đâu?",
+          "a": "Tôi khẳng định từ 22g15 đến hết đêm tôi ở nhà nghỉ cùng con trai Khang, không hề lái xe ra khu vực Cồn Sấu."
+        },
+        {
+          "q": "Vì sao chị đề nghị dồn toàn bộ lực lượng tìm kiếm sang hướng cầu Cần Thơ?",
+          "a": "Vì nguồn tin hình ảnh lúc 23g30 cho thấy cháu Thảo vẫn còn đứng ở bến phà đối diện, tôi nghĩ nên ưu tiên hướng đó để không bỏ sót."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 14:35 cùng ngày."
+  }
+}

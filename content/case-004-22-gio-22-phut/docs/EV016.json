@@ -1,0 +1,25 @@
+{
+  "id": "EV016",
+  "mau": "mau-thu-tay-so-ghi-chep",
+  "data": {
+    "pages": [
+      {
+        "paper": "ruled",
+        "ink": "#2d3b52",
+        "blocks": [
+          {
+            "t": "dt",
+            "text": "14/08/2021 · Ghi chép để lại trong cuốn album"
+          },
+          {
+            "text": "Con gái Thảo của má, nếu một ngày con mở được hộp thư cũ của má để lại, mật khẩu là tên ghép của ba với má viết liền không dấu: TAMHANH."
+          },
+          {
+            "t": "sg",
+            "text": "Má Hạnh"
+          }
+        ]
+      }
+    ]
+  }
+}

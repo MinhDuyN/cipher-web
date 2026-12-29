@@ -1,0 +1,38 @@
+{
+  "id": "EV009",
+  "mau": "mau-hoa-don-bien-nhan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "TIỆM CẦM ĐỒ & SỬA GHE BẢY SÁU",
+            "Chợ nổi Cái Răng · ĐT: 0907 334 612"
+          ],
+          "date": "Số: 089/2021"
+        },
+        {
+          "t": "title",
+          "text": "PHIẾU NHẬN CẦM CỐ TÀI SẢN"
+        },
+        {
+          "t": "p",
+          "text": "Người gửi: Lê Thị Hạnh (1979) · Gia hạn bởi con gái Võ Ngọc Thảo.\nTài sản: 01 máy ảnh phim Nikon cũ + 01 hộp cuộn băng kỷ niệm gia đình.\nTổng tiền chuộc gốc: 12.000.000đ."
+        },
+        {
+          "t": "p",
+          "text": "Lần đóng lãi gần nhất: 13/11/2026 18:35 · Số tiền: 1.000.000đ."
+        },
+        {
+          "t": "p",
+          "text": "Ghi chú tay góc phiếu: \"Mã hộp thư kỷ niệm của má: tên ghép ba (Tâm) với má (Hạnh), viết liền hổng dấu.\""
+        },
+        {
+          "t": "stamp",
+          "text": "ĐÃ GIA HẠN"
+        }
+      ]
+    ]
+  }
+}

@@ -754,3 +754,104 @@ test('intro-audio tách biệt khỏi ảnh intro-1 và phục vụ công khai q
     rmSync(contentDir, { recursive: true, force: true });
   }
 });
+
+function createMultiEndingFixture() {
+  return {
+    id: 'fixture-multi-ending',
+    title: 'Kiểm thử multi-ending và khóa chữ OSINT',
+    startScore: 1000,
+    trueEndingMaxWrong: 2,
+    secretEndingFolder: 'secretBox',
+    people: [
+      { id: 'nv01', name: 'Nạn nhân', role: 'Nạn nhân', victim: true, suspect: false, stage: 0 },
+      { id: 'nv04', name: 'Nghi phạm giả', role: 'Shipper', suspect: true, stage: 0 },
+      { id: 'nv06', name: 'Hung thủ thật', role: 'Cán bộ', suspect: true, stage: 0 },
+    ],
+    folders: [
+      { id: 'hs1', code: 'HS-01', title: 'Hồ sơ gốc' },
+      { id: 'osint', code: 'LP-01', title: 'Laptop', lock: 'password', password: 'CANHCHUACALINH', passwordHint: 'Món ăn cuối cùng?' },
+      { id: 'secretBox', code: 'MB-01', title: 'Hộp kỷ niệm', lock: 'password', password: 'TAMHANH', passwordHint: 'Tên ghép ba má?' },
+    ],
+    evidence: [
+      { id: 'ev1', code: 'EV01', folder: 'hs1', stage: 0, type: 'document', title: 'Ảnh giả' },
+      { id: 'ev2', code: 'EV02', folder: 'osint', stage: 0, type: 'document', title: 'Camera gốc' },
+      { id: 'ev3', code: 'EV03', folder: 'secretBox', stage: 0, type: 'document', title: 'Thư tay của mẹ' },
+    ],
+    stages: [
+      {
+        title: 'Hồi cuối',
+        tasks: [
+          {
+            id: 'final',
+            type: 'choice',
+            question: 'Chọn hung thủ, vị trí giải cứu và nộp 2 chứng cứ chốt.',
+            options: [
+              { id: 'tb02', label: 'TB-02' },
+              { id: 'sai', label: 'Bến phà cũ' },
+            ],
+            answer: 'tb02',
+            suspectAnswer: 'nv06',
+            submitEvidence: { ids: ['ev1', 'ev2'], min: 2 },
+            finalDecision: true,
+          },
+        ],
+      },
+    ],
+    endings: {
+      secret: { label: 'Kết thúc bí mật', tone: 'secret', entries: [{ title: 'Ánh đèn', text: 'Bí mật được mở.' }] },
+      true: { label: 'Kết thúc thật', tone: 'true', entries: [{ title: 'Trước triều đứng', text: 'Cứu kịp.' }] },
+      bittersweet: { label: 'Kết thúc dang dở', tone: 'bittersweet', entries: [{ title: 'Chậm một con nước', text: 'Cứu trễ.' }] },
+      bad: { label: 'Kết thúc xấu', tone: 'bad', entries: [{ title: 'Hồ sơ đóng lại', text: 'Bắt oan.' }] },
+    },
+  };
+}
+
+test('khóa mật khẩu chữ OSINT chuẩn hóa dấu tiếng Việt, hoa/thường và dấu cách', () => {
+  const c = createMultiEndingFixture();
+  const s = newState(c);
+  assert.equal(view(c, s).folders.find((f) => f.id === 'osint').passwordLength, undefined);
+  assert.equal(view(c, s).folders.find((f) => f.id === 'osint').lock, 'password');
+  assert.throws(() => a.unlock(c, s, { folderId: 'osint', password: 'bún riêu' }));
+  assert.equal(a.unlock(c, s, { folderId: 'osint', password: '  canh chua cá linh  ' }).unlocked, true);
+  a.open(c, s, { folderId: 'osint' });
+  assert.ok(s.revealed.includes('ev2'));
+});
+
+test('multi-ending rẽ đúng 4 nhánh secret, true, bittersweet, bad', () => {
+  // bad: sai nghi phạm sau khi xác nhận khóa hồ sơ
+  const c = createMultiEndingFixture();
+  const sBad = newState(c);
+  a.open(c, sBad, { folderId: 'hs1' });
+  a.unlock(c, sBad, { folderId: 'osint', password: 'canhchuacalinh' });
+  a.open(c, sBad, { folderId: 'osint' });
+  assert.equal(view(c, sBad).ending, null);
+  const badRes = a.submit(c, sBad, { taskId: 'final', choice: 'tb02', suspectId: 'nv04', evidenceIds: ['ev1', 'ev2'], confirmFinal: true });
+  assert.equal(badRes.endingId, 'bad');
+  assert.equal(view(c, sBad).endingMeta.id, 'bad');
+
+  // bittersweet: đúng nghi phạm nhưng sai vị trí giải cứu
+  const sBitter = newState(c);
+  a.open(c, sBitter, { folderId: 'hs1' });
+  a.unlock(c, sBitter, { folderId: 'osint', password: 'canhchuacalinh' });
+  a.open(c, sBitter, { folderId: 'osint' });
+  const bitterRes = a.submit(c, sBitter, { taskId: 'final', choice: 'sai', suspectId: 'nv06', evidenceIds: ['ev1', 'ev2'], confirmFinal: true });
+  assert.equal(bitterRes.endingId, 'bittersweet');
+
+  // true: đúng toàn bộ, ít sai sót, chưa mở secretBox
+  const sTrue = newState(c);
+  a.open(c, sTrue, { folderId: 'hs1' });
+  a.unlock(c, sTrue, { folderId: 'osint', password: 'canhchuacalinh' });
+  a.open(c, sTrue, { folderId: 'osint' });
+  const trueRes = a.submit(c, sTrue, { taskId: 'final', choice: 'tb02', suspectId: 'nv06', evidenceIds: ['ev1', 'ev2'], confirmFinal: true });
+  assert.equal(trueRes.endingId, 'true');
+
+  // secret: đúng toàn bộ + đã mở secretBox
+  const sSecret = newState(c);
+  a.open(c, sSecret, { folderId: 'hs1' });
+  a.unlock(c, sSecret, { folderId: 'osint', password: 'canhchuacalinh' });
+  a.open(c, sSecret, { folderId: 'osint' });
+  a.unlock(c, sSecret, { folderId: 'secretBox', password: 'Tâm Hạnh' });
+  const secretRes = a.submit(c, sSecret, { taskId: 'final', choice: 'tb02', suspectId: 'nv06', evidenceIds: ['ev1', 'ev2'], confirmFinal: true });
+  assert.equal(secretRes.endingId, 'secret');
+  assert.equal(view(c, sSecret).endingMeta.tone, 'secret');
+});

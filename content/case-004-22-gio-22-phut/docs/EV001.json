@@ -1,0 +1,42 @@
+{
+  "id": "EV001",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN TP. CẦN THƠ",
+      "CÔNG AN PHƯỜNG AN HẬU"
+    ],
+    "no": "01/BB-LK",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Trình báo người thân mất tích",
+    "start": "14/11/2026 08:15",
+    "place": "Trụ sở Công an phường An Hậu, quận Ninh Kiều, TP. Cần Thơ",
+    "officer": "Thiếu tá Đặng Hồng Nhung",
+    "person": {
+      "code": "NV02",
+      "name": "Võ Minh Tâm",
+      "born": "1977",
+      "job": "Thợ sửa điện lạnh và camera dân dụng",
+      "address": "42/7 đường Tầm Vu, phường An Hậu, quận Ninh Kiều",
+      "role": "Người trình báo (cha nạn nhân)"
+    },
+    "opening": "Tôi tự nguyện trình báo việc con gái Võ Ngọc Thảo (sinh năm 2006) không về phòng trọ suốt đêm 13/11/2026.",
+    "pages": [
+      [
+        {
+          "q": "Ông phát hiện con gái mất liên lạc từ lúc nào?",
+          "a": "Dạ tối qua chừng 22:19 tui thấy máy báo có cuộc gọi nhỡ của con Thảo mà bắt hổng kịp, gọi lại thì ò í e luôn tới sáng. Sáng 07:30 tui chạy qua phòng trọ thì con Linh nói bả hổng có về cả đêm, tui lo muốn xỉu nên mang luôn cái iPad cũ con nhỏ để ở nhà tới nhờ mấy anh chị tìm giúp."
+        },
+        {
+          "q": "Dạo gần đây Thảo có dấu hiệu gì lạ không?",
+          "a": "Dạ con nhỏ này ít nói lắm, từ hồi má nó mất năm 2021 tới giờ hai cha con ít tâm sự. Nó cứ bảo bận học nhóm ở thư viện tới khuya. Tui nghĩ chắc nó đi làm thêm đâu đó chứ hổng biết nó làm nghề gì."
+        },
+        {
+          "q": "Thảo có thù oán hay nợ nần ai không?",
+          "a": "Dạ tui làm thợ sửa máy lạnh quanh đây, tiền học tui đóng đủ. Hổng có nghe nó nói thiếu nợ ai hết trơn."
+        }
+      ]
+    ],
+    "closing": "Biên bản kết thúc lúc 08:50 cùng ngày, đã đọc lại cho người khai nghe và ký tên."
+  }
+}
