@@ -18,6 +18,7 @@ const warnings = [];
 const parsedCases = [];
 const sourceCache = new Map();
 const MEDIA_EXTENSION = /\.(?:png|jpe?g|webp|mp3|wav|ogg|m4a|mp4|webm)$/i;
+const INTRO_SCENES = ['room', 'voice', 'desktop', 'photo', 'search', 'poster'];
 const MEDIA_FIELD = /(?:src|url|path|asset|cover|image|audio|video|file)/i;
 const rendererSource = readFileSync(rendererFile, 'utf8');
 const RENDERER_TEMPLATES = new Set(
@@ -358,6 +359,29 @@ for (const { name, file, value: c } of parsedCases) {
       }
     }
   };
+
+  // Lời dẫn dựng như phim: cảnh nào cần ảnh, trang web hay người gửi thì phải trỏ đúng chỗ.
+  for (const [index, line] of (Array.isArray(c.intro) ? c.intro : []).entries()) {
+    if (line?.scene === undefined) continue;
+    const label = `intro[${index}]`;
+    if (!INTRO_SCENES.includes(line.scene)) addError(file, `${label}.scene phải là một trong: ${INTRO_SCENES.join(', ')}`);
+    if (!collections.folders.some(folder => folder?.desktop)) addError(file, `${label}.scene chỉ dùng cho vụ có folder desktop`);
+    if (line.at !== undefined && !/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(line.at)) {
+      addError(file, `${label}.at phải có dạng "13/12/2026 09:12"`);
+    }
+    if (line.scene === 'photo' || line.scene === 'search') {
+      checkReference(file, `${label}.evidence`, line.evidence, evidenceIds);
+      const problem = evidenceProblem(line.evidence, 0);
+      if (problem) addError(file, `${label}.evidence: ${problem}`);
+    }
+    if (line.scene === 'photo' && !(Number.isInteger(line.photo) && line.photo > 0)) {
+      addError(file, `${label}.photo phải là số nguyên từ 1`);
+    }
+    if (line.scene === 'search' && !isText(line.query)) addError(file, `${label}.query phải là chuỗi không rỗng`);
+    if (line.scene === 'voice' && !c.people?.some(person => person?.id === line.person)) {
+      addError(file, `${label}.person phải là ID trong people`);
+    }
+  }
 
   for (const [index, folder] of collections.folders.entries()) {
     if (!isRecord(folder)) continue;

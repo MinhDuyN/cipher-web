@@ -130,7 +130,7 @@ export function MissionReferenceDrawer({
       </div>
 
       {sealedFoldersCount > 0 && (
-        <p className="flex items-center gap-2 border-b border-hairline bg-[#261f16] px-3 py-1.5 text-xs text-accent-soft">
+        <p className="flex items-center gap-2 border-b border-hairline bg-accent/10 px-3 py-1.5 text-xs text-accent-soft">
           <PackageOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Trên bàn còn {sealedFoldersCount} túi giấy kraft chưa bóc niêm phong.
         </p>

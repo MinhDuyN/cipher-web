@@ -1,4 +1,4 @@
-import type { DeviceApp, DeviceKind } from '@/types/domain';
+import type { DeviceApp, DeviceKind, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
 
 /*
@@ -17,6 +17,7 @@ export const APP_LABEL: Record<DeviceApp, string> = {
   camera: 'Kho camera',
   files: 'Phim',
   web: 'Trang web',
+  people: 'Danh bạ',
 };
 
 export const DEVICE_LABEL: Record<DeviceKind, string> = {
@@ -246,6 +247,31 @@ export function readKeyboard(data: any): KeyboardData | null {
 export function suggestNext(keyboard: KeyboardData, typed: readonly string[]): readonly string[] {
   const last = typed.at(-1);
   return (last === undefined ? undefined : keyboard.next.get(last)) ?? keyboard.start;
+}
+
+/** Đuôi tệp, để giấy tờ trong máy có tên như tệp thật. */
+const FILE_NAME = /\.(?:m4a|mp3|mp4|xlsx|docx|pdf|jpg)$/i;
+
+/** Tên người dùng thấy trong máy: tên liên hệ, tiêu đề trang, tên tệp; không dùng tên trong hồ sơ vụ án. */
+export function shownTitle(item: UnlockedPlayerEvidenceDTO): string {
+  const data = item.templateData as any;
+  const body = data?.data ?? data;
+  switch (item.app) {
+    case 'chat':
+      return String(body?.chat?.title ?? item.title);
+    case 'web': {
+      const heading = body?.pages?.flat?.().find((block: any) => block?.t === 'title');
+      return String(body?.article?.headline ?? heading?.sub ?? heading?.text ?? body?.app ?? item.title);
+    }
+    case 'people':
+      return item.title.split(' · ')[0]!;
+    case 'files':
+      return FILE_NAME.test(item.title) || readParts(data).length > 1
+        ? item.title
+        : `${item.title.replaceAll('/', '-')}.pdf`;
+    default:
+      return item.title;
+  }
 }
 
 export interface DocumentPart {

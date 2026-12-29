@@ -34,6 +34,7 @@ import {
   type GameViewTaskFill,
   type GameViewTaskTimeline,
   type GameViewTaskVerdict,
+  type IntroLine,
   type TaskType,
   type VerdictValue,
 } from '@/services/gameApi';
@@ -142,7 +143,7 @@ export interface SessionGameFlow {
   readonly lost: boolean;
   readonly progress?: { readonly viewed: number; readonly total: number };
   readonly stats?: SessionStats;
-  readonly intro: readonly { speaker: string; text: string }[];
+  readonly intro: readonly IntroLine[];
   readonly uiAssets: {
     readonly cover?: readonly PublicPlayerAssetRef[];
     readonly intro: readonly PublicPlayerAssetRef[];

@@ -2,7 +2,7 @@
 
 > Có lời giải, không đưa cho người chơi.
 
-Cần **25 ảnh** và **22 câu thoại** kèm 6 tiếng động. Mọi đường dẫn tính từ `G:\cipher-web\`. Thư mục đã tạo sẵn.
+Cần **25 ảnh** và **22 câu thoại** kèm 6 tiếng động, và **12 câu giọng đọc** cho màn mở đầu (mục 7). Mọi đường dẫn tính từ `G:\cipher-web\`. Thư mục đã tạo sẵn.
 
 - Làm theo số thứ tự, vì ảnh sau có khi phải đính kèm ảnh trước. Khi prompt ghi "image 1", đó là ảnh đính kèm đầu tiên.
 - Lưu **đúng tên**. Đuôi `.png`, `.jpg` hay `.webp` đều được. Mỗi tên chỉ giữ một tệp.
@@ -493,3 +493,35 @@ Ordinary amateur smartphone snapshot, not a professional photo: slightly imperfe
 
 **Soi lại:** tường **sạch**, tay trái **có nhẫn**, không băng, không vòng đỏ.
 
+## 7. Giọng đọc màn mở đầu
+
+12 tệp, mỗi câu một tệp. Có tệp nào thì câu đó phát tiếng, chưa có thì chạy bằng phụ đề.
+
+**Lưu vào:** `content/case-005-may-cu/audio/`, đúng tên trong bảng. Dùng MP3. Lưu xong khởi động lại máy chủ.
+
+**Hai giọng miền Tây, mỗi vai giữ đúng một giọng:**
+
+```text
+YEN (narrator): Vietnamese woman, 23, Southern Mekong Delta accent, warm natural voice, intimate first-person film voice-over, close to the microphone, calm with a slight unease that grows. Quiet dry room, no music, no reverb. Natural, not theatrical, not a news reader.
+```
+
+```text
+KHOI (voice message): Vietnamese man, 27, Southern Mekong Delta accent, friendly second-hand laptop seller, fast and casual, smiling, a bit too reassuring. Sounds like a voice message recorded on a phone inside a small shop, faint street noise behind, no music.
+```
+
+| Tệp | Người nói | Câu | Cách nói |
+|---|---|---|---|
+| `case-005-may-cu_intro_01.mp3` | Yên | Long Thủy, An Giang, tối 05/12/2026. | chậm, như mở đầu một câu chuyện |
+| `case-005-may-cu_intro_02.mp3` | Yên | Tôi là Hải Yên, 23 tuổi, mới ra trường. | bình thường, hơi ngại |
+| `case-005-may-cu_intro_03.mp3` | Yên | Hồi chiều tôi mua lại một cái laptop cũ, sáu triệu rưỡi, để đi xin việc. | kể nhẹ, có chút vui vì mua được máy rẻ |
+| `case-005-may-cu_intro_04.mp3` | **Khôi** | Máy này bao êm nha em. Anh dọn sạch trơn rồi, về cứ mở lên mà xài. | niềm nở, nói lẹ, hơi quá tay |
+| `case-005-may-cu_intro_05.mp3` | Yên | Sạch trơn đâu không thấy. Hình nền còn nguyên một cặp vợ chồng lạ, tài khoản chủ cũ cũng chưa thoát. Trần Khánh Thư. | ngạc nhiên, nói nhỏ như nói một mình |
+| `case-005-may-cu_intro_06.mp3` | Yên | Rồi máy tự hiện lên một tấm ảnh. Gửi từ điện thoại của chị Thư, ngay lúc này. | chậm lại, bắt đầu thấy lạ |
+| `case-005-may-cu_intro_07.mp3` | Yên | Tôi gõ tên chị lên mạng, tính tìm cách trả lại ảnh. | bình thường |
+| `case-005-may-cu_intro_08.mp3` | Yên | Kết quả đầu tiên là một tờ giấy tìm người. Chị Thư đã mất tích mười ba tháng. | khựng lại giữa hai câu |
+| `case-005-may-cu_intro_09.mp3` | Yên | Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Còn chồng chị vẫn đi dán giấy tìm vợ. | thấp giọng, từng chữ rõ |
+| `case-005-may-cu_intro_10.mp3` | Yên | Tối hôm sau, máy lại hiện thêm một tấm. | nhỏ, hồi hộp |
+| `case-005-may-cu_intro_11.mp3` | Yên | Tối sau nữa, thêm một tấm nữa. | nhỏ hơn câu trước |
+| `case-005-may-cu_intro_12.mp3` | Yên | Vậy ai đang gửi những tấm ảnh này? Tôi phải xem trong máy còn gì. | dứt khoát ở câu cuối |
+
+**Soi lại:** đầu và cuối tệp chỉ để trống dưới nửa giây. Số tiền đọc là "sáu triệu rưỡi", "một phẩy hai mươi sáu tỷ đồng". Ngày đọc là "mùng năm tháng mười hai năm hai ngàn không trăm hai mươi sáu".

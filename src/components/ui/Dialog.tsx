@@ -42,7 +42,7 @@ export function Dialog({
 
   return (
     <div
-      className={`fixed inset-0 flex items-end justify-center bg-[rgb(8_7_6/0.78)] sm:items-center sm:p-6 ${size === 'lg' ? 'z-50' : 'z-[100]'}`}
+      className={`dialog-backdrop fixed inset-0 flex items-end justify-center bg-[rgb(8_7_6/0.78)] sm:items-center sm:p-6 ${size === 'lg' ? 'z-50' : 'z-[100]'}`}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

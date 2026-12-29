@@ -527,7 +527,7 @@
 
 /* Nút con dấu nháy cho tới khi người chơi nhấn giữ. */
 @keyframes seal-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(229 57 46 / 0); background-color: var(--color-obsidian); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(229 57 46 / 0); background-color: var(--seal-idle, var(--color-obsidian)); }
   50% { box-shadow: 0 0 0 4px rgb(229 57 46 / 0.55), 0 0 22px 4px rgb(229 57 46 / 0.55); background-color: var(--color-seal); }
 }
 
@@ -713,6 +713,71 @@
   }
 }
 
+/* Hộp thoại mở trong laptop: cùng bố cục, đổi sang màu cửa sổ Windows sáng. */
+.laptop-theme {
+  --font-display: var(--font-sans);
+  --color-obsidian: #ffffff;
+  --color-charcoal: #f8fafc;
+  --color-slate-panel: #eff3f8;
+  --color-slate-hover: #dfe6ee;
+  --color-hairline: #d5dce4;
+  --color-hairline-strong: #b9c1ca;
+  --color-control: #7a838d;
+  --color-ink-primary: #1b1f24;
+  --color-ink-secondary: #414b56;
+  --color-ink-muted: #56616c;
+  --color-accent: #0067c0;
+  --color-accent-soft: #005aa8;
+  --color-accent-muted: #4d6d8f;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  --color-success: #1f6b3a;
+  --color-info: #1a4fb4;
+  --color-warning: #7a4a00;
+  color: var(--color-ink-primary);
+  color-scheme: light;
+}
+/* Trong máy thật không có mã tài liệu. */
+.laptop-theme .evidence-code {
+  display: none;
+}
+.laptop-theme .dialog-backdrop {
+  background-color: rgb(12 20 32 / 0.42);
+}
+
+/* Nền sẫm để chữ trắng đọc được cả trước lẫn trong lúc mực đỏ đang loang. */
+.laptop-theme .seal-button {
+  --seal-idle: #6d1a14;
+  background-color: var(--seal-idle);
+}
+
+/* Mở đầu như phim. */
+@keyframes intro-push { from { transform: scale(1); } to { transform: scale(1.14); } }
+.intro-push { animation: intro-push 22s ease-out both; }
+.intro-push-poster { transform-origin: 74% 34%; animation: intro-push 16s ease-out both; }
+@keyframes intro-boot { 0% { opacity: 0; } 30% { opacity: 0.7; } 42% { opacity: 0.15; } 100% { opacity: 1; } }
+.intro-boot { animation: intro-boot 900ms linear both; }
+@keyframes intro-pop { from { opacity: 0; transform: translateY(28px) scale(0.94); } }
+.intro-pop { animation: intro-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes intro-photo {
+  0% { opacity: 0; transform: scale(1.35); }
+  40% { opacity: 1; transform: scale(1) translateX(-10px); }
+  55% { transform: translateX(7px); }
+  70% { transform: translateX(-3px); }
+  100% { transform: none; }
+}
+.intro-photo { animation: intro-photo 460ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both; }
+@keyframes intro-flash { 0% { opacity: 0; } 35% { opacity: 0.55; } 100% { opacity: 0; } }
+.intro-flash { pointer-events: none; opacity: 0; animation: intro-flash 420ms ease-out 160ms both; }
+@keyframes intro-day { 0%, 25% { opacity: 1; } 100% { opacity: 0; } }
+.intro-day { pointer-events: none; opacity: 0; animation: intro-day 620ms ease-in both; }
+@keyframes intro-ring { from { box-shadow: 0 0 0 0 rgb(22 116 232 / 0.55); } to { box-shadow: 0 0 0 22px rgb(22 116 232 / 0); } }
+.intro-ring { animation: intro-ring 1.3s ease-out infinite; }
+@keyframes intro-wave { 50% { transform: scaleY(0.35); } }
+.intro-wave { animation: intro-wave 620ms ease-in-out infinite; }
+@keyframes intro-caret { 50% { opacity: 0; } }
+.intro-caret { animation: intro-caret 900ms steps(1) infinite; }
+
 @keyframes dialog-in {
   from { opacity: 0; transform: translateY(18px) scale(0.985); }
 }
@@ -782,6 +847,16 @@
   .answer-stamp,
   .score-bump,
   .story-line-enter,
+  .intro-push,
+  .intro-push-poster,
+  .intro-boot,
+  .intro-pop,
+  .intro-photo,
+  .intro-flash,
+  .intro-day,
+  .intro-ring,
+  .intro-wave,
+  .intro-caret,
   .verdict-stamp-pop,
   .excerpt-circle-draw {
     animation: none;

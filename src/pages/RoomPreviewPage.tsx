@@ -8,6 +8,7 @@ import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPan
 import { CommandBar } from '@/features/room-preview/CommandBar';
 import { DeviceDock } from '@/features/room-preview/devices/DeviceDock';
 import { DeviceModal } from '@/features/room-preview/devices/DeviceModal';
+import { LaptopIntro, isCinematicIntro } from '@/features/room-preview/devices/LaptopIntro';
 import { WindowsLock } from '@/features/room-preview/devices/WindowsDesktop';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
 import { DetectiveNotebookModal } from '@/features/room-preview/DetectiveNotebookModal';
@@ -323,6 +324,12 @@ function getInitialStory(bundle: PlayerSessionBundle): ActiveStory {
 /** Đã qua lời dẫn đầu tức là có thứ để chơi tiếp. Lần chơi đầu thì chưa, nên không cần menu. */
 const hasProgress = ({ gameFlow }: PlayerSessionBundle): boolean =>
   Boolean(gameFlow?.resume.introSeen || gameFlow?.resume.pendingTransitionStage != null);
+
+/** Trình duyệt không cho thì vẫn chơi trong khung như thường. */
+function enterFullscreen() {
+  if (document.fullscreenElement) return;
+  void document.documentElement.requestFullscreen?.()?.catch(() => {});
+}
 
 function RoomPreviewWorkspace({
   initialBundle,
@@ -753,6 +760,8 @@ function RoomPreviewWorkspace({
     const hosts = new Map(devices.map((device) => [device.id, device.within ?? device.id]));
     return (deviceId: string | undefined) => (deviceId ? hosts.get(deviceId) : undefined);
   }, [devices]);
+  /** Vụ có máy Windows thì chơi trọn trong máy: không có bảng, thanh trên và hồ sơ bên cạnh. */
+  const laptop = devices.find((device) => device.desktop) ?? null;
   const [openDeviceState, setOpenDeviceState] = useState<{ id: string; evidenceId: string | null } | null>(null);
   const activePasswordFolder = useMemo(
     () =>
@@ -857,6 +866,7 @@ function RoomPreviewWorkspace({
 
   const handleContinueStory = () => {
     playPaperSound();
+    if (laptop) setOpenDeviceState(null);
     try {
       if (activeStory?.kind === 'intro') {
         playerSessionRepository.saveSessionProgress?.(
@@ -934,6 +944,7 @@ function RoomPreviewWorkspace({
   // Chỉ cho người mới ở câu đầu tiên; ai đang chơi dở thì đã biết các nút.
   const tourOpen =
     tourPending &&
+    !laptop &&
     boardVisible &&
     !confirming &&
     bundle.gameFlow?.stage === 0 &&
@@ -946,6 +957,8 @@ function RoomPreviewWorkspace({
       (item) => !announcedFilesRef.current.has(`${session.id}:${item.id}`),
     );
     for (const item of fresh) announcedFilesRef.current.add(`${session.id}:${item.id}`);
+    // Trong laptop, chấm đỏ và thông báo của máy đã báo rồi.
+    if (laptop) return;
     // Vừa mở khóa một thiết bị thì đồ bên trong hiện ngay trên màn hình của nó, khỏi báo thêm.
     const outside = fresh.filter((item) => !item.deviceId || hostIdOf(item.deviceId) !== openDeviceState?.id);
     // Máy Windows tự báo bằng thông báo của nó, nên mở máy lên thay cho khung báo tài liệu mới.
@@ -956,7 +969,7 @@ function RoomPreviewWorkspace({
     setNewFileIds(toAnnounce.map((item) => item.id));
     setLibraryAttention(true);
     playPaperSound();
-  }, [answerEvidence, canAnnounceFiles, devices, hostIdOf, openDeviceState?.id, session.id]);
+  }, [answerEvidence, canAnnounceFiles, devices, hostIdOf, laptop, openDeviceState?.id, session.id]);
 
   useEffect(() => {
     if (activePanel === 'library') setLibraryAttention(false);
@@ -1333,7 +1346,7 @@ function RoomPreviewWorkspace({
 
   /** Mở ứng dụng trong thiết bị là đã đọc, nhưng chưa ghim lên bảng. */
   const handleOpenDeviceItem = (id: string | null) => {
-    setOpenDeviceState((current) => current && { ...current, evidenceId: id });
+    setOpenDeviceState((current) => (laptop ? { id: laptop.id, evidenceId: id } : current && { ...current, evidenceId: id }));
     if (!id) return;
     commitBoardState((prev) =>
       updateBoardEvidenceStatus(
@@ -1353,6 +1366,21 @@ function RoomPreviewWorkspace({
     if (first) handleOpenDeviceItem(first.id);
   }, [justUnlockedId, unlockedEvidence]);
 
+  /** Trong laptop, thẻ nhân vật nằm ở Danh bạ. */
+  const laptopItems = useMemo(
+    () =>
+      laptop
+        ? unlockedEvidence.flatMap((item) =>
+            item.category === 'character'
+              ? [{ ...item, app: 'people' as const, deviceId: laptop.id }]
+              : hostIdOf(item.deviceId) === laptop.id
+                ? [item]
+                : [],
+          )
+        : [],
+    [laptop, unlockedEvidence, hostIdOf],
+  );
+
   const handleOpenDevice = (deviceId: string, evidenceId?: string) => {
     const device = devices.find((item) => item.id === deviceId);
     if (!device) return;
@@ -1371,8 +1399,9 @@ function RoomPreviewWorkspace({
 
   /** Tài liệu trong thiết bị thì mở bằng thiết bị; giấy tờ thì mở trình đọc. */
   const handleReadDocument = (id: string) => {
+    const inLaptop = laptopItems.some((entry) => entry.id === id);
     const item = unlockedEvidence.find((entry) => entry.id === id);
-    const hostId = hostIdOf(item?.deviceId);
+    const hostId = inLaptop ? laptop?.id : hostIdOf(item?.deviceId);
     if (hostId) handleOpenDevice(hostId, id);
     else handleOpenViewer(id);
   };
@@ -1542,9 +1571,9 @@ function RoomPreviewWorkspace({
     currentTask && (!currentTask.requiresPassword || currentTask.passwordUnlocked)
       ? requiredEvidenceCount(currentTask)
       : 0;
-  const openDevice = devices.find((device) => device.id === openDeviceState?.id) ?? null;
+  const openDevice = laptop ?? devices.find((device) => device.id === openDeviceState?.id) ?? null;
   const openDeviceItem = openDevice && !openDevice.locked
-    ? unlockedEvidence.find((item) => item.id === openDeviceState?.evidenceId) ?? null
+    ? (laptop ? laptopItems : unlockedEvidence).find((item) => item.id === openDeviceState?.evidenceId) ?? null
     : null;
 
   const openNested = devices.find((device) => device.within && device.id === activePasswordFolder?.id);
@@ -1683,184 +1712,233 @@ function RoomPreviewWorkspace({
     });
   };
 
+  /** Khung trả lời nằm đè lên máy, nên đọc lại chứng cứ thì cất khung đi trước. */
+  const handleReadInLaptop = (id: string) => {
+    handleCloseAnswer();
+    handleReadDocument(id);
+  };
+
+  const answerPanel = answerPanelOpen && currentTask && (
+      <AnswerPanel
+        key={currentTaskKey}
+        task={currentTask}
+        score={bundle.gameFlow?.score ?? 0}
+        evidence={answerEvidence}
+        referenceEvidence={unlockedEvidence}
+        sealedFoldersCount={bundle.sealedFolders.length}
+        suspectOptions={bundle.suspectOptions}
+        draft={currentDraft}
+        onDraftChange={(value) => setAnswerDraft({ taskKey: currentTaskKey, value })}
+        onUnlockPassword={handleTaskPasswordUnlock}
+        onSubmit={handleSubmitAnswer}
+        onRequestHint={handleRequestHint}
+        onReadEvidence={laptop ? handleReadInLaptop : handleOpenViewer}
+        onPickEvidence={handlePickEvidence}
+        onContinue={handleAnswerContinue}
+        onClose={handleCloseAnswer}
+        backLabel={laptop ? 'Xem lại máy' : undefined}
+        inLaptop={Boolean(laptop)}
+      />
+    );
+
+  // Rời phòng chơi thì trả trình duyệt về như cũ.
+  useEffect(() => () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }, []);
+
+  const enterLabel = laptop ? 'Quay lại máy' : 'Vào bảng chứng cứ';
+  const useFilmIntro = Boolean(laptop?.desktop && bundle.gameFlow && isCinematicIntro(bundle.gameFlow.intro));
+
   return (
     <div className="room-preview-theme flex h-dvh w-screen flex-col overflow-hidden bg-obsidian text-ink-primary">
-      <CommandBar
-        caseHeader={caseHeader}
-        task={bundle.gameFlow?.task ?? null}
-        newEvidenceCount={newEvidenceCount}
-        libraryAttention={libraryAttention}
-        missionAttention={missionUnopened && canAnnounceFiles && Boolean(bundle.gameFlow?.task)}
-        activePanel={activePanel}
-        settingsOpen={settingsOpen}
-        settings={settings}
-        onTogglePanel={handleTogglePanel}
-        onToggleSettings={handleToggleSettings}
-        onSettingsChange={setSettings}
-        onResetView={() => setResetViewSignal((prev) => prev + 1)}
-        onResetBoard={() => setConfirming('reset-board')}
-        onOpenSubmit={handleOpenSubmit}
-        onOpenExit={handleOpenExit}
-        submissionRequired={submissionRequired}
-        score={bundle.gameFlow?.score ?? 1000}
-        progress={bundle.gameFlow?.progress}
-        notebookOpen={notebookOpen}
-        notebookCount={detectiveNotes.length}
-        onToggleNotebook={handleToggleNotebook}
-      />
-
-      <main className="relative flex min-h-0 flex-1 overflow-hidden">
-        {boardSyncWarning && (
-          <div
-            role="alert"
-            className="pointer-events-none absolute top-14 left-1/2 z-40 max-w-md -translate-x-1/2 rounded-md border border-danger/70 bg-charcoal px-4 py-2 text-center text-sm text-danger shadow-dialog"
-          >
-            {boardSyncWarning}
-          </div>
-        )}
-        <EvidenceBoard
-          sessionId={session.id}
-          pinnedItems={pinnedItems}
-          lockedFolders={
-            !activeStory
-              ? bundle.passwordFolders.filter((folder) => !deviceIds.has(folder.id)).map((folder) => ({
-                  ...folder,
-                  isNew: newPasswordFolderIds.has(folder.id),
-                }))
-              : []
-          }
-          evidenceStates={boardState.evidenceStates}
-          connections={boardState.connections}
-          selectedEvidenceId={selectedEvidenceId}
-          settings={settings}
-          resetViewSignal={resetViewSignal}
-          pickedIds={pickedIds}
-          onSelectEvidence={setSelectedEvidenceId}
-          onMoveEvidence={handleMoveEvidence}
-          onOpenViewer={handleOpenViewer}
-          onOpenLockedFolder={handleOpenPasswordFolder}
-          onAddConnection={handleAddConnection}
-          onEditConnection={setEditingConnectionId}
-          onArrangeByCategory={handleArrangeByCategory}
-        />
-
-        {!activeStory && !showGameStartMenu && !activePick && bundle.sealedFolders.length > 0 && (
-          <SealedEnvelopeDock
-            folders={bundle.sealedFolders}
-            onSelect={handleOpenEnvelope}
-          />
-        )}
-
-        {!activeStory && (
-          <DeviceDock
-            devices={devices.filter((device) => !device.within).map((device) => ({
-              ...device,
-              unread: unlockedEvidence.filter(
-                (item) => hostIdOf(item.deviceId) === device.id && isUnread(item, boardState.evidenceStates[item.id]),
-              ).length,
-              isNew: device.locked && newPasswordFolderIds.has(device.id),
-            }))}
-            onOpen={handleOpenDevice}
-          />
-        )}
-
-        {activePick && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 shadow-[inset_0_0_0_3px_var(--color-seal),inset_0_0_60px_rgb(166_43_34/0.35)]"
-          />
-        )}
-        {activePick && (
-          <EvidencePickBar
-            slot={activePick.slot}
-            count={activePick.count}
-            filled={activePick.filled}
-            statement={currentTask?.statement?.text}
-            onOpenLibrary={() => setActivePanel('library')}
-            onBack={handleOpenSubmit}
-            onExit={() => setEvidencePick(null)}
-          />
-        )}
-
-        {activePanel === 'mission' && (
-          <MissionPanel
-            missions={missions}
+      {!laptop && (
+        <>
+          <CommandBar
+            caseHeader={caseHeader}
             task={bundle.gameFlow?.task ?? null}
-            submissionRequired={submissionRequired}
+            newEvidenceCount={newEvidenceCount}
+            libraryAttention={libraryAttention}
+            missionAttention={missionUnopened && canAnnounceFiles && Boolean(bundle.gameFlow?.task)}
+            activePanel={activePanel}
+            settingsOpen={settingsOpen}
+            settings={settings}
+            onTogglePanel={handleTogglePanel}
+            onToggleSettings={handleToggleSettings}
+            onSettingsChange={setSettings}
+            onResetView={() => setResetViewSignal((prev) => prev + 1)}
+            onResetBoard={() => setConfirming('reset-board')}
             onOpenSubmit={handleOpenSubmit}
-            onClose={() => setActivePanel(null)}
-          />
-        )}
-
-        {activePanel === 'library' && (
-          <EvidenceLibraryPanel
-            evidenceItems={evidenceItems}
-            pickedIds={pickedIds}
-            onBoardIds={onBoardIds}
-            evidenceStates={boardState.evidenceStates}
+            onOpenExit={handleOpenExit}
+            submissionRequired={submissionRequired}
+            score={bundle.gameFlow?.score ?? 1000}
             progress={bundle.gameFlow?.progress}
-            sealedFolders={bundle.sealedFolders}
-            onOpenSealedFolder={handleOpenEnvelope}
-            onOpenViewer={handleReadDocument}
-            onTogglePin={handleTogglePin}
-            onClose={() => setActivePanel(null)}
+            notebookOpen={notebookOpen}
+            notebookCount={detectiveNotes.length}
+            onToggleNotebook={handleToggleNotebook}
           />
-        )}
 
-        {activePanel === 'operations' && (
-          <BasicOperationsPanel onClose={() => setActivePanel(null)} />
-        )}
+          <main className="relative flex min-h-0 flex-1 overflow-hidden">
+            {boardSyncWarning && (
+              <div
+                role="alert"
+                className="pointer-events-none absolute top-14 left-1/2 z-40 max-w-md -translate-x-1/2 rounded-md border border-danger/70 bg-charcoal px-4 py-2 text-center text-sm text-danger shadow-dialog"
+              >
+                {boardSyncWarning}
+              </div>
+            )}
+            <EvidenceBoard
+              sessionId={session.id}
+              pinnedItems={pinnedItems}
+              lockedFolders={
+                !activeStory
+                  ? bundle.passwordFolders.filter((folder) => !deviceIds.has(folder.id)).map((folder) => ({
+                      ...folder,
+                      isNew: newPasswordFolderIds.has(folder.id),
+                    }))
+                  : []
+              }
+              evidenceStates={boardState.evidenceStates}
+              connections={boardState.connections}
+              selectedEvidenceId={selectedEvidenceId}
+              settings={settings}
+              resetViewSignal={resetViewSignal}
+              pickedIds={pickedIds}
+              onSelectEvidence={setSelectedEvidenceId}
+              onMoveEvidence={handleMoveEvidence}
+              onOpenViewer={handleOpenViewer}
+              onOpenLockedFolder={handleOpenPasswordFolder}
+              onAddConnection={handleAddConnection}
+              onEditConnection={setEditingConnectionId}
+              onArrangeByCategory={handleArrangeByCategory}
+            />
 
-        {answerPanelOpen && currentTask && (
-          <AnswerPanel
-            key={currentTaskKey}
-            task={currentTask}
-            score={bundle.gameFlow?.score ?? 0}
-            evidence={answerEvidence}
-            referenceEvidence={unlockedEvidence}
-            sealedFoldersCount={bundle.sealedFolders.length}
-            suspectOptions={bundle.suspectOptions}
-            draft={currentDraft}
-            onDraftChange={(value) => setAnswerDraft({ taskKey: currentTaskKey, value })}
-            onUnlockPassword={handleTaskPasswordUnlock}
-            onSubmit={handleSubmitAnswer}
-            onRequestHint={handleRequestHint}
-            onReadEvidence={handleOpenViewer}
-            onPickEvidence={handlePickEvidence}
-            onContinue={handleAnswerContinue}
-            onClose={handleCloseAnswer}
+            {!activeStory && !showGameStartMenu && !activePick && bundle.sealedFolders.length > 0 && (
+              <SealedEnvelopeDock
+                folders={bundle.sealedFolders}
+                onSelect={handleOpenEnvelope}
+              />
+            )}
+
+            {!activeStory && (
+              <DeviceDock
+                devices={devices.filter((device) => !device.within).map((device) => ({
+                  ...device,
+                  unread: unlockedEvidence.filter(
+                    (item) => hostIdOf(item.deviceId) === device.id && isUnread(item, boardState.evidenceStates[item.id]),
+                  ).length,
+                  isNew: device.locked && newPasswordFolderIds.has(device.id),
+                }))}
+                onOpen={handleOpenDevice}
+              />
+            )}
+
+            {activePick && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 shadow-[inset_0_0_0_3px_var(--color-seal),inset_0_0_60px_rgb(166_43_34/0.35)]"
+              />
+            )}
+            {activePick && (
+              <EvidencePickBar
+                slot={activePick.slot}
+                count={activePick.count}
+                filled={activePick.filled}
+                statement={currentTask?.statement?.text}
+                onOpenLibrary={() => setActivePanel('library')}
+                onBack={handleOpenSubmit}
+                onExit={() => setEvidencePick(null)}
+              />
+            )}
+
+            {activePanel === 'mission' && (
+              <MissionPanel
+                missions={missions}
+                task={bundle.gameFlow?.task ?? null}
+                submissionRequired={submissionRequired}
+                onOpenSubmit={handleOpenSubmit}
+                onClose={() => setActivePanel(null)}
+              />
+            )}
+
+            {activePanel === 'library' && (
+              <EvidenceLibraryPanel
+                evidenceItems={evidenceItems}
+                pickedIds={pickedIds}
+                onBoardIds={onBoardIds}
+                evidenceStates={boardState.evidenceStates}
+                progress={bundle.gameFlow?.progress}
+                sealedFolders={bundle.sealedFolders}
+                onOpenSealedFolder={handleOpenEnvelope}
+                onOpenViewer={handleReadDocument}
+                onTogglePin={handleTogglePin}
+                onClose={() => setActivePanel(null)}
+              />
+            )}
+
+            {activePanel === 'operations' && (
+              <BasicOperationsPanel onClose={() => setActivePanel(null)} />
+            )}
+
+            {answerPanel}
+          </main>
+
+          <RoomMobileNav
+            caseTitle={caseHeader.caseTitle}
+            caseCode={caseHeader.caseCode}
+            activePanel={activePanel}
+            newEvidenceCount={newEvidenceCount}
+            libraryAttention={libraryAttention}
+            notebookOpen={notebookOpen}
+            notebookCount={detectiveNotes.length}
+            taskAvailable={Boolean(bundle.gameFlow?.task)}
+            submissionRequired={submissionRequired}
+            onTogglePanel={handleTogglePanel}
+            onToggleNotebook={handleToggleNotebook}
+            onToggleSettings={handleToggleSettings}
+            onOpenSubmit={handleOpenSubmit}
+            onOpenExit={handleOpenExit}
           />
-        )}
-      </main>
-
-      <RoomMobileNav
-        caseTitle={caseHeader.caseTitle}
-        caseCode={caseHeader.caseCode}
-        activePanel={activePanel}
-        newEvidenceCount={newEvidenceCount}
-        libraryAttention={libraryAttention}
-        notebookOpen={notebookOpen}
-        notebookCount={detectiveNotes.length}
-        taskAvailable={Boolean(bundle.gameFlow?.task)}
-        submissionRequired={submissionRequired}
-        onTogglePanel={handleTogglePanel}
-        onToggleNotebook={handleToggleNotebook}
-        onToggleSettings={handleToggleSettings}
-        onOpenSubmit={handleOpenSubmit}
-        onOpenExit={handleOpenExit}
-      />
+        </>
+      )}
 
       {/* Đứng trước trình đọc, để bản in mở từ thiết bị nằm đè lên trên. */}
-      {!activeStory && openDevice && (
+      {!activeStory && openDevice && !(laptop && showGameStartMenu) && (
         <DeviceModal
           key={openDevice.id}
           sessionId={session.id}
           device={openDevice}
-          items={unlockedEvidence.filter((item) => hostIdOf(item.deviceId) === openDevice.id)}
+          items={laptop ? laptopItems : unlockedEvidence.filter((item) => hostIdOf(item.deviceId) === openDevice.id)}
           nested={devices.filter((device) => device.within === openDevice.id)}
           activeLockId={activePasswordFolder && openDevice.id !== activePasswordFolder.id ? activePasswordFolder.id : null}
           onOpenLock={handleOpenPasswordFolder}
           onCloseLock={handleClosePasswordModal}
+          shell={
+            laptop
+              ? {
+                  notebookCount: detectiveNotes.length,
+                  onOpenNotebook: handleToggleNotebook,
+                  volume: settings.bgmVolume,
+                  onVolumeChange: (bgmVolume) => setSettings((current) => ({ ...current, bgmVolume })),
+                  task: activePick
+                    ? {
+                        label: `${activePick.filled ? 'Đổi' : 'Tìm'} chứng cứ ${activePick.slot + 1}/${activePick.count}`,
+                        question: currentTask?.statement
+                          ? `Mở tài liệu bác được câu “${currentTask.statement.text}”, rồi nhấn giữ con dấu.`
+                          : 'Mở tài liệu bạn chọn, rồi nhấn giữ con dấu.',
+                        action: 'Về câu hỏi',
+                        onAction: handleOpenSubmit,
+                      }
+                    : currentTask
+                      ? {
+                          label: `Câu ${currentTask.index}/${currentTask.count}`,
+                          question: currentTask.question,
+                          action: 'Trả lời',
+                          onAction: handleOpenSubmit,
+                        }
+                      : null,
+                }
+              : undefined
+          }
           mission={
             openDevice.desktop && currentTask
               ? {
@@ -1918,11 +1996,22 @@ function RoomPreviewWorkspace({
           onOpenItem={handleOpenDeviceItem}
           onTogglePin={handleTogglePin}
           onReadPrinted={handleOpenViewer}
-          onClose={handleCloseDevice}
+          onClose={laptop ? handleOpenExit : handleCloseDevice}
           sealTarget={sealTargetFor(openDeviceItem?.id ?? null)}
           onSeal={handleSealEvidence}
           onRemoveSeal={handleRemoveSeal}
         />
+      )}
+
+      {laptop && !activeStory && !showGameStartMenu && (
+        <div className="laptop-theme">
+          {answerPanel}
+          {boardSyncWarning && (
+            <p role="alert" className="fixed top-4 left-1/2 z-[60] max-w-md -translate-x-1/2 rounded-md border border-danger bg-obsidian px-4 py-2 text-center text-sm text-danger shadow-dialog">
+              {boardSyncWarning}
+            </p>
+          )}
+        </div>
       )}
 
       {viewerItem && (
@@ -1995,6 +2084,7 @@ function RoomPreviewWorkspace({
             else setConfirming('new-game');
           }}
           onContinue={() => {
+            if (laptop) enterFullscreen();
             setShowGameStartMenu(false);
             setActiveStory(getInitialStory(bundle));
           }}
@@ -2077,15 +2167,34 @@ function RoomPreviewWorkspace({
         />
       )}
 
-      {exitDialogOpen && (
-        <ExitSessionDialog
-          onContinue={() => setExitDialogOpen(false)}
-          onStartNew={() => setConfirming('new-game')}
-          onGoHome={() => navigate('/')}
+      <div className={laptop && !showGameStartMenu ? 'laptop-theme' : 'contents'}>
+        {exitDialogOpen && (
+          <ExitSessionDialog
+            onContinue={() => setExitDialogOpen(false)}
+            onStartNew={() => setConfirming('new-game')}
+            onGoHome={() => navigate('/')}
+          />
+        )}
+      </div>
+
+      {!showGameStartMenu && activeStory?.kind === 'intro' && useFilmIntro && bundle.gameFlow && laptop?.desktop && (
+        <LaptopIntro
+          sessionId={session.id}
+          title={caseHeader.caseTitle}
+          lines={bundle.gameFlow.intro}
+          audio={bundle.gameFlow.uiAssets.introAudio}
+          roomAsset={bundle.gameFlow.uiAssets.intro[0]}
+          posterAsset={bundle.gameFlow.uiAssets.transitions[0]}
+          desktop={laptop.desktop}
+          items={laptopItems}
+          locks={devices.filter((device) => device.within === laptop.id && device.locked)}
+          characters={laptopItems.filter((item) => item.app === 'people')}
+          onStart={enterFullscreen}
+          onDone={handleSkipIntro}
         />
       )}
 
-      {!showGameStartMenu && activeStory?.kind === 'intro' && bundle.gameFlow && (
+      {!showGameStartMenu && activeStory?.kind === 'intro' && !useFilmIntro && bundle.gameFlow && (
         <NarrativeOverlay
           key="intro"
           eyebrow="Tiếp nhận vụ án"
@@ -2093,7 +2202,7 @@ function RoomPreviewWorkspace({
           entries={bundle.gameFlow.intro}
           asset={bundle.gameFlow.uiAssets.intro[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
           audioAsset={bundle.gameFlow.uiAssets.introAudio?.[0]}
-          continueLabel={hasOpeningTransition ? 'Tiếp tục' : 'Vào bảng chứng cứ'}
+          continueLabel={hasOpeningTransition ? 'Tiếp tục' : enterLabel}
           onContinue={handleContinueStory}
           onSkip={hasOpeningTransition ? handleSkipIntro : undefined}
         />
@@ -2135,7 +2244,7 @@ function RoomPreviewWorkspace({
                 ]),
           ].filter((entry) => Boolean(entry.text))}
           asset={bundle.gameFlow.uiAssets.transitions[activeStory.stage]}
-          continueLabel="Vào bảng chứng cứ"
+          continueLabel={enterLabel}
           onContinue={handleContinueStory}
           extraAction={
             <StageReviewButton
@@ -2162,6 +2271,7 @@ function RoomPreviewWorkspace({
           }}
           onFinish={handleContinueStory}
           onExit={() => navigate('/cases')}
+          finishLabel={laptop ? 'Xem lại máy' : undefined}
         />
       )}
 
@@ -2174,7 +2284,7 @@ function RoomPreviewWorkspace({
         >
           <p>
             Bạn sẽ mất phiên đang chơi: {caseHeader.currentStageLabel},{' '}
-            {(bundle.gameFlow?.score ?? 0).toLocaleString('vi-VN')} điểm, cùng thẻ đã ghim và dây nối.
+            {(bundle.gameFlow?.score ?? 0).toLocaleString('vi-VN')} điểm{laptop ? '' : ', cùng thẻ đã ghim và dây nối'}.
           </p>
           <p>Ghi chú trong Sổ tay và đoạn tô sáng được giữ lại.</p>
         </ConfirmDialog>

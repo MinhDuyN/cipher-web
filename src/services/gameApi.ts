@@ -46,6 +46,22 @@ async function call<T = GameView>(
   return data as T;
 }
 
+/** Một câu lời dẫn. Có `scene` thì vụ án mở đầu như phim thay cho trang chữ. */
+export interface IntroLine {
+  speaker: string;
+  text: string;
+  scene?: 'room' | 'voice' | 'desktop' | 'photo' | 'search' | 'poster';
+  /** Giờ trên máy ở cảnh này, dạng "05/12/2026 21:14". */
+  at?: string;
+  /** Tài liệu có ảnh cần hiện, hoặc trang web tìm ra. */
+  evidence?: string;
+  /** Tấm thứ mấy trong tài liệu, đếm từ 1. */
+  photo?: number;
+  query?: string;
+  /** Người gửi tin nhắn thoại. */
+  person?: string;
+}
+
 export interface Page { text?: string; src?: string; messages?: { from: string; time: string; text: string }[] }
 export interface Evidence {
   id: string;
@@ -114,7 +130,7 @@ export interface GameView {
   stageLeadIn?: string | null;
   case: {
     id: string; code: string; title: string; stageCount: number; topRankTitle?: string;
-    intro: { speaker: string; text: string }[];
+    intro: IntroLine[];
     uiAssets: {
       cover?: readonly PublicPlayerAssetRef[];
       intro: readonly PublicPlayerAssetRef[];

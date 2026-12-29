@@ -33,7 +33,9 @@ export type DeviceApp =
   | 'bank'
   | 'camera'
   | 'files'
-  | 'web';
+  | 'web'
+  /** Danh bạ: thẻ nhân vật, chỉ có khi cả vụ chơi trong laptop. */
+  | 'people';
 
 /** Một folder hiện thành thiết bị. Nội dung bên trong chỉ gửi xuống sau khi đã mở khóa. */
 export interface PlayerDevice {

@@ -19,8 +19,8 @@ import { PhoneBody } from './PhoneBody';
 import { PhotosApp } from './PhotosApp';
 import { SettingsApp } from './SettingsApp';
 import { SocialApp } from './SocialApp';
-import { WindowsNotes, WindowsPhotos, WindowsSettings, WindowsWeb } from './WindowsApps';
-import { WindowsDesktop } from './WindowsDesktop';
+import { WindowsNotes, WindowsPeople, WindowsPhotos, WindowsSettings, WindowsWeb } from './WindowsApps';
+import { WindowsDesktop, type LaptopShell } from './WindowsDesktop';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
 
 const WIDE_QUERY = '(min-width: 768px)';
@@ -77,7 +77,8 @@ function AppScreen({
   onPhone: boolean;
   wide: boolean;
   isPinned: boolean;
-  onTogglePin: () => void;
+  /** Không có khi vụ án không dùng bảng. */
+  onTogglePin?: () => void;
 }) {
   switch (item.app) {
     case 'social':
@@ -123,8 +124,12 @@ function AppScreen({
 /** Trên máy Windows: ảnh, ghi chú và cài đặt có màn hình riêng, giấy tờ nằm trên nền sáng. */
 function WindowsAppScreen({
   library,
+  people = [],
   ...props
-}: Parameters<typeof AppScreen>[0] & { library: readonly UnlockedPlayerEvidenceDTO[] }) {
+}: Parameters<typeof AppScreen>[0] & {
+  library: readonly UnlockedPlayerEvidenceDTO[];
+  people?: readonly UnlockedPlayerEvidenceDTO[];
+}) {
   const { item } = props;
   switch (item.app) {
     case 'photos':
@@ -134,11 +139,13 @@ function WindowsAppScreen({
     case 'settings':
       return <WindowsSettings data={item.templateData} />;
     case 'chat':
-      return <ChatDesktopApp data={item.templateData} assets={item.assets} bare />;
+      return <ChatDesktopApp data={item.templateData} assets={item.assets} people={people} bare />;
     case 'web':
-      return <WindowsWeb data={item.templateData} />;
+      return <WindowsWeb data={item.templateData} people={people} />;
     case 'files':
       return <PrintedApp item={item} light />;
+    case 'people':
+      return <WindowsPeople item={item} />;
     case 'camera':
       return (
         <div className="h-full bg-[#0c0f10]">
@@ -192,6 +199,8 @@ interface DeviceModalProps {
   onTogglePin: (id: string) => void;
   onReadPrinted: (id: string) => void;
   onClose: () => void;
+  /** Có thì máy phủ kín màn hình và là chỗ chơi duy nhất, không còn bảng phía sau. */
+  shell?: LaptopShell;
   sealTarget?: SealTarget | null;
   onSeal: (id: string) => void;
   onRemoveSeal: (slot: number) => void;
@@ -215,6 +224,7 @@ export function DeviceModal({
   onTogglePin,
   onReadPrinted,
   onClose,
+  shell,
   sealTarget,
   onSeal,
   onRemoveSeal,
@@ -223,9 +233,10 @@ export function DeviceModal({
   const goBack = () => {
     if (activeLockId) onCloseLock?.();
     else if (openItem && items.length > 1) onOpenItem(null);
-    else onClose();
+    // Máy là chỗ chơi duy nhất thì phím Escape ở màn hình chính không làm gì.
+    else if (openItem || !shell) onClose();
   };
-  const containerRef = useDialogFocus<HTMLDivElement>(goBack);
+  const containerRef = useDialogFocus<HTMLDivElement>(goBack, { trapFocus: !shell });
   const screenRef = useRef<HTMLDivElement>(null);
   const wideScreen = useWideScreen();
   const isPhone = device.device === 'phone';
@@ -375,6 +386,54 @@ export function DeviceModal({
           )}
         </div>
       </div>
+    );
+  }
+
+  if (device.desktop && shell) {
+    return (
+      <main
+        ref={containerRef}
+        aria-label={device.title}
+        tabIndex={-1}
+        className="absolute inset-0 flex bg-black text-white outline-none"
+      >
+        <WindowsDesktop
+          fullBleed
+          shell={shell}
+          sessionId={sessionId}
+          setup={device.desktop}
+          items={items}
+          locks={nested.filter((folder) => folder.locked)}
+          openItem={openItem}
+          activeLockId={activeLockId}
+          lockForm={lockScreen}
+          isUnread={isUnread}
+          onOpenItem={onOpenItem}
+          onOpenLock={(id) => onOpenLock?.(id)}
+          onCloseLock={() => onCloseLock?.()}
+          onShutDown={onClose}
+          windowFooter={
+            sealTarget && openItem && openItem.app !== 'people' && !activeLockId ? (
+              <div className="laptop-theme bg-slate-panel">
+                <SealStrip key={openItem.id} target={sealTarget} onSeal={() => onSeal(openItem.id)} onRemove={onRemoveSeal} onBack={shell.task?.onAction} />
+              </div>
+            ) : null
+          }
+        >
+          {openItem && (
+            <WindowsAppScreen
+              key={openItem.id}
+              library={items.filter((item) => item.app === 'photos')}
+              people={items.filter((item) => item.app === 'people')}
+              sessionId={sessionId}
+              item={openItem}
+              onPhone={false}
+              wide={wideScreen}
+              isPinned={pinned}
+            />
+          )}
+        </WindowsDesktop>
+      </main>
     );
   }
 

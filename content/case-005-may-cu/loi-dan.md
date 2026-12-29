@@ -4,10 +4,10 @@ Chữ người chơi đọc ở đầu vụ, giữa các chặng và lúc kết.
 
 ## Quy ước nhập vai
 
-- Người dẫn chuyện gọi người chơi là **"bạn"**. Nhân vật trong máy gọi là **"Yên"**, "em" hoặc "cưng".
-- Bạn không phải công an. Bạn là người lạ mua nhầm một cái máy, nên chỉ biết những gì chiếc máy cho thấy.
+- Người dẫn chuyện là Hải Yên, xưng **"tôi"**. Nhân vật trong máy gọi là **"Yên"**, "em" hoặc "cưng". Chỉ trang vụ án, gợi ý và lời báo sai gọi người chơi là "bạn".
+- Yên không phải công an. Yên là người lạ mua nhầm một cái máy, nên chỉ biết những gì chiếc máy cho thấy.
 - Mỗi lần sang chặng đều trả lời ba điều: **vừa biết gì, bạn đang ở đâu, giờ phải làm gì**. Câu cuối luôn là việc phải làm.
-- Lời dẫn được phép tin sai theo bạn. Nó không nói dối, chỉ nói "bạn nghĩ", "có vẻ".
+- Lời dẫn được phép tin sai theo Yên. Nó không nói dối, chỉ nói "tôi nghĩ", "có vẻ".
 
 | Chặng | Bạn nghĩ mình là ai | Mục tiêu |
 |---|---|---|
@@ -26,78 +26,63 @@ Chữ người chơi đọc ở đầu vụ, giữa các chặng và lúc kết.
 
 ## 2. Mở đầu
 
-Nền: phòng trọ tối, ánh màn hình hắt lên tường. Mỗi mục là một trang.
+Chạy như phim: mỗi câu một cảnh, có giọng đọc và phụ đề, xong thì vào thẳng laptop. Prompt giọng đọc ở mục 7 của `prompt-anh.md`.
 
-1. **Người dẫn chuyện:** Long Thủy, An Giang, tối 05/12/2026. Bạn là Hải Yên, 23 tuổi, mới ra trường. Hồi chiều bạn mua một chiếc laptop cũ giá 6.500.000đ để đi xin việc.
-2. **Khôi, tiệm máy cũ:** Máy này bao êm nha em. Anh dọn sạch trơn rồi, về cứ mở lên mà xài.
-3. **Người dẫn chuyện:** Máy chưa hề sạch. Hình nền là một cặp vợ chồng đứng trước căn nhà thuê. Tài khoản của chủ cũ vẫn còn mở, tên Trần Khánh Thư.
-4. **Thông báo trên máy:** 21:14 · Ảnh mới từ "Điện thoại của Thư".
-5. **Người dẫn chuyện:** Ảnh từ một chiếc điện thoại không phải của bạn. Nó vừa được gửi lên, ngay lúc này.
-6. **Người dẫn chuyện:** Bạn gõ tên chị lên mạng để tìm cách trả lại. Kết quả đầu tiên là một tờ giấy tìm người. Thư đã biến mất mười ba tháng.
-7. **Người dẫn chuyện:** Vậy ai vừa gửi tấm ảnh này?
+1. **Phòng trọ tối · Hải Yên:** Long Thủy, An Giang, tối 05/12/2026.
+2. **Phòng trọ tối · Hải Yên:** Tôi là Hải Yên, 23 tuổi, mới ra trường.
+3. **Phòng trọ tối · Hải Yên:** Hồi chiều tôi mua lại một cái laptop cũ, sáu triệu rưỡi, để đi xin việc.
+4. **Tin nhắn thoại, bấm để nghe · Khôi Máy Cũ:** Máy này bao êm nha em. Anh dọn sạch trơn rồi, về cứ mở lên mà xài.
+5. **Màn hình laptop · 05/12/2026 21:13 · Hải Yên:** Sạch trơn đâu không thấy. Hình nền còn nguyên một cặp vợ chồng lạ, tài khoản chủ cũ cũng chưa thoát. Trần Khánh Thư.
+6. **Ảnh mới tự hiện · 05/12/2026 21:14 · Hải Yên:** Rồi máy tự hiện lên một tấm ảnh. Gửi từ điện thoại của chị Thư, ngay lúc này.
+7. **Tìm trên mạng · 05/12/2026 21:20 · Hải Yên:** Tôi gõ tên chị lên mạng, tính tìm cách trả lại ảnh.
+8. **Tờ giấy tìm người · Hải Yên:** Kết quả đầu tiên là một tờ giấy tìm người. Chị Thư đã mất tích mười ba tháng.
+9. **Tờ giấy tìm người · Hải Yên:** Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Còn chồng chị vẫn đi dán giấy tìm vợ.
+10. **Ảnh mới tự hiện · 06/12/2026 21:30 · Hải Yên:** Tối hôm sau, máy lại hiện thêm một tấm.
+11. **Ảnh mới tự hiện · 07/12/2026 21:08 · Hải Yên:** Tối sau nữa, thêm một tấm nữa.
+12. **Màn hình laptop · 07/12/2026 21:35 · Hải Yên:** Vậy ai đang gửi những tấm ảnh này? Tôi phải xem trong máy còn gì.
 
-Mẫu xem thử đã cất vào `anh-goc/may-cu-mau-mo-dau.zip`.
+## 3. Chặng 1 · Ảnh mới
 
-## 3. Vào chặng 1 · Ảnh mới
+Màn mở đầu đã thay cho trang vào chặng.
 
-> Trên mạng có hai câu chuyện về Thư. Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Chồng chị thì vẫn dán giấy tìm vợ, và anh vừa nhắn lại cho bạn. Hãy xem trong máy còn gì, rồi tìm hiểu vì sao Thư bỏ đi.
-
-**Ghi chú của bạn**
-- [ ] Ai đang bị tố lấy tiền, và tiền đi đâu?
-- [ ] Mở được sổ ghi chú của Thư
-- [ ] Anh Phong có nói thật về hai vợ chồng không?
+> Trên mạng có hai câu chuyện về chị Thư. Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Chồng chị thì vẫn dán giấy tìm vợ, và anh vừa nhắn lại cho tôi. Tôi phải xem trong máy còn gì, rồi tìm hiểu vì sao chị bỏ đi.
 
 ## 4. Chuyển sang chặng 2 · Đừng nói với anh ấy
 
 **Vừa biết gì**
-> Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng cài ứng dụng theo dõi vợ, từng đạp hư một cánh cửa. Có vẻ Thư không trốn vì tiền.
+> Anh Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng cài ứng dụng theo dõi vợ, từng đạp hư một cánh cửa. Có vẻ chị Thư không trốn vì tiền.
 
 **Câu chốt**
-> Ba ngày nay, bạn đã kể cho Phong nghe từng tấm ảnh.
+> Ba ngày nay, tôi đã kể cho anh nghe từng tấm ảnh.
 
-**Bạn đang ở đâu, phải làm gì**
-> Bạn thôi trả lời Phong. Bạn cũng chưa dám báo công an, vì nếu Thư đang trốn thì báo tin là chỉ chỗ cho anh ta. Trong danh bạ có chị Lệ, sếp cũ, người Thư gọi là "chị Hai". Hãy hỏi chị, và tìm xem Thư đang ở đâu.
-
-**Ghi chú của bạn**
-- [ ] Vết bầm trên tay Thư do đâu?
-- [ ] Đêm vỡ đê, Phong ở đâu?
-- [ ] Những tấm ảnh mới được chụp ở đâu, lúc nào?
+**Tôi đang ở đâu, phải làm gì**
+> Tôi thôi trả lời anh Phong. Tôi cũng chưa dám báo công an, vì nếu chị Thư đang trốn thì báo tin là chỉ chỗ cho anh ta. Trong danh bạ có chị Lệ, sếp cũ, người chị Thư gọi là "chị Hai". Tôi sẽ hỏi chị, và tìm xem chị Thư đang ở đâu.
 
 ## 5. Chuyển sang chặng 3 · Người bên kia màn hình
 
 **Vừa biết gì**
-> Bức tường trong ảnh sạch trơn. Ngoài đời, bức tường ấy có vệt bùn từ đêm vỡ đê. Những tấm ảnh "mới" đều chụp trước đêm đó. Còn Phong thì đi cứu người suốt đêm.
+> Bức tường trong ảnh sạch trơn. Ngoài đời, bức tường ấy có vệt bùn từ đêm vỡ đê. Những tấm ảnh "mới" đều chụp trước đêm đó. Còn anh Phong thì đi cứu người suốt đêm.
 
 **Câu chốt**
-> Bạn đã nghi sai người. Và từ đêm vỡ đê tới nay, chưa có gì cho thấy Thư còn sống.
+> Tôi đã nghi sai người. Và từ đêm vỡ đê tới nay, chưa có gì cho thấy chị Thư còn sống.
 
-**Bạn đang ở đâu, phải làm gì**
-> Bạn nhắn xin lỗi Phong. Anh chỉ hỏi lại: "Còn tấm nào nữa hông em?" Theo lời Khôi, điện thoại của Thư đang ở chỗ Toàn, tài xế cũ của trung tâm. Toàn không nghe máy, nhưng đọc được sổ ghi chú chung. Hãy hỏi thẳng ở đó, rồi tìm xem anh muốn nói điều gì.
-
-**Ghi chú của bạn**
-- [ ] Vì sao Toàn gửi ảnh mà không dám nói thẳng?
-- [ ] 1,26 tỷ đồng cuối cùng nằm trong tay ai?
-- [ ] Ai đã gửi tin nhắn từ biệt?
+**Tôi đang ở đâu, phải làm gì**
+> Tôi nhắn xin lỗi anh Phong. Anh chỉ hỏi lại: "Còn tấm nào nữa hông em?" Theo lời anh Khôi, điện thoại của chị Thư đang ở chỗ anh Toàn, tài xế cũ của trung tâm. Anh Toàn không nghe máy, nhưng đọc được sổ ghi chú chung. Tôi sẽ hỏi thẳng ở đó, rồi tìm xem anh muốn nói điều gì.
 
 ## 6. Chuyển sang chặng 4 · Mười phút
 
 **Vừa biết gì**
-> Chiếc máy tự nối Wi-Fi nhà chị Lệ, nơi bạn chưa từng tới. Sáng 14/11/2025 nó đã mở ở đây, đúng lúc tin nhắn từ biệt được gửi đi. Thư không viết tin đó.
+> Chiếc máy tự nối Wi-Fi nhà chị Lệ, nơi tôi chưa từng tới. Sáng 14/11/2025 nó đã mở ở đây, đúng lúc tin nhắn từ biệt được gửi đi. Chị Thư không viết tin đó.
 
 **Câu chốt**
-> Mọi thứ bạn tìm được, bạn đều đã gửi cho chị Lệ.
+> Mọi thứ tôi tìm được, tôi đều đã gửi cho chị Lệ.
 
-**Bạn đang ở đâu, phải làm gì**
-> Bạn ôm máy về phòng, khóa cửa. 02:11 sáng 16/12, máy lại báo có tệp mới. Lần này là một đoạn ghi âm dài 25 phút. Sáng 17/12 bạn sẽ cùng Phong ra công an. Trước lúc đó, hãy tìm ra ai đã bỏ Thư lại, và giờ chị ở đâu.
+**Tôi đang ở đâu, phải làm gì**
+> Tôi ôm máy về phòng, khóa cửa. 02:11 sáng 16/12, máy lại báo có tệp mới. Lần này là một đoạn ghi âm dài 25 phút. Sáng 17/12 tôi sẽ cùng anh Phong ra công an. Trước lúc đó, tôi phải biết ai đã bỏ chị Thư lại, và giờ chị ở đâu.
 
-**Ghi chú của bạn**
-- [ ] Đêm đó ai đã tới trung tâm?
-- [ ] Ai quyết định không quay lại?
-- [ ] Tìm Thư
+## 7. Khép chặng 4
 
-## 7. Ngay trước câu chốt
-
-> Cán bộ trực đẩy tờ giấy khai về phía bạn. Phong ngồi bên cạnh, hai tay nắm chặt. Họ hỏi: "Em có gì để chứng minh?" Hãy chọn đúng người, và hai chứng cứ mạnh nhất trong máy.
+> Mười phút ấy đã kéo dài mười ba tháng. Giờ đã có người nói thay cho chị Thư.
 
 ## 8. Màn kết
 
@@ -105,42 +90,35 @@ Mỗi đoạn là một trang.
 
 ### Phần 1. Mười phút
 
-Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.
+Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.
 
-Trên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của Thư, nên người đứng dưới mái hiên không gọi được cho ai.
+Trên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của chị Thư, nên người đứng dưới mái hiên không gọi được cho ai.
 
-Hai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả.
+Hai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả.
 
 ### Phần 2. Những người ở rất gần
 
-Đêm đó Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Không ai nói với anh rằng còn một người nữa.
+Đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Không ai nói với anh rằng còn một người nữa.
 
-Vy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên.
+Vy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên.
 
-Toàn cầm lái đêm đó, rồi im lặng hơn một năm. Mỗi tối anh gửi đi một tấm ảnh, mong Phong nhìn thấy. Người nhìn thấy lại là bạn.
+Anh Toàn cầm lái đêm đó, rồi im lặng hơn một năm. Mỗi tối anh gửi đi một tấm ảnh, mong anh Phong nhìn thấy. Người nhìn thấy lại là tôi.
 
 ### Phần 3. Trả lại tên
 
 Ngày 27/12/2026, tấm bia "Vô danh, nữ" ở nghĩa trang Tân Kinh Xáng được sơn lại. Trên đó giờ có tên Trần Khánh Thư. Mười bốn gia đình đứng thành một hàng dài. Có người từng ném đồ vào nhà mẹ chị.
 
-Không ai biết phải nói gì. Một bác lớn tuổi đặt cuốn hộ chiếu của con mình xuống cạnh bó bông, đứng một lát, rồi cầm lên lại. Phong để chiếc nhẫn vào chỗ cuốn hộ chiếu vừa nằm.
+Không ai biết phải nói gì. Một bác lớn tuổi đặt cuốn hộ chiếu của con mình xuống cạnh bó bông, đứng một lát, rồi cầm lên lại. Anh Phong để chiếc nhẫn vào chỗ cuốn hộ chiếu vừa nằm.
 
 ### Phần 4. Một ảnh mới
 
-Bạn trả laptop cho Phong. Anh hỏi bạn lấy gì đi xin việc, bạn nói để tính sau. Trước khi đăng xuất, bạn mở thư mục "Nhà mình" lần cuối.
+Tôi trả laptop cho anh Phong. Anh hỏi tôi lấy gì đi xin việc, tôi nói để tính sau. Trước khi đăng xuất, tôi mở thư mục "Nhà mình" lần cuối.
 
-Bạn thêm vào đó một tấm ảnh. Vẫn góc tường có những vạch bút chì ghi mực nước từng năm, giờ có thêm vạch 2025, nét chữ của Phong. Máy hỏi: "Đồng bộ một ảnh mới?"
+Tôi thêm vào đó một tấm ảnh. Vẫn góc tường có những vạch bút chì ghi mực nước từng năm, giờ có thêm vạch 2025, nét chữ của anh Phong. Máy hỏi: "Đồng bộ một ảnh mới?"
 
-Bạn bấm Có. Lần này, đó là ảnh mới thật.
+Tôi bấm Có. Lần này, đó là ảnh mới thật.
 
 ## 9. Ghép vào game
 
-| Phần | Chỗ hiện trong game | Game có chưa |
-|---|---|---|
-| Mục 1 | Trang vụ án | Có |
-| Mục 2 | Màn "Tiếp nhận vụ án" | Có. Trang 4 nên hiện như một thông báo thật của máy, cần làm thêm |
-| Mục 3 đến 6 | Màn chuyển chặng, ba trang nối nhau | Có |
-| Ghi chú của bạn | Ứng dụng Ghi chú, mở lại lúc nào cũng được, xong việc nào gạch việc đó | Cần làm |
-| Mục 7 | Trên câu hỏi cuối | Có thể ghép vào câu hỏi |
-| Mục 8 | Màn kết | Có |
-| Danh hiệu cuối vụ | Đang ghi "Điều tra viên xuất sắc" | Cần cho phép đổi, vì ở vụ này bạn là nhân chứng |
+- Cả vụ chơi trong laptop, không có bảng chứng cứ. Màn hình chính chỉ có một thẻ câu hỏi, không có danh sách việc cần làm.
+- `goals` trong tệp vụ án vẫn giữ nhưng không hiện ở vụ này. Ai bí thì mở gợi ý.

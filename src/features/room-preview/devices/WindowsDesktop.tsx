@@ -3,6 +3,14 @@ import {
   BatteryMedium,
   Bell,
   Copy,
+  Maximize,
+  NotebookPen,
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  FileText,
+  FileAudio,
+  FileSpreadsheet,
   Lock,
   Minus,
   Power,
@@ -13,8 +21,12 @@ import {
   Wifi,
   X,
 } from 'lucide-react';
+import { playNoticeSound } from '@/services/roomAudio';
 import type { DesktopNotice, DesktopSetup, DeviceApp, PlayerDevice, UnlockedPlayerEvidenceDTO } from '@/types/domain';
-import { toSearchKey } from './deviceData';
+import { AssetImage } from '@/components/ui/AssetImage';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
+import { shownTitle, toSearchKey } from './deviceData';
+import { portraitFor } from './portraits';
 import { StartLogo, WindowsIcon, type WindowsGlyph } from './windowsIcons';
 
 /** Tên và thứ tự các ứng dụng trên máy Windows. Khác tên trên điện thoại ở vài mục. */
@@ -29,6 +41,7 @@ export const WINDOWS_APP: Record<DeviceApp, string> = {
   settings: 'Cài đặt',
   camera: 'Camera',
   social: 'Vòng Bạn',
+  people: 'Danh bạ',
 };
 const APP_ORDER = Object.keys(WINDOWS_APP) as DeviceApp[];
 const FIRST_TOAST_MS = 900;
@@ -94,7 +107,7 @@ export function WindowsLock({ folder, length, hint, value, error, busy, onChange
         className={`mt-1.5 h-12 rounded-[6px] border border-b-2 border-[#b9c1ca] bg-white px-3 text-lg outline-none focus:border-b-[#0067c0] ${length ? 'tracking-[0.35em] tabular-nums' : ''}`}
       />
       <p id="windows-lock-note" role={error ? 'alert' : undefined} className={`mt-1.5 text-left text-sm leading-5 ${error ? 'font-semibold text-[#b3261e]' : 'text-[#4f5a66]'}`}>
-        {error ?? 'Nhập sai không bị trừ điểm.'}
+        {error}
       </p>
       {hint && (
         <p className="mt-4 rounded-[6px] bg-[#eaf2fb] px-3 py-2.5 text-left text-[15px] leading-[22px]">
@@ -116,7 +129,22 @@ type Entry =
   | { readonly kind: 'item'; readonly id: string; readonly title: string; readonly item: UnlockedPlayerEvidenceDTO }
   | { readonly kind: 'lock'; readonly id: string; readonly title: string; readonly folder: PlayerDevice };
 
+/** Cả vụ án chơi trong laptop: những thứ vốn nằm quanh bảng được đưa vào máy. */
+export interface LaptopShell {
+  readonly notebookCount: number;
+  readonly onOpenNotebook: () => void;
+  readonly volume: number;
+  readonly onVolumeChange: (volume: number) => void;
+  /** Câu đang phải trả lời, hoặc lời nhắc khi đang đi tìm chứng cứ. */
+  readonly task: { readonly label: string; readonly question: string; readonly action: string; readonly onAction: () => void } | null;
+}
+
 interface WindowsDesktopProps {
+  /** Màn hình phủ kín, không vẽ vỏ máy. */
+  fullBleed?: boolean;
+  shell?: LaptopShell;
+  /** Dải dưới cùng của cửa sổ, ví dụ để đóng dấu chứng cứ. */
+  windowFooter?: ReactNode;
   sessionId: string;
   setup: DesktopSetup;
   items: readonly UnlockedPlayerEvidenceDTO[];
@@ -145,6 +173,9 @@ function wallpaperLayers(path: string) {
 
 /** Laptop chạy như Windows 11: màn hình chính, cửa sổ, thanh tác vụ, menu Start và thông báo. */
 export function WindowsDesktop({
+  fullBleed = false,
+  shell,
+  windowFooter,
   sessionId,
   setup,
   items,
@@ -162,15 +193,15 @@ export function WindowsDesktop({
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [running, setRunning] = useState<readonly DeviceApp[]>([]);
   const [lastOpened, setLastOpened] = useState<Partial<Record<DeviceApp, string>>>({});
-  const [maximized, setMaximized] = useState(false);
-  const [panel, setPanel] = useState<'start' | 'notices' | null>(null);
+  const [maximized, setMaximized] = useState(Boolean(shell));
+  const [panel, setPanel] = useState<'start' | 'notices' | 'volume' | null>(null);
   const [query, setQuery] = useState('');
   const [toasts, setToasts] = useState<readonly DesktopNotice[]>([]);
   const bodyRef = useRef<HTMLDivElement>(null);
   const homeRef = useRef<HTMLDivElement>(null);
 
   const entriesOf = (app: DeviceApp): Entry[] => [
-    ...items.filter((item) => item.app === app).map((item) => ({ kind: 'item' as const, id: item.id, title: item.title, item })),
+    ...items.filter((item) => item.app === app).map((item) => ({ kind: 'item' as const, id: item.id, title: shownTitle(item), item })),
     ...locks.filter((folder) => folder.app === app).map((folder) => ({ kind: 'lock' as const, id: folder.id, title: folder.title, folder })),
   ];
   const apps = APP_ORDER.filter((app) => entriesOf(app).length > 0);
@@ -178,7 +209,8 @@ export function WindowsDesktop({
   const openApp = lockFolder?.app ?? openItem?.app ?? null;
   const openId = lockFolder?.id ?? openItem?.id ?? null;
   const entries = openApp ? entriesOf(openApp) : [];
-  const openTitle = lockFolder?.title ?? openItem?.title ?? '';
+  const openTitle = lockFolder?.title ?? (openItem ? shownTitle(openItem) : '');
+  const people = items.filter((item) => item.app === 'people');
   const unreadIn = (app: DeviceApp) => items.filter((item) => item.app === app && isUnread(item)).length;
   const isNoticeNew = (notice: DesktopNotice) => {
     const item = items.find((entry) => entry.id === notice.evidence);
@@ -201,6 +233,7 @@ export function WindowsDesktop({
     const timers = fresh.map((notice, index) =>
       window.setTimeout(() => {
         markSeen(key);
+        playNoticeSound();
         setToasts((current) => [...current, notice]);
       }, FIRST_TOAST_MS + index * TOAST_GAP_MS),
     );
@@ -270,7 +303,7 @@ export function WindowsDesktop({
           <span className="absolute top-9 right-5 flex h-5 w-5 items-center justify-center rounded-full bg-[#1b1f24] text-white" aria-hidden="true">
             <Lock className="h-3 w-3" />
           </span>
-        ) : unread > 0 ? (
+        ) : unread > 0 && !shell ? (
           <span className="absolute top-1 right-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c42b1c] px-1 text-xs font-semibold text-white" aria-hidden="true">
             {unread}
           </span>
@@ -280,7 +313,17 @@ export function WindowsDesktop({
     </li>
   );
 
-  const goals = setup.goals.length > 0 && (
+  const task = shell?.task && (
+    <section aria-label="Câu hỏi" className="w-full max-w-[320px] shrink-0 self-start rounded-[8px] bg-[#f3f6fb]/95 p-4 font-sans text-[#1b1f24] shadow-[0_0_0_1px_rgb(0_0_0/0.12),0_12px_30px_rgb(0_0_0/0.35)]">
+      <h3 className="text-sm leading-5 text-[#4f5a66]">{shell.task.label}</h3>
+      <p className="mt-1 text-[17px] leading-[25px] font-semibold">{shell.task.question}</p>
+      <button type="button" onClick={shell.task.onAction} className="mt-3 min-h-10 rounded-[4px] bg-[#0067c0] px-5 text-[15px] font-semibold text-white hover:bg-[#005aa8] max-md:min-h-11">
+        {shell.task.action}
+      </button>
+    </section>
+  );
+
+  const goals = !shell && setup.goals.length > 0 && (
     <section aria-label="Ghi chú của bạn" className="w-full max-w-[290px] shrink-0 self-start rounded-[4px] bg-[#e3d6ba] p-4 font-sans text-base leading-6 text-[#2c2415] shadow-[0_10px_24px_rgb(0_0_0/0.45)] md:rotate-[0.6deg]">
       <h3 className="font-semibold">Ghi chú của bạn</h3>
       <ul className="mt-2 space-y-2">
@@ -294,7 +337,70 @@ export function WindowsDesktop({
     </section>
   );
 
+  const portrait = (name: string, className: string) => {
+    const asset = portraitFor(name, people);
+    const letter = (
+      <span className={`flex shrink-0 items-center justify-center rounded-full bg-[#4d6d8f] font-semibold text-white ${className}`} aria-hidden="true">
+        {name.trim().charAt(0).toUpperCase()}
+      </span>
+    );
+    return asset ? (
+      <AssetImage src={getValidatedAssetDeliveryUrl(asset)} alt="" className={`shrink-0 rounded-full object-cover object-top ${className}`} fallback={letter} />
+    ) : letter;
+  };
+
+  const chatRow = (item: UnlockedPlayerEvidenceDTO) => {
+    const chat = (item.templateData as any)?.data?.chat ?? (item.templateData as any)?.chat ?? {};
+    const last = (chat.blocks ?? []).filter((block: any) => block?.t === 'msg').at(-1);
+    const unread = isUnread(item);
+    return (
+      <li key={item.id} className="shrink-0 max-md:w-[230px]">
+        <button
+          type="button"
+          onClick={() => openEntry({ kind: 'item', id: item.id, title: shownTitle(item), item })}
+          aria-current={item.id === openId ? 'true' : undefined}
+          className={`flex w-full items-center gap-3 px-3 py-2.5 text-left ${item.id === openId ? 'bg-[#dbe9fe]' : 'hover:bg-[#f0f2f5]'}`}
+        >
+          {portrait(shownTitle(item), 'h-12 w-12 text-lg')}
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline gap-2">
+              <span className={`min-w-0 flex-1 truncate text-[15px] leading-[22px] ${unread ? 'font-semibold' : ''}`}>{shownTitle(item)}</span>
+              <span className="shrink-0 text-xs text-[#4f5a66] tabular-nums">{String(chat.captured ?? '').slice(0, 5)}</span>
+            </span>
+            <span className={`block truncate text-sm leading-5 ${unread ? 'font-semibold' : 'text-[#4f5a66]'}`}>
+              {last?.from === 'me' ? 'Bạn: ' : ''}
+              {String(last?.text ?? '').split('\n')[0]}
+            </span>
+          </span>
+        </button>
+      </li>
+    );
+  };
+  /** Máy có hai tài khoản nhắn tin, mỗi tài khoản một nhóm. */
+  const chatList = () => {
+    const chats = items.filter((item) => item.app === 'chat');
+    const owner = (item: UnlockedPlayerEvidenceDTO) => String((item.templateData as any)?.data?.chat?.me ?? '');
+    const when = (item: UnlockedPlayerEvidenceDTO) =>
+      String((item.templateData as any)?.data?.chat?.captured ?? '').replace(/^(\d+)\/(\d+)\/(\d+)/, '$3$2$1');
+    return [...new Set(chats.map(owner))].reverse().map((name) => (
+      <section key={name} className="max-md:shrink-0">
+        <h3 className="px-3 pt-3 pb-1 text-[13px] leading-[18px] font-semibold text-[#4f5a66]">{name}</h3>
+        <ul className="flex md:flex-col">
+          {chats.filter((item) => owner(item) === name).sort((a, b) => when(b).localeCompare(when(a))).map(chatRow)}
+        </ul>
+      </section>
+    ));
+  };
+
+  const fileIcon = (entry: Entry) => {
+    if (entry.kind === 'lock') return <WindowsIcon name="folder" className="h-5 w-5 shrink-0" />;
+    if (/\.(?:m4a|mp3)$/i.test(entry.title)) return <FileAudio className="h-5 w-5 shrink-0 text-[#8a3ab9]" aria-hidden="true" />;
+    if (entry.item.template === 'mau-bang-tinh') return <FileSpreadsheet className="h-5 w-5 shrink-0 text-[#1d6f42]" aria-hidden="true" />;
+    return <FileText className="h-5 w-5 shrink-0 text-[#c4342b]" aria-hidden="true" />;
+  };
+
   const entryButton = (entry: Entry, look: 'side' | 'tab') => {
+    const app = entry.kind === 'item' ? entry.item.app : entry.folder.app;
     const active = entry.id === openId;
     const unread = entry.kind === 'item' && isUnread(entry.item);
     const shape =
@@ -310,11 +416,17 @@ export function WindowsDesktop({
           aria-label={`${entry.title}${entry.kind === 'lock' ? ', đang khóa' : unread ? ', chưa mở' : ''}`}
           className={`relative flex min-h-11 items-center gap-2.5 px-3 py-1.5 text-left text-[15px] leading-5 ${shape}`}
         >
-          {entry.kind === 'lock' && <Lock className="h-4 w-4 shrink-0 text-[#4f5a66]" aria-hidden="true" />}
-          {unread && <span className="h-2 w-2 shrink-0 rounded-full bg-[#0067c0]" aria-hidden="true" />}
+          {look === 'side' && app === 'files' ? (
+            fileIcon(entry)
+          ) : look === 'side' && app === 'people' ? (
+            portrait(entry.title, 'h-8 w-8 text-sm')
+          ) : entry.kind === 'lock' ? (
+            <Lock className="h-4 w-4 shrink-0 text-[#4f5a66]" aria-hidden="true" />
+          ) : null}
+          {unread && !shell && <span className="h-2 w-2 shrink-0 rounded-full bg-[#0067c0]" aria-hidden="true" />}
           <span className="min-w-0">
             <span className={`block max-md:max-w-[180px] max-md:truncate ${look === 'tab' ? 'truncate' : ''} ${unread ? 'font-semibold' : ''}`}>{entry.title}</span>
-            {look === 'side' && entry.kind === 'item' && (
+            {look === 'side' && entry.kind === 'item' && entry.item.app !== 'people' && (
               <span className="block text-[13px] leading-[18px] text-[#4f5a66] tabular-nums max-md:hidden">{entry.item.timestampLabel}</span>
             )}
           </span>
@@ -329,9 +441,9 @@ export function WindowsDesktop({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[#0b0b0c] md:rounded-t-[18px] md:border-[10px] md:border-b-[14px] md:border-[#0b0b0c] md:shadow-[0_0_0_2px_#80858c]">
+      <div className={`flex min-h-0 flex-1 flex-col overflow-hidden bg-[#0b0b0c] ${fullBleed ? '' : 'md:rounded-t-[18px] md:border-[10px] md:border-b-[14px] md:border-[#0b0b0c] md:shadow-[0_0_0_2px_#80858c]'}`}>
         <div
-          className="relative flex min-h-0 flex-1 flex-col bg-[#22405f] bg-cover bg-center md:rounded-[6px]"
+          className={`relative flex min-h-0 flex-1 flex-col bg-[#22405f] bg-cover bg-center ${fullBleed ? '' : 'md:rounded-[6px]'}`}
           style={setup.wallpaper ? { backgroundImage: wallpaperLayers(setup.wallpaper) } : undefined}
         >
           <div className="relative min-h-0 flex-1">
@@ -350,7 +462,7 @@ export function WindowsDesktop({
                   desktopIcon('folder', folder.title, () => openEntry({ kind: 'lock', id: folder.id, title: folder.title, folder }), 0, true),
                 )}
               </ul>
-              {goals}
+              {task || goals}
             </div>
 
             {openApp && (
@@ -375,10 +487,26 @@ export function WindowsDesktop({
                   </button>
                 </header>
 
+                {openApp === 'files' && (
+                  <div className="flex shrink-0 items-center gap-3 border-b border-[#d5dae0] px-3 pb-2">
+                    <ArrowLeft className="h-4 w-4 shrink-0 text-[#4f5a66]" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#a3acb5]" aria-hidden="true" />
+                    <p className="flex min-h-8 min-w-0 flex-1 items-center gap-1.5 rounded-[4px] bg-white px-3 text-sm leading-5">
+                      <WindowsIcon name="folder" className="h-4 w-4 shrink-0" />
+                      Máy này
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      Tài liệu
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{openTitle}</span>
+                    </p>
+                  </div>
+                )}
                 {isWeb && (
                   <div className="shrink-0">
                     <ul aria-label="Các trang đang mở" className="flex overflow-x-auto px-2">{entries.map((entry) => entryButton(entry, 'tab'))}</ul>
                     <div className="flex items-center gap-3 bg-white px-3 py-1.5">
+                      <ArrowLeft className="h-4 w-4 shrink-0 text-[#4f5a66]" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#a3acb5]" aria-hidden="true" />
                       <RotateCw className="h-4 w-4 shrink-0 text-[#4f5a66]" aria-hidden="true" />
                       <p className="flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-full bg-[#eef1f4] px-3.5 text-sm leading-5">
                         <Lock className="h-3.5 w-3.5 shrink-0 text-[#4f5a66]" aria-hidden="true" />
@@ -388,7 +516,12 @@ export function WindowsDesktop({
                   </div>
                 )}
                 <div className="flex min-h-0 flex-1 max-md:flex-col">
-                  {!isWeb && entries.length > 1 && (
+                  {openApp === 'chat' && shell && (
+                    <nav aria-label="Các cuộc trò chuyện" className="flex shrink-0 bg-white max-md:overflow-x-auto max-md:border-b md:w-[300px] md:flex-col md:overflow-y-auto md:border-r md:border-[#d9dee6]">
+                      {chatList()}
+                    </nav>
+                  )}
+                  {!isWeb && !(openApp === 'chat' && shell) && entries.length > 1 && (
                     <nav aria-label={`Các mục trong ${WINDOWS_APP[openApp]}`} className="shrink-0 p-2 max-md:overflow-x-auto max-md:pt-0 md:w-[232px] md:overflow-y-auto">
                       <ul className="flex gap-1 md:flex-col">{entries.map((entry) => entryButton(entry, 'side'))}</ul>
                     </nav>
@@ -399,7 +532,7 @@ export function WindowsDesktop({
                         <Lock className="h-10 w-10 text-[#4f5a66]" aria-hidden="true" />
                         <h3 className="mt-3 text-[22px] leading-8 font-semibold">{lockFolder.title}</h3>
                         <p className="mt-1 text-[#4f5a66]">{lockFolder.description}</p>
-                        <p className="mt-3">Bạn chưa biết gì về mật khẩu này. Điều tra tiếp rồi quay lại.</p>
+                        <p className="mt-3">Chưa có gợi ý mật khẩu cho mục này.</p>
                       </div>
                     ) : lockFolder ? (
                       lockForm
@@ -408,6 +541,34 @@ export function WindowsDesktop({
                     )}
                   </div>
                 </div>
+                {windowFooter}
+              </section>
+            )}
+
+            {panel === 'volume' && shell && (
+              <section aria-label="Âm lượng" className="absolute right-2 bottom-2 z-20 w-[300px] max-w-[calc(100%-1rem)] rounded-[10px] bg-[#f1f4f9] p-4 font-sans text-[#1b1f24] shadow-[0_0_0_1px_rgb(0_0_0/0.2),0_16px_40px_rgb(0_0_0/0.45)]">
+                <label htmlFor="laptop-volume" className="flex justify-between text-[15px] leading-6 font-semibold">
+                  Nhạc nền
+                  <span className="font-normal tabular-nums">{Math.round(shell.volume * 100)}%</span>
+                </label>
+                <input
+                  id="laptop-volume"
+                  type="range"
+                  autoFocus
+                  min={0}
+                  max={100}
+                  value={Math.round(shell.volume * 100)}
+                  onChange={(event) => shell.onVolumeChange(Number(event.target.value) / 100)}
+                  className="mt-2 h-6 w-full accent-[#0067c0]"
+                />
+                <button
+                  type="button"
+                  onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())?.catch(() => {})}
+                  className="mt-2 flex min-h-11 w-full items-center gap-2.5 rounded-[6px] px-2 text-[15px] hover:bg-white"
+                >
+                  <Maximize className="h-4.5 w-4.5" aria-hidden="true" />
+                  Bật hoặc tắt toàn màn hình
+                </button>
               </section>
             )}
 
@@ -454,6 +615,12 @@ export function WindowsDesktop({
                     </span>
                     {setup.user}
                   </span>
+                  {shell && (
+                    <button type="button" onClick={() => { setPanel(null); shell.onOpenNotebook(); }} className="ml-auto flex min-h-11 items-center gap-2 rounded-[6px] px-3 text-[15px] hover:bg-white">
+                      <NotebookPen className="h-4.5 w-4.5" aria-hidden="true" />
+                      Sổ tay{shell.notebookCount > 0 ? ` (${shell.notebookCount})` : ''}
+                    </button>
+                  )}
                   <button type="button" onClick={onShutDown} className="flex min-h-11 items-center gap-2 rounded-[6px] px-3 text-[15px] hover:bg-white">
                     <Power className="h-4.5 w-4.5" aria-hidden="true" />
                     Gập máy
@@ -539,9 +706,16 @@ export function WindowsDesktop({
               </ul>
             </div>
             <div className="ml-auto flex items-center">
+              {shell && (
+                <>
+                  <button type="button" className={`${trayButton} min-w-11`} onClick={() => setPanel((value) => (value === 'volume' ? null : 'volume'))} aria-label="Âm lượng" aria-expanded={panel === 'volume'}>
+                    <Volume2 className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </>
+              )}
               <span className="hidden items-center gap-2 px-2 lg:flex" aria-hidden="true">
                 <Wifi className="h-4 w-4" />
-                <Volume2 className="h-4 w-4" />
+                {!shell && <Volume2 className="h-4 w-4" />}
                 <BatteryMedium className="h-5 w-5" />
               </span>
               <p className="px-1.5 text-right text-[13px] leading-[17px] tabular-nums">
@@ -567,9 +741,11 @@ export function WindowsDesktop({
           </div>
         </div>
       </div>
-      <div className="relative hidden h-4 shrink-0 rounded-b-[16px] bg-[linear-gradient(#d3d6da,#8b9097)] md:-mx-6 md:block" aria-hidden="true">
-        <span className="absolute top-0 left-1/2 h-2 w-32 -translate-x-1/2 rounded-b-[8px] bg-[#7c8188]" />
-      </div>
+      {!fullBleed && (
+        <div className="relative hidden h-4 shrink-0 rounded-b-[16px] bg-[linear-gradient(#d3d6da,#8b9097)] md:-mx-6 md:block" aria-hidden="true">
+          <span className="absolute top-0 left-1/2 h-2 w-32 -translate-x-1/2 rounded-b-[8px] bg-[#7c8188]" />
+        </div>
+      )}
     </div>
   );
 }

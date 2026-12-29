@@ -192,6 +192,29 @@ export function playStampSound(tone: 'correct' | 'wrong'): void {
   }
 }
 
+/** Hai nốt chuông ngắn khi máy có thông báo. */
+export function playNoticeSound(): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    [880, 1174.66].forEach((frequency, index) => {
+      const at = ctx.currentTime + index * 0.13;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.14, at + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.5);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + 0.52);
+    });
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
 export interface TearSound {
   /** Tốc độ xé, px/giây. Xé càng nhanh tiếng càng to và gắt. */
   setSpeed: (speed: number) => void;

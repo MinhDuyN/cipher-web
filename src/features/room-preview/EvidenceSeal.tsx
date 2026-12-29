@@ -52,7 +52,7 @@ export function EvidenceSlots({ title, count, evidenceIds, evidence, onPick, onR
                       Tìm chứng cứ {slot + 1}
                     </span>
                     <span className="mt-0.5 block text-sm leading-[22px] text-ink-secondary">
-                      Ra bảng, mở tài liệu rồi đóng dấu lên đó.
+                      Mở tài liệu rồi đóng dấu lên đó.
                     </span>
                   </span>
                 </button>
@@ -65,7 +65,7 @@ export function EvidenceSlots({ title, count, evidenceIds, evidence, onPick, onR
                 <EvidenceThumb item={item} />
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-xs text-ink-muted">
-                    Chứng cứ {slot + 1} · {item.code}
+                    Chứng cứ {slot + 1}<span className="evidence-code"> · {item.code}</span>
                   </p>
                   <p className="text-base leading-6 font-medium text-ink-primary">{item.title}</p>
                 </div>
@@ -163,8 +163,11 @@ export function SealStrip({
   target,
   onSeal,
   onRemove,
+  onBack,
 }: {
   target: SealTarget;
+  /** Quay về câu hỏi mà chưa chọn gì. */
+  onBack?: () => void;
   onSeal: () => void;
   onRemove: (slot: number) => void;
 }) {
@@ -201,6 +204,11 @@ export function SealStrip({
               ? `Thay chứng cứ ${target.slot + 1}/${target.count} bằng tài liệu này?`
               : `Nộp tài liệu này làm chứng cứ ${target.slot + 1}/${target.count}?`}
       </p>
+      {onBack && (
+        <Button variant="ghost" className="sm:ml-auto" onClick={onBack}>
+          Về câu hỏi
+        </Button>
+      )}
       {target.usedSlot !== null ? (
         <Button variant="danger" onClick={() => onRemove(target.usedSlot!)}>
           <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -220,7 +228,7 @@ export function SealStrip({
             // Bấm bằng phím Enter, Space hoặc trình đọc màn hình thì detail là 0.
             if (event.detail === 0) onSeal();
           }}
-          className={`${holding ? '' : 'seal-pulse'} relative inline-flex min-h-12 touch-none items-center gap-2 overflow-hidden rounded-md border border-seal bg-obsidian px-5 text-[15px] font-semibold text-on-seal select-none max-sm:w-full max-sm:justify-center`}
+          className={`${holding ? '' : 'seal-pulse'} seal-button relative inline-flex min-h-12 touch-none items-center gap-2 overflow-hidden rounded-md border border-seal bg-obsidian px-5 text-[15px] font-semibold text-on-seal select-none max-sm:w-full max-sm:justify-center`}
         >
           <span
             aria-hidden="true"

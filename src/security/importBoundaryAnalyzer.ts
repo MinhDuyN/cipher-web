@@ -193,6 +193,8 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   'src/features/room-preview/TaskHintSection.tsx',
   'src/features/room-preview/detectiveWorkspaceUtils.ts',
   'src/features/room-preview/devices/BankApp.tsx',
+  'src/features/room-preview/devices/LaptopIntro.tsx',
+  'src/features/room-preview/devices/portraits.ts',
   'src/features/room-preview/devices/WindowsApps.tsx',
   'src/features/room-preview/devices/WindowsDesktop.tsx',
   'src/features/room-preview/devices/windowsIcons.tsx',

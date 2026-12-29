@@ -10,6 +10,8 @@ import { DeviceDock } from '../DeviceDock';
 import { DeviceModal } from '../DeviceModal';
 import { PhoneLockScreen } from '../PhoneLockScreen';
 import { readPhotos, WindowsNotes, WindowsWeb } from '../WindowsApps';
+import type { PublicPlayerAssetRef } from '@/types/domain/asset';
+import { isCinematicIntro, readingMs, voiceForLine } from '../LaptopIntro';
 import { WindowsLock } from '../WindowsDesktop';
 import {
   eventAt,
@@ -273,5 +275,42 @@ describe('Windows laptop', () => {
     expect(notes).toContain('Gỡ rồi.');
     const log = renderToStaticMarkup(createElement(WindowsWeb, { data: { url: 'phuong.example/so', data: { app: 'Sổ trực', rows: [['Giờ', 'Nơi'], ['21:55', 'Kinh Ba']], foot: 'Hết ca' } } }));
     for (const seen of ['Sổ trực', '21:55', 'Kinh Ba', 'Hết ca']) expect(log).toContain(seen);
+  });
+});
+
+describe('vụ chơi trọn trong laptop', () => {
+  const setup = { user: 'Khánh Thư', clock: '07/12/2026 21:35', goals: ['Tìm Thư'], stage: 0, notices: [] };
+  const laptop = { id: 'may', code: 'MAY', title: 'Laptop cũ', device: 'laptop' as const, locked: false, desktop: setup };
+  const person = {
+    id: 'char-nv06', code: 'NV06', title: 'Phan Đình Khôi', category: 'character', app: 'people', deviceId: 'may', assets: [],
+    contentMarkdown: 'Phan Đình Khôi · Chủ tiệm máy cũ · 27 tuổi',
+  } as unknown as UnlockedPlayerEvidenceDTO;
+  const shell = {
+    notebookCount: 2, onOpenNotebook: () => {}, volume: 0.5, onVolumeChange: () => {},
+    task: { label: 'Câu 1/4', question: 'Tiền đi đâu?', action: 'Trả lời', onAction: () => {} },
+  };
+  const show = (openItem: UnlockedPlayerEvidenceDTO | null) =>
+    renderToStaticMarkup(createElement(DeviceModal, {
+      sessionId: 's', device: laptop, items: [person], openItem, isUnread: () => false, isPinned: () => false, lockScreen: null,
+      onOpenItem: () => {}, onTogglePin: () => {}, onReadPrinted: () => {}, onClose: () => {}, onSeal: () => {}, onRemoveSeal: () => {}, shell,
+    }));
+
+  it('đưa câu hỏi, điểm, sổ tay và danh bạ vào máy, không còn nút của bảng', () => {
+    const home = show(null);
+    for (const seen of ['Tiền đi đâu?', 'Trả lời', 'Danh bạ', 'Âm lượng']) expect(home).toContain(seen);
+    for (const gone of ['Đóng thiết bị', 'Ghi chú của tôi', 'Tìm Thư']) expect(home).not.toContain(gone);
+    expect(home.split('Tiền đi đâu?')).toHaveLength(2);
+    const contact = show(person);
+    expect(contact).toContain('Chủ tiệm máy cũ');
+    expect(contact).not.toContain('Ghim lên bảng');
+  });
+
+  it('ghép giọng đọc theo số trong tên tệp, thiếu tệp nào thì câu đó chạy bằng chữ', () => {
+    const audio = [{ assetId: 'intro-audio-4' }, { assetId: 'intro-audio-12' }] as unknown as PublicPlayerAssetRef[];
+    expect(voiceForLine(audio, 3)?.assetId).toBe('intro-audio-4');
+    expect(voiceForLine(audio, 11)?.assetId).toBe('intro-audio-12');
+    expect(voiceForLine(audio, 0)).toBeUndefined();
+    expect(readingMs('Một câu rất dài '.repeat(6))).toBeGreaterThan(readingMs('Ngắn'));
+    expect(isCinematicIntro([{ speaker: 'A', text: 'B' }])).toBe(false);
   });
 });

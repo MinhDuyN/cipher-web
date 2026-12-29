@@ -37,6 +37,7 @@ interface EndingSequenceProps {
   /** Đóng màn kết, xem lại bảng chứng cứ. */
   onFinish: () => void;
   onExit: () => void;
+  finishLabel?: string;
 }
 
 const MAX_BEAT_CHARACTERS = 430;
@@ -124,6 +125,7 @@ export function EndingSequence({
   onReadEpilogue,
   onFinish,
   onExit,
+  finishLabel = 'Xem lại bảng',
 }: EndingSequenceProps) {
   const [activeBeat, setActiveBeat] = useState(0);
   const beats = useMemo<EndingBeat[]>(
@@ -166,7 +168,7 @@ export function EndingSequence({
           )}
           {isLastBeat && (
             <Button variant="secondary" autoFocus onClick={onFinish}>
-              Xem lại bảng
+              {finishLabel}
             </Button>
           )}
           {/* Khóa riêng cho nút cuối để bấm đúp không đóng luôn màn kết. */}

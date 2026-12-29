@@ -114,32 +114,79 @@
   "topRankTitle": "Người trả lại tên",
   "intro": [
     {
-      "speaker": "Người dẫn chuyện",
-      "text": "Long Thủy, An Giang, tối 05/12/2026. Bạn là Hải Yên, 23 tuổi, mới ra trường. Hồi chiều bạn mua một chiếc laptop cũ giá 6.500.000đ để đi xin việc."
+      "scene": "room",
+      "speaker": "Hải Yên",
+      "text": "Long Thủy, An Giang, tối 05/12/2026."
     },
     {
-      "speaker": "Khôi, tiệm máy cũ",
+      "scene": "room",
+      "speaker": "Hải Yên",
+      "text": "Tôi là Hải Yên, 23 tuổi, mới ra trường."
+    },
+    {
+      "scene": "room",
+      "speaker": "Hải Yên",
+      "text": "Hồi chiều tôi mua lại một cái laptop cũ, sáu triệu rưỡi, để đi xin việc."
+    },
+    {
+      "scene": "voice",
+      "speaker": "Khôi Máy Cũ",
+      "person": "nv06",
       "text": "Máy này bao êm nha em. Anh dọn sạch trơn rồi, về cứ mở lên mà xài."
     },
     {
-      "speaker": "Người dẫn chuyện",
-      "text": "Máy chưa hề sạch. Hình nền là một cặp vợ chồng đứng trước căn nhà thuê. Tài khoản của chủ cũ vẫn còn mở, tên Trần Khánh Thư."
+      "scene": "desktop",
+      "speaker": "Hải Yên",
+      "at": "05/12/2026 21:13",
+      "text": "Sạch trơn đâu không thấy. Hình nền còn nguyên một cặp vợ chồng lạ, tài khoản chủ cũ cũng chưa thoát. Trần Khánh Thư."
     },
     {
-      "speaker": "Thông báo trên máy",
-      "text": "21:14 · Ảnh mới từ \"Điện thoại của Thư\"."
+      "scene": "photo",
+      "speaker": "Hải Yên",
+      "at": "05/12/2026 21:14",
+      "evidence": "ev007",
+      "photo": 1,
+      "text": "Rồi máy tự hiện lên một tấm ảnh. Gửi từ điện thoại của chị Thư, ngay lúc này."
     },
     {
-      "speaker": "Người dẫn chuyện",
-      "text": "Ảnh từ một chiếc điện thoại không phải của bạn. Nó vừa được gửi lên, ngay lúc này."
+      "scene": "search",
+      "speaker": "Hải Yên",
+      "at": "05/12/2026 21:20",
+      "evidence": "ev001",
+      "query": "Trần Khánh Thư",
+      "text": "Tôi gõ tên chị lên mạng, tính tìm cách trả lại ảnh."
     },
     {
-      "speaker": "Người dẫn chuyện",
-      "text": "Bạn gõ tên chị lên mạng để tìm cách trả lại. Kết quả đầu tiên là một tờ giấy tìm người. Thư đã biến mất mười ba tháng."
+      "scene": "poster",
+      "speaker": "Hải Yên",
+      "text": "Kết quả đầu tiên là một tờ giấy tìm người. Chị Thư đã mất tích mười ba tháng."
     },
     {
-      "speaker": "Người dẫn chuyện",
-      "text": "Vậy ai vừa gửi tấm ảnh này?"
+      "scene": "poster",
+      "speaker": "Hải Yên",
+      "text": "Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Còn chồng chị vẫn đi dán giấy tìm vợ."
+    },
+    {
+      "scene": "photo",
+      "speaker": "Hải Yên",
+      "at": "06/12/2026 21:30",
+      "evidence": "ev007",
+      "photo": 2,
+      "text": "Tối hôm sau, máy lại hiện thêm một tấm."
+    },
+    {
+      "scene": "photo",
+      "speaker": "Hải Yên",
+      "at": "07/12/2026 21:08",
+      "evidence": "ev007",
+      "photo": 3,
+      "text": "Tối sau nữa, thêm một tấm nữa."
+    },
+    {
+      "scene": "desktop",
+      "speaker": "Hải Yên",
+      "at": "07/12/2026 21:35",
+      "text": "Vậy ai đang gửi những tấm ảnh này? Tôi phải xem trong máy còn gì."
     }
   ],
   "people": [
@@ -205,7 +252,7 @@
       "code": "MAY",
       "title": "Laptop cũ của Khánh Thư",
       "device": "laptop",
-      "description": "Máy bạn mua ở tiệm Khôi chiều 05/12/2026.",
+      "description": "Máy tôi mua ở tiệm Khôi chiều 05/12/2026.",
       "desktop": {
         "user": "Khánh Thư",
         "wallpaper": "/textures/nen-may-cu.webp",
@@ -454,7 +501,7 @@
       "app": "photos",
       "stage": 0,
       "type": "photo",
-      "title": "Thư mục “Nhà mình”",
+      "title": "Nhà mình",
       "template": "mau-anh-hien-truong",
       "data": {
         "source": "content/case-005-may-cu/docs/EV003.json"
@@ -526,7 +573,7 @@
       "app": "photos",
       "stage": 0,
       "type": "photo",
-      "title": "Ảnh mới, 05 tới 07/12",
+      "title": "Điện thoại của Thư, 05–07/12",
       "template": "mau-anh-hien-truong",
       "data": {
         "source": "content/case-005-may-cu/docs/EV007.json"
@@ -652,7 +699,7 @@
       "app": "photos",
       "stage": 1,
       "type": "photo",
-      "title": "Ảnh mới, 08 và 09/12",
+      "title": "Điện thoại của Thư, 08–09/12",
       "template": "mau-anh-hien-truong",
       "data": {
         "source": "content/case-005-may-cu/docs/EV014.json"
@@ -670,7 +717,7 @@
       "app": "photos",
       "stage": 1,
       "type": "photo",
-      "title": "Ảnh Yên chụp ở quán",
+      "title": "Điện thoại của Yên, 07/12",
       "template": "mau-anh-hien-truong",
       "data": {
         "source": "content/case-005-may-cu/docs/EV015.json"
@@ -724,7 +771,7 @@
       "app": "photos",
       "stage": 2,
       "type": "document",
-      "title": "Sáu tấm ảnh giấy tờ, 13/12",
+      "title": "Điện thoại của Thư, 13/12",
       "template": "mau-giay-to-co-quan",
       "data": {
         "source": "content/case-005-may-cu/docs/EV018.json"
@@ -885,7 +932,7 @@
     {
       "id": "stage-0",
       "title": "Ảnh mới",
-      "leadIn": "Trên mạng có hai câu chuyện về Thư. Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Chồng chị thì vẫn dán giấy tìm vợ, và anh vừa nhắn lại cho bạn. Hãy xem trong máy còn gì, rồi tìm hiểu vì sao Thư bỏ đi.",
+      "leadIn": "Trên mạng có hai câu chuyện về chị Thư. Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Chồng chị thì vẫn dán giấy tìm vợ, và anh vừa nhắn lại cho tôi. Tôi phải xem trong máy còn gì, rồi tìm hiểu vì sao chị bỏ đi.",
       "goals": [
         "Ai đang bị tố lấy tiền, và tiền đi đâu?",
         "Mở được sổ ghi chú của Thư",
@@ -968,7 +1015,7 @@
           "statements": [
             {
               "text": "Vợ chồng tui đâu có chuyện gì hết.",
-              "source": "EV006 · Tin nhắn với Yên",
+              "source": "Tin nhắn với Yên",
               "answer": [
                 "ev008",
                 "ev009"
@@ -987,7 +1034,7 @@
         {
           "id": "t0-4",
           "type": "verdict",
-          "question": "Với những gì đang có trong máy, bạn chắc được tới đâu? Đóng dấu từng câu.",
+          "question": "Với những gì đang có trong máy, tôi chắc được tới đâu? Đóng dấu từng câu.",
           "claims": [
             {
               "id": "c1",
@@ -1018,14 +1065,14 @@
           ]
         }
       ],
-      "outro": "Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng cài ứng dụng theo dõi vợ, từng đạp hư một cánh cửa. Có vẻ Thư không trốn vì tiền.",
-      "explain": "Ba ngày nay, bạn đã kể cho Phong nghe từng tấm ảnh.",
+      "outro": "Anh Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng cài ứng dụng theo dõi vợ, từng đạp hư một cánh cửa. Có vẻ chị Thư không trốn vì tiền.",
+      "explain": "Ba ngày nay, tôi đã kể cho anh nghe từng tấm ảnh.",
       "wrongMessage": "Chưa khớp. Đọc lại những gì còn trong máy."
     },
     {
       "id": "stage-1",
       "title": "Đừng nói với anh ấy",
-      "leadIn": "Bạn thôi trả lời Phong. Bạn cũng chưa dám báo công an, vì nếu Thư đang trốn thì báo tin là chỉ chỗ cho anh ta. Trong danh bạ có chị Lệ, sếp cũ, người Thư gọi là \"chị Hai\". Hãy hỏi chị, và tìm xem Thư đang ở đâu.",
+      "leadIn": "Tôi thôi trả lời anh Phong. Tôi cũng chưa dám báo công an, vì nếu chị Thư đang trốn thì báo tin là chỉ chỗ cho anh ta. Trong danh bạ có chị Lệ, sếp cũ, người chị Thư gọi là \"chị Hai\". Tôi sẽ hỏi chị, và tìm xem chị Thư đang ở đâu.",
       "goals": [
         "Vết bầm trên tay Thư do đâu?",
         "Đêm vỡ đê, Phong ở đâu?",
@@ -1070,7 +1117,7 @@
           "statements": [
             {
               "text": "Tối đó thằng Phong ở nhà với nó suốt chớ đâu.",
-              "source": "EV010 · Tin nhắn với Yên",
+              "source": "Tin nhắn với Yên",
               "answer": [
                 "ev013",
                 "ev004",
@@ -1130,14 +1177,14 @@
           ]
         }
       ],
-      "outro": "Bức tường trong ảnh sạch trơn. Ngoài đời, bức tường ấy có vệt bùn từ đêm vỡ đê. Những tấm ảnh \"mới\" đều chụp trước đêm đó. Còn Phong thì đi cứu người suốt đêm.",
-      "explain": "Bạn đã nghi sai người. Và từ đêm vỡ đê tới nay, chưa có gì cho thấy Thư còn sống.",
+      "outro": "Bức tường trong ảnh sạch trơn. Ngoài đời, bức tường ấy có vệt bùn từ đêm vỡ đê. Những tấm ảnh \"mới\" đều chụp trước đêm đó. Còn anh Phong thì đi cứu người suốt đêm.",
+      "explain": "Tôi đã nghi sai người. Và từ đêm vỡ đê tới nay, chưa có gì cho thấy chị Thư còn sống.",
       "wrongMessage": "Chưa khớp. So lại giờ và nơi chốn."
     },
     {
       "id": "stage-2",
       "title": "Người bên kia màn hình",
-      "leadIn": "Bạn nhắn xin lỗi Phong. Anh chỉ hỏi lại: \"Còn tấm nào nữa hông em?\" Theo lời Khôi, điện thoại của Thư đang ở chỗ Toàn, tài xế cũ của trung tâm. Toàn không nghe máy, nhưng đọc được sổ ghi chú chung. Hãy hỏi thẳng ở đó, rồi tìm xem anh muốn nói điều gì.",
+      "leadIn": "Tôi nhắn xin lỗi anh Phong. Anh chỉ hỏi lại: \"Còn tấm nào nữa hông em?\" Theo lời anh Khôi, điện thoại của chị Thư đang ở chỗ anh Toàn, tài xế cũ của trung tâm. Anh Toàn không nghe máy, nhưng đọc được sổ ghi chú chung. Tôi sẽ hỏi thẳng ở đó, rồi tìm xem anh muốn nói điều gì.",
       "goals": [
         "Vì sao Toàn gửi ảnh mà không dám nói thẳng?",
         "1,26 tỷ đồng cuối cùng nằm trong tay ai?",
@@ -1164,7 +1211,7 @@
           "statements": [
             {
               "text": "Hai chục triệu bả đưa tui là lấy từ tiền cọc của người ta.",
-              "source": "EV019 · Tin nhắn với Yên",
+              "source": "Tin nhắn với Yên",
               "answer": [
                 "ev005",
                 "ev018",
@@ -1219,7 +1266,7 @@
           "statements": [
             {
               "text": "Tháng ba năm nay Thư còn gửi chị tấm này nè.",
-              "source": "EV020 · Tin nhắn với Yên",
+              "source": "Tin nhắn với Yên",
               "answer": [
                 "ev015"
               ],
@@ -1272,7 +1319,7 @@
           "statements": [
             {
               "text": "Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.",
-              "source": "EV011 · Đơn tố cáo",
+              "source": "Đơn tố cáo",
               "answer": [
                 "ev021"
               ],
@@ -1288,14 +1335,14 @@
           "wrongMessage": "Tài liệu này chưa cho thấy đồ của Thư từng ở chỗ chị Lệ."
         }
       ],
-      "outro": "Chiếc máy tự nối Wi-Fi nhà chị Lệ, nơi bạn chưa từng tới. Sáng 14/11/2025 nó đã mở ở đây, đúng lúc tin nhắn từ biệt được gửi đi. Thư không viết tin đó.",
-      "explain": "Mọi thứ bạn tìm được, bạn đều đã gửi cho chị Lệ.",
+      "outro": "Chiếc máy tự nối Wi-Fi nhà chị Lệ, nơi tôi chưa từng tới. Sáng 14/11/2025 nó đã mở ở đây, đúng lúc tin nhắn từ biệt được gửi đi. Chị Thư không viết tin đó.",
+      "explain": "Mọi thứ tôi tìm được, tôi đều đã gửi cho chị Lệ.",
       "wrongMessage": "Chưa khớp. Xem ai nói, và chiếc máy ghi lại điều gì."
     },
     {
       "id": "stage-3",
       "title": "Mười phút",
-      "leadIn": "Bạn ôm máy về phòng, khóa cửa. 02:11 sáng 16/12, máy lại báo có tệp mới. Lần này là một đoạn ghi âm dài 25 phút. Sáng 17/12 bạn sẽ cùng Phong ra công an. Trước lúc đó, hãy tìm ra ai đã bỏ Thư lại, và giờ chị ở đâu.",
+      "leadIn": "Tôi ôm máy về phòng, khóa cửa. 02:11 sáng 16/12, máy lại báo có tệp mới. Lần này là một đoạn ghi âm dài 25 phút. Sáng 17/12 tôi sẽ cùng anh Phong ra công an. Trước lúc đó, tôi phải biết ai đã bỏ chị Thư lại, và giờ chị ở đâu.",
       "goals": [
         "Đêm đó ai đã tới trung tâm?",
         "Ai quyết định không quay lại?",
@@ -1310,7 +1357,7 @@
           "statements": [
             {
               "text": "Bữa vỡ đê chị ở nhà từ trưa, có bước chân ra khỏi cửa đâu.",
-              "source": "EV010 · Tin nhắn với Yên",
+              "source": "Tin nhắn với Yên",
               "answer": [
                 "ev024",
                 "ev023"
@@ -1333,22 +1380,22 @@
           "excerpts": [
             {
               "id": "a",
-              "source": "EV010 · 08/12",
+              "source": "08/12",
               "quote": "Cưng đừng cho thằng Phong biết nghen."
             },
             {
               "id": "b",
-              "source": "EV010 · 09/12",
+              "source": "09/12",
               "quote": "Tội con nhỏ, bữa đó mặc có cái áo mưa xanh mỏng dánh."
             },
             {
               "id": "c",
-              "source": "EV020 · 14/12",
+              "source": "14/12",
               "quote": "Máy cũ rồi, chị mua lại mười hai triệu cho cưng có tiền xài."
             },
             {
               "id": "d",
-              "source": "EV010 · 08/12",
+              "source": "08/12",
               "quote": "Nó kêu chị là chị Hai từ hồi mới vô làm."
             }
           ],
@@ -1503,7 +1550,7 @@
           ]
         }
       ],
-      "outro": "Mười phút ấy đã kéo dài mười ba tháng. Giờ đã có người nói thay cho Thư.",
+      "outro": "Mười phút ấy đã kéo dài mười ba tháng. Giờ đã có người nói thay cho chị Thư.",
       "explain": "Một chiếc điện thoại và một chiếc laptop đã kể hết những gì người ta giấu.",
       "wrongMessage": "Chưa khớp. Nghe lại đoạn ghi âm rồi thử lại."
     }
@@ -1511,19 +1558,19 @@
   "ending": [
     {
       "title": "Mười phút",
-      "text": "Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.\n\nTrên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của Thư, nên người đứng dưới mái hiên không gọi được cho ai.\n\nHai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả."
+      "text": "Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.\n\nTrên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của chị Thư, nên người đứng dưới mái hiên không gọi được cho ai.\n\nHai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả."
     },
     {
       "title": "Những người ở rất gần",
-      "text": "Đêm đó Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Không ai nói với anh rằng còn một người nữa.\n\nVy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên.\n\nToàn cầm lái đêm đó, rồi im lặng hơn một năm. Mỗi tối anh gửi đi một tấm ảnh, mong Phong nhìn thấy. Người nhìn thấy lại là bạn."
+      "text": "Đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Không ai nói với anh rằng còn một người nữa.\n\nVy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên.\n\nAnh Toàn cầm lái đêm đó, rồi im lặng hơn một năm. Mỗi tối anh gửi đi một tấm ảnh, mong anh Phong nhìn thấy. Người nhìn thấy lại là tôi."
     },
     {
       "title": "Trả lại tên",
-      "text": "Ngày 27/12/2026, tấm bia \"Vô danh, nữ\" ở nghĩa trang Tân Kinh Xáng được sơn lại. Trên đó giờ có tên Trần Khánh Thư. Mười bốn gia đình đứng thành một hàng dài. Có người từng ném đồ vào nhà mẹ chị.\n\nKhông ai biết phải nói gì. Một bác lớn tuổi đặt cuốn hộ chiếu của con mình xuống cạnh bó bông, đứng một lát, rồi cầm lên lại. Phong để chiếc nhẫn vào chỗ cuốn hộ chiếu vừa nằm."
+      "text": "Ngày 27/12/2026, tấm bia \"Vô danh, nữ\" ở nghĩa trang Tân Kinh Xáng được sơn lại. Trên đó giờ có tên Trần Khánh Thư. Mười bốn gia đình đứng thành một hàng dài. Có người từng ném đồ vào nhà mẹ chị.\n\nKhông ai biết phải nói gì. Một bác lớn tuổi đặt cuốn hộ chiếu của con mình xuống cạnh bó bông, đứng một lát, rồi cầm lên lại. Anh Phong để chiếc nhẫn vào chỗ cuốn hộ chiếu vừa nằm."
     },
     {
       "title": "Một ảnh mới",
-      "text": "Bạn trả laptop cho Phong. Anh hỏi bạn lấy gì đi xin việc, bạn nói để tính sau. Trước khi đăng xuất, bạn mở thư mục \"Nhà mình\" lần cuối.\n\nBạn thêm vào đó một tấm ảnh. Vẫn góc tường có những vạch bút chì ghi mực nước từng năm, giờ có thêm vạch 2025, nét chữ của Phong. Máy hỏi: \"Đồng bộ một ảnh mới?\"\n\nBạn bấm Có. Lần này, đó là ảnh mới thật."
+      "text": "Tôi trả laptop cho anh Phong. Anh hỏi tôi lấy gì đi xin việc, tôi nói để tính sau. Trước khi đăng xuất, tôi mở thư mục \"Nhà mình\" lần cuối.\n\nTôi thêm vào đó một tấm ảnh. Vẫn góc tường có những vạch bút chì ghi mực nước từng năm, giờ có thêm vạch 2025, nét chữ của anh Phong. Máy hỏi: \"Đồng bộ một ảnh mới?\"\n\nTôi bấm Có. Lần này, đó là ảnh mới thật."
     }
   ]
 }

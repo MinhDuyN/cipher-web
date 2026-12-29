@@ -81,6 +81,14 @@ const GLYPH: Record<WindowsGlyph, ReactNode> = {
       <circle cx="37" cy="11" r="2.5" fill="#ff5247" />
     </>
   ),
+  people: (
+    <>
+      <rect x="8" y="4" width="33" height="40" rx="5" fill="#2f7fc4" />
+      <path d="M8 9a5 5 0 0 1 5-5h2v40h-2a5 5 0 0 1-5-5z" fill="#1c5f9c" />
+      <circle cx="28" cy="18" r="6" fill="#fff" />
+      <path d="M17 36c0-6 5-10 11-10s11 4 11 10z" fill="#d5eafb" />
+    </>
+  ),
   bin: (
     <>
       <path d="M10 12h28l-3 30a3 3 0 0 1-3 2H16a3 3 0 0 1-3-2z" fill="#d6e6f3" fillOpacity=".92" />

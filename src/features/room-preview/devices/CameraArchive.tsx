@@ -13,8 +13,8 @@ interface CameraArchiveProps {
   data: unknown;
   assets: readonly PlayerAssetRef[];
   isPinned: boolean;
-  /** Ghim cả tài liệu camera lên bảng. */
-  onSaveFrame: () => void;
+  /** Ghim cả tài liệu camera lên bảng. Vụ không có bảng thì không có nút này. */
+  onSaveFrame?: () => void;
 }
 
 /** Kho camera: chọn camera, chọn ngày, kéo thanh giờ, phát từng mốc và phóng to khung hình. */
@@ -239,7 +239,7 @@ export function CameraArchive({ data, assets, isPinned, onSaveFrame }: CameraArc
         >
           <Plus className="h-5 w-5" aria-hidden="true" />
         </button>
-        {event?.frame !== undefined && (
+        {event?.frame !== undefined && onSaveFrame && (
           <button type="button" className={`${tool} ml-auto px-4 font-semibold`} onClick={onSaveFrame} disabled={isPinned}>
             <Pin className="h-4 w-4" aria-hidden="true" />
             {isPinned ? 'Đã ghim' : 'Lưu khung'}

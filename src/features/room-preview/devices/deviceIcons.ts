@@ -1,4 +1,5 @@
 import {
+  BookUser,
   CalendarDays,
   Camera,
   Film,
@@ -26,6 +27,7 @@ const APP_ICON: Record<DeviceApp, { icon: LucideIcon; color: string }> = {
   camera: { icon: Camera, color: '#5a4632' },
   files: { icon: Film, color: '#4a4f7a' },
   web: { icon: Globe, color: '#3a6a3c' },
+  people: { icon: BookUser, color: '#4d6d8f' },
 };
 
 /** Cùng các ứng dụng đó, nhưng mang màu quen thuộc trên màn hình điện thoại. */

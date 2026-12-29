@@ -80,6 +80,10 @@ interface AnswerPanelProps {
   /** Đi tiếp sau khi trả lời đúng. */
   onContinue: () => void;
   onClose: () => void;
+  /** Nút đóng khung để đi xem lại tài liệu. */
+  backLabel?: string;
+  /** Chơi trong laptop thì đọc tài liệu ngay trong máy, không có ngăn hồ sơ bên cạnh. */
+  inLaptop?: boolean;
 }
 
 function ChoiceGroup({
@@ -148,6 +152,8 @@ export function AnswerPanel({
   onPickEvidence,
   onContinue,
   onClose,
+  backLabel = 'Xem lại bảng',
+  inLaptop = false,
 }: AnswerPanelProps) {
   const [password, setPassword] = useState('');
   const [phase, setPhase] = useState<'idle' | 'checking' | 'verified'>('idle');
@@ -328,7 +334,7 @@ export function AnswerPanel({
     status = (
       <div
         role="alert"
-        className="flex items-start gap-2.5 rounded-md border border-seal bg-[#2a1514] px-3.5 py-2.5 text-ink-primary"
+        className="flex items-start gap-2.5 rounded-md border border-seal bg-seal/15 px-3.5 py-2.5 text-ink-primary"
       >
         <MessageSquareWarning className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden="true" />
         <div className="min-w-0">
@@ -347,7 +353,7 @@ export function AnswerPanel({
 
   const hitsZeroFloor = task.wrongPenalty !== undefined && task.wrongPenalty >= score;
   const drawerDocs = referenceEvidence ?? evidence;
-  const canOpenReference = !isVerified && !needsPassword && drawerDocs.length > 0;
+  const canOpenReference = !inLaptop && !isVerified && !needsPassword && drawerDocs.length > 0;
 
   return (
     <>
@@ -430,7 +436,7 @@ export function AnswerPanel({
                   </p>
                   <div className="flex flex-col-reverse gap-2 sm:flex-row">
                     <Button variant="secondary" disabled={isBusy} onClick={handleClose}>
-                      Xem lại bảng
+                      {backLabel}
                     </Button>
                     <Button
                       variant="seal"
