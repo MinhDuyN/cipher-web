@@ -63,7 +63,7 @@ const VIEW_OPERATIONS = [
 function OperationList({ title, items }: { title: string; items: typeof EVIDENCE_OPERATIONS }) {
   return (
     <section>
-      <h3 className="font-serif text-lg leading-[26px] font-semibold text-ink-primary">{title}</h3>
+      <h3 className="font-display text-lg leading-[26px] font-semibold text-ink-primary">{title}</h3>
       <dl className="mt-3 divide-y divide-hairline rounded-[10px] border border-hairline bg-obsidian px-4">
         {items.map((item) => (
           <div key={item.name} className="py-3">

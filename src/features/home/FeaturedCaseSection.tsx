@@ -19,6 +19,9 @@ interface FeaturedCaseSectionProps {
   progress: SavedCaseProgress | null;
 }
 
+const ON_PHOTO_OUTLINE = 'border-white/70! text-white! hover:bg-white/15!';
+
+/** Ảnh vụ án tràn màn hình, tên vụ đặt thẳng lên phần tối của ảnh. */
 export function FeaturedCaseSection({ featuredCase, progress }: FeaturedCaseSectionProps) {
   const titleId = useId();
   const detailPath = casePath(featuredCase.slug);
@@ -26,46 +29,51 @@ export function FeaturedCaseSection({ featuredCase, progress }: FeaturedCaseSect
   return (
     <section
       aria-labelledby={titleId}
-      className="grid h-full overflow-hidden rounded-[10px] border border-hairline bg-charcoal shadow-card lg:grid-cols-2"
+      className="relative flex min-h-[max(440px,calc(100svh-15.5rem))] flex-col justify-end overflow-hidden"
     >
-      <CaseCover caseItem={featuredCase} className="lg:aspect-auto lg:min-h-[320px]" />
-      <div className="flex flex-col p-5 sm:p-8">
-        <p className="text-sm leading-[22px] font-medium text-brass-soft">
-          {progress ? 'Bạn đang chơi dở' : featuredCase.featured ? 'Vụ án nổi bật' : 'Vụ án'}
-        </p>
+      <CaseCover caseItem={featuredCase} className="stage-photo absolute! inset-0 aspect-auto!" />
+      <div
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgb(16_15_13/0.92),rgb(16_15_13/0.5)_42%,transparent_75%)]"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto w-full max-w-[1320px] px-4 pt-40 pb-8 text-white sm:px-6 lg:px-8">
         <h2
           id={titleId}
-          className="mt-1 font-serif text-[28px] leading-9 font-semibold text-balance text-ink-primary"
+          className="font-display text-[44px] leading-[1.1] font-bold text-balance sm:text-[72px] lg:text-[92px]"
         >
           {featuredCase.title}
         </h2>
-        <p className="mt-2 text-base leading-[26px] text-ink-secondary">{featuredCase.teaser}</p>
-        <p className="mt-3 text-sm leading-[22px] text-ink-secondary">
-          {progress
-            ? formatProgress(progress)
-            : `${featuredCase.metrics.estimatedDuration} · Độ khó: ${DIFFICULTY_LABELS[featuredCase.difficulty]}`}
-        </p>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:mt-auto lg:pt-6">
-          {progress ? (
-            <>
-              <Link
-                to={roomPath(featuredCase.slug)}
-                state={RESUME_ENTRY}
-                className={buttonClasses('primary')}
-              >
-                <Play className="h-4 w-4" aria-hidden="true" />
-                Chơi tiếp
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="max-w-[56ch] text-lg leading-7 text-white/90">{featuredCase.teaser}</p>
+            <p className="mt-2 text-base leading-6 text-white/75">
+              {progress
+                ? `Bạn đang chơi dở · ${formatProgress(progress)}`
+                : `${featuredCase.metrics.estimatedDuration} · Độ khó: ${DIFFICULTY_LABELS[featuredCase.difficulty]}`}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            {progress ? (
+              <>
+                <Link to={detailPath} className={buttonClasses('secondary', ON_PHOTO_OUTLINE)}>
+                  Xem hồ sơ vụ án
+                </Link>
+                <Link
+                  to={roomPath(featuredCase.slug)}
+                  state={RESUME_ENTRY}
+                  className={buttonClasses('primary')}
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  Chơi tiếp
+                </Link>
+              </>
+            ) : (
+              <Link to={detailPath} className={buttonClasses('primary')}>
+                Mở hồ sơ
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link to={detailPath} className={buttonClasses('secondary')}>
-                Xem hồ sơ vụ án
-              </Link>
-            </>
-          ) : (
-            <Link to={detailPath} className={buttonClasses('primary')}>
-              Mở hồ sơ
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </section>

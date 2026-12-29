@@ -9,6 +9,8 @@ import { ChatDesktopApp } from '../ChatDesktopApp';
 import { DeviceDock } from '../DeviceDock';
 import { DeviceModal } from '../DeviceModal';
 import { PhoneLockScreen } from '../PhoneLockScreen';
+import { readPhotos, WindowsNotes, WindowsWeb } from '../WindowsApps';
+import { WindowsLock } from '../WindowsDesktop';
 import {
   eventAt,
   readCameraArchive,
@@ -216,5 +218,60 @@ describe('device screens', () => {
     expect(markup).toContain('Cửa sau');
     expect(markup).not.toContain('Người đội mũ đi ra.');
     expect(markup).not.toContain('Lưu khung');
+  });
+});
+
+describe('Windows laptop', () => {
+  const setup = {
+    user: 'Khánh Thư',
+    clock: '07/12/2026 21:35',
+    goals: ['Mở được sổ ghi chú'],
+    stage: 0,
+    notices: [{ stage: 0, app: 'photos' as const, at: '05/12/2026 21:14', title: 'Ảnh mới', text: '1 ảnh', evidence: 'ev1' }],
+  };
+  const laptop = { id: 'may', code: 'MAY', title: 'Laptop cũ', device: 'laptop' as const, locked: false, desktop: setup };
+  const mailLock = { id: 'thu', code: 'THU', title: 'Hộp thư', device: 'laptop' as const, locked: true, within: 'may', app: 'mail' as const };
+  const folderLock = { ...mailLock, id: 'nm', title: 'Nắng Mai', app: 'files' as const, pending: true };
+  const photo = {
+    id: 'ev1', code: 'EV001', title: 'Ảnh mới', app: 'photos', deviceId: 'may', template: 'mau-anh-hien-truong', assets: [],
+    templateData: { parts: [{ data: { title: 'Ly cà phê', desc: 'Ly cà phê.\n• Tường: có bùn' } }, { data: { title: 'Xe đò' } }] },
+  } as unknown as UnlockedPlayerEvidenceDTO;
+  const web = { ...photo, id: 'ev2', title: 'Giấy tìm người', app: 'web', template: 'mau-giay-to-co-quan',
+    templateData: { url: 'trang.example/a', data: { pages: [[{ t: 'title', text: 'Tìm người' }]] } } } as unknown as UnlockedPlayerEvidenceDTO;
+  const show = (openItem: UnlockedPlayerEvidenceDTO | null, extra = {}) =>
+    renderToStaticMarkup(createElement(DeviceModal, {
+      sessionId: 's', device: laptop, items: [photo, web], openItem, isUnread: () => true, isPinned: () => false,
+      lockScreen: null, nested: [mailLock, folderLock], onOpenItem: () => {}, onTogglePin: () => {}, onReadPrinted: () => {},
+      onClose: () => {}, onSeal: () => {}, onRemoveSeal: () => {}, ...extra,
+    }));
+
+  it('shows apps, locked items, goals and the clock on the desktop', () => {
+    const markup = show(null, { mission: { label: 'Câu 1/4', question: 'Tiền đi đâu?', onAnswer: () => {} } });
+    for (const seen of ['Ảnh, 1 mục chưa mở', 'Thư, đang khóa', 'Nắng Mai, đang khóa', 'Mở được sổ ghi chú', '21:35', 'Câu 1/4', 'Tiền đi đâu?', 'Thông báo, 1 chưa xem']) {
+      expect(markup).toContain(seen);
+    }
+  });
+
+  it('opens web pages with their address, and asks for a code in the same window', () => {
+    expect(show(web)).toContain('trang.example/a');
+    const lockScreen = createElement(WindowsLock, {
+      folder: mailLock, length: 4, hint: 'Năm nước cao nhất', value: '', error: null, busy: false, onChange: () => {}, onSubmit: () => {},
+    });
+    const markup = show(null, { activeLockId: 'thu', lockScreen });
+    expect(markup).toContain('Mã PIN, 4 chữ số');
+    expect(markup).toContain('Năm nước cao nhất');
+  });
+
+  it('reads every photo of an album and keeps details for the text fallback', () => {
+    expect(readPhotos(photo).map((entry) => entry.title)).toEqual(['Ly cà phê', 'Xe đò']);
+    expect(show(photo)).toContain('Xe đò');
+  });
+
+  it('prints notes by day and every kind of web page', () => {
+    const notes = renderToStaticMarkup(createElement(WindowsNotes, { data: { data: { pages: [{ blocks: [{ t: 'dt', text: '05/11/2025' }, { t: 'text', text: 'Gỡ rồi.' }] }] } } }));
+    expect(notes).toContain('05/11/2025');
+    expect(notes).toContain('Gỡ rồi.');
+    const log = renderToStaticMarkup(createElement(WindowsWeb, { data: { url: 'phuong.example/so', data: { app: 'Sổ trực', rows: [['Giờ', 'Nơi'], ['21:55', 'Kinh Ba']], foot: 'Hết ca' } } }));
+    for (const seen of ['Sổ trực', '21:55', 'Kinh Ba', 'Hết ca']) expect(log).toContain(seen);
   });
 });

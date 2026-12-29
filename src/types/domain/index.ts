@@ -33,6 +33,8 @@ export type {
   DeviceKind,
   EvidenceCategory,
   PlayerDevice,
+  DesktopNotice,
+  DesktopSetup,
   PlayerEvidenceDTO,
   PlayerEvidenceProgressStatus,
   SessionEvidenceState,

@@ -1,0 +1,29 @@
+{
+  "id": "EV015",
+  "mau": "mau-anh-hien-truong",
+  "data": {
+    "title": "Quán Hiên Mưa",
+    "time": "Điện thoại của Yên · 07/12/2026 16:14",
+    "desc": "Cùng góc quán Hiên Mưa, cùng hướng chụp. Tường vàng có một vệt bùn nâu chạy ngang, cao tới vai người lớn. Phong ngồi quay lưng.\n• Bức tường: sơn vàng, vết nứt hình chữ Y gần ổ cắm. Một vệt nâu chạy ngang, cao tới vai người lớn.\n• Tấm bảng nhỏ: \"Nước tới đây, đêm 12/11/2025. Quán để vậy cho nhớ.\"\n• Bảng giá: \"Cà phê đá 18.000đ\".\n• Người ngồi quay lưng: áo thun xanh bạc màu, ly nước trước mặt chưa uống.\n“Anh Phong ngồi hỏi đi hỏi lại đúng một câu: hình đó thấy mặt Thư hông em.”",
+    "tags": [
+      {
+        "n": 1,
+        "x": 25,
+        "y": 50,
+        "label": "Bức tường: sơn vàng, vết nứt hình chữ Y gần ổ cắm. Một vệt nâu chạy ngang, cao tới vai người lớn."
+      },
+      {
+        "n": 2,
+        "x": 50,
+        "y": 50,
+        "label": "Tấm bảng nhỏ: \"Nước tới đây, đêm 12/11/2025. Quán để vậy cho nhớ.\""
+      },
+      {
+        "n": 3,
+        "x": 75,
+        "y": 50,
+        "label": "Bảng giá: \"Cà phê đá 18.000đ\"."
+      }
+    ]
+  }
+}

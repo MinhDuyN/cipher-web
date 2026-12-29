@@ -7,7 +7,7 @@ const LINK_CLASS =
 export function Footer() {
   return (
     <footer className="border-t border-hairline bg-charcoal">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div>
           <CipherLogo />
           <p className="mt-2 text-xs text-ink-muted">© {new Date().getFullYear()} Cipher</p>

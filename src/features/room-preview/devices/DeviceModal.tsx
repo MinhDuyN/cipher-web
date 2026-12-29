@@ -19,6 +19,8 @@ import { PhoneBody } from './PhoneBody';
 import { PhotosApp } from './PhotosApp';
 import { SettingsApp } from './SettingsApp';
 import { SocialApp } from './SocialApp';
+import { WindowsNotes, WindowsPhotos, WindowsSettings, WindowsWeb } from './WindowsApps';
+import { WindowsDesktop } from './WindowsDesktop';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
 
 const WIDE_QUERY = '(min-width: 768px)';
@@ -31,20 +33,20 @@ const useWideScreen = () =>
   useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE_QUERY).matches, () => true);
 
 /** Tài liệu không có ứng dụng riêng thì dùng mẫu giấy sẵn có, mỗi phần một thẻ. */
-function PrintedApp({ item }: { item: UnlockedPlayerEvidenceDTO }) {
+function PrintedApp({ item, light = false }: { item: UnlockedPlayerEvidenceDTO; light?: boolean }) {
   const [tab, setTab] = useState(0);
   const parts = readParts(item.templateData);
   return (
-    <div className="min-h-full bg-[#23282d]">
+    <div className={`min-h-full ${light ? 'bg-[#dfe4ea] [--part-label:#3d4854]' : 'bg-[#23282d]'}`}>
       {parts.length > 1 && (
-        <div role="group" aria-label="Các mục" className="sticky top-0 z-10 flex gap-1 overflow-x-auto bg-[#171b1e] px-2 pt-2">
+        <div role="group" aria-label="Các mục" className={`sticky top-0 z-10 flex gap-1 overflow-x-auto px-2 pt-2 ${light ? 'bg-[#eaeef3] text-[#1b1f24]' : 'bg-[#171b1e]'}`}>
           {parts.map((part, index) => (
             <button
               key={part.label}
               type="button"
               aria-pressed={index === tab}
               onClick={() => setTab(index)}
-              className={`min-h-11 shrink-0 rounded-t-md px-4 text-[15px] ${index === tab ? 'bg-[#23282d] font-semibold text-white' : 'text-white/75 hover:bg-white/10'}`}
+              className={`min-h-11 shrink-0 rounded-t-md px-4 text-[15px] ${light ? (index === tab ? 'bg-[#dfe4ea] font-semibold' : 'text-[#4f5a66] hover:bg-white/60') : index === tab ? 'bg-[#23282d] font-semibold text-white' : 'text-white/75 hover:bg-white/10'}`}
             >
               {part.label}
             </button>
@@ -118,6 +120,36 @@ function AppScreen({
   }
 }
 
+/** Trên máy Windows: ảnh, ghi chú và cài đặt có màn hình riêng, giấy tờ nằm trên nền sáng. */
+function WindowsAppScreen({
+  library,
+  ...props
+}: Parameters<typeof AppScreen>[0] & { library: readonly UnlockedPlayerEvidenceDTO[] }) {
+  const { item } = props;
+  switch (item.app) {
+    case 'photos':
+      return item.template === 'mau-anh-hien-truong' ? <WindowsPhotos item={item} library={library} /> : <PrintedApp item={item} light />;
+    case 'keyboard':
+      return <WindowsNotes data={item.templateData} assets={item.assets} />;
+    case 'settings':
+      return <WindowsSettings data={item.templateData} />;
+    case 'chat':
+      return <ChatDesktopApp data={item.templateData} assets={item.assets} bare />;
+    case 'web':
+      return <WindowsWeb data={item.templateData} />;
+    case 'files':
+      return <PrintedApp item={item} light />;
+    case 'camera':
+      return (
+        <div className="h-full bg-[#0c0f10]">
+          <AppScreen {...props} />
+        </div>
+      );
+    default:
+      return <AppScreen {...props} />;
+  }
+}
+
 /** Màu thanh trên của điện thoại theo ứng dụng, để liền với phần thân của ứng dụng đó. */
 const PHONE_BAR: Partial<Record<DeviceApp, string>> = {
   social: 'bg-white text-[#1c2430]',
@@ -149,6 +181,13 @@ interface DeviceModalProps {
   isPinned: (id: string) => boolean;
   /** Phần nhập mã, khi thiết bị còn khóa. */
   lockScreen: ReactNode;
+  /** Các mục nằm trong máy Windows, ví dụ hộp thư có mật khẩu riêng. */
+  nested?: readonly PlayerDevice[];
+  activeLockId?: string | null;
+  onOpenLock?: (id: string) => void;
+  onCloseLock?: () => void;
+  /** Câu hỏi hiện tại, để trả lời ngay từ máy. */
+  mission?: { readonly label: string; readonly question: string; readonly onAnswer: () => void } | null;
   onOpenItem: (id: string | null) => void;
   onTogglePin: (id: string) => void;
   onReadPrinted: (id: string) => void;
@@ -167,6 +206,11 @@ export function DeviceModal({
   isUnread,
   isPinned,
   lockScreen,
+  nested = [],
+  activeLockId = null,
+  onOpenLock,
+  onCloseLock,
+  mission,
   onOpenItem,
   onTogglePin,
   onReadPrinted,
@@ -176,7 +220,11 @@ export function DeviceModal({
   onRemoveSeal,
 }: DeviceModalProps) {
   // Máy chỉ có một ứng dụng thì mở thẳng vào đó, nên lùi lại là đóng máy.
-  const goBack = () => (openItem && items.length > 1 ? onOpenItem(null) : onClose());
+  const goBack = () => {
+    if (activeLockId) onCloseLock?.();
+    else if (openItem && items.length > 1) onOpenItem(null);
+    else onClose();
+  };
   const containerRef = useDialogFocus<HTMLDivElement>(goBack);
   const screenRef = useRef<HTMLDivElement>(null);
   const wideScreen = useWideScreen();
@@ -187,8 +235,8 @@ export function DeviceModal({
 
   // Đổi màn hình thì nút vừa bấm biến mất, nên đưa tiêu điểm vào màn hình mới. Màn khóa tự lo phần nhập mã.
   useEffect(() => {
-    if (viewKey !== 'lock') screenRef.current?.focus({ preventScroll: true });
-  }, [viewKey]);
+    if (viewKey !== 'lock' && !device.desktop) screenRef.current?.focus({ preventScroll: true });
+  }, [viewKey, device.desktop]);
 
   const pinned = openItem ? isPinned(openItem.id) : false;
 
@@ -325,6 +373,70 @@ export function DeviceModal({
           {footer && (
             <div className="shrink-0 overflow-hidden md:col-start-2 md:row-start-2 md:mt-4 md:self-start md:rounded-[10px]">{footer}</div>
           )}
+        </div>
+      </div>
+    );
+  }
+
+  if (device.desktop) {
+    return (
+      <div
+        ref={containerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${DEVICE_LABEL[device.device]}: ${device.title}`}
+        tabIndex={-1}
+        className="fixed inset-0 z-50 flex justify-center bg-[#0b0d0f] text-white outline-none md:bg-[rgb(8_7_6/0.95)] md:px-10 md:pt-1 md:pb-3"
+      >
+        <div className="flex h-full w-full flex-col md:max-h-[960px] md:max-w-[1360px] md:self-center">
+          <header className="flex shrink-0 items-center gap-3 py-1 pl-4 md:pl-1">
+            {mission ? (
+              <>
+                <p className="min-w-0 flex-1 text-base leading-6 max-md:line-clamp-2 max-md:text-[15px] max-md:leading-5 md:line-clamp-2">
+                  <span className="mr-2 font-semibold text-accent-soft">{mission.label}</span>
+                  {mission.question}
+                </p>
+                {sealTarget ? (
+                  !openItem && <p className="shrink-0 text-[15px] leading-[22px] text-accent-soft max-md:hidden">Mở tài liệu bạn chọn để đóng dấu</p>
+                ) : (
+                  <Button className="shrink-0" onClick={mission.onAnswer}>
+                    Trả lời
+                  </Button>
+                )}
+              </>
+            ) : (
+              <p className="min-w-0 flex-1 truncate text-base leading-6 font-semibold">{device.title}</p>
+            )}
+            {closeButton}
+          </header>
+          <WindowsDesktop
+            sessionId={sessionId}
+            setup={device.desktop}
+            items={items}
+            locks={nested.filter((folder) => folder.locked)}
+            openItem={openItem}
+            activeLockId={activeLockId}
+            lockForm={lockScreen}
+            isUnread={isUnread}
+            onOpenItem={onOpenItem}
+            onOpenLock={(id) => onOpenLock?.(id)}
+            onCloseLock={() => onCloseLock?.()}
+            onShutDown={onClose}
+          >
+            {openItem && (
+              <WindowsAppScreen
+                key={openItem.id}
+                library={items.filter((item) => item.app === 'photos')}
+                sessionId={sessionId}
+                item={openItem}
+                onPhone={false}
+                wide={wideScreen}
+                isPinned={pinned}
+                onTogglePin={() => onTogglePin(openItem.id)}
+              />
+            )}
+          </WindowsDesktop>
+          {footer && <div className="shrink-0 overflow-hidden md:mx-9 md:mt-2 md:rounded-[10px]">{footer}</div>}
         </div>
       </div>
     );

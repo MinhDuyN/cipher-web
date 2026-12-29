@@ -38,8 +38,8 @@ export function CaseFilterBar({ activeFilter, onChange, cases }: CaseFilterBarPr
             onClick={() => onChange(value)}
             className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors ${
               isActive
-                ? 'border-brass bg-slate-hover text-ink-primary'
-                : 'border-control text-ink-secondary hover:border-brass hover:text-ink-primary'
+                ? 'border-accent bg-slate-hover text-ink-primary'
+                : 'border-control text-ink-secondary hover:border-accent hover:text-ink-primary'
             }`}
           >
             {label}

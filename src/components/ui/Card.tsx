@@ -12,7 +12,7 @@ export function Card({ as: Tag = 'div', interactive = false, className = '', ...
       className={[
         'rounded-[10px] border border-hairline bg-charcoal shadow-card',
         interactive
-          ? 'transition duration-150 hover:border-brass motion-safe:hover:-translate-y-0.5'
+          ? 'transition duration-150 hover:border-accent motion-safe:hover:-translate-y-0.5'
           : '',
         className,
       ].join(' ')}

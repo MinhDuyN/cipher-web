@@ -535,7 +535,7 @@ export function DocumentViewerModal({
     return (
       <div className="space-y-4">
         <div className="relative flex aspect-[16/9] flex-col justify-between rounded border border-hairline-strong bg-gradient-to-br from-[#1A1E26] via-[#12161D] to-[#0B0D10] p-5">
-          <div className="flex items-center justify-between font-mono text-xs text-brass">
+          <div className="flex items-center justify-between font-mono text-xs text-accent">
             <span>{targetItem.code}</span>
             <span className="text-ink-muted">{targetItem.timestampLabel}</span>
           </div>
@@ -547,7 +547,7 @@ export function DocumentViewerModal({
               className="max-h-64 w-full rounded object-contain"
               fallback={
                 <>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-brass/80">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-accent/80">
                     <Camera className="h-5 w-5" />
                   </div>
                   <p className="mt-3 max-w-md font-mono text-xs tracking-wide text-ink-secondary">
@@ -669,14 +669,14 @@ export function DocumentViewerModal({
     >
       <div
         className={[
-          'flex h-dvh w-full flex-col overflow-hidden bg-charcoal sm:h-auto sm:max-h-full sm:rounded-[10px] sm:border sm:border-hairline-strong sm:shadow-dialog',
+          'reader-in flex h-dvh w-full flex-col overflow-hidden bg-charcoal sm:h-auto sm:max-h-full sm:rounded-[10px] sm:border sm:border-hairline-strong sm:shadow-dialog',
           isCharacter ? 'sm:max-w-xl' : 'sm:max-w-[1120px]',
         ].join(' ')}
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-hairline pr-2 pl-4 sm:pl-5">
           <div className="flex h-14 min-w-0 flex-1 flex-col justify-center">
-            <p className="font-mono text-xs leading-[18px] text-brass-soft">
+            <p className="font-mono text-xs leading-[18px] text-accent-soft">
               {viewAll && hasMultipleSiblings ? baseCode : item.code}
             </p>
             <h2
@@ -722,7 +722,7 @@ export function DocumentViewerModal({
                   'inline-flex h-11 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-colors max-sm:ml-auto',
                   isCameraEv && !hasMultipleSiblings ? 'max-sm:hidden' : '',
                   viewAll
-                    ? 'bg-brass/20 text-brass-soft'
+                    ? 'bg-accent/20 text-accent-soft'
                     : 'text-ink-secondary hover:bg-slate-hover hover:text-ink-primary',
                 ].join(' ')}
               >
@@ -745,7 +745,7 @@ export function DocumentViewerModal({
 
           <Button
             variant="ghost"
-            className={`shrink-0 whitespace-nowrap max-sm:px-2.5 ${isPinned ? 'text-brass-soft!' : ''}`}
+            className={`shrink-0 whitespace-nowrap max-sm:px-2.5 ${isPinned ? 'text-accent-soft!' : ''}`}
             onClick={() => onTogglePin(item.id)}
             title={isPinned ? 'Gỡ khỏi bảng, đưa về Hồ sơ' : 'Ghim lên bảng'}
           >
@@ -835,7 +835,7 @@ export function DocumentViewerModal({
                     className="space-y-2.5"
                   >
                     <div className="flex items-center justify-between border-b border-hairline pb-1.5">
-                      <span className="font-mono text-xs font-semibold text-brass-soft">
+                      <span className="font-mono text-xs font-semibold text-accent-soft">
                         {sibling.code} · {sibling.title}
                       </span>
                       <span className="font-mono text-xs text-ink-muted">
@@ -926,7 +926,7 @@ export function DocumentViewerModal({
           onClick={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
           className={[
-            'fixed z-[70] rounded-[10px] border border-brass bg-slate-panel p-2 text-sm text-ink-primary shadow-dialog',
+            'fixed z-[70] rounded-[10px] border border-accent bg-slate-panel p-2 text-sm text-ink-primary shadow-dialog',
             // Đang gõ thì lên mép trên để bàn phím ảo không che.
             selectionToolbar.docked
               ? `inset-x-2 mx-auto w-fit max-w-[calc(100%-1rem)] ${quickNoteComposerOpen ? 'top-2' : 'bottom-16'}`
@@ -939,7 +939,7 @@ export function DocumentViewerModal({
                 type="button"
                 disabled={selectionToolbar.anchors.length === 0}
                 onClick={handleApplyHighlightFromSelection}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-paper-mark px-3 text-sm font-semibold text-on-brass hover:brightness-95 disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-paper-mark px-3 text-sm font-semibold text-on-accent hover:brightness-95 disabled:opacity-50"
               >
                 <Highlighter className="h-4 w-4" />
                 Tô sáng
@@ -950,7 +950,7 @@ export function DocumentViewerModal({
                   setQuickNoteComposerOpen(true);
                   setQuickNoteComment('');
                 }}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-semibold text-ink-primary hover:border-brass hover:bg-slate-hover"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-semibold text-ink-primary hover:border-accent hover:bg-slate-hover"
               >
                 <NotebookPen className="h-4 w-4" />
                 Ghi chú
@@ -970,7 +970,7 @@ export function DocumentViewerModal({
           ) : (
             <div className="w-80 max-w-full space-y-2.5 p-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-brass-soft">
+                <span className="text-sm font-semibold text-accent-soft">
                   Ghi vào Sổ tay · {selectionToolbar.evidenceCode}
                 </span>
                 <button
@@ -998,7 +998,7 @@ export function DocumentViewerModal({
                 }}
                 placeholder="Viết suy luận của bạn (hoặc nhấn Enter để lưu ngay)..."
                 style={{ fontFamily: 'var(--font-handwriting)' }}
-                className="w-full rounded border border-hairline-strong bg-[#fbf7ec] px-2.5 py-1.5 text-[17px] leading-snug text-[#1b3152] placeholder:text-[#7c776d] focus:border-brass focus:outline-none"
+                className="w-full rounded border border-hairline-strong bg-[#fbf7ec] px-2.5 py-1.5 text-[17px] leading-snug text-[#1b3152] placeholder:text-[#7c776d] focus:border-accent focus:outline-none"
               />
               <div className="flex items-center justify-end gap-1.5">
                 <Button variant="ghost" onClick={() => handleConfirmQuickNote(false)}>

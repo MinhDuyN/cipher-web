@@ -1,0 +1,63 @@
+{
+  "id": "EV026",
+  "mau": "mau-bien-ban-loi-khai",
+  "data": {
+    "agency": [
+      "CÔNG AN PHƯỜNG LONG THỦY (HỒ SƠ HƯ CẤU)"
+    ],
+    "no": "BB-LK-01",
+    "title": "BIÊN BẢN GHI LỜI KHAI",
+    "sub": "Người tự tới trình báo",
+    "start": "14:10 ngày 17/12/2026",
+    "place": "Công an phường Long Thủy",
+    "officer": "Lâm Quốc Trị",
+    "person": {
+      "code": "NV04",
+      "name": "Lê Hữu Toàn",
+      "born": "1988 (38 tuổi)",
+      "job": "Tài xế",
+      "address": "Quê Cà Mau",
+      "role": "Tự tới trình báo · SĐT: 0900 000 024"
+    },
+    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "pages": [
+      [
+        {
+          "q": "Sao anh lại tới đây?",
+          "a": "Tui ngồi ngoài quán nước đối diện từ sáng. Thấy anh Phong với con nhỏ kia đi vô. Tui nghĩ... thôi, tới phiên mình."
+        },
+        {
+          "q": "Anh kể lại tối 12/11 năm ngoái.",
+          "a": "Tui lái. Chị Lệ kêu chở đi đón cô Thư. Tới nơi cô Thư đưa cái túi lên trước. Rồi chị Lệ kêu chạy. Tui có hỏi vòng lại. Hỏi hai lần. Mà hỏi thì được gì, chân ga là chân tui."
+        },
+        {
+          "q": "Lúc đó anh nghĩ gì?",
+          "a": "Tui nghĩ chắc cổ đi bộ ra được. Tui ráng nghĩ vậy. Tới khuya tui dắt xe máy ra, cầu người ta chặn rồi. Tui đứng ở đó tới sáng."
+        },
+        {
+          "q": "Sao anh không báo ai?",
+          "a": "Má tui đang nằm viện, tiền chị Lệ cho mượn. Chị nói lộ ra thì người cầm lái đi tù trước. Tui tin. Mà nói thiệt, hông tin thì tui cũng im thôi. Tui hèn."
+        }
+      ],
+      [
+        {
+          "q": "Chiếc điện thoại ở đâu ra?",
+          "a": "Kẹt dưới ghế xe. Mấy bữa sau tui rửa xe mới thấy. Tui cầm nó lên là tui hiểu liền. Cổ đâu có gọi được cho ai. Xin lỗi anh, cho tui xin miếng nước."
+        },
+        {
+          "q": "Sao hơn một năm mới đem đi sửa?",
+          "a": "Má tui mất hồi đầu tháng 11. Hết cái để sợ rồi. Tui đem đi cứu, nghe được đoạn đó, có tiếng tui trong đó. Tui định đem ra đây. Ra tới cổng rồi quay về. Ba bữa liền."
+        },
+        {
+          "q": "Nên anh gửi ảnh?",
+          "a": "Tui tưởng anh Phong coi được. Vợ chồng thì chắc biết mật khẩu của nhau. Tui gửi mấy tấm vui trước. Tui muốn ảnh thấy cổ cười một chút, rồi mới... Tui đâu có biết là một con nhỏ lạ hoắc nó coi."
+        },
+        {
+          "q": "Anh còn muốn nói gì không?",
+          "a": "Cổ đưa cái túi lên trước. Anh ghi giùm tui câu đó. Người ta chạy lụt ai cũng leo lên trước, còn cổ đưa hộ chiếu của người ta lên trước."
+        }
+      ]
+    ],
+    "closing": "Người khai đã đọc lại, công nhận đúng và ký tên. Kết thúc lúc 15:35."
+  }
+}

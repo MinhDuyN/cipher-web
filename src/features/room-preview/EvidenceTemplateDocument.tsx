@@ -68,7 +68,7 @@ function TemplateBody({ item, assetUrl, activePage = null, expandedFrames }: Tem
     case 'mau-sao-ke-ngan-hang':
       return <BankStatement data={data} />;
     case 'mau-thu-tay-so-ghi-chep':
-      return <HandwrittenNotes data={data} activePage={activePage} />;
+      return <HandwrittenNotes data={data} assets={assets} activePage={activePage} />;
     case 'mau-email':
       return <EmailDocument data={data} activePage={activePage} />;
     case 'mau-so-do-mat-bang':
@@ -117,7 +117,7 @@ function TemplateParts({
         <HighlightPage key={index} index={index}>
           <section className="space-y-3">
             {part?.label && (
-              <p className="text-sm font-semibold text-brass-soft">{ht(part.label)}</p>
+              <p className="text-sm font-semibold text-[var(--part-label,var(--color-accent-soft))]">{ht(part.label)}</p>
             )}
             <TemplateBody
               item={{

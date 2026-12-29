@@ -1,0 +1,216 @@
+{
+  "id": "EV018",
+  "mau": "mau-giay-to-co-quan",
+  "parts": [
+    {
+      "label": "Tờ 01",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Giấy nhận tiền",
+              "sub": "Số 01"
+            },
+            {
+              "t": "p",
+              "text": "Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại."
+            },
+            {
+              "t": "p",
+              "text": "Long Thủy, ngày 18/06/2025"
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Người giao: Trần Khánh Thư",
+                "Người nhận: Hồ Thị Mỹ Lệ"
+              ],
+              "stamp": false
+            },
+            {
+              "t": "p",
+              "text": "Ghi thêm bằng bút chì: “Tờ đầu tiên. Chị Hai cười, nói em kỹ quá”"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Tờ 02",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Giấy nhận tiền",
+              "sub": "Số 02"
+            },
+            {
+              "t": "p",
+              "text": "Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại."
+            },
+            {
+              "t": "p",
+              "text": "Long Thủy, ngày 09/07/2025"
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Người giao: Trần Khánh Thư",
+                "Người nhận: Hồ Thị Mỹ Lệ"
+              ],
+              "stamp": false
+            },
+            {
+              "t": "p",
+              "text": "Ghi thêm bằng bút chì: “Ký tại quầy”"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Tờ 03",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Giấy nhận tiền",
+              "sub": "Số 03"
+            },
+            {
+              "t": "p",
+              "text": "Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại."
+            },
+            {
+              "t": "p",
+              "text": "Long Thủy, ngày 01/08/2025"
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Người giao: Trần Khánh Thư",
+                "Người nhận: Hồ Thị Mỹ Lệ"
+              ],
+              "stamp": false
+            },
+            {
+              "t": "p",
+              "text": "Ghi thêm bằng bút chì: “Chị Hai nói tài khoản công ty còn khóa”"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Tờ 04",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Giấy nhận tiền",
+              "sub": "Số 04"
+            },
+            {
+              "t": "p",
+              "text": "Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại."
+            },
+            {
+              "t": "p",
+              "text": "Long Thủy, ngày 27/08/2025"
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Người giao: Trần Khánh Thư",
+                "Người nhận: Hồ Thị Mỹ Lệ"
+              ],
+              "stamp": false
+            },
+            {
+              "t": "p",
+              "text": "Ghi thêm bằng bút chì: “Đếm hai lần, đủ”"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Tờ 05",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Giấy nhận tiền",
+              "sub": "Số 05"
+            },
+            {
+              "t": "p",
+              "text": "Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại."
+            },
+            {
+              "t": "p",
+              "text": "Long Thủy, ngày 24/09/2025"
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Người giao: Trần Khánh Thư",
+                "Người nhận: Hồ Thị Mỹ Lệ"
+              ],
+              "stamp": false
+            },
+            {
+              "t": "p",
+              "text": "Ghi thêm bằng bút chì: “Chị Hai quên viết, mình nhắc”"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Tờ 06",
+      "mau": "mau-giay-to-co-quan",
+      "data": {
+        "pages": [
+          [
+            {
+              "t": "title",
+              "text": "Giấy nhận tiền",
+              "sub": "Số 06"
+            },
+            {
+              "t": "p",
+              "text": "Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại."
+            },
+            {
+              "t": "p",
+              "text": "Long Thủy, ngày 20/10/2025"
+            },
+            {
+              "t": "sign",
+              "who": [
+                "Người giao: Trần Khánh Thư",
+                "Người nhận: Hồ Thị Mỹ Lệ"
+              ],
+              "stamp": false
+            },
+            {
+              "t": "p",
+              "text": "Ghi thêm bằng bút chì: “Đủ 14 nhà. Hỏi ngày bay, chỉ nói gần rồi”"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@ export function StageReviewList({ recaps }: { recaps: readonly StageRecap[] }) {
       {recaps.map((recap) => (
         <section key={recap.title}>
           {recaps.length > 1 && (
-            <h3 className="mb-3 text-sm font-semibold text-brass-soft">{recap.title}</h3>
+            <h3 className="mb-3 text-sm font-semibold text-accent-soft">{recap.title}</h3>
           )}
           <ol className="space-y-5">
             {recap.reviews.map((review, index) => (
@@ -25,7 +25,7 @@ export function StageReviewList({ recaps }: { recaps: readonly StageRecap[] }) {
                   </p>
                 )}
                 {review.proof && (
-                  <p className="mt-1 text-sm leading-[22px] text-brass-soft">{review.proof}</p>
+                  <p className="mt-1 text-sm leading-[22px] text-accent-soft">{review.proof}</p>
                 )}
                 {review.explain && (
                   <p className="mt-2 text-base leading-[26px] whitespace-pre-line text-ink-primary">

@@ -53,12 +53,12 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[10px] border border-hairline-strong bg-slate-panel shadow-dialog outline-none sm:rounded-[10px] ${widthClass}`}
+        className={`dialog-in flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-md border border-hairline-strong bg-slate-panel shadow-dialog outline-none sm:rounded-md ${widthClass}`}
       >
         <header className="flex items-start justify-between gap-3 border-b border-hairline py-3 pr-2 pl-5">
           <div className="min-w-0 flex-1 py-1.5">
-            {eyebrow && <p className="text-xs font-medium text-brass-soft">{eyebrow}</p>}
-            <h2 id={titleId} className="font-serif text-[22px] leading-[30px] font-semibold text-ink-primary">
+            {eyebrow && <p className="text-xs font-medium text-accent-soft">{eyebrow}</p>}
+            <h2 id={titleId} className="font-display text-[22px] leading-[30px] font-semibold text-ink-primary">
               {title}
             </h2>
           </div>

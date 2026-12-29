@@ -1,0 +1,81 @@
+{
+  "id": "EV013",
+  "mau": "mau-nhat-ky-he-thong",
+  "url": "longthuy.example/tin-phuong/so-truc-cuu-ho",
+  "data": {
+    "app": "Tổ cứu hộ số 3 · Đêm 12 rạng 13/11/2025",
+    "device": "Phường Long Thủy đăng ngày 20/11/2025 kèm lời cảm ơn",
+    "range": "12/11/2025 17:20 – 13/11/2025 02:00",
+    "cards": [
+      [
+        "Người lái vỏ lãi",
+        "Đặng Văn Phong"
+      ],
+      [
+        "Đi cùng",
+        "Nguyễn Văn Đực, Lý Thị Mai (y tế)"
+      ],
+      [
+        "Người giữ sổ",
+        "Lý Thị Mai"
+      ]
+    ],
+    "rows": [
+      [
+        "Giờ",
+        "Nơi",
+        "Việc",
+        "Số người đưa ra"
+      ],
+      [
+        "17:20",
+        "Đê Kinh Nhứt",
+        "Vỡ một đoạn, nước tràn vô khu phố trũng",
+        ""
+      ],
+      [
+        "18:30",
+        "Bến phường",
+        "Tổ 3 nhận vỏ lãi, xuất phát",
+        ""
+      ],
+      [
+        "18:52",
+        "Hẻm 4, đường Kinh Nhứt",
+        "Đón bà cụ và hai cháu",
+        "3"
+      ],
+      [
+        "19:48",
+        "Chợ cũ",
+        "Đón hai vợ chồng bán trái cây",
+        "2"
+      ],
+      [
+        "20:40",
+        "Trường tiểu học",
+        "Đón một cô giáo, ba học sinh",
+        "4"
+      ],
+      [
+        "21:55",
+        "Đường Kinh Ba",
+        "Chạy ngang, không có tin báo, không dừng",
+        ""
+      ],
+      [
+        "22:30",
+        "Trạm bơm",
+        "Đón hai người trực bơm",
+        "2"
+      ],
+      [
+        "02:00",
+        "Bến phường",
+        "Trả vỏ lãi, hết ca",
+        ""
+      ]
+    ],
+    "foot": "Cộng 11 người. Ba thành viên ký tên đủ. Ghi chú của phường: Đường Kinh Nhì chạy song song đường Kinh Ba, cách chừng 400 mét. Dãy ki-ốt đường Kinh Nhì được báo là đã đi hết từ chiều."
+  }
+}

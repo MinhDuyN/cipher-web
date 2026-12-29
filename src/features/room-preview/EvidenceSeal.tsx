@@ -41,9 +41,9 @@ export function EvidenceSlots({ title, count, evidenceIds, evidence, onPick, onR
                 <button
                   type="button"
                   onClick={() => onPick(slot)}
-                  className="flex min-h-28 w-full items-center gap-4 rounded-[10px] border-2 border-dashed border-control bg-obsidian p-4 text-left transition-colors hover:border-brass"
+                  className="flex min-h-28 w-full items-center gap-4 rounded-[10px] border-2 border-dashed border-control bg-obsidian p-4 text-left transition-colors hover:border-accent"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-control font-mono text-lg font-semibold text-brass-soft">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-control font-mono text-lg font-semibold text-accent-soft">
                     {slot + 1}
                   </span>
                   <span>

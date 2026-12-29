@@ -16,7 +16,7 @@ const needsLook = (device: DockDevice) => device.isNew || device.unread > 0;
 function DockBadge({ device, className }: { device: DockDevice; className: string }) {
   if (device.locked) {
     return (
-      <span className={`absolute flex h-5 w-5 items-center justify-center rounded-full bg-brass text-on-brass ${className}`} aria-hidden="true">
+      <span className={`absolute flex h-5 w-5 items-center justify-center rounded-full bg-accent text-on-accent ${className}`} aria-hidden="true">
         <Lock className="h-3 w-3" />
       </span>
     );

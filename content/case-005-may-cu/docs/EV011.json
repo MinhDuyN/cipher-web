@@ -1,0 +1,65 @@
+{
+  "id": "EV011",
+  "mau": "mau-giay-to-co-quan",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "ĐƠN CÁ NHÂN"
+          ],
+          "date": "Long Thủy, ngày 14 tháng 11 năm 2025"
+        },
+        {
+          "t": "title",
+          "text": "Đơn tố cáo",
+          "sub": "Kính gửi: Công an phường Long Thủy"
+        },
+        {
+          "t": "p",
+          "text": "Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, giám đốc trung tâm tư vấn lao động Nắng Mai, đường Kinh Nhì. Điện thoại 0900 000 023."
+        },
+        {
+          "t": "p",
+          "text": "Tôi làm đơn này tố cáo cô Trần Khánh Thư, kế toán của trung tâm, chiếm đoạt tiền cọc của khách."
+        },
+        {
+          "t": "p",
+          "text": "1. Từ tháng 6 tới tháng 10 năm 2025, mười bốn gia đình đóng tiền cọc vào tài khoản riêng của cô Thư, tổng cộng 1.260.000.000đ. Cô Thư nói với tôi là để tiện theo dõi. Tôi tin nên không kiểm tra."
+        },
+        {
+          "t": "p",
+          "text": "2. Tối 12/11/2025, lúc 19:40, cô Thư gọi điện cho tôi xin nghỉ việc. Cuộc gọi chưa tới hai phút. Tôi có hỏi lý do nhưng cô ấy không nói rõ."
+        },
+        {
+          "t": "p",
+          "text": "3. Sáng 13/11, tôi qua trung tâm thì tủ hồ sơ đã trống. Mười bốn cuốn hộ chiếu của khách và máy tính làm việc đều không còn."
+        },
+        {
+          "t": "p",
+          "text": "4. Cô Thư thường đi riêng với anh Lê Hữu Toàn, tài xế, trên chiếc bán tải trắng 67C-310.27 của trung tâm. Tôi không dám kết luận, chỉ trình bày để cơ quan công an nắm."
+        },
+        {
+          "t": "p",
+          "text": "Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy."
+        },
+        {
+          "t": "p",
+          "text": "Kính mong cơ quan công an sớm làm rõ để trả lại công bằng cho bà con."
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Người làm đơn: Hồ Thị Mỹ Lệ"
+          ],
+          "stamp": false
+        },
+        {
+          "t": "p",
+          "text": "Dấu tiếp nhận: Công an phường Long Thủy, 08:35 ngày 14/11/2025"
+        }
+      ]
+    ]
+  }
+}

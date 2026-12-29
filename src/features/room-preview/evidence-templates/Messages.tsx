@@ -357,16 +357,16 @@ export function Chat({
                   <p className={`text-[13px] leading-5 font-semibold ${theme.sender}`}>{ht(sender)}</p>
                 )}
                 {!photoOnly && (
-                  <MessageBody block={block} quoteClass={theme.quote} />
+                  <MessageBody block={image ? { ...block, photo: undefined } : block} quoteClass={theme.quote} />
                 )}
                 {image && (
                   <AssetImage
                     src={getValidatedAssetDeliveryUrl(image)}
-                    alt="Ảnh được gửi trong tin nhắn"
+                    alt={block.photo ?? 'Ảnh được gửi trong tin nhắn'}
                     className={photoOnly ? 'block w-full' : 'mt-1.5 max-h-[320px] max-w-full rounded-lg object-contain'}
                     fallback={
                       <p className="mt-1.5 rounded-lg border border-current/30 px-4 py-8 text-center text-sm">
-                        Ảnh đính kèm không khả dụng
+                        {ht(block.photo ?? 'Ảnh đính kèm không khả dụng')}
                       </p>
                     }
                   />

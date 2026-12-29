@@ -13,6 +13,14 @@ Chat mới: đọc file này trước, rồi làm tiếp ở mục "Bước kế
 
 Quy tắc: xong mỗi giai đoạn thì dừng, chờ chủ dự án duyệt. Trước giai đoạn 2 phải commit hoặc tạo nhánh mới. Không viết lại từ đầu, case cũ phải vẫn chạy. Không sao chép truyện, ảnh, thiết kế từ nơi khác.
 
+## Giao diện mới (29/12/2026)
+
+- Trang ngoài: giữ màu gốc (nền tối, vàng đồng), ảnh vụ án tràn màn hình. Số chứng cứ là dấu mộc đỏ (`.evidence-marker`, `public/textures/dau-moc.svg`).
+- Phòng điều tra: giữ mặt bảng và màu gốc. Token `brass` đổi tên thành `accent`. Chữ tiêu đề là Archivo (`font-display`). Bản thử bảng bần cam đất lưu ở `anh-goc/giao-dien-bang-ban.zip` (git bỏ qua).
+- Xé túi hồ sơ: `src/features/room-preview/paperTear.ts` (canvas, giấy rách theo tay kéo), tiếng xé ở `startTearSound`.
+- Ảnh vụ án đã qua `scripts/anh/xu-ly-anh.py`. Bản gốc ở `anh-goc/truoc-xu-ly/` (git bỏ qua). Thêm hay thay ảnh: xóa bản cũ trong thư mục đó rồi chạy `python scripts/anh/xu-ly-anh.py <tên ảnh>`. Trả lại ảnh gốc: thêm `--goc`.
+- Vân giấy: `python scripts/anh/tao-van.py`.
+
 ## Bước kế tiếp
 
 1. Case-003 "Vắng Một" (`case-003-vang-mot`, 2016, kiểu screenlife). Xong 25/12/2026: truyện, spec, 18 tài liệu, JSON, bốn lượt chơi thử mù bằng AI, màn hình thiết bị F1 tới F9, `anh.md`. Chưa commit.

@@ -192,38 +192,51 @@ export function playStampSound(tone: 'correct' | 'wrong'): void {
   }
 }
 
-/** Tiếng xé mép túi giấy kraft khi bóc niêm phong hồ sơ. */
-export function playEnvelopeRipSound(): void {
+export interface TearSound {
+  /** Tốc độ xé, px/giây. Xé càng nhanh tiếng càng to và gắt. */
+  setSpeed: (speed: number) => void;
+  stop: () => void;
+}
+
+/** Tiếng xé giấy liên tục, bám theo tay kéo. Gọi trong lúc người chơi vừa chạm. */
+export function startTearSound(): TearSound | null {
   const ctx = getSfxContext();
-  if (!ctx) return;
+  if (!ctx) return null;
   try {
-    const now = ctx.currentTime;
-    const duration = 0.28;
-    const bufferSize = Math.floor(ctx.sampleRate * duration);
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i += 1) {
-      const progress = i / bufferSize;
-      const flutter = 0.65 + 0.35 * Math.sin(progress * Math.PI * 18);
-      const envelope = Math.sin(Math.min(1, progress / 0.15) * (Math.PI / 2)) * (1 - progress * 0.55);
-      data[i] = (Math.random() * 2 - 1) * flutter * envelope;
+    // Sợi giấy đứt từng cụm: nhiễu nền nhỏ, cộng nhiều tiếng tách ngắn.
+    let crackle = 0;
+    for (let i = 0; i < data.length; i += 1) {
+      if (Math.random() < 0.006) crackle = 0.5 + Math.random() * 0.5;
+      crackle *= 0.985;
+      data[i] = (Math.random() * 2 - 1) * (0.16 + crackle);
     }
     const source = ctx.createBufferSource();
     source.buffer = buffer;
+    source.loop = true;
     const filter = ctx.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.Q.setValueAtTime(1.1, now);
-    filter.frequency.setValueAtTime(1400, now);
-    filter.frequency.exponentialRampToValueAtTime(3200, now + duration);
+    filter.Q.value = 0.7;
+    filter.frequency.value = 1600;
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    gain.gain.value = 0;
     source.connect(filter);
     filter.connect(gain);
     gain.connect(ctx.destination);
-    source.start(now);
+    source.start();
+    return {
+      setSpeed: (speed) => {
+        const strength = Math.min(1, speed / 1400);
+        gain.gain.setTargetAtTime(speed > 8 ? 0.05 + strength * 0.2 : 0, ctx.currentTime, 0.018);
+        filter.frequency.setTargetAtTime(1500 + strength * 2600, ctx.currentTime, 0.03);
+      },
+      stop: () => {
+        gain.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+        source.stop(ctx.currentTime + 0.25);
+      },
+    };
   } catch {
-    // Ignore Web Audio errors so UI interactions never break.
+    return null;
   }
 }

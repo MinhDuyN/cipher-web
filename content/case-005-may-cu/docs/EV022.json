@@ -1,0 +1,206 @@
+{
+  "id": "EV022",
+  "mau": "mau-bang-tinh",
+  "parts": [
+    {
+      "label": "Theo dõi khách T6-T10.xlsx",
+      "mau": "mau-bang-tinh",
+      "data": {
+        "sheet": {
+          "fileName": "Theo doi khach T6-T10.xlsx",
+          "sheetName": "Tien coc",
+          "activeCell": "E16",
+          "formula": "=SUM(E2:E15)",
+          "columns": [
+            "STT",
+            "Người đóng",
+            "Người đi",
+            "Ngày đóng",
+            "Số tiền",
+            "Giao chị Hai đợt",
+            "Hộ chiếu",
+            "Ngày bay"
+          ],
+          "rows": [
+            [
+              "1",
+              "Lê Văn Nhựt",
+              "Lê Minh Trí",
+              "05/06/2025",
+              "90.000.000đ",
+              "1",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "2",
+              "Nguyễn Thị Út Lan",
+              "Nguyễn Tấn Lộc",
+              "09/06/2025",
+              "90.000.000đ",
+              "1",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "3",
+              "Phạm Văn Hơn",
+              "Phạm Văn Hơn",
+              "16/06/2025",
+              "90.000.000đ",
+              "1",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "4",
+              "Trần Thị Bé Bảy",
+              "Trần Kim Ngân",
+              "27/06/2025",
+              "90.000.000đ",
+              "2",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "5",
+              "Võ Minh Luân",
+              "Võ Minh Luân",
+              "07/07/2025",
+              "90.000.000đ",
+              "2",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "6",
+              "Đỗ Thị Cẩm",
+              "Đỗ Hữu Tài",
+              "15/07/2025",
+              "90.000.000đ",
+              "3",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "7",
+              "Huỳnh Văn Sang",
+              "Huỳnh Thị Mỹ Duyên",
+              "22/07/2025",
+              "90.000.000đ",
+              "3",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "8",
+              "Bùi Thị Ngọc",
+              "Bùi Thị Ngọc",
+              "30/07/2025",
+              "90.000.000đ",
+              "3",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "9",
+              "Lâm Văn Được",
+              "Lâm Quốc Bình",
+              "12/08/2025",
+              "90.000.000đ",
+              "4",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "10",
+              "Ngô Thị Sáu",
+              "Ngô Thanh Phú",
+              "25/08/2025",
+              "90.000.000đ",
+              "4",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "11",
+              "Cao Văn Tí",
+              "Cao Văn Tí",
+              "08/09/2025",
+              "90.000.000đ",
+              "5",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "12",
+              "Mai Thị Kiều",
+              "Mai Thị Kiều",
+              "22/09/2025",
+              "90.000.000đ",
+              "5",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "13",
+              "Đinh Văn Tám",
+              "Đinh Công Danh",
+              "06/10/2025",
+              "90.000.000đ",
+              "6",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "14",
+              "Hà Thị Lựu",
+              "Hà Thị Lựu",
+              "17/10/2025",
+              "90.000.000đ",
+              "6",
+              "Đang giữ",
+              ""
+            ],
+            [
+              "",
+              "",
+              "",
+              "Cộng",
+              "1.260.000.000đ",
+              "6 đợt × 210.000.000đ",
+              "14 cuốn",
+              ""
+            ]
+          ],
+          "note": "Số lẻ mỗi đợt để lại trong tài khoản, đợt sau rút bù. Tới đợt 6 là hết."
+        }
+      }
+    },
+    {
+      "label": "Thư của đối tác",
+      "mau": "mau-email",
+      "data": {
+        "m": {
+          "app": "Thư lưu trong thư mục Nắng Mai",
+          "mails": [
+            {
+              "subject": "Trả lời: Hỏi tình trạng 14 hồ sơ của trung tâm Nắng Mai",
+              "from": "Phòng hồ sơ, Công ty Cung ứng Lao động Hải Đăng Xanh",
+              "to": "Trần Khánh Thư",
+              "date": "10/11/2025 15:47",
+              "body": [
+                "Chào chị Thư,",
+                "Chúng tôi đã kiểm tra theo danh sách mười bốn người chị gửi. Công ty chưa nhận hồ sơ nào trong số này, và cũng chưa nhận khoản tiền nào.",
+                "Hợp đồng hợp tác giữa hai bên đã hết hạn từ tháng 3/2025. Từ đó tới nay trung tâm Nắng Mai không liên hệ gia hạn.",
+                "Nếu chị cần xác nhận bằng văn bản, vui lòng báo lại.",
+                "Trân trọng."
+              ],
+              "quote": "Chị Thư viết lúc 09:20 ngày 10/11/2025:\nDạ em chào anh chị, em là kế toán Nắng Mai. Em xin hỏi mười bốn hồ sơ bên em gửi từ tháng 6 tới giờ xử lý tới đâu rồi ạ. Bà con hỏi em quá mà em không biết trả lời sao."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

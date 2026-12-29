@@ -1,0 +1,85 @@
+{
+  "id": "EV021",
+  "mau": "mau-nhat-ky-he-thong",
+  "data": {
+    "app": "Mạng và Internet › Wi-Fi › Lịch sử kết nối",
+    "device": "Tên máy: NANGMAI-KETOAN",
+    "range": "11/11/2025 – 15/12/2026",
+    "cards": [
+      [
+        "Tự kết nối lại mạng đã biết",
+        "Bật"
+      ],
+      [
+        "Mạng đang dùng",
+        "YEN_P203"
+      ]
+    ],
+    "rows": [
+      [
+        "Ngày",
+        "Từ",
+        "Tới",
+        "Tên mạng",
+        "Cách kết nối"
+      ],
+      [
+        "11/11/2025",
+        "08:01",
+        "17:05",
+        "NANGMAI_VP",
+        "Tự động"
+      ],
+      [
+        "11/11/2025",
+        "22:10",
+        "23:05",
+        "NHA_MINH",
+        "Tự động"
+      ],
+      [
+        "12/11/2025",
+        "08:02",
+        "17:26",
+        "NANGMAI_VP",
+        "Tự động. Mất tín hiệu"
+      ],
+      [
+        "14/11/2025",
+        "06:31",
+        "06:52",
+        "LE_TANG2",
+        "Nhập mật khẩu lần đầu"
+      ],
+      [
+        "01/12/2026",
+        "14:10",
+        "14:55",
+        "KHOI_LAPTOP",
+        "Nhập mật khẩu lần đầu"
+      ],
+      [
+        "05/12/2026",
+        "18:40",
+        "23:59",
+        "YEN_P203",
+        "Nhập mật khẩu lần đầu"
+      ],
+      [
+        "07/12/2026",
+        "16:02",
+        "17:10",
+        "HIENMUA_KHACH",
+        "Nhập mật khẩu lần đầu"
+      ],
+      [
+        "15/12/2026",
+        "10:21",
+        "10:34",
+        "LE_TANG2",
+        "Tự động. Dùng mật khẩu đã lưu"
+      ]
+    ],
+    "foot": "Mạng YEN_P203 được dùng mỗi ngày từ 05/12/2026, các dòng giống nhau đã gộp lại."
+  }
+}

@@ -117,7 +117,7 @@ export function PhotoInspector({
         {(inspectable || overlays.length > 0) && (
           <>
             <label className="flex items-center gap-2">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-brass" aria-hidden="true" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               <span className="whitespace-nowrap">Sáng {brightness}%</span>
               <input
                 type="range"
@@ -126,7 +126,7 @@ export function PhotoInspector({
                 step={5}
                 value={brightness}
                 onChange={(event) => setBrightness(Number(event.target.value))}
-                className="w-24 accent-brass"
+                className="w-24 accent-accent"
                 aria-label="Độ sáng ảnh"
               />
             </label>
@@ -139,7 +139,7 @@ export function PhotoInspector({
                 step={5}
                 value={contrast}
                 onChange={(event) => setContrast(Number(event.target.value))}
-                className="w-24 accent-brass"
+                className="w-24 accent-accent"
                 aria-label="Độ tương phản ảnh"
               />
             </label>
@@ -149,7 +149,7 @@ export function PhotoInspector({
                 const idx = ZOOM_STEPS.indexOf(zoom as (typeof ZOOM_STEPS)[number]);
                 setZoom(ZOOM_STEPS[(idx + 1) % ZOOM_STEPS.length]);
               }}
-              className="inline-flex items-center gap-1 rounded border border-white/20 bg-white/5 px-2 py-1 font-mono hover:border-brass hover:text-brass"
+              className="inline-flex items-center gap-1 rounded border border-white/20 bg-white/5 px-2 py-1 font-mono hover:border-accent hover:text-accent"
             >
               <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
               {zoom}×
@@ -177,8 +177,8 @@ export function PhotoInspector({
             onClick={() => setShowExif((prev) => !prev)}
             className={`ml-auto inline-flex items-center gap-1.5 rounded border px-2.5 py-1 font-mono transition-colors ${
               showExif
-                ? 'border-brass bg-brass/20 text-brass'
-                : 'border-white/20 bg-white/5 text-white/90 hover:border-brass hover:text-brass'
+                ? 'border-accent bg-accent/20 text-accent'
+                : 'border-white/20 bg-white/5 text-white/90 hover:border-accent hover:text-accent'
             }`}
           >
             <FileSearch className="h-3.5 w-3.5" aria-hidden="true" />
@@ -188,7 +188,7 @@ export function PhotoInspector({
       </div>
 
       {hasExif && showExif && exif && (
-        <dl className="grid gap-x-4 gap-y-1.5 rounded-[8px] border border-brass/35 bg-[#101316] p-3 font-mono text-xs text-white/90 sm:grid-cols-2">
+        <dl className="grid gap-x-4 gap-y-1.5 rounded-[8px] border border-accent/35 bg-[#101316] p-3 font-mono text-xs text-white/90 sm:grid-cols-2">
           {Object.entries(exif)
             .filter(([, val]) => val !== null && val !== undefined && val !== '')
             .map(([key, val]) => (

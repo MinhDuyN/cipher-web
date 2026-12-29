@@ -9,8 +9,8 @@ export function SectionHeader({ title, description, as: Heading = 'h2' }: Sectio
   return (
     <div className="max-w-[68ch]">
       <Heading
-        className={`font-serif font-semibold text-balance text-ink-primary ${
-          Heading === 'h1' ? 'text-[28px] leading-9' : 'text-[22px] leading-[30px]'
+        className={`font-display font-semibold text-balance text-ink-primary ${
+          Heading === 'h1' ? 'text-[36px] leading-[1.15] sm:text-[52px]' : 'text-[28px] leading-[1.2] sm:text-[36px]'
         }`}
       >
         {title}

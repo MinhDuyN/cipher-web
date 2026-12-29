@@ -36,10 +36,10 @@ describe('Đường vào vụ án', () => {
   });
 
   it('thẻ vụ án có đúng một liên kết; vụ chưa mở thì không có', () => {
-    const open = render(createElement(CaseCard, { caseItem }));
+    const open = render(createElement(CaseCard, { caseItem, number: 1 }));
     expect(open.match(/<a /g)).toHaveLength(1);
     const closed = render(
-      createElement(CaseCard, { caseItem: { ...caseItem, status: 'coming_soon' } }),
+      createElement(CaseCard, { caseItem: { ...caseItem, status: 'coming_soon' }, number: 1 }),
     );
     expect(closed).not.toContain('<a ');
     expect(closed).toContain('Sắp ra mắt');

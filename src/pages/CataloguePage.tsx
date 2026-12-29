@@ -19,7 +19,7 @@ export function CataloguePage() {
   const cases = state.status === 'success' ? state.data : [];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <SectionHeader
         as="h1"
         title="Danh mục vụ án"
@@ -35,7 +35,7 @@ export function CataloguePage() {
 
       {state.status === 'error' && (
         <div
-          className="mt-6 rounded-[10px] border border-hairline bg-charcoal p-8 text-center"
+          className="mt-6 rounded-md border border-hairline bg-charcoal p-8 text-center"
           role="alert"
         >
           <p className="text-base text-ink-secondary">{state.error.userMessage}</p>
@@ -46,18 +46,18 @@ export function CataloguePage() {
       )}
 
       {state.status === 'empty' && (
-        <p className="mt-6 rounded-[10px] border border-hairline bg-charcoal p-8 text-center text-base text-ink-secondary">
+        <p className="mt-6 rounded-md border border-hairline bg-charcoal p-8 text-center text-base text-ink-secondary">
           Chưa có vụ án nào.
         </p>
       )}
 
       {cases.length > 0 && (
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2">
           {cases
             .filter((item) => filter === 'all' || item.status === filter)
-            .map((item) => (
+            .map((item, index) => (
               <li key={item.id} className="flex">
-                <CaseCard caseItem={item} />
+                <CaseCard caseItem={item} number={index + 1} />
               </li>
             ))}
         </ul>

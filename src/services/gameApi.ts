@@ -113,7 +113,7 @@ export interface GameView {
   stageTitle: string;
   stageLeadIn?: string | null;
   case: {
-    id: string; code: string; title: string; stageCount: number;
+    id: string; code: string; title: string; stageCount: number; topRankTitle?: string;
     intro: { speaker: string; text: string }[];
     uiAssets: {
       cover?: readonly PublicPlayerAssetRef[];

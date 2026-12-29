@@ -30,7 +30,7 @@ export function SealedEnvelopeDock({ folders, onSelect }: SealedEnvelopeDockProp
           type="button"
           onClick={() => setMobileOpen((open) => !open)}
           aria-expanded={mobileOpen}
-          className="kraft-pouch new-flash flex min-h-11 items-center gap-2 rounded-[8px] border border-[#7c5d32] px-3 py-2 text-left text-[#2b1f10] shadow-dialog"
+          className="kraft-pouch new-flash flex min-h-11 items-center gap-2 rounded-[2px] px-3 py-2 text-left text-[#2b1f10] shadow-dialog"
         >
           <PackageOpen className="h-4 w-4 shrink-0 text-paper-stamp" aria-hidden="true" />
           <span className="text-sm font-bold whitespace-nowrap">
@@ -65,7 +65,7 @@ export function SealedEnvelopeDock({ folders, onSelect }: SealedEnvelopeDockProp
 
       {/* Màn hình rộng: xếp chồng các túi giấy kraft thật ở góc bàn. */}
       <div className="hidden sm:flex sm:flex-col sm:items-end sm:gap-2.5">
-        <p className="rounded-full border border-hairline-strong bg-obsidian/90 px-2.5 py-0.5 text-xs font-medium text-brass-soft shadow-card">
+        <p className="rounded-full border border-hairline-strong bg-obsidian/90 px-2.5 py-0.5 text-xs font-medium text-accent-soft shadow-card">
           Chạm để bóc · {folders.length} túi ({totalDocs} tờ)
         </p>
         <ul className="flex max-h-[52vh] flex-col items-end gap-2.5 overflow-y-auto pr-1 pb-2 pl-2">
@@ -99,16 +99,15 @@ function EnvelopeChip({
       onClick={onClick}
       aria-label={`Bóc túi hồ sơ ${folder.code}, ${folder.title}, ${folder.sealed} tài liệu`}
       className={[
-        'kraft-pouch group relative flex flex-col overflow-hidden rounded-[6px] border border-[#846437] text-left text-[#2b1f10] transition-shadow hover:ring-2 hover:ring-brass',
+        'kraft-pouch group relative flex flex-col overflow-hidden rounded-[2px] text-left text-[#2b1f10] transition-shadow hover:ring-2 hover:ring-accent',
         compact ? 'w-full px-3 py-2.5' : 'w-[228px] px-3.5 pt-4 pb-3 new-flash',
       ].join(' ')}
     >
-      {/* Nắp gập tam giác nhẹ phía trên túi giấy. */}
+      {/* Mép dán ở miệng túi, chỗ sẽ xé. */}
       {!compact && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-5 border-b border-[#8d6b3b]/45 bg-black/[0.04]"
-          style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-2.5 border-b border-[#6b4a1f]/50 bg-white/15"
         />
       )}
       <span className="relative flex items-center justify-between gap-2">
@@ -119,7 +118,7 @@ function EnvelopeChip({
           {folder.supplement ? 'Bổ sung' : 'Niêm phong'}
         </span>
       </span>
-      <span className="relative mt-1.5 line-clamp-2 font-serif text-[15px] leading-5 font-bold text-[#21180d]">
+      <span className="relative mt-1.5 line-clamp-2 font-display text-[15px] leading-5 font-bold text-[#21180d]">
         {folder.title}
       </span>
       <span className="relative mt-2 flex items-center justify-between gap-2 border-t border-[#7a5b2f]/30 pt-1.5 text-xs font-semibold text-[#513b1b]">

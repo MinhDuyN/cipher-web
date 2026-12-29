@@ -1,0 +1,255 @@
+{
+  "id": "EV005",
+  "mau": "mau-sao-ke-ngan-hang",
+  "data": {
+    "st": {
+      "bank": "Ngân hàng Cửu Long Xanh",
+      "bankSub": "Ngân hàng trên máy tính (hư cấu)",
+      "no": "SK-0512-2026",
+      "title": "Sao kê tài khoản",
+      "sub": "Từ 01/06/2025 tới 05/12/2026",
+      "open": 14200000,
+      "info": [
+        [
+          "Chủ tài khoản",
+          "TRAN KHANH THU"
+        ],
+        [
+          "Số dư đầu kỳ",
+          null
+        ]
+      ],
+      "rows": [
+        [
+          "05/06/2025",
+          "HO THI MY LE CK LUONG T5",
+          9500000
+        ],
+        [
+          "05/06/2025",
+          "LE VAN NHUT DONG COC",
+          90000000
+        ],
+        [
+          "06/06/2025",
+          "TIEN NHA T6",
+          -1800000
+        ],
+        [
+          "07/06/2025",
+          "GUI MA",
+          -2000000
+        ],
+        [
+          "09/06/2025",
+          "NGUYEN THI UT LAN DONG COC CHO CON",
+          90000000
+        ],
+        [
+          "12/06/2025",
+          "RUT ATM",
+          -3200000
+        ],
+        [
+          "16/06/2025",
+          "PHAM VAN HON DONG COC",
+          90000000
+        ],
+        [
+          "18/06/2025",
+          "RUT TIEN MAT TAI QUAY",
+          -210000000
+        ],
+        [
+          "27/06/2025",
+          "TRAN THI BE BAY COC XKLD",
+          90000000
+        ],
+        [
+          "05/07/2025",
+          "HO THI MY LE CK LUONG T6",
+          9500000
+        ],
+        [
+          "06/07/2025",
+          "TIEN NHA T7",
+          -1800000
+        ],
+        [
+          "07/07/2025",
+          "GUI MA",
+          -2000000
+        ],
+        [
+          "07/07/2025",
+          "VO MINH LUAN DONG COC",
+          90000000
+        ],
+        [
+          "09/07/2025",
+          "RUT TIEN MAT TAI QUAY",
+          -210000000
+        ],
+        [
+          "14/07/2025",
+          "RUT ATM",
+          -3500000
+        ],
+        [
+          "15/07/2025",
+          "DO THI CAM COC CHO CHAU",
+          90000000
+        ],
+        [
+          "22/07/2025",
+          "HUYNH VAN SANG DONG COC",
+          90000000
+        ],
+        [
+          "30/07/2025",
+          "BUI THI NGOC DONG COC",
+          90000000
+        ],
+        [
+          "01/08/2025",
+          "RUT TIEN MAT TAI QUAY",
+          -210000000
+        ],
+        [
+          "05/08/2025",
+          "HO THI MY LE CK LUONG T7",
+          9500000
+        ],
+        [
+          "06/08/2025",
+          "TIEN NHA T8",
+          -1800000
+        ],
+        [
+          "07/08/2025",
+          "GUI MA",
+          -2000000
+        ],
+        [
+          "12/08/2025",
+          "LAM VAN DUOC DONG COC",
+          90000000
+        ],
+        [
+          "18/08/2025",
+          "RUT ATM",
+          -3300000
+        ],
+        [
+          "25/08/2025",
+          "NGO THI SAU COC XKLD",
+          90000000
+        ],
+        [
+          "27/08/2025",
+          "RUT TIEN MAT TAI QUAY",
+          -210000000
+        ],
+        [
+          "05/09/2025",
+          "HO THI MY LE CK LUONG T8",
+          9500000
+        ],
+        [
+          "06/09/2025",
+          "TIEN NHA T9",
+          -1800000
+        ],
+        [
+          "07/09/2025",
+          "GUI MA",
+          -2000000
+        ],
+        [
+          "08/09/2025",
+          "CAO VAN TI DONG COC",
+          90000000
+        ],
+        [
+          "10/09/2025",
+          "RUT ATM",
+          -4000000
+        ],
+        [
+          "22/09/2025",
+          "MAI THI KIEU DONG COC",
+          90000000
+        ],
+        [
+          "24/09/2025",
+          "RUT TIEN MAT TAI QUAY",
+          -210000000
+        ],
+        [
+          "05/10/2025",
+          "HO THI MY LE CK LUONG T9",
+          9500000
+        ],
+        [
+          "06/10/2025",
+          "TIEN NHA T10",
+          -1800000
+        ],
+        [
+          "06/10/2025",
+          "DINH VAN TAM DONG COC",
+          90000000
+        ],
+        [
+          "07/10/2025",
+          "GUI MA",
+          -2000000
+        ],
+        [
+          "12/10/2025",
+          "RUT ATM",
+          -4500000
+        ],
+        [
+          "17/10/2025",
+          "HA THI LUU DONG COC",
+          90000000
+        ],
+        [
+          "20/10/2025",
+          "RUT TIEN MAT TAI QUAY",
+          -210000000
+        ],
+        [
+          "03/11/2025",
+          "RUT ATM",
+          -3500000
+        ],
+        [
+          "05/11/2025",
+          "HO THI MY LE CK LUONG T10",
+          9500000
+        ],
+        [
+          "06/11/2025",
+          "TIEN NHA T11",
+          -1800000
+        ],
+        [
+          "07/11/2025",
+          "GUI MA",
+          -2000000
+        ],
+        [
+          "11/11/2025 21:18",
+          "TRAN KHANH VY CHI HAI CHO MUON",
+          -20000000
+        ]
+      ],
+      "stamp": [
+        "SAO KÊ ĐIỆN TỬ"
+      ],
+      "note": "Sau ngày 11/11/2025 không phát sinh giao dịch."
+    }
+  }
+}

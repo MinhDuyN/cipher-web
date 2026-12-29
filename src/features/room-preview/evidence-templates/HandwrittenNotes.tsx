@@ -1,4 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { AssetImage } from '@/components/ui/AssetImage';
+import type { PlayerAssetRef } from '@/types/domain';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { HighlightPage, ht } from './highlight';
 
 const SHEET = {
@@ -39,8 +42,10 @@ export function NoteSheet({
 export function HandwrittenNotes({
   data,
   activePage,
+  assets = [],
 }: {
   data: any;
+  assets?: readonly PlayerAssetRef[];
   activePage?: number | null;
 }) {
   const allPages: any[] = Array.isArray(data?.pages)
@@ -80,7 +85,7 @@ export function HandwrittenNotes({
                   />
                 );
               }
-              return (
+              const line = (
                 <p
                   key={index}
                   className={[
@@ -94,6 +99,15 @@ export function HandwrittenNotes({
                   {ht(block.text)}
                 </p>
               );
+              return block.attachmentEvidenceId && assets[0] ? (
+                <AssetImage
+                  key={index}
+                  src={getValidatedAssetDeliveryUrl(assets[0])}
+                  alt={String(block.text ?? '')}
+                  className="my-3 block w-[360px] max-w-full rotate-[-1deg] border-[6px] border-white shadow-paper"
+                  fallback={line}
+                />
+              ) : line;
             })}
             {allPages.length > 1 && (
               <p className="mt-3 text-right font-sans text-xs text-paper-ink-soft">

@@ -92,10 +92,10 @@ export function LockedChestBoardCard({
         transform: 'rotate(-1.5deg)',
         touchAction: 'none',
       }}
-      className="group absolute z-10 w-[248px] cursor-grab rounded-[10px] border-2 border-brass-muted bg-slate-panel p-4 text-left shadow-paper transition-colors hover:z-20 hover:border-brass active:cursor-grabbing"
+      className="group absolute z-10 w-[248px] cursor-grab rounded-[10px] border-2 border-accent-muted bg-slate-panel p-4 text-left shadow-paper transition-colors hover:z-20 hover:border-accent active:cursor-grabbing"
     >
       <span className="flex items-center gap-2 text-[13px] leading-5">
-        <span className="font-mono font-semibold text-brass-soft">{folder.code}</span>
+        <span className="font-mono font-semibold text-accent-soft">{folder.code}</span>
         {folder.isNew && (
           <span className="rounded-full bg-seal px-2 font-bold text-on-seal">MỚI</span>
         )}
@@ -130,10 +130,10 @@ export function LockedChestBoardCard({
           </span>
         </span>
       )}
-      <span className="mt-3 line-clamp-2 font-serif text-lg leading-6 font-semibold text-ink-primary">
+      <span className="mt-3 line-clamp-2 font-display text-lg leading-6 font-semibold text-ink-primary">
         {folder.title}
       </span>
-      <span className="mt-1 flex items-center gap-1.5 text-sm leading-[22px] text-brass-soft">
+      <span className="mt-1 flex items-center gap-1.5 text-sm leading-[22px] text-accent-soft">
         <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
         Cần mật khẩu
       </span>

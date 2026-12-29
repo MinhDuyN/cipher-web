@@ -855,3 +855,29 @@ test('multi-ending rẽ đúng 4 nhánh secret, true, bittersweet, bad', () => {
   assert.equal(secretRes.endingId, 'secret');
   assert.equal(view(c, sSecret).endingMeta.tone, 'secret');
 });
+
+test('mục nằm trong máy Windows khóa riêng, và máy không báo trước chuyện của chặng sau', () => {
+  const c = createSupplementEngineFixture();
+  c.folders[0].device = 'laptop';
+  c.folders[0].desktop = {
+    user: 'Thư', clocks: ['07/12/2026 21:35', '11/12/2026 20:50'],
+    notices: [
+      { stage: 0, app: 'photos', at: '05/12/2026 21:14', title: 'A', text: 'a' },
+      { stage: 1, app: 'photos', at: '08/12/2026 21:20', title: 'B', text: 'b' },
+    ],
+  };
+  c.stages[0].goals = ['Việc một'];
+  c.folders.push({ id: 'nm', code: 'NM', title: 'Nắng Mai', device: 'laptop', within: 'hs1', app: 'files', password: '1806', passwordHint: 'Gợi ý' });
+  c.evidence.push({ id: 's3', code: 'EV03', folder: 'nm', stage: 1, type: 'document', title: 'Sổ' });
+  const s = newState(c);
+  const [host, nested] = view(c, s).devices;
+  assert.deepEqual(host.desktop, { user: 'Thư', clock: '07/12/2026 21:35', goals: ['Việc một'], stage: 0, notices: [c.folders[0].desktop.notices[0]] });
+  assert.deepEqual([nested.within, nested.app, nested.locked, nested.pending], ['hs1', 'files', true, true]);
+  // Chưa tới lúc thì chưa cho biết gợi ý mật khẩu.
+  assert.equal(JSON.stringify(view(c, s)).includes('Gợi ý'), false);
+  s.stage = 1;
+  const later = view(c, s).devices;
+  assert.equal(later[0].desktop.notices.length, 2);
+  assert.equal(later[0].desktop.clock, '11/12/2026 20:50');
+  assert.equal('pending' in later[1], false);
+});

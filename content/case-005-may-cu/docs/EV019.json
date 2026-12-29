@@ -1,0 +1,166 @@
+{
+  "id": "EV019",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Vy (em chị Thư)",
+      "sub": "Zalo của Nguyễn Hải Yên, mở trên laptop",
+      "me": "Nguyễn Hải Yên",
+      "captured": "14/12/2026 08:10",
+      "fullDates": true,
+      "battery": "91%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Chủ nhật, 13/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị Vy ơi em tên Yên. Em có vài chuyện về chị Thư muốn hỏi chị",
+          "time": "12:20"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ai cho số tui",
+          "time": "12:58"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ số chị có trên giấy tìm người",
+          "time": "12:59"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Giấy đó ông Phong tự ghi số tui vô. Tui có cho đâu",
+          "time": "13:00"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Bả đi rồi thì thôi. Kiếm chi",
+          "time": "13:01"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em chỉ hỏi về khoản hai mươi triệu tối 11/11 thôi chị",
+          "time": "13:10"
+        },
+        {
+          "t": "sys",
+          "text": "13:11 · Vy đã xem"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Sao biết vụ đó",
+          "time": "14:35"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Rồi. Biết thì biết luôn đi",
+          "time": "14:36"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Hai chục triệu bả đưa tui là lấy từ tiền cọc của người ta.",
+          "time": "14:37"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Tui mở tiệm bằng tiền đó đó. Mười ba tháng nay tui sơn móng cho người ta mà tui hông dám ngước mặt lên",
+          "time": "14:37"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị Thư nói với chị vậy hả?",
+          "time": "14:39"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Bả nói tiền để dành. Mà lương ba cọc ba đồng để dành cái gì. Hôm sau bả đi mất tiêu thì tui hiểu rồi",
+          "time": "14:40"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Tui có viết giấy mượn đàng hoàng nha. Đừng nói tui ăn chung\n[Hình: giấy mượn tiền, 11/11/2025, Trần Khánh Vy ký]",
+          "time": "14:42"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tối đó chị ấy có gì lạ hông chị?",
+          "time": "14:50"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Bả cười hoài mà mắt thì ngó đâu đâu",
+          "time": "14:58"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Tui tặng bả cái vòng chỉ đỏ. Tui đặt hai cái, mỗi cái một hạt gỗ",
+          "time": "14:59"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Của tui khắc chữ T, của bả khắc chữ V. Đứa này đeo tên đứa kia",
+          "time": "15:00"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Sến thấy bà. Giờ tui còn đeo nè, tháo hoài hông ra",
+          "time": "15:01"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh Phong có biết cái vòng đó hông chị?",
+          "time": "15:04"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Biết gì. Tối đó bả về khuya, sáng ổng đi làm sớm. Tui với ổng có nói chuyện với nhau đâu",
+          "time": "15:05"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Để em coi lại sao kê rồi em nói chị nghe nhen",
+          "time": "15:20"
+        },
+        {
+          "t": "day",
+          "text": "Thứ hai, 14/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ê",
+          "time": "02:14"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Coi chưa",
+          "time": "02:14"
+        }
+      ]
+    }
+  }
+}

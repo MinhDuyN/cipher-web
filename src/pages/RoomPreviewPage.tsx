@@ -8,6 +8,7 @@ import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPan
 import { CommandBar } from '@/features/room-preview/CommandBar';
 import { DeviceDock } from '@/features/room-preview/devices/DeviceDock';
 import { DeviceModal } from '@/features/room-preview/devices/DeviceModal';
+import { WindowsLock } from '@/features/room-preview/devices/WindowsDesktop';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
 import { DetectiveNotebookModal } from '@/features/room-preview/DetectiveNotebookModal';
 import { DocumentViewerModal } from '@/features/room-preview/DocumentViewerModal';
@@ -395,6 +396,8 @@ function RoomPreviewWorkspace({
   const [isUnlockingFolder, setIsUnlockingFolder] = useState(false);
   /** Vừa mở đúng mã, đang diễn cảnh nắp tráp hoặc màn khóa mở ra. */
   const [openedFolderId, setOpenedFolderId] = useState<string | null>(null);
+  /** Mục trong máy vừa mở khóa, đợi tài liệu bên trong về tới nơi thì mở cái đầu tiên. */
+  const [justUnlockedId, setJustUnlockedId] = useState<string | null>(null);
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [detectiveNotes, setDetectiveNotes] = useState<DetectiveNoteEntry[]>(() =>
     loadDetectiveNotebook(initialBundle.session.caseId),
@@ -745,6 +748,11 @@ function RoomPreviewWorkspace({
 
   const devices = useMemo(() => bundle.devices ?? [], [bundle.devices]);
   const deviceIds = useMemo(() => new Set(devices.map((device) => device.id)), [devices]);
+  /** Mục nằm trong máy khác thì mở bằng chính máy đó. */
+  const hostIdOf = useMemo(() => {
+    const hosts = new Map(devices.map((device) => [device.id, device.within ?? device.id]));
+    return (deviceId: string | undefined) => (deviceId ? hosts.get(deviceId) : undefined);
+  }, [devices]);
   const [openDeviceState, setOpenDeviceState] = useState<{ id: string; evidenceId: string | null } | null>(null);
   const activePasswordFolder = useMemo(
     () =>
@@ -791,6 +799,8 @@ function RoomPreviewWorkspace({
       setFolderPassword('');
       setActivePasswordFolderId(null);
       applyUpdatedBundle(updatedBundle);
+      // Mở khóa hộp thư hay thư mục trong máy thì vào thẳng tài liệu đầu tiên bên trong.
+      if (devices.find((device) => device.id === folder.id)?.within) setJustUnlockedId(folder.id);
     } catch (error) {
       if (!usesDialLock) setFolderPassword('');
       setFolderPasswordError(
@@ -937,12 +947,16 @@ function RoomPreviewWorkspace({
     );
     for (const item of fresh) announcedFilesRef.current.add(`${session.id}:${item.id}`);
     // Vừa mở khóa một thiết bị thì đồ bên trong hiện ngay trên màn hình của nó, khỏi báo thêm.
-    const toAnnounce = fresh.filter((item) => !item.deviceId || item.deviceId !== openDeviceState?.id);
+    const outside = fresh.filter((item) => !item.deviceId || hostIdOf(item.deviceId) !== openDeviceState?.id);
+    // Máy Windows tự báo bằng thông báo của nó, nên mở máy lên thay cho khung báo tài liệu mới.
+    const desktop = devices.find((device) => device.desktop && outside.some((item) => hostIdOf(item.deviceId) === device.id));
+    if (desktop) setOpenDeviceState({ id: desktop.id, evidenceId: null });
+    const toAnnounce = outside.filter((item) => !desktop || hostIdOf(item.deviceId) !== desktop.id);
     if (toAnnounce.length === 0) return;
     setNewFileIds(toAnnounce.map((item) => item.id));
     setLibraryAttention(true);
     playPaperSound();
-  }, [answerEvidence, canAnnounceFiles, openDeviceState?.id, session.id]);
+  }, [answerEvidence, canAnnounceFiles, devices, hostIdOf, openDeviceState?.id, session.id]);
 
   useEffect(() => {
     if (activePanel === 'library') setLibraryAttention(false);
@@ -1332,13 +1346,20 @@ function RoomPreviewWorkspace({
     );
   };
 
+  useEffect(() => {
+    if (!justUnlockedId) return;
+    setJustUnlockedId(null);
+    const first = unlockedEvidence.find((item) => item.deviceId === justUnlockedId);
+    if (first) handleOpenDeviceItem(first.id);
+  }, [justUnlockedId, unlockedEvidence]);
+
   const handleOpenDevice = (deviceId: string, evidenceId?: string) => {
     const device = devices.find((item) => item.id === deviceId);
     if (!device) return;
     if (device.locked) handleOpenPasswordFolder(deviceId);
     else playPaperSound();
-    const inside = unlockedEvidence.filter((item) => item.deviceId === deviceId);
-    const target = evidenceId ?? (inside.length === 1 ? inside[0]?.id : undefined);
+    const inside = unlockedEvidence.filter((item) => hostIdOf(item.deviceId) === deviceId);
+    const target = evidenceId ?? (inside.length === 1 && !device.desktop ? inside[0]?.id : undefined);
     setOpenDeviceState({ id: deviceId, evidenceId: null });
     if (target) handleOpenDeviceItem(target);
   };
@@ -1351,7 +1372,8 @@ function RoomPreviewWorkspace({
   /** Tài liệu trong thiết bị thì mở bằng thiết bị; giấy tờ thì mở trình đọc. */
   const handleReadDocument = (id: string) => {
     const item = unlockedEvidence.find((entry) => entry.id === id);
-    if (item?.deviceId && deviceIds.has(item.deviceId)) handleOpenDevice(item.deviceId, id);
+    const hostId = hostIdOf(item?.deviceId);
+    if (hostId) handleOpenDevice(hostId, id);
     else handleOpenViewer(id);
   };
 
@@ -1525,6 +1547,8 @@ function RoomPreviewWorkspace({
     ? unlockedEvidence.find((item) => item.id === openDeviceState?.evidenceId) ?? null
     : null;
 
+  const openNested = devices.find((device) => device.within && device.id === activePasswordFolder?.id);
+
   const passwordForm = activePasswordFolder && (
     <form
       id="folder-password-form"
@@ -1539,7 +1563,7 @@ function RoomPreviewWorkspace({
         </p>
       )}
       {activePasswordFolder.passwordHint && (
-        <p className="mt-3 rounded-md border border-brass/40 bg-brass/10 px-3 py-2 text-sm leading-[22px] text-brass-soft">
+        <p className="mt-3 rounded-md border border-accent/40 bg-accent/10 px-3 py-2 text-sm leading-[22px] text-accent-soft">
           {activePasswordFolder.passwordHint}
         </p>
       )}
@@ -1729,10 +1753,10 @@ function RoomPreviewWorkspace({
 
         {!activeStory && (
           <DeviceDock
-            devices={devices.map((device) => ({
+            devices={devices.filter((device) => !device.within).map((device) => ({
               ...device,
               unread: unlockedEvidence.filter(
-                (item) => item.deviceId === device.id && isUnread(item, boardState.evidenceStates[item.id]),
+                (item) => hostIdOf(item.deviceId) === device.id && isUnread(item, boardState.evidenceStates[item.id]),
               ).length,
               isNew: device.locked && newPasswordFolderIds.has(device.id),
             }))}
@@ -1832,11 +1856,43 @@ function RoomPreviewWorkspace({
           key={openDevice.id}
           sessionId={session.id}
           device={openDevice}
-          items={unlockedEvidence.filter((item) => item.deviceId === openDevice.id)}
+          items={unlockedEvidence.filter((item) => hostIdOf(item.deviceId) === openDevice.id)}
+          nested={devices.filter((device) => device.within === openDevice.id)}
+          activeLockId={activePasswordFolder && openDevice.id !== activePasswordFolder.id ? activePasswordFolder.id : null}
+          onOpenLock={handleOpenPasswordFolder}
+          onCloseLock={handleClosePasswordModal}
+          mission={
+            openDevice.desktop && currentTask
+              ? {
+                  label: `Câu ${currentTask.index}/${currentTask.count}`,
+                  question: currentTask.statement ? `${currentTask.question} “${currentTask.statement.text}”` : currentTask.question,
+                  onAnswer: () => {
+                    handleCloseDevice();
+                    handleOpenSubmit();
+                  },
+                }
+              : null
+          }
           openItem={openDeviceItem}
           isUnread={(item) => isUnread(item, boardState.evidenceStates[item.id])}
           isPinned={(id) => isOnBoard(boardState.evidenceStates, id)}
-          lockScreen={openDevice.device === 'phone' ? (
+          lockScreen={openDevice.desktop ? (
+            openNested && (
+              <WindowsLock
+                folder={openNested}
+                length={usesPasswordLock ? undefined : passwordDigitLength}
+                hint={activePasswordFolder?.passwordHint}
+                value={folderPassword}
+                error={folderPasswordError}
+                busy={isUnlockingFolder}
+                onChange={(value) => {
+                  setFolderPassword(value);
+                  setFolderPasswordError(null);
+                }}
+                onSubmit={() => void handleFolderPasswordUnlock()}
+              />
+            )
+          ) : openDevice.device === 'phone' ? (
             <PhoneLockScreen
               value={folderPassword}
               length={passwordDigitLength}
@@ -2097,6 +2153,7 @@ function RoomPreviewWorkspace({
           asset={bundle.gameFlow.uiAssets.ending[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
           score={bundle.gameFlow.score}
           stats={bundle.gameFlow.stats}
+          topRankTitle={bundle.gameFlow.topRankTitle}
           recaps={bundle.gameFlow.recaps}
           epilogueItems={epilogueItems}
           onReadEpilogue={(evidenceId) => {

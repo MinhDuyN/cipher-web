@@ -430,6 +430,20 @@ describe('EvidenceTemplateDocument rendering', () => {
     expect(audioMarkup).toContain('aria-label="Tua đoạn ghi âm"');
     expect(audioMarkup).toContain('aria-label="Tốc độ phát"');
 
+    // Bản nghe đã cắt bớt: mốc giờ vẫn là của tệp gốc, kèm lời báo cho người chơi.
+    const cutMarkup = renderToStaticMarkup(
+      createElement(EvidenceTemplateDocument, {
+        item: {
+          template: 'mau-ghi-am-video',
+          templateData: { m: { ...audioData.m, clipNote: 'Bản nghe đã cắt', lines: [['20:10', 'Nam', 'Qua cầu', '', 12.5]] } },
+          assets: [audioAsset],
+        },
+      }),
+    );
+    expect(cutMarkup).toContain('Bản nghe đã cắt');
+    expect(cutMarkup).toContain('aria-label="Phát từ 20:10"');
+    expect(cutMarkup).not.toContain('12.5');
+
     const audioPreview = renderToStaticMarkup(
       createElement(DocumentPreview, {
         item: { id: 'a1', code: 'EV11', title: 'Ghi âm', template: 'mau-ghi-am-video', templateData: audioData, assets: [audioAsset] } as never,

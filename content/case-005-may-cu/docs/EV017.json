@@ -1,0 +1,65 @@
+{
+  "id": "EV017",
+  "mau": "mau-lich-ghi-chu",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "Đi chợ",
+          "sub": "Trang này đang mở trên hai thiết bị: Laptop và Điện thoại của Thư"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Lúc",
+              "Viết từ",
+              "Nội dung"
+            ],
+            [
+              "08/11/2025 17:20",
+              "Điện thoại của Thư",
+              "Cá lóc, me chua, rau ôm"
+            ],
+            [
+              "11/12/2026 22:05",
+              "Laptop",
+              "Ai đang cầm máy này?"
+            ],
+            [
+              "12/12/2026 04:50",
+              "Điện thoại của Thư",
+              "Chị ấy không lấy tiền."
+            ],
+            [
+              "12/12/2026 07:12",
+              "Laptop",
+              "Anh Toàn phải hông?"
+            ],
+            [
+              "12/12/2026 23:26",
+              "Điện thoại của Thư",
+              "Đã xóa một dòng sau 40 giây: \"Bữa đó tui là người cầm lái\""
+            ],
+            [
+              "12/12/2026 23:31",
+              "Điện thoại của Thư",
+              "Mai coi hình."
+            ],
+            [
+              "12/12/2026 23:32",
+              "Laptop",
+              "Chị Thư đang ở đâu?"
+            ],
+            [
+              "12/12/2026 23:50",
+              "Điện thoại của Thư",
+              "Tui hông biết. Tui xin lỗi."
+            ]
+          ]
+        }
+      ]
+    ]
+  }
+}

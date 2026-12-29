@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { CipherMark } from '@/components/brand/CipherLogo';
 import { Button } from '@/components/ui/Button';
 import { SettingsPopover } from '@/features/room-preview/SettingsPopover';
 import type { PlayerRoomCaseHeader, PlayerTaskView } from '@/services/playerSessionRepository';
@@ -70,7 +71,7 @@ function ToolButton({ icon: Icon, label, ariaLabel, expanded, badge = 0, attenti
         label ? 'xl:px-3' : '',
         attention ? 'new-flash' : '',
         expanded
-          ? 'bg-brass/20 text-brass-soft'
+          ? 'bg-accent/20 text-accent-soft'
           : 'text-ink-secondary hover:bg-slate-hover hover:text-ink-primary',
       ].join(' ')}
     >
@@ -131,14 +132,14 @@ export function CommandBar({
       <div className="flex min-h-16 items-center gap-3 px-3 py-2 lg:px-4 lg:py-1">
         <Link
           to="/"
-          className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-md border border-brass/60 bg-charcoal font-mono text-sm font-semibold text-brass transition-colors hover:border-brass lg:flex"
+          className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-primary transition-colors hover:bg-slate-hover lg:flex"
           title="Cipher — Trang chủ"
           aria-label="Cipher — Trang chủ"
         >
-          C/
+          <CipherMark />
         </Link>
         <div className="hidden w-44 shrink-0 xl:block">
-          <p className="truncate font-serif text-base leading-6 font-semibold text-ink-primary" title={caseHeader.caseTitle}>
+          <p className="truncate font-display text-base leading-6 font-semibold text-ink-primary" title={caseHeader.caseTitle}>
             {caseHeader.caseTitle}
           </p>
           <p className="text-xs text-ink-muted">{caseHeader.caseCode}</p>
@@ -148,20 +149,20 @@ export function CommandBar({
           <div
             key={questionKey}
             data-tour="mission"
-            className={`${flashClass} flex w-full max-w-[860px] items-center gap-3 rounded-[10px] border-2 border-brass bg-[#2d2517] lg:pr-3`}
+            className={`${flashClass} flex w-full max-w-[860px] items-center gap-3 rounded-md border-l-[6px] border-accent bg-[#2d2517] lg:pr-3`}
           >
             <button
               type="button"
               onClick={() => onTogglePanel('mission')}
               aria-expanded={activePanel === 'mission'}
               title="Mở bảng nhiệm vụ"
-              className="min-w-0 flex-1 rounded-lg px-3 py-2 text-left transition-colors hover:bg-brass/10 lg:px-4"
+              className="min-w-0 flex-1 rounded-lg px-3 py-2 text-left transition-colors hover:bg-accent/10 lg:px-4"
             >
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-brass-soft max-lg:pr-20">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-accent-soft max-lg:pr-20">
                 <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {task ? `Nhiệm vụ · ${progressLabel}` : progressLabel}
               </span>
-              <span className="mt-0.5 block font-serif text-[17px] leading-6 font-semibold text-ink-primary xl:text-xl xl:leading-7">
+              <span className="mt-0.5 block font-display text-[17px] leading-6 font-semibold text-ink-primary xl:text-xl xl:leading-7">
                 {caseHeader.currentMissionTitle}
               </span>
             </button>
@@ -185,10 +186,10 @@ export function CommandBar({
 
         <p
           key={score}
-          className="score-bump flex shrink-0 items-center gap-1.5 rounded-md px-1 font-mono text-base leading-5 font-bold text-brass-soft max-lg:pointer-events-none max-lg:absolute max-lg:top-4 max-lg:right-5"
+          className="score-bump flex shrink-0 items-center gap-1.5 rounded-md px-1 font-mono text-base leading-5 font-bold text-accent-soft max-lg:pointer-events-none max-lg:absolute max-lg:top-4 max-lg:right-5"
           title="Điểm điều tra"
         >
-          <Trophy className="h-4 w-4 text-brass" aria-hidden="true" />
+          <Trophy className="h-4 w-4 text-accent" aria-hidden="true" />
           <span className="sr-only">Điểm điều tra: </span>
           {score.toLocaleString('vi-VN')}
         </p>

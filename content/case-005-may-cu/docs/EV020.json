@@ -1,0 +1,146 @@
+{
+  "id": "EV020",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Chị Lệ Nắng Mai",
+      "sub": "Zalo của Nguyễn Hải Yên, mở trên laptop",
+      "me": "Nguyễn Hải Yên",
+      "captured": "15/12/2026 21:45",
+      "fullDates": true,
+      "battery": "43%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Thứ hai, 14/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Mấy bữa nay cưng im re vậy. Có hình mới hông?",
+          "time": "08:30"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ hông có gì chị",
+          "time": "08:52"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị ơi, em lo chị Thư gặp chuyện gì rồi á",
+          "time": "08:53"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Cưng nói bậy hông à. Nó khỏe re",
+          "time": "09:01"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Tháng ba năm nay Thư còn gửi chị tấm này nè. Chị giấu vì nó năn nỉ chị đừng nói ai",
+          "time": "09:03",
+          "photo": "Thư ngồi ở góc quán Hiên Mưa, cười, tay cầm ly nước. Tường vàng sơn đều từ trên xuống tới chân tường, có vết nứt hình chữ Y gần ổ cắm. Ngón áp út tay trái có đeo nhẫn.",
+          "attachmentEvidenceId": "ev020"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị ấy gửi bằng số nào vậy chị?",
+          "time": "09:10"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Số lạ. Chị xóa rồi",
+          "time": "09:12"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Mà cưng xài cái máy đó chi cho mệt",
+          "time": "09:15"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Máy cũ rồi, chị mua lại mười hai triệu cho cưng có tiền xài.",
+          "time": "09:15"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em mua có sáu triệu rưỡi à chị",
+          "time": "09:20"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Thì chị thương cưng. Coi như giữ chút kỷ niệm của con nhỏ",
+          "time": "09:21"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Vậy mai em đem qua cho chị coi",
+          "time": "09:40"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ừ. Nhà chị ở khu Gò Cao, qua cầu là tới, cái nhà ba tầng cổng trắng. Mười giờ nghen cưng",
+          "time": "09:41"
+        },
+        {
+          "t": "day",
+          "text": "Thứ ba, 15/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em tới cổng rồi chị",
+          "time": "10:12"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Lên thẳng tầng hai nghen, chị đang pha trà",
+          "time": "10:12"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Sao về gấp vậy cưng. Đồ sạc nhà chị thiếu gì",
+          "time": "11:05"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Tiền chị đếm sẵn rồi đây nè",
+          "time": "11:06"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ em xin lỗi chị, nhà em có chuyện",
+          "time": "12:30"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Cưng có đưa cái máy cho ai coi chưa?",
+          "time": "21:38"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Yên ơi",
+          "time": "21:39"
+        }
+      ]
+    }
+  }
+}

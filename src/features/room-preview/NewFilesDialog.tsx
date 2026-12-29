@@ -67,7 +67,7 @@ export function NewFilesDialog({ items, lockedCount, lockedDeviceCount = 0, onRe
               onClick={() => onRead(item.id)}
               className="flex min-h-11 w-full items-baseline gap-3 px-4 py-2.5 text-left hover:bg-slate-hover"
             >
-              <span className="shrink-0 font-mono text-xs text-brass-soft">{item.code}</span>
+              <span className="shrink-0 font-mono text-xs text-accent-soft">{item.code}</span>
               <span className="text-[15px] leading-[22px] text-ink-primary">{item.title}</span>
             </button>
           </li>
@@ -80,7 +80,7 @@ export function NewFilesDialog({ items, lockedCount, lockedDeviceCount = 0, onRe
         (note) =>
           note && (
             <p key={note} className="mt-3 flex items-start gap-2 text-sm leading-[22px] text-ink-secondary">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-brass-soft" aria-hidden="true" />
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-accent-soft" aria-hidden="true" />
               {note}
             </p>
           ),

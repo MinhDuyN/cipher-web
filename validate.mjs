@@ -332,12 +332,48 @@ for (const { name, file, value: c } of parsedCases) {
     return null;
   };
 
+  const checkDesktop = (folder, label) => {
+    const { desktop } = folder;
+    if (folder.device !== 'laptop' || folder.password !== undefined) {
+      addError(file, `${label}.desktop chỉ dùng cho laptop không khóa`);
+    }
+    if (!isText(desktop?.user)) addError(file, `${label}.desktop.user phải là chuỗi không rỗng`);
+    if (desktop?.wallpaper !== undefined) {
+      validateMediaPath(file, `${label}.desktop.wallpaper`, desktop.wallpaper, caseIds, c.id);
+    }
+    const clock = /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/;
+    for (const value of desktop?.clocks ?? []) {
+      if (!clock.test(value)) addError(file, `${label}.desktop.clocks phải có dạng "13/12/2026 09:12"`);
+    }
+    for (const [index, notice] of (desktop?.notices ?? []).entries()) {
+      const name = `${label}.desktop.notices[${index}]`;
+      validateStageNumber(notice?.stage, `${name}.stage`, collections.stages.length, file);
+      if (!DEVICE_APPS.includes(notice?.app)) addError(file, `${name}.app phải là một trong: ${DEVICE_APPS.join(', ')}`);
+      if (!isText(notice?.title) || !isText(notice?.text)) addError(file, `${name} cần title và text`);
+      if (!clock.test(notice?.at)) addError(file, `${name}.at phải có dạng "13/12/2026 09:12"`);
+      if (notice?.evidence !== undefined) {
+        checkReference(file, `${name}.evidence`, notice.evidence, evidenceIds);
+        const problem = evidenceProblem(notice.evidence, notice.stage);
+        if (problem) addError(file, `${name}.evidence: ${problem}`);
+      }
+    }
+  };
+
   for (const [index, folder] of collections.folders.entries()) {
     if (!isRecord(folder)) continue;
     const label = `folders[${index}]`;
     if (folder.device !== undefined && !DEVICE_KINDS.includes(folder.device)) {
       addError(file, `${label}.device phải là một trong: ${DEVICE_KINDS.join(', ')}`);
     }
+    if (folder.within !== undefined) {
+      const host = collections.folders.find(item => item?.id === folder.within);
+      if (!host?.desktop) addError(file, `${label}.within phải là ID của folder có desktop`);
+      if (!folder.device || !DEVICE_APPS.includes(folder.app)) {
+        addError(file, `${label} nằm trong máy khác nên cần device và app (${DEVICE_APPS.join(', ')})`);
+      }
+      if (folder.lock === 'dial') addError(file, `${label}: mục nằm trong máy không dùng khóa "dial"`);
+    }
+    if (folder.desktop !== undefined) checkDesktop(folder, label);
     if (folder.password === undefined) {
       if (folder.lock !== undefined) addError(file, `${label}.lock chỉ dùng khi có password`);
       continue;
@@ -679,7 +715,10 @@ for (const { name, file, value: c } of parsedCases) {
       ...listCaseMediaAssets(contentDir, c.id),
     ].filter(asset => normalizeAssetCode(asset.code) === normalizeAssetCode(evidence.code));
     const expectedAssets = resolvedAssets.filter(asset => asset.mediaKind === requiredKind);
-    if (expectedAssets.length === 0) {
+    // Vụ mới dựng chưa có ảnh hay ghi âm thật thì ghi pendingMedia, người chơi đọc phần tả bằng chữ.
+    if (expectedAssets.length === 0 && evidence.pendingMedia === true) {
+      addWarning(file, `${evidence.code}: còn chờ ${requiredKind} thật (pendingMedia)`);
+    } else if (expectedAssets.length === 0) {
       const mediaDir = { image: 'images', audio: 'audio', video: 'video' }[requiredKind];
       addError(
         file,

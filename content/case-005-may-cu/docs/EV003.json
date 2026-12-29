@@ -1,0 +1,93 @@
+{
+  "id": "EV003",
+  "mau": "mau-anh-hien-truong",
+  "parts": [
+    {
+      "label": "Ngày cưới",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "title": "Ngày cưới.jpg",
+        "time": "17/01/2016",
+        "desc": "Cô dâu chú rể đứng trước rạp cưới dựng bên bờ kinh. Phông chữ dán bằng xốp, một chữ bị rớt.\n• Tấm phông: \"Văn Phong · Khánh Thư, 17/01/2016\". Chữ \"h\" trong tên Khánh bị rớt.\n• Đôi giày của chú rể: dính sình tới mắt cá.\n• Cô bé cầm bó bông: đang ngó đi chỗ khác, tay kia cầm cái đùi gà.\n“Trời mưa quá trời mà ai cũng cười.”",
+        "tags": [
+          {
+            "n": 1,
+            "x": 25,
+            "y": 50,
+            "label": "Tấm phông: \"Văn Phong · Khánh Thư, 17/01/2016\". Chữ \"h\" trong tên Khánh bị rớt."
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 50,
+            "label": "Đôi giày của chú rể: dính sình tới mắt cá."
+          },
+          {
+            "n": 3,
+            "x": 75,
+            "y": 50,
+            "label": "Cô bé cầm bó bông: đang ngó đi chỗ khác, tay kia cầm cái đùi gà."
+          }
+        ]
+      }
+    },
+    {
+      "label": "Góc tường",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "title": "Góc tường.jpg",
+        "time": "Chụp nhiều năm, lần cuối 2024",
+        "desc": "Góc tường phòng khách nhà thuê, sơn xanh lợt. Có những vạch bút chì kèm năm, giống như người ta đo chiều cao con nít.\n• Vạch cao nhất: \"2018 · 62 cm. Kê tủ lạnh lên giường, hai đứa ngủ trên ghế bố.\"\n• Vạch thấp nhất: \"2022 · 41 cm. Xời, nhằm nhò gì.\"\n• Vạch ở giữa: \"2024 · 47 cm. Con mèo leo lên nóc tủ hông chịu xuống.\"\n• Sát nền gạch: một cây thước dây còn kéo dở.\n“Nhà ngoài đê, năm nào nước cũng ghé chơi.”",
+        "tags": [
+          {
+            "n": 1,
+            "x": 25,
+            "y": 50,
+            "label": "Vạch cao nhất: \"2018 · 62 cm. Kê tủ lạnh lên giường, hai đứa ngủ trên ghế bố.\""
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 50,
+            "label": "Vạch thấp nhất: \"2022 · 41 cm. Xời, nhằm nhò gì.\""
+          },
+          {
+            "n": 3,
+            "x": 75,
+            "y": 50,
+            "label": "Vạch ở giữa: \"2024 · 47 cm. Con mèo leo lên nóc tủ hông chịu xuống.\""
+          }
+        ]
+      }
+    },
+    {
+      "label": "Vy ra trường",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "title": "Vy ra trường.jpg",
+        "time": "2020",
+        "desc": "Thư và Vy đứng trước cổng trường cấp ba, hè 2020. Vy mặc áo dài trắng, Thư mang giày cao gót cho bằng em.\n• Tờ giấy trên tay Vy: giấy chứng nhận tốt nghiệp tạm thời, năm 2020.\n• Chiếc xe máy phía sau: xe của Thư, yên dán băng keo đen.\n• Bàn tay Thư: đang giữ chặt vai em.\n“Nuôi được một đứa rồi nghen má.”",
+        "tags": [
+          {
+            "n": 1,
+            "x": 25,
+            "y": 50,
+            "label": "Tờ giấy trên tay Vy: giấy chứng nhận tốt nghiệp tạm thời, năm 2020."
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 50,
+            "label": "Chiếc xe máy phía sau: xe của Thư, yên dán băng keo đen."
+          },
+          {
+            "n": 3,
+            "x": 75,
+            "y": 50,
+            "label": "Bàn tay Thư: đang giữ chặt vai em."
+          }
+        ]
+      }
+    }
+  ]
+}

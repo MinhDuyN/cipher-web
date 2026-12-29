@@ -55,6 +55,10 @@ const NOT_PRINTED = new Set([
   'frame', 'tags',
   // Bình luận biến mất: chỉ hiện trên màn hình điện thoại vài giây, không phải manh mối nên không in.
   'flash',
+  // Địa chỉ trang chỉ hiện trên thanh của trình duyệt trong máy Windows.
+  'url',
+  // Lời báo bản nghe đã cắt chỉ hiện khi có tệp để phát.
+  'clipNote',
   // Metadata và overlay soi sáng: chỉ hiện khi người chơi bấm Soi EXIF hoặc kéo tăng sáng.
   'exif', 'revealOverlay', 'inspectable',
 ]);

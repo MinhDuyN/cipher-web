@@ -132,6 +132,8 @@ export interface SessionStats {
 }
 
 export interface SessionGameFlow {
+  /** Danh hiệu cao nhất của riêng vụ này, khi người chơi không phải điều tra viên. */
+  readonly topRankTitle?: string;
   readonly stage: number;
   readonly stageTitle: string;
   readonly stageLeadIn?: string | null;
@@ -1036,6 +1038,7 @@ export function mapServerViewToPlayerSessionBundle(
       progress: v.progress,
       ...(v.stats ? { stats: v.stats } : {}),
       intro: v.case.intro,
+      ...(v.case.topRankTitle ? { topRankTitle: v.case.topRankTitle } : {}),
       uiAssets: v.case.uiAssets,
       recaps: v.recaps,
       ending: v.ending,

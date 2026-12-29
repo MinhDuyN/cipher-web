@@ -5,11 +5,11 @@ const BASE =
 
 const VARIANTS: Record<ButtonVariant, string> = {
   // Thao tác chính của màn hình, tối đa một nút.
-  primary: 'border border-brass bg-brass px-5 py-2.5 text-on-brass enabled:hover:bg-brass-soft [a&]:hover:bg-brass-soft',
+  primary: 'border border-accent bg-accent px-5 py-2.5 text-on-accent enabled:hover:bg-accent-soft [a&]:hover:bg-accent-soft',
   // Quyết định không quay lại: gửi câu trả lời, kết luận.
   seal: 'border border-seal bg-seal px-5 py-2.5 text-on-seal enabled:hover:bg-seal-hover [a&]:hover:bg-seal-hover',
   secondary:
-    'border border-control bg-transparent px-5 py-2.5 text-ink-primary enabled:hover:border-brass enabled:hover:bg-slate-hover [a&]:hover:border-brass [a&]:hover:bg-slate-hover',
+    'border border-control bg-transparent px-5 py-2.5 text-ink-primary enabled:hover:border-accent enabled:hover:bg-slate-hover [a&]:hover:border-accent [a&]:hover:bg-slate-hover',
   danger: 'border border-danger/60 bg-transparent px-4 py-2.5 text-danger enabled:hover:bg-danger/10',
   ghost: 'px-4 py-2.5 text-ink-secondary enabled:hover:bg-slate-hover enabled:hover:text-ink-primary',
   icon: 'min-w-11 shrink-0 text-ink-secondary enabled:hover:bg-slate-hover enabled:hover:text-ink-primary',

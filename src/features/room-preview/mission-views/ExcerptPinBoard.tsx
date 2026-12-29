@@ -14,7 +14,7 @@ interface ExcerptPinBoardProps {
 export function ExcerptPinBoard({ name, excerpts, value, onChange }: ExcerptPinBoardProps) {
   return (
     <fieldset className="studio-board-texture rounded-[8px] border border-hairline-strong p-4">
-      <legend className="mb-3 rounded bg-obsidian px-2 py-0.5 text-sm font-semibold text-brass-soft">
+      <legend className="mb-3 rounded bg-obsidian px-2 py-0.5 text-sm font-semibold text-accent-soft">
         Chọn một trích đoạn
       </legend>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -26,7 +26,7 @@ export function ExcerptPinBoard({ name, excerpts, value, onChange }: ExcerptPinB
               key={excerpt.id}
               className={[
                 'group relative block cursor-pointer rounded-[3px] bg-paper px-4 pt-6 pb-4 text-paper-ink shadow-paper transition-transform duration-150',
-                selected ? 'scale-[1.01] rotate-0 ring-2 ring-paper-stamp' : `${tilt} hover:-translate-y-0.5 hover:ring-2 hover:ring-brass`,
+                selected ? 'scale-[1.01] rotate-0 ring-2 ring-paper-stamp' : `${tilt} hover:-translate-y-0.5 hover:ring-2 hover:ring-accent`,
               ].join(' ')}
             >
               <input

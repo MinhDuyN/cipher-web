@@ -1,3 +1,6 @@
+import { AssetImage } from '@/components/ui/AssetImage';
+import type { PlayerAssetRef } from '@/types/domain';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { ht } from '../evidence-templates/highlight';
 import { MessageBody, senderOf } from '../evidence-templates/Messages';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
@@ -5,7 +8,16 @@ import { readPhoneClock } from '../evidence-templates/phoneDates';
 const initialOf = (name: string) => name.replace(/^nhóm\s+/i, '').trim().charAt(0).toUpperCase();
 
 /** Tin nhắn mở trên máy tính: danh sách bên trái, cuộc trò chuyện bên phải. */
-export function ChatDesktopApp({ data }: { data: any }) {
+export function ChatDesktopApp({
+  data,
+  assets = [],
+  bare = false,
+}: {
+  data: any;
+  assets?: readonly PlayerAssetRef[];
+  /** Cửa sổ đã có danh sách trò chuyện riêng. */
+  bare?: boolean;
+}) {
   const chat = data?.data?.chat ?? data?.chat ?? {};
   const blocks: any[] = Array.isArray(chat.blocks) ? chat.blocks : [];
   const captured = readPhoneClock(chat.captured, chat.fullDates === true);
@@ -19,7 +31,7 @@ export function ChatDesktopApp({ data }: { data: any }) {
 
   return (
     <div className="flex h-full min-h-0 bg-white font-sans text-base leading-6 text-[#1c2430]">
-      <aside className="hidden w-[260px] shrink-0 flex-col border-r border-[#d9dee6] bg-[#f4f6f9] lg:flex">
+      <aside className={`hidden w-[260px] shrink-0 flex-col border-r border-[#d9dee6] bg-[#f4f6f9] ${bare ? '' : 'lg:flex'}`}>
         <p className="px-4 pt-4 text-xl leading-7 font-bold">Đoạn chat</p>
         {chat.me && <p className="px-4 text-sm leading-5 text-[#4a5666]">{ht(chat.me)}</p>}
         <div className="m-2 flex items-center gap-3 rounded-[10px] bg-[#dbe8fb] p-2.5">
@@ -35,7 +47,7 @@ export function ChatDesktopApp({ data }: { data: any }) {
           {avatar}
           <div className="min-w-0">
             <h2 className="leading-6 font-bold">{ht(contact)}</h2>
-            <p className="text-sm leading-5 text-[#4a5666]">{ht(captured?.note ?? chat.sub)}</p>
+            <p className="text-sm leading-5 text-[#4a5666]">{ht(bare ? chat.sub : captured?.note ?? chat.sub)}</p>
           </div>
         </header>
         <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 py-4 sm:px-6">
@@ -53,6 +65,7 @@ export function ChatDesktopApp({ data }: { data: any }) {
             }
             const isMe = block.from === 'me';
             const sender = senderOf(block);
+            const image = block.attachmentEvidenceId ? assets[0] : undefined;
             return (
               <div key={index} className={`flex items-end gap-2 ${isMe ? 'justify-end' : ''}`}>
                 {!isMe && (
@@ -61,7 +74,18 @@ export function ChatDesktopApp({ data }: { data: any }) {
                   </span>
                 )}
                 <div className={`max-w-[min(520px,78%)] rounded-[18px] px-4 py-2 ${isMe ? 'bg-[#1a66d6] text-white' : 'bg-[#e9ecf1]'}`}>
-                  <MessageBody block={block} quoteClass={isMe ? 'border-white bg-white/15' : 'border-[#1a66d6] bg-black/5'} />
+                  <MessageBody
+                    block={image ? { ...block, photo: undefined } : block}
+                    quoteClass={isMe ? 'border-white bg-white/15' : 'border-[#1a66d6] bg-black/5'}
+                  />
+                  {image && (
+                    <AssetImage
+                      src={getValidatedAssetDeliveryUrl(image)}
+                      alt={block.photo ?? 'Ảnh được gửi trong tin nhắn'}
+                      className="my-1.5 block w-[360px] max-w-full rounded-lg"
+                      fallback={<p className="my-1.5 rounded-lg border border-current/30 px-3 py-4 text-sm leading-5">{ht(block.photo ?? 'Ảnh đính kèm không khả dụng')}</p>}
+                    />
+                  )}
                   <p className={`text-[13px] leading-[18px] tabular-nums ${isMe ? 'text-right text-white/90' : 'text-[#4a5666]'}`}>
                     {ht(block.time)}
                   </p>

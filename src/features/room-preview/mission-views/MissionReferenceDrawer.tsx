@@ -90,7 +90,7 @@ export function MissionReferenceDrawer({
             {listVisible ? 'Đang mở mục lục' : 'Mục lục'}
           </Button>
           {currentItem && !listVisible && (
-            <span className="truncate font-mono text-xs text-brass-soft">
+            <span className="truncate font-mono text-xs text-accent-soft">
               {currentItem.code}
             </span>
           )}
@@ -130,7 +130,7 @@ export function MissionReferenceDrawer({
       </div>
 
       {sealedFoldersCount > 0 && (
-        <p className="flex items-center gap-2 border-b border-hairline bg-[#261f16] px-3 py-1.5 text-xs text-brass-soft">
+        <p className="flex items-center gap-2 border-b border-hairline bg-[#261f16] px-3 py-1.5 text-xs text-accent-soft">
           <PackageOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Trên bàn còn {sealedFoldersCount} túi giấy kraft chưa bóc niêm phong.
         </p>
@@ -168,7 +168,7 @@ export function MissionReferenceDrawer({
                       className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-slate-hover"
                     >
                       <span className="min-w-0">
-                        <span className="mr-2 font-mono text-xs text-brass-soft">{item.code}</span>
+                        <span className="mr-2 font-mono text-xs text-accent-soft">{item.code}</span>
                         <span className="text-sm text-ink-primary">{item.title}</span>
                       </span>
                       {isSelected && (
@@ -187,8 +187,8 @@ export function MissionReferenceDrawer({
         <>
           <div className="min-h-0 flex-1 overflow-y-auto p-3">
             <header className="mb-3 border-b border-hairline pb-2">
-              <p className="font-mono text-xs text-brass-soft">{currentItem.code}</p>
-              <h3 className="font-serif text-base font-semibold text-ink-primary">
+              <p className="font-mono text-xs text-accent-soft">{currentItem.code}</p>
+              <h3 className="font-display text-base font-semibold text-ink-primary">
                 {currentItem.title}
               </h3>
             </header>

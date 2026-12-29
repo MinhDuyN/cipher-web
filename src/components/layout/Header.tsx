@@ -24,7 +24,9 @@ export function Header() {
           onClick={() => setMenuOpen(false)}
           aria-current={current ? 'page' : undefined}
           className={`inline-flex min-h-11 items-center text-[15px] font-medium transition-colors ${
-            current ? 'text-brass-soft' : 'text-ink-secondary hover:text-ink-primary'
+            current
+              ? 'text-ink-primary underline decoration-marker decoration-4 underline-offset-8'
+              : 'text-ink-secondary hover:text-ink-primary'
           }`}
         >
           {label}
@@ -34,7 +36,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-hairline bg-obsidian">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" aria-label="Cipher, về trang chủ">
           <CipherLogo />
         </Link>

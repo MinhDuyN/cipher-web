@@ -258,7 +258,7 @@ export function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
               key={index}
               points={cameraSector(camera, Math.max(width, height) * 1.4)}
               strokeWidth={unit}
-              className="fill-brass/25 stroke-brass-muted"
+              className="fill-accent/25 stroke-accent-muted"
             />
           ))}
           {shownFurniture.map((item, index) => (
@@ -318,7 +318,7 @@ export function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
                 cy={y}
                 r={6 * unit}
                 strokeWidth={unit}
-                className="fill-brass-muted stroke-paper-ink"
+                className="fill-accent-muted stroke-paper-ink"
               />
             );
           })}
@@ -390,7 +390,7 @@ export function FloorPlan({ data, docCode }: { data: any; docCode?: string }) {
           </LegendItem>
         ))}
         {cameras.length > 0 && (
-          <LegendItem mark={<span className="h-3.5 w-3.5 rounded-full border border-paper-ink bg-brass-muted" />}>
+          <LegendItem mark={<span className="h-3.5 w-3.5 rounded-full border border-paper-ink bg-accent-muted" />}>
             {ht('Camera và vùng quay')}
           </LegendItem>
         )}

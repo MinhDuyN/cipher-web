@@ -24,6 +24,7 @@
     "react-router-dom": "^7.6.0"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/be-vietnam-pro": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/noto-serif": "^5.3.1",

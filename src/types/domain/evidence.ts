@@ -43,6 +43,33 @@ export interface PlayerDevice {
   device: DeviceKind;
   description?: string;
   locked: boolean;
+  /** Máy chứa mục này, ví dụ hộp thư nằm trong laptop. */
+  within?: string;
+  /** Ứng dụng của mục nằm trong máy khác, để biết đặt ổ khóa vào đâu. */
+  app?: DeviceApp;
+  /** Mục còn khóa mà vụ án chưa tới lúc mở được. */
+  pending?: boolean;
+  /** Có thì máy hiện như Windows; không có thì dùng màn hình máy tính chung. */
+  desktop?: DesktopSetup;
+}
+
+export interface DesktopNotice {
+  stage: number;
+  app: DeviceApp;
+  /** Dạng "05/12/2026 21:14". */
+  at: string;
+  title: string;
+  text: string;
+  evidence?: string;
+}
+
+export interface DesktopSetup {
+  user: string;
+  wallpaper?: string;
+  clock?: string;
+  goals: string[];
+  stage: number;
+  notices: DesktopNotice[];
 }
 
 /** Per-session player interaction state for an evidence item. */

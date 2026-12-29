@@ -1,0 +1,95 @@
+{
+  "id": "EV012",
+  "mau": "mau-don-thuoc-benh-an",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "title",
+          "text": "PHÒNG KHÁM ĐA KHOA AN LÀNH",
+          "sub": "Phường Long Thủy, An Giang · Phiếu khám"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Họ tên",
+              "Trần Khánh Thư · Năm sinh: 1994 · Điện thoại: 0900 000 021"
+            ],
+            [
+              "Ngày khám",
+              "Chủ nhật, 02/11/2025, 15:20"
+            ],
+            [
+              "Lý do tới khám",
+              "Trượt chân ở cầu thang nhà kho nơi làm việc lúc khiêng thùng hồ sơ, chống tay trái xuống nền"
+            ],
+            [
+              "Khám",
+              "Cổ tay trái sưng, bầm tím mặt trong. Cử động đau. Không gãy xương"
+            ],
+            [
+              "Chẩn đoán",
+              "Bong gân cổ tay trái"
+            ],
+            [
+              "Xử trí",
+              "Chườm lạnh. Tháo nhẫn ngón áp út tay trái vì ngón sưng, giao lại người bệnh giữ. Từ ngày thứ ba băng thun cổ tay, thay băng mỗi ngày, trong hai tuần"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Thuốc"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Thuốc",
+              "Số lượng",
+              "Cách dùng"
+            ],
+            [
+              "Thuốc giảm đau, kháng viêm",
+              "10 viên",
+              "Ngày 2 lần sau ăn"
+            ],
+            [
+              "Gel bôi giảm sưng",
+              "1 tuýp",
+              "Ngày 3 lần, không bôi chỗ trầy"
+            ]
+          ]
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Người đưa tới",
+              "Lê Hữu Toàn, đồng nghiệp"
+            ],
+            [
+              "Chi phí",
+              "385.000đ"
+            ],
+            [
+              "Hẹn tái khám",
+              "16/11/2025"
+            ]
+          ]
+        },
+        {
+          "t": "sign",
+          "who": [
+            "Bác sĩ Nguyễn Thị Thu Sương"
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Ghi tay ở góc phiếu: “Chị Hai nói để chị trả, khỏi làm bảo hiểm. Thôi cứ giữ.”"
+        }
+      ]
+    ]
+  }
+}

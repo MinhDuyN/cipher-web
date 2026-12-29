@@ -1,0 +1,104 @@
+{
+  "id": "EV025",
+  "mau": "mau-giay-to-co-quan",
+  "url": "tankinhxang.example/thong-bao",
+  "data": {
+    "pages": [
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "ỦY BAN NHÂN DÂN XÃ TÂN KINH XÁNG"
+          ],
+          "date": "Ngày 13/11/2025"
+        },
+        {
+          "t": "title",
+          "text": "Thông báo",
+          "sub": "Về việc đóng cống nội đồng"
+        },
+        {
+          "t": "p",
+          "text": "Do vỡ đê ở phường Long Thủy, nước theo kinh nội đồng đổ về xã. Xã đóng cống số 2 và số 3 từ 06:00. Bà con không cho ghe xuồng qua lại khu vực cống."
+        }
+      ],
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "ỦY BAN NHÂN DÂN XÃ TÂN KINH XÁNG",
+            "Số: 47/TB-UBND"
+          ],
+          "date": "Ngày 18/11/2025"
+        },
+        {
+          "t": "title",
+          "text": "Thông báo",
+          "sub": "Về việc tìm thân nhân"
+        },
+        {
+          "t": "p",
+          "text": "Khoảng 07:00 ngày 15/11/2025, người dân phát hiện thi thể một phụ nữ ở kinh nội đồng, gần cống số 2."
+        },
+        {
+          "t": "h",
+          "text": "Đặc điểm nhận dạng"
+        },
+        {
+          "t": "p",
+          "text": "- Khoảng 35 đến 45 tuổi, cao khoảng 1m57, tóc dài"
+        },
+        {
+          "t": "p",
+          "text": "- Mặc áo mưa nhựa màu xanh dương, loại mỏng"
+        },
+        {
+          "t": "p",
+          "text": "- Cổ tay phải đeo vòng chỉ đỏ, có một hạt gỗ khắc chữ V"
+        },
+        {
+          "t": "p",
+          "text": "- Cổ tay trái quấn băng thun"
+        },
+        {
+          "t": "p",
+          "text": "- Không có giấy tờ, không có điện thoại"
+        },
+        {
+          "t": "p",
+          "text": "Do ngâm nước lâu, không lấy được dấu vân tay rõ. Cơ quan chức năng đã lưu mẫu để đối chiếu."
+        },
+        {
+          "t": "p",
+          "text": "Xã đã tổ chức an táng ngày 17/11/2025 tại nghĩa trang xã, bia ghi \"Vô danh, nữ\"."
+        },
+        {
+          "t": "p",
+          "text": "Ai là thân nhân hoặc biết thông tin, xin liên hệ Công an xã Tân Kinh Xáng."
+        },
+        {
+          "t": "p",
+          "text": "Ghi chú vị trí: xã Tân Kinh Xáng cách nơi vỡ đê khoảng 14 km, theo đường kinh."
+        }
+      ],
+      [
+        {
+          "t": "letterhead",
+          "left": [
+            "ỦY BAN NHÂN DÂN XÃ TÂN KINH XÁNG"
+          ],
+          "date": "Ngày 21/11/2025"
+        },
+        {
+          "t": "title",
+          "text": "Thông báo",
+          "sub": "Về việc nhận lại tài sản trôi"
+        },
+        {
+          "t": "p",
+          "text": "Xã đang giữ hai xuồng nhỏ, một bình gas và một con heo đất còn nguyên. Chủ nhân tới nhận, tả đúng thì lấy về."
+        }
+      ]
+    ]
+  }
+}

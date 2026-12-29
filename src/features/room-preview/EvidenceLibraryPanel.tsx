@@ -101,7 +101,7 @@ export function EvidenceLibraryPanel({
         {progress && progress.total > 0 && (
           <p className="flex items-center justify-between rounded-md border border-hairline bg-obsidian px-3 py-2 text-sm text-ink-secondary">
             <span>Tiến độ đọc hồ sơ</span>
-            <span className="font-mono font-semibold text-brass-soft">
+            <span className="font-mono font-semibold text-accent-soft">
               Đã xem {progress.viewed}/{progress.total} tài liệu
             </span>
           </p>
@@ -109,7 +109,7 @@ export function EvidenceLibraryPanel({
 
         {sealedFolders.length > 0 && onOpenSealedFolder && (
           <section aria-label="Túi hồ sơ chưa bóc" className="space-y-2">
-            <h3 className="text-xs font-semibold tracking-wide text-brass-soft uppercase">
+            <h3 className="text-xs font-semibold tracking-wide text-accent-soft uppercase">
               Túi giấy chưa bóc ({sealedFolders.length})
             </h3>
             {sealedFolders.map((folder) => (
@@ -117,13 +117,13 @@ export function EvidenceLibraryPanel({
                 key={folder.id}
                 type="button"
                 onClick={() => onOpenSealedFolder(folder.id)}
-                className="kraft-pouch flex w-full items-center justify-between gap-3 rounded-[6px] border border-[#846437] px-3 py-2.5 text-left text-[#21180d] transition-transform hover:-translate-y-0.5 hover:ring-2 hover:ring-brass"
+                className="kraft-pouch flex w-full items-center justify-between gap-3 rounded-[6px] border border-[#846437] px-3 py-2.5 text-left text-[#21180d] transition-transform hover:-translate-y-0.5 hover:ring-2 hover:ring-accent"
               >
                 <span className="min-w-0">
                   <span className="block font-mono text-xs font-bold text-[#4f3818]">
                     {folder.code} · {folder.sealed} tài liệu
                   </span>
-                  <span className="block truncate font-serif text-[15px] font-bold">
+                  <span className="block truncate font-display text-[15px] font-bold">
                     {folder.title}
                   </span>
                 </span>
@@ -161,7 +161,7 @@ export function EvidenceLibraryPanel({
               className={[
                 'min-h-11 rounded-md px-2 text-sm font-medium transition-colors',
                 filter === key
-                  ? 'bg-brass text-on-brass'
+                  ? 'bg-accent text-on-accent'
                   : 'text-ink-secondary hover:bg-slate-hover hover:text-ink-primary',
               ].join(' ')}
             >
@@ -185,7 +185,7 @@ export function EvidenceLibraryPanel({
                 <h3
                   className={[
                     'text-sm font-semibold',
-                    section.key === 'new' ? 'text-brass-soft' : 'text-ink-muted',
+                    section.key === 'new' ? 'text-accent-soft' : 'text-ink-muted',
                   ].join(' ')}
                 >
                   {section.label} ({section.items.length})
@@ -244,8 +244,8 @@ function LibraryRow({ item, isNew, isOnBoard, pick, onOpenViewer, onTogglePin }:
   return (
     <li
       className={[
-        'group relative flex items-stretch rounded-[10px] border bg-slate-panel transition-colors hover:border-brass',
-        pick ? 'hover:bg-slate-hover hover:outline-2 hover:outline-brass' : '',
+        'group relative flex items-stretch rounded-[10px] border bg-slate-panel transition-colors hover:border-accent',
+        pick ? 'hover:bg-slate-hover hover:outline-2 hover:outline-accent' : '',
         isNew ? 'new-flash border-danger' : 'border-hairline',
       ].join(' ')}
     >
@@ -273,7 +273,7 @@ function LibraryRow({ item, isNew, isOnBoard, pick, onOpenViewer, onTogglePin }:
               className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold transition-colors ${
                 pick === 'chosen'
                   ? 'bg-success text-obsidian'
-                  : 'border border-brass text-brass-soft group-hover:bg-brass group-hover:text-on-brass'
+                  : 'border border-accent text-accent-soft group-hover:bg-accent group-hover:text-on-accent'
               }`}
             >
               {pick === 'chosen' ? (
@@ -297,7 +297,7 @@ function LibraryRow({ item, isNew, isOnBoard, pick, onOpenViewer, onTogglePin }:
           onClick={() => onTogglePin(item.id)}
           aria-label={`Ghim ${item.title} lên bảng`}
           title="Ghim lên bảng"
-          className="flex w-12 shrink-0 items-center justify-center rounded-r-[10px] border-l border-hairline text-ink-secondary transition-colors hover:bg-slate-hover hover:text-brass"
+          className="flex w-12 shrink-0 items-center justify-center rounded-r-[10px] border-l border-hairline text-ink-secondary transition-colors hover:bg-slate-hover hover:text-accent"
         >
           <Pin className="h-5 w-5" aria-hidden="true" />
         </button>

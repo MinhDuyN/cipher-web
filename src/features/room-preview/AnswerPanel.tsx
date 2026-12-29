@@ -108,8 +108,8 @@ function ChoiceGroup({
             className={[
               'flex min-h-12 cursor-pointer items-start gap-3 rounded-[10px] border px-4 py-3 text-base leading-6 transition-colors',
               value === option.id
-                ? 'border-brass bg-brass/15 text-ink-primary'
-                : 'border-hairline-strong bg-charcoal text-ink-primary hover:border-brass',
+                ? 'border-accent bg-accent/15 text-ink-primary'
+                : 'border-hairline-strong bg-charcoal text-ink-primary hover:border-accent',
             ].join(' ')}
           >
             <input
@@ -118,7 +118,7 @@ function ChoiceGroup({
               value={option.id}
               checked={value === option.id}
               onChange={() => onChange(option.id)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-brass"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
             />
             <span>
               {option.label}
@@ -304,7 +304,7 @@ export function AnswerPanel({
     status = (
       <p
         role="status"
-        className="checking-scan rounded-md border border-brass/50 bg-obsidian px-3 py-2 text-center font-medium text-brass-soft"
+        className="checking-scan rounded-md border border-accent/50 bg-obsidian px-3 py-2 text-center font-medium text-accent-soft"
       >
         Đã tiếp nhận báo cáo · Đang đối chiếu hồ sơ…
       </p>
@@ -313,11 +313,11 @@ export function AnswerPanel({
     status = (
       <div
         role="alert"
-        className="flex items-start gap-2.5 rounded-md border border-brass/70 bg-brass/10 px-3.5 py-2.5 text-ink-primary"
+        className="flex items-start gap-2.5 rounded-md border border-accent/70 bg-accent/10 px-3.5 py-2.5 text-ink-primary"
       >
-        <MessageSquareWarning className="mt-0.5 h-5 w-5 shrink-0 text-brass" aria-hidden="true" />
+        <MessageSquareWarning className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="font-semibold text-brass-soft">Xác nhận khóa hồ sơ?</p>
+          <p className="font-semibold text-accent-soft">Xác nhận khóa hồ sơ?</p>
           <p className="text-sm text-ink-secondary">
             Kết luận này sẽ khép lại vụ án và không thể sửa. Bấm <strong>Xác nhận khóa hồ sơ</strong> nếu bạn đã chắc chắn.
           </p>
@@ -422,7 +422,7 @@ export function AnswerPanel({
                     </span>
                     <span>
                       Đang có{' '}
-                      <span className="font-mono font-semibold text-brass-soft">
+                      <span className="font-mono font-semibold text-accent-soft">
                         {score.toLocaleString('vi-VN')}
                       </span>{' '}
                       điểm
@@ -459,19 +459,19 @@ export function AnswerPanel({
                 <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                 Nhận định đã được xác nhận
               </p>
-              <span className="ev-seal -rotate-3 rounded-[3px] border-2 border-success px-2.5 py-0.5 font-serif text-xs font-bold tracking-widest text-success uppercase">
+              <span className="ev-seal -rotate-3 rounded-[3px] border-2 border-success px-2.5 py-0.5 font-display text-xs font-bold tracking-widest text-success uppercase">
                 Trùng khớp
               </span>
             </div>
-            <p className="font-serif text-lg leading-[30px] whitespace-pre-line text-ink-primary">
+            <p className="font-display text-lg leading-[30px] whitespace-pre-line text-ink-primary">
               {verifiedExplain}
             </p>
           </div>
         ) : (
           <div className="space-y-6">
             {task.statement && (
-              <blockquote className="rounded-[10px] border border-brass/50 bg-obsidian p-4">
-                <p className="text-sm text-brass-soft">
+              <blockquote className="rounded-[10px] border border-accent/50 bg-obsidian p-4">
+                <p className="text-sm text-accent-soft">
                   Lời khai {task.statement.index}/{task.statement.count} · {task.statement.source}
                 </p>
                 <p className="mt-2 text-base leading-[26px] text-ink-primary">“{task.statement.text}”</p>

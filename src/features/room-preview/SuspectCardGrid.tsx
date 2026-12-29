@@ -65,7 +65,7 @@ export function SuspectCardGrid({
                 'group relative cursor-pointer rounded-[3px] bg-paper-white p-2 pb-3 text-center text-paper-ink shadow-paper transition-all duration-150',
                 selected
                   ? '-rotate-1 scale-[1.02] ring-4 ring-seal'
-                  : `${idleTilt} hover:-translate-y-0.5 hover:ring-2 hover:ring-brass`,
+                  : `${idleTilt} hover:-translate-y-0.5 hover:ring-2 hover:ring-accent`,
               ].join(' ')}
             >
               <input

@@ -5,7 +5,7 @@ import { buttonClasses } from '@/components/ui/buttonClasses';
 export function NotFoundPage() {
   return (
     <section className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
-      <h1 className="font-serif text-[28px] leading-9 font-semibold text-ink-primary">
+      <h1 className="font-display text-[28px] leading-9 font-semibold text-ink-primary">
         Không tìm thấy trang
       </h1>
       <p className="mt-3 text-base leading-[26px] text-ink-secondary">

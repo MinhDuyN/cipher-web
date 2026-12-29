@@ -143,7 +143,7 @@ export function GuidedTour({ onFinish }: { onFinish: () => void }) {
         <div
           aria-hidden="true"
           style={layout.box}
-          className="pointer-events-none absolute rounded-xl shadow-[0_0_0_2px_var(--color-brass),0_0_24px_4px_rgb(208_168_92/0.45),0_0_0_200vmax_rgb(8_7_6/0.82)] transition-all duration-300 ease-out motion-reduce:transition-none"
+          className="pointer-events-none absolute rounded-xl shadow-[0_0_0_2px_var(--color-accent),0_0_24px_4px_rgb(208_168_92/0.45),0_0_0_200vmax_rgb(8_7_6/0.82)] transition-all duration-300 ease-out motion-reduce:transition-none"
         />
       )}
       <div
@@ -157,10 +157,10 @@ export function GuidedTour({ onFinish }: { onFinish: () => void }) {
         className="absolute rounded-[10px] border border-hairline-strong bg-slate-panel p-5 shadow-dialog outline-none"
       >
         <div aria-live="polite">
-          <p className="text-xs font-medium text-brass-soft">
+          <p className="text-xs font-medium text-accent-soft">
             Bước {index + 1}/{STEPS.length}
           </p>
-          <h2 id={titleId} className="mt-0.5 font-serif text-xl leading-7 font-semibold text-ink-primary">
+          <h2 id={titleId} className="mt-0.5 font-display text-xl leading-7 font-semibold text-ink-primary">
             {step.title}
           </h2>
           <p id={bodyId} className="mt-1.5 text-base leading-[26px] text-ink-secondary">

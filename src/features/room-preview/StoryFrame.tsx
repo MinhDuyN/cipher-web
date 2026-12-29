@@ -43,10 +43,10 @@ export function StoryFrame({ eyebrow, title, asset, onEscape, children, footer }
       <div className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto [mask-image:linear-gradient(to_top,transparent,black_24px)]">
         <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-end px-4 pt-12 pb-6 sm:px-6">
           <div className="story-scrim">
-            <p className="text-sm leading-[22px] font-medium text-brass-soft">{eyebrow}</p>
+            <p className="text-sm leading-[22px] font-medium text-accent-soft">{eyebrow}</p>
             <h1
               id={titleId}
-              className="mt-1 font-serif text-[28px] leading-9 font-semibold text-balance"
+              className="mt-1 font-display text-[28px] leading-9 font-semibold text-balance"
             >
               {title}
             </h1>

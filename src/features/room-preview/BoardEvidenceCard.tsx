@@ -52,16 +52,6 @@ export const BOARD_CARD_WIDTH = 272;
 export const BOARD_CARD_HEIGHT = 328;
 export const BOARD_CHARACTER_CARD_HEIGHT = 282;
 
-function Pushpin() {
-  return (
-    <span
-      className="pointer-events-none absolute -top-2 left-1/2 z-30 h-[18px] w-[18px] -translate-x-1/2 rounded-full border border-[#7a130e]/70 shadow-[0_4px_8px_rgb(0_0_0/0.65)]"
-      style={{ background: 'radial-gradient(circle at 34% 30%, #ff857a 0%, #dc2f26 52%, #86150f 100%)' }}
-      aria-hidden="true"
-    />
-  );
-}
-
 function BoardEvidenceCardInner({
   item,
   sessionState,
@@ -95,10 +85,10 @@ function BoardEvidenceCardInner({
     pick === 'chosen'
       ? 'ring-4 ring-success'
       : pick
-        ? 'ring-2 ring-brass/60 group-hover:ring-4 group-hover:ring-brass group-focus-visible:ring-4 group-focus-visible:ring-brass'
+        ? 'ring-2 ring-accent/60 group-hover:ring-4 group-hover:ring-accent group-focus-visible:ring-4 group-focus-visible:ring-accent'
       : isLinkSource || isSelected
-      ? 'ring-4 ring-brass'
-      : 'ring-1 ring-black/20 group-hover:ring-2 group-hover:ring-brass',
+      ? 'ring-4 ring-accent'
+      : 'ring-1 ring-black/20 group-hover:ring-2 group-hover:ring-accent',
   ].join(' ');
 
   const newTag = isNew && (
@@ -236,9 +226,9 @@ function BoardEvidenceCardInner({
         isLinkSource || isSelected ? 'z-20' : 'z-10 hover:z-30',
       ].join(' ')}
     >
-      <Pushpin />
+      <span className="pushpin" aria-hidden="true" />
       {isLinkSource && (
-        <span className="pointer-events-none absolute top-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-brass px-3 py-1 text-sm font-semibold whitespace-nowrap text-on-brass shadow-card">
+        <span className="pointer-events-none absolute top-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-sm font-semibold whitespace-nowrap text-on-accent shadow-card">
           <Link2 className="h-4 w-4" aria-hidden="true" />
           Thẻ thứ nhất
         </span>
@@ -249,7 +239,7 @@ function BoardEvidenceCardInner({
             'pointer-events-none absolute top-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-base font-semibold whitespace-nowrap shadow-dialog transition-opacity duration-150',
             pick === 'chosen'
               ? 'bg-success text-obsidian'
-              : 'bg-brass text-on-brass opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100',
+              : 'bg-accent text-on-accent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100',
           ].join(' ')}
         >
           {pick === 'chosen' ? (

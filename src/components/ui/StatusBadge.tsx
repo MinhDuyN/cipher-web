@@ -2,7 +2,7 @@ import type { CaseStatus } from '@/types/case';
 
 const STATUS: Record<CaseStatus, { label: string; tone: string }> = {
   available: { label: 'Đang mở', tone: 'border-status-open/50 text-status-open' },
-  preview: { label: 'Xem trước', tone: 'border-brass/50 text-brass-soft' },
+  preview: { label: 'Xem trước', tone: 'border-accent/50 text-accent-soft' },
   coming_soon: { label: 'Sắp ra mắt', tone: 'border-control text-ink-secondary' },
 };
 

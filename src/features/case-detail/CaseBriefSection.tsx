@@ -4,7 +4,7 @@ interface CaseBriefSectionProps {
   caseDetail: CaseDetail;
 }
 
-const HEADING = 'font-serif text-[22px] leading-[30px] font-semibold text-ink-primary';
+const HEADING = 'font-display text-[28px] leading-[1.2] font-bold text-ink-primary sm:text-[36px]';
 
 export function CaseBriefSection({ caseDetail }: CaseBriefSectionProps) {
   const { publicBriefing, investigationScope, canonNotice } = caseDetail;
@@ -24,14 +24,14 @@ export function CaseBriefSection({ caseDetail }: CaseBriefSectionProps) {
           ))}
         </div>
         {question && (
-          <p className="mt-8 max-w-[44ch] font-serif text-2xl leading-9 font-semibold text-balance text-brass-soft">
+          <p className="mt-8 max-w-[44ch] border-t-4 border-marker pt-5 font-display text-[28px] leading-[1.3] font-bold text-balance text-ink-primary">
             {question}
           </p>
         )}
         {canonNotice && <p className="mt-8 text-sm leading-[22px] text-ink-muted">{canonNotice}</p>}
       </section>
 
-      <section className="rounded-[10px] border border-hairline bg-charcoal p-5 sm:p-6">
+      <section>
         <h2 className={HEADING}>Trong hồ sơ có</h2>
         <ul className="mt-3 divide-y divide-hairline">
           {investigationScope.map((item) => {
@@ -40,7 +40,7 @@ export function CaseBriefSection({ caseDetail }: CaseBriefSectionProps) {
             return (
               <li key={item} className="flex items-baseline gap-4 py-3.5 last:pb-0">
                 {count && (
-                  <span className="min-w-9 shrink-0 font-serif text-[28px] leading-8 font-semibold text-brass-soft">
+                  <span className="min-w-9 shrink-0 font-display text-[36px] leading-10 font-bold text-ink-primary">
                     {count}{' '}
                   </span>
                 )}

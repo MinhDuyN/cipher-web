@@ -287,7 +287,7 @@ const WAVEFORM_BARS = [
   96, 68, 44, 58, 76, 88, 52, 36, 64, 74, 46, 56, 38, 28,
 ] as const;
 const VIDEO_TOOL =
-  'inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-medium hover:border-brass hover:bg-slate-hover';
+  'inline-flex min-h-11 items-center gap-1.5 rounded-md border border-control px-3 text-sm font-medium hover:border-accent hover:bg-slate-hover';
 
 function parseTranscriptSeconds(value: string): number {
   const parts = value.split(':').map(Number);
@@ -326,10 +326,14 @@ export function AudioVideoTranscript({
   const rate = SPEED_RATES[rateIndex] ?? 1;
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
-  const playFrom = (time: string) => {
+  /** Bản nghe đã cắt bớt thì dòng ghi thêm vị trí thật (giây) ở phần tử thứ năm. */
+  const startOf = (line: unknown[] | undefined): number =>
+    typeof line?.[4] === 'number' ? line[4] : parseTranscriptSeconds(String(line?.[0] ?? ''));
+  const currentLine = currentTime > 0 ? lines.filter((line) => startOf(line) <= currentTime + 0.05).length - 1 : -1;
+
+  const playFrom = (seconds: number) => {
     const media = mediaRef.current;
     if (!media) return;
-    const seconds = parseTranscriptSeconds(time);
     media.currentTime = seconds;
     setCurrentTime(seconds);
     void media.play().catch(() => {});
@@ -387,7 +391,7 @@ export function AudioVideoTranscript({
                   Tới 1 khung
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <button type="button" onClick={toggleSlow} aria-pressed={slow} className={`${VIDEO_TOOL} aria-pressed:border-brass aria-pressed:text-brass-soft`}>
+                <button type="button" onClick={toggleSlow} aria-pressed={slow} className={`${VIDEO_TOOL} aria-pressed:border-accent aria-pressed:text-accent-soft`}>
                   Chậm 1/4
                 </button>
               </div>
@@ -411,7 +415,7 @@ export function AudioVideoTranscript({
                   type="button"
                   onClick={togglePlay}
                   aria-label={playing ? 'Tạm dừng ghi âm' : 'Phát ghi âm'}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brass/70 bg-brass/15 text-brass-soft hover:bg-brass hover:text-on-brass"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/70 bg-accent/15 text-accent-soft hover:bg-accent hover:text-on-accent"
                 >
                   {playing ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="h-5 w-5 pl-0.5" aria-hidden="true" />}
                 </button>
@@ -422,7 +426,7 @@ export function AudioVideoTranscript({
                     return (
                       <span
                         key={barIndex}
-                        className={`flex-1 rounded-full transition-colors ${active ? 'bg-brass' : 'bg-control/50'}`}
+                        className={`flex-1 rounded-full transition-colors ${active ? 'bg-accent' : 'bg-control/50'}`}
                         style={{ height: `${Math.max(18, Math.round(height * 0.85))}%` }}
                       />
                     );
@@ -445,7 +449,7 @@ export function AudioVideoTranscript({
                   type="button"
                   onClick={cycleSpeed}
                   aria-label="Tốc độ phát"
-                  className="inline-flex min-h-11 min-w-12 shrink-0 items-center justify-center rounded-md border border-control px-2 font-mono text-xs font-semibold text-brass-soft hover:border-brass hover:bg-slate-hover"
+                  className="inline-flex min-h-11 min-w-12 shrink-0 items-center justify-center rounded-md border border-control px-2 font-mono text-xs font-semibold text-accent-soft hover:border-accent hover:bg-slate-hover"
                 >
                   {rate}×
                 </button>
@@ -466,7 +470,7 @@ export function AudioVideoTranscript({
         )}
         <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm leading-[22px]">
           {[
-            ['Thời lượng', record?.dur],
+            [playable && record?.clipNote ? 'Tệp gốc dài' : 'Thời lượng', record?.dur],
             ['Nguồn', record?.device],
           ]
             .filter(([, value]) => Boolean(value))
@@ -477,6 +481,7 @@ export function AudioVideoTranscript({
               </div>
             ))}
         </dl>
+        {playable && record?.clipNote && <p className="text-sm leading-[22px] text-ink-secondary">{ht(record.clipNote)}</p>}
       </header>
       <ol className="px-2 py-2 sm:px-4">
         {lines.map((line, index) => {
@@ -484,24 +489,28 @@ export function AudioVideoTranscript({
           const speaker = String(line?.[1] ?? '');
           const isNote = Boolean(line?.[3]);
           return (
-            <li key={index} className="flex items-start gap-1 py-1.5">
+            <li
+              key={index}
+              aria-current={index === currentLine ? 'true' : undefined}
+              className={`flex items-start gap-1 rounded-md py-1.5 ${index === currentLine ? 'bg-accent/15' : ''}`}
+            >
               {/* Chỉ mốc giờ là nút, để lời thoại vẫn bôi đen và tô sáng được. */}
               {!isPreview && playable && time ? (
                 <button
                   type="button"
-                  onClick={() => playFrom(time)}
+                  onClick={() => playFrom(startOf(line))}
                   aria-label={`Phát từ ${time}`}
-                  className="-my-2 h-11 w-16 shrink-0 rounded-md font-mono text-sm text-brass-soft underline decoration-brass/50 underline-offset-4 hover:bg-slate-hover"
+                  className="-my-2 h-11 w-16 shrink-0 rounded-md font-mono text-sm text-accent-soft underline decoration-accent/50 underline-offset-4 hover:bg-slate-hover"
                 >
                   {time}
                 </button>
               ) : (
-                <span className="w-16 shrink-0 text-center font-mono text-sm leading-[26px] text-brass-soft">
+                <span className="w-16 shrink-0 text-center font-mono text-sm leading-[26px] text-accent-soft">
                   {ht(time)}
                 </span>
               )}
               <div className="min-w-0 flex-1 pr-2">
-                {speaker && <p className="text-sm leading-[26px] font-semibold text-brass-soft">{ht(speaker)}</p>}
+                {speaker && <p className="text-sm leading-[26px] font-semibold text-accent-soft">{ht(speaker)}</p>}
                 <p className={isNote ? 'text-ink-secondary italic' : ''}>{ht(line?.[2])}</p>
               </div>
             </li>

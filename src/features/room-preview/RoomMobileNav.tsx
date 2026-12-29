@@ -55,7 +55,7 @@ function NavItem({ icon: Icon, label, ariaLabel, expanded, badge = 0, attention 
       aria-expanded={expanded}
       className={[
         'relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium',
-        expanded ? 'text-brass-soft' : 'text-ink-secondary',
+        expanded ? 'text-accent-soft' : 'text-ink-secondary',
         attention ? 'new-flash z-10 rounded-md' : '',
       ].join(' ')}
     >

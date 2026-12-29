@@ -1,0 +1,64 @@
+{
+  "id": "EV014",
+  "mau": "mau-anh-hien-truong",
+  "parts": [
+    {
+      "label": "Bánh sinh nhật",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "title": "Bánh sinh nhật",
+        "time": "Đồng bộ 08/12/2026 21:20 · Ngày trong tệp: 03/12/2026",
+        "desc": "Một bàn tay phải đặt cạnh ổ bánh kem nhỏ. Tay kia lấp ló ở mép ảnh, quấn băng thun. Vy cầm máy của Thư chụp giùm.\n• Ổ bánh kem: hai cây đèn cầy hình số 3 và số 1.\n• Cổ tay phải: vòng chỉ đỏ, có một hạt gỗ khắc chữ V.\n• Mép ảnh: bàn tay trái quấn băng thun, không đeo nhẫn.\n• Mặt bàn: mấy lọ nước sơn móng tay xếp thành hàng.",
+        "tags": [
+          {
+            "n": 1,
+            "x": 25,
+            "y": 50,
+            "label": "Ổ bánh kem: hai cây đèn cầy hình số 3 và số 1."
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 50,
+            "label": "Cổ tay phải: vòng chỉ đỏ, có một hạt gỗ khắc chữ V."
+          },
+          {
+            "n": 3,
+            "x": 75,
+            "y": 50,
+            "label": "Mép ảnh: bàn tay trái quấn băng thun, không đeo nhẫn."
+          }
+        ]
+      }
+    },
+    {
+      "label": "Quán nước",
+      "mau": "mau-anh-hien-truong",
+      "data": {
+        "title": "Quán nước",
+        "time": "Đồng bộ 09/12/2026 21:11 · Ngày trong tệp: 03/12/2026",
+        "desc": "Góc quán Hiên Mưa, bàn thấp, ghế nhựa. Tường vàng sơn đều từ trên xuống tới chân tường.\n• Bức tường: sơn vàng, có một vết nứt hình chữ Y gần ổ cắm.\n• Bảng giá: \"Cà phê đá 15.000đ\".\n• Mặt bàn: hai ly nước, một ly còn nguyên.",
+        "tags": [
+          {
+            "n": 1,
+            "x": 25,
+            "y": 50,
+            "label": "Bức tường: sơn vàng, có một vết nứt hình chữ Y gần ổ cắm."
+          },
+          {
+            "n": 2,
+            "x": 50,
+            "y": 50,
+            "label": "Bảng giá: \"Cà phê đá 15.000đ\"."
+          },
+          {
+            "n": 3,
+            "x": 75,
+            "y": 50,
+            "label": "Mặt bàn: hai ly nước, một ly còn nguyên."
+          }
+        ]
+      }
+    }
+  ]
+}

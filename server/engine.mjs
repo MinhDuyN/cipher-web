@@ -36,14 +36,33 @@ const advanceTask = (c, s) => {
   return { stageCleared };
 };
 
+// Màn hình Windows chỉ được biết thông báo và việc cần làm của những chặng đã tới.
+const desktopOf = (c, s, desktop) => {
+  const clocks = desktop.clocks ?? [];
+  const clock = clocks[s.done ? c.stages.length : s.stage] ?? clocks.at(-1);
+  const goals = s.done ? [] : c.stages[s.stage]?.goals ?? [];
+  return {
+    user: desktop.user,
+    ...(desktop.wallpaper ? { wallpaper: desktop.wallpaper } : {}),
+    ...(clock ? { clock } : {}),
+    goals,
+    stage: s.stage,
+    notices: (desktop.notices ?? []).filter(notice => notice.stage <= s.stage),
+  };
+};
+
 // Folder là thiết bị vẫn phải còn sau khi đã mở hết, nên gửi riêng. Case không có thiết bị thì không có field này.
 const devicesOf = (c, s) => {
+  const hasItems = id => available(c, s).some(e => e.folder === id);
   const devices = c.folders
-    .filter(f => f.device && available(c, s).some(e => e.folder === f.id))
+    // Mục nằm trong một máy khác thì hiện biểu tượng khóa từ đầu, dù chặng sau mới có đồ bên trong.
+    .filter(f => f.device && (hasItems(f.id) || (f.within && hasItems(f.within))))
     .map(f => ({
       id: f.id, code: f.code, title: f.title, device: f.device,
       ...(f.description ? { description: f.description } : {}),
       locked: Boolean(f.password) && !s.passwords[`folder:${f.id}`],
+      ...(f.within ? { within: f.within, app: f.app, ...(hasItems(f.id) ? {} : { pending: true }) } : {}),
+      ...(f.desktop ? { desktop: desktopOf(c, s, f.desktop) } : {}),
     }));
   return devices.length > 0 ? { devices } : {};
 };
@@ -167,7 +186,10 @@ export function view(c, s) {
   const hints = t ? (st ?? t).hints ?? [] : [];
   const used = t ? s.hints[key(c, s)] ?? 0 : 0;
   return {
-    case: { id: c.id, code: c.code, title: c.title, stageCount: c.stages.length, intro: c.intro },
+    case: {
+      id: c.id, code: c.code, title: c.title, stageCount: c.stages.length, intro: c.intro,
+      ...(c.topRankTitle ? { topRankTitle: c.topRankTitle } : {}),
+    },
     stage: s.stage, score: s.score, done: s.done, lost: false, board: s.board,
     penalty: penaltyOf(c),
     stats: {

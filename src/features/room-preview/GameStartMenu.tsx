@@ -52,7 +52,7 @@ export function GameStartMenu({
       <div className="relative h-full overflow-x-hidden overflow-y-auto">
         <div className="mx-auto flex min-h-full max-w-6xl flex-col justify-end px-4 pt-12 pb-6 sm:justify-center sm:px-6 lg:px-8">
           <div className="story-scrim w-full sm:max-w-sm">
-            <h1 className="font-serif text-[30px] leading-[38px] font-semibold text-balance sm:text-[40px] sm:leading-[48px]">
+            <h1 className="font-display text-[30px] leading-[38px] font-semibold text-balance sm:text-[40px] sm:leading-[48px]">
               {lost ? 'Đã hết điểm điều tra' : title}
             </h1>
             <p className="mt-3 text-base leading-[26px] text-ink-secondary">

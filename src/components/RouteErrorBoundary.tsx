@@ -41,7 +41,7 @@ export class RouteErrorBoundary extends Component<
           <p className="text-sm font-medium text-danger">
             Lỗi hiển thị
           </p>
-          <h1 className="mt-3 font-serif text-2xl font-semibold">
+          <h1 className="mt-3 font-display text-2xl font-semibold">
             Không thể mở nội dung này
           </h1>
           <p className="mt-2 max-w-md text-sm text-ink-secondary">

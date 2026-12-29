@@ -86,7 +86,7 @@ export function ConnectionEditorModal({
                 key={preset}
                 type="button"
                 onClick={() => setLabel(preset)}
-                className="min-h-11 rounded-md border border-hairline-strong bg-charcoal px-3 py-2 text-sm text-ink-secondary transition-colors hover:border-brass hover:text-ink-primary"
+                className="min-h-11 rounded-md border border-hairline-strong bg-charcoal px-3 py-2 text-sm text-ink-secondary transition-colors hover:border-accent hover:text-ink-primary"
               >
                 {preset}
               </button>

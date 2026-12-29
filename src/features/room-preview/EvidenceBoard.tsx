@@ -752,7 +752,7 @@ export function EvidenceBoard({
               top: labelPositions[index]?.y,
               transform: `translate(-50%, -50%) scale(${labelScale})`,
             }}
-            className="absolute z-30 max-w-[220px] truncate rounded-full border border-control bg-charcoal px-3 py-0.5 text-sm leading-5 font-medium text-ink-primary shadow-card transition-colors before:absolute before:-inset-3 hover:border-brass focus-visible:z-50"
+            className="absolute z-30 max-w-[220px] truncate rounded-full border border-control bg-charcoal px-3 py-0.5 text-sm leading-5 font-medium text-ink-primary shadow-card transition-colors before:absolute before:-inset-3 hover:border-accent focus-visible:z-50"
           >
             {/* Nhãn mặc định bắt đầu bằng "Liên kết ·"; đã có dây rồi nên chỉ cần hai mã. */}
             {connection.label.replace(/^Liên kết · /, '')}
@@ -767,7 +767,7 @@ export function EvidenceBoard({
           className="pointer-events-none absolute inset-0 flex items-center justify-center p-6"
         >
           <div className="max-w-sm rounded-[10px] border border-hairline-strong bg-slate-panel p-6 text-center shadow-card">
-            <p className="font-serif text-lg leading-[26px] font-semibold text-ink-primary">
+            <p className="font-display text-lg leading-[26px] font-semibold text-ink-primary">
               Bảng chứng cứ đang trống
             </p>
             <p className="mt-2 text-base leading-[26px] text-ink-secondary">
@@ -820,7 +820,7 @@ export function EvidenceBoard({
               }}
               className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-left text-[15px] text-ink-primary hover:bg-slate-hover"
             >
-              <Icon className="h-4 w-4 text-brass" aria-hidden="true" />
+              <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
               {label}
             </button>
           ))}
@@ -887,7 +887,7 @@ export function EvidenceBoard({
               onClick={() => onOpenLockedFolder(folder.id)}
               aria-label={`Mở khóa ${folder.code}, ${folder.title}`}
             >
-              <Lock className="h-4 w-4 text-brass" aria-hidden="true" />
+              <Lock className="h-4 w-4 text-accent" aria-hidden="true" />
               {folder.code}
             </Button>
           ))}

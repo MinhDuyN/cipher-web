@@ -12,7 +12,7 @@ import { findSavedProgress } from '@/services/playerSessionRepository';
 function Notice({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
-      <h1 className="font-serif text-[28px] leading-9 font-semibold text-ink-primary">{title}</h1>
+      <h1 className="font-display text-[28px] leading-9 font-semibold text-ink-primary">{title}</h1>
       {children}
     </section>
   );
@@ -79,7 +79,7 @@ export function CaseDetailPage() {
   return (
     <>
       <CaseDetailHero {...state.data} />
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         <CaseBriefSection caseDetail={state.data.caseDetail} />
       </div>
     </>

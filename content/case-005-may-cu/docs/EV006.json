@@ -1,0 +1,194 @@
+{
+  "id": "EV006",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Anh Phong (chồng chị Thư)",
+      "sub": "Zalo của Nguyễn Hải Yên, mở trên laptop",
+      "me": "Nguyễn Hải Yên",
+      "captured": "07/12/2026 21:30",
+      "fullDates": true,
+      "battery": "74%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Thứ bảy, 05/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ em chào anh. Em tên Yên, em thấy giấy tìm người của anh trên mạng",
+          "time": "21:41"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em mới mua cái laptop cũ ở tiệm Khôi. Trong máy còn tài khoản của chị Thư",
+          "time": "21:41"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Nãy 21:14 nó hiện ra tấm hình này\n[Hình: ly cà phê]",
+          "time": "21:42"
+        },
+        {
+          "t": "sys",
+          "text": "21:42 · Cuộc gọi nhỡ từ Phong"
+        },
+        {
+          "t": "sys",
+          "text": "21:42 · Cuộc gọi nhỡ từ Phong"
+        },
+        {
+          "t": "sys",
+          "text": "21:43 · Cuộc gọi nhỡ từ Phong"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "em nghe máy dùm",
+          "time": "21:44"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "hình đó ở đâu ra",
+          "time": "21:44"
+        },
+        {
+          "t": "sys",
+          "text": "22:31 · Cuộc gọi thoại 38 phút"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh làm điện nước ở Long Thủy. anh hông có gạt em đâu",
+          "time": "22:33"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "mật khẩu của vợ anh anh đâu có biết. mười ba tháng nay anh đăng giấy hoài chớ có mở được cái gì",
+          "time": "22:34"
+        },
+        {
+          "t": "day",
+          "text": "Chủ nhật, 06/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh ơi em hỏi thiệt, hồi đó hai anh chị có giận nhau hông anh",
+          "time": "09:10"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Vợ chồng tui đâu có chuyện gì hết.",
+          "time": "09:26"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "ai nói gì với em",
+          "time": "09:27"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ hông, em hỏi vậy thôi",
+          "time": "09:30"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "nó đi mà để chiếc xe trên mặt đê. gửi nhà người quen đàng hoàng",
+          "time": "09:52"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "cái nhẫn cưới thì để lại trong hộc tủ",
+          "time": "09:53"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh nghĩ hoài hông ra",
+          "time": "09:53"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tối nay có tấm nữa nè anh\n[Hình: cửa kính xe đò]",
+          "time": "21:33"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "xe đi đâu vậy em",
+          "time": "21:33"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em chưa biết",
+          "time": "21:34"
+        },
+        {
+          "t": "day",
+          "text": "Thứ hai, 07/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "chiều em rảnh hông. anh ở quán Hiên Mưa",
+          "time": "12:05"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ 4 giờ em qua, em đem theo máy luôn",
+          "time": "12:10"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "hồi nãy anh quên. sáng 14/11 năm ngoái nó nhắn anh cái này. từ đó hông còn gì nữa\n[Hình] Vợ · Thứ sáu, 14/11/2025\n06:44 · Em xin lỗi. Em cần đi một thời gian. Anh đừng tìm.\nGửi từ máy tính",
+          "time": "18:20"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "nó hông bao giờ kêu anh là anh khơi khơi vậy",
+          "time": "18:21"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tối nay là hình biển anh ơi\n[Hình: chân trên cát]",
+          "time": "21:10"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "hồi trước nó có đi biển với con Vy một lần, về khoe hoài",
+          "time": "21:11"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "giờ còn đi biển được là còn sống",
+          "time": "21:11"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "cảm ơn em",
+          "time": "21:11"
+        }
+      ]
+    }
+  }
+}

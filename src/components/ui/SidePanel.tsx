@@ -32,8 +32,8 @@ export function SidePanel({ side, title, eyebrow, closeLabel, onClose, children,
       >
         <header className="flex items-center justify-between gap-3 border-b border-hairline py-2.5 pr-2 pl-5">
           <div className="min-w-0">
-            {eyebrow && <p className="text-xs font-medium text-brass-soft">{eyebrow}</p>}
-            <h2 id={titleId} className="font-serif text-[22px] leading-[30px] font-semibold text-ink-primary">
+            {eyebrow && <p className="text-xs font-medium text-accent-soft">{eyebrow}</p>}
+            <h2 id={titleId} className="font-display text-[22px] leading-[30px] font-semibold text-ink-primary">
               {title}
             </h2>
           </div>

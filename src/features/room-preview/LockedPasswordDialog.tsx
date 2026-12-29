@@ -77,8 +77,8 @@ export function LockedPasswordDialog({
         {description && <p className="text-[15px] leading-[22px] text-ink-secondary">{description}</p>}
 
         {hint && (
-          <div className="rounded-[10px] border border-brass/40 bg-brass/10 p-3.5 text-[15px] leading-[22px] text-ink-primary">
-            <p className="mb-1 flex items-center gap-1.5 font-mono text-xs tracking-wide text-brass uppercase">
+          <div className="rounded-[10px] border border-accent/40 bg-accent/10 p-3.5 text-[15px] leading-[22px] text-ink-primary">
+            <p className="mb-1 flex items-center gap-1.5 font-mono text-xs tracking-wide text-accent uppercase">
               <ShieldQuestion className="h-4 w-4 shrink-0" aria-hidden="true" />
               Câu hỏi bảo mật
             </p>
@@ -100,7 +100,7 @@ export function LockedPasswordDialog({
             value={value}
             onChange={(event) => onChange(event.target.value)}
             placeholder="Có thể nhập tiếng Việt có dấu hoặc không dấu..."
-            className="w-full rounded-[10px] border border-hairline-strong bg-charcoal px-4 py-3 font-mono text-base text-ink-primary placeholder:text-ink-muted focus:border-brass focus:outline-none"
+            className="w-full rounded-[10px] border border-hairline-strong bg-charcoal px-4 py-3 font-mono text-base text-ink-primary placeholder:text-ink-muted focus:border-accent focus:outline-none"
           />
           <p className="mt-1.5 text-xs text-ink-muted">
             Không phân biệt chữ hoa/thường, dấu tiếng Việt hay khoảng trắng.

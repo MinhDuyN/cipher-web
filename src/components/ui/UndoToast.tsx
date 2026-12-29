@@ -39,7 +39,7 @@ export function UndoToast({ message, onUndo, onDismiss }: UndoToastProps) {
       className="fixed inset-x-3 bottom-20 z-[75] mx-auto flex w-fit max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-[10px] border border-hairline-strong bg-slate-panel py-1 pr-1 pl-4 text-sm text-ink-primary shadow-dialog lg:bottom-6"
     >
       <span className="mr-2">{message}</span>
-      <Button variant="ghost" className="shrink-0 text-brass-soft" onClick={onUndo} title="Hoàn tác (Ctrl+Z)">
+      <Button variant="ghost" className="shrink-0 text-accent-soft" onClick={onUndo} title="Hoàn tác (Ctrl+Z)">
         <Undo2 className="h-4 w-4" aria-hidden="true" />
         Hoàn tác
       </Button>

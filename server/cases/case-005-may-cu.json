@@ -1,0 +1,1529 @@
+{
+  "id": "case-005-may-cu",
+  "code": "MC-005",
+  "title": "Máy Cũ",
+  "place": "Phường Long Thủy (hư cấu), tỉnh An Giang",
+  "public": {
+    "code": "CASE_005",
+    "title": "Máy Cũ",
+    "subtitle": "ẢNH MỚI TỪ MỘT NGƯỜI ĐÃ BIẾN MẤT",
+    "version": "1.0",
+    "status": "available",
+    "difficulty": "challenging",
+    "locationLabel": "An Giang · Việt Nam (phường hư cấu)",
+    "eraLabel": "Mùa nước nổi · Tháng 12/2026",
+    "teaser": "Bạn mua một chiếc laptop cũ. Chủ trước đã mất tích mười ba tháng, vậy mà tối nào máy cũng nhận thêm ảnh từ điện thoại của chị.",
+    "coverCaption": "Chiếc laptop cũ ở Long Thủy",
+    "coverAssetHint": "Ảnh bìa hồ sơ · 16:9",
+    "featured": false,
+    "tags": [
+      "Chơi đơn",
+      "Chơi trên màn hình laptop",
+      "Miền Tây"
+    ],
+    "estimatedDuration": "60–80 phút",
+    "publicBriefing": [
+      "Bạn là Hải Yên, 23 tuổi, mới ra trường. Mọi thứ bạn có là chiếc máy này.",
+      "Lần theo ảnh, thư, tin nhắn và ghi chú để biết chuyện gì đã xảy ra với Khánh Thư.",
+      "Cả vụ án nằm trong một chiếc laptop chạy như máy thật."
+    ],
+    "investigationScope": [
+      "4 chặng nối tiếp.",
+      "25 tài liệu nằm trong các ứng dụng của máy.",
+      "3 mật khẩu phải tự tìm ra."
+    ],
+    "publicCharacters": [
+      {
+        "id": "nv01",
+        "code": "NV01",
+        "displayName": "Trần Khánh Thư",
+        "publicRole": "Chủ cũ của chiếc máy · Kế toán",
+        "publicNote": "31 tuổi",
+        "assetNote": "Chân dung Trần Khánh Thư",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv02",
+        "code": "NV02",
+        "displayName": "Đặng Văn Phong",
+        "publicRole": "Chồng Thư · Thợ điện nước",
+        "publicNote": "34 tuổi",
+        "assetNote": "Chân dung Đặng Văn Phong",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv03",
+        "code": "NV03",
+        "displayName": "Hồ Thị Mỹ Lệ",
+        "publicRole": "Giám đốc trung tâm Nắng Mai",
+        "publicNote": "45 tuổi",
+        "assetNote": "Chân dung Hồ Thị Mỹ Lệ",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv04",
+        "code": "NV04",
+        "displayName": "Lê Hữu Toàn",
+        "publicRole": "Tài xế cũ của trung tâm",
+        "publicNote": "38 tuổi",
+        "assetNote": "Chân dung Lê Hữu Toàn",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv05",
+        "code": "NV05",
+        "displayName": "Trần Khánh Vy",
+        "publicRole": "Em gái Thư · Thợ nail",
+        "publicNote": "24 tuổi",
+        "assetNote": "Chân dung Trần Khánh Vy",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv06",
+        "code": "NV06",
+        "displayName": "Phan Đình Khôi",
+        "publicRole": "Chủ tiệm máy cũ",
+        "publicNote": "27 tuổi",
+        "assetNote": "Chân dung Phan Đình Khôi",
+        "isCanonPendingSync": false
+      },
+      {
+        "id": "nv07",
+        "code": "NV07",
+        "displayName": "Lâm Quốc Trị",
+        "publicRole": "Cán bộ điều tra",
+        "publicNote": "Cán bộ điều tra",
+        "assetNote": "Chân dung cán bộ điều tra · Lâm Quốc Trị",
+        "portraitAssetUrl": "/thamtu.jpg",
+        "isCanonPendingSync": false
+      }
+    ],
+    "playModesNotice": {
+      "supportedNow": "Có thể chơi ngay · Chơi đơn",
+      "guestNote": "Không cần đăng ký; tiến trình lưu theo phiên trình duyệt.",
+      "accountNote": "Hỗ trợ lưu tiến trình trên thiết bị hiện tại."
+    },
+    "canonNotice": "Toàn bộ nhân vật, tổ chức, phường xã và ứng dụng trong hồ sơ này đều hư cấu."
+  },
+  "startScore": 1000,
+  "penalty": {
+    "wrong": 150,
+    "wrongEvidence": 75,
+    "hint": 50
+  },
+  "topRankTitle": "Người trả lại tên",
+  "intro": [
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "Long Thủy, An Giang, tối 05/12/2026. Bạn là Hải Yên, 23 tuổi, mới ra trường. Hồi chiều bạn mua một chiếc laptop cũ giá 6.500.000đ để đi xin việc."
+    },
+    {
+      "speaker": "Khôi, tiệm máy cũ",
+      "text": "Máy này bao êm nha em. Anh dọn sạch trơn rồi, về cứ mở lên mà xài."
+    },
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "Máy chưa hề sạch. Hình nền là một cặp vợ chồng đứng trước căn nhà thuê. Tài khoản của chủ cũ vẫn còn mở, tên Trần Khánh Thư."
+    },
+    {
+      "speaker": "Thông báo trên máy",
+      "text": "21:14 · Ảnh mới từ \"Điện thoại của Thư\"."
+    },
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "Ảnh từ một chiếc điện thoại không phải của bạn. Nó vừa được gửi lên, ngay lúc này."
+    },
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "Bạn gõ tên chị lên mạng để tìm cách trả lại. Kết quả đầu tiên là một tờ giấy tìm người. Thư đã biến mất mười ba tháng."
+    },
+    {
+      "speaker": "Người dẫn chuyện",
+      "text": "Vậy ai vừa gửi tấm ảnh này?"
+    }
+  ],
+  "people": [
+    {
+      "id": "nv01",
+      "name": "Trần Khánh Thư",
+      "role": "Chủ cũ của chiếc máy · Kế toán",
+      "victim": true,
+      "suspect": false,
+      "stage": 0
+    },
+    {
+      "id": "nv02",
+      "name": "Đặng Văn Phong",
+      "role": "Chồng Thư · Thợ điện nước",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv03",
+      "name": "Hồ Thị Mỹ Lệ",
+      "role": "Giám đốc trung tâm Nắng Mai",
+      "suspect": true,
+      "stage": 1
+    },
+    {
+      "id": "nv04",
+      "name": "Lê Hữu Toàn",
+      "role": "Tài xế cũ của trung tâm",
+      "suspect": true,
+      "stage": 1
+    },
+    {
+      "id": "nv05",
+      "name": "Trần Khánh Vy",
+      "role": "Em gái Thư · Thợ nail",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv06",
+      "name": "Phan Đình Khôi",
+      "role": "Chủ tiệm máy cũ",
+      "suspect": true,
+      "stage": 0
+    },
+    {
+      "id": "nv07",
+      "name": "Lâm Quốc Trị",
+      "role": "Cán bộ điều tra",
+      "suspect": false,
+      "stage": 3
+    }
+  ],
+  "folders": [
+    {
+      "id": "characters",
+      "code": "NV",
+      "title": "Hồ sơ nhân vật"
+    },
+    {
+      "id": "may",
+      "code": "MAY",
+      "title": "Laptop cũ của Khánh Thư",
+      "device": "laptop",
+      "description": "Máy bạn mua ở tiệm Khôi chiều 05/12/2026.",
+      "desktop": {
+        "user": "Khánh Thư",
+        "wallpaper": "/textures/nen-may-cu.webp",
+        "clocks": [
+          "07/12/2026 21:35",
+          "11/12/2026 20:50",
+          "15/12/2026 21:50",
+          "16/12/2026 02:15",
+          "17/12/2026 16:20"
+        ],
+        "notices": [
+          {
+            "stage": 0,
+            "app": "photos",
+            "at": "05/12/2026 21:14",
+            "title": "Ảnh mới từ “Điện thoại của Thư”",
+            "text": "1 ảnh vừa được đồng bộ.",
+            "evidence": "ev007"
+          },
+          {
+            "stage": 0,
+            "app": "photos",
+            "at": "07/12/2026 21:08",
+            "title": "Ảnh mới từ “Điện thoại của Thư”",
+            "text": "Tối nay lại thêm 1 ảnh.",
+            "evidence": "ev007"
+          },
+          {
+            "stage": 1,
+            "app": "photos",
+            "at": "08/12/2026 21:20",
+            "title": "Ảnh mới từ “Điện thoại của Thư”",
+            "text": "1 ảnh vừa được đồng bộ.",
+            "evidence": "ev014"
+          },
+          {
+            "stage": 1,
+            "app": "photos",
+            "at": "09/12/2026 21:11",
+            "title": "Ảnh mới từ “Điện thoại của Thư”",
+            "text": "1 ảnh vừa được đồng bộ.",
+            "evidence": "ev014"
+          },
+          {
+            "stage": 2,
+            "app": "keyboard",
+            "at": "12/12/2026 04:50",
+            "title": "Có người vừa viết vào “Đi chợ”",
+            "text": "Chị ấy không lấy tiền.",
+            "evidence": "ev017"
+          },
+          {
+            "stage": 2,
+            "app": "photos",
+            "at": "13/12/2026 21:09",
+            "title": "Ảnh mới từ “Điện thoại của Thư”",
+            "text": "6 ảnh vừa được đồng bộ.",
+            "evidence": "ev018"
+          },
+          {
+            "stage": 2,
+            "app": "settings",
+            "at": "15/12/2026 10:21",
+            "title": "Đã kết nối với LE_TANG2",
+            "text": "Tự động, dùng mật khẩu đã lưu.",
+            "evidence": "ev021"
+          },
+          {
+            "stage": 3,
+            "app": "files",
+            "at": "16/12/2026 02:11",
+            "title": "Tệp mới từ “Điện thoại của Thư”",
+            "text": "Ghi_am_121125_2009.m4a, dài 25 phút.",
+            "evidence": "ev024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hopthu",
+      "code": "THU",
+      "title": "Hộp thư",
+      "device": "laptop",
+      "within": "may",
+      "app": "mail",
+      "password": "2018",
+      "description": "Tài khoản khanhthu.nangmai đã đăng xuất.",
+      "passwordHint": "Năm nước vô nhà cao nhất"
+    },
+    {
+      "id": "ghichu",
+      "code": "GHI",
+      "title": "Sổ ghi chú",
+      "device": "laptop",
+      "within": "may",
+      "app": "keyboard",
+      "lock": "password",
+      "password": "map2016",
+      "description": "Sổ riêng của Thư có mật khẩu.",
+      "passwordHint": "Gợi ý đã gửi tới hộp thư của bạn. Mật khẩu viết liền."
+    },
+    {
+      "id": "nangmai",
+      "code": "NM",
+      "title": "Nắng Mai",
+      "device": "laptop",
+      "within": "may",
+      "app": "files",
+      "password": "180625",
+      "description": "Thư mục có mật khẩu trên màn hình chính.",
+      "passwordHint": "Ngày đầu tiên chị Hai ký, đủ sáu số"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "char-nv01",
+      "code": "NV01",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Khánh Thư · Nạn nhân",
+      "summary": "31 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trần Khánh Thư · Chủ cũ của chiếc máy · Kế toán · 31 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv02",
+      "code": "NV02",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Đặng Văn Phong",
+      "summary": "34 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Đặng Văn Phong · Chồng Thư · Thợ điện nước · 34 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv03",
+      "code": "NV03",
+      "folder": "characters",
+      "stage": 1,
+      "type": "character",
+      "title": "Hồ Thị Mỹ Lệ",
+      "summary": "45 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Hồ Thị Mỹ Lệ · Giám đốc trung tâm Nắng Mai · 45 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv04",
+      "code": "NV04",
+      "folder": "characters",
+      "stage": 1,
+      "type": "character",
+      "title": "Lê Hữu Toàn",
+      "summary": "38 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Lê Hữu Toàn · Tài xế cũ của trung tâm · 38 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv05",
+      "code": "NV05",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Trần Khánh Vy",
+      "summary": "24 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Trần Khánh Vy · Em gái Thư · Thợ nail · 24 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv06",
+      "code": "NV06",
+      "folder": "characters",
+      "stage": 0,
+      "type": "character",
+      "title": "Phan Đình Khôi",
+      "summary": "27 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Phan Đình Khôi · Chủ tiệm máy cũ · 27 tuổi",
+      "assets": []
+    },
+    {
+      "id": "char-nv07",
+      "code": "NV07",
+      "folder": "characters",
+      "stage": 3,
+      "type": "character",
+      "title": "Lâm Quốc Trị",
+      "summary": "41 tuổi",
+      "documentTypeLabel": "Ảnh nhân vật",
+      "timestampLabel": "Hồ sơ nhân vật",
+      "contentMarkdown": "Lâm Quốc Trị · Cán bộ điều tra · 41 tuổi",
+      "assets": []
+    },
+    {
+      "id": "ev001",
+      "code": "EV001",
+      "folder": "may",
+      "app": "web",
+      "stage": 0,
+      "type": "document",
+      "title": "Giấy tìm người",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV001.json"
+      },
+      "summary": "Phong đăng tìm vợ mỗi năm.",
+      "documentTypeLabel": "Trang web",
+      "timestampLabel": "05/11/2026",
+      "contentMarkdown": "Phong đăng tìm vợ mỗi năm.",
+      "assets": []
+    },
+    {
+      "id": "ev002",
+      "code": "EV002",
+      "folder": "may",
+      "app": "web",
+      "stage": 0,
+      "type": "document",
+      "title": "Báo viết về trung tâm Nắng Mai",
+      "template": "mau-bai-bao",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV002.json"
+      },
+      "summary": "Mười bốn gia đình đi tìm tiền cọc.",
+      "documentTypeLabel": "Bài báo",
+      "timestampLabel": "20/11/2025",
+      "contentMarkdown": "Mười bốn gia đình đi tìm tiền cọc.",
+      "assets": []
+    },
+    {
+      "id": "ev003",
+      "code": "EV003",
+      "folder": "may",
+      "app": "photos",
+      "stage": 0,
+      "type": "photo",
+      "title": "Thư mục “Nhà mình”",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV003.json"
+      },
+      "summary": "Ảnh cũ của hai vợ chồng.",
+      "documentTypeLabel": "Ảnh",
+      "timestampLabel": "2016–2024",
+      "contentMarkdown": "Ảnh cũ của hai vợ chồng.",
+      "assets": []
+    },
+    {
+      "id": "ev004",
+      "code": "EV004",
+      "folder": "may",
+      "app": "chat",
+      "stage": 0,
+      "type": "document",
+      "title": "Thư và Phong",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV004.json"
+      },
+      "summary": "Cuộc trò chuyện còn mở trong máy.",
+      "documentTypeLabel": "Tin nhắn",
+      "timestampLabel": "05/12/2026 21:52",
+      "contentMarkdown": "Cuộc trò chuyện còn mở trong máy.",
+      "assets": []
+    },
+    {
+      "id": "ev005",
+      "code": "EV005",
+      "folder": "may",
+      "app": "bank",
+      "stage": 0,
+      "type": "document",
+      "title": "Sao kê của Thư",
+      "template": "mau-sao-ke-ngan-hang",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV005.json"
+      },
+      "summary": "Các khoản vào ra từ tháng 6/2025.",
+      "documentTypeLabel": "Sao kê ngân hàng",
+      "timestampLabel": "05/12/2026",
+      "contentMarkdown": "Các khoản vào ra từ tháng 6/2025.",
+      "assets": []
+    },
+    {
+      "id": "ev006",
+      "code": "EV006",
+      "folder": "may",
+      "app": "chat",
+      "stage": 0,
+      "type": "document",
+      "title": "Yên và Phong",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV006.json"
+      },
+      "summary": "Ba ngày nói chuyện với chồng của Thư.",
+      "documentTypeLabel": "Tin nhắn",
+      "timestampLabel": "07/12/2026 21:30",
+      "contentMarkdown": "Ba ngày nói chuyện với chồng của Thư.",
+      "assets": []
+    },
+    {
+      "id": "ev007",
+      "code": "EV007",
+      "folder": "may",
+      "app": "photos",
+      "stage": 0,
+      "type": "photo",
+      "title": "Ảnh mới, 05 tới 07/12",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV007.json"
+      },
+      "summary": "Ba tấm ảnh tự hiện lên, mỗi tối một tấm.",
+      "documentTypeLabel": "Ảnh đồng bộ",
+      "timestampLabel": "07/12/2026",
+      "contentMarkdown": "Ba tấm ảnh tự hiện lên, mỗi tối một tấm.",
+      "assets": []
+    },
+    {
+      "id": "ev008",
+      "code": "EV008",
+      "folder": "hopthu",
+      "app": "mail",
+      "stage": 0,
+      "type": "document",
+      "title": "Hộp thư của Thư",
+      "template": "mau-email",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV008.json"
+      },
+      "summary": "Bảy thư còn lại trong hộp thư.",
+      "documentTypeLabel": "Thư điện tử",
+      "timestampLabel": "05/12/2026",
+      "contentMarkdown": "Bảy thư còn lại trong hộp thư.",
+      "assets": []
+    },
+    {
+      "id": "ev009",
+      "code": "EV009",
+      "folder": "ghichu",
+      "app": "keyboard",
+      "stage": 0,
+      "type": "document",
+      "title": "Sổ ghi chú của Thư",
+      "template": "mau-thu-tay-so-ghi-chep",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV009.json"
+      },
+      "summary": "Những dòng Thư viết cho mình.",
+      "documentTypeLabel": "Ghi chú",
+      "timestampLabel": "11/11/2025",
+      "contentMarkdown": "Những dòng Thư viết cho mình.",
+      "assets": []
+    },
+    {
+      "id": "ev010",
+      "code": "EV010",
+      "folder": "may",
+      "app": "chat",
+      "stage": 1,
+      "type": "document",
+      "title": "Yên và chị Lệ, 08 tới 10/12",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV010.json"
+      },
+      "summary": "Hỏi thăm sếp cũ của Thư.",
+      "documentTypeLabel": "Tin nhắn",
+      "timestampLabel": "10/12/2026 21:00",
+      "contentMarkdown": "Hỏi thăm sếp cũ của Thư.",
+      "assets": []
+    },
+    {
+      "id": "ev011",
+      "code": "EV011",
+      "folder": "may",
+      "app": "files",
+      "stage": 1,
+      "type": "document",
+      "title": "Đơn tố cáo ngày 14/11/2025",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV011.json"
+      },
+      "summary": "Tệp chị Lệ gửi qua tin nhắn.",
+      "documentTypeLabel": "Đơn từ",
+      "timestampLabel": "14/11/2025",
+      "contentMarkdown": "Tệp chị Lệ gửi qua tin nhắn.",
+      "assets": []
+    },
+    {
+      "id": "ev012",
+      "code": "EV012",
+      "folder": "may",
+      "app": "files",
+      "stage": 1,
+      "type": "document",
+      "title": "Phiếu khám ngày 02/11/2025",
+      "template": "mau-don-thuoc-benh-an",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV012.json"
+      },
+      "summary": "Bản quét Thư giữ để làm bảo hiểm.",
+      "documentTypeLabel": "Phiếu khám",
+      "timestampLabel": "02/11/2025",
+      "contentMarkdown": "Bản quét Thư giữ để làm bảo hiểm.",
+      "assets": []
+    },
+    {
+      "id": "ev013",
+      "code": "EV013",
+      "folder": "may",
+      "app": "web",
+      "stage": 1,
+      "type": "log",
+      "title": "Sổ trực cứu hộ đêm vỡ đê",
+      "template": "mau-nhat-ky-he-thong",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV013.json"
+      },
+      "summary": "Phường Long Thủy đăng kèm lời cảm ơn.",
+      "documentTypeLabel": "Sổ trực",
+      "timestampLabel": "12/11/2025",
+      "contentMarkdown": "Phường Long Thủy đăng kèm lời cảm ơn.",
+      "assets": []
+    },
+    {
+      "id": "ev014",
+      "code": "EV014",
+      "folder": "may",
+      "app": "photos",
+      "stage": 1,
+      "type": "photo",
+      "title": "Ảnh mới, 08 và 09/12",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV014.json"
+      },
+      "summary": "Hai tấm ảnh tự hiện lên.",
+      "documentTypeLabel": "Ảnh đồng bộ",
+      "timestampLabel": "09/12/2026",
+      "contentMarkdown": "Hai tấm ảnh tự hiện lên.",
+      "assets": []
+    },
+    {
+      "id": "ev015",
+      "code": "EV015",
+      "folder": "may",
+      "app": "photos",
+      "stage": 1,
+      "type": "photo",
+      "title": "Ảnh Yên chụp ở quán",
+      "template": "mau-anh-hien-truong",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV015.json"
+      },
+      "summary": "Quán Hiên Mưa, chiều gặp Phong.",
+      "documentTypeLabel": "Ảnh",
+      "timestampLabel": "07/12/2026 16:14",
+      "contentMarkdown": "Quán Hiên Mưa, chiều gặp Phong.",
+      "assets": []
+    },
+    {
+      "id": "ev016",
+      "code": "EV016",
+      "folder": "may",
+      "app": "chat",
+      "stage": 1,
+      "type": "document",
+      "title": "Yên và Khôi",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV016.json"
+      },
+      "summary": "Hỏi chủ tiệm đã bán chiếc máy.",
+      "documentTypeLabel": "Tin nhắn",
+      "timestampLabel": "11/12/2026 20:40",
+      "contentMarkdown": "Hỏi chủ tiệm đã bán chiếc máy.",
+      "assets": []
+    },
+    {
+      "id": "ev017",
+      "code": "EV017",
+      "folder": "may",
+      "app": "keyboard",
+      "stage": 2,
+      "type": "document",
+      "title": "Ghi chú chung “Đi chợ”",
+      "template": "mau-lich-ghi-chu",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV017.json"
+      },
+      "summary": "Trang ghi chú mở trên hai thiết bị.",
+      "documentTypeLabel": "Ghi chú",
+      "timestampLabel": "12/12/2026 23:50",
+      "contentMarkdown": "Trang ghi chú mở trên hai thiết bị.",
+      "assets": []
+    },
+    {
+      "id": "ev018",
+      "code": "EV018",
+      "folder": "may",
+      "app": "photos",
+      "stage": 2,
+      "type": "document",
+      "title": "Sáu tấm ảnh giấy tờ, 13/12",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV018.json"
+      },
+      "summary": "Sáu tấm ảnh hiện lên trong một tối.",
+      "documentTypeLabel": "Ảnh đồng bộ",
+      "timestampLabel": "13/12/2026 21:09",
+      "contentMarkdown": "Sáu tấm ảnh hiện lên trong một tối.",
+      "assets": []
+    },
+    {
+      "id": "ev019",
+      "code": "EV019",
+      "folder": "may",
+      "app": "chat",
+      "stage": 2,
+      "type": "document",
+      "title": "Yên và Vy",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV019.json"
+      },
+      "summary": "Hỏi em gái của Thư.",
+      "documentTypeLabel": "Tin nhắn",
+      "timestampLabel": "14/12/2026 08:10",
+      "contentMarkdown": "Hỏi em gái của Thư.",
+      "assets": []
+    },
+    {
+      "id": "ev020",
+      "code": "EV020",
+      "folder": "may",
+      "app": "chat",
+      "stage": 2,
+      "type": "document",
+      "title": "Yên và chị Lệ, 14 và 15/12",
+      "template": "mau-tin-nhan-chat",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV020.json"
+      },
+      "summary": "Chị Lệ hỏi mua lại chiếc máy.",
+      "documentTypeLabel": "Tin nhắn",
+      "timestampLabel": "15/12/2026 21:45",
+      "contentMarkdown": "Chị Lệ hỏi mua lại chiếc máy.",
+      "assets": []
+    },
+    {
+      "id": "ev021",
+      "code": "EV021",
+      "folder": "may",
+      "app": "settings",
+      "stage": 2,
+      "type": "log",
+      "title": "Lịch sử Wi-Fi của máy",
+      "template": "mau-nhat-ky-he-thong",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV021.json"
+      },
+      "summary": "Những mạng chiếc máy từng nối.",
+      "documentTypeLabel": "Nhật ký máy",
+      "timestampLabel": "15/12/2026",
+      "contentMarkdown": "Những mạng chiếc máy từng nối.",
+      "assets": []
+    },
+    {
+      "id": "ev022",
+      "code": "EV022",
+      "folder": "nangmai",
+      "app": "files",
+      "stage": 2,
+      "type": "document",
+      "title": "Thư mục Nắng Mai",
+      "template": "mau-bang-tinh",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV022.json"
+      },
+      "summary": "Sổ theo dõi khách của Thư.",
+      "documentTypeLabel": "Bảng tính và thư",
+      "timestampLabel": "10/11/2025",
+      "contentMarkdown": "Sổ theo dõi khách của Thư.",
+      "assets": []
+    },
+    {
+      "id": "ev023",
+      "code": "EV023",
+      "folder": "may",
+      "app": "camera",
+      "stage": 3,
+      "type": "camera",
+      "title": "Camera đầu cầu đêm vỡ đê",
+      "template": "mau-camera-giam-sat",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV023.json"
+      },
+      "summary": "Phường đăng để bà con coi mực nước.",
+      "documentTypeLabel": "Camera",
+      "timestampLabel": "12/11/2025",
+      "contentMarkdown": "Phường đăng để bà con coi mực nước.",
+      "assets": []
+    },
+    {
+      "id": "ev024",
+      "code": "EV024",
+      "folder": "may",
+      "app": "files",
+      "stage": 3,
+      "type": "audio",
+      "title": "Ghi_am_121125_2009.m4a",
+      "template": "mau-ghi-am-video",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV024.json"
+      },
+      "summary": "Tệp ghi âm dài 25 phút vừa đồng bộ.",
+      "documentTypeLabel": "Ghi âm",
+      "timestampLabel": "16/12/2026 02:11",
+      "contentMarkdown": "Tệp ghi âm dài 25 phút vừa đồng bộ.",
+      "assets": []
+    },
+    {
+      "id": "ev025",
+      "code": "EV025",
+      "folder": "may",
+      "app": "web",
+      "stage": 3,
+      "type": "document",
+      "title": "Thông báo của xã Tân Kinh Xáng",
+      "template": "mau-giay-to-co-quan",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV025.json"
+      },
+      "summary": "Ba thông báo trong tuần sau đêm vỡ đê.",
+      "documentTypeLabel": "Trang web",
+      "timestampLabel": "11/2025",
+      "contentMarkdown": "Ba thông báo trong tuần sau đêm vỡ đê.",
+      "assets": []
+    },
+    {
+      "id": "ev026",
+      "code": "EV026",
+      "folder": "may",
+      "app": "files",
+      "stage": 3,
+      "type": "document",
+      "title": "Lời khai của Lê Hữu Toàn",
+      "template": "mau-bien-ban-loi-khai",
+      "data": {
+        "source": "content/case-005-may-cu/docs/EV026.json"
+      },
+      "summary": "Mười ba tháng im lặng, kể bằng lời anh.",
+      "documentTypeLabel": "Hậu truyện",
+      "timestampLabel": "17/12/2026",
+      "contentMarkdown": "Mười ba tháng im lặng, kể bằng lời anh.",
+      "assets": [],
+      "epilogue": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-0",
+      "title": "Ảnh mới",
+      "leadIn": "Trên mạng có hai câu chuyện về Thư. Người ta nói chị ôm 1,26 tỷ đồng của mười bốn gia đình bỏ trốn. Chồng chị thì vẫn dán giấy tìm vợ, và anh vừa nhắn lại cho bạn. Hãy xem trong máy còn gì, rồi tìm hiểu vì sao Thư bỏ đi.",
+      "goals": [
+        "Ai đang bị tố lấy tiền, và tiền đi đâu?",
+        "Mở được sổ ghi chú của Thư",
+        "Anh Phong có nói thật về hai vợ chồng không?"
+      ],
+      "tasks": [
+        {
+          "id": "t0-1",
+          "type": "choice",
+          "question": "Sau khi vào tài khoản của Thư, 1,26 tỷ đồng tiền cọc đi đâu?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Được chuyển dần sang tài khoản của Phong"
+            },
+            {
+              "id": "b",
+              "label": "Được rút tiền mặt sáu lần, mỗi lần bằng nhau"
+            },
+            {
+              "id": "c",
+              "label": "Được chuyển một lần cho Vy tối 11/11/2025"
+            },
+            {
+              "id": "d",
+              "label": "Vẫn còn nằm nguyên trong tài khoản của Thư"
+            }
+          ],
+          "answer": "b",
+          "explain": "Sáu lần rút, mỗi lần 210 triệu, cộng lại đúng 1,26 tỷ. Sao kê không cho biết ai cầm số tiền mặt đó.",
+          "wrongMessage": "Chưa khớp sao kê. Xem những dòng có số âm lớn.",
+          "hints": [
+            "Mở ứng dụng ngân hàng, bỏ qua các khoản lương.",
+            "Cộng những lần rút có cùng số tiền."
+          ]
+        },
+        {
+          "id": "t0-2",
+          "type": "fill",
+          "question": "Điện thoại của Thư từng bị theo dõi vị trí. Ai thêm nó vào ứng dụng theo dõi, và Thư gỡ ngày nào?",
+          "fields": [
+            {
+              "id": "nguoi",
+              "label": "Người thêm máy",
+              "placeholder": "Họ tên",
+              "accept": [
+                "Đặng Văn Phong",
+                "Phong",
+                "Văn Phong",
+                "anh Phong",
+                "chồng Thư"
+              ],
+              "match": "exact"
+            },
+            {
+              "id": "ngay",
+              "label": "Ngày Thư gỡ",
+              "placeholder": "ngày/tháng/năm",
+              "accept": [
+                "05/11/2025",
+                "5/11/2025",
+                "05/11",
+                "5/11"
+              ],
+              "match": "exact"
+            }
+          ],
+          "explain": "Phong thêm điện thoại của vợ vào ứng dụng ngày 12/09. Thư phát hiện và gỡ tối 05/11, một tuần trước khi mất tích.",
+          "wrongMessage": "Có một ô chưa đúng. Hộp thư ghi cả tên người thêm lẫn ngày gỡ.",
+          "hints": [
+            "Mở được hộp thư rồi, tìm thư của ứng dụng theo dõi gia đình.",
+            "Có hai thư: một thư lúc thêm máy, một thư lúc gỡ máy."
+          ]
+        },
+        {
+          "id": "t0-3",
+          "type": "confront",
+          "person": "nv02",
+          "question": "Phong nói chưa thật ở đâu? Chọn một tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Vợ chồng tui đâu có chuyện gì hết.",
+              "source": "EV006 · Tin nhắn với Yên",
+              "answer": [
+                "ev008",
+                "ev009"
+              ],
+              "explain": "Anh theo dõi vợ suốt gần hai tháng, và từng đạp hư một cánh cửa trong lúc cãi nhau.",
+              "wrongMessage": "Tài liệu này chưa bác được câu anh nói. Tìm thứ cho thấy hai người đang có chuyện.",
+              "hints": [
+                "Thứ cần tìm nằm sau một trong hai ổ khóa.",
+                "Xem ai đăng ký theo dõi, hoặc Thư viết gì về cánh cửa."
+              ]
+            }
+          ],
+          "explain": "Anh theo dõi vợ suốt gần hai tháng, và từng đạp hư một cánh cửa trong lúc cãi nhau.",
+          "wrongMessage": "Tài liệu này chưa bác được câu anh nói. Tìm thứ cho thấy hai người đang có chuyện."
+        },
+        {
+          "id": "t0-4",
+          "type": "verdict",
+          "question": "Với những gì đang có trong máy, bạn chắc được tới đâu? Đóng dấu từng câu.",
+          "claims": [
+            {
+              "id": "c1",
+              "text": "Thư đã rút hết tiền cọc ra khỏi tài khoản.",
+              "answer": "proven"
+            },
+            {
+              "id": "c2",
+              "text": "Thư đang giữ số tiền đó.",
+              "answer": "unproven"
+            },
+            {
+              "id": "c3",
+              "text": "Phong từng theo dõi Thư đi đâu.",
+              "answer": "proven"
+            },
+            {
+              "id": "c4",
+              "text": "Phong làm Thư bầm tay.",
+              "answer": "unproven"
+            }
+          ],
+          "explain": "Sổ ghi chú có ảnh cổ tay bầm, nhưng không nói vì sao. Rút tiền cũng không có nghĩa là giữ tiền.",
+          "wrongMessage": "Có câu bạn đang tin hơi sớm. Hỏi lại: máy có ghi điều đó, hay bạn đang đoán?",
+          "hints": [
+            "Hai câu có tài liệu ghi thẳng ra. Hai câu còn lại thì không.",
+            "Thư viết tay mình sưng, nhưng có viết ai làm không?"
+          ]
+        }
+      ],
+      "outro": "Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng cài ứng dụng theo dõi vợ, từng đạp hư một cánh cửa. Có vẻ Thư không trốn vì tiền.",
+      "explain": "Ba ngày nay, bạn đã kể cho Phong nghe từng tấm ảnh.",
+      "wrongMessage": "Chưa khớp. Đọc lại những gì còn trong máy."
+    },
+    {
+      "id": "stage-1",
+      "title": "Đừng nói với anh ấy",
+      "leadIn": "Bạn thôi trả lời Phong. Bạn cũng chưa dám báo công an, vì nếu Thư đang trốn thì báo tin là chỉ chỗ cho anh ta. Trong danh bạ có chị Lệ, sếp cũ, người Thư gọi là \"chị Hai\". Hãy hỏi chị, và tìm xem Thư đang ở đâu.",
+      "goals": [
+        "Vết bầm trên tay Thư do đâu?",
+        "Đêm vỡ đê, Phong ở đâu?",
+        "Những tấm ảnh mới được chụp ở đâu, lúc nào?"
+      ],
+      "tasks": [
+        {
+          "id": "t1-1",
+          "type": "choice",
+          "question": "Vết bầm trên tay Thư do đâu?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Phong nắm tay chị quá mạnh trong lúc cãi nhau"
+            },
+            {
+              "id": "b",
+              "label": "Chị ngã ở cầu thang nhà kho nơi làm việc"
+            },
+            {
+              "id": "c",
+              "label": "Chị té xe trên đường từ quán về nhà thuê"
+            },
+            {
+              "id": "d",
+              "label": "Chị bị kẹt tay lúc dọn đồ trong đêm vỡ đê"
+            }
+          ],
+          "answer": "b",
+          "explain": "Phiếu khám ngày 02/11/2025 ghi rõ chỗ ngã. Tay sưng nên chị tháo nhẫn, không phải vì bỏ chồng.",
+          "wrongMessage": "Chưa đúng. Có một tờ giấy ghi nguyên nhân, viết trước đêm vỡ đê mười ngày.",
+          "hints": [
+            "Tìm giấy tờ y tế trong máy.",
+            "Đọc dòng “Lý do tới khám” trên phiếu 02/11/2025."
+          ]
+        },
+        {
+          "id": "t1-2",
+          "type": "confront",
+          "person": "nv03",
+          "question": "Chị Lệ nói về tối 12/11/2025. Chọn một tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Tối đó thằng Phong ở nhà với nó suốt chớ đâu.",
+              "source": "EV010 · Tin nhắn với Yên",
+              "answer": [
+                "ev013",
+                "ev004",
+                "ev001"
+              ],
+              "explain": "Phong đi cứu hộ từ 18:30 tới 02:00. Còn Thư 19:05 nhắn là đang ở trung tâm. Hai người không ở cùng nhau.",
+              "wrongMessage": "Tài liệu này không nói tối đó Phong hay Thư ở đâu.",
+              "hints": [
+                "Tìm nơi ghi giờ của Phong hoặc của Thư tối 12/11/2025.",
+                "Trang của phường có đăng sổ trực đêm vỡ đê."
+              ]
+            }
+          ],
+          "explain": "Phong đi cứu hộ từ 18:30 tới 02:00. Còn Thư 19:05 nhắn là đang ở trung tâm. Hai người không ở cùng nhau.",
+          "wrongMessage": "Tài liệu này không nói tối đó Phong hay Thư ở đâu."
+        },
+        {
+          "id": "t1-3",
+          "type": "choice",
+          "question": "Tấm ảnh quán Hiên Mưa hiện lên đêm 09/12/2026 được chụp lúc nào?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sau ngày 07/12/2026, khi Yên đã tới quán"
+            },
+            {
+              "id": "b",
+              "label": "Trong năm 2026, trước khi Yên mua máy"
+            },
+            {
+              "id": "c",
+              "label": "Trước tối 12/11/2025, khi đê chưa vỡ"
+            },
+            {
+              "id": "d",
+              "label": "Ngay trong đêm vỡ đê, lúc nước đang lên"
+            }
+          ],
+          "answer": "c",
+          "explain": "Tường trong ảnh chưa có vệt bùn, chưa có tấm bảng ghi mực nước, giá cà phê cũng là giá cũ. Ngày trên ảnh chỉ là ngày đồng bộ.",
+          "wrongMessage": "Đừng nhìn ngày đồng bộ. Đặt hai tấm chụp cùng một góc tường cạnh nhau.",
+          "hints": [
+            "Yên cũng từng chụp góc tường đó.",
+            "So vệt bùn, tấm bảng nhỏ và bảng giá."
+          ]
+        },
+        {
+          "id": "t1-4",
+          "type": "person",
+          "question": "Ai đang giữ điện thoại của Thư?",
+          "answer": "nv04",
+          "explain": "Khôi kể chính Toàn mang chiếc điện thoại chết máy tới cứu, rồi mang về ngày 03/12/2026.",
+          "wrongMessage": "Chưa phải. Hỏi người đã sửa chiếc điện thoại.",
+          "hints": [
+            "Điện thoại chết máy hơn một năm thì phải có người cứu dữ liệu.",
+            "Đọc đoạn Khôi thú nhận trong tin nhắn."
+          ]
+        }
+      ],
+      "outro": "Bức tường trong ảnh sạch trơn. Ngoài đời, bức tường ấy có vệt bùn từ đêm vỡ đê. Những tấm ảnh \"mới\" đều chụp trước đêm đó. Còn Phong thì đi cứu người suốt đêm.",
+      "explain": "Bạn đã nghi sai người. Và từ đêm vỡ đê tới nay, chưa có gì cho thấy Thư còn sống.",
+      "wrongMessage": "Chưa khớp. So lại giờ và nơi chốn."
+    },
+    {
+      "id": "stage-2",
+      "title": "Người bên kia màn hình",
+      "leadIn": "Bạn nhắn xin lỗi Phong. Anh chỉ hỏi lại: \"Còn tấm nào nữa hông em?\" Theo lời Khôi, điện thoại của Thư đang ở chỗ Toàn, tài xế cũ của trung tâm. Toàn không nghe máy, nhưng đọc được sổ ghi chú chung. Hãy hỏi thẳng ở đó, rồi tìm xem anh muốn nói điều gì.",
+      "goals": [
+        "Vì sao Toàn gửi ảnh mà không dám nói thẳng?",
+        "1,26 tỷ đồng cuối cùng nằm trong tay ai?",
+        "Ai đã gửi tin nhắn từ biệt?"
+      ],
+      "tasks": [
+        {
+          "id": "t2-1",
+          "type": "person",
+          "question": "Ai đã nhận đủ 1,26 tỷ đồng tiền mặt từ tay Thư?",
+          "answer": "nv03",
+          "explain": "Sáu tờ giấy nhận tiền có cùng một chữ ký, đúng sáu ngày Thư rút tiền.",
+          "wrongMessage": "Chưa khớp. So ngày rút tiền với ngày trên giấy nhận.",
+          "hints": [
+            "Toàn vừa gửi lên sáu tấm ảnh giấy tờ.",
+            "Đọc tên người ký ở cuối mỗi tờ."
+          ]
+        },
+        {
+          "id": "t2-2",
+          "type": "confront",
+          "person": "nv05",
+          "question": "Vy tin một điều không đúng. Chọn một tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Hai chục triệu bả đưa tui là lấy từ tiền cọc của người ta.",
+              "source": "EV019 · Tin nhắn với Yên",
+              "answer": [
+                "ev005",
+                "ev018",
+                "ev022"
+              ],
+              "explain": "Tiền cọc đã được giao hết từ 20/10/2025. Khoản cho Vy ngày 11/11 là tiền lương Thư để dành.",
+              "wrongMessage": "Tài liệu này không theo dõi tiền cọc. Tìm thứ cho biết tiền cọc còn lại bao nhiêu.",
+              "hints": [
+                "Tới ngày 11/11/2025, tiền cọc còn đồng nào không?",
+                "Sáu lần giao, mỗi lần 210 triệu, là bao nhiêu?"
+              ]
+            }
+          ],
+          "explain": "Tiền cọc đã được giao hết từ 20/10/2025. Khoản cho Vy ngày 11/11 là tiền lương Thư để dành.",
+          "wrongMessage": "Tài liệu này không theo dõi tiền cọc. Tìm thứ cho biết tiền cọc còn lại bao nhiêu."
+        },
+        {
+          "id": "t2-3",
+          "type": "choice",
+          "question": "Vì sao không gia đình nào trong mười bốn nhà được bay?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đối tác hủy hợp đồng sau khi đê ở phường bị vỡ"
+            },
+            {
+              "id": "b",
+              "label": "Thư giữ hộ chiếu của khách để đòi thêm tiền cọc"
+            },
+            {
+              "id": "c",
+              "label": "Trung tâm chưa từng nộp hồ sơ nào cho đối tác"
+            },
+            {
+              "id": "d",
+              "label": "Khách tự rút hồ sơ vì thấy bài báo về vụ mất tiền"
+            }
+          ],
+          "answer": "c",
+          "explain": "Ngày 10/11/2025 đối tác trả lời Thư rằng chưa nhận hồ sơ nào của Nắng Mai. Hai hôm sau chị mất tích.",
+          "wrongMessage": "Chưa đúng. Câu trả lời của đối tác nằm trong thư mục còn khóa.",
+          "hints": [
+            "Mở thư mục Nắng Mai trên màn hình chính.",
+            "Đọc thư đối tác trả lời ngày 10/11/2025."
+          ]
+        },
+        {
+          "id": "t2-4",
+          "type": "confront",
+          "person": "nv03",
+          "question": "Chị Lệ gửi một tấm ảnh Thư ngồi ở quán. Chọn một tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Tháng ba năm nay Thư còn gửi chị tấm này nè.",
+              "source": "EV020 · Tin nhắn với Yên",
+              "answer": [
+                "ev015"
+              ],
+              "explain": "Từ đêm vỡ đê, góc tường đó luôn có vệt bùn. Tấm của Lệ thì tường sạch, nên phải chụp trước tháng 11/2025.",
+              "wrongMessage": "Tài liệu này chưa cho biết bức tường trông ra sao trong năm 2026.",
+              "hints": [
+                "Bạn đã gặp bức tường này rồi.",
+                "Cần một tấm chụp sau đêm vỡ đê để so."
+              ]
+            }
+          ],
+          "explain": "Từ đêm vỡ đê, góc tường đó luôn có vệt bùn. Tấm của Lệ thì tường sạch, nên phải chụp trước tháng 11/2025.",
+          "wrongMessage": "Tài liệu này chưa cho biết bức tường trông ra sao trong năm 2026."
+        },
+        {
+          "id": "t2-5",
+          "type": "choice",
+          "question": "Lời từ biệt sáng 14/11/2025 được gửi đi từ đâu?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Từ điện thoại của Thư, trên một chuyến xe đò"
+            },
+            {
+              "id": "b",
+              "label": "Từ chiếc laptop này, lúc máy ở nhà chị Lệ"
+            },
+            {
+              "id": "c",
+              "label": "Từ chiếc laptop này, lúc máy còn ở trung tâm"
+            },
+            {
+              "id": "d",
+              "label": "Từ máy tính ở tiệm Khôi, khi máy đem tới bán"
+            }
+          ],
+          "answer": "b",
+          "explain": "Tin có dòng “Gửi từ máy tính”, lúc 06:44. Đúng giờ đó chiếc laptop đang nối Wi-Fi LE_TANG2.",
+          "wrongMessage": "Chưa khớp giờ. Xem lúc 06:44 ngày 14/11/2025 chiếc máy đang nối mạng nào.",
+          "hints": [
+            "Xem lại hình lời từ biệt Phong gửi, có một dòng chữ nhỏ.",
+            "Mở Cài đặt, tìm lịch sử Wi-Fi ngày 14/11/2025."
+          ]
+        },
+        {
+          "id": "t2-6",
+          "type": "confront",
+          "person": "nv03",
+          "question": "Chị Lệ viết câu này trong đơn ngày 14/11/2025. Chọn một tài liệu bác nó.",
+          "statements": [
+            {
+              "text": "Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.",
+              "source": "EV011 · Đơn tố cáo",
+              "answer": [
+                "ev021"
+              ],
+              "explain": "Lệ viết đơn ngày 14/11. Sáng hôm đó laptop của Thư đang mở ngay trong nhà chị.",
+              "wrongMessage": "Tài liệu này chưa cho thấy đồ của Thư từng ở chỗ chị Lệ.",
+              "hints": [
+                "“Đồ đạc của cô ấy” có thể chính là thứ bạn đang dùng.",
+                "Chiếc máy tự nhớ những nơi nó từng nối mạng."
+              ]
+            }
+          ],
+          "explain": "Lệ viết đơn ngày 14/11. Sáng hôm đó laptop của Thư đang mở ngay trong nhà chị.",
+          "wrongMessage": "Tài liệu này chưa cho thấy đồ của Thư từng ở chỗ chị Lệ."
+        }
+      ],
+      "outro": "Chiếc máy tự nối Wi-Fi nhà chị Lệ, nơi bạn chưa từng tới. Sáng 14/11/2025 nó đã mở ở đây, đúng lúc tin nhắn từ biệt được gửi đi. Thư không viết tin đó.",
+      "explain": "Mọi thứ bạn tìm được, bạn đều đã gửi cho chị Lệ.",
+      "wrongMessage": "Chưa khớp. Xem ai nói, và chiếc máy ghi lại điều gì."
+    },
+    {
+      "id": "stage-3",
+      "title": "Mười phút",
+      "leadIn": "Bạn ôm máy về phòng, khóa cửa. 02:11 sáng 16/12, máy lại báo có tệp mới. Lần này là một đoạn ghi âm dài 25 phút. Sáng 17/12 bạn sẽ cùng Phong ra công an. Trước lúc đó, hãy tìm ra ai đã bỏ Thư lại, và giờ chị ở đâu.",
+      "goals": [
+        "Đêm đó ai đã tới trung tâm?",
+        "Ai quyết định không quay lại?",
+        "Tìm Thư"
+      ],
+      "tasks": [
+        {
+          "id": "t3-1",
+          "type": "confront",
+          "person": "nv03",
+          "question": "Chị Lệ nói mình ở nhà suốt đêm vỡ đê. Chọn một tài liệu bác câu này.",
+          "statements": [
+            {
+              "text": "Bữa vỡ đê chị ở nhà từ trưa, có bước chân ra khỏi cửa đâu.",
+              "source": "EV010 · Tin nhắn với Yên",
+              "answer": [
+                "ev024",
+                "ev023"
+              ],
+              "explain": "Giọng chị có trong đoạn ghi âm ở trung tâm. Camera cũng thấy người tóc búi, áo khoác be ngồi trên xe của chị.",
+              "wrongMessage": "Tài liệu này chưa đặt chị Lệ ở ngoài đường tối 12/11/2025.",
+              "hints": [
+                "Hai tài liệu mới mở ở chặng này đều ghi lại tối đó.",
+                "Nghe từ phút thứ ba của đoạn ghi âm."
+              ]
+            }
+          ],
+          "explain": "Giọng chị có trong đoạn ghi âm ở trung tâm. Camera cũng thấy người tóc búi, áo khoác be ngồi trên xe của chị.",
+          "wrongMessage": "Tài liệu này chưa đặt chị Lệ ở ngoài đường tối 12/11/2025."
+        },
+        {
+          "id": "t3-2",
+          "type": "excerpt",
+          "question": "Câu nào cho thấy chị Lệ đã nhìn thấy Thư trong đêm vỡ đê?",
+          "excerpts": [
+            {
+              "id": "a",
+              "source": "EV010 · 08/12",
+              "quote": "Cưng đừng cho thằng Phong biết nghen."
+            },
+            {
+              "id": "b",
+              "source": "EV010 · 09/12",
+              "quote": "Tội con nhỏ, bữa đó mặc có cái áo mưa xanh mỏng dánh."
+            },
+            {
+              "id": "c",
+              "source": "EV020 · 14/12",
+              "quote": "Máy cũ rồi, chị mua lại mười hai triệu cho cưng có tiền xài."
+            },
+            {
+              "id": "d",
+              "source": "EV010 · 08/12",
+              "quote": "Nó kêu chị là chị Hai từ hồi mới vô làm."
+            }
+          ],
+          "answer": "b",
+          "explain": "Giấy tìm người ghi không rõ Thư mặc gì. Thông báo của xã mới ghi áo mưa xanh. Thông báo ấy không ghi tên Thư. Người ở nhà từ trưa thì không thể biết chị mặc áo đó.",
+          "wrongMessage": "Câu này đáng ngờ, nhưng chưa cho thấy chị đã gặp Thư đêm đó.",
+          "hints": [
+            "Tìm một chi tiết mà cả Phong cũng không biết.",
+            "So với dòng “Không rõ mặc áo gì” trên giấy tìm người."
+          ]
+        },
+        {
+          "id": "t3-3",
+          "type": "timeline",
+          "question": "Tối 12/11/2025 đã diễn ra thế nào? Đặt mỗi việc vào đúng giờ. Có một thẻ thừa.",
+          "subtitle": "Đêm vỡ đê, 12/11/2025",
+          "slots": [
+            {
+              "id": "s1",
+              "time": "19:05",
+              "answer": "c1"
+            },
+            {
+              "id": "s2",
+              "time": "19:40",
+              "answer": "c2"
+            },
+            {
+              "id": "s3",
+              "time": "20:12",
+              "answer": "c3"
+            },
+            {
+              "id": "s4",
+              "time": "20:29",
+              "answer": "c4"
+            },
+            {
+              "id": "s5",
+              "time": "21:55",
+              "answer": "c5"
+            }
+          ],
+          "cards": [
+            {
+              "id": "c4",
+              "label": "Bán tải qua cầu, về hướng nhà chị Lệ"
+            },
+            {
+              "id": "c1",
+              "label": "Thư nhắn Phong, nói đang ở trung tâm"
+            },
+            {
+              "id": "c6",
+              "label": "Phong về tới nhà thuê"
+            },
+            {
+              "id": "c5",
+              "label": "Phong chạy vỏ lãi qua con đường song song"
+            },
+            {
+              "id": "c3",
+              "label": "Bán tải tới trước trung tâm"
+            },
+            {
+              "id": "c2",
+              "label": "Thư gọi điện cho chị Lệ"
+            }
+          ],
+          "explain": "Từ lúc xe bỏ đi tới lúc Phong chạy ngang gần đó là hơn một tiếng rưỡi. Suốt thời gian ấy không ai báo còn người ở trung tâm.",
+          "wrongMessage": "Có thẻ chưa đúng chỗ. Đoạn ghi âm bắt đầu lúc 20:09, cộng thêm số phút để ra giờ thật.",
+          "hints": [
+            "Tên tệp ghi âm cho biết giờ bắt đầu.",
+            "Xe tới ở phút thứ ba. Camera cầu có ghi sẵn giờ."
+          ]
+        },
+        {
+          "id": "t3-4",
+          "type": "fill",
+          "question": "Tìm Thư. Chị được tìm thấy ở đâu, và nhờ dấu gì mà nhận ra?",
+          "fields": [
+            {
+              "id": "xa",
+              "label": "Chị được tìm thấy ở xã",
+              "placeholder": "Tên xã",
+              "accept": [
+                "Tân Kinh Xáng"
+              ],
+              "match": "includes"
+            },
+            {
+              "id": "chu",
+              "label": "Chữ khắc trên hạt gỗ",
+              "placeholder": "Một chữ cái",
+              "accept": [
+                "V",
+                "chữ V"
+              ],
+              "match": "exact"
+            }
+          ],
+          "explain": "Chiếc vòng Vy tặng chị tối 11/11 có trong thông báo của xã, cách nơi vỡ đê mười bốn cây số.",
+          "wrongMessage": "Có một ô chưa đúng. Đọc lại thông báo ngày 18/11/2025.",
+          "hints": [
+            "Tìm thông báo của các xã ở cuối con kinh, trong tuần sau đêm vỡ đê.",
+            "Nhớ lại Vy đã tặng chị món gì."
+          ]
+        },
+        {
+          "id": "t3-5",
+          "type": "choice",
+          "question": "Cán bộ trực hỏi: “Em có gì để chứng minh?” Chuyện gì đã xảy ra với Thư, và ai chịu trách nhiệm chính? Nộp hai chứng cứ: một cho thấy ai quyết định không quay lại, một cho thấy ai giả lời từ biệt của Thư.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lệ lấy túi hồ sơ, hứa quay lại đón Thư rồi bỏ đi"
+            },
+            {
+              "id": "b",
+              "label": "Toàn tự ý lái đi, dù Lệ đã dặn anh phải vòng lại"
+            },
+            {
+              "id": "c",
+              "label": "Phong tới đón Thư, rồi hai vợ chồng lạc nhau trong nước"
+            },
+            {
+              "id": "d",
+              "label": "Thư tự bỏ đi cùng tiền cọc, rồi gặp nạn dọc đường"
+            }
+          ],
+          "answer": "a",
+          "suspectAnswer": "nv03",
+          "submitEvidence": {
+            "ids": [
+              "ev024",
+              "ev021"
+            ],
+            "min": 2
+          },
+          "explain": "Đoạn ghi âm giữ lại lời hứa và câu gạt đi. Nhật ký Wi-Fi cho thấy lời từ biệt được gõ trong nhà chị Lệ.",
+          "wrongMessage": "Hồ sơ chưa đủ chắc. Cần một chứng cứ cho đêm 12/11, và một chứng cứ cho sáng 14/11.",
+          "wrongSuspectMessage": "Người này có chuyện giấu, nhưng không phải người quyết định. Nghe lại phút thứ chín của đoạn ghi âm: ai hỏi quay lại, ai trả lời?",
+          "wrongEvidenceMessage": "Hai chứng cứ chưa đủ chắc. Cần một thứ nghe được đêm 12/11, và một thứ chiếc máy tự ghi lại sáng 14/11. Giấy nhận tiền chỉ cho biết vì sao, chưa cho biết ai làm.",
+          "wrongFeedback": {
+            "b": "Toàn cầm lái và đã im lặng quá lâu. Nhưng nghe lại phút thứ chín: ai hỏi quay lại, ai trả lời?",
+            "c": "Sổ trực cứu hộ có mặt Phong suốt đêm đó.",
+            "d": "Sáu tờ giấy nhận tiền cho thấy Thư không giữ đồng nào."
+          },
+          "hints": [
+            "Chọn thứ nghe được đêm đó, và thứ chiếc laptop tự ghi lại.",
+            "Một tệp ghi âm, một nhật ký mạng."
+          ]
+        }
+      ],
+      "outro": "Mười phút ấy đã kéo dài mười ba tháng. Giờ đã có người nói thay cho Thư.",
+      "explain": "Một chiếc điện thoại và một chiếc laptop đã kể hết những gì người ta giấu.",
+      "wrongMessage": "Chưa khớp. Nghe lại đoạn ghi âm rồi thử lại."
+    }
+  ],
+  "ending": [
+    {
+      "title": "Mười phút",
+      "text": "Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.\n\nTrên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của Thư, nên người đứng dưới mái hiên không gọi được cho ai.\n\nHai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả."
+    },
+    {
+      "title": "Những người ở rất gần",
+      "text": "Đêm đó Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Không ai nói với anh rằng còn một người nữa.\n\nVy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên.\n\nToàn cầm lái đêm đó, rồi im lặng hơn một năm. Mỗi tối anh gửi đi một tấm ảnh, mong Phong nhìn thấy. Người nhìn thấy lại là bạn."
+    },
+    {
+      "title": "Trả lại tên",
+      "text": "Ngày 27/12/2026, tấm bia \"Vô danh, nữ\" ở nghĩa trang Tân Kinh Xáng được sơn lại. Trên đó giờ có tên Trần Khánh Thư. Mười bốn gia đình đứng thành một hàng dài. Có người từng ném đồ vào nhà mẹ chị.\n\nKhông ai biết phải nói gì. Một bác lớn tuổi đặt cuốn hộ chiếu của con mình xuống cạnh bó bông, đứng một lát, rồi cầm lên lại. Phong để chiếc nhẫn vào chỗ cuốn hộ chiếu vừa nằm."
+    },
+    {
+      "title": "Một ảnh mới",
+      "text": "Bạn trả laptop cho Phong. Anh hỏi bạn lấy gì đi xin việc, bạn nói để tính sau. Trước khi đăng xuất, bạn mở thư mục \"Nhà mình\" lần cuối.\n\nBạn thêm vào đó một tấm ảnh. Vẫn góc tường có những vạch bút chì ghi mực nước từng năm, giờ có thêm vạch 2025, nét chữ của Phong. Máy hỏi: \"Đồng bộ một ảnh mới?\"\n\nBạn bấm Có. Lần này, đó là ảnh mới thật."
+    }
+  ]
+}

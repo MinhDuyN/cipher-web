@@ -147,7 +147,7 @@ function DigitWheel({
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 border-y-2 border-brass"
+          className="pointer-events-none absolute inset-x-0 border-y-2 border-accent"
           style={{ top: DIGIT_HEIGHT, height: DIGIT_HEIGHT }}
         />
       </div>
@@ -161,7 +161,7 @@ function DigitWheel({
             disabled={disabled}
             aria-label={`${step < 0 ? 'Giảm' : 'Tăng'} chữ số thứ ${order}`}
             onClick={() => moveTo(position + step)}
-            className={`absolute inset-x-0 flex justify-center rounded-[5px] text-brass-soft hover:bg-white/15 ${step < 0 ? 'top-0 items-start' : 'bottom-0 items-end'}`}
+            className={`absolute inset-x-0 flex justify-center rounded-[5px] text-accent-soft hover:bg-white/15 ${step < 0 ? 'top-0 items-start' : 'bottom-0 items-end'}`}
             style={{ height: DIGIT_HEIGHT + ARROW_SPACE }}
           >
             <Icon className="h-4 w-4" aria-hidden="true" />

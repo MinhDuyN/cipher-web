@@ -30,6 +30,7 @@ interface EndingSequenceProps {
   asset?: PlayerAssetRef;
   score: number;
   stats?: SessionStats;
+  topRankTitle?: string;
   recaps: readonly StageRecap[];
   epilogueItems?: readonly EpilogueDossierItem[];
   onReadEpilogue?: (evidenceId: string) => void;
@@ -44,11 +45,12 @@ const MAX_BEAT_SENTENCES = 5;
 export function computeDetectiveRank(
   score: number,
   stats?: SessionStats,
+  topRankTitle = 'Điều tra viên xuất sắc',
 ): { title: string; grade: 'S' | 'A' | 'B' | 'C' } {
   const wrong = stats?.wrongCount ?? 0;
   const hints = stats?.hintsUsed ?? 0;
   if (score > 0 && wrong === 0 && hints === 0) {
-    return { grade: 'S', title: 'Điều tra viên xuất sắc' };
+    return { grade: 'S', title: topRankTitle };
   }
   if (score > 0 && wrong <= 2 && hints <= 1) {
     return { grade: 'A', title: 'Điều tra viên giỏi' };
@@ -116,6 +118,7 @@ export function EndingSequence({
   asset,
   score,
   stats,
+  topRankTitle,
   recaps,
   epilogueItems,
   onReadEpilogue,
@@ -138,7 +141,7 @@ export function EndingSequence({
   );
   const current = beats[activeBeat];
   const isLastBeat = activeBeat >= beats.length - 1;
-  const rank = computeDetectiveRank(score, stats);
+  const rank = computeDetectiveRank(score, stats, topRankTitle);
   const durationLabel = formatPlayDuration(stats?.startedAt, stats?.finishedAt);
 
   if (!current) return null;
@@ -191,26 +194,26 @@ export function EndingSequence({
         {beats.map((beat, index) => (
           <span
             key={`${beat.sectionIndex}-${beat.sectionBeat}`}
-            className={`h-1 flex-1 ${index <= activeBeat ? 'bg-brass' : 'bg-control/50'}`}
+            className={`h-1 flex-1 ${index <= activeBeat ? 'bg-accent' : 'bg-control/50'}`}
           />
         ))}
       </div>
       <div aria-live="polite">
-        <p className="mt-4 font-serif text-lg leading-[30px] whitespace-pre-line">{current.text}</p>
+        <p className="mt-4 font-display text-lg leading-[30px] whitespace-pre-line">{current.text}</p>
         {isLastBeat && (
           <section
             aria-label="Tổng kết vụ án"
-            className="mt-6 rounded-[8px] border border-brass/55 bg-obsidian/90 p-4 shadow-card"
+            className="mt-6 rounded-[8px] border border-accent/55 bg-obsidian/90 p-4 shadow-card"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brass bg-brass/15 font-serif text-lg font-bold text-brass-soft">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent bg-accent/15 font-display text-lg font-bold text-accent-soft">
                   {rank.grade}
                 </span>
                 <div>
                   <p className="text-xs text-ink-muted">Xếp hạng</p>
-                  <p className="flex items-center gap-1.5 font-serif text-base font-semibold text-ink-primary">
-                    <Award className="h-4 w-4 text-brass" aria-hidden="true" />
+                  <p className="flex items-center gap-1.5 font-display text-base font-semibold text-ink-primary">
+                    <Award className="h-4 w-4 text-accent" aria-hidden="true" />
                     {rank.title}
                   </p>
                 </div>
@@ -222,7 +225,7 @@ export function EndingSequence({
             <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
                 <dt className="text-xs text-ink-muted">Điểm điều tra</dt>
-                <dd className="font-mono text-2xl leading-8 font-semibold text-brass-soft">
+                <dd className="font-mono text-2xl leading-8 font-semibold text-accent-soft">
                   {score.toLocaleString('vi-VN')}
                 </dd>
               </div>
@@ -265,9 +268,9 @@ export function EndingSequence({
         {isLastBeat && epilogueItems && epilogueItems.length > 0 && onReadEpilogue && (
           <section
             aria-label="Hồ sơ hậu truyện"
-            className="mt-4 rounded-[8px] border border-brass/50 bg-kraft/10 p-4 shadow-card"
+            className="mt-4 rounded-[8px] border border-accent/50 bg-kraft/10 p-4 shadow-card"
           >
-            <p className="font-sans text-xs font-semibold tracking-wider text-brass-soft uppercase">
+            <p className="font-sans text-xs font-semibold tracking-wider text-accent-soft uppercase">
               Hồ sơ hậu truyện
             </p>
             <div className="mt-2.5 space-y-2">
@@ -276,18 +279,18 @@ export function EndingSequence({
                   key={item.id}
                   type="button"
                   onClick={() => onReadEpilogue(item.id)}
-                  className="flex min-h-11 w-full items-center justify-between gap-3 rounded-md border border-brass/45 bg-obsidian/80 px-3 py-2 text-left transition-colors hover:border-brass hover:bg-slate-hover"
+                  className="flex min-h-11 w-full items-center justify-between gap-3 rounded-md border border-accent/45 bg-obsidian/80 px-3 py-2 text-left transition-colors hover:border-accent hover:bg-slate-hover"
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
-                    <FileText className="h-4 w-4 shrink-0 text-brass" aria-hidden="true" />
+                    <FileText className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     <span className="min-w-0">
-                      <span className="block font-mono text-xs text-brass-soft">{item.code}</span>
-                      <span className="block truncate font-serif text-sm font-semibold text-ink-primary">
+                      <span className="block font-mono text-xs text-accent-soft">{item.code}</span>
+                      <span className="block truncate font-display text-sm font-semibold text-ink-primary">
                         {item.title}
                       </span>
                     </span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-brass-soft">
+                  <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-accent-soft">
                     Mở đọc
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>

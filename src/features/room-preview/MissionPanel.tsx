@@ -71,7 +71,7 @@ export function MissionPanel({
                     Hoàn thành
                   </span>
                 </div>
-                <h3 className="mt-1 font-serif text-lg leading-[26px] font-semibold text-ink-primary">
+                <h3 className="mt-1 font-display text-lg leading-[26px] font-semibold text-ink-primary">
                   {withoutStagePrefix(mission.title)}
                 </h3>
                 {mission.objective && (
@@ -82,9 +82,9 @@ export function MissionPanel({
           }
 
           return (
-            <li key={mission.id} aria-current="step" className="rounded-[10px] border border-brass bg-slate-panel p-4 shadow-card">
-              <p className="text-sm font-medium text-brass-soft">{mission.stageLabel} · Đang làm</p>
-              <h3 className="mt-1 font-serif text-lg leading-[26px] font-semibold text-ink-primary">
+            <li key={mission.id} aria-current="step" className="rounded-[10px] border border-accent bg-slate-panel p-4 shadow-card">
+              <p className="text-sm font-medium text-accent-soft">{mission.stageLabel} · Đang làm</p>
+              <h3 className="mt-1 font-display text-lg leading-[26px] font-semibold text-ink-primary">
                 {withoutStagePrefix(mission.title)}
               </h3>
               {task && (
@@ -102,14 +102,14 @@ export function MissionPanel({
                             index < task.index - 1
                               ? 'bg-success'
                               : index === task.index - 1
-                                ? 'bg-brass'
+                                ? 'bg-accent'
                                 : 'bg-hairline-strong',
                           ].join(' ')}
                         />
                       ))}
                     </span>
                   </div>
-                  <p className="mt-3 font-serif text-xl leading-[30px] font-semibold text-ink-primary">
+                  <p className="mt-3 font-display text-xl leading-[30px] font-semibold text-ink-primary">
                     {task.question}
                   </p>
                   {task.statement && task.statement.count > 1 && (

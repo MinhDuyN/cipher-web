@@ -37,7 +37,7 @@ export function TaskHintSection({ hints, hintsLeft, penalty, score, onRequestHin
   return (
     <section className="rounded-[10px] border border-hairline bg-obsidian p-4">
       <h3 className="flex items-center gap-2 text-base font-semibold text-ink-primary">
-        <Lightbulb className="h-5 w-5 text-brass" aria-hidden="true" />
+        <Lightbulb className="h-5 w-5 text-accent" aria-hidden="true" />
         Gợi ý
       </h3>
       {hints.length > 0 && (

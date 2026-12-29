@@ -1,0 +1,158 @@
+{
+  "id": "EV016",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Tiệm máy cũ Khôi",
+      "sub": "Zalo của Nguyễn Hải Yên, mở trên laptop",
+      "me": "Nguyễn Hải Yên",
+      "captured": "11/12/2026 20:40",
+      "fullDates": true,
+      "battery": "58%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Thứ sáu, 11/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh Khôi ơi, cái laptop anh nói dọn sạch trơn á, sao tài khoản của người ta còn nguyên vậy anh?",
+          "time": "19:02"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ủa vậy hả em. Chắc sót chút xíu thôi á",
+          "time": "19:06"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Còn nguyên cả hộp thư luôn á anh",
+          "time": "19:07"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Thôi anh nói thiệt nha. Anh gỡ có cái mật khẩu với lau cái vỏ à. Bữa đó đông khách quá",
+          "time": "19:15"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em muốn thì đem lại anh dọn cho, bao êm, hông lấy tiền",
+          "time": "19:15"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Đừng anh. Anh đừng dọn gì hết",
+          "time": "19:18"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Máy này ai bán cho anh vậy?",
+          "time": "19:19"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Trung tâm Nắng Mai đóng cửa, thanh lý đồ. Ông tài xế chở tới hôm 26/11, nói bà chủ dặn xóa sạch",
+          "time": "19:24"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ổng tên Toàn. Hiền lắm. Đứng nhìn cái máy hoài mà hông chịu về",
+          "time": "19:25"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Ảnh có đưa thêm gì hông anh?",
+          "time": "19:26"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Em là công an hả?",
+          "time": "19:33"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Hông. Em mua máy của anh mà",
+          "time": "19:34"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Có. Hai bữa sau ổng quay lại, đưa anh cái điện thoại chết ngắc, bùn khô đóng trong lỗ sạc. Hỏi cứu được hông",
+          "time": "19:41"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Anh hỏi máy ai thì ổng nói của người quen. Anh cũng hông hỏi nữa. Làm nghề này hỏi nhiều mất khách",
+          "time": "19:42"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Cái đó chết phải hơn năm trời rồi chớ hông ít",
+          "time": "19:44"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Rồi anh cứu được hông?",
+          "time": "19:45"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Được chớ. Anh thay cục pin, chép hết hình ra rồi chép vô lại. Có điều chép kiểu đó thì tệp nào cũng ăn ngày hôm anh làm, là 03/12",
+          "time": "19:48"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ổng lấy máy về liền bữa đó. Mặt mày xanh lè. Trả tiền dư hai trăm mà hông lấy lại",
+          "time": "19:49"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh có số ảnh hông?",
+          "time": "19:52"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "0900 000 024. Mà em đừng nói anh cho nha",
+          "time": "19:53"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Đêm vỡ đê anh có ở Long Thủy hông anh?",
+          "time": "20:10"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Có. Anh với ba thằng bạn vác hàng lên gác tới sáng. Còn cái clip ba thằng nó vừa vác vừa chửi anh nè\n[Video: 00:42]",
+          "time": "20:14"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em gọi anh Toàn mà ảnh hông nghe máy",
+          "time": "20:31"
+        }
+      ]
+    }
+  }
+}

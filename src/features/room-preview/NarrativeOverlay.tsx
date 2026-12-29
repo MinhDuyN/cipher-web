@@ -120,7 +120,7 @@ export function NarrativeOverlay({
       {audioUrl && !audioFailed && (
         <div
           aria-label="Bản ghi âm hiện trường"
-          className="mt-3 rounded-[6px] border border-brass/45 bg-obsidian/90 px-3 py-2.5 shadow-card"
+          className="mt-3 rounded-[6px] border border-accent/45 bg-obsidian/90 px-3 py-2.5 shadow-card"
         >
           <audio
             ref={audioRef}
@@ -139,12 +139,12 @@ export function NarrativeOverlay({
               type="button"
               onClick={togglePlay}
               aria-label={playing ? 'Tạm dừng bản ghi âm hiện trường' : 'Phát bản ghi âm hiện trường'}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brass/70 bg-brass/15 text-brass-soft hover:bg-brass hover:text-on-brass"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/70 bg-accent/15 text-accent-soft hover:bg-accent hover:text-on-accent"
             >
               {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4 pl-0.5" aria-hidden="true" />}
             </button>
             <div className="min-w-[120px] flex-1">
-              <div className="flex items-center justify-between gap-2 text-xs text-brass-soft">
+              <div className="flex items-center justify-between gap-2 text-xs text-accent-soft">
                 <span className="font-semibold tracking-wide uppercase">Bản ghi âm hiện trường</span>
                 <span className="font-mono text-ink-secondary tabular-nums">
                   {formatClock(currentTime)} / {duration > 0 ? formatClock(duration) : '--:--'}
@@ -162,14 +162,14 @@ export function NarrativeOverlay({
                   if (audioRef.current) audioRef.current.currentTime = next;
                 }}
                 aria-label="Tua bản ghi âm hiện trường"
-                className="mt-1 h-1.5 w-full cursor-pointer accent-brass"
+                className="mt-1 h-1.5 w-full cursor-pointer accent-accent"
               />
             </div>
             <button
               type="button"
               onClick={() => setMuted((prev) => !prev)}
               aria-label={muted ? 'Bật tiếng bản ghi âm' : 'Tắt tiếng bản ghi âm'}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-control text-ink-secondary hover:border-brass hover:text-brass-soft"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-control text-ink-secondary hover:border-accent hover:text-accent-soft"
             >
               {muted || volume === 0 ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
             </button>
@@ -185,7 +185,7 @@ export function NarrativeOverlay({
                 if (next > 0 && muted) setMuted(false);
               }}
               aria-label="Âm lượng bản ghi âm"
-              className="h-1.5 w-20 cursor-pointer accent-brass max-sm:hidden"
+              className="h-1.5 w-20 cursor-pointer accent-accent max-sm:hidden"
             />
           </div>
         </div>
@@ -206,7 +206,7 @@ export function NarrativeOverlay({
           >
             {/* Cùng một người nói liền nhau thì chỉ ghi tên một lần. */}
             {entry.speaker && entry.speaker !== entries[index - 1]?.speaker && (
-              <p className="text-sm leading-[22px] font-semibold text-brass-soft">
+              <p className="text-sm leading-[22px] font-semibold text-accent-soft">
                 {entry.speaker}
               </p>
             )}

@@ -35,7 +35,7 @@ export function AnswerFeedbackStamp({ tone, onDone }: AnswerFeedbackStampProps) 
         ].join(' ')}
       >
         <Icon className="h-8 w-8 shrink-0" strokeWidth={3.5} aria-hidden="true" />
-        <p className="font-serif text-[26px] leading-9 font-bold tracking-widest sm:text-[32px]">
+        <p className="font-display text-[26px] leading-9 font-bold tracking-widest sm:text-[32px]">
           {isWrong ? 'CHƯA KHỚP' : 'TRÙNG KHỚP'}
         </p>
       </div>

@@ -1,0 +1,79 @@
+{
+  "id": "EV008",
+  "mau": "mau-email",
+  "data": {
+    "m": {
+      "app": "Hộp thư · khanhthu.nangmai",
+      "mails": [
+        {
+          "subject": "Gợi ý mật khẩu của bạn",
+          "from": "Sổ Ghi Chú",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "05/12/2026 21:58",
+          "body": [
+            "Có người vừa bấm \"Quên mật khẩu\" trên máy tính này. Đây là câu gợi ý do bạn tự đặt:",
+            "\"Mình gọi ảnh là gì, rồi tới năm cưới\"",
+            "Nếu không phải bạn, hãy bỏ qua thư này."
+          ]
+        },
+        {
+          "subject": "Bạn đã nâng dung lượng lên 100 GB",
+          "from": "Kho Ảnh",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "04/12/2026 10:22",
+          "body": [
+            "Cảm ơn bạn. Gói 100 GB đã có hiệu lực, 45.000đ mỗi tháng.",
+            "Thanh toán bằng ví điện tử của số 0900 *** *24."
+          ]
+        },
+        {
+          "subject": "Một thiết bị đã rời nhóm",
+          "from": "Về Nhà, ứng dụng gia đình",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "05/11/2025 21:06",
+          "body": [
+            "\"Điện thoại của Thư\" vừa được gỡ khỏi nhóm \"Nhà mình\". Việc này thực hiện trên chính thiết bị đó.",
+            "Quản lý nhóm: Đặng Văn Phong."
+          ]
+        },
+        {
+          "subject": "Hoi ngay bay",
+          "from": "Nguyễn Thị Út Lan",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "06/11/2025 07:48",
+          "body": [
+            "Cô Thư ơi con tui nó nghỉ làm rồi, giờ ở nhà chờ hoài. Cô hỏi dùm tui chừng nào bay. Tui hông biết hỏi ai."
+          ]
+        },
+        {
+          "subject": "Bạn đã được thêm vào nhóm gia đình",
+          "from": "Về Nhà, ứng dụng gia đình",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "12/09/2025 20:14",
+          "body": [
+            "Đặng Văn Phong đã thêm \"Điện thoại của Thư\" vào nhóm \"Nhà mình\". Vị trí của thiết bị sẽ được cập nhật mỗi 10 phút.",
+            "Bạn có thể rời nhóm bất cứ lúc nào trong phần Cài đặt."
+          ]
+        },
+        {
+          "subject": "Bộ nhớ đã đầy",
+          "from": "Kho Ảnh",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "22/06/2025 08:00",
+          "body": [
+            "Bạn đã dùng hết 15 GB. Ảnh và video mới trên điện thoại sẽ không được sao lưu cho tới khi bạn nâng dung lượng."
+          ]
+        },
+        {
+          "subject": "Giảm 20% vải may áo bà ba",
+          "from": "Tiệm vải Ánh Hồng",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "02/06/2025 09:30",
+          "body": [
+            "Chị em ghé tiệm trước ngày rằm để chọn màu đẹp nhen."
+          ]
+        }
+      ]
+    }
+  }
+}

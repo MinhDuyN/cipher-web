@@ -1,0 +1,56 @@
+{
+  "id": "EV023",
+  "mau": "mau-camera-giam-sat",
+  "data": {
+    "cam": {
+      "app": "Camera cầu Gò Cao, đêm 12/11/2025",
+      "blocks": [
+        {
+          "t": "frame",
+          "cam": "CAM 02 · Cầu Gò Cao",
+          "time": "12/11/2025 20:03",
+          "corner": "Mưa, đèn đường tắt. Bán tải trắng đang xuống cầu, đi xa dần. Biển số đọc được 67C-310.27. Kính sau thấy hai người: người lái vai rộng, người ngồi ghế phụ tóc búi, áo khoác màu be."
+        },
+        {
+          "t": "frame",
+          "cam": "CAM 02 · Cầu Gò Cao",
+          "time": "12/11/2025 20:29",
+          "corner": "Cùng chiếc bán tải, đang lên cầu, chạy về phía máy quay. Đèn pha chói nên không rõ mặt. Trong xe có hai người. Người ngồi ghế phụ ôm một cái túi chống nước màu cam trước ngực. Băng ghế sau trống."
+        },
+        {
+          "t": "log",
+          "cam": "CAM 02 · Cầu Gò Cao",
+          "date": "12/11/2025",
+          "title": "Nhật ký của máy",
+          "rows": [
+            [
+              "19:51",
+              "Hai xe máy, về phía Gò Cao"
+            ],
+            [
+              "20:03",
+              "Bán tải trắng, về phía Kinh Nhì"
+            ],
+            [
+              "20:11",
+              "Xe tải nhỏ chở đồ, về phía Gò Cao"
+            ],
+            [
+              "20:29",
+              "Bán tải trắng, về phía Gò Cao"
+            ],
+            [
+              "20:47",
+              "Ba người đi bộ, về phía Gò Cao"
+            ],
+            [
+              "21:10",
+              "Rào chắn, cấm qua cầu"
+            ]
+          ],
+          "note": "Máy đặt ở đầu cầu phía Gò Cao, nhìn xuống đường Kinh Nhì. Xe đi xa dần là đi về phía Kinh Nhì. Xe tới gần là đi về phía Gò Cao."
+        }
+      ]
+    }
+  }
+}

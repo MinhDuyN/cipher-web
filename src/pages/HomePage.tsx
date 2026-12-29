@@ -35,19 +35,18 @@ export function HomePage() {
 
   return (
     <>
-      <HeroSection />
-      <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
+      <div className="bg-obsidian">
         {state.status === 'loading' && (
           <div
-            className="flex min-h-[512px] items-center justify-center rounded-[10px] border border-hairline bg-charcoal lg:min-h-[322px]"
+            className="flex min-h-[calc(100svh-4rem)] items-center justify-center"
             role="status"
           >
-            <p className="text-sm text-ink-secondary">Đang tải vụ án…</p>
+            <p className="text-base text-white/80">Đang tải vụ án…</p>
           </div>
         )}
         {state.status === 'error' && (
           <div
-            className="rounded-[10px] border border-hairline bg-charcoal p-8 text-center"
+            className="bg-charcoal px-4 py-24 text-center"
             role="alert"
           >
             <p className="text-base text-ink-secondary">{state.error.userMessage}</p>
@@ -58,6 +57,7 @@ export function HomePage() {
         )}
         {state.status === 'success' && state.data && <CaseCarousel {...state.data} />}
       </div>
+      <HeroSection />
       <HowToPlaySection steps={HOW_TO_PLAY_STEPS} />
     </>
   );

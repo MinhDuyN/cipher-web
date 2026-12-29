@@ -1,0 +1,192 @@
+{
+  "id": "EV004",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Mập",
+      "sub": "Zalo của Trần Khánh Thư, mở trên laptop",
+      "me": "Trần Khánh Thư",
+      "captured": "05/12/2026 21:52",
+      "fullDates": true,
+      "battery": "82%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Chủ nhật, 24/08/2025"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Mập ơi chợ có cá linh rồi nè",
+          "time": "10:12"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "mua đi",
+          "time": "10:13"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Mua rồi mới hỏi á",
+          "time": "10:13"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "ừ",
+          "time": "10:20"
+        },
+        {
+          "t": "day",
+          "text": "Thứ sáu, 31/10/2025"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "trưa có về ăn hông",
+          "time": "11:40"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em ăn ở chỗ làm rồi",
+          "time": "11:58"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "ừ",
+          "time": "11:58"
+        },
+        {
+          "t": "day",
+          "text": "Thứ ba, 11/11/2025"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "sinh nhật vui",
+          "time": "06:02"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh để tô cháo trên bàn",
+          "time": "06:02"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Cảm ơn Mập nhen",
+          "time": "07:15"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tối em qua con Vy chút xíu rồi về",
+          "time": "07:16"
+        },
+        {
+          "t": "day",
+          "text": "Thứ tư, 12/11/2025"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "đê bể rồi. anh ở chỗ làm chạy thẳng qua phường luôn",
+          "time": "17:31"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ. Bên mình ngoài đê nước còn rút xuống nữa kìa. Tội mấy nhà ở trong",
+          "time": "17:34"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "ở nhà nghen",
+          "time": "17:35"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Mập ơi em ở trung tâm, đi cẩn thận nhen",
+          "time": "19:05"
+        },
+        {
+          "t": "sys",
+          "text": "Đã nhận 06:18 ngày 13/11/2025"
+        },
+        {
+          "t": "day",
+          "text": "Thứ năm, 13/11/2025"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "em về chưa",
+          "time": "06:19"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh qua trung tâm rồi. cửa mở hông có ai",
+          "time": "06:40"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "em ở bên Vy hả",
+          "time": "09:05"
+        },
+        {
+          "t": "day",
+          "text": "Thứ sáu, 14/11/2025"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "em nói gì vậy",
+          "time": "06:45"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Thư",
+          "time": "06:45"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "nghe máy đi",
+          "time": "06:46"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh sai rồi. về rồi nói chuyện",
+          "time": "06:58"
+        },
+        {
+          "t": "day",
+          "text": "Thứ tư, 11/11/2026"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "sinh nhật vui",
+          "time": "06:00"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "nay anh cũng nấu cháo",
+          "time": "06:01"
+        }
+      ]
+    }
+  }
+}

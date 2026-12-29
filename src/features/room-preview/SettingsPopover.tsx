@@ -57,7 +57,7 @@ export function SettingsPopover({
       aria-label="Cài đặt"
     >
       <div className="flex items-center justify-between border-b border-hairline pb-2.5">
-        <span className="font-serif text-lg font-semibold text-ink-primary">
+        <span className="font-display text-lg font-semibold text-ink-primary">
           Cài đặt
         </span>
         <button
@@ -80,7 +80,7 @@ export function SettingsPopover({
               <button
                 type="button"
                 onClick={handleToggleMute}
-                className="rounded p-0.5 text-brass transition-colors hover:bg-slate-panel hover:text-brass-soft"
+                className="rounded p-0.5 text-accent transition-colors hover:bg-slate-panel hover:text-accent-soft"
                 aria-label={isMuted ? 'Bật nhạc nền' : 'Tắt tiếng nhạc nền'}
                 title={isMuted ? 'Bật nhạc nền' : 'Tắt tiếng nhạc nền'}
               >
@@ -92,7 +92,7 @@ export function SettingsPopover({
               </button>
               <span>Âm lượng nhạc nền</span>
             </label>
-            <span className="font-mono text-xs font-semibold text-brass-soft tabular-nums">
+            <span className="font-mono text-xs font-semibold text-accent-soft tabular-nums">
               {volumePercent}%
             </span>
           </div>
@@ -104,7 +104,7 @@ export function SettingsPopover({
             step={1}
             value={volumePercent}
             onChange={(e) => handleVolumeChange(Number(e.target.value))}
-            className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-panel accent-brass"
+            className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-panel accent-accent"
             aria-label="Thanh kéo điều chỉnh âm lượng nhạc nền"
           />
         </div>
@@ -115,7 +115,7 @@ export function SettingsPopover({
             type="checkbox"
             checked={settings.showGrid}
             onChange={(e) => onChange({ ...settings, showGrid: e.target.checked })}
-            className="h-5 w-5 accent-brass"
+            className="h-5 w-5 accent-accent"
           />
         </label>
 
@@ -127,7 +127,7 @@ export function SettingsPopover({
             onChange={(e) =>
               onChange({ ...settings, showConnections: e.target.checked })
             }
-            className="h-5 w-5 accent-brass"
+            className="h-5 w-5 accent-accent"
           />
         </label>
 
@@ -139,7 +139,7 @@ export function SettingsPopover({
             onChange={(e) =>
               onChange({ ...settings, showPinRotation: e.target.checked })
             }
-            className="h-5 w-5 accent-brass"
+            className="h-5 w-5 accent-accent"
           />
         </label>
       </div>
@@ -153,7 +153,7 @@ export function SettingsPopover({
           }}
           className="w-full"
         >
-          <Maximize2 className="h-4 w-4 text-brass" />
+          <Maximize2 className="h-4 w-4 text-accent" />
           Về góc nhìn ban đầu
         </Button>
 
@@ -165,7 +165,7 @@ export function SettingsPopover({
           }}
           className="w-full"
         >
-          <RotateCcw className="h-4 w-4 text-brass/80" />
+          <RotateCcw className="h-4 w-4 text-accent/80" />
           Xếp lại bảng từ đầu…
         </Button>
 
