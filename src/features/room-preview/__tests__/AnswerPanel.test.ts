@@ -35,7 +35,7 @@ const evidence = {
   assets: [],
 } as unknown as UnlockedPlayerEvidenceDTO;
 
-const render = (taskView: PlayerTaskView, draft: Partial<AnswerDraft> = {}, score = 1000) =>
+const render = (taskView: PlayerTaskView, draft: Partial<AnswerDraft> = {}, score = 1000, inLaptop = false) =>
   renderToStaticMarkup(
     createElement(AnswerPanel, {
       task: taskView,
@@ -51,6 +51,7 @@ const render = (taskView: PlayerTaskView, draft: Partial<AnswerDraft> = {}, scor
       onPickEvidence: () => undefined,
       onContinue: () => undefined,
       onClose: () => undefined,
+      inLaptop,
     }),
   );
 
@@ -131,5 +132,23 @@ describe('AnswerPanel', () => {
     const markup = render(task({ requiresPassword: true }));
     expect(markup).toContain('Nhập sai mật khẩu không bị trừ điểm.');
     expect(markup).not.toContain('Kết luận một');
+  });
+
+  it('trong laptop: vẽ khung Windows cho từng kiểu câu và nói còn thiếu gì', () => {
+    const plain = { requiresEvidence: false, minEvidence: 0, requiresSuspect: false, options: undefined, hintsLeft: 0 } as const;
+    const verdict = render(task({ ...plain, type: 'verdict', verdict: { claims: [{ id: 'c1', text: 'Cửa bị cạy.' }, { id: 'c2', text: 'Đèn tắt.' }] } }), { verdicts: { c1: 'unproven' } }, 1000, true);
+    expect(verdict).toContain('ans-sheet');
+    expect(verdict.match(/class="ans-stamp /g)).toHaveLength(1);
+    expect(verdict).toContain('Còn 1 nhận định chưa đóng dấu.');
+
+    const timeline = render(task({ ...plain, type: 'timeline', timeline: { slots: [{ id: 's1', time: '19:05' }, { id: 's2', time: '19:40' }], cards: [{ id: 'k1', label: 'Gọi điện', icon: 'phone' }, { id: 'k2', label: 'Về nhà' }] } }), { placements: { s1: 'k1' } }, 1000, true);
+    expect(timeline).toContain('Gỡ thẻ khỏi 19:05');
+    expect(timeline).toContain('19:40, chưa có gì');
+    expect(timeline).toContain('Còn 1 khung giờ chưa xếp.');
+
+    const final = render(task(), { choice: 'k1', suspectId: 'nv02' }, 1000, true);
+    expect(final).toContain('Chọn tài liệu trong máy');
+    expect(final).toContain('Còn thiếu 1 tài liệu.');
+    expect(final).not.toContain('niêm phong');
   });
 });

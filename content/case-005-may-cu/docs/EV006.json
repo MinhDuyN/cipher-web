@@ -4,7 +4,7 @@
   "data": {
     "chat": {
       "title": "Anh Phong (chồng chị Thư)",
-      "sub": "Zalo của Nguyễn Hải Yên, mở trên laptop",
+      "sub": "Tin nhắn của Nguyễn Hải Yên, mở trên laptop",
       "me": "Nguyễn Hải Yên",
       "captured": "07/12/2026 21:30",
       "fullDates": true,
@@ -60,19 +60,19 @@
         },
         {
           "t": "sys",
-          "text": "22:31 · Cuộc gọi thoại 38 phút"
+          "text": "22:06 · Cuộc gọi thoại 1 giờ 3 phút"
         },
         {
           "t": "msg",
           "from": "them",
           "text": "anh làm điện nước ở Long Thủy. anh hông có gạt em đâu",
-          "time": "22:33"
+          "time": "23:10"
         },
         {
           "t": "msg",
           "from": "them",
           "text": "mật khẩu của vợ anh anh đâu có biết. mười ba tháng nay anh đăng giấy hoài chớ có mở được cái gì",
-          "time": "22:34"
+          "time": "23:11"
         },
         {
           "t": "day",
@@ -101,6 +101,18 @@
           "from": "me",
           "text": "Dạ hông, em hỏi vậy thôi",
           "time": "09:30"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tin nhắn trong máy còn có mỗi khung của anh. Khung lưu tên \"chị Hai\" thì trống trơn",
+          "time": "09:41"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "lạ vậy. nó với chị Hai nhắn nhau tối ngày mà",
+          "time": "09:44"
         },
         {
           "t": "msg",
@@ -163,7 +175,7 @@
         {
           "t": "msg",
           "from": "them",
-          "text": "hồi nãy anh quên. sáng 14/11 năm ngoái nó nhắn anh cái này. từ đó hông còn gì nữa",
+          "text": "cái này anh hông dám ghi lên giấy. sáng 14/11 năm ngoái nó nhắn anh. từ đó hông còn gì nữa",
           "time": "18:20",
           "screenshot": {
             "title": "Vợ",
@@ -172,6 +184,12 @@
             "text": "Em xin lỗi. Em cần đi một thời gian. Anh đừng tìm.",
             "note": "Gửi từ máy tính"
           }
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "ghi ra là người ta nói nó bỏ anh thiệt",
+          "time": "18:20"
         },
         {
           "t": "msg",

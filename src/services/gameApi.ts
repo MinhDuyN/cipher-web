@@ -47,18 +47,73 @@ async function call<T = GameView>(
 }
 
 /** Một câu lời dẫn. Có `scene` thì vụ án mở đầu như phim thay cho trang chữ. */
+/** Tin trong phim: chuỗi là người kia nhắn; `me` là Yên gõ; `missed` là số cuộc gọi nhỡ liên tiếp. */
+export type FilmMessage = string | { me: string } | { missed: number };
+
+/** Việc diễn ra trên màn hình laptop trong một câu của phim, chạy lần lượt. */
+export type FilmStep =
+  /** Con trỏ tới biểu tượng hoặc dòng có tên này rồi bấm. */
+  | { click: string }
+  /** Mở thẳng một tài liệu. Đang có thông báo thì con trỏ bấm vào thông báo. */
+  | { open: string }
+  | { toast: { app: DeviceApp; title: string; text: string } }
+  /** Gọi đi cho một người, không ai bắt máy. */
+  | { call: string }
+  /** Trang ghi chú chung. Dòng có `typing` thì hiện từng chữ. */
+  | { note: { title: string; rows: readonly { from: string; text: string; typing?: boolean }[] } }
+  /** Mọi ảnh của tài liệu hiện ra một lượt. */
+  | { burst: string }
+  /** Trình phát một tệp ghi âm. Không hiện lời trong đó. */
+  | { audio: { title: string; length: string } }
+  /** Máy quay nhìn vào cửa sổ trên cùng, góc giờ, hoặc lùi ra cả màn hình. */
+  | { look: 'window' | 'tray' | 'desk' }
+  /** Kính lúp soi giờ ở góc máy, `person` gọi tới và Yên bắt máy, rồi giờ chạy nhanh từ `at` của câu tới `to`. */
+  | { lens: { to: string; person: string } }
+  /** Số điện thoại của một người hiện lên, rồi bị gạch với lời `held`. */
+  | { contact: { person: string; role: string; phone: string; held: string } }
+  /** Mất nét dần. */
+  | { blur: true }
+  | { wait: number };
+
+/** Những chỗ cử động được trong ảnh nền của phim. Tọa độ 0 tới 1, gốc ở góc trên trái. */
+export interface FilmSet {
+  /** Vùng đứng gần máy quay: [x, y, bán kính x, bán kính y]. */
+  near?: readonly (readonly [number, number, number, number])[];
+  /** Vùng đung đưa hoặc thở: [x, y, bán kính x, bán kính y, biên độ ngang, biên độ dọc]. */
+  sway?: readonly (readonly [number, number, number, number, number, number])[];
+  /** Mặt nước: [trái, trên, phải, dưới]. */
+  water?: readonly [number, number, number, number];
+  lamp?: readonly [number, number];
+  rain?: number;
+}
+
 export interface IntroLine {
   speaker: string;
   text: string;
-  scene?: 'room' | 'voice' | 'desktop' | 'photo';
+  scene?: 'room' | 'voice' | 'desktop' | 'photo' | 'chat';
   /** Giờ trên máy ở cảnh này, dạng "05/12/2026 21:14". */
   at?: string;
   /** Tài liệu có ảnh cần hiện, hoặc trang web tìm ra. */
   evidence?: string;
   /** Tấm thứ mấy trong tài liệu, đếm từ 1. */
   photo?: number;
-  /** Người gửi tin nhắn thoại. */
+  /** Người gửi tin nhắn thoại hoặc tin nhắn chữ. */
   person?: string;
+  /** Tin nhắn hiện lên trong cảnh `chat`. */
+  messages?: readonly FilmMessage[];
+  /** Cảnh `chat` hiện trên nền ngoài đời thay vì trên màn hình laptop. */
+  over?: 'room';
+  /** Máy quay đi từ [x, y, độ phóng] tới [x, y, độ phóng]. */
+  shot?: readonly [number, number, number, number, number, number];
+  /** Ảnh nền của cả đoạn phim cử động ra sao. Chỉ đọc ở câu đầu. */
+  set?: FilmSet;
+  act?: readonly FilmStep[];
+  /** Cảnh ngoài đời dùng ảnh chuyển cảnh thứ mấy, đếm từ 1. Không ghi thì dùng ảnh của chặng. */
+  place?: number;
+  /** Yên giơ điện thoại lên chụp, máy chớp ở mili giây này của câu. */
+  snap?: number;
+  /** Hết câu thì gập máy. */
+  fold?: boolean;
 }
 
 export interface Page { text?: string; src?: string; messages?: { from: string; time: string; text: string }[] }
@@ -99,16 +154,21 @@ export interface PublicCaseDTO {
   }[];
 }
 export type VerdictValue = 'proven' | 'refuted' | 'unproven';
+/** Một mốc trên sa bàn, đúng thẻ người chơi đã xếp. */
+export interface NightEvent { readonly time: string; readonly label: string; readonly icon?: 'message' | 'phone' | 'car' | 'boat' | 'home' }
+export interface NightMapScript { readonly title?: string; readonly events: readonly NightEvent[] }
+
 export type TaskType = 'choice' | 'person' | 'confront' | 'password' | 'verdict' | 'timeline' | 'fill' | 'excerpt';
 
 export interface GameViewTaskVerdict {
   formCode?: string;
   claims: { id: string; text: string }[];
 }
+export type TimelineCardIcon = 'message' | 'phone' | 'car' | 'boat' | 'home';
 export interface GameViewTaskTimeline {
   subtitle?: string;
   slots: { id: string; time: string; source?: string }[];
-  cards: { id: string; label: string; detail?: string; personId?: string }[];
+  cards: { id: string; label: string; detail?: string; personId?: string; icon?: TimelineCardIcon }[];
 }
 export interface GameViewTaskFill {
   formCode?: string;
@@ -135,12 +195,26 @@ export interface TalkThread {
 export interface FoundPage {
   readonly query: string;
   readonly title: string;
-  readonly answers: readonly (readonly [string, string])[];
+  readonly answers?: readonly (readonly [string, string])[];
+  /** Bài báo thì có các đoạn văn thay cho câu trả lời. */
+  readonly body?: readonly string[];
+  readonly site?: string;
+  readonly section?: string;
+  readonly posted?: string;
+  readonly photo?: string;
 }
 
 export interface WebSearch {
   readonly suggestions: readonly string[];
   readonly found: readonly FoundPage[];
+  readonly recent?: readonly string[];
+  readonly news?: readonly FoundPage[];
+}
+
+export interface StageFilm {
+  readonly stage: number;
+  readonly title: string;
+  readonly lines: readonly IntroLine[];
 }
 
 export interface GameView {
@@ -150,6 +224,12 @@ export interface GameView {
   stats?: { startedAt: number | null; finishedAt: number | null; wrongCount: number; hintsUsed: number };
   stageTitle: string;
   stageLeadIn?: string | null;
+  /** Đoạn phim mở đầu chặng đang chơi. */
+  stageFilm?: readonly IntroLine[];
+  /** Các đoạn phim đã tới. */
+  films?: readonly StageFilm[];
+  /** Có từ lúc trả lời đúng câu xếp giờ. */
+  nightMap?: NightMapScript;
   case: {
     id: string; code: string; title: string; stageCount: number; topRankTitle?: string;
     intro: IntroLine[];
@@ -157,6 +237,8 @@ export interface GameView {
       cover?: readonly PublicPlayerAssetRef[];
       intro: readonly PublicPlayerAssetRef[];
       introAudio?: readonly PublicPlayerAssetRef[];
+      stageAudio?: readonly PlayerAssetRef[];
+      endingAudio?: readonly PlayerAssetRef[];
       transitions: readonly PublicPlayerAssetRef[];
       ending: readonly PlayerAssetRef[];
     };

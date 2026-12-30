@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { BookOpenText, ChevronLeft, Pin, PinOff, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
@@ -20,8 +20,9 @@ import { PhoneBody } from './PhoneBody';
 import { PhotosApp } from './PhotosApp';
 import { SettingsApp } from './SettingsApp';
 import { SocialApp } from './SocialApp';
-import { PaperAlbum, PhotographedPapers } from './HandPaper';
-import { WindowsNotes, WindowsPhotos, WindowsSettings, WindowsWeb } from './WindowsApps';
+import { NarrowWindowContext } from './LaptopWindow';
+import { WindowsWeb } from './WindowsApps';
+import { WindowsNotes } from './WindowsNotes';
 import { WindowsDesktop, type LaptopShell } from './WindowsDesktop';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
 
@@ -123,61 +124,31 @@ function AppScreen({
   }
 }
 
-/** Giấy tờ viết tay hoặc điền tay thì xem như ảnh chụp. Mỗi trang, hoặc mỗi phần, là một tấm. */
-function readPapers(item: UnlockedPlayerEvidenceDTO): { label: string; blocks: readonly any[] }[] | null {
-  if (item.template !== 'mau-giay-to-co-quan' && item.template !== 'mau-don-thuoc-benh-an') return null;
-  const parts = readParts(item.templateData);
-  if (parts.length > 0) return parts.map((part) => ({ label: part.label, blocks: (part.data as any)?.pages?.[0] ?? [] }));
-  const pages: any[][] = (item.templateData as any)?.data?.pages ?? (item.templateData as any)?.pages ?? [];
-  return pages.map((blocks, index) => ({ label: `Trang ${index + 1}`, blocks }));
-}
-
-/** Trên máy Windows: ảnh, ghi chú và cài đặt có màn hình riêng, giấy tờ nằm trên nền sáng. */
-function WindowsAppScreen({
-  library,
-  people = [],
-  items = [],
-  shell,
-  ...props
-}: Parameters<typeof AppScreen>[0] & {
-  library: readonly UnlockedPlayerEvidenceDTO[];
-  /** Mọi tài liệu trong máy. */
-  items?: readonly UnlockedPlayerEvidenceDTO[];
-  people?: readonly UnlockedPlayerEvidenceDTO[];
-  shell?: LaptopShell;
+/** Trên máy Windows: ghi chú, thư và trang web có màn hình riêng. Ảnh, tin nhắn và cài đặt do máy tự vẽ. */
+export function WindowsAppScreen({ people, part, ...props }: Omit<Parameters<typeof AppScreen>[0], 'onPhone' | 'wide'> & {
+  people: readonly UnlockedPlayerEvidenceDTO[];
+  /** Mục cần mở sẵn bên trong, ví dụ một ghi chú. */
+  part?: number;
 }) {
-  const { item } = props;
-  // Có hai đoạn chat với cùng một người thì nhắn tiếp ở đoạn mới nhất.
-  const thread = shell?.talk.find((entry) => entry.evidence.filter((id) => items.some((other) => other.id === id)).at(-1) === item.id);
-  const papers = readPapers(item);
+  const { item, sessionId } = props;
+  const narrow = useContext(NarrowWindowContext);
   switch (item.app) {
-    case 'photos':
-      return item.template === 'mau-anh-hien-truong' ? <WindowsPhotos item={item} library={library} />
-        : papers ? <PaperAlbum title={item.title} sheets={papers} photos={item.assets} /> : <PrintedApp item={item} light />;
     case 'keyboard':
-      return <WindowsNotes data={item.templateData} assets={item.assets} />;
-    case 'settings':
-      return <WindowsSettings data={item.templateData} />;
-    case 'chat':
-      return <ChatDesktopApp data={item.templateData} assets={item.assets} people={people} bare thread={thread} onSend={shell?.onSendMessage} />;
+      return <WindowsNotes data={item.templateData} assets={item.assets} start={part} />;
+    case 'mail':
+      return <MailApp data={item.templateData} wide={!narrow} storeKey={`cipher:thu-da-doc:${sessionId}:${item.id}`} />;
     case 'web':
       return <WindowsWeb data={item.templateData} assets={item.assets} people={people} />;
-    case 'files':
-      return papers ? (
-        <div className="min-h-full bg-[#dfe4ea] p-3 sm:p-6">
-          <PhotographedPapers template={item.template} pages={papers.map((sheet) => sheet.blocks)} photos={item.assets} />
-        </div>
-      ) : <PrintedApp item={item} light />;
     case 'people':
       return <ContactsApp item={item} />;
     case 'camera':
       return (
         <div className="h-full bg-[#0c0f10]">
-          <AppScreen {...props} />
+          <AppScreen {...props} onPhone={false} wide={!narrow} />
         </div>
       );
     default:
-      return <AppScreen {...props} />;
+      return <AppScreen {...props} onPhone={false} wide={!narrow} />;
   }
 }
 
@@ -226,6 +197,8 @@ interface DeviceModalProps {
   /** Có thì máy phủ kín màn hình và là chỗ chơi duy nhất, không còn bảng phía sau. */
   shell?: LaptopShell;
   sealTarget?: SealTarget | null;
+  /** Trong laptop có nhiều cửa sổ, nên hỏi riêng cho từng tài liệu. */
+  sealTargetFor?: (id: string) => SealTarget | null;
   onSeal: (id: string) => void;
   onRemoveSeal: (slot: number) => void;
 }
@@ -250,15 +223,18 @@ export function DeviceModal({
   onClose,
   shell,
   sealTarget,
+  sealTargetFor,
   onSeal,
   onRemoveSeal,
 }: DeviceModalProps) {
   // Máy chỉ có một ứng dụng thì mở thẳng vào đó, nên lùi lại là đóng máy.
+  const escapeRef = useRef<(() => void) | null>(null);
   const goBack = () => {
-    if (activeLockId) onCloseLock?.();
+    // Máy là chỗ chơi duy nhất thì Escape chỉ đóng lớp nổi trên cùng, không bao giờ đóng cửa sổ.
+    if (shell) escapeRef.current?.();
+    else if (activeLockId) onCloseLock?.();
     else if (openItem && items.length > 1) onOpenItem(null);
-    // Máy là chỗ chơi duy nhất thì phím Escape ở màn hình chính không làm gì.
-    else if (openItem || !shell) onClose();
+    else onClose();
   };
   const containerRef = useDialogFocus<HTMLDivElement>(goBack, { trapFocus: !shell });
   const screenRef = useRef<HTMLDivElement>(null);
@@ -273,6 +249,7 @@ export function DeviceModal({
     if (viewKey !== 'lock' && !device.desktop) screenRef.current?.focus({ preventScroll: true });
   }, [viewKey, device.desktop]);
 
+  const people = items.filter((item) => item.app === 'people');
   const pinned = openItem ? isPinned(openItem.id) : false;
 
   const screen = (
@@ -436,29 +413,17 @@ export function DeviceModal({
           onOpenLock={(id) => onOpenLock?.(id)}
           onCloseLock={() => onCloseLock?.()}
           onShutDown={onClose}
-          windowFooter={
-            sealTarget && openItem && openItem.app !== 'people' && !activeLockId ? (
+          escapeRef={escapeRef}
+          windowFooter={(item) => {
+            const target = sealTargetFor?.(item.id);
+            return target ? (
               <div className="laptop-theme bg-slate-panel">
-                <SealStrip key={openItem.id} target={sealTarget} onSeal={() => onSeal(openItem.id)} onRemove={onRemoveSeal} onBack={shell.task?.onAction} />
+                <SealStrip key={item.id} target={target} onSeal={() => onSeal(item.id)} onRemove={onRemoveSeal} onBack={shell.task?.onAction} />
               </div>
-            ) : null
-          }
-        >
-          {openItem && (
-            <WindowsAppScreen
-              key={openItem.id}
-              shell={shell}
-              items={items}
-              library={items.filter((item) => item.app === 'photos')}
-              people={items.filter((item) => item.app === 'people')}
-              sessionId={sessionId}
-              item={openItem}
-              onPhone={false}
-              wide={wideScreen}
-              isPinned={pinned}
-            />
-          )}
-        </WindowsDesktop>
+            ) : null;
+          }}
+          renderItem={(item, part) => <WindowsAppScreen people={people} sessionId={sessionId} item={item} part={part} isPinned={isPinned(item.id)} />}
+        />
       </main>
     );
   }
@@ -507,20 +472,10 @@ export function DeviceModal({
             onOpenLock={(id) => onOpenLock?.(id)}
             onCloseLock={() => onCloseLock?.()}
             onShutDown={onClose}
-          >
-            {openItem && (
-              <WindowsAppScreen
-                key={openItem.id}
-                library={items.filter((item) => item.app === 'photos')}
-                sessionId={sessionId}
-                item={openItem}
-                onPhone={false}
-                wide={wideScreen}
-                isPinned={pinned}
-                onTogglePin={() => onTogglePin(openItem.id)}
-              />
+            renderItem={(item, part) => (
+              <WindowsAppScreen people={people} sessionId={sessionId} item={item} part={part} isPinned={isPinned(item.id)} onTogglePin={() => onTogglePin(item.id)} />
             )}
-          </WindowsDesktop>
+          />
           {footer && <div className="shrink-0 overflow-hidden md:mx-9 md:mt-2 md:rounded-[10px]">{footer}</div>}
         </div>
       </div>

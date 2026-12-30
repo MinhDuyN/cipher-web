@@ -164,7 +164,9 @@ const hydrateEvidence = (e, c, sessionId) => {
   attachmentAssets.forEach((asset, index) => {
     assets.push(privateAssetRef(asset, sessionId, 'scene', `${e.title} · ảnh đính kèm ${index + 1}`));
   });
-  if (person?.role === 'Cán bộ điều tra' && assets.length === 0) {
+  // Chỉ kèm ảnh khi đường dẫn công khai của ảnh đó thật sự mở được.
+  if (person?.role === 'Cán bộ điều tra' && assets.length === 0 &&
+      c.public?.publicCharacters?.some(character => character.publicRole === 'Cán bộ điều tra')) {
     assets.push(detectiveAssetRef(c.id, e.title));
   }
   return {
@@ -186,8 +188,15 @@ const caseUiAssets = (c, state, sessionId) => ({
   introAudio: getCaseMediaAssetsForCode(content, c.id, 'intro-audio').map((asset, index) =>
     publicAssetRef(asset, 'audio', `${c.title} · ghi âm mở đầu ${index + 1}`),
   ),
+  // Giọng đọc chuyển chặng nói trước chuyện sắp tới, nên chỉ gửi của các chặng đã tới, qua đường dẫn ký.
+  stageAudio: c.stages.slice(0, state.done ? undefined : state.stage + 1).flatMap((_, stage) => getCaseMediaAssetsForCode(content, c.id, `stage${stage + 1}`)).map((asset, index) =>
+    privateAssetRef(asset, sessionId, 'audio', `${c.title} · lời kể ${index + 1}`),
+  ),
   transitions: getCaseAssetsForCode(content, c.id, 'transition').map((asset, index) =>
     publicAssetRef(asset, 'ui', `${c.title} · chuyển cảnh ${index + 1}`),
+  ),
+  endingAudio: (state.done ? getCaseMediaAssetsForCode(content, c.id, 'ending-audio') : []).map((asset, index) =>
+    privateAssetRef(asset, sessionId, 'audio', `${c.title} · lời kết ${index + 1}`),
   ),
   ending: (state.done ? getCaseAssetsForCode(content, c.id, 'ending') : []).map((asset, index) =>
     privateAssetRef(asset, sessionId, 'ui', `${c.title} · kết thúc ${index + 1}`),
@@ -288,11 +297,14 @@ const server = createServer(async (req, res) => {
       const state = JSON.parse(row.state);
       const expires = requestUrl.searchParams.get('expires') ?? '';
       const token = requestUrl.searchParams.get('token') ?? '';
-      const isEnding = /^ending-\d+$/.test(assetId);
-      const unlocked = isEnding ? state.done : evidence && isEvidenceAssetUnlocked(state, evidence.id);
+      const isEnding = /^ending(?:-audio)?-\d+$/.test(assetId);
+      const stageVoice = /^stage(\d+)-\d+$/.exec(assetId);
+      const unlocked = isEnding ? state.done
+        : stageVoice ? state.done || Number(stageVoice[1]) <= state.stage + 1
+        : evidence && isEvidenceAssetUnlocked(state, evidence.id);
       if (!unlocked || !isValidAssetSignature(id, assetId, expires, token))
         return send(res, 404, { error: 'Không có tư liệu được mở khóa' });
-      const assetCode = isEnding ? 'ending' : evidence.code;
+      const assetCode = isEnding ? assetId.replace(/-\d+$/, '') : stageVoice ? `stage${stageVoice[1]}` : evidence.code;
       const asset = [
         ...getCaseAssetsForCode(content, c.id, assetCode),
         ...getCaseMediaAssetsForCode(content, c.id, assetCode),

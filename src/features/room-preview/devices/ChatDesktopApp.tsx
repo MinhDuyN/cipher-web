@@ -1,81 +1,84 @@
-import { useEffect, useRef, useState } from 'react';
-import { FileText, Image as ImageIcon, Paperclip, Play, Smile, X } from 'lucide-react';
+import { Fragment, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { ArrowLeft, Check, Play } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { TalkThread } from '@/services/gameApi';
 import type { PlayerAssetRef, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 import { ht } from '../evidence-templates/highlight';
 import { MessageBody, senderOf } from '../evidence-templates/Messages';
+import { mergeTalk, type ChatPart } from './conversations';
 import { HandNote } from './HandPaper';
+import { LaptopFilesContext, readChatFiles, viewerOf, type ChatFile } from './laptopFiles';
 import { portraitFor } from './portraits';
 import { TalkBox, TypingDots, useTalk } from './TalkBox';
+import { PhoneScreenshot, QuickLook } from './WindowsFiles';
+import { WindowsIcon } from './windowsIcons';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
 
 const initialOf = (name: string) => name.replace(/^nhóm\s+/i, '').trim().charAt(0).toUpperCase();
 
-/** Thứ gửi kèm mà không phải ảnh chụp: ảnh màn hình tin nhắn, tờ giấy viết tay, tệp, phim. */
-function Attachment({ block, photo, onOpen }: { block: any; photo?: PlayerAssetRef; onOpen: () => void }) {
-  if (block.screenshot) {
-    const shot = block.screenshot;
-    return (
-      <div className="my-1.5 w-[300px] max-w-full overflow-hidden rounded-[10px] border border-black/15 bg-[#f2f3f5] text-[#1c2430]">
-        <p className="border-b border-black/10 bg-white py-2 text-center font-semibold">{ht(shot.title)}</p>
-        <div className="px-3 py-3">
-          <p className="text-center text-[13px] leading-5 text-[#4a5666]">{ht(shot.day)}</p>
-          <p className="mt-2 w-[88%] rounded-[14px] bg-white px-3 py-2">
-            {ht(shot.text)}
-            <span className="block text-[13px] leading-[18px] text-[#4a5666] tabular-nums">{ht(shot.time)}</span>
-          </p>
-          <p className="mt-1.5 text-[13px] leading-5 text-[#4a5666]">{ht(shot.note)}</p>
-        </div>
-      </div>
-    );
+const bubbleImage = 'my-1.5 block max-w-full overflow-hidden rounded-lg text-left hover:brightness-95';
+
+/** Thứ gửi kèm trong tin nhắn. Bấm vào thì xem nhanh, bấm chuột phải thì có thêm lựa chọn. */
+function Attachment({ onMenu, ...props }: { file: ChatFile; onOpen: () => void; onMenu?: ((event: MouseEvent) => void) | null }) {
+  return <div onContextMenu={onMenu ?? undefined}><AttachmentButton {...props} /></div>;
+}
+function AttachmentButton({ file, onOpen }: { file: ChatFile; onOpen: () => void }) {
+  const { block, asset, kind } = file;
+  const url = asset ? getValidatedAssetDeliveryUrl(asset) : null;
+  const [length, setLength] = useState<string | null>(null);
+  if (kind === 'screenshot') {
+    return <button type="button" onClick={onOpen} aria-label={`Xem ảnh ${file.name}`} className={`${bubbleImage} w-[300px]`}><PhoneScreenshot shot={block.screenshot} /></button>;
   }
-  if (block.paper) {
+  if (kind === 'paper') {
+    return <button type="button" onClick={onOpen} aria-label={`Xem ảnh ${block.paper.title}`} className={`${bubbleImage} w-[330px]`}><HandNote {...block.paper} photo={asset} /></button>;
+  }
+  if (kind === 'file') {
     return (
-      <button type="button" onClick={onOpen} aria-label={`Xem lớn ảnh ${block.paper.title}`} className="my-1.5 block w-[330px] max-w-full overflow-hidden rounded-lg text-left">
-        <HandNote {...block.paper} photo={photo} />
+      <button type="button" onClick={onOpen} className="my-1.5 flex w-[300px] max-w-full items-center gap-3 rounded-[8px] border border-black/15 bg-[#f6f8fa] px-3 py-3 text-left text-[#1c2430] hover:bg-[#e9eef4]">
+        <WindowsIcon name={viewerOf(file.name).glyph} className="h-9 w-9 shrink-0" />
+        <span className="min-w-0">
+          <span className="block break-words">{ht(file.name)}</span>
+          <span className="flex items-center gap-1 text-[13px] leading-[18px] text-[#4a5666]">
+            {file.mine ? 'Đã gửi' : <><Check className="h-3.5 w-3.5 text-[#1d7a42]" aria-hidden="true" />Đã tải về</>}
+          </span>
+        </span>
       </button>
     );
   }
-  if (block.file) {
+  if (kind === 'video') {
     return (
-      <p className="my-1.5 flex items-center gap-3 rounded-[8px] border border-black/15 bg-[#f6f8fa] px-3 py-3 text-[#1c2430]">
-        <FileText className="h-8 w-8 shrink-0 text-[#c4342b]" aria-hidden="true" />
-        <span className="min-w-0 break-words">{ht(block.file)}</span>
-      </p>
+      <button type="button" onClick={onOpen} aria-label={`Xem đoạn phim dài ${length ?? block.video}`} className="relative my-1.5 flex h-[170px] w-[300px] max-w-full items-center justify-center overflow-hidden rounded-[8px] bg-[radial-gradient(circle_at_68%_30%,#8d7440_0,#3a3020_22%,#11130f_62%)] hover:brightness-110">
+        {url && (
+          <video
+            src={`${url}#t=0.5`}
+            muted
+            playsInline
+            preload="metadata"
+            tabIndex={-1}
+            aria-hidden="true"
+            onLoadedMetadata={(event) => {
+              const seconds = Math.round(event.currentTarget.duration);
+              if (Number.isFinite(seconds)) setLength(`${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`);
+            }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-black/65 text-white"><Play className="h-5 w-5 fill-current pl-0.5" /></span>
+        <span className="absolute right-2 bottom-2 rounded bg-black/75 px-1.5 text-[13px] leading-5 text-white tabular-nums">{length ?? block.video}</span>
+      </button>
     );
   }
-  if (block.video) {
-    return (
-      <div role="img" aria-label={`Đoạn phim dài ${block.video}`} className="relative my-1.5 flex h-[170px] w-[300px] max-w-full items-center justify-center overflow-hidden rounded-[8px] bg-[radial-gradient(circle_at_68%_30%,#8d7440_0,#3a3020_22%,#11130f_62%)]">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/65 text-white"><Play className="h-5 w-5 fill-current pl-0.5" /></span>
-        <span className="absolute right-2 bottom-2 rounded bg-black/75 px-1.5 text-[13px] leading-5 text-white tabular-nums">{block.video}</span>
-      </div>
-    );
-  }
-  return null;
-}
-
-const WEEKDAY = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
-const sortable = (at: string) => at.replace(/^(\d+)\/(\d+)\/(\d+)/, '$3$2$1');
-function dayLine(date: string) {
-  const [day, month, year] = date.split('/').map(Number);
-  return `${WEEKDAY[new Date(year!, month! - 1, day).getDay()]}, ${date}`;
-}
-
-/** Tin người chơi nhắn thêm đứng trước hay sau đoạn chat cũ, tùy ngày giờ. */
-function mergeTalk(old: readonly any[], captured: string, messages: TalkThread['messages']): any[] {
-  const before = messages.filter((message) => old.length > 0 && sortable(message.at) < sortable(captured));
-  const after = messages.filter((message) => !before.includes(message));
-  const toBlocks = (list: TalkThread['messages'], lastDay: string) => list.flatMap((message) => {
-    const [date = '', time = ''] = message.at.split(' ');
-    const line = { t: 'msg', from: message.me ? 'me' : 'them', text: message.text, time };
-    if (date === lastDay) return [line];
-    lastDay = date;
-    return [{ t: 'day', text: dayLine(date) }, line];
-  });
-  return [...toBlocks(before, ''), ...old, ...toBlocks(after, captured.split(' ')[0] ?? '')];
+  return asset ? (
+    <button type="button" onClick={onOpen} aria-label={`Xem ảnh ${file.name}`} className={`${bubbleImage} w-[300px]`}>
+      <AssetImage
+        src={url}
+        alt={block.photo ?? 'Ảnh được gửi trong tin nhắn'}
+        className="block w-full"
+        fallback={<p className="rounded-lg border border-current/30 px-3 py-4 text-sm leading-5">{ht(block.photo ?? 'Ảnh đính kèm không khả dụng')}</p>}
+      />
+    </button>
+  ) : null;
 }
 
 /** Tin nhắn mở trên máy tính: danh sách bên trái, cuộc trò chuyện bên phải. */
@@ -86,6 +89,10 @@ export function ChatDesktopApp({
   people = [],
   thread,
   onSend,
+  parts,
+  from = null,
+  closed,
+  onBack,
 }: {
   data: any;
   assets?: readonly PlayerAssetRef[];
@@ -96,18 +103,29 @@ export function ChatDesktopApp({
   /** Nhắn tiếp được với người này. */
   thread?: TalkThread;
   onSend?: (person: string, text: string) => Promise<void>;
+  /** Nhiều đoạn chat với cùng một người, đoạn cũ đứng trước. */
+  parts?: readonly ChatPart[];
+  /** Đoạn cần đứng ở đầu khi mở, thường là chỗ chưa đọc. */
+  from?: string | null;
+  /** Vì sao không nhắn được cho người này. */
+  closed?: string;
+  /** Màn hẹp thì quay về danh sách trò chuyện. */
+  onBack?: () => void;
 }) {
   const talk = useTalk(thread, onSend);
-  const [enlarged, setEnlarged] = useState<any>(null);
+  const laptop = useContext(LaptopFilesContext);
+  const [lookingAt, setLookingAt] = useState<string | null>(null);
+  const lookedRef = useRef<HTMLElement | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const chat = data?.data?.chat ?? data?.chat ?? {};
-  const old: any[] = Array.isArray(chat.blocks) ? chat.blocks : [];
-  const blocks = mergeTalk(old, String(chat.captured ?? ''), talk.messages);
+  const pieces: readonly ChatPart[] = parts?.length ? parts : [{ id: 'chat', data, assets }];
+  const { blocks, starts } = mergeTalk(pieces, talk.messages);
+  const startAt = from ? starts[from] : undefined;
   const captured = readPhoneClock(chat.captured, chat.fullDates === true);
   const contact = String(chat.title ?? '');
-  const attached = blocks.filter((block) => block?.attachmentEvidenceId);
-  // Ảnh riêng của tài liệu đứng trước, sau đó mới tới ảnh lấy từ tài liệu khác.
-  const ownPhotos = Math.max(0, assets.length - attached.length);
+  const chatFiles = pieces.flatMap((piece) => readChatFiles(piece.data, piece.assets));
+  const looking = chatFiles.find((file) => file.id === lookingAt);
+  const saved = looking && laptop?.files.find((file) => file.id === looking.id || (looking.evidence !== undefined && file.id === looking.evidence));
   const latest = blocks.filter((block: any) => block?.t === 'msg').at(-1);
   const face = portraitFor(contact, people);
   const letter = (
@@ -118,19 +136,40 @@ export function ChatDesktopApp({
   const avatar = face ? (
     <AssetImage src={getValidatedAssetDeliveryUrl(face)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-top" fallback={letter} />
   ) : letter;
-  // Có tin mới thì cuộn xuống cuối; mới mở mà đã từng nhắn thì cũng đứng ở cuối.
-  const talked = talk.messages.length > 0 || talk.pending !== null;
-  const atEndRef = useRef(false);
-  const toEnd = () => {
-    if (atEndRef.current && scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+  const smallFace = (name: string, sender?: string | null) => (face && !sender ? (
+    <AssetImage src={getValidatedAssetDeliveryUrl(face)} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover object-top" fallback={null} />
+  ) : (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4d6d8f] text-sm font-semibold text-white" aria-hidden="true">
+      {initialOf(sender ?? name)}
+    </span>
+  ));
+  /**
+   * Mở ra thì đứng ở chỗ chưa đọc, đọc hết rồi thì đứng ở cuối; có tin mới thì xuống cuối.
+   * Ảnh tải xong làm đoạn chat dài ra, nên giữ chỗ đứng cho tới khi người chơi tự cuộn.
+   */
+  const holdRef = useRef<'end' | 'mark' | null>(bare ? (startAt === undefined ? 'end' : 'mark') : null);
+  const markRef = useRef<HTMLDivElement>(null);
+  const settle = () => {
+    const box = scrollRef.current;
+    if (!box || !holdRef.current) return;
+    if (holdRef.current === 'end') box.scrollTop = box.scrollHeight;
+    else if (markRef.current) box.scrollTop += markRef.current.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
   };
-  const leaveEnd = () => {
-    atEndRef.current = false;
+  const letGo = () => {
+    holdRef.current = null;
   };
+  useLayoutEffect(() => {
+    if (startAt !== undefined) holdRef.current = 'mark';
+    settle();
+  }, [from]);
+  const firstRef = useRef(true);
   useEffect(() => {
-    if (!talked) return;
-    atEndRef.current = true;
-    toEnd();
+    if (firstRef.current) {
+      firstRef.current = false;
+      return;
+    }
+    holdRef.current = 'end';
+    settle();
   }, [talk.messages.length, talk.pending, talk.typing]);
   const mine = bare ? 'bg-[#dbebff] text-[#1c2430] shadow-[0_1px_1px_rgb(0_0_0/0.12)]' : 'bg-[#1a66d6] text-white';
   const theirs = bare ? 'bg-white shadow-[0_1px_1px_rgb(0_0_0/0.12)]' : 'bg-[#e9ecf1]';
@@ -150,84 +189,117 @@ export function ChatDesktopApp({
       </aside>
       <section className="relative flex min-w-0 flex-1 flex-col">
         <header className="flex shrink-0 items-center gap-3 border-b border-[#d9dee6] px-4 py-2.5">
+          {onBack && (
+            <button type="button" onClick={onBack} aria-label="Về danh sách trò chuyện" className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-black/5">
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
           {avatar}
           <div className="min-w-0">
             <h2 className="leading-6 font-bold">{ht(contact)}</h2>
             {!bare && <p className="text-sm leading-5 text-[#4a5666]">{ht(captured?.note ?? chat.sub)}</p>}
           </div>
         </header>
-        {/* Ảnh tải xong làm đoạn chat dài ra, nên lúc đó cuộn lại xuống cuối, trừ khi người chơi đã kéo lên. */}
-        <div ref={scrollRef} onLoadCapture={toEnd} onWheel={leaveEnd} onPointerDown={leaveEnd} onTouchMove={leaveEnd} onKeyDown={leaveEnd} className={`min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 py-4 sm:px-6 ${bare ? 'bg-[#eef0f3]' : ''}`}>
+        <div ref={scrollRef} onLoadCapture={settle} onWheel={letGo} onPointerDown={letGo} onTouchMove={letGo} onKeyDown={letGo} className={`min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 ${bare ? 'bg-[#eef0f3]' : ''}`}>
           {blocks.map((block, index) => {
+            const mark = index === startAt && (
+              <div ref={markRef} key="mark">
+                {index > 0 && <p className="my-3 flex items-center gap-3 text-sm leading-5 text-[#1450ab] before:h-px before:flex-1 before:bg-[#1a66d6]/40 after:h-px after:flex-1 after:bg-[#1a66d6]/40">Tin mới</p>}
+              </div>
+            );
             if (block?.t === 'day' || block?.t === 'sys') {
               const text = String(block.text ?? '');
               return (
+                <Fragment key={index}>
+                {mark}
                 <p
-                  key={index}
                   className={`py-2 text-center text-sm leading-5 ${block.t === 'sys' ? 'font-semibold' : 'text-[#4a5666]'}`}
                 >
                   {ht(block.t === 'day' ? captured?.dayLabel(text) ?? text : text)}
                 </p>
+                </Fragment>
               );
             }
             const isMe = block.from === 'me';
             const sender = senderOf(block);
-            const image = block.attachmentEvidenceId ? assets[ownPhotos + attached.indexOf(block)] : undefined;
+            const file = chatFiles.find((entry) => entry.block === block);
+            // Nhắn liền mấy tin thì gom lại: ảnh đại diện ở tin cuối, giờ chỉ ghi khi đổi phút.
+            const joins = (other: any) => other?.t === 'msg' && other.from === block.from && senderOf(other) === sender;
+            const next = blocks[index + 1];
+            const followed = joins(next);
+            const typingAfter = !next && !isMe && Boolean(thread) && talk.typing;
             return (
-              <div key={index} className={`flex items-end gap-2 ${isMe ? 'justify-end' : ''}`}>
-                {!isMe && (face && !sender ? (
-                  <AssetImage src={getValidatedAssetDeliveryUrl(face)} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover object-top" fallback={null} />
-                ) : (
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4d6d8f] text-sm font-semibold text-white" aria-hidden="true">
-                    {initialOf(sender ?? contact)}
-                  </span>
-                ))}
+              <Fragment key={index}>
+              {mark}
+              <div className={`flex items-end gap-2 ${isMe ? 'justify-end' : ''} ${index > 0 && !joins(blocks[index - 1]) ? 'mt-4' : 'mt-[3px]'}`}>
+                {!isMe && (followed || typingAfter ? <span className="w-8 shrink-0" /> : smallFace(contact, sender))}
                 <div className={`max-w-[min(520px,78%)] px-4 py-2 ${bare ? 'rounded-[8px]' : 'rounded-[18px]'} ${isMe ? mine : theirs}`}>
                   <MessageBody
-                    block={image ? { ...block, photo: undefined } : block}
+                    block={file?.asset ? { ...block, photo: undefined } : block}
                     quoteClass={isMe && !bare ? 'border-white bg-white/15' : 'border-[#1a66d6] bg-black/5'}
                   />
-                  {image && (
-                    <AssetImage
-                      src={getValidatedAssetDeliveryUrl(image)}
-                      alt={block.photo ?? 'Ảnh được gửi trong tin nhắn'}
-                      className="my-1.5 block w-[300px] max-w-full rounded-lg"
-                      fallback={<p className="my-1.5 rounded-lg border border-current/30 px-3 py-4 text-sm leading-5">{ht(block.photo ?? 'Ảnh đính kèm không khả dụng')}</p>}
+                  {file && (
+                    <Attachment
+                      file={file}
+                      onMenu={laptop && ((event) => {
+                        const stored = laptop.files.find((entry) => entry.id === file.id || (file.evidence !== undefined && entry.id === file.evidence));
+                        laptop.menu(event, [
+                          { label: 'Xem nhanh', strong: true, run: () => setLookingAt(file.id) },
+                          ...(stored ? [
+                            { label: 'Mở', run: () => laptop.open(stored.id) },
+                            { label: 'Mở thư mục chứa tệp', run: () => laptop.reveal(stored.id) },
+                            null,
+                            { label: 'Thuộc tính', run: () => laptop.properties(stored.id) },
+                          ] : []),
+                        ]);
+                      })}
+                      onOpen={() => {
+                        lookedRef.current = document.activeElement as HTMLElement | null;
+                        setLookingAt(file.id);
+                      }}
                     />
                   )}
-                  <Attachment block={block} photo={block.paper && ownPhotos > 0 ? assets[0] : undefined} onOpen={() => setEnlarged(block)} />
-                  <p className={`text-[13px] leading-[18px] tabular-nums ${isMe && !bare ? 'text-right text-white/90' : 'text-[#4a5666]'}`}>
-                    {ht(block.time)}
-                  </p>
+                  {!(followed && next.time === block.time) && (
+                    <p className={`text-[13px] leading-[18px] tabular-nums ${isMe && !bare ? 'text-right text-white/90' : 'text-[#4a5666]'}`}>
+                      {ht(block.time)}
+                    </p>
+                  )}
                 </div>
               </div>
+              </Fragment>
             );
           })}
           {talk.pending && (
-            <div className="flex justify-end">
+            <div className="mt-4 flex justify-end">
               <p className={`max-w-[min(520px,78%)] rounded-[8px] px-4 py-2 ${mine}`}>{talk.pending}</p>
             </div>
           )}
-          {thread && talk.typing && <TypingDots name={contact} />}
+          {thread && talk.typing && (
+            <div className={`flex items-end gap-2 ${!talk.pending && latest?.from !== 'me' ? 'mt-[3px]' : 'mt-4'}`}>
+              {smallFace(contact)}
+              <TypingDots name={contact} />
+            </div>
+          )}
         </div>
         {thread?.canReply && (
-          <TalkBox name={contact} suggestions={thread.suggestions} busy={talk.typing} error={talk.error} onSend={talk.send} />
+          <TalkBox name={contact} suggestions={thread.suggestions} busy={talk.typing} error={talk.error} draft={laptop?.drafts.get(thread.person)} onDraft={(text) => laptop?.drafts.set(thread.person, text)} onSend={talk.send} />
         )}
-        {enlarged && (
-          <div role="dialog" aria-label={enlarged.paper.title} className="absolute inset-0 z-10 overflow-y-auto bg-[#15181c]/95 p-4" onKeyDown={(event) => { if (event.key === 'Escape') { event.stopPropagation(); setEnlarged(null); } }}>
-            <button type="button" autoFocus onClick={() => setEnlarged(null)} aria-label="Đóng ảnh" className="sticky top-0 z-10 ml-auto flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white">
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <div className="mx-auto -mt-11 max-w-[600px]"><HandNote {...enlarged.paper} photo={ownPhotos > 0 ? assets[0] : undefined} /></div>
-          </div>
+        {looking && (
+          <QuickLook
+            key={looking.id}
+            chat={looking}
+            file={saved}
+            user={laptop?.user ?? ''}
+            onOpen={() => saved && laptop?.open(saved.id)}
+            onReveal={() => saved && laptop?.reveal(saved.id)}
+            onClose={() => {
+              setLookingAt(null);
+              lookedRef.current?.focus();
+            }}
+          />
         )}
-        {bare && !thread?.canReply && (
-          <div aria-hidden="true" className="flex shrink-0 items-center gap-4 border-t border-[#d9dee6] px-4 py-3 text-[#4a5666]">
-            <Smile className="h-5 w-5" />
-            <ImageIcon className="h-5 w-5" />
-            <Paperclip className="h-5 w-5" />
-            <span className="min-w-0 flex-1 truncate text-[15px]">Nhập tin nhắn tới {contact}</span>
-          </div>
+        {bare && !thread?.canReply && closed && (
+          <p className="shrink-0 border-t border-[#d9dee6] bg-white px-4 py-3.5 text-center text-[15px] leading-[22px] text-[#4a5666]">{closed}</p>
         )}
       </section>
     </div>

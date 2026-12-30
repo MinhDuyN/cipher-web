@@ -5,15 +5,27 @@ import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { EvidenceTemplateDocument } from '../../EvidenceTemplateDocument';
 import { BankApp } from '../BankApp';
 import { CameraArchive } from '../CameraArchive';
+import { EMPTY_BROWSER, goTo, openTab, placeOf, placeTitle, placeUrl, recentSearches, START, step } from '../browserTabs';
 import { ChatDesktopApp } from '../ChatDesktopApp';
 import { ContactsApp, readContact } from '../ContactsApp';
 import { DeviceDock } from '../DeviceDock';
 import { DeviceModal } from '../DeviceModal';
 import { PhoneLockScreen } from '../PhoneLockScreen';
-import { readPhotos, WindowsNotes, WindowsWeb } from '../WindowsApps';
+import { readPhotos, WindowsWeb } from '../WindowsApps';
+import { folderPath, readFolders, readLaptopFiles, viewerOf } from '../laptopFiles';
+import { FileExplorer } from '../FileExplorer';
+import { FileView, QuickLook } from '../WindowsFiles';
+import { readNotes, WindowsNotes } from '../WindowsNotes';
 import type { PublicPlayerAssetRef } from '@/types/domain/asset';
-import { isCinematicIntro, readingMs, voiceForLine } from '../LaptopIntro';
-import { WindowsLock } from '../WindowsDesktop';
+import { ChapterFilm } from '../ChapterFilm';
+import { canReviewFilms } from '../FilmReview';
+import { withPasswordMails } from '../passwordMail';
+import { itemsUntil } from '../FilmDesktop';
+import { clockLeadMs, digitAt, flipPlan } from '../filmTimeline';
+import { chatBeats, lineMs, readingMs, stepBeats } from '../filmTimeline';
+import { isCinematicIntro, voiceForLine } from '../LaptopIntro';
+import { speechMarks, spokenCurve } from '../TypedLine';
+import { WindowsLock } from '../WindowsLock';
 import {
   eventAt,
   readCameraArchive,
@@ -255,14 +267,44 @@ describe('Windows laptop', () => {
     }
   });
 
+  it('bấm quên mật khẩu thì thư gợi ý nằm trên cùng, và thư có sẵn thì gửi lại đúng thư đó', () => {
+    const kept = [{ subject: 'Gợi ý', from: 'Sổ Ghi Chú', to: 'thu@a.example', date: '05/12/2026 21:58', body: ['câu cũ'] }];
+    const sent = [
+      { folderId: 'g', app: 'Sổ ghi chú', at: '07/12/2026 21:36', hint: 'không dùng' },
+      { folderId: 'n', app: 'Ngân hàng A', at: '07/12/2026 21:37', hint: 'câu mới' },
+    ];
+    const mails = withPasswordMails(kept, sent);
+    expect(mails.map((mail) => mail.date)).toEqual(['07/12/2026 21:37', '07/12/2026 21:36', '05/12/2026 21:58']);
+    expect(mails[0]!.body!.join()).toContain('câu mới');
+    expect(mails[1]!.body).toEqual(['câu cũ']);
+    expect(mails[0]!.to).toBe('thu@a.example');
+  });
+
+  it('nút lùi, tới chỉ có khi mở từ máy nhà', () => {
+    expect(canReviewFilms('localhost')).toBe(true);
+    expect(canReviewFilms('127.0.0.1')).toBe(true);
+    expect(canReviewFilms('ciphervn.cloud.run')).toBe(false);
+  });
+
+  it('cho biết mã đang kiểm tra, sai hay đúng', () => {
+    const lock = (state: object) => renderToStaticMarkup(createElement(WindowsLock, {
+      folder: mailLock, value: 'x', error: null, busy: false, forgot: 'idle' as const, onForgot: () => {}, onChange: () => {}, onSubmit: () => {}, ...state,
+    }));
+    expect(lock({})).not.toContain('lock-check');
+    expect(lock({ busy: true })).toContain('lock-check-busy');
+    expect(lock({ error: 'Chưa đúng' })).toContain('lock-check-wrong');
+    expect(lock({ busy: true, opened: true })).toContain('lock-check-right');
+  });
+
   it('opens web pages with their address, and asks for a code in the same window', () => {
     expect(show(web)).toContain('trang.example/a');
-    const lockScreen = createElement(WindowsLock, {
-      folder: mailLock, length: 4, hint: 'Năm nước cao nhất', value: '', error: null, busy: false, onChange: () => {}, onSubmit: () => {},
-    });
-    const markup = show(null, { activeLockId: 'thu', lockScreen });
-    expect(markup).toContain('Mã PIN, 4 chữ số');
-    expect(markup).toContain('Năm nước cao nhất');
+    const ask = (forgot: 'idle' | 'sent') => show(null, { activeLockId: 'thu', lockScreen: createElement(WindowsLock, {
+      folder: mailLock, length: 4, hint: 'Năm nước cao nhất', forgot, onForgot: () => {}, value: '', error: null, busy: false, onChange: () => {}, onSubmit: () => {},
+    }) });
+    expect(ask('idle')).toContain('Mã PIN, 4 chữ số');
+    expect(ask('idle')).toContain('Quên mật khẩu?');
+    expect(ask('idle')).not.toContain('Năm nước cao nhất');
+    expect(ask('sent')).toContain('Năm nước cao nhất');
   });
 
   it('reads every photo of an album and keeps details for the text fallback', () => {
@@ -287,7 +329,7 @@ describe('vụ chơi trọn trong laptop', () => {
     contentMarkdown: 'Phan Đình Khôi · Chủ tiệm máy cũ · 27 tuổi',
   } as unknown as UnlockedPlayerEvidenceDTO;
   const shell = {
-    talk: [], onSendMessage: async () => {}, onSearchWeb: async () => {}, notebookCount: 2, onOpenNotebook: () => {}, volume: 0.5, onVolumeChange: () => {},
+    talk: [], onSendMessage: async () => {}, onSearchWeb: async () => {}, volume: 0.5, onVolumeChange: () => {},
     task: { label: 'Câu 1/4', question: 'Tiền đi đâu?', action: 'Trả lời', onAction: () => {} },
   };
   const show = (openItem: UnlockedPlayerEvidenceDTO | null) =>
@@ -298,7 +340,7 @@ describe('vụ chơi trọn trong laptop', () => {
 
   it('đưa câu hỏi, điểm, sổ tay và danh bạ vào máy, không còn nút của bảng', () => {
     const home = show(null);
-    for (const seen of ['Tiền đi đâu?', 'Trả lời', 'Danh bạ', 'Âm lượng']) expect(home).toContain(seen);
+    for (const seen of ['Tiền đi đâu?', 'Trả lời', 'Danh bạ', 'Bật hoặc tắt toàn màn hình']) expect(home).toContain(seen);
     for (const gone of ['Đóng thiết bị', 'Ghi chú của tôi', 'Tìm Thư']) expect(home).not.toContain(gone);
     expect(home.split('Tiền đi đâu?')).toHaveLength(2);
     const contact = show(person);
@@ -373,5 +415,160 @@ describe('danh bạ và ảnh trong tin nhắn', () => {
     expect(order.every((at) => at >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(markup).toContain('paper-sheet-ruled');
+  });
+});
+
+describe('phụ đề gõ theo giọng đọc', () => {
+  it('ngày tháng viết bằng số chiếm nhiều lời đọc hơn chữ thường', () => {
+    const text = 'tối 05/12/2026.';
+    const marks = speechMarks(text);
+    expect(marks).toHaveLength(text.length);
+    expect(marks[0]).toBe(0);
+    expect(marks[text.indexOf('0')]).toBeLessThan(0.1);
+    expect([...marks].sort((a, b) => a - b)).toEqual(marks);
+  });
+
+  it('chữ đứng yên lúc người đọc ngắt hơi', () => {
+    const second = (value: number) => new Array(1000).fill(value);
+    const curve = spokenCurve(Float32Array.from([...second(0), ...second(0.5), ...second(0), ...second(0.5)]), 1000);
+    expect(curve[25]).toBe(0);
+    expect(curve[110]).toBe(0.5);
+    expect(curve[140]).toBe(0.5);
+    expect(curve.at(-1)).toBe(1);
+  });
+});
+
+describe('trình duyệt và tin nhắn giống thật', () => {
+  const post = { query: 'mua laptop cũ', title: 'Mua laptop cũ về nên làm gì trước?', site: 'hoidapmietvuon.example', answers: [['Út Tech', 'Coi pin.']] as const };
+
+  it('địa chỉ và tên thẻ đi theo trang, lùi rồi tới vẫn đúng chỗ', () => {
+    const opened = openTab(EMPTY_BROWSER, START);
+    let state = goTo(opened.state, opened.id, { kind: 'results', query: 'mua laptop cũ' });
+    state = goTo(state, opened.id, { kind: 'post', title: post.title });
+    const shown = () => placeOf(state.tabs[0]!);
+    expect(placeUrl(shown(), [post])).toBe('hoidapmietvuon.example/hoi/mua-laptop-cu-ve-nen-lam-gi-truoc');
+    expect(placeTitle(shown())).toBe(post.title);
+    state = step(state, opened.id, -1);
+    expect(placeUrl(shown(), [post])).toBe('timnhanh.example/tim?q=mua+laptop+cũ');
+    state = step(state, opened.id, 1);
+    expect(shown().kind).toBe('post');
+    expect(state.visited).toEqual([post.title]);
+  });
+
+  it('tìm gần đây lọc theo chữ đang gõ, không cần dấu', () => {
+    expect(recentSearches(['thời tiết'], ['ảnh cưới', 'thời tiết'], '')).toEqual(['thời tiết', 'ảnh cưới']);
+    expect(recentSearches(['thời tiết'], ['ảnh cưới'], 'anh cu')).toEqual(['ảnh cưới']);
+  });
+
+  it('ba tin liền nhau của một người chỉ có một ảnh đại diện', () => {
+    const markup = renderToStaticMarkup(
+      createElement(ChatDesktopApp, {
+        bare: true,
+        data: { chat: { title: 'Khôi', blocks: ['một', 'hai', 'ba'].map((text) => ({ t: 'msg', from: 'them', time: '21:20', text })) } },
+      }),
+    );
+    const talk = markup.slice(markup.indexOf('một'));
+    expect(markup.match(/h-8 w-8 shrink-0/g)).toHaveLength(1);
+    expect(talk.match(/21:20/g)).toHaveLength(1);
+  });
+});
+
+describe('ghi chú và phim chuyển chặng', () => {
+  it('mỗi trang là một ghi chú có tên, giờ sửa và ô đánh dấu', () => {
+    const data = { data: { pages: [
+      { title: 'mai', edited: '11/11/2025 23:02', blocks: [{ t: 'dt', text: '11/11/2025' }, { t: 'text', text: 'nói xong là thôi' }] },
+      { title: 'linh tinh', edited: '20/10/2025 19:20', blocks: [{ t: 'dt', text: '20/10/2025' }, { t: 'text', text: '[x] nước mắm' }] },
+    ] } };
+    expect(readNotes(data).map((note) => note.title)).toEqual(['mai', 'linh tinh']);
+    const markup = renderToStaticMarkup(createElement(WindowsNotes, { data }));
+    expect(markup).toContain('Sửa lần cuối 11/11/2025 23:02');
+    expect(markup).toContain('nước mắm');
+    expect(markup).not.toContain('[x]');
+  });
+
+  it('ghi chú dùng chung giữ máy đã viết và dòng đã xóa', () => {
+    const rows = [['Lúc', 'Viết từ', 'Nội dung'], ['12/12/2026 04:50', 'Laptop', 'Cá lóc'], ['12/12/2026 23:26', 'Điện thoại', 'Đã xóa một dòng sau 40 giây: "cầm lái"']];
+    const markup = renderToStaticMarkup(createElement(WindowsNotes, { data: { data: { pages: [[{ t: 'title', text: 'Đi chợ' }, { t: 'table', rows }]] } } }));
+    expect(markup).toContain('xóa sau 40 giây');
+    expect(markup).toContain('Điện thoại');
+    expect(markup).not.toContain('Đã xóa một dòng');
+  });
+
+  it('phim chuyển chặng chạy ngay và nhận giọng đọc theo số câu', () => {
+    const lines = [{ scene: 'room' as const, speaker: 'Yên', text: 'Tên đó tôi thấy hoài.' }, { scene: 'desktop' as const, speaker: 'Yên', text: 'Hết.' }];
+    const markup = renderToStaticMarkup(createElement(ChapterFilm, {
+      chapter: 2, sessionId: 's', title: 'Ảnh mới', lines, desktop: setupForFilm, items: [], locks: [], onDone: () => {},
+    }));
+    expect(markup).toContain('Tên đó tôi thấy hoài.');
+    expect(markup).not.toContain('Bắt đầu');
+    expect(voiceForLine([{ assetId: 'stage2-2' } as never], 1)).toBeDefined();
+  });
+
+  it('đồng hồ lật tới đúng giờ mới trước khi vào cảnh, giờ cũ thì không lật', () => {
+    const [from, to] = ['05/12/2026 21:58', '06/12/2026 09:30'];
+    const plan = flipPlan(from, to);
+    const read = (ms: number) => plan.digits.map((digit) => digitAt(digit, ms).now).join('');
+    expect(read(0)).toBe('052158');
+    expect(read(plan.settle)).toBe('060930');
+    expect(plan.settle).toBeLessThan(clockLeadMs(from, to));
+    expect(clockLeadMs(to, to)).toBe(0);
+    expect(clockLeadMs(to, undefined)).toBe(0);
+  });
+
+  it('cảnh ngày 05/12 chưa có tin của ngày 07/12', () => {
+    const items = [{ timestampLabel: '07/12/2026 21:30' }, { timestampLabel: '05/12/2026 21:52' }, { timestampLabel: '2016–2024' }] as never;
+    expect(itemsUntil(items, '05/12/2026 21:52')).toHaveLength(2);
+    expect(itemsUntil(items, '07/12/2026 21:08')).toHaveLength(3);
+  });
+
+  it('phim không sang câu kế khi việc trên màn hình chưa xong', () => {
+    const { beats, ms } = chatBeats([{ me: 'chào anh' }, { missed: 2 }, 'em nghe máy dùm']);
+    expect(beats.map((beat) => beat.kind)).toEqual(['me', 'missed', 'missed', 'them']);
+    expect(beats.every((beat, order) => beat.from < beat.at && (order === 0 || beat.from >= beats[order - 1]!.at))).toBe(true);
+    const chat = { scene: 'chat' as const, speaker: 'Yên', text: 'Ngắn.', messages: [{ me: 'chào anh' }, { missed: 3 }, 'em nghe máy dùm'] };
+    expect(lineMs(chat)).toBeGreaterThan(ms);
+    const act = [{ click: 'Thư' }, { toast: { app: 'photos' as const, title: 'a', text: 'b' } }, { open: 'ev011' }, { wait: 4000 }];
+    expect(lineMs({ scene: 'desktop', speaker: 'Yên', text: 'Ngắn.', act })).toBeGreaterThan(stepBeats(act).ms);
+  });
+});
+
+const setupForFilm = { user: 'Khánh Thư', clock: '07/12/2026 21:35', goals: [], stage: 1, notices: [] };
+
+describe('tệp trong laptop', () => {
+  const evidence = (id: string, app: string, title: string, templateData: unknown) =>
+    ({ id, app, title, template: 'mau-bang-tinh', timestampLabel: '10/11/2025', assets: [], templateData }) as unknown as UnlockedPlayerEvidenceDTO;
+  const chat = evidence('chat', 'chat', 'Yên và Khôi', { data: { chat: { title: 'Khôi', blocks: [
+    { t: 'day', text: 'Thứ sáu, 11/12/2026' },
+    { t: 'msg', from: 'them', time: '20:14', text: 'nè', video: '00:08' },
+    { t: 'msg', from: 'them', time: '20:15', text: 'đơn', file: 'Don.pdf', fileEvidence: 'don' },
+  ] } } });
+  const sheet = { sheet: { sheetName: 'Tien coc', activeCell: 'B3', formula: '=SUM(B2:B2)', columns: ['Tên', 'Tiền'], rows: [['Nhựt', '90'], ['Cộng', '90']] } };
+  const folder = evidence('nm', 'files', 'Thư mục Nắng Mai', { parts: [{ label: 'So.xlsx', data: sheet }, { label: 'Thu.eml', data: {} }] });
+  const letter = evidence('don', 'files', 'Đơn tố cáo', { saved: { folder: 'Tải xuống', name: 'Don.pdf' }, data: { pages: [] } });
+  const files = readLaptopFiles([chat, folder, letter]);
+
+  it('mỗi tệp nằm đúng thư mục, thứ gửi trong tin nhắn vào Tải xuống một lần', () => {
+    expect(files.map((file) => `${file.folder}/${file.name}`)).toEqual([
+      'Nắng Mai/So.xlsx', 'Nắng Mai/Thu.eml', 'Tải xuống/Don.pdf', 'Tải xuống/VID_20261211_2014.mp4',
+    ]);
+    expect(files.map((file) => viewerOf(file.name).label)).toEqual(['Bảng tính', 'Thư', 'Trình đọc PDF', 'Trình phát']);
+    expect(folderPath('Khánh Thư', 'Tải xuống')).toBe('C:\\Users\\Khanh Thu\\Downloads');
+  });
+
+  it('thư mục liệt kê tệp, bảng tính mở ra có công thức', () => {
+    const list = renderToStaticMarkup(createElement(FileExplorer, { at: 'Nắng Mai', user: 'Khánh Thư', files, folders: readFolders(files, []), onGo: () => {}, onOpen: () => {}, onUnlock: () => {} }));
+    expect(list).toContain('So.xlsx');
+    expect(list).not.toContain('Don.pdf');
+    const view = renderToStaticMarkup(createElement(FileView, { file: files[0]! }));
+    expect(view).toContain('=SUM(B2:B2)');
+    expect(view).toContain('Nhựt');
+  });
+
+  it('xem nhanh cho biết đã tải về và lưu ở đâu', () => {
+    const file = files.at(-1)!;
+    const markup = renderToStaticMarkup(createElement(QuickLook, { chat: file.chat!, file, user: 'Khánh Thư', onOpen: () => {}, onReveal: () => {}, onClose: () => {} }));
+    expect(markup).toContain('Đã tải về');
+    expect(markup).toContain('C:\\Users\\Khanh Thu\\Downloads\\VID_20261211_2014.mp4');
+    expect(markup).toContain('Mở bằng Trình phát');
   });
 });

@@ -4,7 +4,7 @@ Case ID: `case-005-may-cu`. Tài liệu này chứa toàn bộ lời giải, kh�
 
 Truyện ở `truyen.md`, lời dẫn ở `loi-dan.md`. Chỗ nào lệch nhau thì file này đúng.
 
-- **Quy mô:** 4 chặng, 25 tài liệu, 3 ổ khóa, 19 câu hỏi, thêm 1 hồ sơ hậu truyện.
+- **Quy mô:** 5 chặng, 27 tài liệu, 4 ổ khóa, 24 câu hỏi, thêm 1 hồ sơ hậu truyện.
 - **Độ khó:** trung bình khó (`challenging`), khoảng 60 đến 80 phút.
 - **Nơi chơi:** tất cả nằm trong chiếc laptop chạy giao diện kiểu Windows 11.
 
@@ -12,7 +12,7 @@ Truyện ở `truyen.md`, lời dẫn ở `loi-dan.md`. Chỗ nào lệch nhau t
 
 **Ai làm:** Hồ Thị Mỹ Lệ (NV03).
 
-**Vì sao:** Lệ đã nhận 1,26 tỷ đồng tiền cọc. Sáu tờ giấy có chữ ký chị nằm trong cái túi Thư vừa đưa lên xe.
+**Vì sao:** Lệ đã nhận 1,26 tỷ đồng tiền cọc. Sáu tờ giấy có chữ ký chị nằm trong cái túi Thư vừa đưa lên xe. Chị cần tiền vì xây căn nhà ba tầng ở Gò Cao còn thiếu nợ (thư ngày 12/06/2025 trong EV008, lời Vy trong EV019, nhà ở EV020).
 
 **Cách làm:** lấy túi, hứa mười phút quay lại, rồi bảo tài xế đi luôn. Hai hôm sau chị dùng laptop của Thư gửi lời từ biệt cho Phong và tố cáo Thư ôm tiền bỏ trốn.
 
@@ -24,7 +24,10 @@ Truyện ở `truyen.md`, lời dẫn ở `loi-dan.md`. Chỗ nào lệch nhau t
 | 2 | Thư chụp lại cả sáu tờ giấy nhận tiền | EV018 |
 | 3 | Điện thoại của Thư nằm trong túi và đang ghi âm | EV024 |
 | 4 | Lệ nói ở nhà từ trưa, nhưng biết Thư mặc áo mưa xanh | EV010 |
-| 5 | Lệ nói tháng ba năm nay Thư còn gửi ảnh, nhưng tường trong ảnh chưa có vệt bùn | EV020, EV015 |
+| 5 | Đêm đó phường gọi hỏi, số đuôi 23 trả lời dãy ki-ốt đi hết từ chiều. Đó là số Lệ ghi trong đơn | EV013, EV011 |
+| 6 | Lệ khai máy tính của Thư mất từ 13/11, hơn một năm sau tài xế trung tâm chở chính máy đó ra tiệm | EV011, EV016 |
+| 7 | Lời từ biệt bị xóa khỏi khung chat trên laptop | EV004, EV006 |
+| 8 | Lệ nói tháng ba năm nay Thư còn gửi ảnh, nhưng tường trong ảnh chưa có vệt bùn, và Thư còn đeo nhẫn | EV020, EV015, EV006, EV012 |
 
 **Những người còn lại**
 
@@ -65,6 +68,7 @@ Hải Yên là người chơi nên **không có thẻ nhân vật**, và không 
 | 11/11/2025 | Sinh nhật Thư. Nhận vòng, chuyển cho Vy 20 triệu | EV005, EV014, EV019 |
 | 12/11/2025 17:20 | Đê vỡ | EV013 |
 | 18:30 tới 02:00 | Phong đi cứu hộ | EV013 |
+| 17:58 | Thư nhắn Phong: tạp hóa hết áo mưa bộ, lấy đại cái mười ngàn. Không nói màu | EV004 |
 | 19:05 | Thư nhắn Phong: đang ở trung tâm | EV004 |
 | 19:40 | Thư gọi Lệ | EV011 |
 | 20:03 | Bán tải qua cầu, về phía trung tâm | EV023 |
@@ -73,6 +77,7 @@ Hải Yên là người chơi nên **không có thẻ nhân vật**, và không 
 | 20:16 | Cửa đóng, xe chạy | EV024 |
 | 20:29 | Bán tải qua cầu, chiều ngược lại | EV023, EV024 |
 | 20:34 | Hết ghi âm | EV024 |
+| 20:52 | Trực phường gọi hỏi dãy ki-ốt. Lệ nói đi hết từ chiều | EV013, EV026 |
 | 21:55 | Phong chạy qua đường song song | EV013 |
 | 14/11/2025 06:31 tới 06:52 | Laptop nối Wi-Fi nhà Lệ | EV021 |
 | 14/11/2025 06:44 | Lời từ biệt | EV006 |
@@ -96,7 +101,7 @@ Tiền lương 9.500.000đ mỗi tháng về cùng tài khoản. Số dư riêng
 
 Thư mục trong game: `may` (Máy của Khánh Thư, mở sẵn), `hopthu` (khóa), `ghichu` (khóa), `nangmai` (khóa).
 
-### Chặng 1 · Ảnh mới
+### Chặng 1 · Mỗi tối một tấm hình
 
 | Mã | Tên | Thư mục · app | Mẫu | Cho biết gì | KHÔNG chứng minh được gì |
 |---|---|---|---|---|---|
@@ -117,10 +122,10 @@ Thư mục trong game: `may` (Máy của Khánh Thư, mở sẵn), `hopthu` (kh�
 | EV010 | Tin nhắn Lệ và Yên, 08 tới 10/12 | `may` · chat | mau-tin-nhan-chat | Lệ xin giấu Phong, nói ở nhà từ trưa, nhắc áo mưa xanh | Lệ nói dối (chưa thấy được ở chặng này) |
 | EV011 | Đơn tố cáo của Lệ, 14/11/2025 | `may` · files | mau-giay-to-co-quan | Cuộc gọi 19:40, "xin nghỉ việc". Thư hay đi xe với Toàn. Lệ nói không thấy lại Thư hay đồ của Thư | Nội dung thật của cuộc gọi |
 | EV012 | Phiếu khám 02/11/2025 | `may` · files | mau-don-thuoc-benh-an | Ngã cầu thang nhà kho nơi làm việc, phải tháo nhẫn. Toàn đưa đi khám | Thư và Toàn có quan hệ riêng |
-| EV013 | Sổ trực cứu hộ đêm vỡ đê | `may` · web | mau-nhat-ky-he-thong | Phong có mặt 18:30 tới 02:00, có người đi cùng ký xác nhận | Trung tâm còn người hay không |
+| EV013 | Sổ trực cứu hộ đêm vỡ đê | `may` · web | mau-nhat-ky-he-thong | Phong có mặt 18:30 tới 02:00, có người đi cùng ký xác nhận | Tên người nghe máy lúc 20:52 |
 | EV014 | Ảnh mới, 08 và 09/12 | `may` · photos | mau-anh-hien-truong, 2 phần | Bàn tay đeo vòng chỉ đỏ bên bánh sinh nhật. Quán Hiên Mưa tường sạch, bảng giá cà phê đá 15.000đ | Ảnh chụp chính xác ngày nào |
 | EV015 | Ảnh Yên chụp ở quán, 07/12/2026 | `may` · photos | mau-anh-hien-truong | Cùng góc tường: vệt bùn ngang vai, bảng "Nước tới đây 12/11/2025", cà phê đá 18.000đ | Ai gửi ảnh |
-| EV016 | Tin nhắn Khôi và Yên | `may` · chat | mau-tin-nhan-chat | Toàn mang điện thoại tới cứu. Mọi tệp đều mang ngày 03/12/2026. Khôi thú nhận chưa xóa máy | Vì sao Toàn giữ điện thoại |
+| EV016 | Tin nhắn Khôi và Yên | `may` · chat | mau-tin-nhan-chat | Tài xế trung tâm mang điện thoại tới cứu, Khôi không biết tên. Chép xong ngày 03/12/2026. Mật khẩu dán dưới đáy máy, cả trung tâm xài chung. Khôi thú nhận chưa xóa máy | Vì sao Toàn giữ điện thoại |
 
 ### Chặng 3 · Người bên kia màn hình
 
@@ -147,7 +152,7 @@ Thư mục trong game: `may` (Máy của Khánh Thư, mở sẵn), `hopthu` (kh�
 | Câu | Người nói | Nằm ở |
 |---|---|---|
 | Vợ chồng tui đâu có chuyện gì hết. | Phong | EV006 |
-| Tối đó thằng Phong ở nhà với nó suốt chớ đâu. | Lệ | EV010 |
+| Chị nghe nói tối đó thằng Phong ở nhà với nó mà. | Lệ | EV010 |
 | Bữa vỡ đê chị ở nhà từ trưa, có bước chân ra khỏi cửa đâu. | Lệ | EV010 |
 | Tội con nhỏ, bữa đó mặc có cái áo mưa xanh mỏng dánh. | Lệ | EV010 |
 | Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy. | Lệ | EV011 |
@@ -160,6 +165,8 @@ Thư mục trong game: `may` (Máy của Khánh Thư, mở sẵn), `hopthu` (kh�
 ### Lưu ý khi viết tài liệu
 
 - **EV004:** Lệ đã xóa lời từ biệt ở phía máy này, nên cuộc trò chuyện dừng ở tin 19:05. Người chơi chỉ thấy lời đó qua hình Phong gửi (EV006).
+- **EV013:** dòng 20:52 chỉ ghi số đã che bớt, không ghi tên. Không tài liệu nào khác được nói thẳng đó là Lệ, trừ hậu truyện EV026.
+- **EV009, trang "cửa nhà tắm":** câu "ảnh xin lỗi cái cửa chớ hông xin lỗi mình" là chỗ duy nhất cho biết Phong làm hư cửa. Đừng bỏ.
 - **EV012:** ngày 02/11/2025 là chủ nhật. Phiếu ghi Thư ngã lúc dọn kho cuối tuần.
 - **EV013:** phải có dòng 21:55 ghi vị trí chiếc vỏ lãi của Phong.
 - **EV014, EV015, EV020:** không ghi chú thích nói hộ rằng tường có hay không có vệt bùn. Để người chơi tự thấy. Bản in chỉ tả từng tấm, không so sánh.
@@ -181,203 +188,37 @@ Thư mục trong game: `may` (Máy của Khánh Thư, mở sẵn), `hopthu` (kh�
 
 ## 5. Câu hỏi
 
-Mỗi câu có hai gợi ý. Gợi ý 1 chỉ nơi cần nhìn, gợi ý 2 chỉ cách nối.
+Lời câu hỏi và đáp án nằm ở `dap-an.md`. Mỗi đáp án sai phải có một dấu vết thật trong máy, để người đọc lướt dễ chọn nhầm:
 
-### Chặng 1
+| Câu | Đáp án nhiễu dựa vào |
+|---|---|
+| 1 · 2 | Ba chi tiết còn lại đều có người nói thẳng trên báo hoặc giấy tìm người (EV001, EV002) |
+| 2 · 1 | Tiền rút ATM và 20 triệu cho Vy cũng là khoản trừ (EV005) |
+| 2 · 2 | Cái cửa 28/10, cái tay 03/11, đơn nghỉ việc 08/11 đều có thật, chỉ sai ngày (EV009) |
+| 3 · 1 | Cái cửa nhà tắm (EV009), người đưa đi khám là Toàn (EV012) |
+| 3 · 2 | Giấy tìm người do chính Phong viết nên không được tính (EV001) |
+| 3 · 3 | Tệp ghi ngày 03/12/2026 (EV014), chuyện sơn lại quán |
+| 3 · 5 | Lời đồn trong đơn (EV011), hình "mới" (EV014, EV027), lời Lệ kể về Toàn (EV010) |
+| 4 · 1 | Lời Lệ kể Toàn đi một mình (EV010), đơn ghi máy đã mất (EV011) |
+| 4 · 3 | Người giao và người nhận trên giấy dễ đọc lộn (EV018), Toàn cầm lái |
+| 4 · 4 | "Còn chờ bên kia" (EV009), hợp đồng hết hạn (EV022) |
+| 4 · 6 | Tin 19:05 tới trễ (EV004), dòng "Gửi từ máy tính" (EV006) |
+| 4 · 7 | Lời đồn đi xe đò (EV002), máy từng ở trung tâm và nối nhiều mạng (EV021) |
+| 5 · 2 | Bốn câu của Lệ, chỉ một câu là người ở nhà không thể biết (EV010, EV011) |
+| 5 · 4 | Số của Toàn chỉ khác một chữ số cuối (EV016), Phong nghe bộ đàm (EV013) |
+| 5 · 6 | Toàn cầm lái (EV017), phường có gọi hỏi (EV013) |
 
-**T0-1 · chọn phương án.** Sau khi vào tài khoản của Thư, 1,26 tỷ đồng tiền cọc đi đâu?
-- A. Được chuyển dần sang tài khoản của Phong
-- B. Được rút tiền mặt sáu lần, mỗi lần bằng nhau
-- C. Được chuyển một lần cho Vy tối 11/11/2025
-- D. Vẫn còn nằm nguyên trong tài khoản của Thư
-- **Đáp án:** B · **Dựa vào:** EV005
-- **Giải thích:** Sáu lần rút, mỗi lần 210 triệu, cộng lại đúng 1,26 tỷ. Sao kê không cho biết ai cầm số tiền mặt đó.
-- **Báo sai:** Chưa khớp sao kê. Xem những dòng có số âm lớn.
-- **Gợi ý 1:** Mở ứng dụng ngân hàng, bỏ qua các khoản lương.
-- **Gợi ý 2:** Cộng những lần rút có cùng số tiền.
+**Nhịp nghi ngờ:** chặng 1 nghi Thư bỏ trốn, chặng 2 nghi Phong, chặng 3 và đầu chặng 4 nghi Toàn, từ câu 3 chặng 4 mới tới Lệ. Trước đó không câu hỏi nào được nói Lệ giấu chuyện hay nói dối.
 
-**T0-2 · phiếu điền.** Ứng dụng theo dõi trên điện thoại của Thư: ai cài, và Thư gỡ ngày nào?
-- Người cài: nhận `Phong`, `Đặng Văn Phong`, `anh Phong`
-- Ngày gỡ: nhận `05/11/2025`, `5/11/2025`, `05/11`, `5/11`
-- **Dựa vào:** EV008, EV009
-- **Giải thích:** Phong thêm điện thoại của vợ vào ứng dụng ngày 12/09. Thư phát hiện và gỡ tối 05/11, một tuần trước khi mất tích.
-- **Báo sai:** Có một ô chưa đúng. Hộp thư ghi cả tên người thêm lẫn ngày gỡ.
-- **Gợi ý 1:** Mở được hộp thư rồi, tìm thư của ứng dụng theo dõi gia đình.
-- **Gợi ý 2:** Có hai thư: một thư lúc thêm máy, một thư lúc gỡ máy.
-
-**T0-3 · đối chất, Phong.** "Vợ chồng tui đâu có chuyện gì hết." (EV006)
-- **Đáp án:** EV008 hoặc EV009
-- **Giải thích:** Anh theo dõi vợ suốt gần hai tháng, và từng đạp hư một cánh cửa trong lúc cãi nhau.
-- **Báo sai:** Tài liệu này chưa bác được câu anh nói. Tìm thứ cho thấy hai người đang có chuyện.
-- **Gợi ý 1:** Thứ cần tìm nằm sau một trong hai ổ khóa.
-- **Gợi ý 2:** Xem ai đăng ký theo dõi, hoặc Thư viết gì về cánh cửa.
-
-**T0-4 · đóng dấu ba trạng thái.** Với những gì đang có trong máy, bạn chắc được tới đâu?
-- "Thư đã rút hết tiền cọc ra khỏi tài khoản." → **đã chứng minh** (EV005)
-- "Thư đang giữ số tiền đó." → **chưa đủ căn cứ**
-- "Phong từng theo dõi Thư đi đâu." → **đã chứng minh** (EV008, EV009)
-- "Phong làm Thư bầm tay." → **chưa đủ căn cứ**
-- **Giải thích:** Sổ ghi chú có ảnh cổ tay bầm, nhưng không nói vì sao. Rút tiền cũng không có nghĩa là giữ tiền.
-- **Báo sai:** Có câu bạn đang tin hơi sớm. Hỏi lại: máy có ghi điều đó, hay bạn đang đoán?
-- **Gợi ý 1:** Hai câu có tài liệu ghi thẳng ra. Hai câu còn lại thì không.
-- **Gợi ý 2:** Thư viết tay mình sưng, nhưng có viết ai làm không?
-
-### Chặng 2
-
-**T1-1 · chọn phương án.** Vết bầm trên tay Thư do đâu?
-- A. Phong nắm tay chị quá mạnh trong lúc cãi nhau
-- B. Chị ngã ở cầu thang nhà kho nơi làm việc
-- C. Chị té xe trên đường từ quán về nhà thuê
-- D. Chị bị kẹt tay lúc dọn đồ trong đêm vỡ đê
-- **Đáp án:** B · **Dựa vào:** EV012
-- **Giải thích:** Phiếu khám ngày 02/11/2025 ghi rõ chỗ ngã. Tay sưng nên chị tháo nhẫn, không phải vì bỏ chồng.
-- **Báo sai:** Chưa đúng. Có một tờ giấy ghi nguyên nhân, viết trước đêm vỡ đê mười ngày.
-- **Gợi ý 1:** Tìm giấy tờ y tế trong máy.
-- **Gợi ý 2:** Đọc dòng "Lý do tới khám" trên phiếu 02/11/2025.
-
-**T1-2 · đối chất, Lệ.** "Tối đó thằng Phong ở nhà với nó suốt chớ đâu." (EV010)
-- **Đáp án:** EV013, EV004 hoặc EV001
-- **Giải thích:** Phong đi cứu hộ từ 18:30 tới 02:00. Còn Thư 19:05 nhắn là đang ở trung tâm. Hai người không ở cùng nhau.
-- **Báo sai:** Tài liệu này không nói tối đó Phong hay Thư ở đâu.
-- **Gợi ý 1:** Tìm nơi ghi giờ của Phong hoặc của Thư tối 12/11/2025.
-- **Gợi ý 2:** Trang của phường có đăng sổ trực đêm vỡ đê.
-
-**T1-3 · chọn phương án.** Tấm ảnh quán Hiên Mưa hiện lên đêm 09/12/2026 được chụp lúc nào?
-- A. Sau ngày 07/12/2026, khi Yên đã tới quán
-- B. Trong năm 2026, trước khi Yên mua máy
-- C. Trước tối 12/11/2025, khi đê chưa vỡ
-- D. Ngay trong đêm vỡ đê, lúc nước đang lên
-- **Đáp án:** C · **Dựa vào:** EV014 và EV015
-- **Giải thích:** Tường trong ảnh chưa có vệt bùn, chưa có tấm bảng ghi mực nước, giá cà phê cũng là giá cũ. Ngày trên ảnh chỉ là ngày đồng bộ.
-- **Báo sai:** Đừng nhìn ngày đồng bộ. Đặt hai tấm chụp cùng một góc tường cạnh nhau.
-- **Gợi ý 1:** Yên cũng từng chụp góc tường đó.
-- **Gợi ý 2:** So vệt bùn, tấm bảng nhỏ và bảng giá.
-
-**T1-4 · chọn người.** Ai đang giữ điện thoại của Thư?
-- **Đáp án:** Lê Hữu Toàn · **Dựa vào:** EV016
-- **Giải thích:** Khôi kể chính Toàn mang chiếc điện thoại chết máy tới cứu, rồi mang về ngày 03/12/2026.
-- **Báo sai:** Chưa phải. Hỏi người đã sửa chiếc điện thoại.
-- **Gợi ý 1:** Điện thoại chết máy hơn một năm thì phải có người cứu dữ liệu.
-- **Gợi ý 2:** Đọc đoạn Khôi thú nhận trong tin nhắn.
-
-### Chặng 3
-
-**T2-1 · chọn người.** Ai đã nhận đủ 1,26 tỷ đồng tiền mặt từ tay Thư?
-- **Đáp án:** Hồ Thị Mỹ Lệ · **Dựa vào:** EV018, đối chiếu EV005
-- **Giải thích:** Sáu tờ giấy nhận tiền có cùng một chữ ký, đúng sáu ngày Thư rút tiền.
-- **Báo sai:** Chưa khớp. So ngày rút tiền với ngày trên giấy nhận.
-- **Gợi ý 1:** Toàn vừa gửi lên sáu tấm ảnh giấy tờ.
-- **Gợi ý 2:** Đọc tên người ký ở cuối mỗi tờ.
-
-**T2-2 · đối chất, Vy.** "Hai chục triệu bả đưa tui là lấy từ tiền cọc của người ta." (EV019)
-- **Đáp án:** EV005, EV018 hoặc EV022
-- **Giải thích:** Tiền cọc đã được giao hết từ 20/10/2025. Khoản cho Vy ngày 11/11 là tiền lương Thư để dành.
-- **Báo sai:** Tài liệu này không theo dõi tiền cọc. Tìm thứ cho biết tiền cọc còn lại bao nhiêu.
-- **Gợi ý 1:** Tới ngày 11/11/2025, tiền cọc còn đồng nào không?
-- **Gợi ý 2:** Sáu lần giao, mỗi lần 210 triệu, là bao nhiêu?
-
-**T2-3 · chọn phương án.** Vì sao không gia đình nào trong mười bốn nhà được bay?
-- A. Đối tác hủy hợp đồng sau khi đê ở phường bị vỡ
-- B. Thư giữ hộ chiếu của khách để đòi thêm tiền cọc
-- C. Trung tâm chưa từng nộp hồ sơ nào cho đối tác
-- D. Khách tự rút hồ sơ vì thấy bài báo về vụ mất tiền
-- **Đáp án:** C · **Dựa vào:** EV022
-- **Giải thích:** Ngày 10/11/2025 đối tác trả lời Thư rằng chưa nhận hồ sơ nào của Nắng Mai. Hai hôm sau chị mất tích.
-- **Báo sai:** Chưa đúng. Câu trả lời của đối tác nằm trong thư mục còn khóa.
-- **Gợi ý 1:** Mở thư mục Nắng Mai trên màn hình chính.
-- **Gợi ý 2:** Đọc thư đối tác trả lời ngày 10/11/2025.
-
-**T2-4 · đối chất, Lệ.** "Tháng ba năm nay Thư còn gửi chị tấm này nè." (EV020)
-- **Đáp án:** EV015
-- **Giải thích:** Từ đêm vỡ đê, góc tường đó luôn có vệt bùn. Tấm của Lệ thì tường sạch, nên phải chụp trước tháng 11/2025.
-- **Báo sai:** Tài liệu này chưa cho biết bức tường trông ra sao trong năm 2026.
-- **Gợi ý 1:** Bạn đã gặp bức tường này rồi.
-- **Gợi ý 2:** Cần một tấm chụp sau đêm vỡ đê để so.
-
-**T2-5 · chọn phương án.** Lời từ biệt sáng 14/11/2025 được gửi đi từ đâu?
-- A. Từ điện thoại của Thư, trên một chuyến xe đò
-- B. Từ chiếc laptop này, lúc máy ở nhà chị Lệ
-- C. Từ chiếc laptop này, lúc máy còn ở trung tâm
-- D. Từ máy tính ở tiệm Khôi, khi máy đem tới bán
-- **Đáp án:** B · **Dựa vào:** EV006 và EV021
-- **Giải thích:** Tin có dòng "Gửi từ máy tính", lúc 06:44. Đúng giờ đó chiếc laptop đang nối Wi-Fi LE_TANG2.
-- **Báo sai:** Chưa khớp giờ. Xem lúc 06:44 ngày 14/11/2025 chiếc máy đang nối mạng nào.
-- **Gợi ý 1:** Xem lại hình lời từ biệt Phong gửi, có một dòng chữ nhỏ.
-- **Gợi ý 2:** Mở Cài đặt, tìm lịch sử Wi-Fi ngày 14/11/2025.
-
-**T2-6 · đối chất, Lệ.** "Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy." (EV011)
-- **Đáp án:** EV021
-- **Giải thích:** Lệ viết đơn ngày 14/11. Sáng hôm đó laptop của Thư đang mở ngay trong nhà chị.
-- **Báo sai:** Tài liệu này chưa cho thấy đồ của Thư từng ở chỗ chị Lệ.
-- **Gợi ý 1:** "Đồ đạc của cô ấy" có thể chính là thứ bạn đang dùng.
-- **Gợi ý 2:** Chiếc máy tự nhớ những nơi nó từng nối mạng.
-
-### Chặng 4
-
-**T3-1 · đối chất, Lệ.** "Bữa vỡ đê chị ở nhà từ trưa, có bước chân ra khỏi cửa đâu." (EV010)
-- **Đáp án:** EV024 hoặc EV023
-- **Giải thích:** Giọng chị có trong đoạn ghi âm ở trung tâm. Camera cũng thấy người tóc búi, áo khoác be ngồi trên xe của chị.
-- **Báo sai:** Tài liệu này chưa đặt chị Lệ ở ngoài đường tối 12/11/2025.
-- **Gợi ý 1:** Hai tài liệu mới mở ở chặng này đều ghi lại tối đó.
-- **Gợi ý 2:** Nghe từ phút thứ ba của đoạn ghi âm.
-
-**T3-2 · chọn trích đoạn.** Câu nào cho thấy chị Lệ đã nhìn thấy Thư trong đêm vỡ đê?
-- a. "Cưng đừng cho thằng Phong biết nghen." (EV010)
-- b. "Tội con nhỏ, bữa đó mặc có cái áo mưa xanh mỏng dánh." (EV010)
-- c. "Máy cũ rồi, chị mua lại mười hai triệu cho cưng có tiền xài." (EV020)
-- d. "Nó kêu chị là chị Hai từ hồi mới vô làm." (EV010)
-- **Đáp án:** b
-- **Giải thích:** Giấy tìm người ghi không rõ Thư mặc gì. Thông báo của xã mới ghi áo mưa xanh. Thông báo ấy không ghi tên Thư. Người ở nhà từ trưa thì không thể biết chị mặc áo đó.
-- **Báo sai:** Câu này đáng ngờ, nhưng chưa cho thấy chị đã gặp Thư đêm đó.
-- **Gợi ý 1:** Tìm một chi tiết mà cả Phong cũng không biết.
-- **Gợi ý 2:** So với dòng "Không rõ mặc áo gì" trên giấy tìm người.
-
-**T3-3 · xếp giờ.** Tối 12/11/2025 đã diễn ra thế nào?
-
-| Khung giờ | Thẻ đúng | Dựa vào |
-|---|---|---|
-| 19:05 | Thư nhắn Phong, nói đang ở trung tâm | EV004 |
-| 19:40 | Thư gọi điện cho chị Lệ | EV011 |
-| 20:12 | Bán tải tới trước trung tâm | EV024 |
-| 20:29 | Bán tải qua cầu, về hướng nhà chị Lệ | EV023 |
-| 21:55 | Phong chạy vỏ lãi qua con đường song song | EV013 |
-
-- Thẻ thừa: "Phong về tới nhà thuê" (thật ra sau 02:00).
-- **Giải thích:** Từ lúc xe bỏ đi tới lúc Phong chạy ngang gần đó là hơn một tiếng rưỡi. Suốt thời gian ấy không ai báo còn người ở trung tâm.
-- **Báo sai:** Có thẻ chưa đúng chỗ. Đoạn ghi âm bắt đầu lúc 20:09, cộng thêm số phút để ra giờ thật.
-- **Gợi ý 1:** Tên tệp ghi âm cho biết giờ bắt đầu.
-- **Gợi ý 2:** Xe tới ở phút thứ ba. Camera cầu có ghi sẵn giờ.
-
-**T3-4 · phiếu điền.** Tìm Thư.
-- Chị được tìm thấy ở xã nào: nhận `Tân Kinh Xáng`, `xã Tân Kinh Xáng`
-- Hạt gỗ trên vòng tay khắc chữ gì: nhận `V`, `chữ V`
-- **Dựa vào:** EV025, đối chiếu EV014 và EV019
-- **Giải thích:** Chiếc vòng Vy tặng chị tối 11/11 có trong thông báo của xã, cách nơi vỡ đê mười bốn cây số.
-- **Báo sai:** Có một ô chưa đúng. Đọc lại thông báo ngày 18/11/2025.
-- **Gợi ý 1:** Tìm thông báo của các xã ở cuối con kinh, trong tuần sau đêm vỡ đê.
-- **Gợi ý 2:** Nhớ lại Vy đã tặng chị món gì.
-
-**T3-5 · nộp kết luận.** Chuyện gì đã xảy ra với Thư, và ai chịu trách nhiệm chính? Chọn hai chứng cứ: một cho thấy ai quyết định không quay lại, một cho thấy ai giả lời từ biệt của Thư.
-- A. Lệ lấy túi hồ sơ, hứa quay lại đón Thư rồi bỏ đi
-- B. Toàn tự ý lái đi, dù Lệ đã dặn anh phải vòng lại
-- C. Phong tới đón Thư, rồi hai vợ chồng lạc nhau trong nước
-- D. Thư tự bỏ đi cùng tiền cọc, rồi gặp nạn dọc đường
-- **Đáp án:** A · **Người chịu trách nhiệm:** Hồ Thị Mỹ Lệ · **Chứng cứ:** EV024 và EV021
-- **Giải thích:** Đoạn ghi âm giữ lại lời hứa và câu gạt đi. Nhật ký Wi-Fi cho thấy lời từ biệt được gõ trong nhà chị Lệ.
-- **Báo sai:** Hồ sơ chưa đủ chắc. Cần một chứng cứ cho đêm 12/11, và một chứng cứ cho sáng 14/11.
-- **Báo sai riêng, chọn B hoặc chọn Toàn:** Toàn cầm lái và đã im lặng quá lâu. Nhưng nghe lại phút thứ chín: ai hỏi quay lại, ai trả lời?
-- **Báo sai riêng, chọn C hoặc chọn Phong:** Sổ trực cứu hộ có mặt Phong suốt đêm đó.
-- **Báo sai riêng, nộp EV018:** Sáu tờ giấy cho biết vì sao, chưa cho biết ai làm.
-- **Gợi ý 1:** Chọn thứ nghe được đêm đó, và thứ chiếc laptop tự ghi lại.
-- **Gợi ý 2:** Một tệp ghi âm, một nhật ký mạng.
+Đồ của Thư là viết cho chính chị: cụt, viết tắt, lẫn chuyện vặt, không giải thích cho người ngoài.
 
 ## 6. Mật khẩu
 
 | Thư mục | Kiểu khóa | Mật khẩu | Chữ gợi ý trên khóa | Ghép từ đâu | Nhầm dễ gặp |
 |---|---|---|---|---|---|
-| `hopthu` · Hộp thư | `keypad`, 4 số | `2018` | "Năm nước vô nhà cao nhất" | Vạch trên tường trong EV003 | `2025`: năm vỡ đê, nhưng Thư chưa kịp vạch |
-| `ghichu` · Sổ ghi chú | `password`, chữ | `map2016` | "Gợi ý đã gửi tới hộp thư của bạn" | Thư trong EV008: "Mình gọi ảnh là gì, rồi tới năm cưới". "Mập" ở EV004, năm 2016 ở EV003 | `phong2016`: gọi bằng tên thật |
-| `nangmai` · Nắng Mai | `keypad`, 6 số | `180625` | "Ngày đầu tiên chị Hai ký, đủ sáu số" | Tờ giấy nhận tiền sớm nhất trong EV018, ngày 18/06/2025 | `201025`: tờ cuối cùng |
+| `hopthu` · Hộp thư | `keypad`, 4 số | `2018` | "Cái năm hai đứa ngủ ghế bố" | Vạch trên tường trong EV003 | `2025`: năm vỡ đê, nhưng Thư chưa kịp vạch |
+| `ghichu` · Sổ ghi chú | `password`, chữ | `map2016` | "Câu nhắc đã gửi qua hộp thư. Viết liền, không dấu." | Thư trong EV008: "Kêu ảnh sao viết vậy, thêm cái năm ảnh mang giày dính sình". "Mập" ở EV004, năm 2016 ở EV003 | `phong2016`: gọi bằng tên thật |
+| `nangmai` · Nắng Mai | `keypad`, 6 số | `180625` | "Bữa chị Hai cười mình kỹ quá" | Tờ giấy nhận tiền sớm nhất trong EV018, ngày 18/06/2025 | `201025`: tờ cuối cùng |
 
 - Thứ tự mở ở chặng 1: **ảnh nhà → hộp thư → sổ ghi chú**. Đây là chuỗi khôi phục tài khoản giống trong phim.
 - Game tự bỏ dấu, bỏ khoảng trắng và không phân biệt chữ hoa, nên gõ "Mập 2016" cũng mở được.

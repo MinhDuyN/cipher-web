@@ -75,10 +75,10 @@ export function listCaseMediaAssets(contentDir, caseId) {
       contentDir,
       caseId,
       'audio',
-      /^(EV0*\d+|intro)_(\d+)\.(?:mp3|wav|ogg|m4a)$/i,
+      /^(EV0*\d+|intro|ending|stage0*\d+)_(\d+)\.(?:mp3|wav|ogg|m4a)$/i,
       AUDIO_PATTERN,
       'audio',
-      raw => (raw.toLowerCase() === 'intro' ? 'intro-audio' : normalizeAssetCode(raw)),
+      raw => (/^(?:intro|ending)$/i.test(raw) ? `${raw.toLowerCase()}-audio` : normalizeAssetCode(raw)),
     ),
     ...scanAssetDirectory(
       contentDir,

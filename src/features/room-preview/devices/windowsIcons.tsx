@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { DeviceApp } from '@/types/domain';
 
 /** Biểu tượng vẽ tay theo kiểu Windows 11, khung 48 × 48. Màu là màu quen thuộc nên không lấy từ token. */
-export type WindowsGlyph = DeviceApp | 'bin' | 'folder';
+export type WindowsGlyph = DeviceApp | 'bin' | 'folder' | 'sheet' | 'pdf' | 'player';
 
 const FOLDER = (
   <>
@@ -87,6 +87,30 @@ const GLYPH: Record<WindowsGlyph, ReactNode> = {
       <path d="M8 9a5 5 0 0 1 5-5h2v40h-2a5 5 0 0 1-5-5z" fill="#1c5f9c" />
       <circle cx="28" cy="18" r="6" fill="#fff" />
       <path d="M17 36c0-6 5-10 11-10s11 4 11 10z" fill="#d5eafb" />
+    </>
+  ),
+  sheet: (
+    <>
+      <path d="M13 4h22l9 9v28a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#2f9e63" />
+      <path d="M35 4v9h9z" fill="#a8dfc0" />
+      <path d="M24 19h16v18H24zM24 25h16M24 31h16M32 19v18" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <rect x="4" y="16" width="22" height="22" rx="3" fill="#14532f" />
+      <path d="m10 21 10 12M20 21 10 33" stroke="#fff" strokeWidth="3" />
+    </>
+  ),
+  pdf: (
+    <>
+      <path d="M12 4h20l10 10v27a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c1ca" strokeWidth="1.2" />
+      <path d="M32 4v10h10z" fill="#d5dae0" />
+      <rect x="5" y="22" width="32" height="15" rx="2.5" fill="#c4342b" />
+      <path d="M10 33.500v-8h3a2.500 2.500 0 0 1 0 5h-3M19 25.500v8h2a4 4 0 0 0 0-8zM29 33.500v-8h5M29 29.500h4" fill="none" stroke="#fff" strokeWidth="1.8" />
+    </>
+  ),
+  player: (
+    <>
+      <rect x="4" y="4" width="40" height="40" rx="9" fill="#7a3fb0" />
+      <circle cx="24" cy="24" r="14" fill="#fff" />
+      <path d="m20 17 12 7-12 7z" fill="#7a3fb0" />
     </>
   ),
   bin: (

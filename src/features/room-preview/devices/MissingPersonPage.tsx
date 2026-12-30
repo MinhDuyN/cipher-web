@@ -41,14 +41,14 @@ export function MissingPersonPage({
     <div key={label} className="flex gap-4 py-4">
       <Icon className="mt-0.5 h-6 w-6 shrink-0 text-[#b8401f]" aria-hidden="true" />
       <div>
-        <dt className="text-[15px] leading-5 text-[#6a5b52]">{ht(label)}</dt>
+        <dt className="text-base leading-6 text-[#5b4d45]">{ht(label)}</dt>
         <dd className="mt-0.5 text-lg leading-[26px] font-semibold">{ht(value)}</dd>
       </div>
     </div>
   );
 
   return (
-    <div className="@container min-h-full bg-white pb-16 font-sans text-base leading-[26px] text-[#2b211c]">
+    <div className="@container min-h-full bg-white pb-16 font-sans text-lg leading-[30px] text-[#2b211c]">
       <section className="relative isolate overflow-hidden bg-[#2a1c16] text-white">
         {url && <img src={url} alt="" className="absolute inset-0 -z-10 h-full w-full scale-125 object-cover opacity-55 blur-3xl" />}
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(30_18_13/0.35),rgb(30_18_13/0.88)_52%)]" />
@@ -70,7 +70,7 @@ export function MissingPersonPage({
                 <li key={phone} className="flex min-w-[250px] items-center gap-4 rounded-full bg-white py-2 pr-7 pl-2 text-[#2b211c]">
                   {face(who, 'h-14 w-14 text-xl')}
                   <span className="flex-1">
-                    <span className="block text-[15px] leading-5">{ht(`${who}, ${relation.toLocaleLowerCase('vi')}`)}</span>
+                    <span className="block text-base leading-6">{ht(`${who}, ${relation.toLocaleLowerCase('vi')}`)}</span>
                     <span className="block text-xl leading-7 font-bold tabular-nums">{ht(phone)}</span>
                   </span>
                   <Phone className="h-5 w-5 text-[#b8401f]" aria-hidden="true" />
@@ -96,7 +96,7 @@ export function MissingPersonPage({
             {contacts[0] && face(contacts[0][0], 'h-12 w-12')}
             <p className="leading-6">
               {contacts[0] && <span className="block font-bold">{ht(contacts[0][0])}</span>}
-              {posted && <span className="text-[15px] text-[#6a5b52] tabular-nums">{ht(posted)}</span>}
+              {posted && <span className="text-base text-[#5b4d45] tabular-nums">{ht(posted)}</span>}
             </p>
           </div>
           <h4 className="mt-12 flex items-center gap-2.5 text-2xl leading-8 font-bold">

@@ -33,7 +33,7 @@ export function PhoneLockScreen({ value, length, hint, error, busy, unlocked = f
       type="button"
       onClick={() => update(value + digit)}
       aria-label={`Số ${digit}`}
-      className="flex h-[clamp(54px,9dvh,74px)] w-[clamp(54px,9dvh,74px)] flex-col items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-[background-color,scale] duration-150 hover:bg-white/30 active:scale-95 active:bg-white/60 active:duration-0"
+      className="flex h-[clamp(54px,9dvh,74px)] w-[clamp(54px,9dvh,74px)] flex-col items-center justify-center rounded-full bg-white/20 text-white transition-[background-color,scale] duration-150 hover:bg-white/30 active:scale-95 active:bg-white/60 active:duration-0"
     >
       <span className="text-[30px] leading-8 font-light">{digit}</span>
       {letters && (

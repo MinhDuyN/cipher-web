@@ -1,10 +1,13 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowRight, BookOpenText, CheckCircle2, MessageSquareWarning, Send } from 'lucide-react';
+import { ArrowRight, BookOpenText, CheckCircle2, MessageCircleQuestion, MessageSquareWarning, Send } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { AnswerFeedbackStamp, STAMP_DURATION_MS } from '@/features/room-preview/AnswerFeedbackStamp';
+import { CheckMark } from '@/features/room-preview/devices/WindowsLock';
 import { EvidenceSlots, placeInSlot } from '@/features/room-preview/EvidenceSeal';
 import { ExcerptPinBoard } from '@/features/room-preview/mission-views/ExcerptPinBoard';
+import { LaptopAnswerSheet } from '@/features/room-preview/mission-views/LaptopAnswerSheet';
+import { LaptopChoices, LaptopEvidence, LaptopExcerpts, LaptopFill, LaptopPeople, LaptopStatement, LaptopTimeline, LaptopVerdicts } from '@/features/room-preview/mission-views/LaptopAnswerViews';
 import { MissionReferenceDrawer } from '@/features/room-preview/mission-views/MissionReferenceDrawer';
 import { TimelineSlotBoard } from '@/features/room-preview/mission-views/TimelineSlotBoard';
 import { VerdictStampSheet } from '@/features/room-preview/mission-views/VerdictStampSheet';
@@ -13,7 +16,7 @@ import { SuspectCardGrid } from '@/features/room-preview/SuspectCardGrid';
 import { TaskHintSection } from '@/features/room-preview/TaskHintSection';
 import type { VerdictValue } from '@/services/gameApi';
 import type { PlayerTaskView } from '@/services/playerSessionRepository';
-import { playStampSound } from '@/services/roomAudio';
+import { playStampSound, playUnlockSound } from '@/services/roomAudio';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import type { PreviewSuspectOption } from '@/types/roomPreview';
 
@@ -200,7 +203,7 @@ export function AnswerPanel({
     missing.push('một trích đoạn');
   }
   if (draft.evidenceIds.length < evidenceCount) {
-    missing.push(`${evidenceCount - draft.evidenceIds.length} chứng cứ`);
+    missing.push(`${evidenceCount - draft.evidenceIds.length} ${inLaptop ? 'tài liệu' : 'chứng cứ'}`);
   }
 
   const submitLabel = confirmingFinal
@@ -235,9 +238,12 @@ export function AnswerPanel({
     }
   };
 
+  /** Trong laptop thì kêu như lúc mở khóa, ngoài bàn hồ sơ thì là tiếng đóng dấu. */
+  const playResult = (tone: 'correct' | 'wrong') => (inLaptop ? playUnlockSound(tone === 'correct') : playStampSound(tone));
+
   /** Đóng dấu xong mới hiện thẻ giải thích hoặc chuyển câu để không đè lên nhau. */
   const finishCorrect = async (outcome?: AnswerOutcome) => {
-    playStampSound('correct');
+    playResult('correct');
     setStamp({ id: Date.now(), tone: 'correct' });
     const stampWait = prefersReducedMotion() ? 0 : STAMP_DURATION_MS;
     await new Promise((resolve) => window.setTimeout(resolve, stampWait));
@@ -284,7 +290,7 @@ export function AnswerPanel({
         await finishCorrect(outcome);
         return;
       }
-      playStampSound('wrong');
+      playResult('wrong');
       setPhase('idle');
       setIsWrong(true);
       setWrongMessage(outcome.wrongMessage ?? null);
@@ -354,6 +360,148 @@ export function AnswerPanel({
   const hitsZeroFloor = task.wrongPenalty !== undefined && task.wrongPenalty >= score;
   const drawerDocs = referenceEvidence ?? evidence;
   const canOpenReference = !inLaptop && !isVerified && !needsPassword && drawerDocs.length > 0;
+
+  const passwordForm = needsPassword && (
+    <form onSubmit={handleUnlock}>
+      <label htmlFor="mission-password" className="block text-base font-semibold text-ink-primary">
+        Mật khẩu
+      </label>
+      <div className="mt-2 flex gap-2">
+        <input
+          id="mission-password"
+          type="text"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          value={password}
+          onChange={(event) => {
+            setPassword(event.target.value);
+            setError(null);
+          }}
+          className="min-h-11 min-w-0 flex-1 rounded-md border border-control bg-obsidian px-3 font-mono text-base text-ink-primary"
+        />
+        <Button type="submit" className="shrink-0" disabled={!password.trim() || isBusy}>
+          {isBusy ? 'Đang kiểm tra…' : 'Mở khóa'}
+        </Button>
+      </div>
+    </form>
+  );
+
+  if (inLaptop) {
+    return (
+      <LaptopAnswerSheet
+        question={task.question}
+        index={task.index}
+        count={task.count}
+        score={score}
+        wide={isTimelineTask && !isVerified}
+        flash={stamp?.tone ?? null}
+        flashMs={STAMP_DURATION_MS}
+        onFlashDone={() => setStamp(null)}
+        onClose={handleClose}
+        footer={
+          isVerified ? (
+            <div className="flex justify-end">
+              <Button variant="primary" autoFocus onClick={onContinue}>
+                Câu tiếp theo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {error && <p role="alert" className="text-[15px] leading-[22px] font-semibold text-danger">{error}</p>}
+              {isWrong && (
+                <div role="alert" className="flex items-center gap-3 rounded-[8px] bg-[#fdecea] px-3.5 py-3">
+                  <CheckMark state="wrong" className="h-9 w-9" />
+                  <p className="text-base leading-6 text-ink-primary">
+                    <span className="font-semibold text-danger">Chưa đúng{task.wrongPenalty === undefined ? '.' : `, trừ ${task.wrongPenalty} điểm.`}</span>{' '}
+                    {wrongMessage}
+                  </p>
+                </div>
+              )}
+              {confirmingFinal && (
+                <p role="alert" className="rounded-[8px] bg-[#fdf3e0] px-3.5 py-3 text-base leading-6 text-ink-primary">
+                  <span className="font-semibold">Chốt câu này là khép lại vụ án.</span> Gửi rồi thì không sửa được nữa.
+                </p>
+              )}
+              <div className="flex items-center gap-x-4 gap-y-3 max-sm:flex-wrap">
+                <p aria-live="polite" className="min-w-0 flex-1 text-[15px] leading-[22px] text-ink-secondary max-sm:basis-full">
+                  {needsPassword
+                    ? 'Nhập sai mật khẩu không bị trừ điểm.'
+                    : missing.length > 0
+                      ? `${missing.every((entry) => entry.includes('chưa')) ? 'Còn' : 'Còn thiếu'} ${missing.join(', ')}.`
+                      : task.wrongPenalty === undefined ? 'Trả lời sai bị trừ điểm.' : `Trả lời sai trừ ${task.wrongPenalty} điểm.`}
+                </p>
+                <Button variant="secondary" className="max-sm:flex-1" disabled={isBusy} onClick={handleClose}>{backLabel}</Button>
+                {!needsPassword && (
+                  <Button className="ans-send max-sm:flex-1" disabled={missing.length > 0 || isBusy} onClick={handleSubmit}>
+                    {isBusy && <CheckMark state="busy" className="h-5 w-5" />}
+                    {isBusy ? 'Đang kiểm tra…' : confirmingFinal ? 'Chốt' : 'Trả lời'}
+                  </Button>
+                )}
+              </div>
+            </div>
+          )
+        }
+      >
+        {isVerified ? (
+          <div className="story-line-enter flex items-start gap-5 py-3 max-sm:flex-col">
+            <CheckMark state="right" />
+            <div className="min-w-0">
+              <p className="text-base font-semibold text-success">Đúng rồi</p>
+              <p className="mt-1.5 max-w-[60ch] text-lg leading-[31px] whitespace-pre-line text-ink-primary">{verifiedExplain}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {task.statement && <LaptopStatement statement={task.statement} evidence={drawerDocs} />}
+            {passwordForm}
+            {!needsPassword && (
+              <>
+                {options.length > 0 && !isPersonTask && <LaptopChoices name="answer-choice" options={options} value={draft.choice} onChange={(choice) => update({ choice })} />}
+                {options.length > 0 && isPersonTask && <LaptopPeople legend="Chọn một người" name="answer-choice" options={options} value={draft.choice} evidence={drawerDocs} onChange={(choice) => update({ choice })} />}
+                {task.requiresSuspect && (
+                  <LaptopPeople
+                    legend="Người chịu trách nhiệm"
+                    name="answer-suspect"
+                    options={suspectOptions.map(({ id, label, roleNote }) => ({ id, label, note: roleNote }))}
+                    value={draft.suspectId}
+                    evidence={drawerDocs}
+                    onChange={(suspectId) => update({ suspectId })}
+                  />
+                )}
+                {isVerdictTask && task.verdict && <LaptopVerdicts verdict={task.verdict} value={verdicts} onChange={(next) => update({ verdicts: next })} />}
+                {isTimelineTask && task.timeline && <LaptopTimeline timeline={task.timeline} value={placements} onChange={(next) => update({ placements: next })} />}
+                {isFillTask && task.fill && <LaptopFill fill={task.fill} value={fillFields} onChange={(next) => update({ fields: next })} />}
+                {isExcerptTask && task.excerpts && <LaptopExcerpts name="answer-excerpt" excerpts={task.excerpts} value={draft.choice} onChange={(choice) => update({ choice })} />}
+                {evidenceCount > 0 && (
+                  <LaptopEvidence
+                    title={isConfront ? 'Tài liệu nói khác' : 'Tài liệu nộp kèm'}
+                    count={evidenceCount}
+                    evidenceIds={draft.evidenceIds}
+                    evidence={evidence}
+                    onPick={onPickEvidence}
+                    onRead={onReadEvidence}
+                    onRemove={(slot) => update({ evidenceIds: draft.evidenceIds.filter((_, index) => index !== slot) })}
+                  />
+                )}
+              </>
+            )}
+            {Boolean(task.leadsLeft) && (
+              <p className="flex items-start gap-2.5 text-[15px] leading-6 text-ink-secondary">
+                <MessageCircleQuestion className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                <span className="max-w-[68ch]">
+                  Chưa chắc thì cứ để đó, nhắn cho ai biết chuyện hoặc lên mạng đọc thêm rồi quay lại.
+                  {task.hintPenalty ? ` Mỗi lần nghe được điều có ích, bạn mất ${task.hintPenalty} điểm.` : ''}
+                </span>
+              </p>
+            )}
+            <TaskHintSection hints={task.hints} hintsLeft={task.hintsLeft} penalty={task.hintPenalty} score={score} onRequestHint={onRequestHint} />
+          </div>
+        )}
+      </LaptopAnswerSheet>
+    );
+  }
 
   return (
     <>
@@ -484,31 +632,7 @@ export function AnswerPanel({
               </blockquote>
             )}
 
-            {needsPassword && (
-              <form onSubmit={handleUnlock}>
-                <label htmlFor="mission-password" className="block text-base font-semibold text-ink-primary">
-                  Mật khẩu
-                </label>
-                <div className="mt-2 flex gap-2">
-                  <input
-                    id="mission-password"
-                    type="text"
-                    autoComplete="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    value={password}
-                    onChange={(event) => {
-                      setPassword(event.target.value);
-                      setError(null);
-                    }}
-                    className="min-h-11 min-w-0 flex-1 rounded-md border border-control bg-obsidian px-3 font-mono text-base text-ink-primary"
-                  />
-                  <Button type="submit" className="shrink-0" disabled={!password.trim() || isBusy}>
-                    {isBusy ? 'Đang kiểm tra…' : 'Mở khóa'}
-                  </Button>
-                </div>
-              </form>
-            )}
+            {passwordForm}
 
             {!needsPassword && task.requiresSuspect && (
               <SuspectCardGrid
@@ -595,8 +719,8 @@ export function AnswerPanel({
 
             {Boolean(task.leadsLeft) && (
               <p className="rounded-[10px] border border-hairline bg-obsidian p-4 text-base leading-[26px] text-ink-secondary">
-                Bí thì nhắn hỏi người quen trong Tin nhắn, hoặc tìm trên Trình duyệt.
-                {task.hintPenalty ? ` Mỗi lần được mách trừ ${task.hintPenalty} điểm.` : ''}
+                Chưa chắc thì cứ để đó, nhắn cho ai biết chuyện hoặc lên mạng đọc thêm rồi quay lại.
+                {task.hintPenalty ? ` Mỗi lần nghe được điều có ích, bạn mất ${task.hintPenalty} điểm.` : ''}
               </p>
             )}
             <TaskHintSection

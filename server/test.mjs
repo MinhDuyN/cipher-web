@@ -129,7 +129,7 @@ test('chơi hết fixture bổ sung hồ sơ, không lộ đáp án', () => {
   });
   a.answer(c, s, { taskId: 't3', statement: 1, evidenceId: 's2' });
   assert.equal(view(c, s).done, true);
-  assert.equal(s.score, 1250);
+  assert.equal(s.score, 650);
 });
 
 test('lời giải thích từng câu chỉ gửi khi đã xong chặng, không nhắc tài liệu chặng sau', () => {
@@ -266,7 +266,7 @@ test('khi điểm về 0 thì dừng ở sàn 0 và vẫn chơi tiếp được'
   const ok = a.answer(c, s, { taskId: 't1', choice: 'key' });
   assert.equal(ok.correct, true);
   assert.equal(ok.stageCleared, 0);
-  assert.equal(s.score, 200);
+  assert.equal(s.score, 0);
 });
 
 test('trả về wrongMessage khi sai mà không lộ trong view, đồng thời ghi nhận stats', () => {
@@ -405,7 +405,10 @@ test('hỗ trợ 4 kiểu nhiệm vụ mới (verdict, timeline, fill, excerpt),
   const r2Bad = a.answer(c, s, { taskId: 't-timeline', placements: { s1: 'card-b', s2: 'card-a' } });
   assert.equal(r2Bad.correct, false);
   assert.equal(r2Bad.wrongMessage, 'Mốc 21:30 chưa đúng người.');
+  c.stages[0].tasks[1].nightMap = true;
+  assert.equal(view(c, s).nightMap, undefined, 'sa bàn là đáp án, chưa trả lời thì không gửi');
   assert.equal(a.answer(c, s, { taskId: 't-timeline', placements: { s1: 'card-a', s2: 'card-b' } }).correct, true);
+  assert.deepEqual(view(c, s).nightMap.events.map(({ time }) => time), c.stages[0].tasks[1].slots.map(({ time }) => time));
 
   // 3. fill
   const v3 = JSON.stringify(view(c, s));
@@ -917,6 +920,59 @@ test('gợi ý đến từ người quen và trang tìm được, và chỉ lộ
   a.search(c, s, { query: 'ảnh cưới của ai' });
   a.search(c, s, { query: 'ảnh cưới của ai' });
   assert.equal(view(c, s).search.found.length, 1);
+  assert.deepEqual(view(c, s).search.recent, ['ảnh cưới của ai', 'thời tiết hôm nay']);
   assert.equal(s.score, start - 100);
   assert.equal('leadsLeft' in view(c, s).task, false);
+});
+
+test('nhân vật đáp theo câu người chơi gõ, không lặp và không mất điểm', () => {
+  const c = JSON.parse(readFileSync(new URL('./cases/case-005-may-cu.json', import.meta.url)));
+  const s = newState(c), start = s.score;
+  const ask = text => {
+    const before = s.talk?.nv06?.length ?? 0;
+    a.message(c, s, { person: 'nv06', text });
+    return s.talk.nv06.slice(before + 1).map(message => message.text);
+  };
+  const says = (topic, reply) => c.talk[0].says[topic].some(option => option.say[0] === reply[0]);
+  const hello = ask('Alo anh trai');
+  assert.ok(says('greet', hello));
+  assert.ok(says('doing', ask('Anh đang làm gì đó')));
+  assert.ok(says('ask', ask('Em hỏi anh 1 xíu được không')));
+  assert.ok(says('return', ask('Em trả lại laptop cho anh nha')));
+  assert.notDeepEqual(ask('Alo'), hello);
+  const vague = [1, 2, 3, 4].map(() => ask('vũ trụ có mấy hành tinh?')[0]);
+  assert.equal(new Set(vague).size, 4);
+  // “Kế toán” không phải là hỏi về anh Toàn.
+  assert.equal(says('toan', ask('kế toán đó giỏi không')), false);
+  assert.equal(s.score, start);
+  a.search(c, s, { query: c.web[0].query });
+  assert.equal(s.score, start);
+  assert.equal(view(c, s).search.found[0].site, c.web[0].site);
+  ask('trình duyệt mở lên không có gì hết');
+  assert.equal(s.score, start - c.penalty.hint);
+  assert.ok(c.talk[0].again.includes(ask('trình duyệt mở sao')[0]));
+});
+
+test('phim chuyển chặng chỉ gửi của chặng đang chơi, giọng đọc nhận theo số chặng', () => {
+  const c = JSON.parse(readFileSync(new URL('./cases/case-005-may-cu.json', import.meta.url), 'utf8'));
+  const state = newState(c);
+  assert.equal(view(c, state).stageFilm, undefined);
+  state.stage = 1;
+  assert.deepEqual(view(c, state).stageFilm, c.stages[1].film);
+  assert.deepEqual(view(c, state).films.map(film => film.stage), [1], 'chưa tới chặng sau thì chưa có phim của nó');
+  assert.ok(c.stages.slice(1).every(stage => stage.film.length > 3));
+
+  const contentDir = mkdtempSync(join(tmpdir(), 'cipher-stage-audio-'));
+  try {
+    mkdirSync(join(contentDir, 'demo', 'audio'), { recursive: true });
+    writeFileSync(join(contentDir, 'demo', 'audio', 'demo_stage2_03.mp3'), 'aud');
+    const [voice] = getCaseMediaAssetsForCode(contentDir, 'demo', 'stage2');
+    assert.equal(voice.assetId, 'stage2-3');
+    assert.equal(getPublicCaseAsset(contentDir, 'demo', 'stage2-3'), null);
+    writeFileSync(join(contentDir, 'demo', 'audio', 'demo_ending_01.mp3'), 'aud');
+    assert.equal(getCaseMediaAssetsForCode(contentDir, 'demo', 'ending-audio')[0].assetId, 'ending-audio-1');
+    assert.equal(getPublicCaseAsset(contentDir, 'demo', 'ending-audio-1'), null, 'lời kết không được lấy công khai');
+  } finally {
+    rmSync(contentDir, { recursive: true, force: true });
+  }
 });

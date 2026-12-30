@@ -4,7 +4,7 @@
   "data": {
     "chat": {
       "title": "Tiệm máy cũ Khôi",
-      "sub": "Zalo của Nguyễn Hải Yên, mở trên laptop",
+      "sub": "Tin nhắn của Nguyễn Hải Yên, mở trên laptop",
       "me": "Nguyễn Hải Yên",
       "captured": "11/12/2026 20:40",
       "fullDates": true,
@@ -41,6 +41,12 @@
         {
           "t": "msg",
           "from": "them",
+          "text": "Mà mật khẩu nó dán sẵn dưới đáy máy chớ đâu. Dàn máy trung tâm cái nào cũng xài chung một cái",
+          "time": "19:15"
+        },
+        {
+          "t": "msg",
+          "from": "them",
           "text": "Em muốn thì đem lại anh dọn cho, bao êm, hông lấy tiền",
           "time": "19:15"
         },
@@ -59,13 +65,19 @@
         {
           "t": "msg",
           "from": "them",
-          "text": "Trung tâm Nắng Mai đóng cửa, thanh lý đồ. Ông tài xế chở tới hôm 26/11, nói bà chủ dặn xóa sạch",
+          "text": "Trung tâm Nắng Mai đóng cửa, dọn đồ. Ông tài xế chở tới hôm 26/11, dặn anh xóa sạch",
           "time": "19:24"
         },
         {
           "t": "msg",
           "from": "them",
-          "text": "Ổng tên Toàn. Hiền lắm. Đứng nhìn cái máy hoài mà hông chịu về",
+          "text": "Ổng nói bà chủ kêu đem bỏ, mà ổng tiếc nên đem bán. Anh thấy máy còn ngon thì anh mua",
+          "time": "19:24"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Ổng hiền lắm. Đứng nhìn cái máy hoài mà hông chịu về",
           "time": "19:25"
         },
         {
@@ -113,7 +125,7 @@
         {
           "t": "msg",
           "from": "them",
-          "text": "Được chớ. Anh thay cục pin, chép hết hình ra rồi chép vô lại. Có điều chép kiểu đó thì tệp nào cũng ăn ngày hôm anh làm, là 03/12",
+          "text": "Được chớ. Anh thay cục pin, chép hết đồ trong đó ra rồi chép vô lại. Mất nguyên ngày 03/12",
           "time": "19:48"
         },
         {
@@ -125,7 +137,7 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Anh có số ảnh hông?",
+          "text": "Anh có số ổng hông?",
           "time": "19:52"
         },
         {
@@ -145,12 +157,12 @@
           "from": "them",
           "text": "Có. Anh với ba thằng bạn vác hàng lên gác tới sáng. Còn cái clip ba thằng nó vừa vác vừa chửi anh nè",
           "time": "20:14",
-          "video": "00:42"
+          "video": "00:08"
         },
         {
           "t": "msg",
           "from": "me",
-          "text": "Em gọi anh Toàn mà ảnh hông nghe máy",
+          "text": "Em gọi số đó mà hông ai nghe máy",
           "time": "20:31"
         }
       ]

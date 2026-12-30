@@ -1,17 +1,65 @@
-import { useState } from 'react';
-import { ChevronLeft, Mail as MailIcon, Search } from 'lucide-react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
+import { ChevronLeft, Inbox, Mail as MailIcon, Search, Send } from 'lucide-react';
 import { ht } from '../evidence-templates/highlight';
 import { readMailbox, searchMails, type Mail } from './deviceData';
+import { PasswordMailContext, withPasswordMails } from './passwordMail';
 
 const senderName = (from = '') => from.replace(/\s*<.*$/, '').trim() || from;
 
+const mailKey = (mail: Mail) => `${mail.date}|${mail.subject}`;
+const dayOf = (mail: Mail) => {
+  const [day, month, year] = (mail.date ?? '').split(' ')[0]!.split('/').map(Number);
+  return new Date(year || 0, (month || 1) - 1, day || 1).getTime();
+};
+const NEW_DAYS = 30;
+
+function readKeys(storeKey: string | undefined): readonly string[] {
+  if (!storeKey) return [];
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(storeKey) ?? '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Hộp thư có ô tìm. Màn rộng chia hai cột, màn điện thoại mở từng thư. */
-export function MailApp({ data, wide }: { data: unknown; wide: boolean }) {
-  const { app, mails } = readMailbox(data);
+export function MailApp({ data, wide, single = false, storeKey }: {
+  data: unknown;
+  wide: boolean;
+  /** Mở một tệp thư lẻ: chỉ hiện lá thư đó. */
+  single?: boolean;
+  /** Có thì chia thư mục và nhớ thư nào đã đọc. */
+  storeKey?: string;
+}) {
+  const { app, mails: kept } = readMailbox(data);
+  const sent = useContext(PasswordMailContext);
+  const every = storeKey ? withPasswordMails(kept, sent) : kept;
+  const mailbox = /@/.test(every[0]?.to ?? '') ? every[0]!.to! : '';
+  const isSent = (mail: Mail) => mailbox !== '' && Boolean(mail.from?.includes(mailbox));
+  const [box, setBox] = useState<'in' | 'sent'>('in');
+  const [opened, setOpened] = useState(() => readKeys(storeKey));
+  const mails = storeKey ? every.filter((mail) => isSent(mail) === (box === 'sent')) : every;
+  // Thư cũ thì chủ máy đã đọc từ lâu; chỉ thư tới gần đây mới còn mới.
+  const newest = Math.max(...every.map(dayOf));
+  const isNew = (mail: Mail) => Boolean(storeKey) && !isSent(mail) && newest - dayOf(mail) < NEW_DAYS * 86_400_000 && !opened.includes(mailKey(mail));
+  const unread = every.filter(isNew).length;
   const [query, setQuery] = useState('');
   const [openMail, setOpenMail] = useState<Mail | null>(null);
   const found = searchMails(mails, query);
   const current = openMail ?? (wide ? found[0] ?? null : null);
+
+  const currentKey = current ? mailKey(current) : null;
+  useEffect(() => {
+    if (!storeKey || !currentKey || opened.includes(currentKey)) return;
+    const next = [...opened, currentKey];
+    setOpened(next);
+    try {
+      window.localStorage.setItem(storeKey, JSON.stringify(next));
+    } catch (error) {
+      console.error('Không thể lưu thư đã đọc.', error);
+    }
+  }, [storeKey, currentKey]);
 
   const list = (
     <div className="flex min-h-0 min-w-0 flex-col bg-white">
@@ -47,16 +95,19 @@ export function MailApp({ data, wide }: { data: unknown; wide: boolean }) {
               className={`block w-full px-4 py-3 text-left ${current === mail && wide ? 'bg-[#dfe9f8]' : 'hover:bg-[#eef2f7]'}`}
             >
               <span className="flex items-baseline justify-between gap-3 text-sm leading-5">
-                <span className="truncate font-semibold text-[#1c2430]">{senderName(mail.from)}</span>
+                <span className={`flex min-w-0 items-center gap-2 text-[#1c2430] ${storeKey && !isNew(mail) ? '' : 'font-semibold'}`}>
+                  {isNew(mail) && <span className="h-2 w-2 shrink-0 rounded-full bg-[#0067c0]"><span className="sr-only">Chưa đọc</span></span>}
+                  <span className="truncate">{senderName(mail.from)}</span>
+                </span>
                 <span className="shrink-0 text-[#4a5666] tabular-nums">{mail.date}</span>
               </span>
-              <span className="mt-0.5 block truncate text-[15px] leading-[22px] text-[#1c2430]">{mail.subject}</span>
+              <span className={`mt-0.5 block truncate text-[15px] leading-[22px] text-[#1c2430] ${isNew(mail) ? 'font-semibold' : ''}`}>{mail.subject}</span>
               <span className="block truncate text-sm leading-5 text-[#4a5666]">{mail.body?.join(' ')}</span>
             </button>
           </li>
         ))}
         {found.length === 0 && (
-          <li className="px-4 py-10 text-center text-[15px] text-[#4a5666]">Không có thư nào khớp.</li>
+          <li className="px-4 py-10 text-center text-[15px] text-[#4a5666]">{query.trim() ? 'Không có thư nào khớp.' : 'Chưa có thư nào.'}</li>
         )}
       </ul>
     </div>
@@ -64,7 +115,7 @@ export function MailApp({ data, wide }: { data: unknown; wide: boolean }) {
 
   const reader = current ? (
     <article className="min-h-0 overflow-y-auto bg-white px-5 py-5 text-base leading-[26px] text-[#1c2430]">
-      {!wide && (
+      {!wide && !single && (
         <button
           type="button"
           onClick={() => setOpenMail(null)}
@@ -101,6 +152,26 @@ export function MailApp({ data, wide }: { data: unknown; wide: boolean }) {
     </div>
   );
 
+  if (single) return <div className="grid h-full min-h-0 grid-cols-1 font-sans">{reader}</div>;
+
+  const boxButton = (id: 'in' | 'sent', name: string, icon: ReactNode, count: number) => (
+    <li key={id}>
+      <button
+        type="button"
+        aria-current={box === id ? 'true' : undefined}
+        onClick={() => {
+          setBox(id);
+          setOpenMail(null);
+        }}
+        className={`flex min-h-11 w-full items-center gap-2.5 rounded-[4px] px-3 text-left text-[15px] ${box === id ? 'bg-[#dfe9f8] font-semibold' : 'hover:bg-black/5'}`}
+      >
+        {icon}
+        {name}
+        {count > 0 && <span className="ml-auto text-sm font-semibold text-[#0067c0] tabular-nums" aria-label={`${count} thư chưa đọc`}>{count}</span>}
+      </button>
+    </li>
+  );
+
   return (
     <div className="flex h-full min-h-0 flex-col font-sans">
       <h2
@@ -112,14 +183,24 @@ export function MailApp({ data, wide }: { data: unknown; wide: boolean }) {
       >
         {app}
       </h2>
+      <div className={`flex min-h-0 flex-1 ${wide ? '' : 'flex-col'}`}>
+      {storeKey && (
+        <nav aria-label="Thư mục thư" className={`shrink-0 bg-[#f4f6f9] p-2 text-[#1c2430] ${wide ? 'w-[168px] border-r border-[#dbe1ea]' : ''}`}>
+          <ul className={wide ? 'space-y-0.5' : 'flex gap-1'}>
+            {boxButton('in', 'Hộp đến', <Inbox className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />, unread)}
+            {boxButton('sent', 'Đã gửi', <Send className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />, 0)}
+          </ul>
+        </nav>
+      )}
       {wide ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(260px,340px)_minmax(0,1fr)] divide-x divide-[#dbe1ea]">
+        <div className="grid min-h-0 flex-1 grid-cols-[minmax(230px,340px)_minmax(0,1fr)] divide-x divide-[#dbe1ea]">
           {list}
           {reader}
         </div>
       ) : (
         <div className="grid min-h-0 flex-1 grid-cols-1">{openMail ? reader : list}</div>
       )}
+      </div>
     </div>
   );
 }

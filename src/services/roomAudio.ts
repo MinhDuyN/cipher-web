@@ -1,3 +1,6 @@
+/** Tạm tắt nhạc nền của mọi vụ. Đổi thành true thì nhạc và thanh chỉnh âm lượng hiện lại. */
+export const BGM_ENABLED: boolean = false;
+
 export const BGM_AUDIO_URL = '/audio/bgm-board.mp3';
 export const PAPER_SFX_URL = '/audio/sfx-paper.mp3';
 
@@ -77,6 +80,7 @@ export function setBgmVolume(volume: number): void {
 }
 
 export function startBgm(volume?: number): void {
+  if (!BGM_ENABLED) return;
   bgmActive = true;
   if (volume !== undefined) {
     currentBgmVolume = clampVolume(volume);
@@ -192,6 +196,119 @@ export function playStampSound(tone: 'correct' | 'wrong'): void {
   }
 }
 
+/** Một cú chạm ngắn: tiếng nhựa sắc và thân phím trầm. */
+function tapAt(ctx: AudioContext, at: number, { volume, tone, body, length }: { volume: number; tone: number; body: number; length: number }) {
+  const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 4;
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.Q.value = 1.1;
+  filter.frequency.value = tone;
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.value = volume;
+  noise.connect(filter).connect(noiseGain).connect(ctx.destination);
+  noise.start(at);
+
+  const osc = ctx.createOscillator();
+  const bodyGain = ctx.createGain();
+  osc.frequency.setValueAtTime(body, at);
+  osc.frequency.exponentialRampToValueAtTime(body * 0.6, at + length);
+  bodyGain.gain.setValueAtTime(volume * 0.35, at);
+  bodyGain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  osc.connect(bodyGain).connect(ctx.destination);
+  osc.start(at);
+  osc.stop(at + length);
+}
+
+/** Một phím laptop: nhấn xuống rồi nảy lên. Phím cách trầm hơn. Mỗi lần mỗi khác. */
+export function playKeySound(space = false): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const vary = 0.8 + Math.random() * 0.4;
+    tapAt(ctx, now, { volume: 0.2 * vary, tone: (space ? 1500 : 2600) * vary, body: space ? 120 : 190, length: 0.035 });
+    tapAt(ctx, now + 0.05 + Math.random() * 0.02, { volume: 0.07 * vary, tone: 3600 * vary, body: 260, length: 0.018 });
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
+/** Tiếng tách khi bấm nút trên máy thật. */
+export function playClickSound(): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    tapAt(ctx, ctx.currentTime, { volume: 0.6, tone: 3200, body: 320, length: 0.02 });
+    tapAt(ctx, ctx.currentTime + 0.07, { volume: 0.32, tone: 4300, body: 420, length: 0.014 });
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
+/** Một lá số lật xuống. Lá cuối cùng đập nặng tay hơn. */
+export function playFlipSound(last = false): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    const vary = 0.85 + Math.random() * 0.3;
+    tapAt(ctx, ctx.currentTime, { volume: (last ? 0.75 : 0.34) * vary, tone: 1700 * vary, body: last ? 130 : 210, length: last ? 0.07 : 0.035 });
+    tapAt(ctx, ctx.currentTime + 0.035, { volume: (last ? 0.3 : 0.14) * vary, tone: 3100 * vary, body: 300, length: 0.02 });
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
+/** Màn trập điện thoại. */
+export function playShutterSound(): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    tapAt(ctx, ctx.currentTime, { volume: 0.55, tone: 4200, body: 700, length: 0.03 });
+    tapAt(ctx, ctx.currentTime + 0.085, { volume: 0.7, tone: 2600, body: 420, length: 0.05 });
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
+/** Tích, rồi tắc. */
+export function playTickSound(second: boolean): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    tapAt(ctx, ctx.currentTime, { volume: 0.4, tone: second ? 1900 : 2700, body: second ? 380 : 540, length: 0.03 });
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
+/** Kết quả thử mật khẩu: hai nốt sáng đi lên, hoặc hai nốt trầm cụt. */
+export function playUnlockSound(right: boolean): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    (right ? [659.25, 987.77] : [196, 155.56]).forEach((frequency, index) => {
+      const at = ctx.currentTime + index * (right ? 0.11 : 0.16);
+      const length = right ? 0.42 : 0.14;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = right ? 'sine' : 'triangle';
+      osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(right ? 0.16 : 0.26, at + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + length + 0.02);
+    });
+  } catch {
+    // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
 /** Hai nốt chuông ngắn khi máy có thông báo. */
 export function playNoticeSound(): void {
   const ctx = getSfxContext();
@@ -212,6 +329,124 @@ export function playNoticeSound(): void {
     });
   } catch {
     // Ignore Web Audio errors so UI interactions never break.
+  }
+}
+
+/** Chuông điện thoại trong phim. `in` là máy mình reo, `out` là tiếng tút chờ khi gọi đi. Trả về hàm tắt chuông. */
+export function playRingSound(kind: 'in' | 'out'): () => void {
+  const ctx = getSfxContext();
+  if (!ctx) return () => {};
+  try {
+    const now = ctx.currentTime + 0.03;
+    const out = ctx.createGain();
+    out.connect(ctx.destination);
+    // Tút chờ ở Việt Nam là một nốt 425 Hz kéo dài một giây.
+    const notes: readonly (readonly [number, number, number])[] = kind === 'out'
+      ? [[425, 0, 1], [425, 1.9, 1]]
+      : [659.25, 783.99, 987.77, 783.99, 659.25, 783.99, 987.77, 1318.51].map((tone, order) => [tone, order * 0.15, 0.24] as const);
+    const loud = kind === 'out' ? 0.045 : 0.085;
+    for (const [tone, start, length] of notes) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = kind === 'out' ? 'sine' : 'triangle';
+      osc.frequency.value = tone;
+      const at = now + start;
+      gain.gain.setValueAtTime(0, at);
+      gain.gain.linearRampToValueAtTime(loud, at + 0.015);
+      if (kind === 'out') gain.gain.setValueAtTime(loud, at + length - 0.03);
+      gain.gain.linearRampToValueAtTime(0, at + length);
+      osc.connect(gain).connect(out);
+      osc.start(at);
+      osc.stop(at + length + 0.02);
+    }
+    return () => {
+      out.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
+      window.setTimeout(() => out.disconnect(), 200);
+    };
+  } catch {
+    return () => {};
+  }
+}
+
+export interface RainSound {
+  /** 0 là im, 1 là mưa to nhất. Đổi từ từ, không giật. */
+  setLevel: (level: number) => void;
+  stop: () => void;
+}
+
+/** Nắp laptop úp xuống: một tiếng cộp trầm và tiếng tách của khớp nhựa. */
+export function playLidSound(): void {
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    const length = Math.floor(ctx.sampleRate * 0.22);
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i += 1) {
+      const t = i / ctx.sampleRate;
+      data[i] = Math.sin(t * Math.PI * 2 * 92) * Math.exp(-t * 26) * 0.7 + (Math.random() * 2 - 1) * Math.exp(-t * 130) * 0.4;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const gain = ctx.createGain();
+    gain.gain.value = 0.5;
+    source.connect(gain).connect(ctx.destination);
+    source.start();
+  } catch {
+    // Không phát được thì thôi, phim vẫn chạy.
+  }
+}
+
+/** Tiếng mưa: tiếng rào ở xa, cộng những giọt lộp độp gần. */
+export function startRainSound(): RainSound | null {
+  const ctx = getSfxContext();
+  if (!ctx) return null;
+  try {
+    const seconds = 6;
+    const buffer = ctx.createBuffer(2, ctx.sampleRate * seconds, ctx.sampleRate);
+    for (let channel = 0; channel < 2; channel += 1) {
+      const data = buffer.getChannelData(channel);
+      let low = 0;
+      for (let i = 0; i < data.length; i += 1) {
+        const white = Math.random() * 2 - 1;
+        low = low * 0.93 + white * 0.07;
+        data[i] = white * 0.1 + low * 0.55;
+      }
+      for (let drop = 0; drop < seconds * 34; drop += 1) {
+        const from = Math.floor(Math.random() * (data.length - 1800));
+        const tone = 700 + Math.random() * 2200;
+        const size = 0.05 + Math.random() ** 3 * 0.3;
+        for (let i = 0; i < 1800; i += 1) data[from + i]! += Math.sin((i / ctx.sampleRate) * tone * Math.PI * 2) * size * Math.exp(-i / 260);
+      }
+      // Trộn đầu với đuôi để vòng lặp không nghe thấy chỗ nối.
+      const blend = Math.floor(ctx.sampleRate * 0.25);
+      for (let i = 0; i < blend; i += 1) {
+        const k = i / blend;
+        data[data.length - blend + i] = data[data.length - blend + i]! * (1 - k) + data[i]! * k;
+      }
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = 0.25;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 6500;
+    const gain = ctx.createGain();
+    gain.gain.value = 0;
+    source.connect(filter).connect(gain).connect(ctx.destination);
+    source.start();
+    return {
+      setLevel: (level) => {
+        gain.gain.setTargetAtTime(level * 0.5, ctx.currentTime, 0.35);
+      },
+      stop: () => {
+        gain.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
+        source.stop(ctx.currentTime + 0.7);
+      },
+    };
+  } catch {
+    return null;
   }
 }
 

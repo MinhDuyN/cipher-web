@@ -1,7 +1,7 @@
 {
   "id": "EV002",
   "mau": "mau-bai-bao",
-  "url": "baomietsong.example/doi-song",
+  "url": "baomietsong.example/doi-song/muoi-bon-gia-dinh-di-tim-tien-coc",
   "data": {
     "article": {
       "paperName": "Báo Miệt Sông",
@@ -14,11 +14,14 @@
         "Tám ngày sau đêm vỡ đê, trước dãy ki-ốt đường Kinh Nhì vẫn còn bùn. Nhưng mười mấy người đứng ở đó sáng qua không phải để dọn bùn. Họ tới hỏi tiền.",
         "Mỗi nhà đã đóng 90 triệu đồng cho trung tâm tư vấn lao động Nắng Mai. Tiền chuyển vào tài khoản của kế toán Trần Khánh Thư. Chị Thư không ai liên lạc được từ tối 12/11.",
         "Ông Tư Nhựt bán hai công ruộng để lo cho con trai. \"Tui đâu có rành chuyện tài khoản này kia. Người ta kêu đóng ở đâu thì tui đóng ở đó,\" ông nói. Mười bốn cuốn hộ chiếu của khách cũng không còn trong tủ.",
-        "Bà Hồ Thị Mỹ Lệ, giám đốc trung tâm, cho biết bà cũng là người bị hại. \"Tối đó cổ điện cho tui xin nghỉ. Tui còn tưởng cổ mệt trong người. Tới chừng mở tủ ra thì hỡi ơi,\" bà Lệ nói, mắt đỏ hoe. Bà hứa sẽ cùng bà con theo tới cùng.",
+        "Bà Hồ Thị Mỹ Lệ, giám đốc trung tâm, cho biết bà cũng là người bị hại. \"Tối đó gần tám giờ cổ còn điện cho tui xin nghỉ. Tui tưởng cổ mệt trong người. Tới chừng mở tủ ra thì hỡi ơi,\" bà Lệ nói, mắt đỏ hoe. Bà hứa sẽ cùng bà con theo tới cùng.",
+        "Một người chạy xe ôm ở bến xe Long Xuyên nói sáng 13/11 có chở một cô tóc dài, đi một mình. Hỏi kỹ thì ông không nhớ mặt.",
         "Hôm 17/11, có người ném đồ vào nhà mẹ ruột chị Thư. Bà cụ không ra mở cửa.",
         "Công an phường đã tiếp nhận đơn và đang xác minh."
       ],
-      "note": "Tin bên lề: Đoạn đê vỡ dài 14 mét đã được đắp tạm. Phường kêu gọi góp quần áo khô cho học sinh."
+      "note": "Tin bên lề: Đoạn đê vỡ dài 14 mét đã được đắp tạm. Phường kêu gọi góp quần áo khô cho học sinh.",
+      "photo": "bao-ki-ot",
+      "caption": "Dãy ki-ốt đường Kinh Nhì sau đêm vỡ đê. Ảnh: Hạnh Nguyên"
     }
   }
 }

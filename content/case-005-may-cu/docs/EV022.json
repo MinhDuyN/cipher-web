@@ -3,7 +3,7 @@
   "mau": "mau-bang-tinh",
   "parts": [
     {
-      "label": "Theo dõi khách T6-T10.xlsx",
+      "label": "Theo doi khach T6-T10.xlsx",
       "mau": "mau-bang-tinh",
       "data": {
         "sheet": {
@@ -173,12 +173,12 @@
               ""
             ]
           ],
-          "note": "Số lẻ mỗi đợt để lại trong tài khoản, đợt sau rút bù. Tới đợt 6 là hết."
+          "note": "lẻ để đó, kỳ sau bù. kỳ 6 hết"
         }
       }
     },
     {
-      "label": "Thư của đối tác",
+      "label": "Tra loi 14 ho so.eml",
       "mau": "mau-email",
       "data": {
         "m": {
@@ -196,7 +196,7 @@
                 "Nếu chị cần xác nhận bằng văn bản, vui lòng báo lại.",
                 "Trân trọng."
               ],
-              "quote": "Chị Thư viết lúc 09:20 ngày 10/11/2025:\nDạ em chào anh chị, em là kế toán Nắng Mai. Em xin hỏi mười bốn hồ sơ bên em gửi từ tháng 6 tới giờ xử lý tới đâu rồi ạ. Bà con hỏi em quá mà em không biết trả lời sao."
+              "quote": "Chị Thư viết lúc 09:20 ngày 10/11/2025:\nDạ em chào anh chị, em là kế toán Nắng Mai. Hồi nãy em gọi, bên mình dặn viết thư nên em gửi đây. Em xin hỏi mười bốn hồ sơ bên em gửi từ tháng 6 tới giờ xử lý tới đâu rồi ạ. Bà con hỏi em quá mà em không biết trả lời sao."
             }
           ]
         }

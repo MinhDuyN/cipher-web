@@ -4,7 +4,7 @@
   "data": {
     "chat": {
       "title": "Vy (em chị Thư)",
-      "sub": "Zalo của Nguyễn Hải Yên, mở trên laptop",
+      "sub": "Tin nhắn của Nguyễn Hải Yên, mở trên laptop",
       "me": "Nguyễn Hải Yên",
       "captured": "14/12/2026 08:10",
       "fullDates": true,
@@ -105,8 +105,27 @@
               "Tôi tên Trần Khánh Vy, có mượn của chị ruột là Trần Khánh Thư số tiền 20.000.000đ (hai mươi triệu đồng).",
               "Long Thủy, ngày 11/11/2025"
             ],
-            "sign": "Trần Khánh Vy", "hand": "vy"
+            "sign": "Trần Khánh Vy",
+            "hand": "vy"
           }
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Chị ấy có kể gì chuyện chỗ làm hông chị?",
+          "time": "14:44"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Có một bữa. Bả nói người ta tới tận trung tâm réo nợ chị Hai của bả",
+          "time": "14:46"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "Cất nhà cho cao rồi thiếu đầu thiếu đuôi. Mà bả còn bênh",
+          "time": "14:46"
         },
         {
           "t": "msg",

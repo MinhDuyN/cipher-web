@@ -12,7 +12,7 @@
           "date": "05/12/2026 21:58",
           "body": [
             "Có người vừa bấm \"Quên mật khẩu\" trên máy tính này. Đây là câu gợi ý do bạn tự đặt:",
-            "\"Mình gọi ảnh là gì, rồi tới năm cưới\"",
+            "\"Kêu ảnh sao viết vậy, thêm cái năm ảnh mang giày dính sình\"",
             "Nếu không phải bạn, hãy bỏ qua thư này."
           ]
         },
@@ -27,6 +27,25 @@
           ]
         },
         {
+          "subject": "Đã nhận hồ sơ ứng tuyển",
+          "from": "Công ty Thủy sản Tân Châu, phòng nhân sự",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "08/11/2025 09:12",
+          "body": [
+            "Chào chị Thư, công ty đã nhận hồ sơ vị trí kế toán của chị.",
+            "Lịch phỏng vấn sẽ báo trong vòng hai tuần. Chị để ý điện thoại giúp."
+          ]
+        },
+        {
+          "subject": "Hoi ngay bay",
+          "from": "Nguyễn Thị Út Lan",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "06/11/2025 07:48",
+          "body": [
+            "Cô Thư ơi con tui nó nghỉ làm rồi, giờ ở nhà chờ hoài. Cô hỏi dùm tui chừng nào bay. Tui hông biết hỏi ai."
+          ]
+        },
+        {
           "subject": "Một thiết bị đã rời nhóm",
           "from": "Về Nhà, ứng dụng gia đình",
           "to": "khanhthu.nangmai@thunha.example",
@@ -37,12 +56,22 @@
           ]
         },
         {
-          "subject": "Hoi ngay bay",
-          "from": "Nguyễn Thị Út Lan",
+          "subject": "Họp lớp kế toán, mười năm rồi đó",
+          "from": "Lớp trưởng Diễm",
           "to": "khanhthu.nangmai@thunha.example",
-          "date": "06/11/2025 07:48",
+          "date": "25/10/2025 20:18",
           "body": [
-            "Cô Thư ơi con tui nó nghỉ làm rồi, giờ ở nhà chờ hoài. Cô hỏi dùm tui chừng nào bay. Tui hông biết hỏi ai."
+            "Thứ bảy 22/11, quán cũ sau trường. Năm nào Thư cũng nói bận, năm nay hông được trốn nghen.",
+            "Ai đi thì trả lời thư này để Diễm đặt bàn."
+          ]
+        },
+        {
+          "subject": "Đã có hóa đơn tiền điện",
+          "from": "Điện lực Long Thủy",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "07/10/2025 08:15",
+          "body": [
+            "Hóa đơn kỳ tháng 9 đã có. Quý khách thanh toán trước ngày 17/10/2025 để không bị nhắc."
           ]
         },
         {
@@ -56,12 +85,32 @@
           ]
         },
         {
+          "subject": "Vé của bạn: Long Xuyên đi Vũng Tàu",
+          "from": "Nhà xe Sáu Lành",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "29/08/2025 20:33",
+          "body": [
+            "2 ghế, 05:00 ngày 31/08/2025. Có mặt trước 20 phút.",
+            "Vé đã xuất không hoàn tiền."
+          ]
+        },
+        {
           "subject": "Bộ nhớ đã đầy",
           "from": "Kho Ảnh",
           "to": "khanhthu.nangmai@thunha.example",
           "date": "22/06/2025 08:00",
           "body": [
             "Bạn đã dùng hết 15 GB. Ảnh và video mới trên điện thoại sẽ không được sao lưu cho tới khi bạn nâng dung lượng."
+          ]
+        },
+        {
+          "subject": "Nhờ cô nhắc giùm công nợ",
+          "from": "Vật liệu xây dựng Tám Phước",
+          "to": "khanhthu.nangmai@thunha.example",
+          "date": "12/06/2025 10:47",
+          "body": [
+            "Chào cô Thư. Căn nhà ba tầng bên Gò Cao còn thiếu 215.000.000đ tiền sắt với xi măng, tôi gọi mấy bữa không ai bắt máy.",
+            "Bữa tôi ghé trung tâm, chị chủ hẹn ngày 20/06. Cô nhắc giùm tôi một tiếng."
           ]
         },
         {

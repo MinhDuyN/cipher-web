@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Award, Clock, FileText, HelpCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { voiceUrlOf } from '@/features/room-preview/devices/LaptopIntro';
+import { TypedLine, useSpokenCurves } from '@/features/room-preview/devices/TypedLine';
 import { StageReviewButton } from '@/features/room-preview/StageReview';
 import { StoryFrame } from '@/features/room-preview/StoryFrame';
 import type { SessionStats, StageRecap } from '@/services/playerSessionRepository';
@@ -28,6 +30,8 @@ interface EndingSequenceProps {
   entries: readonly EndingEntry[];
   endingMeta?: { readonly id: string; readonly label: string; readonly tone?: 'secret' | 'true' | 'bittersweet' | 'bad' } | null;
   asset?: PlayerAssetRef;
+  /** `<vụ>_ending_03.mp3` là giọng đọc của trang thứ 3. Trang nào có giọng thì chữ gõ theo giọng rồi tự lật. */
+  audio?: readonly PlayerAssetRef[];
   score: number;
   stats?: SessionStats;
   topRankTitle?: string;
@@ -42,6 +46,7 @@ interface EndingSequenceProps {
 
 const MAX_BEAT_CHARACTERS = 430;
 const MAX_BEAT_SENTENCES = 5;
+const AFTER_VOICE_MS = 1100;
 
 export function computeDetectiveRank(
   score: number,
@@ -117,6 +122,7 @@ export function EndingSequence({
   entries,
   endingMeta,
   asset,
+  audio,
   score,
   stats,
   topRankTitle,
@@ -145,6 +151,35 @@ export function EndingSequence({
   const isLastBeat = activeBeat >= beats.length - 1;
   const rank = computeDetectiveRank(score, stats, topRankTitle);
   const durationLabel = formatPlayDuration(stats?.startedAt, stats?.finishedAt);
+
+  const curves = useSpokenCurves(beats.map((_, order) => voiceUrlOf(audio, order)));
+  const voiceUrl = voiceUrlOf(audio, activeBeat);
+  const playerRef = useRef<HTMLAudioElement>(null);
+  const [failedBeat, setFailedBeat] = useState(-1);
+  const voiced = Boolean(voiceUrl) && failedBeat !== activeBeat;
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!player || !voiceUrl) return;
+    let timer: number | undefined;
+    const fail = () => setFailedBeat(activeBeat);
+    const handleEnded = () => {
+      if (!isLastBeat) timer = window.setTimeout(() => setActiveBeat(activeBeat + 1), AFTER_VOICE_MS);
+    };
+    player.addEventListener('ended', handleEnded);
+    player.addEventListener('error', fail);
+    player.src = voiceUrl;
+    player.play().catch((error: unknown) => {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) fail();
+    });
+    return () => {
+      window.clearTimeout(timer);
+      player.removeEventListener('ended', handleEnded);
+      player.removeEventListener('error', fail);
+      player.pause();
+    };
+    // Địa chỉ tệp được ký lại giữa chừng thì vẫn phát tiếp tệp đã tải.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeBeat]);
 
   if (!current) return null;
 
@@ -200,8 +235,11 @@ export function EndingSequence({
           />
         ))}
       </div>
+      <audio ref={playerRef} preload="auto" className="sr-only" />
       <div aria-live="polite">
-        <p className="mt-4 font-display text-lg leading-[30px] whitespace-pre-line">{current.text}</p>
+        <p className={`mt-4 whitespace-pre-line ${audio?.length ? 'film-font text-[23px] leading-[34px]' : 'font-display text-lg leading-[30px]'}`}>
+          {voiced ? <TypedLine key={activeBeat} text={current.text} playerRef={playerRef} voiced curve={curves[activeBeat]} silentMs={0} paused={false} /> : current.text}
+        </p>
         {isLastBeat && (
           <section
             aria-label="Tổng kết vụ án"

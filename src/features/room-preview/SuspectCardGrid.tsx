@@ -21,7 +21,7 @@ interface SuspectCardGridProps {
 const normalizeKey = (raw: string) =>
   raw.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
 
-function findPortraitUrl(
+export function findPortraitUrl(
   option: SuspectOptionItem,
   evidence: readonly UnlockedPlayerEvidenceDTO[],
 ): string | null {

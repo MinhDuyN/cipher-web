@@ -323,7 +323,7 @@ Realistic photograph with natural light, real worn textures and restrained colou
 
 **Soi lại:** không thấy mặt cô gái, vì đó là người chơi.
 
-### 20. Vào chặng 1 · Ảnh mới
+### 20. Vào chặng 1 · Mỗi tối một tấm hình
 
 - **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_transition_01.jpg`
 - **Tỷ lệ:** 16:9, ví dụ 1672 × 941
@@ -378,6 +378,31 @@ Realistic photograph with natural light, real worn textures and restrained colou
 ```
 
 **Soi lại:** dưới mái hiên không có ai, không có bảng hiệu.
+
+### 23b. Quán Hiên Mưa, chiều 07/12 (phim vào chặng 2, câu 7)
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_transition_05.jpg`
+- **Tỉ lệ:** 16:9, từ 1672 × 941 trở lên
+- **Hiện đang dùng:** phần bàn cà phê cắt từ tấm EV015. Có ảnh mới thì ghi đè lên.
+- **Không được có:** vệt bùn trên tường, bảng giá, bảng ghi mực nước. Đó là lời giải của chặng 3.
+
+```text
+Photorealistic cinematic film still, 16:9. A small open-air roadside café in the Mekong Delta, Vietnam, late afternoon around 4 pm, December. Seen from the seat of a young woman across a worn dark wooden table: an open old laptop seen from behind and slightly to the side, screen not visible, one glass of iced black coffee with a straw. Opposite sits a Vietnamese man in his mid thirties, short black hair, faded navy t-shirt, tired, looking down at the laptop, face half turned away and slightly out of focus. Red and blue plastic stools. Low corrugated tin eaves with a few drops of water, soft golden light, potted plants, a quiet canal road blurred behind him. The background is open to the street, no wall visible. No signs, no text, no menu board, no logo. Shot on 35mm, shallow depth of field, natural grain, muted warm colors.
+```
+
+### 23c. Yên đem laptop đi bán lại cho chị Lệ, sáng 15/12 (phim vào chặng 4, câu 10)
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_transition_06.jpg`
+- **Tỉ lệ:** 16:9, từ 1672 × 941 trở lên
+- **Đính kèm:** `content/case-005-may-cu/images/case-005-may-cu_intro_01.jpg` (dáng và tóc của Yên), `content/case-005-may-cu/images/case-005-may-cu_NV02_01.jpg` (mặt anh Phong)
+- **Khớp lời:** "Sáng mười lăm, tôi đem máy qua. Anh Phong đứng chờ ở đầu cầu, dặn nửa tiếng không thấy tôi ra thì anh vô."
+- Chưa có tệp này thì phim vẫn dùng ảnh cũ của chặng.
+
+```text
+Photorealistic cinematic film still, 16:9. Overcast morning around 9:45 am in a quiet canal-side neighborhood in the Mekong Delta, Vietnam. A 23-year-old Vietnamese woman, seen from behind, dark hair in a low loose ponytail, plain grey t-shirt, walks away from the camera across a short narrow concrete bridge, hugging an old closed black laptop against her chest under one arm, the edge of the laptop clearly visible, shoulders tense. She is the main subject, slightly right of center. Behind her, at the near end of the bridge on the left foreground, a Vietnamese man in his mid thirties with short black hair and a faded navy t-shirt stands beside an old parked motorbike, watching her go, worried, slightly out of focus, seen in three-quarter back view. Ahead of her on the far side stands a newer three-storey townhouse with a closed gate, a little too clean for the street. Brown canal water, water hyacinth, coconut palms, wet concrete. Uneasy, quiet mood. Natural soft daylight, muted colors, 35mm lens, shallow depth of field, film grain. Keep the main subjects in the upper two thirds; the bottom third is darker and simple because subtitles sit there. No signs, no text, no logo, no watermark.
+```
+
+**Soi lại:** laptop phải thấy rõ và đang gập, Yên quay lưng, anh Phong đứng lại ở đầu cầu chứ không đi cùng.
 
 ### 24. Màn kết
 
@@ -463,7 +488,7 @@ TOAN: Vietnamese man, 38, Southern Mekong Delta (Ca Mau) accent, deep, hesitant,
 
 ## 6. Ảnh trong ghi chú và tin nhắn
 
-Hai ảnh này hiện trong sổ ghi chú và trong tin nhắn của Lệ. Game dùng bản chép ở `content/case-005-may-cu/images/`, tên `EV009_01` và `EV020_01`.
+Hai ảnh này hiện trong sổ ghi chú và trong tin nhắn của Lệ. Game dùng bản chép ở `content/case-005-may-cu/images/`, tên `case-005-may-cu_EV009_01.jpg` và `EV020_01`.
 
 ### Cổ tay bầm, chụp bằng camera laptop
 
@@ -521,9 +546,39 @@ KHOI (voice message): Vietnamese man, 27, Southern Mekong Delta accent, friendly
 
 **Soi lại:** đầu và cuối tệp chỉ để trống dưới nửa giây. Số tiền đọc là "sáu triệu rưỡi". Ngày đọc là "mùng năm tháng mười hai năm hai ngàn không trăm hai mươi sáu".
 
+## 7b. Giọng đọc các đoạn chuyển chặng và màn kết
+
+Có tệp riêng: [prompt-giong-doc.md](prompt-giong-doc.md).
+
+## 7c. Đoạn phim Khôi gửi trong tin nhắn
+
+Một clip ngắn, xem ngay trong đoạn chat với Khôi. Đây là bằng chứng Khôi ở tiệm suốt đêm vỡ đê, nên phải có **đúng ba người** đang khiêng đồ, còn Khôi là người cầm điện thoại quay (chỉ nghe tiếng, không thấy mặt).
+
+- **Lưu vào:** `content/case-005-may-cu/video/case-005-may-cu_EV016_01.mp4` (chưa có thư mục `video` thì tạo mới)
+- **Dạng:** MP4 (H.264, có tiếng), khung ngang 16:9, 720p, dài 8 giây, dưới 10 MB. Độ dài hiện trong tin nhắn tự lấy theo clip.
+
+```text
+Horizontal 16:9 amateur smartphone video, 8 seconds, one continuous handheld shot, no cuts. Night, power outage, inside a cramped second-hand laptop repair shop in a small Mekong Delta town in southern Vietnam, November 2025. Brown flood water is ankle deep on the tiled floor. The only light is the harsh white phone flashlight of the person filming and one weak yellow rechargeable lamp hanging near a steep wooden ladder that leads up to a low storage loft.
+
+Exactly three Vietnamese men in their twenties, wet T-shirts, shorts and bare feet, pass plain cardboard boxes and old closed laptops hand to hand up the ladder. One stands in the water, one is halfway up the ladder, one kneels in the loft. They are tired, sweating, annoyed but joking. The man on the ladder turns toward the camera, squints at the light and complains. The person filming laughs behind the camera and is never visible.
+
+Camera: real phone footage, shaky, autofocus hunting once, slight motion blur, high ISO noise, blown-out highlights from the flashlight, no cinematic grading, no slow motion. Natural walking sway.
+
+Audio: heavy rain on a metal roof, water sloshing, cardboard scraping. Southern Vietnamese accent, voices overlapping, recorded by a phone microphone. No music.
+Man on the ladder: "Khôi! Quay cái gì, vô phụ coi!"
+Man in the water: "Nặng muốn chết mà nó đứng cười kìa trời!"
+Person filming, laughing: "Rồi rồi, lên hết đi rồi tao phụ."
+
+No subtitles, no on-screen text, no timestamp, no logo, no brand names, no watermark, no extra people, no children.
+```
+
+**Nếu công cụ có ô "negative prompt":** `subtitles, captions, text, watermark, logo, music, cinematic lighting, slow motion, extra people, fourth man, daylight, dry floor, clean studio, deformed hands`
+
+**Soi lại trước khi lưu:** đủ ba người, sàn có nước, không có chữ trên hình, không có nhạc, không ai là phụ nữ (người chơi dễ tưởng đó là Thư).
+
 ## 8. Giấy tờ viết tay, chụp lại (không bắt buộc)
 
-Game đang tự viết những tờ này lên nền giấy kẻ bạn đưa, nên **chưa có ảnh vẫn chơi được**. Muốn dùng ảnh chụp thật hoặc ảnh AI thì lưu đúng tên dưới đây, ảnh sẽ thay chỗ. Cách giống thật nhất là chép tay ra giấy rồi chụp bằng điện thoại. Riêng sáu tờ giấy nhận tiền và ba tờ đơn phải đủ bộ.
+Game đang tự viết những tờ này lên nền giấy kẻ bạn đưa, nên **chưa có ảnh vẫn chơi được**. Muốn dùng ảnh chụp thật hoặc ảnh AI thì lưu đúng tên dưới đây, ảnh sẽ thay chỗ. Cách giống thật nhất là chép tay ra giấy rồi chụp bằng điện thoại. Riêng sáu tờ giấy nhận tiền và hai tờ đơn phải đủ bộ.
 
 **Tỷ lệ:** 3:4 dọc. Số tiền, ngày và tên phải đúng từng chữ.
 
@@ -644,48 +699,9 @@ Signature: Người nhận: Hồ Thị Mỹ Lệ
 Pencil note in a different handwriting: “Đủ 14 nhà. Hỏi ngày bay, chỉ nói gần rồi”
 ```
 
-### Đơn tố cáo, tờ 1
+### Đơn tố cáo, 2 tờ
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_01.png`
-
-```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
-
-Text on the paper:
-Long Thủy, ngày 14 tháng 11 năm 2025
-Đơn tố cáo
-Kính gửi: Công an phường Long Thủy
-Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, giám đốc trung tâm tư vấn lao động Nắng Mai, đường Kinh Nhì. Điện thoại 0900 000 023.
-Tôi làm đơn này tố cáo cô Trần Khánh Thư, kế toán của trung tâm, chiếm đoạt tiền cọc của khách.
-```
-
-### Đơn tố cáo, tờ 2
-
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_02.png`
-
-```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
-
-Text on the paper:
-1. Từ tháng 6 tới tháng 10 năm 2025, mười bốn gia đình đóng tiền cọc vào tài khoản riêng của cô Thư, tổng cộng 1.260.000.000đ. Cô Thư nói với tôi là để tiện theo dõi. Tôi tin nên không kiểm tra.
-2. Tối 12/11/2025, lúc 19:40, cô Thư gọi điện cho tôi xin nghỉ việc. Cuộc gọi chưa tới hai phút. Tôi có hỏi lý do nhưng cô ấy không nói rõ.
-3. Sáng 13/11, tôi qua trung tâm thì tủ hồ sơ đã trống. Mười bốn cuốn hộ chiếu của khách và máy tính làm việc đều không còn.
-```
-
-### Đơn tố cáo, tờ 3
-
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_03.png`
-
-```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
-
-Text on the paper:
-4. Cô Thư thường đi riêng với anh Lê Hữu Toàn, tài xế, trên chiếc bán tải trắng 67C-310.27 của trung tâm. Tôi không dám kết luận, chỉ trình bày để cơ quan công an nắm.
-Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.
-Kính mong cơ quan công an sớm làm rõ để trả lại công bằng cho bà con.
-Signature: Người làm đơn: Hồ Thị Mỹ Lệ
-Red rubber stamp: Công an phường Long Thủy, 08:35 ngày 14/11/2025
-```
+Đã có ảnh, chỉ còn 2 tờ. Bản gốc ở `anh-goc/case-005-may-cu/giay-to/`.
 
 ### Phiếu khám
 
@@ -712,4 +728,138 @@ Chi phí: 385.000đ
 Hẹn tái khám: 16/11/2025
 Signature: Bác sĩ Nguyễn Thị Thu Sương
 Pencil note in the corner: “Chị Hai nói để chị trả, khỏi làm bảo hiểm. Thôi cứ giữ.”
+```
+
+## 9. Ảnh trên trang báo Miệt Sông (không bắt buộc)
+
+Có tệp nào thì trang báo hiện ảnh đó, thiếu thì trang tự xếp lại bằng chữ, không bị trống chỗ. Đuôi `.jpg`, `.png` hay `.webp` đều được. Tất cả tỷ lệ 3:2, ví dụ 1536 × 1024, không cần đính kèm ảnh. Lưu xong chạy lại `pnpm start`.
+
+Làm tấm đầu trước, vì nó nằm ngay trong bài báo người chơi phải đọc.
+
+### 1. Ảnh chính của bài báo về trung tâm Nắng Mai
+
+- **Lưu vào:** `public/textures/bao/bao-ki-ot.jpg`
+
+```text
+A row of small shuttered shop kiosks beside a canal road in the Mekong Delta, eight days after a flood. Dried brown mud on the road and a brown waterline on the metal shutters. About a dozen local people, men and women of different ages, stand waiting outside one closed kiosk, seen from behind or from the side, no face clearly visible. Overcast morning.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+**Soi lại:** không thấy rõ mặt ai, bảng hiệu để trống, có vệt bùn trên cửa cuốn.
+
+### 2. Chợ nổi cuối năm
+
+- **Lưu vào:** `public/textures/bao/bao-cho-noi.jpg`
+
+```text
+A busy floating market on a wide brown river in the Mekong Delta at dawn, wooden boats loaded with pumpkins, sweet potatoes and coconuts, a woman selling noodle soup from her boat.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+### 3. An Giang có mưa rải rác
+
+- **Lưu vào:** `public/textures/bao/bao-mua.jpg`
+
+```text
+Light evening rain on a small town street in the Mekong Delta, two motorbike riders in thin plastic raincoats, wet road reflecting shop lights.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+### 4. Cấm xe tải trước cổng trường
+
+- **Lưu vào:** `public/textures/bao/bao-cong-truong.jpg`
+
+```text
+Afternoon outside a Vietnamese secondary school gate, students in white shirts on bicycles and parents waiting on motorbikes, a truck stopped farther down the road.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+**Soi lại:** cổng trường không có chữ.
+
+### 5. Cụ bà bán chè
+
+- **Lưu vào:** `public/textures/bao/bao-ba-cu.jpg`
+
+```text
+An 82-year-old Vietnamese woman in a checked scarf and a loose floral blouse rows a small wooden boat on a narrow canal, a covered pot and stacked bowls in front of her, late afternoon sun.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+### 6. Lớp dạy bơi miễn phí
+
+- **Lưu vào:** `public/textures/bao/bao-hoc-boi.jpg`
+
+```text
+A swimming lesson in a canal in front of a small rural school in Vietnam, a square area fenced with bamboo poles and netting, a teacher standing waist-deep, children in ordinary T-shirts, shorts and life jackets holding a bamboo pole, seen from a distance.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+**Soi lại:** các em mặc áo thun, quần và áo phao.
+
+### 7. Trẻ ho phải nhập viện
+
+- **Lưu vào:** `public/textures/bao/bao-tre-ho.jpg`
+
+```text
+A crowded waiting corridor of a small provincial clinic in Vietnam, parents sitting on plastic chairs with small children wrapped in jackets, a nurse walking past.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+### 8. Xoài trái vụ được giá
+
+- **Lưu vào:** `public/textures/bao/bao-xoai.jpg`
+
+```text
+A middle-aged Vietnamese farmer picks green mangoes in a small orchard in the Mekong Delta, plastic crates of mangoes on the ground, morning light.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+### 9. Đội bóng xóm chài
+
+- **Lưu vào:** `public/textures/bao/bao-bong-da.jpg`
+
+```text
+Amateur football match on a dirt pitch behind a rural market in Vietnam, men in mismatched shirts running after the ball, a few people watching from motorbikes, dust in the late afternoon light.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+**Soi lại:** áo không có chữ, không có số to.
+
+### 10. Gia cố bờ kinh (hiện từ chặng 3)
+
+- **Lưu vào:** `public/textures/bao/bao-bo-ke.jpg`
+
+```text
+Workers build a concrete embankment along a canal in the Mekong Delta, a small excavator on a barge, concrete piles stacked on the bank, wooden houses behind.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+### 11. Giá lúa đông xuân (hiện từ chặng 4)
+
+- **Lưu vào:** `public/textures/bao/bao-lua.jpg`
+
+```text
+A farmer in a conical hat checks ripening rice in a wide field in the Mekong Delta, a dirt path and coconut palms far behind.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
+```
+
+### 12. Miền Tây se lạnh (hiện từ chặng 5)
+
+- **Lưu vào:** `public/textures/bao/bao-suong.jpg`
+
+```text
+Thick early morning fog over a canal in the Mekong Delta, one small wooden boat with a weak lamp, a person in a jacket and wool hat steering.
+
+Landscape 3:2. Ordinary press photo for a small Vietnamese provincial online newspaper, taken by a local reporter with a mid-range camera: natural available light, slightly imperfect framing, real worn surfaces, true-to-life muted colours, natural skin texture. No beauty retouching, no cinematic colour grading, no fake background blur, no text, no logo, no watermark. Fictional people, not resembling any celebrity.
 ```

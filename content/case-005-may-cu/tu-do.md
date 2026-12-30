@@ -40,6 +40,23 @@ Dò ngày 29/12/2026 trên `tai-lieu.md`, trước khi ghép vào game.
   - EV024: Thư từng gọi với theo rằng điện thoại nằm trong túi. Nếu Lệ nghe được thì đã lục tìm. Nay câu đó bị tiếng mưa át mất.
   - Tay trái Thư quấn băng giống nhau ở EV001, EV012, EV014, EV025. Ảnh EV009 chụp ngày 03/11, trước khi băng.
 
+## Dò lại ngày 30/12/2026, sau khi đào sâu truyện
+
+- EV013 thêm dòng 20:52. Bán tải qua cầu 20:29, về tới nhà 20:50, nên lúc phường gọi thì Lệ đã ở nhà. Ghi âm hết lúc 20:34 nên không có cuộc gọi này. Khớp câu Lệ nói trong xe: "Gọi rồi người ta hỏi sao mình bỏ nó lại thì trả lời sao?"
+- EV004 thêm tin 17:58 về áo mưa, không nói màu. Phong vẫn ghi "không rõ mặc áo gì".
+- EV008 thêm thư nhắc nợ 12/06/2025, hẹn trả 20/06. Đợt giao tiền đầu tiên là 18/06.
+- EV006 đổi giờ hai tin sau cuộc gọi 38 phút thành 23:10 và 23:11. Trước đó hai tin này nằm giữa cuộc gọi.
+- Vy đêm vỡ đê ở phòng trọ. Tiền mở tiệm mới nhận tối hôm trước nên chưa thể có tiệm.
+- C4.4 và C4.5 từng từ chối chứng cứ đúng. Nay nhận thêm EV006, EV012 và EV016.
+
+## Dò lần ba ngày 30/12/2026, sau khi tự chấm truyện
+
+- Câu 2 chặng 1 không còn lấy Lệ làm đáp án. Chặng 3 không còn câu nào vạch lời Lệ.
+- EV010: Lệ nói "nghe nói" Phong ở nhà, và kể Toàn lấy xe đi tới khuya. EV023, EV024 cho thấy trên xe có hai người.
+- EV016, EV026: Lệ kêu quăng máy, Toàn lén bán. Khớp câu "nổi da gà" sáng 08/12.
+- Phim sang chặng 4: Phong từng hỏi mấy xã dưới, nghe tả vòng đỏ thì cúp máy. Khớp EV019, Vy nói Phong không biết chiếc vòng.
+- Phim sang chặng 4: Phong chờ ở đầu cầu. EV021 có máy ở nhà Lệ 13 phút, dưới nửa tiếng.
+
 ## Chưa dò được
 
 - Chưa ai chơi thử, nên chưa biết câu nào quá khó hay quá dễ.

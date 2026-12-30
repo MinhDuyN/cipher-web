@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { PlayerAssetRef } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
@@ -99,7 +98,7 @@ export function HandNote({ title, lines, sign, hand, photo }: { title: string; l
 
 const PENCIL = /^Ghi thêm bằng bút chì: “(.+)”$/;
 const CORNER = /^Ghi tay ở góc phiếu: “(.+)”$/;
-const RECEIVED = /^Dấu tiếp nhận: (.+), (\d{2}:\d{2} ngày [\d/]+)$/;
+const RECEIVED = /^Dấu tiếp nhận: (.+), đã tiếp nhận đơn tố cáo, đang xác minh, xử lý theo quy định$/;
 
 const afterColon = (text: string) => text.slice(text.indexOf(':') + 1).trim();
 
@@ -141,7 +140,7 @@ function RuledSheet({ blocks, tilt }: { blocks: readonly any[]; tilt: number }) 
             <p key={index} className="paper-received">
               {ht(received[1])}
               <span className="block">ĐÃ TIẾP NHẬN</span>
-              <span className="block tabular-nums">{ht(received[2])}</span>
+              <span className="block">Đang xác minh</span>
             </p>
           );
         }
@@ -231,53 +230,12 @@ export function PhotographedPapers({ template, pages, photos }: { template?: str
   );
 }
 
-/** Nhiều tờ giấy chụp cùng một lượt: xem lưới ảnh, rồi mở từng tấm. */
-export function PaperAlbum({ title, sheets, photos }: {
-  title: string;
-  sheets: readonly { readonly label: string; readonly blocks: readonly any[] }[];
-  photos: readonly (PlayerAssetRef | undefined)[];
-}) {
-  const [open, setOpen] = useState<number | null>(null);
-  const paper = (index: number) => (
-    <PhotoOr photo={photos[index]} alt={sheets[index]!.label}>
-      <RuledSheet blocks={sheets[index]!.blocks} tilt={[-1.4, 0.9, -0.5, 1.6, -1, 0.6][index % 6]!} />
-    </PhotoOr>
-  );
-  const tiles = (className: string) => sheets.map((sheet, index) => (
-    <li key={sheet.label} className="shrink-0">
-      <button
-        type="button"
-        onClick={() => setOpen(index)}
-        aria-label={`Mở ảnh ${sheet.label}`}
-        aria-current={index === open ? 'true' : undefined}
-        className={`block overflow-hidden rounded-[4px] text-left hover:brightness-110 aria-current:outline-3 aria-current:outline-offset-1 aria-current:outline-[#0067c0] ${className}`}
-      >
-        <span aria-hidden="true" className="pointer-events-none block">{paper(index)}</span>
-      </button>
-    </li>
-  ));
-
-  if (open === null) {
-    return (
-      <div className="min-h-full bg-white p-4 font-sans text-[#1b1f24] sm:p-5">
-        <h3 className="text-xl leading-7 font-semibold">{title}</h3>
-        <p className="text-sm leading-5 text-[#4f5a66]">{sheets.length} ảnh</p>
-        <ul className="mt-4 flex flex-wrap gap-2">{tiles('w-[150px] sm:w-[210px]')}</ul>
-      </div>
-    );
-  }
+/** Một tờ giấy chụp lại, dùng trong app Ảnh. */
+export function PaperPicture({ template, label, blocks, index, photo }: { template?: string; label: string; blocks: readonly any[]; index: number; photo?: PlayerAssetRef }) {
+  const Sheet = template === 'mau-don-thuoc-benh-an' ? FormSheet : RuledSheet;
   return (
-    <div className="flex h-full min-h-[420px] flex-col bg-[#eef1f5] font-sans text-[#1b1f24]">
-      <div className="flex shrink-0 items-center px-2 py-1">
-        <button type="button" onClick={() => setOpen(null)} aria-label="Tất cả ảnh" title="Tất cả ảnh" className="flex h-11 w-11 items-center justify-center rounded-[6px] hover:bg-black/8">
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <p className="ml-1 text-[15px]">{sheets[open]!.label}</p>
-      </div>
-      <div key={open} className="min-h-0 flex-1 overflow-y-auto px-3">
-        <div className="mx-auto max-w-[620px]">{paper(open)}</div>
-      </div>
-      <ul className="mx-auto flex w-fit max-w-full shrink-0 gap-2 overflow-x-auto p-3">{tiles('w-14')}</ul>
-    </div>
+    <PhotoOr photo={photo} alt={label}>
+      <Sheet blocks={blocks} tilt={[-1.4, 0.9, -0.5, 1.6, -1, 0.6][index % 6]!} />
+    </PhotoOr>
   );
 }

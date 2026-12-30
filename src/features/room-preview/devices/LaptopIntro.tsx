@@ -4,32 +4,45 @@ import { AssetImage } from '@/components/ui/AssetImage';
 import { Button } from '@/components/ui/Button';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import type { IntroLine } from '@/services/gameApi';
-import { loadBgmVolume, playNoticeSound, setBgmVolume } from '@/services/roomAudio';
+import { loadBgmVolume, playClickSound, playNoticeSound, setBgmVolume } from '@/services/roomAudio';
 import type { DesktopSetup, PlayerDevice, UnlockedPlayerEvidenceDTO } from '@/types/domain';
-import type { PublicPlayerAssetRef } from '@/types/domain/asset';
+import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
+import { readingMs } from './filmTimeline';
+import { FilmStepButtons } from './FilmReview';
+import { RoomCamera, roomLayersOf } from './RoomCamera';
+import type { ShotName } from './roomPath';
+import { TypedLine, useSpokenCurves } from './TypedLine';
 import { WindowsDesktop } from './WindowsDesktop';
 import { WindowsIcon } from './windowsIcons';
 
 /** Nhạc nền nhỏ lại khi có người đọc. */
 const DUCKED_BGM = 0.1;
 const GAP_AFTER_VOICE_MS = 450;
+/** Nghe tiếng tách của nút trước, rồi tin nhắn thoại mới phát. */
+const AFTER_CLICK_MS = 220;
 
-/** Chưa có tệp giọng đọc thì phụ đề đứng đủ lâu để đọc hết. */
-export const readingMs = (text: string): number => Math.max(2600, 1100 + text.length * 62);
-
-/** Tệp `<vụ>_intro_04.mp3` là giọng đọc của câu thứ 4. Thiếu tệp nào thì riêng câu đó chạy bằng chữ. */
+/** Tệp `<vụ>_intro_04.mp3` (hoặc `<vụ>_stage2_04.mp3`) là giọng đọc của câu thứ 4. Thiếu tệp nào thì riêng câu đó chạy bằng chữ. */
 export function voiceForLine(
-  audio: readonly PublicPlayerAssetRef[] | undefined,
+  audio: readonly PlayerAssetRef[] | undefined,
   index: number,
-): PublicPlayerAssetRef | undefined {
+): PlayerAssetRef | undefined {
   return audio?.find((asset) => Number(/-(\d+)$/.exec(asset.assetId)?.[1]) === index + 1);
+}
+
+export function voiceUrlOf(audio: readonly PlayerAssetRef[] | undefined, index: number): string | null {
+  const asset = voiceForLine(audio, index);
+  return asset ? getValidatedAssetDeliveryUrl(asset) : null;
 }
 
 export const isCinematicIntro = (lines: readonly IntroLine[]): boolean => lines.some((line) => line.scene);
 
 const clockLabel = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.max(1, Math.round(seconds)) % 60).padStart(2, '0')}`;
+
+/** Câu 1 còn ngoài mưa, câu 2 lùi vào phòng, câu 3 lướt vai Yên, câu 4 dừng gần máy, rồi vào hẳn màn hình. */
+const INTRO_SHOTS: readonly (readonly [ShotName, number])[] = [['window', 6500], ['room', 5200], ['shoulder', 6500], ['near', 9000]];
+const FLY_IN_MS = 2300;
 
 const WAVE = [5, 9, 14, 8, 18, 24, 15, 10, 20, 27, 17, 9, 13, 22, 28, 19, 11, 7, 16, 23, 14, 9, 6, 12, 8];
 
@@ -115,15 +128,17 @@ interface LaptopIntroProps {
   sessionId: string;
   title: string;
   lines: readonly IntroLine[];
-  audio?: readonly PublicPlayerAssetRef[];
+  audio?: readonly PlayerAssetRef[];
   roomAsset?: PublicPlayerAssetRef;
+  /** Ảnh phòng đã tách lớp, để máy quay bay được từ ngoài mưa vào màn hình. */
+  roomAssets?: readonly PublicPlayerAssetRef[];
   desktop: DesktopSetup;
   /** Tài liệu trong máy, để màn hình trong phim giống hệt màn hình lúc chơi. */
   items: readonly UnlockedPlayerEvidenceDTO[];
   locks: readonly PlayerDevice[];
   characters: readonly UnlockedPlayerEvidenceDTO[];
   /** Người chơi vừa bấm: lúc này trình duyệt mới cho bật toàn màn hình. */
-  onStart: () => void;
+  onStart?: () => void;
   onDone: () => void;
 }
 
@@ -134,6 +149,7 @@ export function LaptopIntro({
   lines,
   audio,
   roomAsset,
+  roomAssets,
   desktop,
   items,
   locks,
@@ -146,24 +162,34 @@ export function LaptopIntro({
   const [paused, setPaused] = useState(false);
   const [voiceOpened, setVoiceOpened] = useState(false);
   const [voiceSeconds, setVoiceSeconds] = useState<number | null>(null);
+  /** Câu có giọng nhưng không phát được: gõ chữ theo giờ. */
+  const [failedIndex, setFailedIndex] = useState(-1);
+  /** Câu đã nói xong. */
+  const [spokenIndex, setSpokenIndex] = useState(-1);
+  const curves = useSpokenCurves(lines.map((_, order) => voiceUrlOf(audio, order)));
   const audioRef = useRef<HTMLAudioElement>(null);
   const loadedRef = useRef(-1);
   const frameRef = useDialogFocus<HTMLDivElement>(onDone);
   const [roomUrl] = useState(() => (roomAsset ? getValidatedAssetDeliveryUrl(roomAsset) : null));
 
+  const [layers, setLayers] = useState(() => roomLayersOf(roomAssets));
+
   const line = lines[index]!;
   const scene = line.scene ?? 'room';
   const isLast = index === lines.length - 1;
   const waiting = scene === 'voice' && !voiceOpened;
-  const voice = voiceForLine(audio, index);
-  const voiceUrl = voice ? getValidatedAssetDeliveryUrl(voice) : null;
+  const voiceUrl = voiceUrlOf(audio, index);
 
-  const goNext = () => {
-    if (isLast || waiting) return;
+  const goTo = (next: number) => {
     setPaused(false);
     setVoiceOpened(false);
     setVoiceSeconds(null);
-    setIndex(index + 1);
+    setFailedIndex(-1);
+    setSpokenIndex(-1);
+    setIndex(next);
+  };
+  const goNext = () => {
+    if (!isLast && !waiting) goTo(index + 1);
   };
   const goNextRef = useRef(goNext);
   useEffect(() => {
@@ -187,25 +213,38 @@ export function LaptopIntro({
     let timer: number | undefined;
     const nextAfter = (ms: number) => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => goNextRef.current(), ms);
+      timer = window.setTimeout(() => {
+        setSpokenIndex(index);
+        goNextRef.current();
+      }, ms);
     };
-    const readInstead = () => nextAfter(readingMs(line.text));
+    let startTimer: number | undefined;
+    const readInstead = () => {
+      setFailedIndex(index);
+      nextAfter(readingMs(line.text));
+    };
     const handleEnded = () => nextAfter(GAP_AFTER_VOICE_MS);
     if (voiceUrl) {
       player.addEventListener('ended', handleEnded);
       player.addEventListener('error', readInstead);
-      if (loadedRef.current !== index) {
+      const fresh = loadedRef.current !== index;
+      if (fresh) {
         loadedRef.current = index;
         player.src = voiceUrl;
       }
-      player.play().catch((error: unknown) => {
-        if (!(error instanceof DOMException && error.name === 'AbortError')) readInstead();
-      });
+      const speak = () => {
+        player.play().catch((error: unknown) => {
+          if (!(error instanceof DOMException && error.name === 'AbortError')) readInstead();
+        });
+      };
+      if (fresh && scene === 'voice') startTimer = window.setTimeout(speak, AFTER_CLICK_MS);
+      else speak();
     } else {
       readInstead();
     }
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(startTimer);
       player.removeEventListener('ended', handleEnded);
       player.removeEventListener('error', readInstead);
       player.pause();
@@ -220,9 +259,40 @@ export function LaptopIntro({
     return { url: asset ? getValidatedAssetDeliveryUrl(asset) : null, title: asset?.altText ?? 'Ảnh mới' };
   };
   const clock = [...lines.slice(0, index + 1)].reverse().find((entry) => entry.at)?.at;
+  const nextClock = lines.find((entry) => entry.at)?.at;
   const newDay = scene === 'photo' && photos.length > 1;
   const onLaptop = scene === 'desktop' || scene === 'photo';
   const sender = characters.find((item) => item.id === `char-${line.person}`)?.assets[0];
+
+  const laptopScreen = (
+    <>
+      <WindowsDesktop
+        fullBleed
+        sessionId={sessionId}
+        setup={{ ...desktop, clock: clock ?? nextClock ?? desktop.clock, goals: [], notices: [] }}
+        items={items}
+        locks={locks}
+        openItem={null}
+        activeLockId={null}
+        lockForm={null}
+        isUnread={() => false}
+        onOpenItem={() => {}}
+        onOpenLock={() => {}}
+        onCloseLock={() => {}}
+        onShutDown={() => {}}
+      />
+      {photos.map((entry, order) => (
+        <PhotoWindow
+          key={`${entry.evidence}-${entry.photo}`}
+          {...photoOf(entry)}
+          order={order}
+          fresh={entry === line}
+        />
+      ))}
+      {scene === 'photo' && <div key={index} className="intro-flash absolute inset-0 bg-white" />}
+      {newDay && <div key={`day-${index}`} className="intro-day absolute inset-0 bg-black" />}
+    </>
+  );
 
   return (
     <div
@@ -240,7 +310,21 @@ export function LaptopIntro({
         onLoadedMetadata={(event) => setVoiceSeconds(event.currentTarget.duration)}
       />
 
-      {!onLaptop && (
+      {layers && (
+        <RoomCamera
+          layers={layers}
+          startAt="rain"
+          shot={!started ? 'rain' : onLaptop ? 'screen' : (INTRO_SHOTS[Math.min(index, INTRO_SHOTS.length - 1)]![0])}
+          ms={onLaptop ? FLY_IN_MS : INTRO_SHOTS[Math.min(index, INTRO_SHOTS.length - 1)]![1]}
+          paused={paused}
+          rain
+          onError={() => setLayers(null)}
+        >
+          {started && (onLaptop || scene === 'voice') && laptopScreen}
+        </RoomCamera>
+      )}
+
+      {!layers && !onLaptop && (
         <AssetImage
           src={roomUrl}
           alt=""
@@ -249,60 +333,41 @@ export function LaptopIntro({
         />
       )}
 
-      {started && onLaptop && (
-        <div inert className="intro-boot absolute inset-0 flex">
-          <WindowsDesktop
-            fullBleed
-            sessionId={sessionId}
-            setup={{ ...desktop, clock: clock ?? desktop.clock, goals: [], notices: [] }}
-            items={items}
-            locks={locks}
-            openItem={null}
-            activeLockId={null}
-            lockForm={null}
-            isUnread={() => false}
-            onOpenItem={() => {}}
-            onOpenLock={() => {}}
-            onCloseLock={() => {}}
-            onShutDown={() => {}}
-          />
-          {photos.map((entry, order) => (
-            <PhotoWindow
-              key={`${entry.evidence}-${entry.photo}`}
-              {...photoOf(entry)}
-              order={order}
-              fresh={entry === line}
-            />
-          ))}
-          {scene === 'photo' && <div key={index} className="intro-flash absolute inset-0 bg-white" />}
-          {newDay && <div key={`day-${index}`} className="intro-day absolute inset-0 bg-black" />}
-        </div>
-      )}
+      {!layers && started && onLaptop && <div inert className="intro-boot absolute inset-0 flex">{laptopScreen}</div>}
 
-      {!onLaptop && (
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/60 to-transparent"
-          aria-hidden="true"
-        />
-      )}
+      {/* Đáy màn hình tối dần để phụ đề đọc rõ mà không cần khung. */}
+      <div
+        className={`pointer-events-none absolute inset-x-0 bottom-0 ${onLaptop ? 'intro-shade h-[46%]' : 'h-1/2 bg-gradient-to-t from-black via-black/60 to-transparent'}`}
+        aria-hidden="true"
+      />
 
       {!started ? (
         <div className="relative z-10 flex h-full flex-col items-center justify-center bg-black/55 px-6 text-center">
-          <h1 className="font-display text-[44px] leading-tight font-semibold sm:text-[64px]">{title}</h1>
+          <h1 className="film-font text-[50px] leading-tight font-medium sm:text-[84px]">{title}</h1>
           <p className="mt-4 flex items-center gap-2 text-base text-white/85">
             <Headphones className="h-5 w-5" aria-hidden="true" />
             Nên đeo tai nghe
           </p>
           <div className="mt-8 flex flex-col items-center gap-2">
             <Button autoFocus onClick={() => {
-                onStart();
+                playClickSound();
+                // Phát ngay trong cú bấm, trình duyệt khó tính mới cho giọng đọc chạy.
+                const player = audioRef.current;
+                if (player && voiceUrl) {
+                  loadedRef.current = 0;
+                  player.src = voiceUrl;
+                  player.play().catch(() => {
+                    // Lỗi thật thì lần phát bên dưới xử lý.
+                  });
+                }
+                onStart?.();
                 setStarted(true);
               }}>
               <Play className="h-4 w-4" aria-hidden="true" />
               Bắt đầu
             </Button>
             <Button variant="ghost" className="text-white/85!" onClick={() => {
-                onStart();
+                onStart?.();
                 onDone();
               }}>
               Bỏ qua, vào máy luôn
@@ -336,6 +401,8 @@ export function LaptopIntro({
             </button>
           </div>
 
+          <FilmStepButtons index={index} count={lines.length} file={`intro_${String(index + 1).padStart(2, '0')}`} voiced={Boolean(voiceUrl)} onGo={goTo} />
+
           {scene === 'voice' && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/45 pb-24 [&>*]:pointer-events-auto">
               <VoiceMessage
@@ -344,7 +411,10 @@ export function LaptopIntro({
                 heard={voiceOpened}
                 playing={voiceOpened && !paused}
                 seconds={voiceSeconds ?? readingMs(line.text) / 1000}
-                onPlay={() => setVoiceOpened(true)}
+                onPlay={() => {
+                  playClickSound();
+                  setVoiceOpened(true);
+                }}
               />
             </div>
           )}
@@ -353,12 +423,21 @@ export function LaptopIntro({
             <p
               key={index}
               aria-live="polite"
-              className="story-line-enter max-w-[820px] rounded-[6px] bg-black/75 px-4 py-2 text-center text-xl leading-8 text-balance empty:hidden sm:text-2xl sm:leading-9"
+              className="intro-subtitle max-w-[860px] text-center text-[24px] leading-[34px] font-medium text-balance empty:hidden sm:text-[33px] sm:leading-[45px]"
             >
-              {waiting ? '' : line.text}
+              {!waiting && (
+                <TypedLine
+                  text={line.text}
+                  playerRef={audioRef}
+                  voiced={Boolean(voiceUrl) && failedIndex !== index}
+                  curve={curves[index]}
+                  silentMs={readingMs(line.text)}
+                  paused={paused}
+                />
+              )}
             </p>
-            {isLast && (
-              <Button autoFocus className="pointer-events-auto" onClick={onDone}>
+            {isLast && spokenIndex === index && (
+              <Button autoFocus className="film-rise pointer-events-auto" onClick={onDone}>
                 Mở máy
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>

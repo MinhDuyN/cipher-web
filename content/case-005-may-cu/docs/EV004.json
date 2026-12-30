@@ -4,7 +4,7 @@
   "data": {
     "chat": {
       "title": "Mập",
-      "sub": "Zalo của Trần Khánh Thư, mở trên laptop",
+      "sub": "Tin nhắn của Trần Khánh Thư, mở trên laptop",
       "me": "Trần Khánh Thư",
       "captured": "05/12/2026 21:52",
       "fullDates": true,
@@ -37,6 +37,40 @@
           "from": "them",
           "text": "ừ",
           "time": "10:20"
+        },
+        {
+          "t": "day",
+          "text": "Thứ năm, 18/09/2025"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "time": "18:12",
+          "text": "nay về trễ hông"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "time": "18:30",
+          "text": "Chừng 7 giờ"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "time": "18:31",
+          "text": "sao còn ở chợ"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "time": "18:40",
+          "text": "Ghé mua đồ cho má. Sao anh biết em ở chợ"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "time": "18:52",
+          "text": "đoán"
         },
         {
           "t": "day",
@@ -101,7 +135,7 @@
         {
           "t": "msg",
           "from": "me",
-          "text": "Dạ. Bên mình ngoài đê nước còn rút xuống nữa kìa. Tội mấy nhà ở trong",
+          "text": "Dạ. Ngoài mình nước rút xuống luôn á anh",
           "time": "17:34"
         },
         {
@@ -109,6 +143,12 @@
           "from": "them",
           "text": "ở nhà nghen",
           "time": "17:35"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tạp hóa hết áo mưa bộ rồi. Em lấy đại cái mười ngàn",
+          "time": "17:58"
         },
         {
           "t": "msg",

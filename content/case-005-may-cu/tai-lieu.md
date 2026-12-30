@@ -1,10 +1,12 @@
 # Máy Cũ · Nội dung tài liệu
 
+> Bản nháp đầu tiên, giữ để tham khảo. Nội dung đang dùng trong game nằm ở `docs/EV001.json` tới `EV027.json`. Chỗ nào lệch thì theo tệp trong `docs/`.
+
 Case ID: `case-005-may-cu`. Chữ người chơi đọc được trong từng tài liệu. Dòng in nghiêng bắt đầu bằng "Tả" là ghi chú cho người làm ảnh và âm thanh, không hiện nguyên văn trong game.
 
 Người, cơ sở, báo, ngân hàng và ứng dụng đều hư cấu.
 
-# Chặng 1 · Ảnh mới
+# Chặng 1 · Mỗi tối một tấm hình
 
 ## EV001 · Giấy tìm người · mau-giay-to-co-quan
 
@@ -206,7 +208,7 @@ Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 07/12/2026 21:30. Tên
 - 21:43 · *Cuộc gọi nhỡ từ Phong*
 - 21:44 · **Phong:** em nghe máy dùm
 - 21:44 · **Phong:** hình đó ở đâu ra
-- 22:31 · *Cuộc gọi thoại 38 phút*
+- 22:06 · *Cuộc gọi thoại 1 giờ 3 phút*
 - 22:33 · **Phong:** anh làm điện nước ở Long Thủy. anh hông có gạt em đâu
 - 22:34 · **Phong:** mật khẩu của vợ anh anh đâu có biết. mười ba tháng nay anh đăng giấy hoài chớ có mở được cái gì
 
@@ -275,7 +277,7 @@ Chú thích trên ảnh:
 
 ## EV008 · Hộp thư của Thư · mau-email
 
-Thư mục khóa. Gợi ý trên khóa: "Năm nước vô nhà cao nhất".
+Thư mục khóa. Gợi ý trên khóa: "Cái năm hai đứa ngủ ghế bố".
 
 ### Thư 1
 - **Từ:** Sổ Ghi Chú · **Lúc:** 05/12/2026 21:58
@@ -283,7 +285,7 @@ Thư mục khóa. Gợi ý trên khóa: "Năm nước vô nhà cao nhất".
 
 Có người vừa bấm "Quên mật khẩu" trên máy tính này. Đây là câu gợi ý do bạn tự đặt:
 
-"Mình gọi ảnh là gì, rồi tới năm cưới"
+"Kêu ảnh sao viết vậy, thêm cái năm ảnh mang giày dính sình"
 
 Nếu không phải bạn, hãy bỏ qua thư này.
 
@@ -333,36 +335,56 @@ Chị em ghé tiệm trước ngày rằm để chọn màu đẹp nhen.
 
 Thư mục khóa. Gợi ý trên khóa: "Gợi ý đã gửi tới hộp thư của bạn".
 
-**14/09/2025**
-Mua: nước mắm, bột giặt, pin cho cái đồng hồ má.
-Hỏi Phong vụ ống nước nhà bà Tám, làm hai bữa rồi chưa lấy tiền.
+**mai** · sửa lần cuối 11/11/2025 23:02
+nói xong là thôi  
+đừng có khóc nghen Thư  
+chị Hai thương mình mà
 
-**28/10/2025**
-Phong đạp cửa phòng tắm. Mình khóa cửa để gọi cho khách, ảnh tưởng mình nói chuyện với ai.
-Sửa hết 1.850.000đ. Ảnh đứng coi thợ làm mà hông dám nhìn mình.
-Mình cũng hông biết phải nói gì.
+**90 x 14** · sửa lần cuối 09/11/2025 01:47
+1.260  
+210 x 6  
+1.260  
+cộng ba lần rồi. y chang  
+ngủ đi
 
-**03/11/2025**
-Tay sưng vù. Chụp lại để bữa sau so.
-*(ảnh chụp bằng camera của laptop: cổ tay trái bầm tím, chưa băng)*
-Phong hỏi, mình nói té. Ảnh nhìn mình hoài. Chắc hông tin.
+**đơn xin nghỉ (nháp)** · sửa lần cuối 08/11/2025 22:15
+Kính gửi chị Hai,  
+Em viết đơn này xin nghỉ từ ngày  
+để qua đợt này rồi tính
 
-**05/11/2025**
-Phong lại coi mình đi đâu. Gỡ rồi.
-Hồi đó thương nhau đâu cần cái này.
+**cô Út** · sửa lần cuối 06/11/2025 08:10
+hỏi chừng nào bay. lần thứ tư rồi  
+chị Hai: còn chờ bên kia  
+xin số bên HĐX ở đâu?  
+[ ] coi lại mấy tờ hồi tháng 3
 
-**06/11/2025**
-Cô Út Lan hỏi ngày bay. Hỏi chị Hai, chỉ nói đang chờ bên kia.
-Chờ từ tháng sáu tới giờ.
+**10 phút một lần** · sửa lần cuối 05/11/2025 21:09
+hèn chi bữa nào về trễ cũng hỏi  
+gỡ rồi. kệ
 
-**09/11/2025**
-Ngủ hông được. Cộng lại lần nữa cho chắc. 14 nhà.
-Đồng nào cũng có giấy.
+**3/11** · sửa lần cuối 03/11/2025 22:31
+[Ảnh chụp bằng camera của laptop: cổ tay trái bầm tím, chưa băng]  
+mai mặc tay dài  
+P hỏi, nói té. ngó mình hoài
 
-**11/11/2025**
-31 tuổi rồi.
-Con Vy vui dữ lắm. Mình thì ngồi cười mà bụng để đâu đâu.
-Mai nói cho xong. Có gì cũng còn chị Hai.
+**cửa** · sửa lần cuối 28/10/2025 23:50
+thợ lấy 1tr850, thay luôn bản lề  
+có mười phút nói điện thoại với khách thôi mà  
+P đứng coi người ta làm, hông nói tiếng nào  
+đừng cho má biết
+
+**linh tinh** · sửa lần cuối 20/10/2025 19:20
+[x] nước mắm  
+[x] bột giặt  
+[x] pin đồng hồ má (cục tròn nhỏ, đem cục cũ theo)  
+[ ] trả chị Nga cái nồi  
+[ ] nhắc P lấy tiền ống nước bà Tám  
+[ ] cắt tóc???
+
+**xe LX - VT** · sửa lần cuối 29/08/2025 20:41
+5h sáng, 2 vé. đừng ngủ quên  
+con Vy đem đồ ăn, mình đem nước  
+sơn móng chân!!
 
 # Chặng 2 · Đừng nói với anh ấy
 
@@ -435,7 +457,7 @@ Kính mong cơ quan công an sớm làm rõ để trả lại công bằng cho b
 Người làm đơn
 **Hồ Thị Mỹ Lệ**
 
-*Dấu tiếp nhận: Công an phường Long Thủy, 08:35 ngày 14/11/2025*
+*Dấu tiếp nhận: Công an phường Long Thủy, đã tiếp nhận đơn tố cáo, đang xác minh, xử lý theo quy định*
 
 ## EV012 · Phiếu khám của Thư · mau-don-thuoc-benh-an
 
@@ -556,7 +578,7 @@ Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 11/12/2026 20:40. Tên
 - 19:52 · **Yên:** Anh có số ảnh hông?
 - 19:53 · **Khôi:** 0900 000 024. Mà em đừng nói anh cho nha
 - 20:10 · **Yên:** Đêm vỡ đê anh có ở Long Thủy hông anh?
-- 20:14 · **Khôi:** Có. Anh với ba thằng bạn vác hàng lên gác tới sáng. Còn cái clip ba thằng nó vừa vác vừa chửi anh nè *(video 00:42)*
+- 20:14 · **Khôi:** Có. Anh với ba thằng bạn vác hàng lên gác tới sáng. Còn cái clip ba thằng nó vừa vác vừa chửi anh nè *(video 00:08)*
 - 20:31 · **Yên:** Em gọi anh Toàn mà ảnh hông nghe máy
 
 # Chặng 3 · Người bên kia màn hình
@@ -685,7 +707,7 @@ Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 15/12/2026 21:45. Tên
 
 ## EV022 · Thư mục Nắng Mai · mau-bang-tinh, kèm một phần mau-email
 
-Thư mục khóa. Gợi ý trên khóa: "Ngày đầu tiên chị Hai ký, đủ sáu số".
+Thư mục khóa. Gợi ý trên khóa: "Bữa chị Hai cười mình kỹ quá".
 
 ### Phần 1. Theo doi khach T6-T10.xlsx
 

@@ -1,7 +1,7 @@
 {
   "id": "EV001",
   "mau": "mau-giay-to-co-quan",
-  "url": "longthuyqueminh.example/tim-nguoi",
+  "url": "longthuyqueminh.example/tim-nguoi/tran-khanh-thu",
   "data": {
     "pages": [
       [
@@ -71,7 +71,7 @@
         },
         {
           "t": "p",
-          "text": "Bảy Lành: Còn đăng hoài. Người ta ôm tiền đi rồi."
+          "text": "Bảy Lành: Còn đăng hoài. Người ta ôm tiền đi rồi, có người thấy ở bến xe Long Xuyên kìa."
         },
         {
           "t": "p",
@@ -79,7 +79,11 @@
         },
         {
           "t": "p",
-          "text": "Đặng Văn Phong: Ai thấy thì gọi. Không thấy thì thôi đừng nói."
+          "text": "Trần Khánh Vy: Bữa trước đó bả còn ngồi ăn bánh kem với tui. Ông gọi tui hoài làm gì."
+          },
+          {
+            "t": "p",
+            "text": "Đặng Văn Phong: Ai thấy thì gọi. Không thấy thì thôi đừng nói."
         }
       ]
     ]

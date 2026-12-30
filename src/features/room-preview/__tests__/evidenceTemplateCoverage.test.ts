@@ -10,6 +10,7 @@ import { splitScreens } from '../evidence-templates/Messages';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
 import { ChatDesktopApp } from '../devices/ChatDesktopApp';
 import { WindowsWeb } from '../devices/WindowsApps';
+import { WindowsNotes } from '../devices/WindowsNotes';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
 import {
   addHighlights,
@@ -37,10 +38,15 @@ function render(template: string, templateData: unknown, highlights?: string[]):
   );
 }
 
+const isNotes = (file: string) => /^case-005-may-cu\/docs\/EV0(09|17)\.json$/.test(file);
+
 /** Vụ chơi trọn trong laptop: tin nhắn và trang web không có bản in, nên kiểm tra trên chính ứng dụng. */
 function renderInLaptop(file: string, doc: any): string | null {
   if (!file.startsWith('case-005-may-cu/')) return null;
   if (doc.data?.chat) return renderToStaticMarkup(createElement(ChatDesktopApp, { data: doc, bare: true }));
+  if (isNotes(file)) {
+    return doc.data.pages.map((page: any) => renderToStaticMarkup(createElement(WindowsNotes, { data: { pages: [page] } }))).join(' ');
+  }
   if (doc.url) return renderToStaticMarkup(createElement(WindowsWeb, { data: doc }));
   return null;
 }
@@ -67,6 +73,8 @@ const NOT_PRINTED = new Set([
   'flash',
   // Địa chỉ trang chỉ hiện trên thanh của trình duyệt trong máy Windows.
   'url',
+  // Chỗ lưu của tệp trong laptop: chỉ hiện ở app Tệp.
+  'saved', 'fileEvidence',
   // Lời báo bản nghe đã cắt chỉ hiện khi có tệp để phát.
   'clipNote',
   // Metadata và overlay soi sáng: chỉ hiện khi người chơi bấm Soi EXIF hoặc kéo tăng sáng.
@@ -130,10 +138,19 @@ describe('mỗi mẫu hiện đủ dữ liệu', () => {
     // Danh sách trò chuyện bên trái hiện tên tài khoản và giờ, không nằm trong khung chat.
     if (inLaptop && doc.data.chat) for (const key of ['me', 'sub', 'captured', 'battery']) delete doc.data.chat[key];
     const markup = inLaptop ?? render(doc.mau, doc);
+    // Ảnh bài báo là tên tệp, phải nằm trong đường dẫn ảnh chứ không hiện thành chữ.
+    if (doc.data?.article?.photo) {
+      expect(markup).toContain(`/textures/bao/${doc.data.article.photo}.`);
+      delete doc.data.article.photo;
+    }
     const text = visibleText(markup).toLowerCase();
     // Trang web tách tên với tuổi, tên với lời bình luận thành hai chỗ.
     const shown = (value: string) => text.includes(value) || (Boolean(doc.url && inLaptop) && value.split(/, |: /).every((part) => text.includes(part)));
+    // Ghi chú đổi ô [x] thành ô đánh dấu, dòng đã xóa thành chữ gạch ngang, và bỏ tên cột.
+    const inNotes = (value: string) => value.replace(/^\[[ x]\] /, '').replace(/^Đã xóa một dòng sau \d+ giây: "(.+)"$/, '$1');
     const missing = strings(asSeenOnPhone(doc))
+      .filter((value) => !(isNotes(file) && ['Lúc', 'Viết từ', 'Nội dung'].includes(value)))
+      .map((value) => (isNotes(file) ? inNotes(value) : value))
       .filter((value) => !TRANSLATED.has(value))
       .filter((value) => !shown(value.toLowerCase()));
     expect(missing).toEqual([]);

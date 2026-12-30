@@ -6,10 +6,18 @@ import { Dialog } from '@/components/ui/Dialog';
 import { UndoToast } from '@/components/ui/UndoToast';
 import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPanel';
 import { CommandBar } from '@/features/room-preview/CommandBar';
+import { ChapterFilm } from '@/features/room-preview/devices/ChapterFilm';
+import { laptopNow } from '@/features/room-preview/devices/laptopClock';
+import { PasswordMailContext, readPasswordMails, savePasswordMails } from '@/features/room-preview/devices/passwordMail';
+import { LeaveFilm } from '@/features/room-preview/devices/LeaveFilm';
+import { NightMap } from '@/features/room-preview/devices/NightMap';
+import { roomLayersOf } from '@/features/room-preview/devices/RoomCamera';
+import { WindowsDesktop } from '@/features/room-preview/devices/WindowsDesktop';
+import { FilmReviewMenu } from '@/features/room-preview/devices/FilmReview';
 import { DeviceDock } from '@/features/room-preview/devices/DeviceDock';
 import { DeviceModal } from '@/features/room-preview/devices/DeviceModal';
 import { LaptopIntro, isCinematicIntro } from '@/features/room-preview/devices/LaptopIntro';
-import { WindowsLock } from '@/features/room-preview/devices/WindowsDesktop';
+import { WindowsLock } from '@/features/room-preview/devices/WindowsLock';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
 import { DetectiveNotebookModal } from '@/features/room-preview/DetectiveNotebookModal';
 import { DocumentViewerModal } from '@/features/room-preview/DocumentViewerModal';
@@ -74,6 +82,8 @@ import { playerSessionRepository } from '@/services/playerSessionRepository';
 import {
   loadBgmVolume,
   playPaperSound,
+  playClickSound,
+  playUnlockSound,
   resumeBgmIfBlocked,
   saveBgmVolume,
   setBgmVolume,
@@ -81,6 +91,7 @@ import {
   stopBgm,
 } from '@/services/roomAudio';
 import type {
+  PlayerDevice,
   PlayerEvidenceDTO,
   SessionBoardState,
   UnlockedPlayerEvidenceDTO,
@@ -89,6 +100,10 @@ import type { ActiveRoomPanel, RoomSettings } from '@/types/roomPreview';
 
 /** Đủ cho nắp tráp mở hoặc màn khóa trượt lên. */
 const UNLOCK_SCENE_MS = 1100;
+/** Ô khóa trong laptop: xoay một vòng cho ra dáng đang kiểm tra, rồi hiện dấu tích. */
+const CHECK_SPIN_MS = 1000;
+const SEND_HINT_MS = 1500;
+const CHECK_DONE_MS = 1050;
 const ASSET_CHECK_INTERVAL_MS = 60_000;
 /** Còn ít hơn chừng này thì xin địa chỉ ảnh mới. */
 const ASSET_REFRESH_MARGIN_MS = 5 * 60_000;
@@ -382,6 +397,11 @@ function RoomPreviewWorkspace({
   const [missionUnopened, setMissionUnopened] = useState(() => !hasOpenedMission());
   const [tourPending, setTourPending] = useState(() => !hasSeenRoomTour());
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
+  /** Đang mở lại một đoạn dẫn chuyện đã xem: 'intro' hoặc số chặng. */
+  const [replay, setReplay] = useState<string | null>(null);
+  /** Đang chiếu sa bàn đêm vỡ đê ngay sau câu xếp giờ. */
+  const [showNight, setShowNight] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [activeStory, setActiveStory] = useState<ActiveStory>(() => getInitialStory(initialBundle));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [resetViewSignal, setResetViewSignal] = useState(0);
@@ -724,6 +744,7 @@ function RoomPreviewWorkspace({
     const pending = pendingCorrectRef.current;
     pendingCorrectRef.current = null;
     if (!pending) return;
+    if (pending.bundle.gameFlow?.nightMap && !bundle.gameFlow?.nightMap) setShowNight(true);
     applyUpdatedBundle(pending.bundle);
     setAnswerPanelOpen(false);
     setAnswerDraft(null);
@@ -790,9 +811,39 @@ function RoomPreviewWorkspace({
     setNewPasswordFolderIds((current) => new Set([...current].filter((id) => id !== folderId)));
   };
 
+  const [passwordMails, setPasswordMails] = useState(() => readPasswordMails(session.id));
+  const [sendingHintId, setSendingHintId] = useState<string | null>(null);
+  const [shownHintId, setShownHintId] = useState<string | null>(null);
+  const mailNotices = useMemo(
+    () => passwordMails.map(({ at, app }) => ({ stage: 0, app: 'mail' as const, at, title: app, text: 'Gợi ý mật khẩu của bạn' })),
+    [passwordMails],
+  );
+  /** Bấm "Quên mật khẩu": câu gợi ý bay vào hộp thư. Khóa của chính hộp thư thì hiện câu gợi ý tại chỗ. */
+  const handleForgotPassword = async (folder: PlayerDevice) => {
+    if (sendingHintId) return;
+    playClickSound();
+    setSendingHintId(folder.id);
+    await new Promise((resolve) => window.setTimeout(resolve, SEND_HINT_MS));
+    setSendingHintId(null);
+    if (folder.app === 'mail') return setShownHintId(folder.id);
+    const next = [
+      ...passwordMails.filter((mail) => mail.folderId !== folder.id),
+      {
+        folderId: folder.id,
+        app: folder.title,
+        at: laptopNow(session.id, bundle.gameFlow?.stage ?? 0, laptop?.desktop?.clock ?? ''),
+        hint: bundle.passwordFolders.find((entry) => entry.id === folder.id)?.passwordHint ?? '',
+      },
+    ];
+    savePasswordMails(session.id, next);
+    setPasswordMails(next);
+  };
+
   const handleFolderPasswordUnlock = async (code = folderPassword) => {
     const folder = activePasswordFolder;
     if (!folder || !code.trim() || isUnlockingFolder) return;
+    const inLaptop = Boolean(devices.find((device) => device.id === folder.id)?.within);
+    const spin = inLaptop ? new Promise((resolve) => window.setTimeout(resolve, CHECK_SPIN_MS)) : null;
     setIsUnlockingFolder(true);
     setFolderPasswordError(null);
     try {
@@ -805,12 +856,22 @@ function RoomPreviewWorkspace({
         setOpenedFolderId(folder.id);
         await new Promise((resolve) => window.setTimeout(resolve, UNLOCK_SCENE_MS));
       }
+      if (inLaptop) {
+        await spin;
+        setOpenedFolderId(folder.id);
+        playUnlockSound(true);
+        await new Promise((resolve) => window.setTimeout(resolve, CHECK_DONE_MS));
+      }
       setFolderPassword('');
       setActivePasswordFolderId(null);
       applyUpdatedBundle(updatedBundle);
       // Mở khóa hộp thư hay thư mục trong máy thì vào thẳng tài liệu đầu tiên bên trong.
       if (devices.find((device) => device.id === folder.id)?.within) setJustUnlockedId(folder.id);
     } catch (error) {
+      if (inLaptop) {
+        await spin;
+        playUnlockSound(false);
+      }
       if (!usesDialLock) setFolderPassword('');
       setFolderPasswordError(
         error instanceof Error ? error.message : 'Không thể xác thực mật khẩu.',
@@ -1752,6 +1813,14 @@ function RoomPreviewWorkspace({
   }, []);
 
   const enterLabel = laptop ? 'Quay lại máy' : 'Vào bảng chứng cứ';
+  const stageFilm = laptop?.desktop && activeStory?.kind === 'transition' && activeStory.stage > 0 ? bundle.gameFlow?.stageFilm : undefined;
+  const films = bundle.gameFlow?.films ?? [];
+  const replayFilm = films.find((film) => String(film.stage) === replay);
+  const openReplay = (key: string) => {
+    if (key === 'ending') setActiveStory({ kind: 'ending' });
+    else setReplay(key);
+  };
+  const leaveLayers = useMemo(() => roomLayersOf(bundle.gameFlow?.uiAssets.intro), [bundle.gameFlow?.uiAssets.intro]);
   const useFilmIntro = Boolean(laptop?.desktop && bundle.gameFlow && isCinematicIntro(bundle.gameFlow.intro));
 
   return (
@@ -1908,6 +1977,7 @@ function RoomPreviewWorkspace({
 
       {/* Đứng trước trình đọc, để bản in mở từ thiết bị nằm đè lên trên. */}
       {!activeStory && openDevice && !(laptop && showGameStartMenu) && (
+        <PasswordMailContext value={passwordMails}>
         <DeviceModal
           key={openDevice.id}
           sessionId={session.id}
@@ -1924,8 +1994,8 @@ function RoomPreviewWorkspace({
                   search: bundle.gameFlow?.search,
                   onSendMessage: (person, text) => handleAskAround({ person, text }),
                   onSearchWeb: (query) => handleAskAround({ query }),
-                  notebookCount: detectiveNotes.length,
-                  onOpenNotebook: handleToggleNotebook,
+                  mails: mailNotices,
+                  asleep: exitDialogOpen,
                   volume: settings.bgmVolume,
                   onVolumeChange: (bgmVolume) => setSettings((current) => ({ ...current, bgmVolume })),
                   task: activePick
@@ -1940,7 +2010,7 @@ function RoomPreviewWorkspace({
                     : currentTask
                       ? {
                           label: `Câu ${currentTask.index}/${currentTask.count}`,
-                          question: currentTask.question,
+                          question: currentTask.statement ? `“${currentTask.statement.text}” ${currentTask.question}` : currentTask.question,
                           action: 'Trả lời',
                           onAction: handleOpenSubmit,
                         }
@@ -1968,10 +2038,13 @@ function RoomPreviewWorkspace({
               <WindowsLock
                 folder={openNested}
                 length={usesPasswordLock ? undefined : passwordDigitLength}
-                hint={activePasswordFolder?.passwordHint}
+                hint={openNested.app === 'mail' ? activePasswordFolder?.passwordHint : undefined}
+                forgot={sendingHintId === openNested.id ? 'sending' : shownHintId === openNested.id || passwordMails.some((mail) => mail.folderId === openNested.id) ? 'sent' : 'idle'}
+                onForgot={() => void handleForgotPassword(openNested)}
                 value={folderPassword}
                 error={folderPasswordError}
                 busy={isUnlockingFolder}
+                opened={openedFolderId === openNested.id}
                 onChange={(value) => {
                   setFolderPassword(value);
                   setFolderPasswordError(null);
@@ -2007,14 +2080,22 @@ function RoomPreviewWorkspace({
           onReadPrinted={handleOpenViewer}
           onClose={laptop ? handleOpenExit : handleCloseDevice}
           sealTarget={sealTargetFor(openDeviceItem?.id ?? null)}
+          sealTargetFor={sealTargetFor}
           onSeal={handleSealEvidence}
           onRemoveSeal={handleRemoveSeal}
         />
+        </PasswordMailContext>
       )}
 
       {laptop && !activeStory && !showGameStartMenu && (
         <div className="laptop-theme">
           {answerPanel}
+          {useFilmIntro && !answerPanelOpen && (
+            <FilmReviewMenu
+              films={[{ key: 'intro', title: 'Mở đầu' }, ...films.map((film) => ({ key: String(film.stage), title: `Vào chặng ${film.stage + 1}: ${film.title}` })), ...(bundle.gameFlow?.nightMap ? [{ key: 'night', title: 'Đêm vỡ đê' }] : []), ...(bundle.gameFlow?.done ? [{ key: 'ending', title: 'Màn kết' }] : [])]}
+              onOpen={openReplay}
+            />
+          )}
           {boardSyncWarning && (
             <p role="alert" className="fixed top-4 left-1/2 z-[60] max-w-md -translate-x-1/2 rounded-md border border-danger bg-obsidian px-4 py-2 text-center text-sm text-danger shadow-dialog">
               {boardSyncWarning}
@@ -2186,19 +2267,20 @@ function RoomPreviewWorkspace({
         )}
       </div>
 
-      {!showGameStartMenu && activeStory?.kind === 'intro' && useFilmIntro && bundle.gameFlow && laptop?.desktop && (
+      {!showGameStartMenu && (activeStory?.kind === 'intro' || replay === 'intro') && useFilmIntro && bundle.gameFlow && laptop?.desktop && (
         <LaptopIntro
           sessionId={session.id}
           title={caseHeader.caseTitle}
           lines={bundle.gameFlow.intro}
           audio={bundle.gameFlow.uiAssets.introAudio}
           roomAsset={bundle.gameFlow.uiAssets.intro[0]}
+          roomAssets={bundle.gameFlow.uiAssets.intro}
           desktop={laptop.desktop}
           items={laptopItems}
           locks={devices.filter((device) => device.within === laptop.id && device.locked)}
           characters={laptopItems.filter((item) => item.app === 'people')}
           onStart={enterFullscreen}
-          onDone={handleSkipIntro}
+          onDone={replay ? () => setReplay(null) : handleSkipIntro}
         />
       )}
 
@@ -2216,7 +2298,78 @@ function RoomPreviewWorkspace({
         />
       )}
 
-      {!showGameStartMenu && activeStory?.kind === 'transition' && bundle.gameFlow && (
+      {!showGameStartMenu && activeStory?.kind === 'transition' && stageFilm && bundle.gameFlow && laptop?.desktop && (
+        <ChapterFilm
+          key={`film-${activeStory.stage}`}
+          sessionId={session.id}
+          title={bundle.gameFlow.stageTitle}
+          chapter={activeStory.stage + 1}
+          lines={stageFilm}
+          audio={bundle.gameFlow.uiAssets.stageAudio}
+          roomAsset={bundle.gameFlow.uiAssets.transitions[activeStory.stage - 1]}
+          places={bundle.gameFlow.uiAssets.transitions}
+          desktop={laptop.desktop}
+          items={laptopItems}
+          locks={devices.filter((device) => device.within === laptop.id && device.locked)}
+          onDone={handleContinueStory}
+        />
+      )}
+
+      {!showGameStartMenu && !activeStory && replayFilm && bundle.gameFlow && laptop?.desktop && (
+        <ChapterFilm
+          // Lúc phim diễn ra thì các mục riêng còn khóa, dù giờ người chơi đã mở được.
+          key={`replay-${replayFilm.stage}`}
+          sessionId={session.id}
+          title={replayFilm.title}
+          chapter={replayFilm.stage + 1}
+          lines={replayFilm.lines}
+          audio={bundle.gameFlow.uiAssets.stageAudio}
+          roomAsset={bundle.gameFlow.uiAssets.transitions[replayFilm.stage - 1]}
+          places={bundle.gameFlow.uiAssets.transitions}
+          desktop={laptop.desktop}
+          items={laptopItems.filter((item) => item.deviceId === laptop.id || !devices.some((device) => device.id === item.deviceId))}
+          locks={devices.filter((device) => device.within === laptop.id).map((device) => ({ ...device, locked: true }))}
+          onDone={() => setReplay(null)}
+        />
+      )}
+
+      {!showGameStartMenu && !activeStory && (showNight || replay === 'night') && bundle.gameFlow?.nightMap && (
+        <NightMap
+          events={bundle.gameFlow.nightMap.events}
+          date={bundle.gameFlow.nightMap.title}
+          onDone={() => {
+            setShowNight(false);
+            setReplay(null);
+          }}
+        />
+      )}
+
+      {leaving && leaveLayers && laptop?.desktop && (
+        <LeaveFilm
+          layers={leaveLayers}
+          title={caseHeader.caseTitle}
+          screen={
+            <WindowsDesktop
+              fullBleed
+              sessionId={session.id}
+              setup={{ ...laptop.desktop, goals: [], notices: [] }}
+              items={laptopItems}
+              locks={[]}
+              openItem={null}
+              activeLockId={null}
+              lockForm={null}
+              isUnread={() => false}
+              onOpenItem={() => {}}
+              onOpenLock={() => {}}
+              onCloseLock={() => {}}
+              onShutDown={() => {}}
+            />
+          }
+          onDone={() => navigate('/cases')}
+        />
+      )}
+
+      {!showGameStartMenu && activeStory?.kind === 'transition' && !stageFilm && bundle.gameFlow && (
         <NarrativeOverlay
           key={`transition-${activeStory.stage}`}
           eyebrow={activeStory.stage === 0 ? 'Bắt đầu điều tra' : 'Sang chặng mới'}
@@ -2252,8 +2405,7 @@ function RoomPreviewWorkspace({
                 ]),
           ].filter((entry) => Boolean(entry.text))}
           asset={
-            // Trong laptop, chặng đầu vào thẳng máy nên ảnh chuyển cảnh thứ nhất thuộc về chặng 2.
-            bundle.gameFlow.uiAssets.transitions[laptop ? activeStory.stage - 1 : activeStory.stage]
+            bundle.gameFlow.uiAssets.transitions[activeStory.stage]
           }
           continueLabel={enterLabel}
           onContinue={handleContinueStory}
@@ -2270,6 +2422,7 @@ function RoomPreviewWorkspace({
         <EndingSequence
           entries={bundle.gameFlow.ending ?? []}
           endingMeta={bundle.gameFlow.endingMeta}
+          audio={bundle.gameFlow.uiAssets.endingAudio}
           asset={bundle.gameFlow.uiAssets.ending[0] ?? bundle.gameFlow.uiAssets.cover?.[0]}
           score={bundle.gameFlow.score}
           stats={bundle.gameFlow.stats}
@@ -2281,7 +2434,7 @@ function RoomPreviewWorkspace({
             handleReadDocument(evidenceId);
           }}
           onFinish={handleContinueStory}
-          onExit={() => navigate('/cases')}
+          onExit={() => (leaveLayers && laptop?.desktop ? setLeaving(true) : navigate('/cases'))}
           finishLabel={laptop ? 'Xem lại máy' : undefined}
         />
       )}

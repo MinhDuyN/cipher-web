@@ -236,7 +236,7 @@
             "stage": 3,
             "app": "settings",
             "at": "15/12/2026 10:21",
-            "title": "Đã kết nối với LE_TANG2",
+            "title": "Đã kết nối Wi-Fi",
             "text": "Tự động, dùng mật khẩu đã lưu.",
             "evidence": "ev021"
           },
@@ -259,8 +259,8 @@
       "within": "may",
       "app": "mail",
       "password": "2018",
-      "description": "Tài khoản khanhthu.nangmai đã đăng xuất.",
-      "passwordHint": "Năm nước vô nhà cao nhất"
+      "description": "Ứng dụng khóa riêng bằng mã 4 số.",
+      "passwordHint": "Cái năm hai đứa ngủ ghế bố"
     },
     {
       "id": "ghichu",
@@ -271,8 +271,8 @@
       "app": "keyboard",
       "lock": "password",
       "password": "map2016",
-      "description": "Sổ riêng, có mật khẩu.",
-      "passwordHint": "Gợi ý đã gửi tới hộp thư của bạn. Mật khẩu viết liền."
+      "description": "Sổ riêng, có mật khẩu. Viết liền, không dấu.",
+      "passwordHint": "Câu nhắc đã gửi qua hộp thư."
     },
     {
       "id": "nangmai",
@@ -283,7 +283,7 @@
       "app": "files",
       "password": "180625",
       "description": "Thư mục có mật khẩu trên màn hình chính.",
-      "passwordHint": "Ngày đầu tiên chị Hai ký, đủ sáu số"
+      "passwordHint": "Bữa chị Hai cười mình kỹ quá"
     },
     {
       "id": "nganhang",
@@ -294,7 +294,7 @@
       "app": "bank",
       "password": "111194",
       "description": "Ngân hàng trên máy tính",
-      "passwordHint": "Mã PIN là ngày sinh của chủ tài khoản: ngày, tháng, hai số cuối của năm."
+      "passwordHint": "Năm nào cũng có một bữa Mập nấu cháo"
     }
   ],
   "evidence": [
@@ -347,9 +347,9 @@
           },
           {
             "stage": 1,
-            "at": "05/12/2026 22:31",
+            "at": "05/12/2026 22:06",
             "kind": "in",
-            "minutes": 38
+            "minutes": 63
           },
           {
             "stage": 1,
@@ -653,10 +653,10 @@
       "data": {
         "source": "content/case-005-may-cu/docs/EV008.json"
       },
-      "summary": "Bảy thư còn lại trong hộp thư.",
+      "summary": "Thư còn lại trong hộp thư.",
       "documentTypeLabel": "Thư điện tử",
       "timestampLabel": "05/12/2026",
-      "contentMarkdown": "Bảy thư còn lại trong hộp thư.",
+      "contentMarkdown": "Thư còn lại trong hộp thư.",
       "assets": []
     },
     {
@@ -725,10 +725,10 @@
       "data": {
         "source": "content/case-005-may-cu/docs/EV012.json"
       },
-      "summary": "Bản quét Thư giữ để làm bảo hiểm.",
+      "summary": "Bản quét Thư cất trong máy.",
       "documentTypeLabel": "Phiếu khám",
       "timestampLabel": "02/11/2025",
-      "contentMarkdown": "Bản quét Thư giữ để làm bảo hiểm.",
+      "contentMarkdown": "Bản quét Thư cất trong máy.",
       "assets": []
     },
     {
@@ -998,7 +998,7 @@
         {
           "id": "tm-1",
           "type": "fill",
-          "question": "Máy này trước đây của ai, và người trong hình cưới là ai?",
+          "question": "Máy này trước đây của ai, và ai đứng cạnh trong hình cưới?",
           "fields": [
             {
               "id": "chu",
@@ -1022,30 +1022,34 @@
             }
           ],
           "explain": "Phông cưới trong máy ghi Văn Phong và Khánh Thư. Trang tìm người cho biết đủ họ tên: Trần Khánh Thư, vợ của Phong.",
-          "wrongMessage": "Có một ô chưa đúng. Máy còn hình cũ, và trình duyệt còn trang chưa đóng hẳn.",
+          "wrongMessage": "Có một ô chưa đúng.",
           "hints": [
             {
               "via": "chat",
               "person": "nv06",
-              "ask": "Anh ơi, trang trình duyệt trong máy bị tắt hết rồi. Giờ mở lại được hông anh?",
+              "ask": "Trình duyệt trong máy trống trơn à anh",
               "reply": [
-                "Được chớ em",
-                "Mở trình duyệt lên, nó hỏi khôi phục thì bấm vô là bung lại y chang",
-                "Coi trang nào có họ tên đầy đủ thì ghi lại, khỏi phải đoán"
+                "Ủa vậy hả",
+                "Chắc hôm lau máy anh tắt ngang. Nó hay chừa nút khôi phục đó em, bấm thử coi"
+              ],
+              "about": [
+                "trinh duyet",
+                "khoi phuc",
+                "trang web"
               ]
             },
             {
               "via": "search",
-              "query": "làm sao biết ảnh cưới này của ai",
-              "title": "Nhặt được ảnh cưới, tìm chủ cách nào?",
+              "query": "ảnh cưới dò ra tên cô dâu chú rể",
+              "title": "Lượm được tấm ảnh cưới, làm sao trả lại cho người ta?",
               "answers": [
                 [
                   "Ba Khía",
-                  "Phóng to phông nền phía sau. Đám cưới nào cũng dán tên cô dâu chú rể trên đó."
+                  "Phông cưới miền mình hay dán tên lắm, soi kỹ phía sau lưng hai người coi."
                 ],
                 [
                   "Tiệm ảnh Kim Ngân",
-                  "Tên trên phông thường chỉ có chữ cuối. Muốn đủ họ tên thì lấy hai cái tên đó dò tiếp trên mạng."
+                  "Trên phông chỉ có tên gọi thôi. Tui từng gặp một vụ, đem tên đó gõ lên mạng thì ra được người nhà."
                 ]
               ]
             }
@@ -1054,55 +1058,62 @@
         {
           "id": "tm-2",
           "type": "choice",
-          "question": "Trên mạng có hai bên cùng tìm chị Thư. Họ tìm vì chuyện gì?",
+          "question": "Cả chợ tin chị Thư ôm tiền bỏ trốn. Trong hai trang vừa đọc, chuyện nào mới chỉ là lời kể, chưa có gì chứng minh?",
           "options": [
             {
               "id": "a",
-              "label": "Chồng và nhà mẹ ruột đang tranh nhau căn nhà"
+              "label": "Chị mất liên lạc từ tối 12/11/2025"
             },
             {
               "id": "b",
-              "label": "Chồng tìm vợ mất liên lạc, còn mười bốn gia đình đòi lại tiền cọc"
+              "label": "Có người chở chị ở bến xe Long Xuyên sáng 13/11"
             },
             {
               "id": "c",
-              "label": "Chồng đòi ly hôn, còn trung tâm đòi lại chiếc laptop"
+              "label": "Tiền cọc của khách chuyển vào tài khoản của chị"
             },
             {
               "id": "d",
-              "label": "Em gái đòi nợ, còn công an tìm người lái xe"
+              "label": "Mười bốn cuốn hộ chiếu không còn trong tủ"
             }
           ],
           "answer": "b",
-          "explain": "Anh Phong chỉ cần biết vợ còn sống. Còn mười bốn gia đình tin rằng chị ôm 1,26 tỷ đồng bỏ trốn. Chị mất liên lạc từ tối 12/11/2025, vậy mà hồi nãy điện thoại vẫn gửi ảnh vô máy.",
-          "wrongMessage": "Chưa khớp. Đọc cả hai trang vừa khôi phục trong trình duyệt.",
+          "explain": "Người chạy xe ôm kể chở một cô tóc dài, hỏi kỹ thì không nhớ mặt. Dưới giấy tìm người, câu chuyện ở bến xe cũng chỉ là nghe kể lại. Cả chợ tin chị bỏ trốn, mà chưa ai thật sự thấy chị đi.",
+          "wrongMessage": "Chưa khớp. Coi chuyện nào có người nói thẳng, chuyện nào chỉ nghe kể lại.",
           "hints": [
             {
               "via": "chat",
               "person": "nv06",
-              "ask": "Anh có nghe vụ trung tâm Nắng Mai hông anh?",
+              "ask": "Anh có biết trung tâm Nắng Mai hông",
               "reply": [
-                "Có, hồi năm ngoái báo đăng um sùm",
-                "Mà báo nói một kiểu, người nhà nói một kiểu. Em đọc cả hai bên rồi hẵng tin",
-                "Hỏi chi vậy em?"
+                "Biết chớ, năm ngoái um sùm cả chợ",
+                "Mà mỗi người nói một kiểu. Báo viết khác, người nhà cổ viết khác. Anh hông dám chắc bên nào"
+              ],
+              "about": [
+                "nang mai",
+                "trung tam"
               ]
             },
             {
               "via": "search",
-              "query": "ai đang tìm chị kế toán Nắng Mai",
-              "title": "Vụ Nắng Mai, sao có tới hai bên đi tìm?",
+              "query": "Nắng Mai Long Thủy sao đóng cửa",
+              "title": "Vụ Nắng Mai rốt cuộc là sao?",
               "answers": [
                 [
                   "Tư Lúa",
-                  "Một bên lên báo, một bên đăng trang tìm người. Lý do khác nhau hoàn toàn."
+                  "Ai cũng nói chắc như đinh đóng cột. Hỏi lại “ông có thấy tận mắt hông” thì im re."
                 ],
                 [
                   "Cô Chín",
-                  "Nhớ kéo xuống đọc bình luận dưới trang tìm người nữa."
+                  "Đọc báo thì coi câu nào có tên người nói, câu nào hỏi kỹ lại lắc đầu."
                 ]
               ]
             }
-          ]
+          ],
+          "wrongFeedback": {
+            "a": "Chuyện này cả bài báo lẫn giấy tìm người đều ghi giống nhau.",
+            "c": "Chính những nhà đóng tiền kể lại, và báo có ghi số tiền."
+          }
         }
       ],
       "outro": "Chủ cũ của máy là chị Trần Khánh Thư. Chị mất liên lạc từ tối 12/11/2025, tính tới nay gần mười ba tháng.",
@@ -1111,7 +1122,7 @@
     },
     {
       "id": "stage-0",
-      "title": "Ảnh mới",
+      "title": "Mỗi tối một tấm hình",
       "leadIn": "Trên mạng có hai câu chuyện về chị Thư. Người ta nói chị ôm tiền bỏ trốn. Còn chồng chị vẫn đăng giấy tìm vợ mỗi năm. Tôi đã nhắn cho anh ngay trong đêm. Hai tối sau, máy lại hiện thêm hai tấm ảnh. Tôi phải xem trong máy còn gì, rồi tìm hiểu vì sao chị bỏ đi.",
       "goals": [
         "Ai đang bị tố lấy tiền, và tiền đi đâu?",
@@ -1121,213 +1132,492 @@
       "tasks": [
         {
           "id": "t0-1",
-          "type": "choice",
-          "question": "Sau khi vào tài khoản của Thư, 1,26 tỷ đồng tiền cọc đi đâu?",
-          "options": [
-            {
-              "id": "a",
-              "label": "Được chuyển dần sang tài khoản của Phong"
-            },
-            {
-              "id": "b",
-              "label": "Được rút tiền mặt sáu lần, mỗi lần bằng nhau"
-            },
-            {
-              "id": "c",
-              "label": "Được chuyển một lần cho Vy tối 11/11/2025"
-            },
-            {
-              "id": "d",
-              "label": "Vẫn còn nằm nguyên trong tài khoản của Thư"
-            }
-          ],
-          "answer": "b",
-          "explain": "Sáu lần rút, mỗi lần 210 triệu, cộng lại đúng 1,26 tỷ. Sao kê không cho biết ai cầm số tiền mặt đó.",
-          "wrongMessage": "Chưa khớp sao kê. Xem những dòng có số âm lớn.",
+          "type": "fill",
+          "question": "Tiền cọc của mười bốn nhà rời tài khoản chị Thư mấy lần, và lần cuối là ngày nào?",
+          "explain": "Sáu lần rút tại quầy, mỗi lần 210 triệu, cộng lại đúng 1,26 tỷ. Lần cuối là 20/10/2025. Khoản cho Vy và mấy lần rút ở cây ATM là chuyện khác. Sao kê không cho biết ai cầm số tiền mặt đó.",
+          "wrongMessage": "Có một ô chưa khớp sao kê. Không phải khoản trừ nào cũng là tiền cọc.",
           "hints": [
             {
               "via": "chat",
               "person": "nv02",
-              "ask": "Anh ơi, ứng dụng ngân hàng của chị Thư hỏi ngày sinh. Chị sinh ngày mấy vậy anh?",
+              "ask": "Sinh nhật chị Thư anh hay làm gì",
               "reply": [
-                "năm nào tới bữa đó anh cũng nhắn nó một câu. em lướt lại tin nhắn cũ là thấy",
-                "còn năm sinh thì anh ghi trên trang tìm người đó"
+                "nấu cháo. năm nào sáng sớm anh cũng nhắn nó một câu",
+                "năm nay cũng nhắn. mà có ai đọc đâu"
+              ],
+              "about": [
+                "sinh nhat",
+                "ngay sinh",
+                "sinh ngay",
+                "sinh nam",
+                "bao nhieu tuoi"
               ]
             },
             {
               "via": "search",
-              "query": "cách đọc sao kê ngân hàng nhiều dòng",
-              "title": "Đọc sao kê sao cho ra tiền đi đâu?",
+              "query": "đọc sao kê ngân hàng dài quá",
+              "title": "Sao kê mấy trang, coi sao cho lẹ?",
               "answers": [
                 [
                   "Kế toán quê",
-                  "Gạch hết mấy dòng lương trước. Sau đó gom những lần rút có cùng số tiền lại mà cộng."
+                  "Đừng cộng hết mấy dòng trừ. Tiền chợ, tiền nhà bỏ qua, coi cái nào to mà lặp lại y chang."
                 ],
                 [
                   "Mai Trần",
-                  "So tổng tiền vô với tổng tiền rút. Bằng nhau thì tiền không nằm lại trong tài khoản đâu."
+                  "Nhớ coi tiền vô với tiền ra có bằng nhau không. Tui từng phát hiện một vụ kiểu đó."
                 ]
               ]
             }
-          ]
-        },
-        {
-          "id": "t0-2",
-          "type": "fill",
-          "question": "Điện thoại của Thư từng bị theo dõi vị trí. Ai thêm nó vào ứng dụng theo dõi, và Thư gỡ ngày nào?",
+          ],
           "fields": [
             {
-              "id": "nguoi",
-              "label": "Người thêm máy",
-              "placeholder": "Họ tên",
+              "id": "lan",
+              "label": "Số lần",
+              "placeholder": "Một con số",
               "accept": [
-                "Đặng Văn Phong",
-                "Phong",
-                "Văn Phong",
-                "anh Phong",
-                "chồng Thư"
+                "6",
+                "6 lần",
+                "sáu",
+                "sáu lần"
               ],
               "match": "exact"
             },
             {
               "id": "ngay",
-              "label": "Ngày Thư gỡ",
+              "label": "Lần cuối",
               "placeholder": "ngày/tháng/năm",
               "accept": [
-                "05/11/2025",
-                "5/11/2025",
-                "05/11",
-                "5/11"
+                "20/10/2025",
+                "20/10"
               ],
               "match": "exact"
             }
-          ],
-          "explain": "Phong thêm điện thoại của vợ vào ứng dụng ngày 12/09. Thư phát hiện và gỡ tối 05/11, một tuần trước khi mất tích.",
-          "wrongMessage": "Có một ô chưa đúng. Hộp thư ghi cả tên người thêm lẫn ngày gỡ.",
+          ]
+        },
+        {
+          "id": "t0-2",
+          "type": "choice",
+          "question": "Tối 05/11/2025, giữa hai vợ chồng có chuyện gì?",
+          "explain": "Ngày 12/09 anh Phong thêm điện thoại của vợ vào nhóm “Nhà mình”, cứ mười phút báo vị trí một lần. Tối 05/11 chị gỡ. Chuyện cái cửa là 28/10, chuyện cái tay là 03/11.",
+          "wrongMessage": "Chuyện đó có thật, hoặc gần như thật, nhưng không phải tối 05/11.",
           "hints": [
             {
               "via": "chat",
               "person": "nv06",
-              "ask": "Anh ơi, điện thoại bị gắn ứng dụng theo dõi vị trí thì chủ máy có biết hông anh?",
+              "ask": "Mấy ứng dụng theo dõi vị trí là sao anh",
               "reply": [
-                "Có chớ em. Mấy ứng dụng đó thêm máy hay gỡ máy gì cũng gửi thư báo",
-                "Em coi trong hộp thư là ra ai thêm, ngày nào gỡ"
+                "Thì cài vô máy người ta rồi ngồi nhà coi thôi",
+                "Mà hông lén được đâu. Thêm máy hay gỡ máy gì nó cũng gửi thư cho chủ máy hết"
+              ],
+              "about": [
+                "theo doi",
+                "dinh vi",
+                "vi tri"
               ]
             },
             {
               "via": "search",
-              "query": "ứng dụng theo dõi gia đình gỡ ngày nào",
-              "title": "Xem lại lịch sử thêm và gỡ máy trong ứng dụng gia đình",
+              "query": "gỡ máy khỏi nhóm gia đình",
+              "title": "Gỡ máy khỏi nhóm gia đình thì người kia có biết không?",
               "answers": [
                 [
                   "Út Tech",
-                  "Có hai thư: một thư lúc thêm máy, một thư lúc gỡ máy. Tên người thêm nằm trong thư đầu."
+                  "Có nha, nó gửi thư báo. Hồi lúc mới thêm vô cũng có một cái, ghi rõ ai thêm."
+                ],
+                [
+                  "Mẹ Bắp",
+                  "Hèn chi bữa tui gỡ cái ổng hỏi liền."
                 ]
               ]
+            },
+            {
+              "via": "chat",
+              "person": "nv02",
+              "ask": "Hồi mới cưới anh chị ở đâu vậy anh",
+              "reply": [
+                "thuê căn nhà trong hẻm. năm đó nước vô, hai đứa ngủ ghế bố cả tuần",
+                "nó có lấy bút chì gạch lên tường. hình chắc còn trong máy đó"
+              ],
+              "about": [
+                "moi cuoi",
+                "ghe bo",
+                "nha thue",
+                "hem"
+              ]
             }
-          ]
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "Chị khóa cửa nhà tắm nói điện thoại, anh đứng ngoài"
+            },
+            {
+              "id": "b",
+              "label": "Anh thấy tay chị sưng, hỏi mà chị không nói thật"
+            },
+            {
+              "id": "c",
+              "label": "Chị gỡ một thứ anh từng bỏ vô điện thoại của chị"
+            },
+            {
+              "id": "d",
+              "label": "Chị nhắn cho anh là muốn nghỉ làm ở trung tâm"
+            }
+          ],
+          "answer": "c",
+          "wrongFeedback": {
+            "a": "Chuyện cánh cửa có thật, nhưng thợ tới sửa từ tháng 10 rồi.",
+            "b": "Bữa anh hỏi tới cái tay là bữa khác, trước đó mấy ngày.",
+            "d": "Chị có tính nghỉ, mà chỉ viết cho mình đọc. Coi lại ngày."
+          }
         },
         {
           "id": "t0-3",
           "type": "confront",
           "person": "nv02",
-          "question": "Phong nói chưa thật ở đâu? Chọn một tài liệu bác câu này.",
+          "question": "Anh Phong nhắn vậy. Thứ gì trong máy nói khác?",
           "statements": [
             {
               "text": "Vợ chồng tui đâu có chuyện gì hết.",
               "source": "Tin nhắn với Yên",
               "answer": [
                 "ev008",
-                "ev009"
+                "ev009",
+                "ev004"
               ],
-              "explain": "Anh theo dõi vợ suốt gần hai tháng, và từng đạp hư một cánh cửa trong lúc cãi nhau.",
-              "wrongMessage": "Tài liệu này chưa bác được câu anh nói. Tìm thứ cho thấy hai người đang có chuyện.",
+              "explain": "Anh xem được vợ ở đâu suốt gần hai tháng, từng làm hư cánh cửa nhà tắm, và sáng 14/11 chính anh nhắn “anh sai rồi”.",
+              "wrongMessage": "Cái này chưa đủ để nói anh giấu chuyện.",
               "hints": [
                 {
                   "via": "chat",
                   "person": "nv06",
-                  "ask": "Anh ơi, máy cũ mà có mấy mục khóa riêng thì người ta hay cất gì trong đó vậy anh?",
+                  "ask": "Người ta hay giấu gì trong laptop vậy anh",
                   "reply": [
-                    "Thư từ với ghi chú chớ gì em",
-                    "Cái gì hông muốn người trong nhà đọc thì mới khóa. Muốn biết thiệt thì coi mấy chỗ đó trước"
+                    "Hỏi gì kỳ vậy em",
+                    "Máy khách đem tới thì anh thấy nhật ký với thư từ hoài. Viết cho mình đọc thì người ta mới nói thiệt"
+                  ],
+                  "about": [
+                    "ghi chu",
+                    "nhat ky",
+                    "giau gi",
+                    "khoa rieng"
                   ]
                 },
                 {
                   "via": "search",
-                  "query": "làm sao biết vợ chồng có chuyện hay không",
-                  "title": "Nhà ngoài êm ấm, bên trong thì sao?",
+                  "query": "vợ chồng êm ấm mà sao bỏ đi",
+                  "title": "Hàng xóm ai cũng khen, sao chị ấy vẫn bỏ đi?",
                   "answers": [
                     [
-                      "Chị Hạnh tâm sự",
-                      "Đừng nghe kể. Coi có ai lén theo dõi ai không, trong nhà có đồ gì bị đập hư không."
+                      "Chị Hạnh",
+                      "Hỏi người ở lại thì lúc nào cũng nghe câu hông có gì. Tui đọc được cuốn sổ của em tui mới biết trong nhà có bữa đập đồ."
                     ],
                     [
                       "Người qua đường",
-                      "Người ta nói dối với người lạ, chớ ít ai nói dối trong sổ ghi chú của mình."
+                      "Chuyện nhà người ta, có khi hàng xóm biết sau cùng."
                     ]
                   ]
+                },
+                {
+                  "via": "chat",
+                  "person": "nv02",
+                  "ask": "Chị Thư hay kêu anh bằng gì vậy anh",
+                  "reply": [
+                    "kêu Mập. mà em ngó anh coi có mập đâu",
+                    "hỏi hoài sao kêu vậy nó cũng hông nói"
+                  ],
+                  "about": [
+                    "keu anh",
+                    "biet danh",
+                    "ten o nha",
+                    "map"
+                  ]
                 }
-              ]
+              ],
+              "wrongFeedback": {
+                "ev006": "Đó là lời anh kể. Cần một thứ không phải do anh kể ra.",
+                "ev001": "Giấy tìm người có thể thiếu chuyện này chuyện kia, nhưng chưa cho thấy hai người giận nhau.",
+                "ev003": "Hình cũ thì lúc nào cũng vui."
+              }
             }
           ],
-          "explain": "Anh theo dõi vợ suốt gần hai tháng, và từng đạp hư một cánh cửa trong lúc cãi nhau.",
-          "wrongMessage": "Tài liệu này chưa bác được câu anh nói. Tìm thứ cho thấy hai người đang có chuyện."
+          "explain": "Anh xem được vợ ở đâu suốt gần hai tháng, từng làm hư cánh cửa nhà tắm, và sáng 14/11 chính anh nhắn “anh sai rồi”.",
+          "wrongMessage": "Cái này chưa đủ để nói anh giấu chuyện."
         },
         {
           "id": "t0-4",
           "type": "verdict",
-          "question": "Với những gì đang có trong máy, tôi chắc được tới đâu? Đóng dấu từng câu.",
+          "question": "Tới giờ này, tôi dám chắc được những gì? Đóng dấu từng câu.",
           "claims": [
             {
               "id": "c1",
-              "text": "Thư đã rút hết tiền cọc ra khỏi tài khoản.",
+              "text": "Từ ngày 20/10/2025, tài khoản của Thư không còn đồng tiền cọc nào.",
               "answer": "proven"
             },
             {
               "id": "c2",
-              "text": "Thư đang giữ số tiền đó.",
+              "text": "Thư cất số tiền mặt đó ở một chỗ khác.",
               "answer": "unproven"
             },
             {
               "id": "c3",
-              "text": "Phong từng theo dõi Thư đi đâu.",
-              "answer": "proven"
+              "text": "Sau đêm vỡ đê, Thư vẫn còn lấy tiền từ tài khoản này.",
+              "answer": "refuted"
             },
             {
               "id": "c4",
               "text": "Phong làm Thư bầm tay.",
               "answer": "unproven"
+            },
+            {
+              "id": "c5",
+              "text": "Giấy tìm người đã ghi hết những gì anh Phong biết về đêm đó.",
+              "answer": "refuted"
             }
           ],
-          "explain": "Sổ ghi chú có ảnh cổ tay bầm, nhưng không nói vì sao. Rút tiền cũng không có nghĩa là giữ tiền.",
-          "wrongMessage": "Có câu bạn đang tin hơi sớm. Hỏi lại: máy có ghi điều đó, hay bạn đang đoán?",
+          "explain": "Sao kê đứng yên từ sau 11/11/2025, và rút tiền không có nghĩa là giữ tiền. Sổ ghi chú có hình cổ tay bầm, nhưng không nói vì sao. Còn anh Phong biết vợ nhắn đang ở trung tâm, sáng 13/11 anh chạy tới đó thì cửa mở, không có ai. Giấy tìm người không nhắc chuyện này.",
+          "wrongMessage": "Có câu bạn đang tin hơi sớm, hoặc ngờ hơi quá.",
           "hints": [
             {
               "via": "chat",
               "person": "nv02",
-              "ask": "Anh ơi, hồi đó tay chị Thư sưng, anh có biết vì sao hông?",
+              "ask": "Hồi đó tay chị Thư bị sao vậy anh",
               "reply": [
                 "nó nói té. anh hỏi hoài nó cũng nói vậy",
-                "anh hông tin. mà anh cũng hông tận mắt thấy cái gì"
+                "anh hông tin. mà anh cũng đâu có thấy tận mắt"
+              ],
+              "about": [
+                "tay thu",
+                "tay sung",
+                "bam tim",
+                "vet bam",
+                "co tay",
+                "cai tay"
               ]
             },
             {
               "via": "search",
-              "query": "chắc chắn khác với suy đoán chỗ nào",
-              "title": "Khi nào thì được nói là chắc?",
+              "query": "thấy vết bầm có kết luận được không",
+              "title": "Thấy vết bầm thì nói chắc được điều gì?",
               "answers": [
                 [
                   "Thầy Bảy",
-                  "Có giấy tờ ghi thẳng ra thì mới gọi là chắc. Thấy vết thương mà không chỗ nào ghi ai gây ra thì vẫn là chưa biết."
+                  "Nói chắc được là có vết bầm. Còn ai làm, vì sao, mà không chỗ nào ghi thì phải để đó, đừng đoán giùm người ta."
                 ]
               ]
             }
-          ]
+          ],
+          "wrongFeedback": {
+            "c5": "So giấy tìm người với tin anh nhắn cho vợ sáng 13/11.",
+            "c4": "Có vết bầm, có người ghen. Mà có chỗ nào ghi ai làm chưa?",
+            "c2": "Tiền đã rút ra. Sau đó nó đi đâu thì sao kê có biết không?"
+          }
         }
       ],
-      "outro": "Anh Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng cài ứng dụng theo dõi vợ, từng đạp hư một cánh cửa. Có vẻ chị Thư không trốn vì tiền.",
+      "outro": "Anh Phong nói nhà anh êm ấm. Chiếc máy nói khác: anh từng xem vợ đi đâu mỗi ngày, từng làm hư một cánh cửa. Sáng 13/11 anh còn tới trung tâm, mà không kể với ai.",
       "explain": "Ba ngày nay, tôi đã kể cho anh nghe từng tấm ảnh.",
-      "wrongMessage": "Chưa khớp. Đọc lại những gì còn trong máy."
+      "wrongMessage": "Chưa khớp. Đọc lại những gì còn trong máy.",
+      "film": [
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Tên đó tôi thấy hoài. Cái giấy dán ở cột điện đầu hẻm, đi ngang bao nhiêu lần mà chưa bữa nào đứng lại đọc.",
+          "set": {
+            "near": [
+              [
+                0.76,
+                0.5,
+                0.17,
+                0.75
+              ]
+            ],
+            "sway": [
+              [
+                0.35,
+                0.1,
+                0.13,
+                0.16,
+                0.0022,
+                0.001
+              ],
+              [
+                0.855,
+                0.6,
+                0.05,
+                0.09,
+                0.0016,
+                0.0012
+              ],
+              [
+                0.05,
+                0.12,
+                0.1,
+                0.12,
+                0.0014,
+                0.0006
+              ]
+            ],
+            "water": [
+              0.47,
+              0.44,
+              0.52,
+              0.78
+            ]
+          },
+          "shot": [
+            0.42,
+            0.5,
+            1.04,
+            0.72,
+            0.36,
+            1.75
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Tôi nhắn cho anh Phong, chồng chị, số ghi dưới giấy. Anh gọi lại liền, ba cuộc.",
+          "at": "05/12/2026 21:44",
+          "person": "nv02",
+          "messages": [
+            {
+              "me": "Nãy 21:14 nó hiện ra tấm hình này"
+            },
+            {
+              "missed": 3
+            },
+            "em nghe máy dùm",
+            "hình đó ở đâu ra"
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Tôi chưa dám bắt máy. Tôi mở tin nhắn của chị Thư trước, chưa ai đăng xuất. Có mỗi một khung, lưu tên Mập.",
+          "at": "05/12/2026 21:52",
+          "act": [
+            {
+              "click": "Tin nhắn"
+            },
+            {
+              "wait": 500
+            },
+            {
+              "click": "Mập"
+            },
+            {
+              "look": "window"
+            }
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Hộp thư, sổ ghi chú, ngân hàng thì cái nào cũng đòi mật khẩu. Đồ riêng của người ta. Tôi ngồi nhìn một hồi, rồi bấm Quên mật khẩu.",
+          "at": "05/12/2026 21:58",
+          "act": [
+            {
+              "click": "Thư"
+            },
+            {
+              "click": "Ngân hàng"
+            },
+            {
+              "click": "Ghi chú"
+            },
+            {
+              "look": "window"
+            },
+            {
+              "wait": 1500
+            },
+            {
+              "click": "Quên mật khẩu"
+            },
+            {
+              "wait": 1100
+            },
+            {
+              "toast": {
+                "app": "mail",
+                "title": "Sổ Ghi Chú",
+                "text": "Gợi ý mật khẩu của bạn"
+              }
+            },
+            {
+              "look": "desk"
+            }
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Tới lúc nghe máy, anh nói tới khuya. Dưới giấy còn số của Vy, em gái chị. Anh biểu khoan gọi, Vy đang giận anh.",
+          "at": "05/12/2026 22:06",
+          "act": [
+            {
+              "lens": {
+                "to": "05/12/2026 23:09",
+                "person": "nv02"
+              }
+            },
+            {
+              "contact": {
+                "person": "nv05",
+                "role": "Em gái chị Thư",
+                "phone": "0900 000 025",
+                "held": "Khoan gọi"
+              }
+            }
+          ]
+        },
+        {
+          "scene": "photo",
+          "speaker": "Hải Yên",
+          "text": "Tối sau, tôi đang ăn mì thì máy lại kêu.",
+          "at": "06/12/2026 21:30",
+          "evidence": "ev027",
+          "photo": 1
+        },
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Chiều mùng bảy, tôi gặp anh Phong ở quán Hiên Mưa. Anh ít nói, cứ nhìn cái máy hoài. Tôi chụp đại một tấm góc quán, rồi quên luôn.",
+          "shot": [
+            0.6,
+            0.32,
+            1.75,
+            0.46,
+            0.42,
+            1.12
+          ],
+          "at": "07/12/2026 16:05",
+          "place": 5,
+          "snap": 7300
+        },
+        {
+          "scene": "photo",
+          "speaker": "Hải Yên",
+          "text": "Tối đó, lại thêm một tấm.",
+          "at": "07/12/2026 21:08",
+          "evidence": "ev027",
+          "photo": 2
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Người ta nói chị ôm tiền đi trốn. Vậy mà hình cứ về đều đều, như ai đó đang đi chơi.",
+          "at": "07/12/2026 21:35",
+          "act": [
+            {
+              "click": "Ảnh"
+            },
+            {
+              "look": "desk"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "stage-1",
@@ -1342,175 +1632,292 @@
         {
           "id": "t1-1",
           "type": "choice",
-          "question": "Vết bầm trên tay Thư do đâu?",
+          "question": "Cổ tay chị Thư bầm hồi đầu tháng 11/2025 là do đâu?",
           "options": [
             {
               "id": "a",
-              "label": "Phong nắm tay chị quá mạnh trong lúc cãi nhau"
+              "label": "Anh Phong làm chị đau, đúng bữa cái cửa nhà tắm bị hư"
             },
             {
               "id": "b",
-              "label": "Chị ngã ở cầu thang nhà kho nơi làm việc"
+              "label": "Chị bị té xe lúc đi chung với anh Toàn"
             },
             {
               "id": "c",
-              "label": "Chị té xe trên đường từ quán về nhà thuê"
+              "label": "Phòng khám ghi không rõ, chị cũng không chịu nói"
             },
             {
               "id": "d",
-              "label": "Chị bị kẹt tay lúc dọn đồ trong đêm vỡ đê"
+              "label": "Chị trượt chân ở cầu thang nhà kho chỗ làm"
             }
           ],
-          "answer": "b",
-          "explain": "Phiếu khám ngày 02/11/2025 ghi rõ chỗ ngã. Tay sưng nên chị tháo nhẫn, không phải vì bỏ chồng.",
-          "wrongMessage": "Chưa đúng. Có một tờ giấy ghi nguyên nhân, viết trước đêm vỡ đê mười ngày.",
+          "answer": "d",
+          "explain": "Ngày 02/11/2025 chị khiêng thùng hồ sơ, trượt chân ở cầu thang nhà kho, chống tay trái xuống nền. Ngón tay sưng nên phòng khám phải tháo nhẫn cưới. Người đưa chị đi khám là anh Toàn. Vậy là chị nói té, và đúng là té.",
+          "wrongMessage": "Chưa đúng. Có một tờ giấy ghi rõ, ở chỗ ít ai đọc tới.",
           "hints": [
             {
               "via": "chat",
               "person": "nv03",
-              "ask": "Chị ơi, hồi chị Thư đau tay, chị ấy có đi khám ở đâu hông chị?",
+              "ask": "Chị Thư có đi khám cái tay hông chị",
               "reply": [
-                "Có đi khám chớ cưng, giấy tờ nó cất đâu trong máy á",
-                "Mà coi chi mấy thứ đó cho buồn. Nghe chị, hỏi thằng Phong là ra"
+                "Có đi chớ cưng",
+                "Giấy tờ nó hay cất trong máy á. Mà coi chi cho buồn, hỏi thằng Phong là ra"
+              ],
+              "about": [
+                "kham",
+                "bac si",
+                "cai tay",
+                "tay thu",
+                "bam tim",
+                "vet bam"
               ]
             },
             {
               "via": "search",
-              "query": "phiếu khám ghi nguyên nhân bị thương ở đâu",
-              "title": "Đọc phiếu khám, dòng nào nói vì sao bị thương?",
+              "query": "phiếu khám bệnh đọc chỗ nào trước",
+              "title": "Đi khám về cầm tờ phiếu mà đọc không hiểu",
               "answers": [
                 [
-                  "Điều dưỡng Sương",
-                  "Dòng “Lý do tới khám”. Người bệnh kể sao thì ghi vậy. Nhớ đọc luôn chữ viết tay ở góc phiếu."
+                  "Điều dưỡng Nga",
+                  "Mấy dòng đầu là người bệnh khai. Còn làm gì cho người ta thì nằm ở phần xử trí, chữ dày đặc nên ai cũng bỏ qua."
                 ]
               ]
             }
-          ]
+          ],
+          "wrongFeedback": {
+            "a": "Cánh cửa hư từ cuối tháng 10. Coi lại ngày chị đi khám.",
+            "b": "Anh Toàn có tên trên một tờ giấy bữa đó. Mà với vai gì?",
+            "c": "Có ghi. Coi phần lý do tới khám."
+          }
         },
         {
           "id": "t1-2",
           "type": "confront",
           "person": "nv03",
-          "question": "Chị Lệ nói về tối 12/11/2025. Chọn một tài liệu bác câu này.",
+          "question": "Chị Lệ nghe nói vậy, còn anh Phong nói tối đó anh đi trực. Thứ gì phân xử được?",
           "statements": [
             {
-              "text": "Tối đó thằng Phong ở nhà với nó suốt chớ đâu.",
+              "text": "Chị nghe nói tối đó thằng Phong ở nhà với nó mà.",
               "source": "Tin nhắn với Yên",
               "answer": [
                 "ev013",
-                "ev004",
-                "ev001"
+                "ev004"
               ],
-              "explain": "Phong đi cứu hộ từ 18:30 tới 02:00. Còn Thư 19:05 nhắn là đang ở trung tâm. Hai người không ở cùng nhau.",
+              "explain": "Sổ trực có tên anh Phong từ 18:30 tới 02:00, có người đi cùng ký. Tin trong máy chị Thư cũng vậy: anh chạy thẳng qua phường, còn chị 19:05 ở trung tâm. Chuyện chị Lệ nghe là chuyện đồn.",
               "wrongMessage": "Tài liệu này không nói tối đó Phong hay Thư ở đâu.",
               "hints": [
                 {
                   "via": "chat",
                   "person": "nv06",
-                  "ask": "Anh Khôi ơi, đêm vỡ đê có ai đi cứu người hông anh?",
+                  "ask": "Đêm vỡ đê có ai đi cứu người hông anh",
                   "reply": [
-                    "Có mấy ông chạy vỏ lãi tới khuya luôn á",
-                    "Phường có đăng cuốn sổ trực, ai đi giờ nào ghi hết. Em lên mạng kiếm là có"
+                    "Có, mấy ông chạy vỏ lãi tới gần sáng",
+                    "Sau đó phường có đăng lời cảm ơn á, ai chạy chuyến nào ghi đủ. Có thằng bạn anh trong đó nè"
+                  ],
+                  "about": [
+                    "cuu nguoi",
+                    "cuu ho",
+                    "vo lai"
                   ]
                 },
                 {
                   "via": "search",
-                  "query": "đêm vỡ đê 12/11 ai ở đâu",
-                  "title": "Đêm vỡ đê, muốn biết một người ở đâu thì coi gì?",
+                  "query": "cứu hộ đêm vỡ đê Long Thủy",
+                  "title": "Ai còn giữ danh sách mấy anh cứu hộ đêm vỡ đê?",
                   "answers": [
                     [
                       "Tổ trưởng khóm 4",
-                      "Sổ trực cứu hộ của phường ghi từng chuyến, từng giờ, có tên cả người lái."
+                      "Trang tin của phường có đăng á. Đi chuyến nào, mấy giờ, ai cầm lái đều có."
                     ],
                     [
                       "Bảy Lành",
-                      "Tin nhắn tối đó cũng có giờ hết mà."
+                      "Tối đó chồng tui đi miết, nhắn về được có một tin."
                     ]
                   ]
                 }
-              ]
+              ],
+              "wrongFeedback": {
+                "ev006": "Đó là lời anh Phong kể với tôi. Cần thứ gì có từ đêm đó.",
+                "ev010": "Đây là chính câu chị Lệ nói.",
+                "ev001": "Giấy này do chính anh Phong viết. Cần thứ người khác ghi, hoặc có sẵn từ đêm đó."
+              }
             }
           ],
-          "explain": "Phong đi cứu hộ từ 18:30 tới 02:00. Còn Thư 19:05 nhắn là đang ở trung tâm. Hai người không ở cùng nhau.",
+          "explain": "Sổ trực có tên anh Phong từ 18:30 tới 02:00, có người đi cùng ký. Tin trong máy chị Thư cũng vậy: anh chạy thẳng qua phường, còn chị 19:05 ở trung tâm. Chuyện chị Lệ nghe là chuyện đồn.",
           "wrongMessage": "Tài liệu này không nói tối đó Phong hay Thư ở đâu."
         },
         {
           "id": "t1-3",
           "type": "choice",
-          "question": "Tấm ảnh quán Hiên Mưa hiện lên đêm 09/12/2026 được chụp lúc nào?",
+          "question": "Tấm hình góc quán hiện lên tối 09/12/2026 được chụp hồi nào?",
           "options": [
             {
               "id": "a",
-              "label": "Sau ngày 07/12/2026, khi Yên đã tới quán"
+              "label": "Ngày 03/12/2026, đúng như ngày ghi trong tệp"
             },
             {
               "id": "b",
-              "label": "Trong năm 2026, trước khi Yên mua máy"
+              "label": "Tối 09/12/2026, ngay trước khi gửi vô máy"
             },
             {
               "id": "c",
-              "label": "Trước tối 12/11/2025, khi đê chưa vỡ"
+              "label": "Trước tháng 11/2025, dù tệp ghi ngày khác"
             },
             {
               "id": "d",
-              "label": "Ngay trong đêm vỡ đê, lúc nước đang lên"
+              "label": "Giữa năm 2026, sau khi quán sơn lại tường"
             }
           ],
           "answer": "c",
-          "explain": "Tường trong ảnh chưa có vệt bùn, chưa có tấm bảng ghi mực nước, giá cà phê cũng là giá cũ. Ngày trên ảnh chỉ là ngày đồng bộ.",
-          "wrongMessage": "Đừng nhìn ngày đồng bộ. Đặt hai tấm chụp cùng một góc tường cạnh nhau.",
+          "explain": "Tường trong ảnh chưa có vệt bùn, chưa có tấm bảng ghi mực nước, giá cà phê cũng là giá cũ. Ngày trong tệp là ngày anh Khôi chép dữ liệu, không phải ngày chụp.",
+          "wrongMessage": "Chưa khớp. Bạn từng thấy góc quán này ở một tấm khác.",
           "hints": [
             {
               "via": "chat",
               "person": "nv06",
-              "ask": "Anh Khôi ơi, hình anh chép qua chép lại thì ngày chụp còn đúng hông anh?",
+              "ask": "Ngày ghi trên tệp ảnh có tin được hông anh",
               "reply": [
-                "Hông đâu em. Chép xong là tệp nào cũng ăn theo ngày anh làm",
-                "Muốn biết chụp hồi nào thì nhìn mấy thứ trong hình kìa, đừng tin ngày"
+                "Tin gì nổi em. Anh chép một cái là nó nhảy ngày hết trơn",
+                "Thà ngó mấy thứ lọt vô hình còn chắc ăn hơn"
+              ],
+              "about": [
+                "ngay chup",
+                "ngay ghi",
+                "chup hoi nao",
+                "chup luc nao",
+                "hien mua",
+                "ngay anh"
               ]
             },
             {
               "via": "search",
-              "query": "quán Hiên Mưa sau đêm vỡ đê",
-              "title": "Hiên Mưa bây giờ khác gì hồi trước?",
+              "query": "quán Hiên Mưa Long Thủy",
+              "title": "Hiên Mưa dạo này còn mở không mọi người?",
               "answers": [
                 [
                   "Khách quen",
-                  "Chủ quán để nguyên vệt bùn trên tường, treo thêm tấm bảng nhỏ. Giá nước cũng đổi rồi."
+                  "Còn. Hồi giữa năm nghe chủ tính sơn lại mà rồi thôi, để nguyên vậy. Ly cà phê thì lên giá rồi."
                 ],
                 [
                   "Nhi Nhi",
-                  "Ai có hình cũ đem ra so cạnh hình mới là thấy liền."
+                  "Tui còn hình hồi chưa lụt, coi lại thấy khác dữ lắm."
                 ]
               ]
             }
-          ]
+          ],
+          "wrongFeedback": {
+            "a": "Ngày 03/12 anh Khôi đang làm gì với chiếc điện thoại đó?",
+            "d": "Có người nói quán tính sơn lại rồi thôi. Để hai tấm cạnh nhau coi."
+          }
         },
         {
           "id": "t1-4",
           "type": "person",
-          "question": "Ai đang giữ điện thoại của Thư?",
+          "question": "Mấy tấm hình mỗi tối đang từ tay ai gửi vô?",
           "answer": "nv04",
-          "explain": "Khôi kể chính Toàn mang chiếc điện thoại chết máy tới cứu, rồi mang về ngày 03/12/2026.",
-          "wrongMessage": "Chưa phải. Hỏi người đã sửa chiếc điện thoại.",
+          "explain": "Người đem chiếc điện thoại chết tới cứu là tài xế của trung tâm, lấy máy về ngày 03/12/2026. Hai hôm sau tấm đầu tiên hiện lên. Đơn tố cáo và phiếu khám ghi tên anh: Lê Hữu Toàn.",
+          "wrongMessage": "Chưa phải. Có người từng cầm chiếc điện thoại đó trên tay. Ghép lời kể với giấy tờ.",
           "hints": [
             {
               "via": "chat",
               "person": "nv06",
-              "ask": "Vậy cái điện thoại anh cứu xong, ai tới lấy về vậy anh?",
+              "ask": "Rồi cái điện thoại đó giờ ai giữ anh",
               "reply": [
-                "Anh kể ở trên rồi đó em. Ổng lấy liền bữa đó",
-                "Đọc lại khúc anh nói cái điện thoại đóng bùn là ra tên"
+                "Thì cái ông đem sửa chớ ai",
+                "Ổng đứng chờ lấy liền mà. Tên gì anh hông hỏi, biết có lái xe cho trung tâm đó thôi"
+              ],
+              "about": [
+                "dien thoai",
+                "ai giu"
               ]
             },
             {
               "via": "search",
-              "query": "điện thoại ngâm nước hơn một năm có tự mở lên được không",
+              "query": "điện thoại chết lâu tự nhiên gửi ảnh",
               "title": "Điện thoại chết hơn năm trời tự nhiên gửi ảnh?",
               "answers": [
                 [
                   "Thợ máy Cần Thơ",
-                  "Không tự sống lại đâu. Phải có người đem đi thay pin, chép dữ liệu. Ai đem đi sửa thì người đó đang giữ."
+                  "Máy chết cả năm thì hông tự sống dậy đâu bạn. Phải có người thay pin cho nó rồi mới lên mạng được."
+                ],
+                [
+                  "Tám Đèn",
+                  "Nghe ớn vậy trời."
+                ]
+              ]
+            }
+          ],
+          "wrongFeedback": {
+            "nv06": "Anh Khôi chỉ cứu máy rồi trả lại, bữa 03/12."
+          }
+        },
+        {
+          "id": "t1-5",
+          "type": "verdict",
+          "question": "Sáu ngày rồi. Tôi dám chắc được những gì? Đóng dấu từng câu.",
+          "claims": [
+            {
+              "id": "c1",
+              "text": "Lúc Thư nhắn tin cuối cho Phong, hai người không ở cùng một chỗ.",
+              "answer": "proven"
+            },
+            {
+              "id": "c2",
+              "text": "Sau đêm vỡ đê, Thư vẫn còn sống ở đâu đó.",
+              "answer": "unproven"
+            },
+            {
+              "id": "c3",
+              "text": "Vết bầm trên tay Thư là do Phong.",
+              "answer": "refuted"
+            },
+            {
+              "id": "c4",
+              "text": "Thư và anh Toàn có tình cảm riêng.",
+              "answer": "unproven"
+            },
+            {
+              "id": "c5",
+              "text": "Đêm vỡ đê, anh Toàn lấy xe đi một mình tới khuya.",
+              "answer": "unproven"
+            }
+          ],
+          "explain": "Phong ở trên vỏ lãi, Thư ở trung tâm. Vết bầm là do té ở kho. Chuyện anh Toàn với chị Thư, chuyện anh lấy xe đi đêm đó, tôi mới nghe một phía. Còn chuyện Thư còn sống, tôi tin vì mấy tấm hình. Mà tấm quán nước là hình cũ.",
+          "wrongMessage": "Có câu bạn đang tin theo lời kể, chưa theo giấy tờ.",
+          "wrongFeedback": {
+            "c2": "Thứ gì cho thấy Thư còn sống sau 12/11? Hình thì coi lại hồi nào chụp. Tin nhắn thì ai cũng gõ được.",
+            "c4": "Chuyện này mới có một người viết ra, mà người đó cũng nói không dám kết luận.",
+            "c5": "Chuyện này mới có một người kể. Chưa có gì cho biết đêm đó chiếc xe ở đâu, trên xe có ai."
+          },
+          "hints": [
+            {
+              "via": "chat",
+              "person": "nv06",
+              "ask": "Đi chung xe hoài là có gì hông anh",
+              "reply": [
+                "Trời, chợ này ai mà hông bị đồn",
+                "Đi chung xe mà thành cặp thì anh cặp với cả xóm rồi em"
+              ],
+              "about": [
+                "di chung xe",
+                "tin don",
+                "cap voi",
+                "bi don",
+                "tinh cam"
+              ]
+            },
+            {
+              "via": "search",
+              "query": "ảnh cũ có chứng minh người ta còn sống không",
+              "title": "Có hình của người ta thì biết người ta còn sống không?",
+              "answers": [
+                [
+                  "Thầy Bảy",
+                  "Hình chỉ nói được là hồi chụp người ta còn đó. Phải biết chụp hồi nào đã."
+                ],
+                [
+                  "Mẹ Bắp",
+                  "Tin nhắn cũng vậy. Ai cầm máy thì người đó gõ."
                 ]
               ]
             }
@@ -1518,8 +1925,140 @@
         }
       ],
       "outro": "Bức tường trong ảnh sạch trơn. Ngoài đời, bức tường ấy có vệt bùn từ đêm vỡ đê. Những tấm ảnh \"mới\" đều chụp trước đêm đó. Còn anh Phong thì đi cứu người suốt đêm.",
-      "explain": "Tôi đã nghi sai người. Và từ đêm vỡ đê tới nay, chưa có gì cho thấy chị Thư còn sống.",
-      "wrongMessage": "Chưa khớp. So lại giờ và nơi chốn."
+      "explain": "Tôi đã nghi sai người. Vậy anh Toàn giữ điện thoại của chị làm gì, mà không nói với ai?",
+      "wrongMessage": "Chưa khớp. So lại giờ và nơi chốn.",
+      "film": [
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Cái cửa đó, anh Phong chưa từng kể với tôi. Sáng mười ba anh có chạy tới trung tâm, anh cũng không kể.",
+          "set": {
+            "near": [
+              [
+                0.04,
+                0.5,
+                0.07,
+                0.9
+              ]
+            ],
+            "sway": [
+              [
+                0.343,
+                0.42,
+                0.035,
+                0.12,
+                0.0022,
+                0.0004
+              ]
+            ],
+            "lamp": [
+              0.55,
+              0.095
+            ]
+          },
+          "shot": [
+            0.42,
+            0.5,
+            1.03,
+            0.62,
+            0.45,
+            1.95
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Vậy mà tấm nào hiện lên, tôi cũng gửi cho anh coi liền. Tối bữa coi hình biển, anh còn cảm ơn tôi.",
+          "at": "07/12/2026 21:11",
+          "person": "nv02",
+          "messages": [
+            "giờ còn đi biển được là còn sống",
+            "cảm ơn em"
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Sáng hôm sau, tôi nhắn cho người mà chị Thư kêu là chị Hai. Chị Lệ, giám đốc trung tâm Nắng Mai.",
+          "at": "08/12/2026 09:51",
+          "person": "nv03",
+          "messages": [
+            {
+              "me": "Chị là chị ruột của chị Thư hả chị?"
+            },
+            "Nó kêu chị là chị Hai từ hồi mới vô làm.",
+            "Cưng đừng cho thằng Phong biết nghen."
+          ]
+        },
+        {
+          "scene": "photo",
+          "speaker": "Hải Yên",
+          "text": "Hình vẫn về. Tối mùng tám, một ổ bánh kem.",
+          "at": "08/12/2026 21:20",
+          "evidence": "ev014",
+          "photo": 1
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Trưa mùng chín, chị Lệ gửi tôi tờ đơn chị nộp công an năm ngoái. Trong đó có một cái tên tôi chưa nghe bao giờ. Lê Hữu Toàn, tài xế của trung tâm.",
+          "at": "09/12/2026 13:41",
+          "act": [
+            {
+              "toast": {
+                "app": "chat",
+                "title": "Chị Lệ Nắng Mai",
+                "text": "Đã gửi cho bạn một tệp."
+              }
+            },
+            {
+              "open": "ev011"
+            },
+            {
+              "look": "window"
+            }
+          ]
+        },
+        {
+          "scene": "photo",
+          "speaker": "Hải Yên",
+          "text": "Tối đó, một góc quán. Tôi nhìn thấy quen mà không nhớ ở đâu. Tấm nào tôi cũng gửi cho chị Lệ.",
+          "at": "09/12/2026 21:11",
+          "evidence": "ev014",
+          "photo": 2
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Mùng mười, máy im ru. Tôi lục mấy cái tệp chị Thư cất, gặp một tờ phiếu khám. Trên trang của phường thì còn đăng sổ trực đêm vỡ đê.",
+          "at": "10/12/2026 21:30",
+          "act": [
+            {
+              "open": "ev012"
+            },
+            {
+              "blur": true
+            },
+            {
+              "open": "ev013"
+            }
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Rồi tôi hỏi thẳng anh Khôi, sao đồ của chị Thư còn nguyên trong máy. Vòng vo một hồi, anh mới chịu nói thiệt.",
+          "at": "11/12/2026 19:15",
+          "person": "nv06",
+          "messages": [
+            {
+              "me": "sao tài khoản của người ta còn nguyên vậy anh?"
+            },
+            "Ủa vậy hả em. Chắc sót chút xíu thôi á",
+            "Thôi anh nói thiệt nha."
+          ]
+        }
+      ]
     },
     {
       "id": "stage-2",
@@ -1532,30 +2071,67 @@
       ],
       "tasks": [
         {
-          "id": "t2-1",
-          "type": "person",
-          "question": "Ai đã nhận đủ 1,26 tỷ đồng tiền mặt từ tay Thư?",
-          "answer": "nv03",
-          "explain": "Sáu tờ giấy nhận tiền có cùng một chữ ký, đúng sáu ngày Thư rút tiền.",
-          "wrongMessage": "Chưa khớp. So ngày rút tiền với ngày trên giấy nhận.",
+          "id": "t2-6",
+          "type": "verdict",
+          "question": "Về anh Toàn và chiếc máy này, tôi dám chắc được gì? Đóng dấu từng câu.",
+          "claims": [
+            {
+              "id": "c1",
+              "text": "Người đang cầm điện thoại của Thư đã tự nhận mình là người cầm lái.",
+              "answer": "proven"
+            },
+            {
+              "id": "c2",
+              "text": "Đêm đó anh Toàn đi một mình, như chị Lệ kể.",
+              "answer": "unproven"
+            },
+            {
+              "id": "c3",
+              "text": "Chiếc máy này mất cùng với chị Thư, như trong đơn tố cáo.",
+              "answer": "refuted"
+            },
+            {
+              "id": "c4",
+              "text": "Anh Toàn biết chị Thư ở đâu mà giấu.",
+              "answer": "unproven"
+            }
+          ],
+          "explain": "Anh viết “Bữa đó tui là người cầm lái” rồi xóa sau bốn mươi giây. Anh không nói trên xe có ai. Còn chiếc máy, đơn ghi là mất từ sáng 13/11/2025, vậy mà hơn một năm sau người của trung tâm chở nó ra tiệm. Có một chỗ trong đơn không đúng.",
+          "wrongMessage": "Có câu bạn đang tin hơi sớm, hoặc bỏ sót một dòng.",
+          "wrongFeedback": {
+            "c1": "Trong trang đi chợ có một dòng bị xóa sau bốn mươi giây.",
+            "c2": "Anh Toàn không nói mình đi một mình. Ai nói câu đó?",
+            "c3": "Anh Khôi mua chiếc máy này từ tay ai?",
+            "c4": "Tôi có hỏi thẳng. Anh trả lời sao, và có gì cho thấy anh nói dối chưa?"
+          },
           "hints": [
             {
               "via": "chat",
-              "person": "nv02",
-              "ask": "Anh ơi, chị Thư có hay bắt người ta ký giấy hông anh?",
+              "person": "nv06",
+              "ask": "Ai dặn anh xóa sạch máy vậy anh",
               "reply": [
-                "có. mượn năm chục nó cũng viết giấy",
-                "tờ nào nó cũng bắt người nhận ký ở cuối"
+                "Ông tài xế chớ ai",
+                "Ổng nói bà chủ kêu đem bỏ, mà ổng tiếc. Vậy là đồ trung tâm chớ đâu phải đồ lượm"
+              ],
+              "about": [
+                "ai dan",
+                "dan xoa",
+                "xoa sach",
+                "xoa may"
               ]
             },
             {
               "via": "search",
-              "query": "giấy nhận tiền viết tay có giá trị không",
-              "title": "Giấy nhận tiền viết tay, coi ai là người cầm tiền?",
+              "query": "đồ báo mất mà lại thấy đem đi bán",
+              "title": "Đồ người ta khai mất mà thấy đem ra tiệm bán?",
               "answers": [
                 [
-                  "Hỏi đáp luật quê",
-                  "Coi chữ ký ở phần “Người nhận”. Người giao ký một bên, người nhận ký một bên, đừng đọc lộn."
+                  "Tư Lúa",
+                  "Hỏi coi ai đem ra bán là biết nó nằm ở nhà ai."
+                ],
+                [
+                  "Hai Mận",
+                  "Hồi đó tui mất cái máy bơm cũng y vậy."
                 ]
               ]
             }
@@ -1565,7 +2141,7 @@
           "id": "t2-2",
           "type": "confront",
           "person": "nv05",
-          "question": "Vy tin một điều không đúng. Chọn một tài liệu bác câu này.",
+          "question": "Vy nghĩ vậy suốt mười ba tháng. Thứ gì cho thấy Vy nghĩ sai?",
           "statements": [
             {
               "text": "Hai chục triệu bả đưa tui là lấy từ tiền cọc của người ta.",
@@ -1575,83 +2151,179 @@
                 "ev018",
                 "ev022"
               ],
-              "explain": "Tiền cọc đã được giao hết từ 20/10/2025. Khoản cho Vy ngày 11/11 là tiền lương Thư để dành.",
+              "explain": "Tiền cọc đã ra khỏi tài khoản hết từ 20/10/2025. Khoản cho Vy ngày 11/11 là tiền lương Thư để dành.",
               "wrongMessage": "Tài liệu này không theo dõi tiền cọc. Tìm thứ cho biết tiền cọc còn lại bao nhiêu.",
               "hints": [
                 {
                   "via": "chat",
                   "person": "nv05",
-                  "ask": "Chị Vy ơi, tới tối 11/11 chị Thư còn giữ đồng tiền cọc nào hông chị?",
+                  "ask": "Tiền cọc chị Thư giao hết rồi mà chị",
                   "reply": [
-                    "Tui biết đâu",
-                    "Mấy lần bả giao tiền đều có giấy mà. Cộng lại coi còn đồng nào hông rồi hẵng nói tui"
+                    "Hết là sao",
+                    "Bả giao lần nào cũng bắt người ta ký mà. Có giỏi thì cộng lại coi còn dư đồng nào hông"
+                  ],
+                  "about": [
+                    "tien coc",
+                    "hai muoi trieu",
+                    "20 trieu",
+                    "giao tien",
+                    "con du"
                   ]
                 },
                 {
                   "via": "search",
-                  "query": "210 triệu nhân 6",
-                  "title": "210.000.000 × 6 = 1.260.000.000",
+                  "query": "tiền trong tài khoản làm sao biết là tiền nào",
+                  "title": "Tiền lộn xộn trong một tài khoản, sao biết đồng nào của ai?",
                   "answers": [
                     [
-                      "Máy tính",
-                      "Một tỷ hai trăm sáu mươi triệu."
+                      "Kế toán quê",
+                      "Coi ngày. Khoản kia ra hết rồi thì phần còn lại phải từ chỗ khác mà có."
+                    ],
+                    [
+                      "Cô Ba",
+                      "Bởi vậy tui hông bao giờ cho ai chuyển nhờ."
                     ]
                   ]
                 }
-              ]
+              ],
+              "wrongFeedback": {
+                "ev019": "Giấy mượn chỉ cho biết Vy có mượn, không cho biết tiền từ đâu ra."
+              }
             }
           ],
-          "explain": "Tiền cọc đã được giao hết từ 20/10/2025. Khoản cho Vy ngày 11/11 là tiền lương Thư để dành.",
+          "explain": "Tiền cọc đã ra khỏi tài khoản hết từ 20/10/2025. Khoản cho Vy ngày 11/11 là tiền lương Thư để dành.",
           "wrongMessage": "Tài liệu này không theo dõi tiền cọc. Tìm thứ cho biết tiền cọc còn lại bao nhiêu."
         },
         {
-          "id": "t2-3",
+          "id": "t2-1",
           "type": "choice",
-          "question": "Vì sao không gia đình nào trong mười bốn nhà được bay?",
+          "question": "1,26 tỷ đồng chị Thư rút ra, cuối cùng nằm ở đâu?",
           "options": [
             {
               "id": "a",
-              "label": "Đối tác hủy hợp đồng sau khi đê ở phường bị vỡ"
+              "label": "Chị Thư giữ, và có người ký tên làm chứng"
             },
             {
               "id": "b",
-              "label": "Thư giữ hộ chiếu của khách để đòi thêm tiền cọc"
+              "label": "Anh Toàn chở đi nộp cho công ty đối tác"
             },
             {
               "id": "c",
-              "label": "Trung tâm chưa từng nộp hồ sơ nào cho đối tác"
+              "label": "Giao cho chị Lệ, đủ sáu lần"
             },
             {
               "id": "d",
-              "label": "Khách tự rút hồ sơ vì thấy bài báo về vụ mất tiền"
+              "label": "Trả lại dần cho mấy nhà đòi rút cọc"
             }
           ],
           "answer": "c",
-          "explain": "Ngày 10/11/2025 đối tác trả lời Thư rằng chưa nhận hồ sơ nào của Nắng Mai. Hai hôm sau chị mất tích.",
-          "wrongMessage": "Chưa đúng. Câu trả lời của đối tác nằm trong thư mục còn khóa.",
+          "explain": "Sáu tờ giấy nhận tiền cùng một chữ ký, ngày nào cũng trùng ngày rút tiền, cộng lại đúng 1,26 tỷ. Người nhận là Hồ Thị Mỹ Lệ. Vậy mà hôm 09/12 chị nhắn tôi: “chị có cầm đồng nào đâu”.",
+          "wrongMessage": "Chưa khớp. Coi kỹ sáu tấm hình tối 13/12.",
+          "wrongFeedback": {
+            "a": "Đọc lại coi ai là người giao, ai là người nhận.",
+            "b": "Đối tác có trả lời thư của chị Thư. Họ nói đã nhận đồng nào chưa?"
+          },
           "hints": [
             {
               "via": "chat",
-              "person": "nv05",
-              "ask": "Chị Thư có hay kể chuyện mười bốn nhà đóng cọc hông chị?",
+              "person": "nv02",
+              "ask": "Chị Thư có hay viết giấy tờ hông anh",
               "reply": [
-                "Có. Bả nói chờ bên kia hoài",
-                "Bả làm gì cũng gom riêng vô một thư mục, để ngay màn hình chính á"
+                "có. mượn năm chục nó cũng viết giấy",
+                "ai cầm tiền thì nó kêu ký. anh cũng bị ký mấy lần"
+              ],
+              "about": [
+                "viet giay",
+                "giay to",
+                "ky giay",
+                "giay nhan",
+                "ky ten"
               ]
             },
             {
               "via": "search",
-              "query": "trung tâm Nắng Mai gửi hồ sơ cho công ty nào",
-              "title": "Có ai được Nắng Mai cho bay chưa?",
+              "query": "giấy nhận tiền viết tay",
+              "title": "Giấy nhận tiền viết tay có đáng tin không?",
               "answers": [
                 [
-                  "Út Lan",
-                  "Chưa ai hết."
+                  "Hỏi đáp luật quê",
+                  "Có chữ ký người cầm tiền là đủ nói chuyện rồi. Đọc cho kỹ ai đứng bên nào, nhiều người cãi nhau chỉ vì coi lộn bên."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t2-3",
+          "type": "choice",
+          "question": "Mười bốn bộ hồ sơ đi nước ngoài kẹt lại ở đâu?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Nằm ở công ty đối tác, chờ tới lượt xử lý"
+            },
+            {
+              "id": "b",
+              "label": "Chưa từng rời khỏi trung tâm Nắng Mai"
+            },
+            {
+              "id": "c",
+              "label": "Bị đối tác trả về khi hợp đồng hết hạn"
+            },
+            {
+              "id": "d",
+              "label": "Ở chỗ chị Thư, vì chị giữ hộ chiếu không chịu nộp"
+            }
+          ],
+          "answer": "b",
+          "explain": "Ngày 10/11/2025 đối tác trả lời là chưa nhận bộ nào, cũng chưa nhận đồng nào. Hợp đồng hết hạn từ tháng 3, trước cả khi nhà đầu tiên đóng cọc. Thư cứ tưởng hồ sơ đã gửi từ tháng 6.",
+          "wrongMessage": "Chưa khớp. Đó là điều người ta được nghe, chưa chắc là điều đã xảy ra.",
+          "hints": [
+            {
+              "via": "chat",
+              "person": "nv05",
+              "ask": "Mười bốn nhà đó sao hông ai đi được chị",
+              "reply": [
+                "Tui biết sao được",
+                "Bả gom hết vô một chỗ ngoài màn hình á, khóa lại. Mở được thì đọc"
+              ],
+              "about": [
+                "muoi bon",
+                "14 nha",
+                "duoc bay",
+                "ngay bay",
+                "hop dong",
+                "ho so"
+              ]
+            },
+            {
+              "via": "search",
+              "query": "đóng cọc đi nước ngoài chờ hoài không bay",
+              "title": "Đóng cọc nửa năm chưa được bay, có phải bị gạt?",
+              "answers": [
+                [
+                  "Hai Mận",
+                  "Nhà tui cũng vậy, hỏi thì nói chờ bên kia."
                 ],
                 [
                   "Người trong nghề",
-                  "Muốn chắc thì coi công ty bên kia trả lời sao. Để ý ngày hết hạn hợp đồng."
+                  "Hỏi thẳng công ty bên kia là lòi ra. Có chỗ khách chờ cả năm mà bên kia nói có thấy bộ nào đâu."
                 ]
+              ]
+            },
+            {
+              "via": "chat",
+              "person": "nv02",
+              "ask": "Chị Thư đưa tiền cho người ta có hay bắt ký hông anh",
+              "reply": [
+                "có. nó kể lần đầu bắt chị Hai ký, bả cười quá trời",
+                "nó nói kệ, cười thì cười. ngày nào ký nó nhớ hết"
+              ],
+              "about": [
+                "bat ky",
+                "lan dau",
+                "cuoi no",
+                "cuoi thu"
               ]
             }
           ]
@@ -1660,136 +2332,437 @@
           "id": "t2-4",
           "type": "confront",
           "person": "nv03",
-          "question": "Chị Lệ gửi một tấm ảnh Thư ngồi ở quán. Chọn một tài liệu bác câu này.",
+          "question": "Chị Lệ nói tấm này Thư gửi hồi tháng ba năm nay. Lấy gì để kiểm lại?",
           "statements": [
             {
               "text": "Tháng ba năm nay Thư còn gửi chị tấm này nè.",
               "source": "Tin nhắn với Yên",
               "answer": [
-                "ev015"
+                "ev015",
+                "ev006",
+                "ev012"
               ],
-              "explain": "Từ đêm vỡ đê, góc tường đó luôn có vệt bùn. Tấm của Lệ thì tường sạch, nên phải chụp trước tháng 11/2025.",
-              "wrongMessage": "Tài liệu này chưa cho biết bức tường trông ra sao trong năm 2026.",
+              "explain": "Từ đêm vỡ đê, góc tường đó luôn có vệt bùn, mà tấm này tường sạch. Trên tay Thư còn chiếc nhẫn cưới, trong khi nhẫn đã tháo ngày 02/11/2025 và nằm trong hộc tủ nhà anh Phong. Tấm này chụp trước đêm vỡ đê.",
+              "wrongMessage": "Tài liệu này chưa cho biết tấm hình của chị Lệ chụp hồi nào. Nhìn kỹ bức tường, và bàn tay.",
               "hints": [
                 {
                   "via": "chat",
                   "person": "nv02",
-                  "ask": "Anh còn nhớ góc tường bữa mình ngồi quán Hiên Mưa hông anh?",
+                  "ask": "Anh còn nhớ góc tường ở Hiên Mưa hông",
                   "reply": [
-                    "nhớ. vệt bùn cao tới vai anh",
-                    "bữa đó em có chụp một tấm mà. đem ra so đi"
+                    "nhớ. bùn lên tới vai anh",
+                    "bữa đó em có chụp mà"
+                  ],
+                  "about": [
+                    "hien mua",
+                    "goc tuong",
+                    "vet bun",
+                    "quan ca phe"
                   ]
                 },
                 {
                   "via": "search",
-                  "query": "nhận ra ảnh cũ giả làm ảnh mới",
+                  "query": "ảnh cũ nói là mới chụp",
                   "title": "Người ta gửi ảnh cũ nói là mới chụp, sao biết?",
                   "answers": [
                     [
                       "Dân chơi ảnh",
-                      "Tìm một tấm bạn biết chắc ngày, chụp cùng chỗ. Đặt cạnh nhau, coi bức tường đằng sau."
+                      "Kiếm tấm nào mình biết chắc ngày mà chụp cùng góc. Để sát nhau, nhìn đồ đạc phía sau chớ đừng nhìn mặt người."
                     ]
                   ]
                 }
-              ]
+              ],
+              "wrongFeedback": {
+                "ev014": "Cũng góc đó, tường cũng sạch. Vậy hai tấm giống nhau, mà chưa biết sau này tường ra sao."
+              }
             }
           ],
-          "explain": "Từ đêm vỡ đê, góc tường đó luôn có vệt bùn. Tấm của Lệ thì tường sạch, nên phải chụp trước tháng 11/2025.",
-          "wrongMessage": "Tài liệu này chưa cho biết bức tường trông ra sao trong năm 2026."
+          "explain": "Từ đêm vỡ đê, góc tường đó luôn có vệt bùn, mà tấm này tường sạch. Trên tay Thư còn chiếc nhẫn cưới, trong khi nhẫn đã tháo ngày 02/11/2025 và nằm trong hộc tủ nhà anh Phong. Tấm này chụp trước đêm vỡ đê.",
+          "wrongMessage": "Tài liệu này chưa cho biết tấm hình của chị Lệ chụp hồi nào. Nhìn kỹ bức tường, và bàn tay."
         },
         {
-          "id": "t2-5",
+          "id": "t2-7",
           "type": "choice",
-          "question": "Lời từ biệt sáng 14/11/2025 được gửi đi từ đâu?",
+          "question": "Trong khung chat còn trên máy này, 06:45 sáng 14/11/2025 anh Phong hỏi “em nói gì vậy”. Phía trên không có gì. Anh đang trả lời cái gì?",
           "options": [
             {
               "id": "a",
-              "label": "Từ điện thoại của Thư, trên một chuyến xe đò"
+              "label": "Tin Thư nói đang ở trung tâm, tới sáng đó anh mới đọc"
             },
             {
               "id": "b",
-              "label": "Từ chiếc laptop này, lúc máy ở nhà chị Lệ"
+              "label": "Một cuộc gọi của Thư bị rớt, nên khung chat không ghi"
             },
             {
               "id": "c",
-              "label": "Từ chiếc laptop này, lúc máy còn ở trung tâm"
+              "label": "Lời từ biệt. Có người đã xóa nó khỏi chiếc máy này"
             },
             {
               "id": "d",
-              "label": "Từ máy tính ở tiệm Khôi, khi máy đem tới bán"
+              "label": "Lời từ biệt. Nó gửi từ điện thoại nên máy này không hiện"
             }
           ],
-          "answer": "b",
-          "explain": "Tin có dòng “Gửi từ máy tính”, lúc 06:44. Đúng giờ đó chiếc laptop đang nối Wi-Fi LE_TANG2.",
-          "wrongMessage": "Chưa khớp giờ. Xem lúc 06:44 ngày 14/11/2025 chiếc máy đang nối mạng nào.",
+          "answer": "c",
+          "explain": "06:44 có lời từ biệt tới máy anh Phong, dưới ghi “Gửi từ máy tính”. Khung chat này còn giữ mọi tin khác của Thư, chỉ thiếu đúng tin đó. Ai gõ xong đã xóa đi.",
+          "wrongMessage": "Chưa khớp. So khung chat này với tấm hình anh Phong chụp gửi tôi.",
+          "wrongFeedback": {
+            "a": "Tin ở trung tâm anh nhận từ 06:18 sáng 13/11, trước đó một ngày.",
+            "d": "Coi lại dòng nhỏ dưới tin nhắn trong hình anh Phong gửi. Với lại tin gõ trên điện thoại lúc 19:05 máy này vẫn hiện.",
+            "b": "Một phút trước đó anh nhận được một thứ. Anh có chụp lại."
+          },
           "hints": [
             {
               "via": "chat",
-              "person": "nv02",
-              "ask": "Anh ơi, tin chị Thư nhắn sáng 14/11 năm ngoái có ghi gửi từ đâu hông anh?",
+              "person": "nv06",
+              "ask": "Xóa tin nhắn bên mình thì bên kia còn hông anh",
               "reply": [
-                "có dòng chữ nhỏ ở dưới. anh chụp màn hình gửi em rồi đó",
-                "lúc đó anh đâu có để ý"
+                "Còn chớ em. Mình xóa thì máy mình mất thôi, máy người ta còn nguyên",
+                "Nhiều người tưởng xóa là sạch"
+              ],
+              "about": [
+                "xoa tin",
+                "tin nhan bi xoa",
+                "mat tin"
               ]
             },
             {
               "via": "search",
-              "query": "xem laptop từng nối Wi-Fi nào",
-              "title": "Laptop có lưu lịch sử Wi-Fi không?",
+              "query": "khung chat thiếu một tin nhắn",
+              "title": "Người ta trả lời mà không thấy tin mình gửi?",
               "answers": [
                 [
                   "Út Tech",
-                  "Có. Mở Cài đặt, coi bảng lịch sử mạng, dò đúng ngày giờ mình cần."
+                  "Coi bên máy người kia. Bên đó còn mà bên này hông có là có ai xóa rồi."
+                ],
+                [
+                  "Tám Đèn",
+                  "Hồi đó vợ tui bắt được tui cũng vì vậy."
                 ]
               ]
             }
           ]
         },
         {
-          "id": "t2-6",
-          "type": "confront",
-          "person": "nv03",
-          "question": "Chị Lệ viết câu này trong đơn ngày 14/11/2025. Chọn một tài liệu bác nó.",
-          "statements": [
+          "id": "t2-5",
+          "type": "choice",
+          "question": "Sáng 14/11/2025, tin nhắn từ biệt gửi cho anh Phong đi ra từ đâu?",
+          "options": [
             {
-              "text": "Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.",
-              "source": "Đơn tố cáo",
-              "answer": [
-                "ev021"
+              "id": "a",
+              "label": "Điện thoại của Thư, lúc chị ngồi trên xe đò"
+            },
+            {
+              "id": "b",
+              "label": "Chiếc laptop này, lúc còn để ở trung tâm"
+            },
+            {
+              "id": "c",
+              "label": "Chiếc laptop này, lúc ở trong nhà chị Lệ"
+            },
+            {
+              "id": "d",
+              "label": "Một máy khác, bằng tài khoản của Thư"
+            }
+          ],
+          "answer": "c",
+          "explain": "Tin có dòng “Gửi từ máy tính”, lúc 06:44. Từ 06:31 tới 06:52, chiếc laptop đang nối Wi-Fi LE_TANG2, có người gõ mật khẩu nhà. Ngày 15/12, vừa tới tầng hai nhà chị Lệ, nó tự nối lại mạng đó.",
+          "wrongMessage": "Chưa khớp. Dưới tin nhắn đó có một dòng nhỏ và một mốc giờ.",
+          "hints": [
+            {
+              "via": "chat",
+              "person": "nv02",
+              "ask": "Tin chị Thư nhắn sáng 14/11 anh còn giữ hông",
+              "reply": [
+                "còn. anh chụp gửi em rồi đó",
+                "dưới cùng nó có hàng chữ nhỏ xíu. hồi đó anh đâu có để ý"
               ],
-              "explain": "Lệ viết đơn ngày 14/11. Sáng hôm đó laptop của Thư đang mở ngay trong nhà chị.",
-              "wrongMessage": "Tài liệu này chưa cho thấy đồ của Thư từng ở chỗ chị Lệ.",
-              "hints": [
-                {
-                  "via": "chat",
-                  "person": "nv06",
-                  "ask": "Anh ơi, laptop có nhớ mấy chỗ nó từng bắt Wi-Fi hông anh?",
-                  "reply": [
-                    "Nhớ hết á em. Vô Cài đặt là có tên mạng với ngày giờ",
-                    "Máy từng nằm nhà ai là lòi ra liền à"
-                  ]
-                },
-                {
-                  "via": "search",
-                  "query": "tên Wi-Fi có biết được nhà ai không",
-                  "title": "Nhìn tên Wi-Fi đoán được nhà ai không?",
-                  "answers": [
-                    [
-                      "Thợ mạng",
-                      "Nhiều nhà đặt tên chủ nhà với số tầng. Máy tự nối nghĩa là trước đó đã có người nhập mật khẩu ở đúng chỗ đó."
-                    ]
-                  ]
-                }
+              "about": [
+                "14 11",
+                "tin cuoi",
+                "tin nhan cuoi",
+                "tu biet"
+              ]
+            },
+            {
+              "via": "search",
+              "query": "coi lại laptop từng bắt wifi nào",
+              "title": "Laptop có nhớ đã bắt Wi-Fi ở đâu không?",
+              "answers": [
+                [
+                  "Út Tech",
+                  "Nhớ hết, nhớ luôn cả giờ. Vô phần cài đặt, kéo xuống là thấy."
+                ]
               ]
             }
           ],
-          "explain": "Lệ viết đơn ngày 14/11. Sáng hôm đó laptop của Thư đang mở ngay trong nhà chị.",
-          "wrongMessage": "Tài liệu này chưa cho thấy đồ của Thư từng ở chỗ chị Lệ."
+          "wrongFeedback": {
+            "b": "Chiếc máy có ghi sáng đó nó bắt sóng ở đâu.",
+            "a": "Dưới tin có dòng “Gửi từ máy tính”.",
+            "d": "Trước khi nghĩ tới máy khác, coi chiếc máy này sáng đó có đang mở không."
+          }
         }
       ],
       "outro": "Chiếc máy tự nối Wi-Fi nhà chị Lệ, nơi tôi chưa từng tới. Sáng 14/11/2025 nó đã mở ở đây, đúng lúc tin nhắn từ biệt được gửi đi. Chị Thư không viết tin đó.",
-      "explain": "Mọi thứ tôi tìm được, tôi đều đã gửi cho chị Lệ.",
-      "wrongMessage": "Chưa khớp. Xem ai nói, và chiếc máy ghi lại điều gì."
+      "explain": "Suốt tuần đầu, thứ gì tìm được tôi cũng gửi cho chị Lệ.",
+      "wrongMessage": "Chưa khớp. Xem ai nói, và chiếc máy ghi lại điều gì.",
+      "film": [
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Tôi nhắn xin lỗi anh Phong. Tôi kể hết, kể luôn mấy bữa nay tôi nghĩ gì về anh. Anh chỉ hỏi, còn tấm nào nữa hông.",
+          "set": {
+            "near": [
+              [
+                0.36,
+                0.55,
+                0.13,
+                0.42
+              ],
+              [
+                0.07,
+                0.75,
+                0.17,
+                0.25
+              ]
+            ],
+            "sway": [
+              [
+                0.37,
+                0.42,
+                0.1,
+                0.22,
+                0.0003,
+                0.0026
+              ],
+              [
+                0.226,
+                0.22,
+                0.028,
+                0.09,
+                0.0022,
+                0
+              ]
+            ],
+            "water": [
+              0.46,
+              0.3,
+              0.99,
+              0.7
+            ],
+            "lamp": [
+              0.332,
+              0.08
+            ]
+          },
+          "shot": [
+            0.5,
+            0.5,
+            1.03,
+            0.46,
+            0.42,
+            1.65
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Khuya đó, tới lượt anh kể.",
+          "at": "11/12/2026 21:46",
+          "person": "nv02",
+          "messages": [
+            "tối đó nó nhắn nó ở trung tâm. sáng ra anh mới đọc",
+            "anh chạy tới thì cửa mở, hông có ai",
+            "anh hông dám ghi lên giấy. người ta hỏi sao anh hông tới sớm"
+          ],
+          "over": "room",
+          "shot": [
+            0.55,
+            0.44,
+            1.55,
+            0.62,
+            0.45,
+            1.35
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Anh nói nghe tới đó anh cúp máy, anh mừng. Rồi anh ghét mình vì đã mừng.",
+          "at": "11/12/2026 21:53",
+          "person": "nv02",
+          "messages": [
+            "hồi đó anh gọi hỏi hết mấy xã dưới",
+            "có chỗ nói người đó chừng bốn mươi, đeo vòng đỏ",
+            "nó có đeo vòng đỏ bao giờ đâu"
+          ],
+          "over": "room",
+          "shot": [
+            0.6,
+            0.42,
+            1.4,
+            0.68,
+            0.5,
+            1.6
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Còn anh Toàn, chị Lệ kể đêm đó anh lấy xe đi tới khuya. Tôi gọi, chuông đổ hoài không ai bắt. Tôi mở trang đi chợ của chị Thư, gõ đại một câu.",
+          "at": "11/12/2026 22:05",
+          "act": [
+            {
+              "call": "nv04"
+            },
+            {
+              "note": {
+                "title": "Đi chợ",
+                "rows": [
+                  {
+                    "from": "Điện thoại của Thư · 08/11/2025 17:20",
+                    "text": "Cá lóc, me chua, rau ôm"
+                  },
+                  {
+                    "from": "Laptop · 11/12/2026 22:05",
+                    "text": "Ai đang cầm máy này?",
+                    "typing": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Gần năm giờ sáng, trang đi chợ có thêm một dòng. Không phải tôi viết.",
+          "at": "12/12/2026 04:50",
+          "act": [
+            {
+              "note": {
+                "title": "Đi chợ",
+                "rows": [
+                  {
+                    "from": "Điện thoại của Thư · 08/11/2025 17:20",
+                    "text": "Cá lóc, me chua, rau ôm"
+                  },
+                  {
+                    "from": "Laptop · 11/12/2026 22:05",
+                    "text": "Ai đang cầm máy này?"
+                  },
+                  {
+                    "from": "Điện thoại của Thư · 12/12/2026 04:50",
+                    "text": "Chị ấy không lấy tiền.",
+                    "typing": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Tôi tìm tới Vy, em gái chị Thư. Vy gắt ngay câu đầu. Vậy mà nói một hồi, chị kể luôn chuyện hai mươi triệu.",
+          "at": "13/12/2026 13:01",
+          "person": "nv05",
+          "messages": [
+            {
+              "me": "Em có vài chuyện về chị Thư muốn hỏi chị"
+            },
+            "Ai cho số tui",
+            "Bả đi rồi thì thôi. Kiếm chi"
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Tối đó, sáu tấm về một lượt. Lần này không phải hình đi chơi. Là giấy tờ.",
+          "at": "13/12/2026 21:09",
+          "act": [
+            {
+              "toast": {
+                "app": "photos",
+                "title": "Ảnh mới từ “Điện thoại của Thư”",
+                "text": "6 ảnh vừa được đồng bộ."
+              }
+            },
+            {
+              "burst": "ev018"
+            },
+            {
+              "wait": 1200
+            },
+            {
+              "blur": true
+            }
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Ngoài màn hình còn thư mục Nắng Mai. Đồ chỗ làm, chị Thư gom hết vô đó, khóa bằng sáu con số.",
+          "at": "13/12/2026 21:40",
+          "act": [
+            {
+              "click": "Nắng Mai"
+            },
+            {
+              "look": "window"
+            }
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Sáng mười bốn, chị Lệ nhắn muốn mua lại cái máy, gần gấp đôi giá tôi mua. Có mấy chuyện tôi muốn nhìn mặt chị mà hỏi.",
+          "at": "14/12/2026 09:21",
+          "person": "nv03",
+          "messages": [
+            "Máy cũ rồi, chị mua lại mười hai triệu cho cưng có tiền xài.",
+            {
+              "me": "Em mua có sáu triệu rưỡi à chị"
+            },
+            "Thì chị thương cưng. Coi như giữ chút kỷ niệm của con nhỏ"
+          ]
+        },
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Sáng mười lăm, tôi đem máy qua. Anh Phong đứng chờ ở đầu cầu, dặn nửa tiếng không thấy tôi ra thì anh vô.",
+          "shot": [
+            0.5,
+            0.52,
+            1.3,
+            0.5,
+            0.48,
+            1.06
+          ],
+          "at": "15/12/2026 09:45",
+          "place": 6
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Lên tới tầng hai, vừa mở nắp máy, tôi thấy một dòng nhỏ ở góc màn hình. Tôi kiếm cớ đi về. Dòng đó, trong Cài đặt vẫn còn giữ.",
+          "at": "15/12/2026 10:21",
+          "act": [
+            {
+              "wait": 1400
+            },
+            {
+              "toast": {
+                "app": "settings",
+                "title": "Đã kết nối Wi-Fi",
+                "text": "Tự động, dùng mật khẩu đã lưu."
+              }
+            },
+            {
+              "look": "tray"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "stage-3",
@@ -1805,7 +2778,7 @@
           "id": "t3-1",
           "type": "confront",
           "person": "nv03",
-          "question": "Chị Lệ nói mình ở nhà suốt đêm vỡ đê. Chọn một tài liệu bác câu này.",
+          "question": "Chị Lệ nói vậy về đêm vỡ đê. Thứ gì đặt chị ở chỗ khác?",
           "statements": [
             {
               "text": "Bữa vỡ đê chị ở nhà từ trưa, có bước chân ra khỏi cửa đâu.",
@@ -1820,20 +2793,25 @@
                 {
                   "via": "chat",
                   "person": "nv02",
-                  "ask": "Em mới gửi anh đoạn ghi âm. Anh nghe được khúc nào hông anh?",
+                  "ask": "Anh nghe đoạn ghi âm em gửi chưa",
                   "reply": [
-                    "có tiếng xe tới, chừng phút thứ ba",
-                    "em nghe từ đó đi. anh nghe mà tay anh run"
+                    "nghe rồi. phút thứ ba có tiếng xe tới",
+                    "anh nghe mà tay anh run"
+                  ],
+                  "about": [
+                    "ghi am",
+                    "am thanh",
+                    "nghe duoc"
                   ]
                 },
                 {
                   "via": "search",
-                  "query": "camera đầu cầu đêm vỡ đê Long Thủy",
-                  "title": "Coi lại camera cầu đêm 12/11 ở đâu?",
+                  "query": "camera cầu Long Thủy đêm vỡ đê",
+                  "title": "Camera ở cầu đêm vỡ đê có ai coi lại chưa?",
                   "answers": [
                     [
                       "Đoàn phường",
-                      "Phường đăng để bà con coi mực nước. Xe nào qua cầu giờ nào cũng thấy."
+                      "Phường đăng cho bà con coi mực nước á. Có cả xe cộ qua lại, giờ in trên hình."
                     ]
                   ]
                 }
@@ -1846,60 +2824,72 @@
         {
           "id": "t3-2",
           "type": "excerpt",
-          "question": "Câu nào cho thấy chị Lệ đã nhìn thấy Thư trong đêm vỡ đê?",
+          "question": "Câu nào của chị Lệ, chỉ người gặp Thư đêm đó mới nói ra được?",
           "excerpts": [
             {
               "id": "a",
-              "source": "08/12",
-              "quote": "Cưng đừng cho thằng Phong biết nghen."
+              "source": "Tin nhắn 08/12",
+              "quote": "Có bữa vô làm tay bầm tím. Chị hỏi thì nó nói té"
+            },
+            {
+              "id": "d",
+              "source": "Đơn tố cáo",
+              "quote": "Tối 12/11/2025, lúc 19:40, cô Thư gọi điện cho tôi xin nghỉ việc."
             },
             {
               "id": "b",
-              "source": "09/12",
+              "source": "Tin nhắn 09/12",
               "quote": "Tội con nhỏ, bữa đó mặc có cái áo mưa xanh mỏng dánh."
             },
             {
               "id": "c",
-              "source": "14/12",
-              "quote": "Máy cũ rồi, chị mua lại mười hai triệu cho cưng có tiền xài."
-            },
-            {
-              "id": "d",
-              "source": "08/12",
-              "quote": "Nó kêu chị là chị Hai từ hồi mới vô làm."
+              "source": "Tin nhắn 09/12",
+              "quote": "Chị nghe nói tối đó thằng Phong ở nhà với nó mà."
             }
           ],
           "answer": "b",
-          "explain": "Giấy tìm người ghi không rõ Thư mặc gì. Thông báo của xã mới ghi áo mưa xanh. Thông báo ấy không ghi tên Thư. Người ở nhà từ trưa thì không thể biết chị mặc áo đó.",
-          "wrongMessage": "Câu này đáng ngờ, nhưng chưa cho thấy chị đã gặp Thư đêm đó.",
+          "explain": "17:58 hôm đó Thư mới ghé tạp hóa lấy đại cái áo mưa. Giấy tìm người ghi không rõ chị mặc gì. Thông báo của xã có tả áo mưa xanh loại mỏng, nhưng không biết đó là ai. Người ở nhà từ trưa thì không thể biết.",
+          "wrongMessage": "Câu đó sai hay đúng thì người không gặp Thư cũng nói được.",
           "hints": [
             {
               "via": "chat",
               "person": "nv02",
-              "ask": "Anh ơi, bữa đó chị Thư mặc áo gì, anh có biết hông?",
+              "ask": "Bữa đó chị Thư mặc gì anh có biết hông",
               "reply": [
-                "anh hông biết. anh ghi trên trang tìm người rồi đó",
-                "ai mà nói ra được thì người đó thấy nó trong đêm"
+                "anh hông biết. anh đi từ chiều mà",
+                "nó có nhắn mới mua cái áo mưa. màu gì anh cũng đâu có thấy"
+              ],
+              "about": [
+                "mac gi",
+                "mac ao",
+                "ao mua",
+                "mac do"
               ]
             },
             {
               "via": "search",
-              "query": "nói hớ chi tiết chỉ người có mặt mới biết",
-              "title": "Vì sao người ta hay lộ vì một câu nói hớ?",
+              "query": "lộ ra vì một câu nói hớ",
+              "title": "Vụ án ngày xưa lộ ra chỉ vì một câu nói",
               "answers": [
                 [
                   "Báo cũ",
-                  "Người ngoài chỉ biết những gì đã đăng. Ai kể đúng một chi tiết chưa ai đăng thì người đó đã ở đó."
+                  "Người đó một mực nói hông gặp nạn nhân. Vậy mà tả được đôi dép người ta mang, trong khi chưa ai từng đăng chuyện đôi dép."
                 ]
               ]
             }
-          ]
+          ],
+          "wrongFeedback": {
+            "a": "Chuyện cái tay thì cả chỗ làm đều biết.",
+            "d": "Cuộc gọi thì ở nhà cũng nghe được.",
+            "c": "Câu này sai, mà chị cũng chỉ nói là nghe kể."
+          }
         },
         {
           "id": "t3-3",
           "type": "timeline",
           "question": "Tối 12/11/2025 đã diễn ra thế nào? Đặt mỗi việc vào đúng giờ. Có một thẻ thừa.",
           "subtitle": "Đêm vỡ đê, 12/11/2025",
+          "nightMap": true,
           "slots": [
             {
               "id": "s1",
@@ -1930,50 +2920,127 @@
           "cards": [
             {
               "id": "c4",
-              "label": "Bán tải qua cầu, về hướng nhà chị Lệ"
+              "label": "Bán tải qua cầu, về hướng nhà chị Lệ",
+              "icon": "car"
             },
             {
               "id": "c1",
-              "label": "Thư nhắn Phong, nói đang ở trung tâm"
+              "label": "Thư nhắn Phong, nói đang ở trung tâm",
+              "icon": "message"
             },
             {
               "id": "c6",
-              "label": "Phong về tới nhà thuê"
+              "label": "Phong về tới nhà thuê",
+              "icon": "home"
             },
             {
               "id": "c5",
-              "label": "Phong chạy vỏ lãi qua con đường song song"
+              "label": "Phong chạy vỏ lãi qua con đường song song",
+              "icon": "boat"
             },
             {
               "id": "c3",
-              "label": "Bán tải tới trước trung tâm"
+              "label": "Bán tải tới trước trung tâm",
+              "icon": "car"
             },
             {
               "id": "c2",
-              "label": "Thư gọi điện cho chị Lệ"
+              "label": "Thư gọi điện cho chị Lệ",
+              "icon": "phone"
             }
           ],
-          "explain": "Từ lúc xe bỏ đi tới lúc Phong chạy ngang gần đó là hơn một tiếng rưỡi. Suốt thời gian ấy không ai báo còn người ở trung tâm.",
+          "explain": "Từ lúc xe bỏ đi tới lúc Phong chạy ngang gần đó là hơn một tiếng rưỡi. Anh ở cách vợ bốn trăm mét, và không ghé.",
           "wrongMessage": "Có thẻ chưa đúng chỗ. Đoạn ghi âm bắt đầu lúc 20:09, cộng thêm số phút để ra giờ thật.",
           "hints": [
             {
               "via": "chat",
               "person": "nv06",
-              "ask": "Anh ơi, tên tệp ghi âm toàn số không à, nghĩa là sao anh?",
+              "ask": "Tên tệp ghi âm toàn số là sao anh",
               "reply": [
                 "Giờ này còn thức hả em",
-                "Số đầu là ngày, bốn số cuối là giờ bắt đầu ghi",
-                "Khúc nào nằm phút thứ mấy thì cộng thêm vô là ra giờ thiệt"
+                "Máy nó tự đặt đó. Ngày trước, giờ sau, tính từ lúc bấm ghi"
+              ],
+              "about": [
+                "ten tep",
+                "ghi am",
+                "toan so",
+                "day so"
               ]
             },
             {
               "via": "search",
-              "query": "xem giờ trên hình camera",
+              "query": "giờ in trên camera có đúng không",
               "title": "Giờ in trên camera có tin được không?",
               "answers": [
                 [
                   "Lắp camera giá rẻ",
-                  "Giờ in ở góc hình là giờ lúc quay. Lấy nó làm mốc rồi xếp mấy việc khác theo."
+                  "Thường là đúng. Muốn xếp chuyện gì trước chuyện gì sau thì lấy nó làm mốc."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t3-6",
+          "type": "choice",
+          "question": "Chiếc vỏ lãi của anh Phong không ghé vì phường đã được báo dãy ki-ốt hết người. Ai đã báo như vậy?",
+          "options": [
+            {
+              "id": "nv02",
+              "label": "Đặng Văn Phong, chồng Thư"
+            },
+            {
+              "id": "nv04",
+              "label": "Lê Hữu Toàn, tài xế"
+            },
+            {
+              "id": "nv03",
+              "label": "Hồ Thị Mỹ Lệ, giám đốc trung tâm"
+            },
+            {
+              "id": "nv05",
+              "label": "Trần Khánh Vy, em gái Thư"
+            },
+            {
+              "id": "nv06",
+              "label": "Phan Đình Khôi, chủ tiệm máy cũ"
+            }
+          ],
+          "answer": "nv03",
+          "explain": "Sổ trực ghi 20:52, số đuôi 23 nghe máy. Đó là số chị Lệ ghi trong đơn tố cáo. Mới hơn nửa tiếng trước, chị hứa mười phút sẽ quay lại. Phường gọi hỏi, chị chỉ cần nói một câu. Chị nói đi hết từ chiều.",
+          "wrongMessage": "Chưa khớp. Sổ trực không ghi tên, nhưng có ghi một thứ khác của người nghe máy.",
+          "wrongFeedback": {
+            "nv02": "Lúc đó anh Phong đang ở trên vỏ lãi, là người nghe bộ đàm.",
+            "nv04": "Số của anh Toàn đuôi 24. Coi kỹ lại hai số cuối."
+          },
+          "hints": [
+            {
+              "via": "chat",
+              "person": "nv07",
+              "ask": "Đêm đó phường có gọi hỏi từng dãy hông anh",
+              "reply": [
+                "Có em. Trực phường gọi từng số trong danh sách, hỏi còn ai kẹt không.",
+                "Ai nghe thì ghi lại, che bớt số. Bên cứu hộ có chép vô sổ."
+              ],
+              "about": [
+                "goi hoi",
+                "phuong goi",
+                "bo dam",
+                "tung day"
+              ]
+            },
+            {
+              "via": "search",
+              "query": "đêm vỡ đê phường gọi hỏi nhà nào còn người",
+              "title": "Đêm vỡ đê phường có gọi hỏi từng dãy nhà không?",
+              "answers": [
+                [
+                  "Tổ trưởng khóm 4",
+                  "Có. Chỗ nào nói hết người thì vỏ lãi khỏi ghé, để dành chỗ cho người khác."
+                ],
+                [
+                  "Bảy Lành",
+                  "Chồng tui kể có dãy kêu trống mà ổng cứ tiếc, sao hồi đó hông tạt vô."
                 ]
               ]
             }
@@ -1982,7 +3049,7 @@
         {
           "id": "t3-4",
           "type": "fill",
-          "question": "Tìm Thư. Chị được tìm thấy ở đâu, và nhờ dấu gì mà nhận ra?",
+          "question": "Chị Thư đang ở đâu, và nhờ gì mà nhận ra chị?",
           "fields": [
             {
               "id": "xa",
@@ -2004,27 +3071,33 @@
               "match": "exact"
             }
           ],
-          "explain": "Chiếc vòng Vy tặng chị tối 11/11 có trong thông báo của xã, cách nơi vỡ đê mười bốn cây số.",
-          "wrongMessage": "Có một ô chưa đúng. Đọc lại thông báo ngày 18/11/2025.",
+          "explain": "Chiếc vòng Vy tặng chị tối 11/11 có trong thông báo của xã, cách nơi vỡ đê mười bốn cây số. Anh Phong từng gọi hỏi đúng chỗ này. Nghe tả vòng đỏ, anh nói không phải vợ mình. Đâu có ai kể với anh về chiếc vòng.",
+          "wrongMessage": "Có một ô chưa đúng.",
           "hints": [
             {
               "via": "chat",
               "person": "nv05",
-              "ask": "Chị Vy ơi, cái vòng chị tặng chị Thư, chị ấy có tháo ra hông chị?",
+              "ask": "Cái vòng chị tặng chị Thư có dễ rớt hông",
               "reply": [
-                "Hông. Đeo vô là chật, tháo hông ra",
-                "Tui kể nó ra sao rồi đó, kéo lên đọc lại đi",
+                "Rớt sao được. Thắt vô là chật cứng",
+                "Tui kể nó ra sao rồi đó",
                 "Sao hỏi vậy"
+              ],
+              "about": [
+                "cai vong",
+                "vong tay",
+                "hat go",
+                "vong chi"
               ]
             },
             {
               "via": "search",
-              "query": "thông báo tìm thân nhân tháng 11/2025 cuối kinh",
+              "query": "nước đêm vỡ đê chảy về đâu",
               "title": "Nước đêm vỡ đê chảy về đâu?",
               "answers": [
                 [
                   "Chú Sáu ghe",
-                  "Theo kinh nội đồng đổ xuống xã Tân Kinh Xáng. Xã có đăng mấy thông báo trong tuần sau đó."
+                  "Theo kinh nội đồng đổ xuống dưới Tân Kinh Xáng. Đồ đạc nhà tui trôi xuống tới dưới, nhờ xã đăng thông báo mới kiếm lại được."
                 ]
               ]
             }
@@ -2033,7 +3106,7 @@
         {
           "id": "t3-5",
           "type": "choice",
-          "question": "Cán bộ trực hỏi: “Em có gì để chứng minh?” Chuyện gì đã xảy ra với Thư, và ai chịu trách nhiệm chính? Nộp hai chứng cứ: một cho thấy ai quyết định không quay lại, một cho thấy ai giả lời từ biệt của Thư.",
+          "question": "Cán bộ trực hỏi: “Em có gì để chứng minh?” Đêm đó đã xảy ra chuyện gì, và ai phải chịu? Nộp hai chứng cứ: một cho đêm 12/11, một cho sáng 14/11.",
           "options": [
             {
               "id": "a",
@@ -2041,15 +3114,15 @@
             },
             {
               "id": "b",
-              "label": "Toàn tự ý lái đi, dù Lệ đã dặn anh phải vòng lại"
+              "label": "Toàn tự ý chạy luôn, dù Lệ dặn anh phải vòng lại"
             },
             {
               "id": "c",
-              "label": "Phong tới đón Thư, rồi hai vợ chồng lạc nhau trong nước"
+              "label": "Có người báo cứu hộ, nhưng vỏ lãi tới không kịp"
             },
             {
               "id": "d",
-              "label": "Thư tự bỏ đi cùng tiền cọc, rồi gặp nạn dọc đường"
+              "label": "Thư không chịu lên xe, muốn ở lại giữ đồ của khách"
             }
           ],
           "answer": "a",
@@ -2067,27 +3140,34 @@
           "wrongEvidenceMessage": "Hai chứng cứ chưa đủ chắc. Cần một thứ nghe được đêm 12/11, và một thứ chiếc máy tự ghi lại sáng 14/11. Giấy nhận tiền chỉ cho biết vì sao, chưa cho biết ai làm.",
           "wrongFeedback": {
             "b": "Toàn cầm lái và đã im lặng quá lâu. Nhưng nghe lại phút thứ chín: ai hỏi quay lại, ai trả lời?",
-            "c": "Sổ trực cứu hộ có mặt Phong suốt đêm đó.",
-            "d": "Sáu tờ giấy nhận tiền cho thấy Thư không giữ đồng nào."
+            "c": "Có người hỏi, nhưng câu trả lời là không còn ai. Vỏ lãi không tới, vì không ai biết Thư còn ở đó.",
+            "d": "Nghe lại phút thứ sáu. Chị còn xin ngồi phía sau."
           },
           "hints": [
             {
               "via": "chat",
               "person": "nv07",
-              "ask": "Dạ em chào anh. Sáng mai em tới trình báo, em cần đem theo gì ạ?",
+              "ask": "Dạ mai em tới trình báo, đem theo gì anh",
               "reply": [
-                "Chào em. Em đem nguyên chiếc máy, đừng xóa gì.",
-                "Lời kể thì ai cũng kể được. Anh cần thứ tự nó ghi lại: một thứ nghe được đêm đó, một thứ máy tự lưu."
+                "Chào em. Em đem nguyên chiếc máy, đừng xóa gì hết.",
+                "Kể thì ai kể cũng được. Cái gì nghe được, cái gì máy tự ghi, mấy thứ đó anh mới làm việc được."
+              ],
+              "about": [
+                "dem theo",
+                "chung cu",
+                "trinh bao",
+                "can gi",
+                "bang chung"
               ]
             },
             {
               "via": "search",
-              "query": "trình báo công an cần chứng cứ gì",
-              "title": "Đi trình báo nên đem chứng cứ nào?",
+              "query": "đi trình báo cần đem gì",
+              "title": "Đi trình báo nên đem theo cái gì?",
               "answers": [
                 [
                   "Hỏi đáp luật quê",
-                  "Tệp ghi âm gốc và nhật ký máy tự lưu. Hai thứ đó không ai sửa bằng miệng được."
+                  "Bản gốc, đừng chụp màn hình. Tệp ghi âm còn nguyên với nhật ký trong máy là quý nhất."
                 ]
               ]
             }
@@ -2096,21 +3176,164 @@
       ],
       "outro": "Mười phút ấy đã kéo dài mười ba tháng. Giờ đã có người nói thay cho chị Thư.",
       "explain": "Một chiếc điện thoại và một chiếc laptop đã kể hết những gì người ta giấu.",
-      "wrongMessage": "Chưa khớp. Nghe lại đoạn ghi âm rồi thử lại."
+      "wrongMessage": "Chưa khớp. Nghe lại đoạn ghi âm rồi thử lại.",
+      "film": [
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Vậy là cái máy này từng ở trong căn nhà đó. Trước tôi hơn một năm.",
+          "set": {
+            "near": [
+              [
+                0.78,
+                0.4,
+                0.3,
+                0.5
+              ]
+            ],
+            "water": [
+              0,
+              0.5,
+              0.98,
+              1
+            ],
+            "rain": 1
+          },
+          "shot": [
+            0.74,
+            0.42,
+            1.7,
+            0.52,
+            0.5,
+            1.05
+          ]
+        },
+        {
+          "scene": "chat",
+          "speaker": "Hải Yên",
+          "text": "Tôi khóa cửa, tắt đèn, úp máy xuống bàn.",
+          "at": "15/12/2026 21:41",
+          "person": "nv03",
+          "messages": [
+            "Cưng có đưa cái máy cho ai coi chưa?",
+            "Yên ơi",
+            {
+              "missed": 2
+            }
+          ],
+          "fold": true
+        },
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Anh Phong cho tôi số của anh Trị, công an phường. Anh Trị nghe xong, dặn tôi giữ kỹ cái máy, sáng mười bảy đem lên gặp anh.",
+          "shot": [
+            0.1,
+            0.5,
+            1.8,
+            0.24,
+            0.5,
+            1.45
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Tôi không ngủ được, ngồi tìm lại đêm vỡ đê. Phường vẫn còn để camera ở đầu cầu, hồi đó cho bà con coi mực nước.",
+          "at": "16/12/2026 01:20",
+          "act": [
+            {
+              "click": "Camera"
+            },
+            {
+              "blur": true
+            }
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Rồi tới trang của một xã phía dưới, cuối con kinh. Có mấy tờ thông báo cũ. Tôi để trang mở đó, chưa dám đọc.",
+          "at": "16/12/2026 01:50",
+          "act": [
+            {
+              "open": "ev025"
+            },
+            {
+              "wait": 1200
+            },
+            {
+              "blur": true
+            }
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Hai giờ mười một phút sáng, nó lại kêu.",
+          "at": "16/12/2026 02:11",
+          "act": [
+            {
+              "wait": 1500
+            },
+            {
+              "toast": {
+                "app": "files",
+                "title": "Tệp mới từ “Điện thoại của Thư”",
+                "text": "Ghi_am_121125_2009.m4a"
+              }
+            }
+          ]
+        },
+        {
+          "scene": "desktop",
+          "speaker": "Hải Yên",
+          "text": "Không phải hình. Một đoạn ghi âm, hai mươi lăm phút.",
+          "at": "16/12/2026 02:12",
+          "act": [
+            {
+              "toast": {
+                "app": "files",
+                "title": "Tệp mới từ “Điện thoại của Thư”",
+                "text": "Ghi_am_121125_2009.m4a"
+              }
+            },
+            {
+              "audio": {
+                "title": "Ghi_am_121125_2009.m4a",
+                "length": "25:00"
+              }
+            }
+          ]
+        },
+        {
+          "scene": "room",
+          "speaker": "Hải Yên",
+          "text": "Tôi đeo tai nghe vô. Lúc đầu chỉ có tiếng mưa.",
+          "shot": [
+            0.4,
+            0.5,
+            1.03,
+            0.66,
+            0.48,
+            1.7
+          ]
+        }
+      ]
     }
   ],
   "ending": [
     {
       "title": "Mười phút",
-      "text": "Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.\n\nTrên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của chị Thư, nên người đứng dưới mái hiên không gọi được cho ai.\n\nHai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả."
+      "text": "Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.\n\nTrên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của chị Thư, nên người đứng dưới mái hiên không gọi được cho ai.\n\nHơn nửa tiếng sau, phường gọi hỏi dãy ki-ốt còn người không. Chị Lệ nói đi hết từ chiều rồi.\n\nHai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả."
     },
     {
       "title": "Những người ở rất gần",
-      "text": "Đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Không ai nói với anh rằng còn một người nữa.\n\nVy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên.\n\nAnh Toàn cầm lái đêm đó, rồi im lặng hơn một năm. Mỗi tối anh gửi đi một tấm ảnh, mong anh Phong nhìn thấy. Người nhìn thấy lại là tôi."
+      "text": "Đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Anh không ghé, vì bộ đàm nói chỗ đó hết người rồi. Sáng ra anh chạy tới, thấy cửa mở, cứ nghĩ là tại mình trễ.\n\nVy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên. Còn anh Phong từng gọi xuống xã đó, nghe tả chiếc vòng lạ thì mừng rỡ cúp máy. Hai người mà chịu nói với nhau một câu, chị đã được về sớm hơn.\n\nAnh Toàn cầm lái đêm đó, rồi im lặng hơn một năm. Chị Lệ kêu anh quăng chiếc laptop xuống sông, anh không quăng. Mỗi tối anh gửi đi một tấm ảnh, mong anh Phong nhìn thấy. Người nhìn thấy lại là tôi."
     },
     {
       "title": "Trả lại tên",
-      "text": "Ngày 27/12/2026, tấm bia \"Vô danh, nữ\" ở nghĩa trang Tân Kinh Xáng được sơn lại. Trên đó giờ có tên Trần Khánh Thư. Mười bốn gia đình đứng thành một hàng dài. Có người từng ném đồ vào nhà mẹ chị.\n\nKhông ai biết phải nói gì. Một bác lớn tuổi đặt cuốn hộ chiếu của con mình xuống cạnh bó bông, đứng một lát, rồi cầm lên lại. Anh Phong để chiếc nhẫn vào chỗ cuốn hộ chiếu vừa nằm."
+      "text": "Trưa 17/12/2026, tôi với anh Phong còn ngồi ở phường thì anh Toàn bước vô. Anh tự khai, tờ lời khai dày hai trang. Chiều đó, chị Lệ được mời lên làm việc. Mười bốn cuốn hộ chiếu nằm trong một cái tủ ở tầng hai nhà chị, vẫn gói trong túi chống nước. Vụ của chị còn dài.\n\nNgày 27/12/2026, tấm bia \"Vô danh, nữ\" ở nghĩa trang Tân Kinh Xáng được sơn lại. Trên đó giờ có tên Trần Khánh Thư. Mười bốn gia đình đứng thành một hàng dài. Có người từng ném đồ vào nhà mẹ chị.\n\nKhông ai biết phải nói gì. Một bác lớn tuổi đặt cuốn hộ chiếu của con mình xuống cạnh bó bông, đứng một lát, rồi cầm lên lại. Anh Phong để chiếc nhẫn vào chỗ cuốn hộ chiếu vừa nằm."
     },
     {
       "title": "Một ảnh mới",
@@ -2131,11 +3354,433 @@
       "evidence": [
         "ev016"
       ],
+      "chips": [
+        "Alo anh Khôi",
+        "Máy này của ai vậy anh",
+        "Pin máy yếu quá anh",
+        "Anh ơi cho em hỏi xíu",
+        "Anh ngủ chưa"
+      ],
       "small": [
-        "Em nói rõ rõ chút nha, anh chưa hiểu",
-        "Cái này anh chịu á em. Anh rành máy móc thôi",
-        "Có gì về cái máy thì em cứ hỏi anh"
-      ]
+        "Cái đó anh hông rành thiệt em ơi",
+        "Ủa, sao tự nhiên hỏi vậy",
+        "Hông biết nữa em, anh ở tiệm suốt có đi đâu đâu",
+        "Chắc phải hỏi người khác rồi em",
+        "Để anh nghĩ coi. Mà chắc hông có đâu",
+        "Em hỏi khó vậy trời"
+      ],
+      "nod": [
+        "Ờ",
+        "Vậy hả em",
+        "Rồi sao nữa em",
+        "Ừa có gì nhắn anh",
+        "Trời đất"
+      ],
+      "again": [
+        "Anh mới nói ở trên á em",
+        "Thì như anh nói hồi nãy đó",
+        "Đọc lại giùm anh cái, anh đang dở tay"
+      ],
+      "says": {
+        "greet": [
+          {
+            "say": [
+              "Alo anh nghe nè em"
+            ]
+          },
+          {
+            "say": [
+              "Ơi, có gì hông em"
+            ]
+          },
+          {
+            "say": [
+              "Nghe nè"
+            ]
+          }
+        ],
+        "doing": [
+          {
+            "say": [
+              "Đang ngồi hàn cái máy cho khách nè",
+              "Có gì hông em"
+            ]
+          },
+          {
+            "say": [
+              "Dọn tiệm xong mới ăn cơm nè. Sao em"
+            ]
+          },
+          {
+            "say": [
+              "Mới coi xong trận bóng, tính đi ngủ"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "Anh ngủ rồi, nghe máy kêu mới dậy nè"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "Giờ này ai mà làm gì nữa em",
+              "Có chuyện gì hả"
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "say": [
+              "Ừ hỏi đi em"
+            ]
+          },
+          {
+            "say": [
+              "Hỏi đi, anh đang rảnh tay nè"
+            ]
+          },
+          {
+            "say": [
+              "Nói đi em"
+            ]
+          }
+        ],
+        "thanks": [
+          {
+            "say": [
+              "Có gì đâu em"
+            ]
+          },
+          {
+            "say": [
+              "Khách sáo quá, bữa nào rảnh ghé tiệm chơi"
+            ]
+          }
+        ],
+        "bye": [
+          {
+            "say": [
+              "Ừa ngủ ngon em"
+            ]
+          },
+          {
+            "say": [
+              "Ok em, anh cũng đóng cửa đây"
+            ]
+          }
+        ],
+        "return": [
+          {
+            "say": [
+              "Ủa sao vậy em, máy bị gì hả",
+              "Bữa mua em thử kỹ rồi mà"
+            ]
+          },
+          {
+            "say": [
+              "Muốn trả thì đem qua tiệm, anh coi lại rồi tính nha"
+            ]
+          },
+          {
+            "from": 2,
+            "say": [
+              "Thôi giờ em muốn trả thì anh cũng nhận",
+              "Mà em nói đừng dọn gì hết mà"
+            ]
+          }
+        ],
+        "price": [
+          {
+            "say": [
+              "Sáu triệu rưỡi là anh để rẻ cho em rồi đó"
+            ]
+          },
+          {
+            "say": [
+              "Giá đó em đi hỏi chỗ khác hông có đâu"
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "say": [
+              "Đồ dọn văn phòng em ơi, anh mua nguyên lô",
+              "Anh cũng hông hỏi ai với ai"
+            ]
+          },
+          {
+            "say": [
+              "Anh hông nhớ nữa. Bữa đó đông khách quá"
+            ]
+          },
+          {
+            "from": 2,
+            "say": [
+              "Bên trung tâm Nắng Mai dọn đồ đó, anh nói em rồi mà"
+            ]
+          }
+        ],
+        "password": [
+          {
+            "say": [
+              "Mật khẩu nào em",
+              "Của Windows thì anh gỡ rồi, còn trong mấy ứng dụng thì anh chịu"
+            ]
+          },
+          {
+            "say": [
+              "Cái đó phải người đặt mới biết em ơi"
+            ]
+          }
+        ],
+        "slow": [
+          {
+            "say": [
+              "Máy đời đó thì vậy thôi em, mở ít ít thẻ lại"
+            ]
+          },
+          {
+            "say": [
+              "Bữa nào đem qua anh vệ sinh cho, hông lấy tiền"
+            ]
+          },
+          {
+            "say": [
+              "Em cắm sạc zin nha, đừng xài cục sạc điện thoại"
+            ]
+          }
+        ],
+        "fear": [
+          {
+            "say": [
+              "Có gì mà sợ em, máy móc thôi mà"
+            ]
+          },
+          {
+            "from": 2,
+            "say": [
+              "Nói thiệt anh cũng thấy ớn",
+              "Có gì em kêu người nhà ngồi chung"
+            ]
+          }
+        ],
+        "police": [
+          {
+            "say": [
+              "Trời, có chuyện gì mà tới công an em"
+            ]
+          },
+          {
+            "from": 2,
+            "say": [
+              "Có gì em nói đúng như anh kể thôi nha",
+              "Anh làm ăn đàng hoàng đó"
+            ]
+          }
+        ],
+        "storm": [
+          {
+            "say": [
+              "Bữa đó hả, anh vác hàng lên gác tới sáng"
+            ]
+          },
+          {
+            "say": [
+              "Nước vô tới bậc thềm tiệm anh luôn đó em"
+            ]
+          }
+        ],
+        "money": [
+          {
+            "say": [
+              "Chuyện tiền bạc của người ta anh hông biết đâu em"
+            ]
+          }
+        ],
+        "phone": [
+          {
+            "say": [
+              "Điện thoại thì tiệm anh cũng có sửa. Em cần hả"
+            ]
+          },
+          {
+            "from": 2,
+            "say": [
+              "Cái máy đóng bùn đó hả",
+              "Anh kể hết rồi đó em"
+            ]
+          }
+        ],
+        "photo": [
+          {
+            "say": [
+              "Hình gì em"
+            ]
+          },
+          {
+            "say": [
+              "Lạ vậy ta. Anh có bỏ hình gì vô đâu"
+            ]
+          }
+        ],
+        "toan": [
+          {
+            "say": [
+              "Toàn nào em"
+            ]
+          },
+          {
+            "from": 2,
+            "say": [
+              "Ông tài xế hả",
+              "Hiền, ít nói. Anh gặp có hai lần à"
+            ]
+          }
+        ],
+        "vy": [
+          {
+            "say": [
+              "Vy nào, anh hông quen"
+            ]
+          }
+        ],
+        "le": [
+          {
+            "say": [
+              "Bà chủ Nắng Mai hả, anh chỉ nghe tên"
+            ]
+          }
+        ],
+        "phong": [
+          {
+            "say": [
+              "Phong điện nước hả",
+              "Hình như có sửa ống nước cho nhà anh một lần"
+            ]
+          }
+        ],
+        "khoi": [
+          {
+            "say": [
+              "Anh đây chớ ai"
+            ]
+          },
+          {
+            "say": [
+              "Thì anh nè"
+            ]
+          }
+        ],
+        "thu": [
+          {
+            "say": [
+              "Chị nào em, anh hông biết"
+            ]
+          },
+          {
+            "from": 2,
+            "say": [
+              "Chị đó anh chưa gặp lần nào",
+              "Anh chỉ gặp cái máy thôi"
+            ]
+          }
+        ],
+        "accuse": [
+          {
+            "say": [
+              "Ê nói vậy tội anh nha",
+              "Anh bán ở chợ này tám năm rồi đó"
+            ]
+          },
+          {
+            "say": [
+              "Anh gạt em làm chi, sáu triệu mấy bạc"
+            ]
+          }
+        ],
+        "who": [
+          {
+            "say": [
+              "Em gái mua cái laptop phải hông, anh nhớ mà"
+            ]
+          },
+          {
+            "say": [
+              "Yên hả, anh lưu số rồi"
+            ]
+          }
+        ],
+        "sorry": [
+          {
+            "say": [
+              "Có gì đâu mà xin lỗi"
+            ]
+          }
+        ],
+        "ok": [
+          {
+            "say": [
+              "Ừa"
+            ]
+          },
+          {
+            "say": [
+              "Vậy nha em"
+            ]
+          }
+        ],
+        "rude": [
+          {
+            "say": [
+              "Ủa gì vậy, ai chọc em hả"
+            ]
+          },
+          {
+            "say": [
+              "Nói chuyện đàng hoàng coi em"
+            ]
+          }
+        ],
+        "flirt": [
+          {
+            "say": [
+              "Trời, tự nhiên hỏi vậy mắc cỡ quá"
+            ]
+          },
+          {
+            "say": [
+              "Anh lo sửa máy hông kịp ăn, yêu đương gì em"
+            ]
+          }
+        ],
+        "weather": [
+          {
+            "say": [
+              "Ừ, mà trời nào thì anh cũng ngồi trong tiệm à"
+            ]
+          },
+          {
+            "say": [
+              "Trời này ngủ là hết sẩy"
+            ]
+          }
+        ],
+        "laugh": [
+          {
+            "say": [
+              "Cười gì vậy em"
+            ]
+          },
+          {
+            "say": [
+              "Haha"
+            ]
+          }
+        ]
+      },
+      "own": "khoi"
     },
     {
       "person": "nv02",
@@ -2148,11 +3793,378 @@
       "evidence": [
         "ev006"
       ],
+      "chips": [
+        "Anh Phong ơi",
+        "Anh ăn cơm chưa",
+        "Em đang coi lại mấy tấm hình",
+        "Anh kể em nghe về chị Thư đi",
+        "Chị Vy có hay gọi anh hông"
+      ],
       "small": [
         "anh hông biết nữa em",
-        "em cứ coi trong máy đi. có gì nhắn anh",
-        "anh đang nghe nè"
-      ]
+        "cái đó anh chịu",
+        "anh cũng tự hỏi hoài",
+        "để anh nhớ coi. mà chắc hông có đâu",
+        "nó hông có kể anh nghe",
+        "sao em hỏi vậy"
+      ],
+      "nod": [
+        "ừ",
+        "ừ em",
+        "vậy hả",
+        "anh đang nghe nè",
+        "rồi sao em"
+      ],
+      "again": [
+        "anh nói rồi đó em",
+        "thì như anh nói hồi nãy",
+        "anh chỉ biết có vậy thôi"
+      ],
+      "says": {
+        "greet": [
+          {
+            "say": [
+              "ừ anh nghe"
+            ]
+          },
+          {
+            "say": [
+              "anh đây"
+            ]
+          },
+          {
+            "say": [
+              "có gì hông em"
+            ]
+          }
+        ],
+        "doing": [
+          {
+            "say": [
+              "anh mới đi làm về"
+            ]
+          },
+          {
+            "say": [
+              "đang ngồi hông vậy thôi",
+              "em nói đi"
+            ]
+          },
+          {
+            "say": [
+              "ăn rồi em. ăn đại gói mì"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "anh đâu có ngủ được"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "ngồi ngó cái điện thoại thôi em"
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "say": [
+              "em hỏi đi"
+            ]
+          },
+          {
+            "say": [
+              "ừ hỏi đi. anh biết gì anh nói đó"
+            ]
+          }
+        ],
+        "thanks": [
+          {
+            "say": [
+              "anh mới phải cảm ơn em"
+            ]
+          },
+          {
+            "say": [
+              "ơn nghĩa gì em"
+            ]
+          }
+        ],
+        "bye": [
+          {
+            "say": [
+              "ừ ngủ sớm đi em"
+            ]
+          },
+          {
+            "say": [
+              "có gì gọi anh. mấy giờ cũng được"
+            ]
+          }
+        ],
+        "password": [
+          {
+            "say": [
+              "anh đâu có biết. nó đặt gì đâu có nói anh"
+            ]
+          },
+          {
+            "say": [
+              "anh thử hoài hồi đó mà hông được"
+            ]
+          }
+        ],
+        "price": [
+          {
+            "say": [
+              "tiền nong gì em. em cần thì anh gửi lại tiền máy cho"
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "say": [
+              "máy của vợ anh đó em"
+            ]
+          }
+        ],
+        "return": [
+          {
+            "say": [
+              "đừng em. em giữ giùm anh",
+              "nó còn trong đó mà"
+            ]
+          }
+        ],
+        "slow": [
+          {
+            "say": [
+              "nó xài cái máy đó mấy năm rồi"
+            ]
+          }
+        ],
+        "fear": [
+          {
+            "say": [
+              "em sợ thì thôi, để anh",
+              "đừng ở một mình với cái máy đó khuya quá"
+            ]
+          },
+          {
+            "say": [
+              "anh cũng sợ. mà anh sợ kiểu khác"
+            ]
+          }
+        ],
+        "police": [
+          {
+            "say": [
+              "anh báo hồi đó rồi. người ta nói chờ"
+            ]
+          },
+          {
+            "from": 3,
+            "say": [
+              "hồi đó anh gọi hỏi hết mấy xã dưới",
+              "người ta tả hông giống nó. anh mừng muốn xỉu"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "mai anh đi với em",
+              "anh hông muốn chờ nữa"
+            ]
+          }
+        ],
+        "storm": [
+          {
+            "say": [
+              "tối đó anh chạy vỏ lãi tới gần sáng",
+              "cứu được mười mấy người. mà hông có nó"
+            ]
+          }
+        ],
+        "money": [
+          {
+            "say": [
+              "tiền đó anh hông biết. nó hông nói gì với anh hết"
+            ]
+          },
+          {
+            "say": [
+              "nhà anh còn hông có cái máy lạnh. tiền tỷ đâu ra"
+            ]
+          }
+        ],
+        "phone": [
+          {
+            "say": [
+              "anh gọi mấy trăm cuộc rồi. thuê bao hoài"
+            ]
+          }
+        ],
+        "photo": [
+          {
+            "say": [
+              "có tấm mới hả em"
+            ]
+          },
+          {
+            "say": [
+              "em gửi anh coi với"
+            ]
+          }
+        ],
+        "toan": [
+          {
+            "say": [
+              "Toàn tài xế trung tâm hả",
+              "anh thấy mặt có mấy lần. hiền"
+            ]
+          }
+        ],
+        "vy": [
+          {
+            "say": [
+              "con Vy hông ưa anh. anh biết"
+            ]
+          },
+          {
+            "say": [
+              "nó nghĩ tại anh. chắc cũng đúng một phần"
+            ]
+          }
+        ],
+        "le": [
+          {
+            "say": [
+              "chị Lệ hả. nó kêu bả là chị Hai, thương lắm"
+            ]
+          },
+          {
+            "say": [
+              "bả có qua hỏi thăm anh một lần, rồi thôi"
+            ]
+          }
+        ],
+        "phong": [
+          {
+            "say": [
+              "anh đây"
+            ]
+          }
+        ],
+        "khoi": [
+          {
+            "say": [
+              "anh hông rành ông đó. em mua ở đó thì em biết hơn anh"
+            ]
+          }
+        ],
+        "thu": [
+          {
+            "say": [
+              "nó hay cười. giận cũng cười",
+              "nên anh đâu có biết lúc nào nó buồn"
+            ]
+          },
+          {
+            "say": [
+              "nó kỹ lắm. cái gì cũng ghi ra giấy"
+            ]
+          }
+        ],
+        "accuse": [
+          {
+            "say": [
+              "anh hông có gạt em đâu"
+            ]
+          },
+          {
+            "say": [
+              "em nghĩ sao cũng được. miễn em kiếm được nó"
+            ]
+          }
+        ],
+        "who": [
+          {
+            "say": [
+              "anh nhớ em mà. em Yên"
+            ]
+          }
+        ],
+        "sorry": [
+          {
+            "say": [
+              "hông sao em"
+            ]
+          }
+        ],
+        "ok": [
+          {
+            "say": [
+              "ừ"
+            ]
+          },
+          {
+            "say": [
+              "ừ em"
+            ]
+          }
+        ],
+        "rude": [
+          {
+            "say": [
+              "em nói gì vậy"
+            ]
+          },
+          {
+            "say": [
+              "ừ. em giận gì anh thì nói"
+            ]
+          }
+        ],
+        "flirt": [
+          {
+            "say": [
+              "anh còn vợ mà em"
+            ]
+          },
+          {
+            "say": [
+              "thôi em"
+            ]
+          }
+        ],
+        "weather": [
+          {
+            "say": [
+              "trời này anh nhớ bữa vỡ đê"
+            ]
+          },
+          {
+            "say": [
+              "ừ. bữa nay lạnh"
+            ]
+          }
+        ],
+        "laugh": [
+          {
+            "say": [
+              "ừ"
+            ]
+          },
+          {
+            "say": [
+              "lâu rồi anh hông cười"
+            ]
+          }
+        ]
+      },
+      "own": "phong"
     },
     {
       "person": "nv03",
@@ -2165,11 +4177,382 @@
         "ev010",
         "ev020"
       ],
+      "chips": [
+        "Dạ em chào chị",
+        "Chị ngủ chưa chị",
+        "Em hơi lo cho chị Thư",
+        "Chị ơi cho em hỏi xíu",
+        "Anh Phong có hiền hông chị"
+      ],
       "small": [
         "Cưng hỏi chi nhiều vậy cưng",
-        "Chị kể hết rồi đó. Có hình mới thì gửi chị nghen",
-        "Thôi khuya rồi, ngủ đi cưng"
-      ]
+        "Chuyện lâu rồi, chị quên hết trơn",
+        "Cái đó chị hông có để ý nghen",
+        "Mà cưng hỏi vậy là sao",
+        "Thôi đừng nghĩ nhiều cưng ơi",
+        "Chị nói vậy cưng biết vậy thôi"
+      ],
+      "nod": [
+        "Ừ cưng",
+        "Vậy hả cưng",
+        "Tội nghiệp",
+        "Có gì mới thì nói chị liền nghen"
+      ],
+      "again": [
+        "Chị nói rồi mà cưng",
+        "Sao cưng hỏi hoài vậy",
+        "Thì y như chị nói đó"
+      ],
+      "says": {
+        "greet": [
+          {
+            "say": [
+              "Ơi chị nghe nè cưng"
+            ]
+          },
+          {
+            "say": [
+              "Gì đó cưng"
+            ]
+          },
+          {
+            "say": [
+              "Chị đây"
+            ]
+          }
+        ],
+        "doing": [
+          {
+            "say": [
+              "Chị mới tụng kinh xong nè cưng"
+            ]
+          },
+          {
+            "say": [
+              "Chị đang ngồi uống trà. Sao cưng"
+            ]
+          },
+          {
+            "say": [
+              "Lớn tuổi khó ngủ lắm cưng ơi"
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "say": [
+              "Hỏi đi cưng, mà đừng hỏi chuyện buồn nghen"
+            ]
+          },
+          {
+            "say": [
+              "Ừ cưng nói đi"
+            ]
+          }
+        ],
+        "thanks": [
+          {
+            "say": [
+              "Ơn nghĩa gì cưng"
+            ]
+          },
+          {
+            "say": [
+              "Có gì đâu, chị coi cưng như em út mà"
+            ]
+          }
+        ],
+        "bye": [
+          {
+            "say": [
+              "Ừ ngủ ngon nghen cưng"
+            ]
+          },
+          {
+            "say": [
+              "Ngủ sớm cho đẹp da nghen"
+            ]
+          }
+        ],
+        "password": [
+          {
+            "say": [
+              "Chị đâu có biết mật khẩu của nó cưng",
+              "Mà mở ra chi cưng, đồ riêng của người ta"
+            ]
+          }
+        ],
+        "price": [
+          {
+            "say": [
+              "Cưng cần tiền hả"
+            ]
+          },
+          {
+            "from": 3,
+            "say": [
+              "Mười hai triệu đó cưng, chị nói là giữ lời"
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "say": [
+              "Thì máy trung tâm mua cho nó xài đó cưng"
+            ]
+          }
+        ],
+        "return": [
+          {
+            "say": [
+              "Đem trả cho tiệm làm chi cưng"
+            ]
+          },
+          {
+            "from": 3,
+            "say": [
+              "Trả chi cưng, bán lại cho chị nè"
+            ]
+          }
+        ],
+        "slow": [
+          {
+            "say": [
+              "Máy cũ vậy đó cưng, xài chi cho cực"
+            ]
+          }
+        ],
+        "fear": [
+          {
+            "say": [
+              "Có chị đây, sợ gì cưng"
+            ]
+          },
+          {
+            "say": [
+              "Sợ thì tắt máy đi ngủ, đừng coi nữa"
+            ]
+          }
+        ],
+        "police": [
+          {
+            "say": [
+              "Trời, chuyện nhỏ xíu mà công an gì cưng"
+            ]
+          },
+          {
+            "from": 3,
+            "say": [
+              "Cưng đừng có nói bậy nghen",
+              "Người ta đang yên đang lành"
+            ]
+          }
+        ],
+        "storm": [
+          {
+            "say": [
+              "Bữa đó chị ở nhà có biết gì đâu cưng"
+            ]
+          },
+          {
+            "say": [
+              "Nhắc chi bữa đó, chị còn sợ tới giờ"
+            ]
+          }
+        ],
+        "money": [
+          {
+            "say": [
+              "Tiền bạc nó cầm hết đó cưng, chị tin nó quá mà"
+            ]
+          },
+          {
+            "say": [
+              "Chị cũng mất trắng chớ có lời lóm gì"
+            ]
+          }
+        ],
+        "phone": [
+          {
+            "say": [
+              "Điện thoại nó hả",
+              "Cưng thấy ở đâu vậy"
+            ]
+          }
+        ],
+        "photo": [
+          {
+            "say": [
+              "Có hình mới hả cưng, gửi chị coi liền đi"
+            ]
+          },
+          {
+            "say": [
+              "Hình chụp ở đâu vậy cưng"
+            ]
+          }
+        ],
+        "toan": [
+          {
+            "say": [
+              "Thằng Toàn nghỉ làm lâu rồi cưng"
+            ]
+          },
+          {
+            "say": [
+              "Đêm đó nó lấy xe đi mà hông nói chị tiếng nào",
+              "Chị cũng đâu có dám hỏi"
+            ]
+          }
+        ],
+        "vy": [
+          {
+            "say": [
+              "Con Vy hả, nóng tánh lắm. Đừng chọc nó cưng"
+            ]
+          },
+          {
+            "say": [
+              "Hai chị em nó cũng hay cự nhau lắm"
+            ]
+          }
+        ],
+        "le": [
+          {
+            "say": [
+              "Chị nè cưng"
+            ]
+          },
+          {
+            "say": [
+              "Trung tâm đóng cửa rồi, nhắc chi thêm buồn"
+            ]
+          }
+        ],
+        "phong": [
+          {
+            "say": [
+              "Thằng đó ghen dữ lắm cưng, chị nói rồi"
+            ]
+          },
+          {
+            "say": [
+              "Cưng đừng gặp nó một mình nghen"
+            ]
+          }
+        ],
+        "khoi": [
+          {
+            "say": [
+              "Ông bán máy hả, chị hông biết"
+            ]
+          }
+        ],
+        "thu": [
+          {
+            "say": [
+              "Con nhỏ hiền mà dại lắm cưng"
+            ]
+          },
+          {
+            "say": [
+              "Chị thương nó như em út trong nhà vậy đó"
+            ]
+          }
+        ],
+        "accuse": [
+          {
+            "say": [
+              "Cưng nói vậy chị buồn đó nghen"
+            ]
+          },
+          {
+            "say": [
+              "Ai nói gì với cưng rồi phải hông"
+            ]
+          }
+        ],
+        "who": [
+          {
+            "say": [
+              "Chị nhớ cưng mà, Yên chớ gì"
+            ]
+          }
+        ],
+        "sorry": [
+          {
+            "say": [
+              "Hông sao cưng"
+            ]
+          },
+          {
+            "say": [
+              "Biết vậy là được rồi"
+            ]
+          }
+        ],
+        "ok": [
+          {
+            "say": [
+              "Ngoan"
+            ]
+          },
+          {
+            "say": [
+              "Ừ cưng"
+            ]
+          }
+        ],
+        "rude": [
+          {
+            "say": [
+              "Cưng ăn nói gì kỳ vậy cưng"
+            ]
+          },
+          {
+            "say": [
+              "Con gái con đứa, nói vậy tội chết"
+            ]
+          }
+        ],
+        "flirt": [
+          {
+            "say": [
+              "Trời ơi, khéo nịnh chị hông"
+            ]
+          },
+          {
+            "say": [
+              "Già rồi cưng ơi"
+            ]
+          }
+        ],
+        "weather": [
+          {
+            "say": [
+              "Ừ, mặc ấm vô nghen cưng"
+            ]
+          },
+          {
+            "say": [
+              "Trời này pha bình trà ngồi là đúng bài"
+            ]
+          }
+        ],
+        "laugh": [
+          {
+            "say": [
+              "Vui gì đó cưng, kể chị nghe với"
+            ]
+          },
+          {
+            "say": [
+              "Cười hoài"
+            ]
+          }
+        ]
+      },
+      "own": "le"
     },
     {
       "person": "nv05",
@@ -2181,11 +4564,376 @@
       "evidence": [
         "ev019"
       ],
+      "chips": [
+        "Chị Vy ơi",
+        "Tiệm móng đông hông chị",
+        "Chị còn giận anh Phong hả",
+        "Cho em hỏi chút nha chị",
+        "Em xin lỗi vì nhắn khuya"
+      ],
       "small": [
-        "Hỏi gì hỏi lẹ đi",
         "Tui hông biết",
-        "Rồi sao nữa"
-      ]
+        "Hỏi ông Phong á",
+        "Sao tui biết được",
+        "Bả có kể tui nghe đâu",
+        "Rồi hỏi chi",
+        "Cái đó tui chịu"
+      ],
+      "nod": [
+        "Ừ",
+        "Rồi sao nữa",
+        "Vậy đó",
+        "Kệ đi"
+      ],
+      "again": [
+        "Tui nói rồi mà",
+        "Kéo lên đọc lại đi",
+        "Hỏi hoài"
+      ],
+      "says": {
+        "greet": [
+          {
+            "say": [
+              "Gì"
+            ]
+          },
+          {
+            "say": [
+              "Nghe"
+            ]
+          },
+          {
+            "say": [
+              "Ừ nói đi"
+            ]
+          }
+        ],
+        "doing": [
+          {
+            "say": [
+              "Đang làm móng cho khách"
+            ]
+          },
+          {
+            "say": [
+              "Mới dọn tiệm xong, mệt thấy bà"
+            ]
+          },
+          {
+            "say": [
+              "Chưa ngủ. Ngủ hông được"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "Nằm ngó trần nhà"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "Ngủ hông được. Bà ngủ được hả"
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "say": [
+              "Hỏi lẹ đi, tui đang có khách"
+            ]
+          },
+          {
+            "say": [
+              "Ừ hỏi"
+            ]
+          }
+        ],
+        "thanks": [
+          {
+            "say": [
+              "Khỏi"
+            ]
+          },
+          {
+            "say": [
+              "Ừ. Coi được gì thì nói tui"
+            ]
+          }
+        ],
+        "bye": [
+          {
+            "say": [
+              "Ừ"
+            ]
+          },
+          {
+            "say": [
+              "Ngủ đi. Mai nhắn"
+            ]
+          }
+        ],
+        "password": [
+          {
+            "say": [
+              "Bả đặt mật khẩu gì sao tui biết"
+            ]
+          },
+          {
+            "say": [
+              "Chắc mấy cái sến sến của bả á"
+            ]
+          }
+        ],
+        "price": [
+          {
+            "say": [
+              "Tiền gì nữa"
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "say": [
+              "Máy của bả chớ ai"
+            ]
+          }
+        ],
+        "return": [
+          {
+            "say": [
+              "Trả cái gì. Để đó cho tui"
+            ]
+          }
+        ],
+        "slow": [
+          {
+            "say": [
+              "Đem ra tiệm mà sửa, tui biết gì đâu"
+            ]
+          }
+        ],
+        "fear": [
+          {
+            "say": [
+              "Sợ gì. Tui mới là người phải sợ nè"
+            ]
+          },
+          {
+            "say": [
+              "Mấy bữa nay tui cũng nằm mơ thấy bả hoài"
+            ]
+          }
+        ],
+        "police": [
+          {
+            "say": [
+              "Muốn báo thì báo đi, tui hông cản"
+            ]
+          },
+          {
+            "from": 4,
+            "say": [
+              "Mấy giờ đi",
+              "Tui đi chung"
+            ]
+          }
+        ],
+        "storm": [
+          {
+            "say": [
+              "Bữa đó tui kẹt ở phòng trọ, cúp điện tối thui"
+            ]
+          },
+          {
+            "say": [
+              "Tui gọi bả hai cuộc hông ai bắt máy"
+            ]
+          }
+        ],
+        "money": [
+          {
+            "say": [
+              "Lại tiền",
+              "Tui trả lại đủ hết cho người ta là được chớ gì"
+            ]
+          }
+        ],
+        "phone": [
+          {
+            "say": [
+              "Tui gọi số đó hoài, thuê bao riết"
+            ]
+          }
+        ],
+        "photo": [
+          {
+            "say": [
+              "Gửi coi"
+            ]
+          },
+          {
+            "say": [
+              "Hình gì"
+            ]
+          }
+        ],
+        "toan": [
+          {
+            "say": [
+              "Ông tài xế hả. Tui gặp một lần, ổng hông dám nhìn tui"
+            ]
+          }
+        ],
+        "vy": [
+          {
+            "say": [
+              "Tui nè"
+            ]
+          },
+          {
+            "say": [
+              "Kêu gì"
+            ]
+          }
+        ],
+        "le": [
+          {
+            "say": [
+              "Bà Lệ ngọt xớt, tui hông ưa"
+            ]
+          },
+          {
+            "say": [
+              "Bả kêu người ta là chị Hai mà tui mới là em ruột nè"
+            ]
+          }
+        ],
+        "phong": [
+          {
+            "say": [
+              "Ổng hả. Ổng ghen tới điên"
+            ]
+          },
+          {
+            "say": [
+              "Tui với ổng hông có gì để nói"
+            ]
+          }
+        ],
+        "khoi": [
+          {
+            "say": [
+              "Ai nữa vậy"
+            ]
+          }
+        ],
+        "thu": [
+          {
+            "say": [
+              "Bả hay lo cho người khác lắm",
+              "Lo tới quên mình luôn"
+            ]
+          },
+          {
+            "say": [
+              "Nhắc bả chi. Tui đang đi làm"
+            ]
+          }
+        ],
+        "accuse": [
+          {
+            "say": [
+              "Ê nói năng cho đàng hoàng nha"
+            ]
+          },
+          {
+            "say": [
+              "Tui mà gạt thì tui viết giấy làm gì"
+            ]
+          }
+        ],
+        "who": [
+          {
+            "say": [
+              "Biết rồi, người mua cái laptop chớ gì"
+            ]
+          }
+        ],
+        "sorry": [
+          {
+            "say": [
+              "Thôi khỏi"
+            ]
+          },
+          {
+            "say": [
+              "Ừ, bỏ đi"
+            ]
+          }
+        ],
+        "ok": [
+          {
+            "say": [
+              "Ừ"
+            ]
+          },
+          {
+            "say": [
+              "Rồi"
+            ]
+          }
+        ],
+        "rude": [
+          {
+            "say": [
+              "Ê, nói ai đó"
+            ]
+          },
+          {
+            "say": [
+              "Kiếm chuyện hả"
+            ]
+          }
+        ],
+        "flirt": [
+          {
+            "say": [
+              "Rảnh dữ"
+            ]
+          },
+          {
+            "say": [
+              "Nịnh cũng hông bớt tiền làm móng đâu"
+            ]
+          }
+        ],
+        "weather": [
+          {
+            "say": [
+              "Trời gì cũng ế hết trơn"
+            ]
+          },
+          {
+            "say": [
+              "Lạnh thấy bà"
+            ]
+          }
+        ],
+        "laugh": [
+          {
+            "say": [
+              "Cười gì"
+            ]
+          },
+          {
+            "say": [
+              "Vui dữ ha"
+            ]
+          }
+        ]
+      },
+      "own": "vy"
     },
     {
       "person": "nv07",
@@ -2194,10 +4942,874 @@
         4
       ],
       "evidence": [],
+      "chips": [
+        "Dạ em chào anh Trị",
+        "Khuya vậy anh còn trực hả",
+        "Em hơi sợ anh ơi",
+        "Dạ cho em hỏi xíu"
+      ],
       "small": [
-        "Em cứ bình tĩnh, sáng mai gặp anh nói rõ.",
-        "Có gì trong máy em giữ nguyên giúp anh."
+        "Chuyện đó để mai gặp anh hỏi kỹ em.",
+        "Qua tin nhắn anh chưa nói chắc được.",
+        "Em ghi lại câu đó, mai mình nói tiếp.",
+        "Anh cần coi giấy tờ trước đã em."
+      ],
+      "nod": [
+        "Anh ghi nhận rồi.",
+        "Ừ, em nói tiếp đi.",
+        "Được rồi em."
+      ],
+      "again": [
+        "Như anh nói ở trên nha em.",
+        "Em cứ làm vậy là được."
+      ],
+      "says": {
+        "greet": [
+          {
+            "say": [
+              "Chào em, anh Trị nghe đây."
+            ]
+          },
+          {
+            "say": [
+              "Anh nghe, em nói đi."
+            ]
+          }
+        ],
+        "doing": [
+          {
+            "say": [
+              "Anh đang trực, em cứ nhắn."
+            ]
+          },
+          {
+            "say": [
+              "Ca này anh trực tới sáng."
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "say": [
+              "Em hỏi đi."
+            ]
+          },
+          {
+            "say": [
+              "Ừ, em cứ nói."
+            ]
+          }
+        ],
+        "thanks": [
+          {
+            "say": [
+              "Không có gì em."
+            ]
+          },
+          {
+            "say": [
+              "Anh phải cảm ơn em mới đúng."
+            ]
+          }
+        ],
+        "bye": [
+          {
+            "say": [
+              "Em ngủ chút đi, sáng còn đi sớm."
+            ]
+          },
+          {
+            "say": [
+              "Mai gặp em ở phường."
+            ]
+          }
+        ],
+        "password": [
+          {
+            "say": [
+              "Em đừng gửi mật khẩu qua đây. Mai đem máy tới rồi tính."
+            ]
+          }
+        ],
+        "return": [
+          {
+            "say": [
+              "Đừng trả cho ai hết. Em giữ máy bên mình giùm anh."
+            ]
+          }
+        ],
+        "fear": [
+          {
+            "say": [
+              "Em khóa cửa lại, có ai gọi thì đừng bắt máy.",
+              "Cần gì em gọi số trực, anh cho người qua liền."
+            ]
+          }
+        ],
+        "police": [
+          {
+            "say": [
+              "Sáng mai bảy giờ phường mở cửa, em tới gặp anh."
+            ]
+          }
+        ],
+        "storm": [
+          {
+            "say": [
+              "Đêm đó anh cũng ở ngoài đê, anh nhớ rõ."
+            ]
+          }
+        ],
+        "money": [
+          {
+            "say": [
+              "Vụ tiền cọc bên anh còn đơn, anh sẽ coi lại chung một lượt."
+            ]
+          }
+        ],
+        "phone": [
+          {
+            "say": [
+              "Ai đang giữ điện thoại thì mai em nói tên với anh."
+            ]
+          }
+        ],
+        "photo": [
+          {
+            "say": [
+              "Ảnh em để nguyên trong máy, đừng chép qua chỗ khác."
+            ]
+          }
+        ],
+        "toan": [
+          {
+            "say": [
+              "Anh sẽ mời anh Toàn lên làm việc. Em đừng tự đi gặp."
+            ]
+          }
+        ],
+        "vy": [
+          {
+            "say": [
+              "Người nhà muốn đi cùng thì cứ đi, em."
+            ]
+          }
+        ],
+        "le": [
+          {
+            "say": [
+              "Em đừng nói gì với chị đó hết, để anh."
+            ]
+          }
+        ],
+        "phong": [
+          {
+            "say": [
+              "Anh Phong có làm đơn từ năm ngoái, anh nhớ."
+            ]
+          }
+        ],
+        "thu": [
+          {
+            "say": [
+              "Hồ sơ của chị Thư anh vẫn để trên bàn."
+            ]
+          }
+        ],
+        "accuse": [
+          {
+            "say": [
+              "Em cứ bình tĩnh."
+            ]
+          }
+        ],
+        "who": [
+          {
+            "say": [
+              "Em Yên phải không, anh Phong có nói với anh."
+            ]
+          }
+        ],
+        "sorry": [
+          {
+            "say": [
+              "Không sao em."
+            ]
+          }
+        ],
+        "ok": [
+          {
+            "say": [
+              "Vậy nha em."
+            ]
+          },
+          {
+            "say": [
+              "Ừ em."
+            ]
+          }
+        ],
+        "rude": [
+          {
+            "say": [
+              "Em bình tĩnh, nói chuyện đàng hoàng nha."
+            ]
+          }
+        ],
+        "flirt": [
+          {
+            "say": [
+              "Em tập trung vô chuyện chính giùm anh."
+            ]
+          }
+        ],
+        "weather": [
+          {
+            "say": [
+              "Sáng mai sương nhiều, em đi đường cẩn thận."
+            ]
+          }
+        ],
+        "laugh": [
+          {
+            "say": [
+              "Ừ, cười được là tốt rồi em."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "return",
+      "match": [
+        "tra lai may",
+        "tra lai laptop",
+        "tra may",
+        "hoan tien",
+        "doi may",
+        "lay lai tien",
+        "bao hanh",
+        "tra lai cho anh"
       ]
+    },
+    {
+      "id": "accuse",
+      "match": [
+        "lua dao",
+        "noi doi",
+        "noi xao",
+        "xao ke",
+        "gat em",
+        "gat tui"
+      ]
+    },
+    {
+      "id": "password",
+      "match": [
+        "mat khau",
+        "mat ma",
+        "ma pin",
+        "password",
+        "pass"
+      ]
+    },
+    {
+      "id": "price",
+      "match": [
+        "bao nhieu tien",
+        "gia bao nhieu",
+        "gia nhieu",
+        "giam gia",
+        "bot tien",
+        "mac qua"
+      ]
+    },
+    {
+      "id": "owner",
+      "match": [
+        "chu cu",
+        "cua ai",
+        "may ai",
+        "ai ban"
+      ]
+    },
+    {
+      "id": "slow",
+      "match": [
+        "cham qua",
+        "may cham",
+        "may lag",
+        "may nong",
+        "chai pin",
+        "pin yeu",
+        "pin may",
+        "hu roi",
+        "bi hu",
+        "ban phim",
+        "cuc sac",
+        "day sac"
+      ]
+    },
+    {
+      "id": "fear",
+      "match": [
+        "so qua",
+        "em so",
+        "hoi so",
+        "on lanh",
+        "rung minh",
+        "ghe qua",
+        "lo qua",
+        "em lo"
+      ]
+    },
+    {
+      "id": "police",
+      "match": [
+        "cong an",
+        "trinh bao",
+        "bao an"
+      ]
+    },
+    {
+      "id": "storm",
+      "match": [
+        "vo de",
+        "be de",
+        "dem lut",
+        "nuoc len",
+        "12 11"
+      ]
+    },
+    {
+      "id": "money",
+      "match": [
+        "tien coc",
+        "ty dong",
+        "sao ke",
+        "rut tien",
+        "tien bac"
+      ]
+    },
+    {
+      "id": "phone",
+      "match": [
+        "dien thoai"
+      ]
+    },
+    {
+      "id": "photo",
+      "match": [
+        "tam hinh",
+        "tam anh",
+        "buc anh",
+        "hinh moi",
+        "anh moi",
+        "may tam hinh",
+        "gui hinh"
+      ]
+    },
+    {
+      "id": "toan",
+      "match": [
+        "toan",
+        "tai xe"
+      ],
+      "skip": [
+        "ke toan",
+        "an toan",
+        "toan bo",
+        "tinh toan",
+        "thanh toan"
+      ]
+    },
+    {
+      "id": "vy",
+      "match": [
+        "vy"
+      ]
+    },
+    {
+      "id": "thu",
+      "match": [
+        "chi thu",
+        "khanh thu",
+        "vo anh",
+        "ke toan"
+      ]
+    },
+    {
+      "id": "le",
+      "match": [
+        "chi le",
+        "ba le",
+        "co le",
+        "nang mai",
+        "chi hai",
+        "trung tam",
+        "ba chu"
+      ]
+    },
+    {
+      "id": "phong",
+      "match": [
+        "phong"
+      ],
+      "skip": [
+        "phong tam",
+        "phong kham",
+        "can phong",
+        "phong tro",
+        "phong ngu"
+      ]
+    },
+    {
+      "id": "khoi",
+      "match": [
+        "khoi",
+        "tiem may"
+      ],
+      "skip": [
+        "khoi can",
+        "khoi phai",
+        "ra khoi",
+        "di khoi"
+      ]
+    },
+    {
+      "id": "rude",
+      "match": [
+        "do dien",
+        "khung",
+        "con cho",
+        "im di",
+        "cut di",
+        "bien di",
+        "do ngu",
+        "ngu vay",
+        "vo duyen"
+      ],
+      "social": true
+    },
+    {
+      "id": "flirt",
+      "match": [
+        "de thuong",
+        "dep trai",
+        "dep gai",
+        "nguoi yeu",
+        "co vo",
+        "co chong",
+        "yeu anh",
+        "thuong anh",
+        "doc than"
+      ],
+      "social": true
+    },
+    {
+      "id": "weather",
+      "match": [
+        "troi mua",
+        "troi dep",
+        "troi lanh",
+        "troi nong",
+        "thoi tiet",
+        "hom nay dep",
+        "troi hom nay"
+      ],
+      "social": true
+    },
+    {
+      "id": "laugh",
+      "match": [
+        "haha",
+        "hihi",
+        "hehe",
+        "hi hi",
+        "ha ha",
+        "kaka",
+        "kkk",
+        "lol",
+        "vui qua"
+      ],
+      "social": true
+    },
+    {
+      "id": "ask",
+      "match": [
+        "hoi xiu",
+        "hoi chut",
+        "hoi ti",
+        "hoi anh",
+        "hoi chi",
+        "hoi cai",
+        "cho em hoi",
+        "hoi duoc",
+        "muon hoi",
+        "hoi thiet"
+      ],
+      "social": true
+    },
+    {
+      "id": "sorry",
+      "match": [
+        "xin loi"
+      ],
+      "social": true
+    },
+    {
+      "id": "thanks",
+      "match": [
+        "cam on",
+        "thank",
+        "thanks"
+      ],
+      "social": true,
+      "short": true
+    },
+    {
+      "id": "bye",
+      "match": [
+        "ngu ngon",
+        "tam biet",
+        "bye",
+        "em di ngu",
+        "mai noi",
+        "thoi em",
+        "noi sau"
+      ],
+      "social": true,
+      "short": true
+    },
+    {
+      "id": "doing",
+      "match": [
+        "lam gi do",
+        "dang lam gi",
+        "dang lam",
+        "lam gi vay",
+        "lam gi",
+        "ngu chua",
+        "an com chua",
+        "an gi chua",
+        "ranh hong",
+        "ranh khong",
+        "khoe khong",
+        "khoe hong",
+        "ban khong",
+        "ban hong"
+      ],
+      "social": true
+    },
+    {
+      "id": "who",
+      "match": [
+        "em ten",
+        "em la yen",
+        "yen ne",
+        "em la ai"
+      ],
+      "social": true
+    },
+    {
+      "id": "greet",
+      "match": [
+        "alo",
+        "chao",
+        "hello",
+        "hi",
+        "hey",
+        "anh oi",
+        "chi oi",
+        "anh khoi oi",
+        "co ai khong",
+        "co ai hong",
+        "co do khong",
+        "co do hong"
+      ],
+      "social": true,
+      "short": true
+    },
+    {
+      "id": "ok",
+      "match": [
+        "da",
+        "ok",
+        "oke",
+        "okie",
+        "vang",
+        "duoc roi",
+        "em hieu roi",
+        "biet roi"
+      ],
+      "social": true,
+      "short": true
+    }
+  ],
+  "web": [
+    {
+      "stage": 0,
+      "query": "mua laptop cũ về nên làm gì trước",
+      "site": "hoidapmietvuon.example",
+      "title": "Mua laptop cũ về nên làm gì trước?",
+      "answers": [
+        [
+          "Út Tech",
+          "Coi pin, coi ổ cứng, rồi coi còn tài khoản của ai trong máy không. Tiệm hay nói dọn sạch chớ ít khi sạch lắm."
+        ],
+        [
+          "Sinh viên năm cuối",
+          "Mua xong cắm sạc xài ba tiếng coi có nóng không. Nóng thì đem trả liền."
+        ]
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "đơn xin việc cho người mới ra trường",
+      "site": "hoidapmietvuon.example",
+      "title": "Mới ra trường, đơn xin việc viết gì bây giờ?",
+      "answers": [
+        [
+          "Chị nhân sự",
+          "Viết ngắn thôi em. Làm được gì ghi đó, đừng chép mẫu trên mạng."
+        ],
+        [
+          "Tám Đèn",
+          "Ghi số điện thoại cho đúng. Tui ghi lộn một lần, chờ dài cổ."
+        ]
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "đội bóng xóm chài",
+      "site": "baomietsong.example",
+      "section": "the-thao",
+      "title": "Đội bóng xóm chài lần đầu vô chung kết giải phường",
+      "posted": "29/11/2026",
+      "photo": "bao-bong-da",
+      "body": [
+        "Đội toàn thợ chài và thợ hồ vừa thắng 2-1 trên sân đất sau chợ, lần đầu có mặt ở trận cuối.",
+        "Cả đội có mười ba người, tập lúc năm giờ sáng trước khi xuống ghe. Giày thì mượn qua mượn lại.",
+        "Trận chung kết đá chiều chủ nhật tới. Ban tổ chức nói ai coi cũng được, khỏi mua vé."
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "xoài trái vụ giá bao nhiêu",
+      "site": "baomietsong.example",
+      "section": "nong-san",
+      "title": "Xoài trái vụ được giá, nhà vườn thở phào",
+      "posted": "30/11/2026",
+      "photo": "bao-xoai",
+      "body": [
+        "Sau hai mùa bán lỗ, nhiều nhà vườn ở An Giang bán xoài trái vụ được giá gấp rưỡi năm trước.",
+        "Ông Chín Lành, trồng sáu công xoài, nói năm nay trái ít mà đẹp, thương lái vô tận vườn cân.",
+        "Kỹ sư nông nghiệp khuyên bà con đừng vì được giá mà ép cây ra trái liên tục."
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "trẻ ho kéo dài trời lạnh",
+      "site": "baomietsong.example",
+      "section": "suc-khoe",
+      "title": "Trời trở lạnh, nhiều trẻ ho kéo dài phải nhập viện",
+      "posted": "01/12/2026",
+      "photo": "bao-tre-ho",
+      "body": [
+        "Mỗi ngày các phòng khám trong vùng nhận thêm vài chục trẻ ho, sốt nhẹ, khò khè về đêm.",
+        "Bác sĩ dặn cha mẹ giữ ấm cổ và ngực cho trẻ, đừng tự mua kháng sinh.",
+        "Trẻ thở nhanh, bỏ bú hoặc sốt quá hai ngày thì cần đưa đi khám liền."
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "lớp học bơi miễn phí cho trẻ em",
+      "site": "baomietsong.example",
+      "section": "giao-duc",
+      "title": "Trường vùng sâu mở lớp dạy bơi miễn phí cho học trò",
+      "posted": "02/12/2026",
+      "photo": "bao-hoc-boi",
+      "body": [
+        "Mỗi chiều thứ tư, ba mươi em học trò được thầy thể dục dạy bơi ngay khúc kinh trước cổng trường.",
+        "Hồ bơi là mấy cây tre cột thành khung, chung quanh giăng lưới. Phụ huynh thay phiên nhau đứng coi.",
+        "Nhà trường tính mở thêm một lớp cho các em nhỏ sau Tết."
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "bà cụ chèo ghe bán chè",
+      "site": "baomietsong.example",
+      "section": "doi-song",
+      "title": "Cụ bà 82 tuổi vẫn chèo ghe bán chè mỗi chiều",
+      "posted": "03/12/2026",
+      "photo": "bao-ba-cu",
+      "body": [
+        "Ba giờ chiều, nghe tiếng gõ chén là con nít hai bên kinh biết ghe chè của bà Bảy tới.",
+        "Bà bán chè gần năm mươi năm, giá mỗi chén chỉ mới lên một lần. Con cháu biểu nghỉ, bà nói nghỉ thì buồn.",
+        "“Còn chèo nổi thì còn bán,” bà cười."
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "đường nào cấm xe tải giờ tan trường",
+      "site": "baomietsong.example",
+      "section": "trong-vung",
+      "title": "Cấm xe tải qua hai con đường trước cổng trường giờ tan học",
+      "posted": "04/12/2026",
+      "photo": "bao-cong-truong",
+      "body": [
+        "Từ thứ hai tới, xe tải trên 3,5 tấn không được qua hai con đường trước cổng trường từ 16 giờ tới 18 giờ.",
+        "Trong tuần đầu, tài xế chạy nhầm chỉ bị nhắc nhở. Sau đó sẽ xử phạt theo quy định.",
+        "Nhiều phụ huynh nói đã chờ chuyện này từ đầu năm học."
+      ]
+    },
+    {
+      "stage": 0,
+      "query": "thời tiết An Giang tối nay",
+      "site": "baomietsong.example",
+      "section": "thoi-tiet",
+      "title": "An Giang tối nay có mưa rải rác",
+      "posted": "05/12/2026",
+      "body": [
+        "Tối 5/12, nhiều nơi ở An Giang có mưa nhỏ, trời se lạnh về khuya.",
+        "Nước trên các kinh lớn xuống chậm. Bà con đi ghe ban đêm nhớ mang theo đèn.",
+        "Ngày mai trời hửng nắng, nhiệt độ cao nhất khoảng 31 độ."
+      ],
+      "photo": "bao-mua"
+    },
+    {
+      "stage": 1,
+      "query": "laptop tự hiện ảnh của người khác",
+      "site": "hoidapmietvuon.example",
+      "title": "Laptop tự hiện ảnh của người khác là bị gì?",
+      "answers": [
+        [
+          "Út Tech",
+          "Tài khoản cũ còn đăng nhập thì ảnh bên kia chụp sao bên này hiện vậy, có gì đâu."
+        ],
+        [
+          "Tám Đèn",
+          "Đêm hôm mà hiện chắc tui quăng máy luôn."
+        ]
+      ]
+    },
+    {
+      "stage": 1,
+      "query": "chợ nổi cuối năm",
+      "site": "baomietsong.example",
+      "section": "doi-song",
+      "title": "Chợ nổi đông ghe trở lại những ngày cuối năm",
+      "posted": "07/12/2026",
+      "body": [
+        "Từ đầu tháng 12, ghe hàng bông về chợ sớm hơn mọi năm. Bí đỏ, khoai lang và dừa bán chạy nhất.",
+        "Chị Sáu Hường, bán bún nước lèo trên ghe hai mươi năm, nói sáng nào cũng hết hàng trước bảy giờ.",
+        "Ban quản lý chợ nhắc các ghe chừa luồng ở giữa cho ghe lớn qua."
+      ],
+      "photo": "bao-cho-noi"
+    },
+    {
+      "stage": 2,
+      "query": "thay pin điện thoại cũ hết bao nhiêu",
+      "site": "hoidapmietvuon.example",
+      "title": "Thay pin điện thoại đời cũ hết bao nhiêu?",
+      "answers": [
+        [
+          "Thợ máy Cần Thơ",
+          "Vài trăm ngàn tùy đời. Máy vô nước thì tính khác."
+        ],
+        [
+          "Mẹ Bắp",
+          "Hỏi giá trước, đừng để thay xong mới hỏi."
+        ]
+      ]
+    },
+    {
+      "stage": 2,
+      "query": "bờ kinh Long Thủy sửa tới đâu rồi",
+      "site": "baomietsong.example",
+      "section": "trong-vung",
+      "title": "Hơn một năm sau đêm vỡ đê, Long Thủy gia cố bờ kinh",
+      "posted": "10/12/2026",
+      "body": [
+        "Phường Long Thủy đang đổ thêm hai cây số bờ kè dọc kinh, dự kiến xong trước mùa nước tới.",
+        "Nhiều nhà trong khóm vẫn giữ vạch nước trên tường như một cách để nhớ.",
+        "Việc thi công làm từng đoạn để ghe hàng vẫn qua lại được."
+      ],
+      "photo": "bao-bo-ke"
+    },
+    {
+      "stage": 3,
+      "query": "có nên bán lại laptop cho người quen",
+      "site": "hoidapmietvuon.example",
+      "title": "Có nên bán lại laptop cho người quen không?",
+      "answers": [
+        [
+          "Út Tech",
+          "Ai trả cao hơn giá mình mua thì phải hỏi vì sao."
+        ],
+        [
+          "Hai Mận",
+          "Bán cho người quen mất công lắm, hư cái là réo tên mình."
+        ]
+      ]
+    },
+    {
+      "stage": 3,
+      "query": "giá lúa đông xuân",
+      "site": "baomietsong.example",
+      "section": "nong-san",
+      "title": "Giá lúa đông xuân nhích nhẹ, bà con chờ thêm",
+      "posted": "14/12/2026",
+      "body": [
+        "Thương lái đặt cọc sớm hơn mọi năm, giá tại ruộng tăng vài trăm đồng mỗi ký.",
+        "Nhiều hộ ở An Giang chưa bán vội, chờ qua rằm coi giá có lên thêm không.",
+        "Giá phân bón vẫn đứng yên so với tháng trước."
+      ],
+      "photo": "bao-lua"
+    },
+    {
+      "stage": 4,
+      "query": "2 giờ sáng không ngủ được",
+      "site": "hoidapmietvuon.example",
+      "title": "2 giờ sáng rồi mà không ngủ được",
+      "answers": [
+        [
+          "Tám Đèn",
+          "Có thêm một người nè."
+        ],
+        [
+          "Điều dưỡng Nga",
+          "Tắt máy, uống miếng nước ấm. Chuyện gì sáng cũng còn đó."
+        ]
+      ]
+    },
+    {
+      "stage": 4,
+      "query": "công an phường làm việc mấy giờ",
+      "site": "hoidapmietvuon.example",
+      "title": "Công an phường làm việc từ mấy giờ?",
+      "answers": [
+        [
+          "Tổ trưởng khóm 4",
+          "Giờ hành chánh. Mà có việc gấp thì đêm hôm vẫn có người trực, cứ gọi."
+        ]
+      ]
+    },
+    {
+      "stage": 4,
+      "query": "trời lạnh mấy độ sáng nay",
+      "site": "baomietsong.example",
+      "section": "thoi-tiet",
+      "title": "Miền Tây se lạnh về sáng, có nơi dưới 20 độ",
+      "posted": "16/12/2026",
+      "body": [
+        "Sáng sớm nay sương dày trên các tuyến kinh, tầm nhìn có đoạn dưới trăm mét.",
+        "Bà con chạy ghe sớm nên bật đèn và giảm tốc độ.",
+        "Đợt lạnh này dự báo kéo dài thêm hai ngày."
+      ],
+      "photo": "bao-suong"
     }
   ]
 }

@@ -35,6 +35,8 @@ import {
   type GameViewTaskTimeline,
   type GameViewTaskVerdict,
   type IntroLine,
+  type NightMapScript,
+  type StageFilm,
   type TaskType,
   type VerdictValue,
   type TalkThread,
@@ -142,6 +144,9 @@ export interface SessionGameFlow {
   readonly stage: number;
   readonly stageTitle: string;
   readonly stageLeadIn?: string | null;
+  readonly stageFilm?: readonly IntroLine[];
+  readonly films?: readonly StageFilm[];
+  readonly nightMap?: NightMapScript;
   readonly score: number;
   readonly done: boolean;
   readonly lost: boolean;
@@ -152,6 +157,8 @@ export interface SessionGameFlow {
     readonly cover?: readonly PublicPlayerAssetRef[];
     readonly intro: readonly PublicPlayerAssetRef[];
     readonly introAudio?: readonly PublicPlayerAssetRef[];
+    readonly stageAudio?: readonly PlayerAssetRef[];
+    readonly endingAudio?: readonly PlayerAssetRef[];
     readonly transitions: readonly PublicPlayerAssetRef[];
     readonly ending: readonly PlayerAssetRef[];
   };
@@ -1045,6 +1052,9 @@ export function mapServerViewToPlayerSessionBundle(
       stage: v.stage,
       stageTitle: v.stageTitle,
       stageLeadIn: v.stageLeadIn ?? null,
+      ...(v.stageFilm ? { stageFilm: v.stageFilm } : {}),
+      ...(v.films ? { films: v.films } : {}),
+      ...(v.nightMap ? { nightMap: v.nightMap } : {}),
       score: v.score,
       done: v.done,
       lost: v.lost ?? false,

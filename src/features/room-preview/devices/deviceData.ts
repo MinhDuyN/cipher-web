@@ -266,6 +266,7 @@ export function shownTitle(item: UnlockedPlayerEvidenceDTO): string {
     case 'people':
       return item.title.split(' · ')[0]!;
     case 'files':
+      if (data?.saved?.name) return String(data.saved.name);
       return FILE_NAME.test(item.title) || readParts(data).length > 1
         ? item.title
         : `${item.title.replaceAll('/', '-')}.pdf`;

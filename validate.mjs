@@ -18,7 +18,8 @@ const warnings = [];
 const parsedCases = [];
 const sourceCache = new Map();
 const MEDIA_EXTENSION = /\.(?:png|jpe?g|webp|mp3|wav|ogg|m4a|mp4|webm)$/i;
-const INTRO_SCENES = ['room', 'voice', 'desktop', 'photo'];
+const INTRO_SCENES = ['room', 'voice', 'desktop', 'photo', 'chat'];
+const FILM_STEPS = ['click', 'open', 'toast', 'call', 'note', 'burst', 'audio', 'look', 'blur', 'wait', 'lens', 'contact'];
 const MEDIA_FIELD = /(?:src|url|path|asset|cover|image|audio|video|file)/i;
 const rendererSource = readFileSync(rendererFile, 'utf8');
 const RENDERER_TEMPLATES = new Set(
@@ -380,8 +381,21 @@ for (const { name, file, value: c } of parsedCases) {
     if (!collections.people.some(person => person?.id === talk?.person)) addError(file, `${label}.person không tồn tại`);
     if (!isText(talk?.name)) addError(file, `${label}.name phải là chuỗi không rỗng`);
     if (!Array.isArray(talk?.small) || talk.small.length === 0 || !talk.small.every(isText)) addError(file, `${label}.small cần ít nhất một câu`);
+    for (const [topic, options] of Object.entries(talk?.says ?? {})) {
+      if (!(c.topics ?? []).some(entry => entry.id === topic)) addError(file, `${label}.says.${topic} không có trong topics`);
+      if (!Array.isArray(options) || !options.length || !options.every(option => option?.say?.length && option.say.every(isText))) addError(file, `${label}.says.${topic} cần các câu dạng { say: [...] }`);
+    }
     for (const stage of talk?.stages ?? []) validateStageNumber(stage, `${label}.stages`, collections.stages.length, file);
     for (const id of talk?.evidence ?? []) checkReference(file, `${label}.evidence`, id, evidenceIds);
+  }
+  for (const [index, topic] of (c.topics ?? []).entries()) {
+    if (!isText(topic?.id) || !topic.match?.length || !topic.match.every(line => /^[a-z0-9 ]+$/.test(line))) addError(file, `topics[${index}] cần id và match là chữ thường không dấu`);
+  }
+  for (const [index, page] of (c.web ?? []).entries()) {
+    const label = `web[${index}]`;
+    validateStageNumber(page?.stage, `${label}.stage`, collections.stages.length, file);
+    if (!isText(page?.query) || !isText(page?.title) || !isText(page?.site)) addError(file, `${label} cần query, title và site`);
+    if (!page?.answers?.length === !page?.body?.length) addError(file, `${label} cần đúng một trong hai: answers hoặc body`);
   }
   for (const [stage, entry] of collections.stages.entries()) {
     for (const task of entry?.tasks ?? []) {
@@ -391,6 +405,7 @@ for (const { name, file, value: c } of parsedCases) {
         if (lead.via === 'chat') {
           if (!talks.some(talk => talk.person === lead.person && talk.stages?.includes(stage))) addError(file, `${label}: ${lead.person} chưa nhắn được ở chặng ${stage}`);
           if (!isText(lead.ask) || !Array.isArray(lead.reply) || !lead.reply.length || !lead.reply.every(isText)) addError(file, `${label}: cần ask và reply`);
+          if (lead.about && !lead.about.every(line => /^[a-z0-9 ]+$/.test(line))) addError(file, `${label}: about phải là chữ thường không dấu`);
         } else if (lead.via === 'search') {
           if (!isText(lead.query) || !isText(lead.title) || !(lead.answers ?? []).length || !lead.answers.every(answer => answer.length === 2 && answer.every(isText))) {
             addError(file, `${label}: cần query, title và answers dạng [tên, câu trả lời]`);
@@ -400,25 +415,58 @@ for (const { name, file, value: c } of parsedCases) {
     }
   }
 
-  // Lời dẫn dựng như phim: cảnh nào cần ảnh, trang web hay người gửi thì phải trỏ đúng chỗ.
-  for (const [index, line] of (Array.isArray(c.intro) ? c.intro : []).entries()) {
-    if (line?.scene === undefined) continue;
-    const label = `intro[${index}]`;
-    if (!INTRO_SCENES.includes(line.scene)) addError(file, `${label}.scene phải là một trong: ${INTRO_SCENES.join(', ')}`);
-    if (!collections.folders.some(folder => folder?.desktop)) addError(file, `${label}.scene chỉ dùng cho vụ có folder desktop`);
-    if (line.at !== undefined && !/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(line.at)) {
-      addError(file, `${label}.at phải có dạng "13/12/2026 09:12"`);
-    }
-    if (line.scene === 'photo') {
-      checkReference(file, `${label}.evidence`, line.evidence, evidenceIds);
-      const problem = evidenceProblem(line.evidence, 0);
-      if (problem) addError(file, `${label}.evidence: ${problem}`);
-    }
-    if (line.scene === 'photo' && !(Number.isInteger(line.photo) && line.photo > 0)) {
-      addError(file, `${label}.photo phải là số nguyên từ 1`);
-    }
-    if (line.scene === 'voice' && !c.people?.some(person => person?.id === line.person)) {
-      addError(file, `${label}.person phải là ID trong people`);
+  // Lời dẫn dựng như phim: cảnh nào cần ảnh hay người gửi thì phải trỏ đúng chỗ.
+  const films = [
+    { name: 'intro', lines: c.intro, stage: 0 },
+    ...collections.stages.map((stage, index) => ({ name: `stages[${index}].film`, lines: stage?.film, stage: index })),
+  ];
+  for (const film of films) {
+    for (const [index, line] of (Array.isArray(film.lines) ? film.lines : []).entries()) {
+      if (line?.scene === undefined) continue;
+      const label = `${film.name}[${index}]`;
+      if (!INTRO_SCENES.includes(line.scene)) addError(file, `${label}.scene phải là một trong: ${INTRO_SCENES.join(', ')}`);
+      if (typeof line.text !== 'string' || !line.text.trim()) addError(file, `${label}.text không được rỗng`);
+      if (!collections.folders.some(folder => folder?.desktop)) addError(file, `${label}.scene chỉ dùng cho vụ có folder desktop`);
+      if (line.at !== undefined && !/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(line.at)) {
+        addError(file, `${label}.at phải có dạng "13/12/2026 09:12"`);
+      }
+      if (line.scene === 'photo') {
+        checkReference(file, `${label}.evidence`, line.evidence, evidenceIds);
+        const problem = evidenceProblem(line.evidence, film.stage);
+        if (problem) addError(file, `${label}.evidence: ${problem}`);
+        if (!(Number.isInteger(line.photo) && line.photo > 0)) addError(file, `${label}.photo phải là số nguyên từ 1`);
+      }
+      if (['voice', 'chat'].includes(line.scene) && !c.people?.some(person => person?.id === line.person)) {
+        addError(file, `${label}.person phải là ID trong people`);
+      }
+      if (line.scene === 'chat' && !(Array.isArray(line.messages) && line.messages.length > 0)) {
+        addError(file, `${label}.messages phải có ít nhất một tin`);
+      }
+      for (const message of Array.isArray(line.messages) ? line.messages : []) {
+        const written = typeof message === 'string' ? message : message?.me;
+        if (!(typeof written === 'string' && written.trim()) && !(Number.isInteger(message?.missed) && message.missed > 0)) {
+          addError(file, `${label}.messages: mỗi tin là một câu, {"me": câu} hoặc {"missed": số cuộc}`);
+        }
+      }
+      if (line.shot !== undefined && !(Array.isArray(line.shot) && line.shot.length === 6 && line.shot.every(Number.isFinite))) {
+        addError(file, `${label}.shot phải có 6 số: x, y, độ phóng lúc đầu rồi lúc cuối`);
+      }
+      if (line.place !== undefined && !(Number.isInteger(line.place) && line.place > 0)) addError(file, `${label}.place phải là số nguyên từ 1`);
+      if (line.snap !== undefined && !(Number.isFinite(line.snap) && line.snap > 0)) addError(file, `${label}.snap phải là số mili giây`);
+      for (const step of Array.isArray(line.act) ? line.act : []) {
+        const kind = FILM_STEPS.find(name => step?.[name] !== undefined);
+        if (!kind || Object.keys(step).length !== 1) addError(file, `${label}.act: mỗi việc phải là một trong: ${FILM_STEPS.join(', ')}`);
+        if (kind === 'open' || kind === 'burst') {
+          checkReference(file, `${label}.act.${kind}`, step[kind], evidenceIds);
+          const problem = evidenceProblem(step[kind], film.stage);
+          if (problem) addError(file, `${label}.act.${kind}: ${problem}`);
+        }
+        if (kind === 'lens' || kind === 'contact') {
+          if (!c.people?.some(person => person?.id === step[kind]?.person)) addError(file, `${label}.act.${kind}.person phải là ID trong people`);
+          if (kind === 'lens' && !/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(step.lens?.to ?? '')) addError(file, `${label}.act.lens cần "to" dạng "13/12/2026 09:12"`);
+        }
+        if (kind === 'call' && !c.people?.some(person => person?.id === step.call)) addError(file, `${label}.act.call phải là ID trong people`);
+      }
     }
   }
 
@@ -626,6 +674,9 @@ for (const { name, file, value: c } of parsedCases) {
           if (!isText(card?.label)) {
             addError(file, `${cardLabel}.label phải là chuỗi không rỗng`);
           }
+          if (card?.icon !== undefined && !['message', 'phone', 'car', 'boat', 'home'].includes(card.icon)) {
+            addError(file, `${cardLabel}.icon phải là message, phone, car, boat hoặc home`);
+          }
           if (card?.personId !== undefined) {
             checkReference(file, `${cardLabel}.personId`, card.personId, peopleIds);
             const person = peopleById.get(card.personId);
@@ -660,6 +711,9 @@ for (const { name, file, value: c } of parsedCases) {
             usedAnswers.add(slot.answer);
           }
         });
+      }
+      if (task.nightMap !== undefined && (task.nightMap !== true || task.slots?.length !== 5 || task.slots.some(slot => !/^\d\d:\d\d$/.test(slot?.time)))) {
+        addError(file, `${label}.nightMap cần đúng 5 khung giờ dạng "19:05"`);
       }
     } else if (task.type === 'fill') {
       if (!Array.isArray(task.fields) || task.fields.length === 0) {

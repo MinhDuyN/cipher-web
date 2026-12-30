@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { SendHorizontal } from 'lucide-react';
 import type { TalkThread } from '@/services/gameApi';
 
-const FIRST_REPLY_MS = 1100;
-const NEXT_REPLY_MS = 1500;
+/** Tin dài thì gõ lâu hơn. */
+const typingMs = (text: string) => Math.min(900 + text.length * 32, 3200);
 
 /**
  * Tin mới gửi hiện ngay; câu trả lời hiện từng tin một, giữa các tin có dấu đang nhập.
@@ -26,7 +26,7 @@ export function useTalk(thread: TalkThread | undefined, onSend: ((person: string
     }
     const timer = window.setTimeout(
       () => setShown(shown + 1),
-      thread!.messages[shown - 1]?.me ? FIRST_REPLY_MS : NEXT_REPLY_MS,
+      typingMs(thread!.messages[shown]!.text),
     );
     return () => window.clearTimeout(timer);
   }, [shown, total, waiting]);
@@ -62,15 +62,24 @@ export function TalkBox({
   suggestions,
   busy,
   error,
+  draft = '',
+  onDraft,
   onSend,
 }: {
   name: string;
   suggestions: readonly string[];
   busy: boolean;
   error: string | null;
+  /** Tin đang gõ dở từ lần trước. */
+  draft?: string;
+  onDraft?: (text: string) => void;
   onSend: (text: string) => Promise<boolean>;
 }) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState(draft);
+  // Phải có ngoặc nhọn: trả về thứ khác hàm thì React gọi nó lúc dọn dẹp và sập cả trang.
+  useEffect(() => {
+    onDraft?.(text);
+  }, [text]);
   const inputRef = useRef<HTMLInputElement>(null);
   const submit = async (event: FormEvent) => {
     event.preventDefault();

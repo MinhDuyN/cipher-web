@@ -31,6 +31,10 @@
           "a": "Tui lái. Chị Lệ kêu chở đi đón cô Thư. Tới nơi cô Thư đưa cái túi lên trước. Rồi chị Lệ kêu chạy. Tui có hỏi vòng lại. Hỏi hai lần. Mà hỏi thì được gì, chân ga là chân tui."
         },
         {
+          "q": "Về tới nhà thì sao?",
+          "a": "Phường gọi, hỏi dãy ki-ốt còn ai hông. Tui đứng ngay sau lưng chỉ. Chỉ nói đi hết từ chiều rồi. Nói nhẹ hều vậy đó anh. Cúp máy xong chỉ quay qua hỏi tui ăn cơm chưa."
+        },
+        {
           "q": "Lúc đó anh nghĩ gì?",
           "a": "Tui nghĩ chắc cổ đi bộ ra được. Tui ráng nghĩ vậy. Tới khuya tui dắt xe máy ra, cầu người ta chặn rồi. Tui đứng ở đó tới sáng."
         },
@@ -42,7 +46,11 @@
       [
         {
           "q": "Chiếc điện thoại ở đâu ra?",
-          "a": "Kẹt dưới ghế xe. Mấy bữa sau tui rửa xe mới thấy. Tui cầm nó lên là tui hiểu liền. Cổ đâu có gọi được cho ai. Xin lỗi anh, cho tui xin miếng nước."
+          "a": "Kẹt dưới ghế xe. Chắc rớt ra lúc chỉ mở túi coi giấy. Mấy bữa sau tui rửa xe mới thấy. Tui cầm nó lên là tui hiểu liền. Cổ đâu có gọi được cho ai. Xin lỗi anh, cho tui xin miếng nước."
+        },
+        {
+          "q": "Còn chiếc laptop?",
+          "a": "Hồi dọn trung tâm, chị Lệ kêu tui quăng nó xuống sông. Tui chạy ra tới giữa cầu rồi. Mà đồ của cổ, tui quăng hông được. Tui đem ra tiệm bán, về nói quăng rồi."
         },
         {
           "q": "Sao hơn một năm mới đem đi sửa?",
@@ -59,5 +67,9 @@
       ]
     ],
     "closing": "Người khai đã đọc lại, công nhận đúng và ký tên. Kết thúc lúc 15:35."
+  },
+  "saved": {
+    "folder": "Tải xuống",
+    "name": "Bien ban loi khai Le Huu Toan.pdf"
   }
 }
