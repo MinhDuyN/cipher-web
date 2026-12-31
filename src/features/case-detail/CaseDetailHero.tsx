@@ -53,6 +53,7 @@ export function CaseDetailHero({ caseDetail, progress }: CaseDetailHeroProps) {
           <InvestigationStartPanel
             slug={caseDetail.slug}
             playable={isPlayable(caseDetail.status)}
+            paused={caseDetail.status === 'paused'}
             progress={progress}
             contentNotice={caseDetail.contentNotice}
           />

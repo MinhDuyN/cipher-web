@@ -7,6 +7,27 @@ import {
   formatPlayDuration,
   splitEndingText,
 } from '@/features/room-preview/EndingSequence';
+import { shotMarks } from '@/features/room-preview/StoryShots';
+
+describe('hình đổi theo lời kể', () => {
+  const [first, second] = ['Bia chưa có tên. Giờ có tên.', 'Bác đặt xuống. Rồi cầm lên.'];
+  const shots = [
+    { from: 'Bia chưa', image: 'ending-2' },
+    { from: 'Giờ có tên', image: 'ending-3' },
+    { from: 'Bác đặt', image: 'ending-4' },
+    { from: 'Rồi cầm', image: 'ending-5' },
+  ];
+  const marksOf = (beat: string, ready: string[]) => shotMarks(`${first}\n\n${second}`, beat, shots, (image) => ready.includes(image));
+  it('đổi đúng chữ, và trang sau bắt đầu bằng hình của trang trước nếu chưa tới nhịp mới', () => {
+    const all = shots.map((shot) => shot.image);
+    expect(marksOf(first, all)).toEqual([{ at: 0, image: 'ending-2' }, { at: 17, image: 'ending-3' }]);
+    expect(marksOf(second, all)).toEqual([{ at: 0, image: 'ending-4' }, { at: 15, image: 'ending-5' }]);
+  });
+  it('hình chưa có tệp thì giữ hình đang hiện', () => {
+    expect(marksOf(second, ['ending-2', 'ending-5'])).toEqual([{ at: 0, image: 'ending-2' }, { at: 15, image: 'ending-5' }]);
+    expect(marksOf(second, [])).toEqual([]);
+  });
+});
 
 describe('splitEndingText', () => {
   it('mở trang mới ở mỗi đoạn văn', () => {
@@ -63,5 +84,27 @@ describe('computeDetectiveRank & formatPlayDuration', () => {
     expect(withEpilogue).toContain('EV99');
     expect(withEpilogue).toContain('Lời khai bổ sung');
     expect(withEpilogue).toContain('Mở đọc');
+  });
+
+  it('mỗi phần lấy hình nền đầu tiên đang có, và tài liệu đọc được ngay trong lời kết', () => {
+    const picture = (assetId: string) => ({ assetId, category: 'ui', deliveryType: 'public_static', deliveryUrl: `/api/assets/public/case-005-may-cu/${assetId}`, expiresAt: null, altText: 'hình' }) as never;
+    const markup = renderToStaticMarkup(
+      createElement(EndingSequence, {
+        entries: [{ title: 'Trả lại tên', text: 'Anh tự khai.\n\nCâu sau.', images: ['ending-2', 'transition-1'], read: 'ev26' }],
+        assets: [picture('ending-1'), picture('transition-1')],
+        asset: picture('ending-1'),
+        score: 1000,
+        recaps: [],
+        epilogueItems: [{ id: 'ev26', code: 'EV26', title: 'Lời khai' }],
+        renderEpilogue: () => 'nội dung tờ khai',
+        onFinish: () => {},
+        onExit: () => {},
+        inLaptop: true,
+      }),
+    );
+    expect(markup).toContain('transition-1');
+    expect(markup).not.toContain('ending-1');
+    expect(markup).toContain('Đọc tờ lời khai');
+    expect(markup).not.toContain('nội dung tờ khai');
   });
 });

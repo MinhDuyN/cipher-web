@@ -39,6 +39,7 @@ import {
   type StageFilm,
   type TaskType,
   type VerdictValue,
+  type LeadRule,
   type TalkThread,
   type WebSearch,
 } from '@/services/gameApi';
@@ -90,6 +91,8 @@ export interface PlayerTaskView {
   readonly hintsLeft: number;
   /** Gợi ý phải đi hỏi người quen hoặc tìm trên trình duyệt. */
   readonly leadsLeft?: number;
+  /** Lần được mách tới đây chưa bị trừ điểm. */
+  readonly leadFree?: boolean;
   /** Điểm trừ khi trả lời sai và khi mở một gợi ý; thiếu khi máy chủ là bản cũ. */
   readonly wrongPenalty?: number;
   readonly hintPenalty?: number;
@@ -141,6 +144,7 @@ export interface SessionStats {
 export interface SessionGameFlow {
   /** Danh hiệu cao nhất của riêng vụ này, khi người chơi không phải điều tra viên. */
   readonly topRankTitle?: string;
+  readonly fictionNotice?: string;
   readonly stage: number;
   readonly stageTitle: string;
   readonly stageLeadIn?: string | null;
@@ -160,13 +164,15 @@ export interface SessionGameFlow {
     readonly stageAudio?: readonly PlayerAssetRef[];
     readonly endingAudio?: readonly PlayerAssetRef[];
     readonly transitions: readonly PublicPlayerAssetRef[];
+    readonly night?: readonly PlayerAssetRef[];
     readonly ending: readonly PlayerAssetRef[];
   };
   readonly recaps: readonly StageRecap[];
-  readonly ending: readonly { title: string; text: string }[] | null;
+  readonly ending: readonly { title: string; text: string; images?: readonly string[]; read?: string; shots?: readonly { from: string; image: string }[]; coda?: boolean }[] | null;
   readonly endingMeta?: { readonly id: string; readonly label: string; readonly tone?: 'secret' | 'true' | 'bittersweet' | 'bad' } | null;
   readonly task: PlayerTaskView | null;
   readonly talk?: readonly TalkThread[];
+  readonly leads?: LeadRule;
   readonly search?: WebSearch;
   readonly result?: {
     correct?: boolean;
@@ -1062,10 +1068,12 @@ export function mapServerViewToPlayerSessionBundle(
       ...(v.stats ? { stats: v.stats } : {}),
       intro: v.case.intro,
       ...(v.case.topRankTitle ? { topRankTitle: v.case.topRankTitle } : {}),
+      ...(v.case.fictionNotice ? { fictionNotice: v.case.fictionNotice } : {}),
       uiAssets: v.case.uiAssets,
       recaps: v.recaps,
       ending: v.ending,
       ...(v.talk ? { talk: v.talk } : {}),
+      ...(v.leads ? { leads: v.leads } : {}),
       ...(v.search ? { search: v.search } : {}),
       ...(v.endingMeta ? { endingMeta: v.endingMeta } : {}),
       task: v.task
@@ -1090,6 +1098,7 @@ export function mapServerViewToPlayerSessionBundle(
             hints: v.task.hints,
             hintsLeft: v.task.hintsLeft,
             ...(v.task.leadsLeft ? { leadsLeft: v.task.leadsLeft } : {}),
+            ...(v.leads?.state === 'free' ? { leadFree: true } : {}),
             // Đối chất, nộp kết luận và phiếu tương tác nhiều ô trừ theo mức chứng cứ.
             wrongPenalty:
               v.task.type === 'confront' ||

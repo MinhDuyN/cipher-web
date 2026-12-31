@@ -7,7 +7,7 @@ export const DIFFICULTY_LABELS: Record<CaseDifficulty, string> = {
   advanced: 'Nâng cao',
 };
 
-export const isPlayable = (status: CaseStatus): boolean => status !== 'coming_soon';
+export const isPlayable = (status: CaseStatus): boolean => status !== 'coming_soon' && status !== 'paused';
 
 /** `location.state` khi vào phòng điều tra từ trang ngoài. Không có thì hiện menu nếu đang có phiên. */
 export interface RoomEntryState {

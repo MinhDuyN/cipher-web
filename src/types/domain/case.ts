@@ -11,7 +11,7 @@ import type { PublicPlayerAssetRef } from '@/types/domain/asset';
  */
 
 /** Public catalogue visibility shown on the Player Website. */
-export type CaseCatalogueStatus = 'available' | 'preview' | 'coming_soon';
+export type CaseCatalogueStatus = 'available' | 'preview' | 'coming_soon' | 'paused';
 
 /** Authoring & release lifecycle of a CaseVersion. */
 export type PublicationStatus = 'draft' | 'review' | 'published' | 'archived';

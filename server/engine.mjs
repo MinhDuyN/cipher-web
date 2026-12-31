@@ -58,9 +58,16 @@ const chatBack = (c, s, talk, said, messages) => {
   const pool = QUESTION.test(said.includes('?') ? '?' : line) ? talk.small : talk.nod ?? talk.small;
   return freshest(pool.map(text => [text]));
 };
+/** free: chưa được mách lần nào. noticed: vừa được mách lần không mất điểm. paid: đã từng mất điểm. */
+const leadState = (s) => ((s.hintsUsed ?? 0) > 0 ? 'paid' : s.freeLead ? 'noticed' : 'free');
 const takeLead = (c, s, index) => {
   const k = key(c, s);
   s.asked = { ...s.asked, [k]: [...(s.asked?.[k] ?? []), index] };
+  // Lần đầu được mách thì chưa trừ, để người chơi kịp biết luật.
+  if (leadState(s) === 'free') {
+    s.freeLead = true;
+    return;
+  }
   s.hintsUsed = (s.hintsUsed ?? 0) + 1;
   deduct(s, penaltyOf(c).hint);
 };
@@ -98,7 +105,8 @@ const withContact = (e, s) => {
   const { contact, ...rest } = e;
   if (!contact) return rest;
   const calls = (contact.calls ?? []).filter(call => call.stage <= s.stage).map(({ stage, ...call }) => call);
-  return { ...rest, templateData: { contact: { phone: contact.phone, calls } } };
+  const { phone, name, note } = contact;
+  return { ...rest, templateData: { contact: { phone, ...(name ? { name } : {}), ...(note ? { note } : {}), calls } } };
 };
 const people = (c, s) => c.people.filter(p => p.stage <= s.stage);
 // Điểm chỉ có trừ, trả lời đúng không được cộng.
@@ -133,6 +141,11 @@ const desktopOf = (c, s, desktop) => {
     ...(clock ? { clock } : {}),
     goals,
     stage: s.stage,
+    ...(desktop.chatUser ? { chatUser: desktop.chatUser } : {}),
+    // Tài khoản của chủ cũ: chưa trả lời ra tên thì không gửi tên.
+    ...(!s.done && s.stage === 0 && desktop.oldChat ? {
+      oldChat: { name: s.task > 0 ? desktop.oldChat.name : desktop.oldChat.hidden, text: desktop.oldChat.text },
+    } : {}),
     notices: (desktop.notices ?? []).filter(notice => notice.stage <= s.stage),
   };
 };
@@ -159,6 +172,7 @@ const VERDICT_LABEL = {
   refuted: 'Bị bác bỏ',
   unproven: 'Chưa đủ căn cứ',
 };
+const PLAIN_VERDICT_LABEL = { proven: 'Chắc rồi', refuted: 'Không đúng', unproven: 'Chưa chắc' };
 
 /** Chuẩn hóa câu trả lời điền tự do tiếng Việt: bỏ dấu, chữ thường, chuyển đ→d, gom khoảng trắng. */
 export function normalizeFillAnswer(value) {
@@ -209,24 +223,27 @@ function resolveEndingId(c, s, t, { suspectCorrect, evidenceCorrect, choiceCorre
 
 // Đáp án và lời giải thích từng câu. Chỉ gọi cho chặng đã xong.
 const reviewsOf = (c, stage, stageIndex) => {
+  // Vụ chơi trọn trong laptop kể theo lời một người thường, không dùng chữ của hồ sơ điều tra.
+  const plain = c.folders.some(folder => folder.desktop);
+  const verdictLabel = plain ? PLAIN_VERDICT_LABEL : VERDICT_LABEL;
   const evidenceNames = (ids) => ids
     .map(id => c.evidence.find(e => e.id === id && e.stage <= stageIndex))
-    .filter(Boolean).map(e => `${e.code} ${e.title}`);
+    .filter(Boolean).map(e => (plain ? e.title : `${e.code} ${e.title}`));
   const personName = (id) => c.people.find(p => p.id === id)?.name;
   return stage.tasks.flatMap(t => {
     if (t.type === 'confront') return t.statements.map(st => {
       const names = evidenceNames(st.answer);
       return {
-        question: `${personName(t.person) ?? 'Người khai'} khai: “${st.text}”`,
-        conclusion: 'Lời khai này không đúng.',
-        ...(names.length > 0 ? { proof: `Bác được bằng${names.length > 1 ? ' một trong các tài liệu' : ''}: ${names.join('; ')}` } : {}),
+        question: `${personName(t.person) ?? 'Người khai'} ${plain ? 'nói' : 'khai'}: “${st.text}”`,
+        conclusion: plain ? 'Câu này không đúng.' : 'Lời khai này không đúng.',
+        ...(names.length > 0 ? { proof: `${plain ? 'Biết được nhờ' : 'Bác được bằng'}${names.length > 1 ? ' một trong các tài liệu' : ''}: ${names.join('; ')}` } : {}),
         explain: st.explain ?? t.explain,
       };
     });
     if (t.type === 'verdict') {
       return [{
         question: t.question,
-        conclusion: t.claims.map(cl => `${cl.text} → ${VERDICT_LABEL[cl.answer] ?? cl.answer}`).join(' · '),
+        conclusion: t.claims.map(cl => `${cl.text} → ${verdictLabel[cl.answer] ?? cl.answer}`).join(' · '),
         explain: t.explain,
       }];
     }
@@ -260,7 +277,7 @@ const reviewsOf = (c, stage, stageIndex) => {
     return [{
       question: t.question,
       ...(conclusion ? { conclusion } : {}),
-      ...(names.length > 0 ? { proof: `Chứng cứ: ${names.join('; ')}` } : {}),
+      ...(names.length > 0 ? { proof: `${plain ? 'Dựa vào' : 'Chứng cứ'}: ${names.join('; ')}` } : {}),
       explain: t.explain,
     }];
   });
@@ -276,6 +293,7 @@ export function view(c, s) {
     case: {
       id: c.id, code: c.code, title: c.title, stageCount: c.stages.length, intro: c.intro,
       ...(c.topRankTitle ? { topRankTitle: c.topRankTitle } : {}),
+      ...(c.fictionNotice ? { fictionNotice: c.fictionNotice } : {}),
     },
     stage: s.stage, score: s.score, done: s.done, lost: false, board: s.board,
     penalty: penaltyOf(c),
@@ -314,13 +332,14 @@ export function view(c, s) {
     // Các đoạn phim đã xem, để mở lại được.
     films: c.stages.slice(0, s.done ? undefined : s.stage + 1).flatMap((entry, stage) => entry.film ? [{ stage, title: entry.title, lines: entry.film }] : []),
     ...(c.talk ? {
-      talk: talksOf(c, s).map(({ person, name, stages, evidence, chips }) => ({
+      leads: { cost: penaltyOf(c).hint, state: leadState(s) },
+      talk: talksOf(c, s).map(({ person, name, stages, evidence, chips, opening }) => ({
         person, name, evidence,
         canReply: !s.done && stages.includes(s.stage),
         // Chỉ gửi câu để hỏi, chưa gửi câu trả lời.
         suggestions: stages.includes(s.stage) && !s.done
           ? chipsOf(chips, leads.filter(({ lead }) => lead.via === 'chat' && lead.person === person).map(({ lead }) => lead.ask), s.talk?.[person]) : [],
-        messages: s.talk?.[person] ?? [],
+        messages: [...(opening ?? []).map(({ at, text }) => ({ me: false, at, text })), ...(s.talk?.[person] ?? [])],
       })),
       search: {
         suggestions: s.done ? [] : searchIdeas(c, s, leads),

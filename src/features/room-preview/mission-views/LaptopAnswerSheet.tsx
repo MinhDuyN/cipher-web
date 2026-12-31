@@ -59,7 +59,7 @@ export function LaptopAnswerSheet({ question, index, count, score, wide, flash, 
         {flash === 'correct' && (
           <div role="status" className="ans-veil absolute inset-0 flex flex-col items-center justify-center gap-4">
             <CheckMark state="right" className="h-24 w-24" />
-            <p className="text-2xl font-semibold text-ink-primary">Đúng rồi</p>
+            <p className="text-2xl font-semibold text-ink-primary">{index === count ? 'Chính xác' : 'Đúng rồi'}</p>
           </div>
         )}
       </div>

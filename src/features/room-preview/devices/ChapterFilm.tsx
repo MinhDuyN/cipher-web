@@ -10,7 +10,7 @@ import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator'
 import { FilmBubbles, FilmDesktop, type FilmMachine } from './FilmDesktop';
 import { FilmScene } from './FilmScene';
 import { PhoneSnap } from './FilmExtras';
-import { clockLeadMs, FOLD_LID_MS, LENS_LEAD_MS, LID_SHUT_AT, lineMs, readingMs } from './filmTimeline';
+import { clockLeadMs, clockStop, FOLD_LID_MS, LENS_LEAD_MS, LID_SHUT_AT, lineMs, readingMs } from './filmTimeline';
 import { FlipClock } from './FlipClock';
 import { FilmStepButtons } from './FilmReview';
 import { voiceUrlOf } from './LaptopIntro';
@@ -19,6 +19,9 @@ import { TypedLine, useSpokenCurves } from './TypedLine';
 /** Màn hình vẽ lại mỗi chừng này là đủ mượt; chuyển động đã có CSS lo. */
 const TICK_MS = 40;
 const GAP_AFTER_VOICE_MS = 450;
+
+/** Giờ gần nhất trước câu này. */
+const timeBefore = (lines: readonly IntroLine[], index: number) => [...lines.slice(0, index)].reverse().find((entry) => entry.at)?.at;
 
 /** Thời gian đã trôi trong câu đang chiếu. Tạm dừng, hoặc chuyển sang thẻ khác, thì đứng lại. */
 function useFilmClock(index: number, paused: boolean): [number, (t: number) => void] {
@@ -81,17 +84,22 @@ export function ChapterFilm({ sessionId, title, chapter, lines, audio: allAudio,
     const asset = places?.find((entry) => entry.assetId === `transition-${place}`);
     return { place, url: asset ? getValidatedAssetDeliveryUrl(asset) : null };
   }).filter(({ url }) => url));
-  const [stops] = useState(() => [...new Set(lines.flatMap((entry) => entry.at ?? []))]);
+  const [stops] = useState(() => [...new Set(lines.flatMap((entry, order) => {
+    const from = timeBefore(lines, order);
+    const stop = clockStop(from, entry);
+    // Chữ ghi "21 phút sau" tính từ mốc ngay trước, nên mốc đó phải có trên vạch.
+    return stop ? [...(from?.slice(0, 10) === stop.slice(0, 10) ? [from] : []), stop] : [];
+  }))]);
   const [elapsed, jump] = useFilmClock(index, paused);
 
   const line = lines[index]!;
   const isLast = index === lines.length - 1;
   const length = lineMs(line);
-  const clock = [...lines.slice(0, index + 1)].reverse().find((entry) => entry.at)?.at;
-  const before = [...lines.slice(0, index)].reverse().find((entry) => entry.at)?.at;
+  const clock = timeBefore(lines, index + 1);
+  const before = timeBefore(lines, index);
   // Đồng hồ lật xong, hoặc kính lúp soi giờ xong, thì lời và giọng đọc mới chạy.
   const lens = Boolean(line.act?.[0] && 'lens' in line.act[0]);
-  const lead = lens ? LENS_LEAD_MS : clockLeadMs(before, line.at);
+  const lead = lens ? LENS_LEAD_MS : clockLeadMs(before, clockStop(before, line));
   const flipping = elapsed < lead;
   const held = paused || flipping;
   const t = Math.max(0, elapsed - lead);

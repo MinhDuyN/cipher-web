@@ -3,23 +3,29 @@
   "mau": "mau-bien-ban-loi-khai",
   "data": {
     "agency": [
-      "CÔNG AN PHƯỜNG LONG THỦY (HỒ SƠ HƯ CẤU)"
+      "CÔNG AN PHƯỜNG LONG THỦY"
     ],
-    "no": "BB-LK-01",
     "title": "BIÊN BẢN GHI LỜI KHAI",
-    "sub": "Người tự tới trình báo",
-    "start": "14:10 ngày 17/12/2026",
+    "start": "14 giờ 10 phút, ngày 17 tháng 12 năm 2026",
     "place": "Công an phường Long Thủy",
     "officer": "Lâm Quốc Trị",
     "person": {
       "code": "NV04",
       "name": "Lê Hữu Toàn",
-      "born": "1988 (38 tuổi)",
+      "sex": "Nam",
+      "other": "Không",
+      "born": "09/3/1988",
+      "birthplace": "Cà Mau",
+      "nation": "Việt Nam",
+      "ethnic": "Kinh",
+      "faith": "Không",
       "job": "Tài xế",
-      "address": "Quê Cà Mau",
-      "role": "Tự tới trình báo · SĐT: 0900 000 024"
+      "phone": "0900 000 024",
+      "idNo": "000000000000",
+      "address": "Phường Long Thủy. Quê ở Cà Mau",
+      "role": "Người tự tới trình báo"
     },
-    "opening": "Tôi được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
+    "opening": "Người khai đã được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.",
     "pages": [
       [
         {
@@ -66,7 +72,9 @@
         }
       ]
     ],
-    "closing": "Người khai đã đọc lại, công nhận đúng và ký tên. Kết thúc lúc 15:35."
+    "closing": "Biên bản này đã được đọc cho người khai nghe, công nhận đúng và cùng ký tên dưới đây.",
+    "end": "15 giờ 35 phút, ngày 17 tháng 12 năm 2026",
+    "void": "Phần giấy còn trống đã gạch chéo"
   },
   "saved": {
     "folder": "Tải xuống",

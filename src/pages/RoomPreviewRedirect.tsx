@@ -1,3 +1,4 @@
+import { isPlayable } from '@/constants/caseEntry';
 import { ArrowLeft } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';
 import { buttonClasses } from '@/components/ui/buttonClasses';
@@ -11,7 +12,7 @@ export function RoomPreviewRedirect() {
       const lastSlug = getLastPlayedCaseSlug();
       if (lastSlug) {
         const lastCase = await caseRepository.getCaseBySlug(lastSlug, { signal });
-        if (lastCase) return lastCase;
+        if (lastCase && isPlayable(lastCase.status)) return lastCase;
       }
       return caseRepository.getFeaturedCase({ signal });
     },

@@ -43,6 +43,10 @@ describe('Đường vào vụ án', () => {
     );
     expect(closed).not.toContain('<a ');
     expect(closed).toContain('Sắp ra mắt');
+    const paused = render(createElement(CaseCard, { caseItem: { ...caseItem, status: 'paused' }, number: 1 }));
+    expect(paused).not.toContain('<a ');
+    expect(paused).toContain('Tạm ngưng');
+    expect(paused).toContain('M0 0L100 100M100 0L0 100');
   });
 
   it('trang chi tiết chỉ cho chơi mới khi đang có phiên', () => {

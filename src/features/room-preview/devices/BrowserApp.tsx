@@ -24,7 +24,7 @@ function caseNews(item: UnlockedPlayerEvidenceDTO): NewsLink[] {
   }];
 }
 
-export function BrowserApp({ today, browser, setBrowser, tabId, onTab, items, search, canRestore, onRestore, onSearchWeb, onEmpty, renderPage }: {
+export function BrowserApp({ today, browser, setBrowser, tabId, onTab, items, search, notice, canRestore, onRestore, onSearchWeb, onEmpty, renderPage }: {
   /** Ngày của máy, in ở đầu trang báo. */
   today: string;
   browser: BrowserState;
@@ -34,6 +34,8 @@ export function BrowserApp({ today, browser, setBrowser, tabId, onTab, items, se
   /** Các trang là tài liệu của vụ án. */
   items: readonly UnlockedPlayerEvidenceDTO[];
   search?: WebSearch;
+  /** Luật trừ điểm khi được mách. */
+  notice?: string | null;
   canRestore: boolean;
   onRestore: () => void;
   /** Không có thì trình duyệt chỉ để đọc. */
@@ -153,6 +155,7 @@ export function BrowserApp({ today, browser, setBrowser, tabId, onTab, items, se
             pages={items}
             canRestore={canRestore}
             search={search}
+            notice={notice}
             onRestore={onRestore}
             onOpen={(id) => visit({ kind: 'page', id })}
           />

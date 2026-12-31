@@ -14,6 +14,14 @@ import { WindowsIcon } from './windowsIcons';
 
 /** Giấy tờ viết tay hoặc điền tay thì xem như ảnh chụp. Mỗi trang, hoặc mỗi phần, là một tấm. */
 export function readPapers(item: UnlockedPlayerEvidenceDTO): { label: string; blocks: readonly any[] }[] | null {
+  if (item.template === 'mau-bien-ban-loi-khai') {
+    const record = (item.templateData as any)?.data ?? item.templateData;
+    const sheets: any[][] = record?.pages ?? [];
+    return sheets.map((questions, index) => ({
+      label: `Trang ${index + 1}`,
+      blocks: [{ t: 'record', record, questions, first: index === 0, last: index === sheets.length - 1 }],
+    }));
+  }
   if (item.template !== 'mau-giay-to-co-quan' && item.template !== 'mau-don-thuoc-benh-an') return null;
   const parts = readParts(item.templateData);
   if (parts.length > 0) return parts.map((part) => ({ label: part.label, blocks: (part.data as any)?.pages?.[0] ?? [] }));

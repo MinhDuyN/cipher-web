@@ -62,6 +62,7 @@ export function TalkBox({
   suggestions,
   busy,
   error,
+  notice,
   draft = '',
   onDraft,
   onSend,
@@ -70,6 +71,8 @@ export function TalkBox({
   suggestions: readonly string[];
   busy: boolean;
   error: string | null;
+  /** Luật trừ điểm khi được mách. */
+  notice?: string | null;
   /** Tin đang gõ dở từ lần trước. */
   draft?: string;
   onDraft?: (text: string) => void;
@@ -92,6 +95,7 @@ export function TalkBox({
   return (
     <div className="shrink-0 border-t border-[#d9dee6] bg-white px-3 py-2.5">
       {error && <p role="alert" className="mb-2 text-sm leading-5 font-semibold text-[#b3261e]">{error}</p>}
+      {notice && !busy && <p role="status" className="mb-2 text-[15px] leading-[22px] text-[#4a5666]">{notice}</p>}
       {suggestions.length > 0 && !busy && (
         <ul aria-label="Câu muốn hỏi" className="mb-2.5 flex flex-wrap gap-2">
           {suggestions.map((line) => (

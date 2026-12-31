@@ -10,11 +10,11 @@ export interface ContactCall {
   readonly minutes?: number;
 }
 
-export function readContact(data: unknown): { phone: string; calls: readonly ContactCall[] } {
+export function readContact(data: unknown): { phone: string; name?: string; note?: string; calls: readonly ContactCall[] } {
   const contact = (data as any)?.contact;
   const stamp = (at: string) => at.replace(/^(\d+)\/(\d+)\/(\d+)/, '$3$2$1');
   const calls: ContactCall[] = Array.isArray(contact?.calls) ? contact.calls : [];
-  return { phone: String(contact?.phone ?? ''), calls: [...calls].sort((a, b) => stamp(b.at).localeCompare(stamp(a.at))) };
+  return { phone: String(contact?.phone ?? ''), name: contact?.name, note: contact?.note, calls: [...calls].sort((a, b) => stamp(b.at).localeCompare(stamp(a.at))) };
 }
 
 const CALL = {
@@ -25,8 +25,8 @@ const CALL = {
 
 /** Danh bạ: thẻ liên hệ và lịch sử cuộc gọi, mới nhất ở trên. */
 export function ContactsApp({ item }: { item: UnlockedPlayerEvidenceDTO }) {
-  const [name = item.title, ...details] = item.contentMarkdown.split(' · ');
-  const { phone, calls } = readContact(item.templateData);
+  const [title = item.title, ...details] = item.contentMarkdown.split(' · ');
+  const { phone, calls, name = title, note = details.join(' · ') } = readContact(item.templateData);
   const portrait = item.assets[0];
   const url = portrait ? getValidatedAssetDeliveryUrl(portrait) : null;
   const days = [...new Set(calls.map((call) => call.at.split(' ')[0]!))];
@@ -43,7 +43,7 @@ export function ContactsApp({ item }: { item: UnlockedPlayerEvidenceDTO }) {
           <div className="min-w-0">
             <h3 className="text-[32px] leading-10 font-semibold text-balance">{name}</h3>
             {phone && <p className="mt-1 text-xl leading-8 tabular-nums">{phone}</p>}
-            <p className="mt-1 text-[#4f5a66]">{details.join(' · ')}</p>
+            {note && <p className="mt-1 text-[#4f5a66]">{note}</p>}
           </div>
         </header>
         <section className="mt-8 rounded-[10px] bg-white px-5 py-4 shadow-[0_0_0_1px_rgb(0_0_0/0.08)]">

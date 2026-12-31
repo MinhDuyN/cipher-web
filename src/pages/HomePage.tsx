@@ -11,9 +11,9 @@ import { findSavedProgress } from '@/services/playerSessionRepository';
 export function HomePage() {
   const { state, retry } = useAsyncQuery(
     async (signal) => {
-      const cases = (await caseRepository.listCases('all', { signal })).filter((item) =>
-        isPlayable(item.status),
-      );
+      const listed = await caseRepository.listCases('all', { signal });
+      const cases = listed.filter((item) => isPlayable(item.status));
+      const paused = listed.filter((item) => item.status === 'paused');
       const progress = await findSavedProgress(
         cases.map((item) => item.slug),
         { signal },
@@ -23,7 +23,7 @@ export function HomePage() {
         cases.find((item) => item.featured) ??
         cases[0];
       return featuredCase
-        ? { cases: [featuredCase, ...cases.filter((item) => item !== featuredCase)], progress }
+        ? { cases: [featuredCase, ...cases.filter((item) => item !== featuredCase)], paused, progress }
         : null;
     },
     [],

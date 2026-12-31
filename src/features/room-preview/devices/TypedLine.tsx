@@ -74,10 +74,16 @@ interface TypedLineProps {
   curve?: readonly number[];
   silentMs: number;
   paused: boolean;
+  /** Đã gõ tới chữ thứ mấy. */
+  onTyped?: (count: number) => void;
 }
 
 /** Phụ đề gõ ra từng chữ theo giọng đọc, kèm tiếng phím. */
-export function TypedLine({ text, playerRef, voiced, curve, silentMs, paused }: TypedLineProps) {
+export function TypedLine({ text, playerRef, voiced, curve, silentMs, paused, onTyped }: TypedLineProps) {
+  const onTypedRef = useRef(onTyped);
+  useEffect(() => {
+    onTypedRef.current = onTyped;
+  });
   const [typed, setTyped] = useState(0);
   const typedRef = useRef(0);
   const silentRef = useRef(0);
@@ -110,6 +116,7 @@ export function TypedLine({ text, playerRef, voiced, curve, silentMs, paused }: 
         const newest = characters.slice(typedRef.current, reached);
         typedRef.current = reached;
         setTyped(reached);
+        onTypedRef.current?.(reached);
         if (now - lastKey >= KEY_GAP_MS) {
           lastKey = now;
           playKeySound(newest.includes(' '));

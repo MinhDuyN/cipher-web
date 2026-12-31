@@ -1,9 +1,17 @@
-import type { TalkThread } from '@/services/gameApi';
+import type { LeadRule, TalkThread } from '@/services/gameApi';
 import type { PlayerAssetRef, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { shownTitle } from './deviceData';
 
 export const sortableTime = (at: string) => at.replace(/^(\d+)\/(\d+)\/(\d+)/, '$3$2$1');
 const chatOf = (item: UnlockedPlayerEvidenceDTO) => (item.templateData as any)?.data?.chat ?? (item.templateData as any)?.chat ?? {};
+
+/** Lời báo trừ điểm, chỉ hiện sau lần được mách đầu tiên. */
+export function leadNotice(leads: LeadRule | undefined): string | null {
+  if (!leads || leads.state === 'free') return null;
+  return leads.state === 'noticed'
+    ? `Vừa rồi bạn được mách mà không mất điểm. Từ giờ, mỗi lần được mách mất ${leads.cost} điểm.`
+    : `Mỗi lần được mách, bạn mất ${leads.cost} điểm.`;
+}
 
 /** Mỗi người một cuộc trò chuyện, dù hồ sơ vụ án chia thành nhiều tài liệu. */
 export interface Conversation {
@@ -16,7 +24,18 @@ export interface Conversation {
   readonly last: { readonly at: string; readonly text: string; readonly mine: boolean };
 }
 
-export function readConversations(items: readonly UnlockedPlayerEvidenceDTO[], talk: readonly TalkThread[]): Conversation[] {
+/** Ngày giờ của tin cuối trong một đoạn chat, không phải lúc mở khung chat ra xem. */
+function lastMessageOf(chat: any): { at: string; text: string; mine: boolean } | undefined {
+  let day = '';
+  let last: { at: string; text: string; mine: boolean } | undefined;
+  for (const block of chat.blocks ?? []) {
+    if (block?.t === 'day') day = /\d{2}\/\d{2}\/\d{4}/.exec(String(block.text))?.[0] ?? day;
+    if (block?.t === 'msg') last = { at: day ? `${day} ${block.time ?? ''}` : '', text: String(block.text ?? ''), mine: block.from === 'me' };
+  }
+  return last;
+}
+
+export function readConversations(items: readonly UnlockedPlayerEvidenceDTO[], talk: readonly TalkThread[], user = ''): Conversation[] {
   const groups = new Map<string, UnlockedPlayerEvidenceDTO[]>();
   for (const item of items.filter((entry) => entry.app === 'chat')) {
     const id = `${chatOf(item).me ?? ''}|${shownTitle(item)}`;
@@ -26,7 +45,7 @@ export function readConversations(items: readonly UnlockedPlayerEvidenceDTO[], t
     const parts = [...list].sort((a, b) => sortableTime(String(chatOf(a).captured ?? '')).localeCompare(sortableTime(String(chatOf(b).captured ?? ''))));
     const chat = chatOf(parts.at(-1)!);
     const thread = talk.find((entry) => entry.evidence.some((evidence) => parts.some((part) => part.id === evidence)));
-    const line = (chat.blocks ?? []).filter((block: any) => block?.t === 'msg').at(-1);
+    const line = lastMessageOf(chat);
     const added = thread?.messages.at(-1);
     const captured = String(chat.captured ?? '');
     return {
@@ -37,10 +56,10 @@ export function readConversations(items: readonly UnlockedPlayerEvidenceDTO[], t
       ...(thread ? { thread } : {}),
       last: added && sortableTime(added.at) >= sortableTime(captured)
         ? { at: added.at, text: added.text, mine: added.me }
-        : { at: captured, text: String(line?.text ?? ''), mine: line?.from === 'me' },
+        : { at: line?.at || captured, text: line?.text ?? '', mine: line?.mine ?? false },
     };
   });
-  const mine = old.find((entry) => entry.thread)?.owner ?? '';
+  const mine = old.find((entry) => entry.thread)?.owner ?? user;
   const fresh = talk.filter((thread) => !old.some((entry) => entry.thread === thread)).map((thread): Conversation => {
     const added = thread.messages.at(-1);
     return {

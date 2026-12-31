@@ -63,7 +63,7 @@ export function listCaseAssets(contentDir, caseId) {
     contentDir,
     caseId,
     'images',
-    /^(NV0*\d+|EV0*\d+|cover|intro|transition|ending(?:-(?:secret|true|bittersweet|bad))?)_(\d+)\.(?:png|jpe?g|webp)$/i,
+    /^(NV0*\d+|EV0*\d+|cover|intro|transition|night|ending(?:-(?:secret|true|bittersweet|bad))?)_(\d+)\.(?:png|jpe?g|webp)$/i,
     IMAGE_PATTERN,
     'image',
   );

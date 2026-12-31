@@ -10,9 +10,9 @@ import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 /* Các kiểu câu trả lời khi chơi trong laptop, vẽ theo cửa sổ Windows 11. */
 
 const VERDICTS = [
-  { value: 'proven', label: 'Đã chứng minh', tone: 'ans-proven', Icon: Check },
-  { value: 'refuted', label: 'Bị bác bỏ', tone: 'ans-refuted', Icon: X },
-  { value: 'unproven', label: 'Chưa đủ căn cứ', tone: 'ans-unproven', Icon: HelpCircle },
+  { value: 'proven', label: 'Chắc rồi', tone: 'ans-proven', Icon: Check },
+  { value: 'refuted', label: 'Không đúng', tone: 'ans-refuted', Icon: X },
+  { value: 'unproven', label: 'Chưa chắc', tone: 'ans-unproven', Icon: HelpCircle },
 ] as const satisfies readonly { value: VerdictValue; label: string; tone: string; Icon: typeof Check }[];
 
 /** Mỗi nhận định một thẻ. Chọn xong thì con dấu đóng thẳng lên thẻ. */

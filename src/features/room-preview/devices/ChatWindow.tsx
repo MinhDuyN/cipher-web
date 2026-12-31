@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { CloudDownload, MessageCircle } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
@@ -21,7 +21,7 @@ export function Portrait({ name, people, className }: { name: string; people: re
 }
 
 /** App Tin nhắn: danh sách theo từng tài khoản, bên phải là cuộc trò chuyện. Cửa sổ hẹp thì mỗi lần một bên. */
-export function ChatWindow({ talks, talkKey, from, listing, people, isUnread, onOpen, onList, onSend }: {
+export function ChatWindow({ talks, talkKey, from, listing, people, isUnread, onOpen, onList, onSend, notice, oldChat }: {
   talks: readonly Conversation[];
   talkKey: string | null;
   from: string | null;
@@ -32,6 +32,10 @@ export function ChatWindow({ talks, talkKey, from, listing, people, isUnread, on
   onOpen: (talk: Conversation) => void;
   onList: () => void;
   onSend?: (person: string, text: string) => Promise<void>;
+  /** Luật trừ điểm khi được mách. */
+  notice?: string | null;
+  /** Tài khoản của chủ cũ, tin nhắn còn đang tải nên chưa đọc được. */
+  oldChat?: { readonly name: string; readonly text: string };
 }) {
   const narrow = useContext(NarrowWindowContext);
   const open = talks.find((talk) => talk.key === talkKey);
@@ -76,6 +80,15 @@ export function ChatWindow({ talks, talkKey, from, listing, people, isUnread, on
               </ul>
             </section>
           ))}
+          {oldChat && (
+            <section className="mt-2 border-t border-[#d9dee6]">
+              <h3 className="px-3 pt-3 pb-1 text-[13px] leading-[18px] font-semibold text-[#4f5a66]">{oldChat.name}</h3>
+              <p className="flex items-center gap-3 px-3 py-2.5 text-sm leading-5 text-[#4f5a66]">
+                <CloudDownload className="h-5 w-5 shrink-0" aria-hidden="true" />
+                {oldChat.text}
+              </p>
+            </section>
+          )}
         </nav>
       )}
       {(!narrow || !showsList) && (
@@ -92,6 +105,7 @@ export function ChatWindow({ talks, talkKey, from, listing, people, isUnread, on
               closed={closed}
               onBack={narrow ? onList : undefined}
               onSend={onSend}
+              notice={notice}
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 bg-[#eef0f3] px-6 text-center text-[#4f5a66]">

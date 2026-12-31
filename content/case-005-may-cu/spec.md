@@ -4,7 +4,7 @@ Case ID: `case-005-may-cu`. Tài liệu này chứa toàn bộ lời giải, kh�
 
 Truyện ở `truyen.md`, lời dẫn ở `loi-dan.md`. Chỗ nào lệch nhau thì file này đúng.
 
-- **Quy mô:** 5 chặng, 27 tài liệu, 4 ổ khóa, 24 câu hỏi, thêm 1 hồ sơ hậu truyện.
+- **Quy mô:** 5 chặng, 28 tài liệu, 4 ổ khóa, 24 câu hỏi, thêm 1 hồ sơ hậu truyện.
 - **Độ khó:** trung bình khó (`challenging`), khoảng 60 đến 80 phút.
 - **Nơi chơi:** tất cả nằm trong chiếc laptop chạy giao diện kiểu Windows 11.
 
@@ -50,7 +50,7 @@ Truyện ở `truyen.md`, lời dẫn ở `loi-dan.md`. Chỗ nào lệch nhau t
 | NV04 | Lê Hữu Toàn, 38 | Tài xế cũ của trung tâm | Có | Chặng 2 | 0900 000 024 | Trái. Không đeo gì | Vai rộng, tóc cắt ngắn, áo sơ mi xám |
 | NV05 | Trần Khánh Vy, 24 | Em gái Thư · Thợ nail | Có | Chặng 1 | 0900 000 025 | Phải. Vòng chỉ đỏ hạt gỗ chữ T tay phải | Tóc nhuộm nâu, áo thun trắng, tạp dề đen |
 | NV06 | Phan Đình Khôi, 27 | Chủ tiệm máy cũ | Có | Chặng 1 | 0900 000 026 | Phải. Đồng hồ điện tử đen tay trái | Kính cận, áo thun đen |
-| NV07 | Lâm Quốc Trị, 41 | Cán bộ điều tra | Không | Chặng 4 | | | Dùng ảnh có sẵn `/thamtu.jpg` |
+| NV07 | Lâm Quốc Trị, 41 | Công an phường | Không | Chặng 4 | | | Dùng ảnh có sẵn `/thamtu.jpg` |
 
 Hải Yên là người chơi nên **không có thẻ nhân vật**, và không nằm trong danh sách chọn người.
 
@@ -133,6 +133,7 @@ Thư mục trong game: `may` (Máy của Khánh Thư, mở sẵn), `hopthu` (kh�
 |---|---|---|---|---|---|
 | EV017 | Ghi chú chung | `may` · keyboard | mau-lich-ghi-chu | "Ai đang cầm máy này?" và câu trả lời "Chị ấy không lấy tiền." | Toàn vô can |
 | EV018 | Sáu giấy nhận tiền | `may` · photos | mau-giay-to-co-quan, 6 phần | Sáu ngày khớp sao kê, mỗi tờ 210 triệu, ký tên Hồ Thị Mỹ Lệ | Lệ liên quan đêm vỡ đê |
+| EV028 | Tin nhắn Phong và Yên, 11/12/2026 | `may` · chat | mau-tin-nhan-chat | Yên xin lỗi, gửi hai tấm còn giữ. Phong kể đêm đó tới trễ và cuộc gọi nghe tả chiếc vòng đỏ | Người xã bên tả có phải Thư không |
 | EV019 | Tin nhắn Vy và Yên | `may` · chat | mau-tin-nhan-chat | 20 triệu, giấy mượn. Vòng chỉ đỏ hạt gỗ chữ V tặng chị tối 11/11 | Thư đang ở đâu |
 | EV020 | Tin nhắn Lệ và Yên, 14 và 15/12 | `may` · chat | mau-tin-nhan-chat | Tấm "tháng ba năm nay". Hỏi mua lại máy 12 triệu, mời tới nhà | Lệ biết trong máy có gì |
 | EV021 | Nhật ký Wi-Fi của máy | `may` · settings | mau-nhat-ky-he-thong | Máy từng nối `LE_TANG2` ngày 14/11/2025 06:31 tới 06:52, nối lại ngày 15/12/2026 | Chuyện gì xảy ra đêm 12/11 |

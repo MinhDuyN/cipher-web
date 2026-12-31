@@ -758,6 +758,8 @@
   background-color: var(--seal-idle);
 }
 
+.pick-button { border-color: #005a9e; background-color: #0067c0; }
+
 /* Khung trả lời trong laptop: hộp thoại Windows 11. */
 .ans-backdrop { background: rgb(12 20 32 / 0.62); }
 .ans-sheet { border: 1px solid #c4ccd6; border-radius: 12px; background: #f3f6fa; box-shadow: 0 32px 80px rgb(8 18 34 / 0.42), 0 4px 14px rgb(8 18 34 / 0.2); }
@@ -897,6 +899,13 @@
 .night-water { position: absolute; inset: 0; will-change: opacity; }
 .night-carrier { position: absolute; top: 0; left: 0; width: 0; height: 0; opacity: 0; will-change: transform; }
 .night-mover { position: absolute; left: -230px; top: -130px; width: 460px; height: 260px; }
+.night-sprite { position: absolute; left: -115px; top: -65px; width: 230px; height: 130px; max-width: none; }
+/* Lội nước thì khuất nửa dưới bánh xe, đường cắt song song mặt đường. */
+.night-wading .night-truck-back { mask-image: linear-gradient(206.6deg, #000 56%, transparent 58.5%); }
+.night-wading .night-truck { mask-image: linear-gradient(206.6deg, #000 53.5%, transparent 56%); }
+.night-foam { opacity: 0; }
+.night-wading .night-foam { opacity: 0.4; }
+.night-near { mask-image: radial-gradient(42% 52% at 66% 32%, #000 55%, transparent); }
 .night-glow { position: absolute; width: 15%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 205 120 / 0.6), rgb(255 190 100 / 0.16) 45%, transparent); animation: night-glow 2.6s ease-in-out infinite alternate; }
 @keyframes night-glow { from { opacity: 0.7; } }
 .night-signal { position: absolute; width: 0; height: 0; opacity: 0; }
@@ -1257,19 +1266,57 @@
 .paper-field dt { flex-shrink: 0; }
 .paper-field dd { flex: 1; min-width: 0; border-bottom: 1px dotted #22314f; line-height: 3.9cqw; }
 .paper-corner { position: absolute; left: 6cqw; bottom: 5cqw; width: 42cqw; line-height: 4.6cqw; transform: rotate(-5deg); }
-.paper-lines p.paper-received > span { line-height: 3.6cqw; }
-.paper-received {
-  width: fit-content;
-  margin-left: 2cqw;
-  padding: 1cqw 2.4cqw;
-  border: 0.5cqw solid #a62a2a;
+.paper-motto { text-align: center; white-space: nowrap; }
+.paper-motto > span { font-size: 3.5cqw; }
+/* Tờ nhiều chữ thì viết nhỏ lại cho vừa trang. */
+.paper-dense .paper-text > .hand-le { font-size: 3.7cqw; }
+
+/* Dấu ĐẾN: khung chữ nhật 35 x 50 mm trên khổ giấy A4, số và ngày điền tay. */
+.paper-arrived {
+  position: absolute;
+  top: 17.5cqw;
+  left: 1cqw;
+  width: 24cqw;
+  height: 16.8cqw;
+  padding: 1cqw 1.2cqw 0;
+  border: 0.32cqw solid #a62a2a;
   color: #a62a2a;
-  font: 700 2.5cqw/3.6cqw var(--font-sans);
-  text-align: center;
-  opacity: 0.82;
-  transform: rotate(-6deg);
+  font: 600 1.45cqw/2.3cqw var(--font-sans);
+  text-transform: none;
+  opacity: 0.85;
+  transform: rotate(-2.5deg);
   mix-blend-mode: multiply;
 }
+.paper-arrived > p:first-child { text-align: center; text-transform: uppercase; font-size: 1.35cqw; white-space: nowrap; }
+.paper-arrived > .paper-arrived-word { font-size: 2.7cqw; line-height: 3cqw; font-weight: 800; text-align: center; letter-spacing: 0.08em; }
+.paper-arrived-row { white-space: nowrap; font-weight: 500; }
+.paper-arrived .hand-canbo { font-size: 2.3cqw; }
+
+/* Mộc phòng khám đóng lệch lên chữ ký. */
+.paper-clinic {
+  position: absolute;
+  top: -2.4cqw;
+  left: -12cqw;
+  width: 27cqw;
+  padding: 0.9cqw 1cqw;
+  border: 0.32cqw solid #a62a2a;
+  color: #a62a2a;
+  font: 700 1.75cqw/2.3cqw var(--font-sans);
+  opacity: 0.72;
+  transform: rotate(-7deg);
+  mix-blend-mode: multiply;
+}
+.paper-clinic i { display: block; font-style: normal; font-weight: 500; }
+
+/* Biên bản ghi lời khai: chữ in nhỏ, phần điền tay nằm trên dòng chấm. */
+.hand-canbo { font-family: var(--font-handwriting); font-size: 2.85cqw; font-style: italic; }
+.hand-toan { font-family: "Mynerve", var(--font-handwriting); font-size: 2.7cqw; }
+.paper-record { display: flex; height: 100%; flex-direction: column; font-size: 2cqw; line-height: 3.1cqw; }
+.paper-fill, .paper-answers > p { border-bottom: 0; background: linear-gradient(to right, #22314f 0 18%, transparent 18%) 0 100% / 0.62cqw 0.12cqw repeat-x; }
+.paper-answers > p { line-height: 3.25cqw; background-image: repeating-linear-gradient(to bottom, transparent 0 3.13cqw, rgb(34 49 79 / 0.32) 3.13cqw 3.25cqw); background-size: auto; }
+.paper-record .paper-signature { font-size: 5cqw; line-height: 6cqw; }
+.paper-void { flex: 1; min-height: 0; width: 100%; fill: none; stroke: #20357c; stroke-width: 0.35; opacity: 0.8; }
+.paper-initial { margin-top: auto; text-align: right; transform: rotate(-4deg); }
 
 /* Con trỏ gõ chữ ở phụ đề mở đầu. Không chiếm chỗ, nên chữ không bị đẩy. */
 .typed-caret { position: relative; }
@@ -1298,4 +1345,41 @@
 
 .intro-shade {
   background: linear-gradient(to top, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.8) 22%, rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.3) 70%, rgb(0 0 0 / 0.1) 87%, transparent 100%);
+}
+
+/* Hình nền màn kết đổi theo từng phần, hiện dần từ nền tối. */
+@keyframes story-photo-in { from { opacity: 0; } }
+.story-photo { animation: story-photo-in 900ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .story-photo { animation: none; } }
+/* Tài liệu chưa đọc trong màn kết: nút sáng viền nhấp nháy để mời mở ra. */
+.read-me { position: relative; }
+.read-me::after { content: ''; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid var(--color-accent); background: rgb(214 168 86 / 0.22); box-shadow: 0 0 18px rgb(214 168 86 / 0.65); pointer-events: none; animation: read-me 1.5s ease-in-out infinite; }
+@keyframes read-me { 50% { opacity: 0.08; } }
+@media (prefers-reduced-motion: reduce) { .read-me::after { animation: none; } }
+
+/* Hình màn kết đổi theo lời kể: hình mới hiện đè lên hình cũ, vừa hiện vừa lấn tới thật chậm. */
+.story-shot { z-index: 0; opacity: 0; transform: scale(1); transition: opacity 0s 1800ms, transform 0s 1800ms; }
+.story-shot-on { z-index: 1; opacity: 1; transform: scale(1.07); transition: opacity 1800ms ease-in-out, transform 20s cubic-bezier(0.2, 0.4, 0.4, 1); }
+
+/* Phim đêm vỡ đê. */
+.night-time { position: relative; padding-left: 20px; font-size: 17px; line-height: 24px; color: rgb(255 255 255 / 0.5); text-shadow: 0 1px 8px rgb(0 0 0 / 0.95); }
+.night-time::before { content: ""; position: absolute; left: 0; top: 8px; width: 9px; height: 9px; border: 2px solid currentColor; border-radius: 50%; }
+.night-time-past { color: #fff; }
+.night-time-past::before { background: currentColor; }
+.night-time-now { color: #ffd88a; }
+
+/* Màn hình trước khi vào vụ: tên, tai nghe, lời báo, rồi nút, lần lượt từng thứ. */
+@keyframes gate-in { from { opacity: 0; transform: translateY(14px); } }
+.gate-title { animation: gate-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.gate-sound { animation: gate-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both; }
+.gate-word { display: inline-block; animation: gate-in 420ms ease-out both; }
+.gate-actions { animation: gate-in 700ms ease-out 3400ms both; }
+@keyframes gate-ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+.gate-ring::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--color-accent); border-radius: 50%; opacity: 0; animation: gate-ring 1700ms ease-out 1300ms 4; }
+@keyframes gate-key { from { background-size: 0 100%; color: inherit; } }
+/* Biển cảnh báo: nền vàng, chữ đỏ. */
+.gate-key { display: inline-block; margin: 0 0.12em; padding: 0.2em 0.32em 0.08em; border-radius: 4px; font: 900 1.4em/1.2 "Archivo Variable", "Archivo", "Be Vietnam Pro", sans-serif; letter-spacing: 0.02em; text-transform: uppercase; color: #c40018; background: linear-gradient(#ffd60a, #ffd60a) 0 0 / 100% 100% no-repeat; animation: gate-key 620ms cubic-bezier(0.6, 0, 0.2, 1) 2500ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .gate-title, .gate-sound, .gate-word, .gate-actions, .gate-ring::after, .gate-key { animation: none; }
+  .story-shot, .story-shot-on { transform: none; }
 }

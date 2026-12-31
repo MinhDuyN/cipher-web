@@ -7,9 +7,14 @@
         {
           "t": "letterhead",
           "left": [
-            "ĐƠN CÁ NHÂN"
+            "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+            "Độc lập - Tự do - Hạnh phúc"
           ],
           "date": "Long Thủy, ngày 14 tháng 11 năm 2025"
+        },
+        {
+          "t": "p",
+          "text": "Dấu ĐẾN: Công an phường Long Thủy · Số: 37 · Ngày: 14/11/2025 · Chuyển: Tổ trực ban · Số và ký hiệu hồ sơ: 37/ĐTC"
         },
         {
           "t": "title",
@@ -18,7 +23,7 @@
         },
         {
           "t": "p",
-          "text": "Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, giám đốc trung tâm tư vấn lao động Nắng Mai, đường Kinh Nhì. Điện thoại 0900 000 023."
+          "text": "Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, số CCCD 000000000000. Nơi ở: khu Gò Cao, phường Long Thủy. Là giám đốc trung tâm tư vấn lao động Nắng Mai. Điện thoại 0900 000 023."
         },
         {
           "t": "p",
@@ -27,7 +32,9 @@
         {
           "t": "p",
           "text": "1. Từ tháng 6 tới tháng 10 năm 2025, mười bốn gia đình đóng tiền cọc vào tài khoản riêng của cô Thư, tổng cộng 1.260.000.000đ. Cô Thư nói với tôi là để tiện theo dõi. Tôi tin nên không kiểm tra."
-        },
+        }
+      ],
+      [
         {
           "t": "p",
           "text": "2. Tối 12/11/2025, lúc 19:40, cô Thư gọi điện cho tôi xin nghỉ việc. Cuộc gọi chưa tới hai phút. Tôi có hỏi lý do nhưng cô ấy không nói rõ."
@@ -35,9 +42,7 @@
         {
           "t": "p",
           "text": "3. Sáng 13/11, tôi qua trung tâm thì tủ hồ sơ đã trống. Mười bốn cuốn hộ chiếu của khách và máy tính làm việc đều không còn."
-        }
-      ],
-      [
+        },
         {
           "t": "p",
           "text": "4. Cô Thư thường đi riêng với anh Lê Hữu Toàn, tài xế, trên chiếc bán tải trắng 67C-310.27 của trung tâm. Tôi không dám kết luận, chỉ trình bày để cơ quan công an nắm."
@@ -45,6 +50,10 @@
         {
           "t": "p",
           "text": "Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy."
+        },
+        {
+          "t": "p",
+          "text": "Tôi xin cam đoan những điều trên là đúng sự thật, sai tôi chịu trách nhiệm trước pháp luật."
         },
         {
           "t": "p",
@@ -56,10 +65,6 @@
             "Người làm đơn: Hồ Thị Mỹ Lệ"
           ],
           "stamp": false
-        },
-        {
-          "t": "p",
-          "text": "Dấu tiếp nhận: Công an phường Long Thủy, đã tiếp nhận đơn tố cáo, đang xác minh, xử lý theo quy định"
         }
       ]
     ]

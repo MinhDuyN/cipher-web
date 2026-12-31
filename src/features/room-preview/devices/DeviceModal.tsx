@@ -8,7 +8,9 @@ import { SealStrip, type SealTarget } from '../EvidenceSeal';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
 import { Chat } from '../evidence-templates/Messages';
 import { BankApp } from './BankApp';
+import { BankStatement, hasBankCodes } from './BankStatement';
 import { CameraArchive } from './CameraArchive';
+import { LaptopCamera } from './LaptopCamera';
 import { ChatDesktopApp } from './ChatDesktopApp';
 import { ComputerScreen } from './ComputerScreen';
 import { ContactsApp } from './ContactsApp';
@@ -93,7 +95,9 @@ function AppScreen({
     case 'photos':
       return <PhotosApp data={item.templateData} assets={item.assets} />;
     case 'camera':
-      return (
+      return !onPhone && !onTogglePin ? (
+        <LaptopCamera data={item.templateData} assets={item.assets} />
+      ) : (
         <CameraArchive data={item.templateData} assets={item.assets} isPinned={isPinned} onSaveFrame={onTogglePin} />
       );
     case 'settings':
@@ -115,7 +119,7 @@ function AppScreen({
       );
     case 'bank':
       return item.template === 'mau-sao-ke-ngan-hang' ? (
-        <BankApp data={item.templateData} />
+        hasBankCodes(item.templateData) ? <BankStatement data={item.templateData} /> : <BankApp data={item.templateData} />
       ) : (
         <PrintedApp item={item} />
       );
@@ -191,6 +195,7 @@ interface DeviceModalProps {
   /** Câu hỏi hiện tại, để trả lời ngay từ máy. */
   mission?: { readonly label: string; readonly question: string; readonly onAnswer: () => void } | null;
   onOpenItem: (id: string | null) => void;
+  onSeenItem?: (id: string) => void;
   onTogglePin: (id: string) => void;
   onReadPrinted: (id: string) => void;
   onClose: () => void;
@@ -218,6 +223,7 @@ export function DeviceModal({
   onCloseLock,
   mission,
   onOpenItem,
+  onSeenItem,
   onTogglePin,
   onReadPrinted,
   onClose,
@@ -410,6 +416,7 @@ export function DeviceModal({
           lockForm={lockScreen}
           isUnread={isUnread}
           onOpenItem={onOpenItem}
+          onSeenItem={onSeenItem}
           onOpenLock={(id) => onOpenLock?.(id)}
           onCloseLock={() => onCloseLock?.()}
           onShutDown={onClose}
@@ -418,7 +425,7 @@ export function DeviceModal({
             const target = sealTargetFor?.(item.id);
             return target ? (
               <div className="laptop-theme bg-slate-panel">
-                <SealStrip key={item.id} target={target} onSeal={() => onSeal(item.id)} onRemove={onRemoveSeal} onBack={shell.task?.onAction} />
+                <SealStrip key={item.id} target={target} onSeal={() => onSeal(item.id)} onRemove={onRemoveSeal} onBack={shell.task?.onAction} plain />
               </div>
             ) : null;
           }}

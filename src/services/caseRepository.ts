@@ -1,3 +1,4 @@
+import { isPlayable } from '@/constants/caseEntry';
 import { HOW_TO_PLAY_STEPS } from '@/data/howToPlay';
 import { MOCK_CASE_DETAILS, MOCK_CASE_SUMMARIES } from '@/data/mockCases';
 import { assertNotAborted, type RequestOptions } from '@/services/asyncTypes';
@@ -98,7 +99,7 @@ export const caseRepository: CaseRepository = {
     return filter === 'all' ? items : items.filter(item => item.status === filter);
   },
   async getFeaturedCase(options) {
-    const items = await apiCase('/api/cases', options?.signal);
+    const items = (await apiCase('/api/cases', options?.signal)).filter(item => isPlayable(item.status));
     return items.find(item => item.featured) ?? items[0] ?? null;
   },
   async getCaseBySlug(slug, options) {

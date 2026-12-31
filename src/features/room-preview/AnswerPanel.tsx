@@ -138,6 +138,13 @@ function ChoiceGroup({
   );
 }
 
+const leadCostText = ({ hintPenalty, leadFree }: PlayerTaskView): string => {
+  if (!hintPenalty) return '';
+  return leadFree
+    ? ` Lần đầu nghe được điều có ích thì không mất điểm. Từ lần sau, mỗi lần mất ${hintPenalty} điểm.`
+    : ` Mỗi lần nghe được điều có ích, bạn mất ${hintPenalty} điểm.`;
+};
+
 /** Hộp trả lời giữa màn hình, chung cho mọi loại nhiệm vụ. Đóng ra xem bảng thì lựa chọn vẫn còn. */
 export function AnswerPanel({
   task,
@@ -186,10 +193,10 @@ export function AnswerPanel({
 
   const missing: string[] = [];
   if (task.requiresSuspect && !draft.suspectId) missing.push('người chịu trách nhiệm');
-  if (options.length > 0 && !draft.choice) missing.push(isPersonTask ? 'một nghi phạm' : 'một đáp án');
+  if (options.length > 0 && !draft.choice) missing.push(isPersonTask ? (inLaptop ? 'một người' : 'một nghi phạm') : 'một đáp án');
   if (isVerdictTask && task.verdict) {
     const remaining = task.verdict.claims.filter((claim) => !verdicts[claim.id]).length;
-    if (remaining > 0) missing.push(`${remaining} nhận định chưa đóng dấu`);
+    if (remaining > 0) missing.push(inLaptop ? `${remaining} câu chưa chọn` : `${remaining} nhận định chưa đóng dấu`);
   }
   if (isTimelineTask && task.timeline) {
     const remaining = task.timeline.slots.filter((slot) => !placements[slot.id]).length;
@@ -200,7 +207,7 @@ export function AnswerPanel({
     if (remaining > 0) missing.push(`${remaining} mục chưa điền`);
   }
   if (isExcerptTask && !draft.choice) {
-    missing.push('một trích đoạn');
+    missing.push(inLaptop ? 'một câu' : 'một trích đoạn');
   }
   if (draft.evidenceIds.length < evidenceCount) {
     missing.push(`${evidenceCount - draft.evidenceIds.length} ${inLaptop ? 'tài liệu' : 'chứng cứ'}`);
@@ -248,7 +255,7 @@ export function AnswerPanel({
     const stampWait = prefersReducedMotion() ? 0 : STAMP_DURATION_MS;
     await new Promise((resolve) => window.setTimeout(resolve, stampWait));
     const shouldHoldInsight =
-      Boolean(outcome?.explain) && outcome?.stageCleared === undefined && !outcome?.done;
+      Boolean(outcome?.explain) && (inLaptop || (outcome?.stageCleared === undefined && !outcome?.done));
     if (shouldHoldInsight && outcome?.explain) {
       setReferenceOpen(false);
       setVerifiedExplain(outcome.explain);
@@ -403,7 +410,7 @@ export function AnswerPanel({
           isVerified ? (
             <div className="flex justify-end">
               <Button variant="primary" autoFocus onClick={onContinue}>
-                Câu tiếp theo
+                {task.index === task.count ? 'Đi tiếp' : 'Câu tiếp theo'}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
@@ -421,7 +428,7 @@ export function AnswerPanel({
               )}
               {confirmingFinal && (
                 <p role="alert" className="rounded-[8px] bg-[#fdf3e0] px-3.5 py-3 text-base leading-6 text-ink-primary">
-                  <span className="font-semibold">Chốt câu này là khép lại vụ án.</span> Gửi rồi thì không sửa được nữa.
+                  <span className="font-semibold">Đây là câu cuối cùng.</span> Gửi rồi thì không sửa được nữa.
                 </p>
               )}
               <div className="flex items-center gap-x-4 gap-y-3 max-sm:flex-wrap">
@@ -448,7 +455,7 @@ export function AnswerPanel({
           <div className="story-line-enter flex items-start gap-5 py-3 max-sm:flex-col">
             <CheckMark state="right" />
             <div className="min-w-0">
-              <p className="text-base font-semibold text-success">Đúng rồi</p>
+              <p className="text-base font-semibold text-success">{task.index === task.count ? 'Chính xác' : 'Đúng rồi'}</p>
               <p className="mt-1.5 max-w-[60ch] text-lg leading-[31px] whitespace-pre-line text-ink-primary">{verifiedExplain}</p>
             </div>
           </div>
@@ -476,7 +483,7 @@ export function AnswerPanel({
                 {isExcerptTask && task.excerpts && <LaptopExcerpts name="answer-excerpt" excerpts={task.excerpts} value={draft.choice} onChange={(choice) => update({ choice })} />}
                 {evidenceCount > 0 && (
                   <LaptopEvidence
-                    title={isConfront ? 'Tài liệu nói khác' : 'Tài liệu nộp kèm'}
+                    title={isConfront ? 'Tài liệu nói khác' : 'Tài liệu đem theo'}
                     count={evidenceCount}
                     evidenceIds={draft.evidenceIds}
                     evidence={evidence}
@@ -492,7 +499,7 @@ export function AnswerPanel({
                 <MessageCircleQuestion className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                 <span className="max-w-[68ch]">
                   Chưa chắc thì cứ để đó, nhắn cho ai biết chuyện hoặc lên mạng đọc thêm rồi quay lại.
-                  {task.hintPenalty ? ` Mỗi lần nghe được điều có ích, bạn mất ${task.hintPenalty} điểm.` : ''}
+                  {leadCostText(task)}
                 </span>
               </p>
             )}
@@ -720,7 +727,7 @@ export function AnswerPanel({
             {Boolean(task.leadsLeft) && (
               <p className="rounded-[10px] border border-hairline bg-obsidian p-4 text-base leading-[26px] text-ink-secondary">
                 Chưa chắc thì cứ để đó, nhắn cho ai biết chuyện hoặc lên mạng đọc thêm rồi quay lại.
-                {task.hintPenalty ? ` Mỗi lần nghe được điều có ích, bạn mất ${task.hintPenalty} điểm.` : ''}
+                {leadCostText(task)}
               </p>
             )}
             <TaskHintSection

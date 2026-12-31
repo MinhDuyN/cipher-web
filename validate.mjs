@@ -271,6 +271,19 @@ for (const { name, file, value: c } of parsedCases) {
     }
   } else {
     requireTextEntries(file, 'ending', c.ending, ['title', 'text']);
+    for (const [index, entry] of (Array.isArray(c.ending) ? c.ending : []).entries()) {
+      if (entry?.images !== undefined && !(Array.isArray(entry.images) && entry.images.every(id => /^(ending|transition)-\d+$/.test(id)))) {
+        addError(file, `ending[${index}].images phải là các tên dạng "ending-1" hoặc "transition-4"`);
+      }
+      if (entry?.shots !== undefined && !(Array.isArray(entry.shots) && entry.shots.every(shot =>
+        typeof shot?.from === 'string' && shot.from && String(entry.text).split(shot.from).length === 2 && /^(ending|transition)-\d+$/.test(shot.image)))) {
+        addError(file, `ending[${index}].shots: "from" phải là đoạn chữ có đúng một lần trong lời kể, "image" dạng "ending-1"`);
+      }
+      if (entry?.coda !== undefined && entry.coda !== true) addError(file, `ending[${index}].coda chỉ nhận true`);
+      if (entry?.read !== undefined && !c.evidence?.some(item => item?.id === entry.read && item.epilogue)) {
+        addError(file, `ending[${index}].read phải là tài liệu chỉ mở ở màn kết`);
+      }
+    }
   }
 
   const collections = {};
@@ -340,6 +353,10 @@ for (const { name, file, value: c } of parsedCases) {
       addError(file, `${label}.desktop chỉ dùng cho laptop không khóa`);
     }
     if (!isText(desktop?.user)) addError(file, `${label}.desktop.user phải là chuỗi không rỗng`);
+    if (desktop?.chatUser !== undefined && !isText(desktop.chatUser)) addError(file, `${label}.desktop.chatUser phải là chuỗi không rỗng`);
+    if (desktop?.oldChat !== undefined && !['hidden', 'name', 'text'].every(key => isText(desktop.oldChat?.[key]))) {
+      addError(file, `${label}.desktop.oldChat cần hidden, name và text`);
+    }
     if (desktop?.wallpaper !== undefined) {
       validateMediaPath(file, `${label}.desktop.wallpaper`, desktop.wallpaper, caseIds, c.id);
     }
@@ -379,6 +396,9 @@ for (const { name, file, value: c } of parsedCases) {
   for (const [index, talk] of talks.entries()) {
     const label = `talk[${index}]`;
     if (!collections.people.some(person => person?.id === talk?.person)) addError(file, `${label}.person không tồn tại`);
+    for (const line of talk?.opening ?? []) {
+      if (!isText(line?.text) || !/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(line?.at)) addError(file, `${label}.opening cần text và at dạng "13/12/2026 09:12"`);
+    }
     if (!isText(talk?.name)) addError(file, `${label}.name phải là chuỗi không rỗng`);
     if (!Array.isArray(talk?.small) || talk.small.length === 0 || !talk.small.every(isText)) addError(file, `${label}.small cần ít nhất một câu`);
     for (const [topic, options] of Object.entries(talk?.says ?? {})) {

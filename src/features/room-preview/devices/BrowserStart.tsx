@@ -19,6 +19,7 @@ export function BrowserStart({
   pages,
   canRestore,
   search: web,
+  notice,
   busy,
   failed,
   onRestore,
@@ -32,6 +33,7 @@ export function BrowserStart({
   pages: readonly UnlockedPlayerEvidenceDTO[];
   canRestore: boolean;
   search?: WebSearch;
+  notice?: string | null;
   busy: boolean;
   failed: boolean;
   onRestore: () => void;
@@ -45,6 +47,7 @@ export function BrowserStart({
     if (query.trim() && !busy) onSearch(query);
   };
   const searchBox = (
+    <>
     <form onSubmit={submit} role="search" className="flex items-center gap-3">
       <label className="relative min-w-0 flex-1">
         <span className="sr-only">Tìm trên mạng</span>
@@ -62,6 +65,8 @@ export function BrowserStart({
         {busy ? 'Đang tìm' : 'Tìm'}
       </button>
     </form>
+    {notice && <p role="status" className="mt-3 px-5 text-base leading-6 text-[#4f5a66]">{notice}</p>}
+    </>
   );
   const failure = failed && <p role="alert" className="mt-4 text-lg font-semibold text-[#b3261e]">Chưa tìm được. Kiểm tra mạng rồi thử lại.</p>;
 

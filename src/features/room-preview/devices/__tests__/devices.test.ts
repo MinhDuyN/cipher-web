@@ -21,7 +21,9 @@ import { ChapterFilm } from '../ChapterFilm';
 import { canReviewFilms } from '../FilmReview';
 import { withPasswordMails } from '../passwordMail';
 import { itemsUntil } from '../FilmDesktop';
-import { clockLeadMs, digitAt, flipPlan } from '../filmTimeline';
+import { findBankRows, hasBankCodes, readBankRows } from '../BankStatement';
+import { lastSentenceAlone } from '../../EndingSequence';
+import { clockLeadMs, clockStop, digitAt, flipPlan } from '../filmTimeline';
 import { chatBeats, lineMs, readingMs, stepBeats } from '../filmTimeline';
 import { isCinematicIntro, voiceForLine } from '../LaptopIntro';
 import { speechMarks, spokenCurve } from '../TypedLine';
@@ -515,6 +517,14 @@ describe('ghi chú và phim chuyển chặng', () => {
     expect(clockLeadMs(to, undefined)).toBe(0);
   });
 
+  it('chỉ lật đồng hồ khi sang ngày mới hoặc ở mốc được đánh dấu', () => {
+    expect(clockStop(undefined, { at: '07/12/2026 21:35' })).toBeUndefined();
+    expect(clockStop('07/12/2026 21:35', { at: '07/12/2026 22:10' })).toBeUndefined();
+    expect(clockStop('07/12/2026 22:10', { at: '08/12/2026 07:00' })).toBe('08/12/2026 07:00');
+    expect(clockStop('16/12/2026 01:20', { at: '16/12/2026 02:11', clock: true })).toBe('16/12/2026 02:11');
+    expect(clockStop('16/12/2026 02:11', {})).toBeUndefined();
+  });
+
   it('cảnh ngày 05/12 chưa có tin của ngày 07/12', () => {
     const items = [{ timestampLabel: '07/12/2026 21:30' }, { timestampLabel: '05/12/2026 21:52' }, { timestampLabel: '2016–2024' }] as never;
     expect(itemsUntil(items, '05/12/2026 21:52')).toHaveLength(2);
@@ -571,4 +581,22 @@ describe('tệp trong laptop', () => {
     expect(markup).toContain('C:\\Users\\Khanh Thu\\Downloads\\VID_20261211_2014.mp4');
     expect(markup).toContain('Mở bằng Trình phát');
   });
+});
+
+describe('sao kê của vụ chơi trong laptop', () => {
+  const data = { data: { st: { open: 100, rows: [['01/06/2025 09:00', 'NOP COC', 900, 'FT1'], ['02/06/2025 10:00', 'RUT TIEN', -300, 'FT2']] } } };
+
+  it('xếp mới nhất lên trên, số dư vẫn cộng theo thời gian, và tìm được', () => {
+    const rows = readBankRows(data);
+    expect(rows.map((row) => [row.code, row.balance])).toEqual([['FT2', 700], ['FT1', 1000]]);
+    expect(findBankRows(rows, 'rút').map((row) => row.code)).toEqual(['FT2']);
+    expect(findBankRows(rows, '01/06').map((row) => row.code)).toEqual(['FT1']);
+    expect(findBankRows(rows, '900').map((row) => row.code)).toEqual(['FT1']);
+    expect(hasBankCodes(data)).toBe(true);
+    expect(hasBankCodes({ st: { rows: [['1/1', 'Rút', -3]] } })).toBe(false);
+  });
+});
+
+it('màn kết: câu cuối đứng riêng một dòng', () => {
+  expect(lastSentenceAlone('Tôi bấm Có. Lần này, đó là ảnh mới thật.')).toBe('Tôi bấm Có.\nLần này, đó là ảnh mới thật.');
 });

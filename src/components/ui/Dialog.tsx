@@ -11,7 +11,7 @@ interface DialogProps {
   onClose: () => void;
   children: ReactNode;
   /** `lg` cho khung trả lời: rộng hơn và nằm dưới trình đọc tài liệu, để mở tài liệu đọc lại được. */
-  size?: 'sm' | 'lg';
+  size?: 'sm' | 'lg' | 'wide';
   /** Nút thao tác thêm ở cạnh phải header (ví dụ Xem hồ sơ). */
   headerActions?: ReactNode;
   /** Ngăn phụ chia đôi màn hình trên desktop (stacked trên mobile). */
@@ -38,7 +38,9 @@ export function Dialog({
     ? 'sm:max-w-[760px] lg:max-w-[1240px]'
     : size === 'lg'
       ? 'sm:max-w-[760px]'
-      : 'sm:max-w-[480px]';
+      : size === 'wide'
+        ? 'sm:max-w-[1080px]'
+        : 'sm:max-w-[480px]';
 
   return (
     <div

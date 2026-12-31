@@ -77,7 +77,10 @@ Màn mở đầu đã thay cho trang vào chặng. Người chơi tự tìm ra t
 8. **Màn hình laptop · 13/12/2026 21:40:** Ngoài màn hình còn thư mục Nắng Mai. Đồ chỗ làm, chị Thư gom hết vô đó, khóa bằng sáu con số.
 9. **Tin nhắn hiện lên · 14/12/2026 09:21:** “Máy cũ rồi, chị mua lại mười hai triệu cho cưng có tiền xài.” “Thì chị thương cưng. Coi như giữ chút kỷ niệm của con nhỏ” · Sáng mười bốn, chị Lệ nhắn muốn mua lại cái máy, gần gấp đôi giá tôi mua. Có mấy chuyện tôi muốn nhìn mặt chị mà hỏi.
 10. **Ảnh chuyển cảnh:** Sáng mười lăm, tôi đem máy qua. Anh Phong đứng chờ ở đầu cầu, dặn nửa tiếng không thấy tôi ra thì anh vô.
-11. **Màn hình laptop · 15/12/2026 21:50:** Lên tới tầng hai, vừa mở nắp máy, tôi thấy một dòng nhỏ ở góc màn hình. Tôi kiếm cớ đi về. Dòng đó, trong Cài đặt vẫn còn giữ.
+11. **Ảnh chuyển cảnh:** Cổng mở sẵn, không có ai. Chị nhắn tôi lên thẳng tầng hai.
+12. **Ảnh chuyển cảnh:** Tiền đã đếm sẵn trên bàn. Chị Lệ rót trà, không hỏi thăm tôi câu nào. Chị hỏi trong máy còn gì của Thư không.
+13. **Màn hình laptop · 15/12/2026 10:21:** Tôi nói để em mở lên cho chị coi. Vừa bật nắp, góc màn hình hiện một dòng nhỏ.
+14. **Ảnh chuyển cảnh:** Tôi gập máy lại, kiếm cớ đi về. Chị đứng ở đầu cầu thang nhìn theo. Dòng đó, trong Cài đặt vẫn còn giữ.
 
 ## 6. Chuyển sang chặng 5 · Mười phút
 
@@ -100,25 +103,25 @@ Mỗi đoạn là một trang.
 
 ### Phần 1. Mười phút
 
-Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.
+Sau này nghe anh Toàn khai, tôi mới biết hết chuyện đêm đó. Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.
 
-Trên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của chị Thư, nên người đứng dưới mái hiên không gọi được cho ai.
+Anh nói chị Lệ mở túi ra coi ngay trên xe. Trong đó có sáu tờ giấy nhận tiền, có chữ ký của chính mình. Anh hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Điện thoại của chị Thư cũng nằm trong cái túi ấy, nên người đứng dưới mái hiên không gọi được cho ai.
 
 Hơn nửa tiếng sau, phường gọi hỏi dãy ki-ốt còn người không. Chị Lệ nói đi hết từ chiều rồi.
 
-Hai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả.
+Còn chuyện sau đó thì chính chiếc laptop này kể. Hai hôm sau, chị Lệ mở nó ra và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại Wi-Fi nhà chị. Nó không biết giữ bí mật cho ai cả.
 
 ### Phần 2. Những người ở rất gần
 
-Đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Anh không ghé, vì bộ đàm nói chỗ đó hết người rồi. Sáng ra anh chạy tới, thấy cửa mở, cứ nghĩ là tại mình trễ.
+Coi lại sổ trực, tôi mới thấy đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Anh kể anh không ghé, vì bộ đàm nói chỗ đó hết người rồi. Sáng ra anh chạy tới, thấy cửa mở, cứ nghĩ là tại mình trễ.
 
-Vy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên. Còn anh Phong từng gọi xuống xã đó, nghe tả chiếc vòng lạ thì mừng rỡ cúp máy. Hai người mà chịu nói với nhau một câu, chị đã được về sớm hơn.
+Vy kể Vy giận chị suốt mười ba tháng, vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ V, nhưng chưa từng đọc tờ thông báo của xã bên. Còn anh Phong từng gọi xuống xã đó, nghe tả chiếc vòng lạ thì mừng rỡ cúp máy. Hai người mà chịu nói với nhau một câu, chị đã được về sớm hơn.
 
 Anh Toàn cầm lái đêm đó, rồi im lặng hơn một năm. Chị Lệ kêu anh quăng chiếc laptop xuống sông, anh không quăng. Mỗi tối anh gửi đi một tấm ảnh, mong anh Phong nhìn thấy. Người nhìn thấy lại là tôi.
 
 ### Phần 3. Trả lại tên
 
-Trưa 17/12/2026, tôi với anh Phong còn ngồi ở phường thì anh Toàn bước vô. Anh tự khai, tờ lời khai dày hai trang. Chiều đó, chị Lệ được mời lên làm việc. Mười bốn cuốn hộ chiếu nằm trong một cái tủ ở tầng hai nhà chị, vẫn gói trong túi chống nước. Vụ của chị còn dài.
+Trưa 17/12/2026, tôi với anh Phong còn ngồi ở phường thì anh Toàn bước vô. Anh tự khai, tờ lời khai dài hai trang. Chiều đó, chị Lệ được mời lên làm việc. Mười bốn cuốn hộ chiếu nằm trong một cái tủ ở tầng hai nhà chị, vẫn gói trong túi chống nước. Vụ của chị còn dài.
 
 Ngày 27/12/2026, tấm bia "Vô danh, nữ" ở nghĩa trang Tân Kinh Xáng được sơn lại. Trên đó giờ có tên Trần Khánh Thư. Mười bốn gia đình đứng thành một hàng dài. Có người từng ném đồ vào nhà mẹ chị.
 
@@ -131,6 +134,12 @@ Tôi trả laptop cho anh Phong. Anh hỏi tôi lấy gì đi xin việc, tôi n
 Tôi thêm vào đó một tấm ảnh. Vẫn góc tường có những vạch bút chì ghi mực nước từng năm, giờ có thêm vạch 2025, nét chữ của anh Phong. Máy hỏi: "Đồng bộ một ảnh mới?"
 
 Tôi bấm Có. Lần này, đó là ảnh mới thật.
+
+### Phần 5. Trước pháp luật
+
+Qua Tết, anh Trị gọi cho tôi. Hồ sơ đã chuyển lên công an tỉnh. Chị Lệ bị khởi tố và tạm giam. Chị phải chịu trách nhiệm về việc bỏ chị Thư lại giữa vùng ngập, báo với phường là không còn ai, rồi viết lời từ biệt giả để che đi. Còn 1,26 tỷ tiền cọc của mười bốn gia đình là một tội khác, phải trả lời riêng.
+
+Anh Toàn cũng bị khởi tố, vì đã lái xe đi và im lặng hơn một năm. Anh tự tới khai, chuyện đó tòa sẽ xét, nhưng không xóa được đêm 12/11. Anh Trị nói ra tòa, ai làm phần nào thì chịu phần đó. Suốt mười ba tháng, người ta kêu chị Thư là kẻ ôm tiền bỏ trốn. Giờ thì ai cũng biết, chị không lấy của ai một đồng nào.
 
 ## 9. Phim chuyển chặng chạy ra sao
 
@@ -146,7 +155,8 @@ Lời và hình của từng câu nằm trong `stages[].film` của tệp vụ �
 | `place` | Cảnh ngoài đời dùng ảnh chuyển cảnh thứ mấy, thay cho ảnh của chặng |
 | `snap` | Yên giơ điện thoại lên chụp, máy chớp ở mili giây này |
 | `fold` | Hết câu thì gập máy |
-| `at` | Giờ mới của cảnh; đồng hồ lật số tới giờ đó, đứng im 5 giây, rồi cảnh mới chạy |
+| `at` | Giờ mới của cảnh. Sang ngày khác thì đồng hồ lật số tới giờ đó, đứng im 5 giây, rồi cảnh mới chạy. Cùng ngày thì vào thẳng |
+| `clock` | `true` thì đồng hồ vẫn lật dù cùng ngày, dành cho mốc quan trọng như 02:11 |
 
 - Mở tài liệu có manh mối trong phim thì thêm `blur` ngay, để người chơi chỉ kịp thấy có món đó.
 - Đoạn ghi âm dùng `audio`, không dùng `open`, vì mở thật là hiện lời trong đó.

@@ -15,12 +15,14 @@ export function CaseCover({ caseItem, className = '' }: CaseCoverProps) {
     caseItem.coverAssetUrl ??
     null;
 
+  const paused = caseItem.status === 'paused';
+
   return (
-    <div className={`aspect-video overflow-hidden bg-slate-panel ${className}`}>
+    <div className={`relative aspect-video overflow-hidden bg-slate-panel ${className}`}>
       <AssetImage
         src={src}
         alt={caseItem.coverAsset?.altText ?? caseItem.coverCaption}
-        className="h-full w-full object-cover"
+        className={`h-full w-full object-cover ${paused ? 'brightness-[0.6] grayscale' : ''}`}
         fallback={
           <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center text-sm leading-[22px] text-ink-secondary">
             <FolderClosed className="h-8 w-8 text-ink-muted" aria-hidden="true" />
@@ -28,6 +30,12 @@ export function CaseCover({ caseItem, className = '' }: CaseCoverProps) {
           </div>
         }
       />
+      {/* Vụ tạm ngưng: ảnh xám, gạch chéo từ góc này sang góc kia. */}
+      {paused && (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0L100 100M100 0L0 100" stroke="#e8e4da" strokeOpacity="0.75" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        </svg>
+      )}
     </div>
   );
 }

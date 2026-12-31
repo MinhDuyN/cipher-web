@@ -37,6 +37,33 @@ export function voiceUrlOf(audio: readonly PlayerAssetRef[] | undefined, index: 
 
 export const isCinematicIntro = (lines: readonly IntroLine[]): boolean => lines.some((line) => line.scene);
 
+/** Mấy chữ người chơi không nên đọc lướt. */
+const NOTICE_KEY = 'hư cấu';
+const GATE_NOTICE_MS = 1500;
+const GATE_WORD_MS = 70;
+
+/** Lời báo hiện từng chữ, rồi một vệt màu quét qua chữ quan trọng. */
+function GateNotice({ text }: { text: string }) {
+  let order = 0;
+  const words = (part: string) => part.split(/(\s+)/).map((word, index) =>
+    word.trim() === '' ? word : <span key={index} className="gate-word" style={{ animationDelay: `${GATE_NOTICE_MS + order++ * GATE_WORD_MS}ms` }}>{word}</span>);
+  const at = text.indexOf(NOTICE_KEY);
+  return (
+    <p className="mt-7 max-w-[30em] text-xl leading-8 text-balance sm:text-2xl sm:leading-9">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {at < 0 ? words(text) : (
+          <>
+            {words(text.slice(0, at))}
+            <strong className="gate-key">{words(NOTICE_KEY)}</strong>
+            {words(text.slice(at + NOTICE_KEY.length))}
+          </>
+        )}
+      </span>
+    </p>
+  );
+}
+
 const clockLabel = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.max(1, Math.round(seconds)) % 60).padStart(2, '0')}`;
 
@@ -138,6 +165,8 @@ interface LaptopIntroProps {
   locks: readonly PlayerDevice[];
   characters: readonly UnlockedPlayerEvidenceDTO[];
   /** Người chơi vừa bấm: lúc này trình duyệt mới cho bật toàn màn hình. */
+  /** Lời báo mọi thứ là hư cấu, đọc trước khi bấm Bắt đầu. */
+  notice?: string;
   onStart?: () => void;
   onDone: () => void;
 }
@@ -154,6 +183,7 @@ export function LaptopIntro({
   items,
   locks,
   characters,
+  notice,
   onStart,
   onDone,
 }: LaptopIntroProps) {
@@ -343,12 +373,15 @@ export function LaptopIntro({
 
       {!started ? (
         <div className="relative z-10 flex h-full flex-col items-center justify-center bg-black/55 px-6 text-center">
-          <h1 className="film-font text-[50px] leading-tight font-medium sm:text-[84px]">{title}</h1>
-          <p className="mt-4 flex items-center gap-2 text-base text-white/85">
-            <Headphones className="h-5 w-5" aria-hidden="true" />
+          <h1 className="gate-title film-font text-[50px] leading-tight font-medium sm:text-[84px]">{title}</h1>
+          <p className="gate-sound mt-5 flex items-center gap-3 text-xl leading-7 font-semibold sm:text-2xl sm:leading-8">
+            <span className="gate-ring relative flex h-11 w-11 items-center justify-center rounded-full bg-accent text-obsidian">
+              <Headphones className="h-6 w-6" aria-hidden="true" />
+            </span>
             Nên đeo tai nghe
           </p>
-          <div className="mt-8 flex flex-col items-center gap-2">
+          {notice && <GateNotice text={notice} />}
+          <div className="gate-actions mt-9 flex flex-col items-center gap-2">
             <Button autoFocus onClick={() => {
                 playClickSound();
                 // Phát ngay trong cú bấm, trình duyệt khó tính mới cho giọng đọc chạy.

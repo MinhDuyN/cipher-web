@@ -79,6 +79,7 @@ const VALID_CATALOGUE_STATUSES: ReadonlySet<CaseCatalogueStatus> = new Set([
   'available',
   'preview',
   'coming_soon',
+  'paused',
 ]);
 
 const VALID_CASE_DIFFICULTIES: ReadonlySet<CaseDifficulty> = new Set([

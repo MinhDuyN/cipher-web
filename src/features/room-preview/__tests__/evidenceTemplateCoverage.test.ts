@@ -8,7 +8,10 @@ import { overlapArea, placeLabels } from '../evidence-templates/planLabels';
 import { DocumentPreview } from '../DocumentPreview';
 import { splitScreens } from '../evidence-templates/Messages';
 import { readPhoneClock } from '../evidence-templates/phoneDates';
+import { BankStatement } from '../devices/BankStatement';
 import { ChatDesktopApp } from '../devices/ChatDesktopApp';
+import { PhotographedPapers } from '../devices/HandPaper';
+import { readPapers } from '../devices/WindowsFiles';
 import { WindowsWeb } from '../devices/WindowsApps';
 import { WindowsNotes } from '../devices/WindowsNotes';
 import { EvidenceTemplateDocument } from '../EvidenceTemplateDocument';
@@ -46,6 +49,12 @@ function renderInLaptop(file: string, doc: any): string | null {
   if (doc.data?.chat) return renderToStaticMarkup(createElement(ChatDesktopApp, { data: doc, bare: true }));
   if (isNotes(file)) {
     return doc.data.pages.map((page: any) => renderToStaticMarkup(createElement(WindowsNotes, { data: { pages: [page] } }))).join(' ');
+  }
+  if (doc.mau === 'mau-sao-ke-ngan-hang') return renderToStaticMarkup(createElement(BankStatement, { data: doc }));
+  if (doc.mau === 'mau-bien-ban-loi-khai') {
+    const papers = readPapers({ template: doc.mau, templateData: doc } as any)!;
+    return renderToStaticMarkup(createElement(PhotographedPapers, { template: doc.mau, pages: papers.map((sheet) => sheet.blocks), photos: [] }))
+      .replace(/aria-label="([^"]*)"[^>]*>/g, '>$1 ');
   }
   if (doc.url) return renderToStaticMarkup(createElement(WindowsWeb, { data: doc }));
   return null;

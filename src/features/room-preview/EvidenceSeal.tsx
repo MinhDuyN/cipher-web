@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookOpenText, FolderOpen, Search, Stamp, Trash2, X } from 'lucide-react';
+import { BookOpenText, Check, FolderOpen, Search, Stamp, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { EvidenceThumb } from '@/features/room-preview/EvidenceThumb';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
@@ -164,8 +164,11 @@ export function SealStrip({
   onSeal,
   onRemove,
   onBack,
+  plain = false,
 }: {
   target: SealTarget;
+  /** Vụ chơi trong laptop: chọn một tài liệu, không phải niêm phong chứng cứ. */
+  plain?: boolean;
   /** Quay về câu hỏi mà chưa chọn gì. */
   onBack?: () => void;
   onSeal: () => void;
@@ -176,6 +179,25 @@ export function SealStrip({
   const timerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  const words = plain
+    ? {
+        used: 'Bạn đã chọn tài liệu này.',
+        early: 'Giữ lâu hơn một chút.',
+        ask: target.filled ? 'Đổi sang tài liệu này?' : 'Chọn tài liệu này để trả lời?',
+        remove: 'Bỏ chọn',
+        hold: 'Nhấn giữ để chọn',
+      }
+    : {
+        used: `Tài liệu này đã niêm phong ở ô ${(target.usedSlot ?? 0) + 1}.`,
+        early: 'Giữ lâu hơn một chút cho dấu ăn mực.',
+        ask: target.filled
+          ? `Thay chứng cứ ${target.slot + 1}/${target.count} bằng tài liệu này?`
+          : `Nộp tài liệu này làm chứng cứ ${target.slot + 1}/${target.count}?`,
+        remove: `Xóa khỏi ô ${(target.usedSlot ?? 0) + 1}`,
+        hold: 'Nhấn giữ để niêm phong',
+      };
+  const HoldIcon = plain ? Check : Stamp;
 
   const start = () => {
     setReleasedEarly(false);
@@ -194,15 +216,9 @@ export function SealStrip({
   };
 
   return (
-    <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-seal bg-slate-panel px-4 py-2.5 sm:px-5">
+    <div className={`flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t ${plain ? 'border-hairline' : 'border-seal'} bg-slate-panel px-4 py-2.5 sm:px-5`}>
       <p aria-live="polite" className="text-sm leading-[22px] text-ink-secondary">
-        {target.usedSlot !== null
-          ? `Tài liệu này đã niêm phong ở ô ${target.usedSlot + 1}.`
-          : releasedEarly
-            ? 'Giữ lâu hơn một chút cho dấu ăn mực.'
-            : target.filled
-              ? `Thay chứng cứ ${target.slot + 1}/${target.count} bằng tài liệu này?`
-              : `Nộp tài liệu này làm chứng cứ ${target.slot + 1}/${target.count}?`}
+        {target.usedSlot !== null ? words.used : releasedEarly ? words.early : words.ask}
       </p>
       {onBack && (
         <Button variant="ghost" className="sm:ml-auto" onClick={onBack}>
@@ -212,7 +228,7 @@ export function SealStrip({
       {target.usedSlot !== null ? (
         <Button variant="danger" onClick={() => onRemove(target.usedSlot!)}>
           <Trash2 className="h-4 w-4" aria-hidden="true" />
-          Xóa khỏi ô {target.usedSlot + 1}
+          {words.remove}
         </Button>
       ) : (
         <button
@@ -228,18 +244,18 @@ export function SealStrip({
             // Bấm bằng phím Enter, Space hoặc trình đọc màn hình thì detail là 0.
             if (event.detail === 0) onSeal();
           }}
-          className={`${holding ? '' : 'seal-pulse'} seal-button relative inline-flex min-h-12 touch-none items-center gap-2 overflow-hidden rounded-md border border-seal bg-obsidian px-5 text-[15px] font-semibold text-on-seal select-none max-sm:w-full max-sm:justify-center`}
+          className={`${holding || plain ? '' : 'seal-pulse'} ${plain ? 'pick-button' : 'seal-button border-seal bg-obsidian'} relative inline-flex min-h-12 touch-none items-center gap-2 overflow-hidden rounded-md border px-5 text-[15px] font-semibold text-on-seal select-none max-sm:w-full max-sm:justify-center`}
         >
           <span
             aria-hidden="true"
-            className="absolute inset-0 origin-left bg-seal"
+            className={`absolute inset-0 origin-left ${plain ? 'bg-[#00417a]' : 'bg-seal'}`}
             style={{
               transform: `scaleX(${holding ? 1 : 0})`,
               transition: holding ? `transform ${SEAL_HOLD_MS}ms linear` : 'transform 120ms ease-out',
             }}
           />
-          <Stamp className="relative h-5 w-5" aria-hidden="true" />
-          <span className="relative">Nhấn giữ để niêm phong</span>
+          <HoldIcon className="relative h-5 w-5" aria-hidden="true" />
+          <span className="relative">{words.hold}</span>
         </button>
       )}
     </div>

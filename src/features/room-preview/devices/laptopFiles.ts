@@ -187,6 +187,10 @@ export interface LaptopFilesApi {
   readonly reveal: (id: string) => void;
   readonly menu: (event: MouseEvent, entries: readonly MenuEntry[]) => void;
   readonly properties: (id: string) => void;
+  /** Tệp thuộc tài liệu chưa mở lần nào; trong app Tệp nó có chấm đỏ. */
+  readonly isNew: (file: LaptopFile) => boolean;
+  /** Đã xem một tài liệu ở chỗ khác, ví dụ xem nhanh trong tin nhắn. */
+  readonly seen: (evidenceId: string) => void;
   /** Đăng ký một lớp đang nổi lên trên; phím Escape đóng lớp mở sau cùng. Trả về hàm gỡ. */
   readonly onLayer: (close: () => void) => () => void;
   /** Tin đang gõ dở với từng người. */

@@ -16,7 +16,7 @@ import {
   listCaseMediaAssets,
   matchesEtag,
 } from './assets.mjs';
-import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
+import { isCaseAvailable, isCasePaused, loadCases } from './caseRegistry.mjs';
 import { resolveWebFile, serveWebApp } from './webApp.mjs';
 
 function createSupplementEngineFixture() {
@@ -910,7 +910,10 @@ test('gợi ý đến từ người quen và trang tìm được, và chỉ lộ
   assert.equal(s.score, start);
   assert.equal(view(c, s).talk[0].messages.at(-1).text, 'Anh chịu á em');
   a.message(c, s, { person: 'nv06', text: 'trình duyệt tắt rồi mở lại sao' });
-  assert.equal(s.score, start - 50);
+  // Lần đầu được mách không mất điểm, chỉ báo luật; từ lần sau mới trừ.
+  assert.equal(s.score, start);
+  assert.deepEqual(view(c, s).leads, { cost: 50, state: 'noticed' });
+  assert.equal(view(c, s).stats.hintsUsed, 0);
   assert.deepEqual(view(c, s).talk[0].messages.slice(-2).map(m => m.text), ['Được chớ', 'Bấm khôi phục']);
   assert.deepEqual(view(c, s).talk[0].suggestions, []);
   assert.throws(() => a.message(c, s, { person: 'nv01', text: 'alo' }), /Chưa nhắn được/);
@@ -921,7 +924,8 @@ test('gợi ý đến từ người quen và trang tìm được, và chỉ lộ
   a.search(c, s, { query: 'ảnh cưới của ai' });
   assert.equal(view(c, s).search.found.length, 1);
   assert.deepEqual(view(c, s).search.recent, ['ảnh cưới của ai', 'thời tiết hôm nay']);
-  assert.equal(s.score, start - 100);
+  assert.equal(s.score, start - 50);
+  assert.equal(view(c, s).leads.state, 'paid');
   assert.equal('leadsLeft' in view(c, s).task, false);
 });
 
@@ -949,8 +953,21 @@ test('nhân vật đáp theo câu người chơi gõ, không lặp và không m�
   assert.equal(s.score, start);
   assert.equal(view(c, s).search.found[0].site, c.web[0].site);
   ask('trình duyệt mở lên không có gì hết');
-  assert.equal(s.score, start - c.penalty.hint);
+  assert.equal(s.score, start);
+  assert.equal(view(c, s).leads.state, 'noticed');
   assert.ok(c.talk[0].again.includes(ask('trình duyệt mở sao')[0]));
+});
+
+test('tài khoản của chủ cũ hiện ở chặng 1, trả lời ra tên rồi mới ghi tên', () => {
+  const c = JSON.parse(readFileSync(new URL('./cases/case-005-may-cu.json', import.meta.url), 'utf8'));
+  const s = newState(c);
+  const oldChat = () => view(c, s).devices.find(device => device.desktop).desktop.oldChat;
+  assert.equal(oldChat().name, 'Tài khoản của chủ cũ');
+  assert.equal(JSON.stringify(view(c, s).devices).includes('Trần Khánh Thư'), false);
+  s.task = 1;
+  assert.equal(oldChat().name, 'Trần Khánh Thư');
+  s.stage = 1; s.task = 0;
+  assert.equal(oldChat(), undefined);
 });
 
 test('phim chuyển chặng chỉ gửi của chặng đang chơi, giọng đọc nhận theo số chặng', () => {
@@ -972,6 +989,25 @@ test('phim chuyển chặng chỉ gửi của chặng đang chơi, giọng đọ
     writeFileSync(join(contentDir, 'demo', 'audio', 'demo_ending_01.mp3'), 'aud');
     assert.equal(getCaseMediaAssetsForCode(contentDir, 'demo', 'ending-audio')[0].assetId, 'ending-audio-1');
     assert.equal(getPublicCaseAsset(contentDir, 'demo', 'ending-audio-1'), null, 'lời kết không được lấy công khai');
+  } finally {
+    rmSync(contentDir, { recursive: true, force: true });
+  }
+});
+
+test('vụ tạm ngưng vẫn trong danh mục nhưng bị coi là đang ngưng', () => {
+  assert.equal(isCasePaused({ public: { status: 'paused' } }), true);
+  assert.equal(isCaseAvailable({ public: { status: 'paused' } }), true);
+  assert.equal(isCasePaused({ public: { status: 'available' } }), false);
+  assert.equal(isCasePaused({}), false);
+});
+
+test('ảnh bản đồ đêm vỡ đê đọc được theo thứ tự và không lấy công khai', () => {
+  const contentDir = mkdtempSync(join(tmpdir(), 'cipher-night-'));
+  try {
+    mkdirSync(join(contentDir, 'demo', 'images'), { recursive: true });
+    for (const order of [2, 1]) writeFileSync(join(contentDir, 'demo', 'images', `demo_night_0${order}.webp`), 'anh');
+    assert.deepEqual(getCaseAssetsForCode(contentDir, 'demo', 'night').map(asset => asset.assetId), ['night-1', 'night-2']);
+    assert.equal(getPublicCaseAsset(contentDir, 'demo', 'night-1'), null);
   } finally {
     rmSync(contentDir, { recursive: true, force: true });
   }

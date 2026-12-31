@@ -1,0 +1,156 @@
+{
+  "id": "EV028",
+  "mau": "mau-tin-nhan-chat",
+  "data": {
+    "chat": {
+      "title": "Anh Phong (chồng chị Thư)",
+      "sub": "Tin nhắn của Nguyễn Hải Yên, mở trên laptop",
+      "me": "Nguyễn Hải Yên",
+      "captured": "11/12/2026 22:03",
+      "fullDates": true,
+      "battery": "58%",
+      "blocks": [
+        {
+          "t": "day",
+          "text": "Thứ sáu, 11/12/2026"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh Phong ơi. Em xin lỗi anh",
+          "time": "20:56"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Mấy bữa nay em có nghĩ xấu cho anh. Em thấy hình cổ tay chị Thư bầm, rồi có người nói anh hay ghen",
+          "time": "20:57"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Giờ em coi giấy khám rồi. Chị té cầu thang thiệt, hông phải tại anh",
+          "time": "20:58"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Còn mấy tấm hình mỗi tối là từ điện thoại của chị Thư. Anh Toàn lái xe đem nó đi sửa rồi giữ luôn",
+          "time": "21:01"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Mà hình đó là hình cũ. Em hông biết nói với anh sao nữa",
+          "time": "21:02"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "còn tấm nào nữa hông em",
+          "time": "21:27"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Dạ có hai tấm, tối mùng tám với mùng chín. Em giữ lại, hông dám gửi anh",
+          "time": "21:29"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Tấm này trước",
+          "time": "21:30",
+          "attachmentEvidenceId": "ev014",
+          "attachmentIndex": 0
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Còn tấm này sau",
+          "time": "21:30",
+          "attachmentEvidenceId": "ev014",
+          "attachmentIndex": 1
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "ừ. anh coi rồi",
+          "time": "21:41"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh hông giận em đâu. anh cũng có chuyện chưa nói em",
+          "time": "21:42"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "tối đó nó nhắn nó ở trung tâm. sáng ra anh mới đọc",
+          "time": "21:46"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh chạy tới thì cửa mở, hông có ai",
+          "time": "21:47"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "anh hông dám ghi lên giấy. người ta hỏi sao anh hông tới sớm",
+          "time": "21:48"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Em hông hỏi câu đó đâu anh",
+          "time": "21:50"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "hồi đó anh gọi hỏi hết mấy xã dưới",
+          "time": "21:53"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "có chỗ nói người đó chừng bốn mươi, đeo vòng đỏ",
+          "time": "21:53"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "nó có đeo vòng đỏ bao giờ đâu",
+          "time": "21:54"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "nghe tới đó anh cúp máy. anh mừng",
+          "time": "21:55"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "rồi anh ghét mình vì đã mừng",
+          "time": "21:57"
+        },
+        {
+          "t": "msg",
+          "from": "me",
+          "text": "Anh ráng ngủ chút đi anh",
+          "time": "21:59"
+        },
+        {
+          "t": "msg",
+          "from": "them",
+          "text": "em cũng vậy",
+          "time": "22:01"
+        }
+      ]
+    }
+  }
+}

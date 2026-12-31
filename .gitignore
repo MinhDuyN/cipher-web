@@ -58,3 +58,6 @@ assets/**/rejected/
 *.blend
 *.kra
 *.xcf
+
+# Ảnh gốc nặng, game dùng bản đã nén
+content/*/mau/goc/

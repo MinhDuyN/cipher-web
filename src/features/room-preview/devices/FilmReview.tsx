@@ -23,7 +23,8 @@ export function FilmStepButtons({ index, count, file, voiced, onGo }: {
       <button type="button" onClick={() => onGo(isLast ? 0 : index + 1)} aria-label={isLast ? 'Xem lại từ đầu' : 'Tới một câu'} title={isLast ? 'Xem lại từ đầu' : 'Tới một câu'} className={button}>
         {isLast ? <RotateCcw className="h-5 w-5" aria-hidden="true" /> : <ChevronRight className="h-6 w-6" aria-hidden="true" />}
       </button>
-      <p className="rounded-full bg-black/80 px-3.5 py-1.5 text-sm leading-5 tabular-nums">{index + 1}/{count}<span className="max-sm:hidden"> · {file}{voiced ? '' : ', chưa có tiếng'}</span></p>
+      {/* Tên tệp chỉ để người làm game soát lời, nên bản build không có. */}
+      {import.meta.env.DEV && <p className="rounded-full bg-black/80 px-3.5 py-1.5 text-sm leading-5 tabular-nums">{index + 1}/{count}<span className="max-sm:hidden"> · {file}{voiced ? '' : ', chưa có tiếng'}</span></p>}
     </div>
   );
 }

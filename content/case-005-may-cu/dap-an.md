@@ -56,13 +56,13 @@ Lúc này chỉ có Ảnh, Trình duyệt và Danh bạ. Vào Trình duyệt, b�
 
 *Vì sao: Anh xem được vợ ở đâu suốt gần hai tháng, từng làm hư cánh cửa nhà tắm, và sáng 14/11 chính anh nhắn “anh sai rồi”.*
 
-**Câu 4. Tới giờ này, tôi dám chắc được những gì? Đóng dấu từng câu.**
+**Câu 4. Tới giờ này, tôi dám chắc được những gì? Coi lại từng câu.**
 
-- Từ ngày 20/10/2025, tài khoản của Thư không còn đồng tiền cọc nào. → **Đã chứng minh**
-- Thư cất số tiền mặt đó ở một chỗ khác. → **Chưa đủ căn cứ**
-- Sau đêm vỡ đê, Thư vẫn còn lấy tiền từ tài khoản này. → **Bị bác bỏ**
-- Phong làm Thư bầm tay. → **Chưa đủ căn cứ**
-- Giấy tìm người đã ghi hết những gì anh Phong biết về đêm đó. → **Bị bác bỏ**
+- Từ ngày 20/10/2025, tài khoản của Thư không còn đồng tiền cọc nào. → **Chắc rồi**
+- Thư cất số tiền mặt đó ở một chỗ khác. → **Chưa chắc**
+- Sau đêm vỡ đê, Thư vẫn còn lấy tiền từ tài khoản này. → **Không đúng**
+- Phong làm Thư bầm tay. → **Chưa chắc**
+- Giấy tìm người đã ghi hết những gì anh Phong biết về đêm đó. → **Không đúng**
 
 *Vì sao: Sao kê đứng yên từ sau 11/11/2025, và rút tiền không có nghĩa là giữ tiền. Sổ ghi chú có hình cổ tay bầm, nhưng không nói vì sao. Còn anh Phong biết vợ nhắn đang ở trung tâm, sáng 13/11 anh chạy tới đó thì cửa mở, không có ai. Giấy tìm người không nhắc chuyện này.*
 
@@ -92,26 +92,26 @@ Lúc này chỉ có Ảnh, Trình duyệt và Danh bạ. Vào Trình duyệt, b�
 
 - Lê Hữu Toàn
 
-*Vì sao: Người đem chiếc điện thoại chết tới cứu là tài xế của trung tâm, lấy máy về ngày 03/12/2026. Hai hôm sau tấm đầu tiên hiện lên. Đơn tố cáo và phiếu khám ghi tên anh: Lê Hữu Toàn.*
+*Vì sao: Người đem chiếc điện thoại chết tới cứu là tài xế của trung tâm, lấy máy về ngày 03/12/2026. Hai hôm sau tấm đầu tiên hiện lên. Đơn tố cáo và phiếu khám ghi tên anh: Lê Hữu Toàn. Điện thoại vẫn còn đăng nhập tài khoản của chị Thư, nên anh gửi tấm nào thì tấm đó tự lên kho ảnh của chị. Máy này cũng còn tài khoản đó, nên hiện theo.*
 
-**Câu 5. Sáu ngày rồi. Tôi dám chắc được những gì? Đóng dấu từng câu.**
+**Câu 5. Sáu ngày rồi. Tôi dám chắc được những gì? Coi lại từng câu.**
 
-- Lúc Thư nhắn tin cuối cho Phong, hai người không ở cùng một chỗ. → **Đã chứng minh**
-- Sau đêm vỡ đê, Thư vẫn còn sống ở đâu đó. → **Chưa đủ căn cứ**
-- Vết bầm trên tay Thư là do Phong. → **Bị bác bỏ**
-- Thư và anh Toàn có tình cảm riêng. → **Chưa đủ căn cứ**
-- Đêm vỡ đê, anh Toàn lấy xe đi một mình tới khuya. → **Chưa đủ căn cứ**
+- Lúc Thư nhắn tin cuối cho Phong, hai người không ở cùng một chỗ. → **Chắc rồi**
+- Sau đêm vỡ đê, Thư vẫn còn sống ở đâu đó. → **Chưa chắc**
+- Vết bầm trên tay Thư là do Phong. → **Không đúng**
+- Thư và anh Toàn có tình cảm riêng. → **Chưa chắc**
+- Đêm vỡ đê, anh Toàn lấy xe đi một mình tới khuya. → **Chưa chắc**
 
 *Vì sao: Phong ở trên vỏ lãi, Thư ở trung tâm. Vết bầm là do té ở kho. Chuyện anh Toàn với chị Thư, chuyện anh lấy xe đi đêm đó, tôi mới nghe một phía. Còn chuyện Thư còn sống, tôi tin vì mấy tấm hình. Mà tấm quán nước là hình cũ.*
 
 ## Chặng 4 · Người bên kia màn hình
 
-**Câu 1. Về anh Toàn và chiếc máy này, tôi dám chắc được gì? Đóng dấu từng câu.**
+**Câu 1. Về anh Toàn và chiếc máy này, tôi dám chắc được gì? Coi lại từng câu.**
 
-- Người đang cầm điện thoại của Thư đã tự nhận mình là người cầm lái. → **Đã chứng minh**
-- Đêm đó anh Toàn đi một mình, như chị Lệ kể. → **Chưa đủ căn cứ**
-- Chiếc máy này mất cùng với chị Thư, như trong đơn tố cáo. → **Bị bác bỏ**
-- Anh Toàn biết chị Thư ở đâu mà giấu. → **Chưa đủ căn cứ**
+- Người đang cầm điện thoại của Thư đã tự nhận mình là người cầm lái. → **Chắc rồi**
+- Đêm đó anh Toàn đi một mình, như chị Lệ kể. → **Chưa chắc**
+- Chiếc máy này mất cùng với chị Thư, như trong đơn tố cáo. → **Không đúng**
+- Anh Toàn biết chị Thư ở đâu mà giấu. → **Chưa chắc**
 
 *Vì sao: Anh viết “Bữa đó tui là người cầm lái” rồi xóa sau bốn mươi giây. Anh không nói trên xe có ai. Còn chiếc máy, đơn ghi là mất từ sáng 13/11/2025, vậy mà hơn một năm sau người của trung tâm chở nó ra tiệm. Có một chỗ trong đơn không đúng.*
 
@@ -196,7 +196,7 @@ Lúc này chỉ có Ảnh, Trình duyệt và Danh bạ. Vào Trình duyệt, b�
 
 *Vì sao: Chiếc vòng Vy tặng chị tối 11/11 có trong thông báo của xã, cách nơi vỡ đê mười bốn cây số. Anh Phong từng gọi hỏi đúng chỗ này. Nghe tả vòng đỏ, anh nói không phải vợ mình. Đâu có ai kể với anh về chiếc vòng.*
 
-**Câu 6. Cán bộ trực hỏi: “Em có gì để chứng minh?” Đêm đó đã xảy ra chuyện gì, và ai phải chịu? Nộp hai chứng cứ: một cho đêm 12/11, một cho sáng 14/11.**
+**Câu 6. Cán bộ trực hỏi: “Em có gì để chứng minh?” Đêm đó đã xảy ra chuyện gì, và ai phải chịu? Đưa ra hai thứ: một cho đêm 12/11 năm ngoái, một cho sáng 14/11.**
 
 - Lệ lấy túi hồ sơ, hứa quay lại đón Thư rồi bỏ đi
 - Người chịu trách nhiệm chính: Hồ Thị Mỹ Lệ
@@ -207,7 +207,7 @@ Lúc này chỉ có Ảnh, Trình duyệt và Danh bạ. Vào Trình duyệt, b�
 
 ## Gợi ý: hỏi ai, tìm gì
 
-Mỗi câu hỏi có ít nhất hai chỗ để hỏi: nhắn cho một người quen trong Tin nhắn, hoặc tìm trên Trình duyệt (bấm dấu + để mở thẻ mới). Bấm câu có sẵn hoặc tự gõ đều được. Mỗi lần được mách trừ 50 điểm. Nói chuyện thường thì không trừ.
+Mỗi câu hỏi có ít nhất hai chỗ để hỏi: nhắn cho một người quen trong Tin nhắn, hoặc tìm trên Trình duyệt (bấm dấu + để mở thẻ mới). Bấm câu có sẵn hoặc tự gõ đều được. Lần đầu được mách không trừ điểm và có dòng báo trước, từ lần sau mỗi lần trừ 50 điểm. Nói chuyện thường thì không trừ.
 
 | Chặng · câu | Nhắn cho | Câu hỏi | Tìm trên trình duyệt |
 |---|---|---|---|
@@ -228,8 +228,8 @@ Mỗi câu hỏi có ít nhất hai chỗ để hỏi: nhắn cho một người
 | 4 · 4 | Vy<br>Phong | Mười bốn nhà đó sao hông ai đi được chị<br>Chị Thư đưa tiền cho người ta có hay bắt ký hông anh | đóng cọc đi nước ngoài chờ hoài không bay |
 | 4 · 5 | Phong | Anh còn nhớ góc tường ở Hiên Mưa hông | ảnh cũ nói là mới chụp |
 | 4 · 6 | Khôi | Xóa tin nhắn bên mình thì bên kia còn hông anh | khung chat thiếu một tin nhắn |
-| 4 · 7 | Phong | Tin chị Thư nhắn sáng 14/11 anh còn giữ hông | coi lại laptop từng bắt wifi nào |
-| 5 · 1 | Phong | Anh nghe đoạn ghi âm em gửi chưa | camera cầu Long Thủy đêm vỡ đê |
+| 4 · 7 | Phong | Tin chị Thư nhắn sáng 14/11 năm ngoái anh còn giữ hông | coi lại laptop từng bắt wifi nào |
+| 5 · 1 | Phong | Máy mới nhận một đoạn ghi âm anh ơi | camera cầu Long Thủy đêm vỡ đê |
 | 5 · 2 | Phong | Bữa đó chị Thư mặc gì anh có biết hông | lộ ra vì một câu nói hớ |
 | 5 · 3 | Khôi | Tên tệp ghi âm toàn số là sao anh | giờ in trên camera có đúng không |
 | 5 · 4 | Anh Trị | Đêm đó phường có gọi hỏi từng dãy hông anh | đêm vỡ đê phường gọi hỏi nhà nào còn người |

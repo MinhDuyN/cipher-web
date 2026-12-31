@@ -68,3 +68,6 @@ export function isCaseAvailable(caseData, now = Date.now()) {
   return caseData.hidden !== true &&
     (!caseData.releaseAt || Date.parse(caseData.releaseAt) <= now);
 }
+
+/** Vụ vẫn hiện trong danh mục nhưng không vào chơi được. */
+export const isCasePaused = caseData => caseData.public?.status === 'paused';

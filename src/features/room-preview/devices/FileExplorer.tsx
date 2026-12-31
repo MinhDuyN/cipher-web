@@ -32,6 +32,8 @@ export function FileExplorer({ at, user, files, folders, highlight = null, canBa
   const [selected, setSelected] = useState<string | null>(highlight);
   const [sort, setSort] = useState<{ key: SortKey; down: boolean }>(at === DOWNLOADS ? { key: 'at', down: true } : { key: 'name', down: false });
   const touchRef = useRef(false);
+  /** Thư mục còn tệp chưa mở, kể cả tệp nằm trong thư mục con. */
+  const hasNew = (name: string) => files.some((file) => api?.isNew(file) && trailTo(file.folder, folders).includes(name));
 
   const wide = at === '' || at === DRIVE || at === USERS || at === HOME;
   const below = new Set([at, ...foldersIn(at, folders).map((folder) => folder.name)]);
@@ -65,6 +67,7 @@ export function FileExplorer({ at, user, files, folders, highlight = null, canBa
       <button type="button" onClick={onClick} onContextMenu={folder ? (event) => folderMenu(event, folder) : undefined} aria-current={current ? 'true' : undefined} aria-label={folder?.lock ? `${name}, đang khóa` : undefined} className={`flex min-h-11 w-full items-center gap-2.5 rounded-[4px] px-3 text-left text-[15px] md:min-h-9 ${folder?.parent ? '@2xl:pl-8' : ''} ${current ? 'bg-[#d7e6f5]' : 'hover:bg-black/5'}`}>
         {icon}
         <span className="truncate">{name}</span>
+        {folder && !folder.lock && hasNew(name) && <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-[#c42b1c]"><span className="sr-only">Chưa mở</span></span>}
         {folder?.lock && <Lock className="ml-auto h-3.5 w-3.5 shrink-0 text-[#4f5a66]" aria-hidden="true" />}
       </button>
     </li>
@@ -121,6 +124,7 @@ export function FileExplorer({ at, user, files, folders, highlight = null, canBa
                     <button type="button" {...row(folder.name, () => openFolder(folder))} onContextMenu={(event) => folderMenu(event, folder)} aria-label={folder.lock ? `${folder.name}, đang khóa` : undefined} className={tile(folder.name)}>
                       <WindowsIcon name="folder" className="h-16 w-16" />
                       {folder.lock && <span className="absolute top-12 right-7 flex h-5 w-5 items-center justify-center rounded-full bg-[#1b1f24] text-white"><Lock className="h-3 w-3" aria-hidden="true" /></span>}
+                      {!folder.lock && hasNew(folder.name) && <span className="absolute top-3 right-6 h-2 w-2 shrink-0 rounded-full bg-[#c42b1c]"><span className="sr-only">Chưa mở</span></span>}
                       {folderLabel(folder.name, user)}
                     </button>
                   </li>
@@ -170,6 +174,7 @@ export function FileExplorer({ at, user, files, folders, highlight = null, canBa
                               <span className="block break-words">{file.name}</span>
                               {typed && file.folder !== at && <span className="block text-sm leading-5 text-[#4f5a66]">{file.folder}</span>}
                             </span>
+                            {api?.isNew(file) && <span className="h-2 w-2 shrink-0 rounded-full bg-[#c42b1c]"><span className="sr-only">Chưa mở</span></span>}
                           </button>
                         </td>
                         <td className="px-2 whitespace-nowrap text-[#4f5a66] tabular-nums @max-md:hidden">{file.at}</td>

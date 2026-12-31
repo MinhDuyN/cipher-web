@@ -44,7 +44,7 @@ Tui không đòi hỏi gì hết. Chỉ cần biết còn sống.
 
 *Mười bốn gia đình ở phường Long Thủy đã đóng tiền cọc đi lao động nước ngoài.*
 
-Tám ngày sau đêm vỡ đê, trước dãy ki-ốt đường Kinh Nhì vẫn còn bùn. Nhưng mười mấy người đứng ở đó sáng qua không phải để dọn bùn. Họ tới hỏi tiền.
+Tám ngày sau đêm vỡ đê, trước dãy ki-ốt đường Kinh Nhì vẫn còn bùn. Nhưng mười mấy người đứng ở đó sáng nay không phải để dọn bùn. Họ tới hỏi tiền.
 
 Mỗi nhà đã đóng 90 triệu đồng cho trung tâm tư vấn lao động Nắng Mai. Tiền chuyển vào tài khoản của kế toán Trần Khánh Thư. Chị Thư không ai liên lạc được từ tối 12/11.
 
@@ -141,59 +141,61 @@ Chụp từ laptop của Trần Khánh Thư. Chụp lúc 05/12/2026 21:52. Tên 
 
 ## EV005 · Sao kê của Thư · mau-sao-ke-ngan-hang
 
-**Ngân hàng Cửu Long Xanh** · Chủ tài khoản: TRAN KHANH THU · Từ 01/06/2025 tới 05/12/2026
+**Ngân hàng Cửu Long Xanh** · Ngân hàng trên máy tính
 
-Số dư đầu kỳ: 14.200.000đ
+Sao kê tài khoản, chủ tài khoản TRAN KHANH THU. Từ 01/06/2025 tới 05/12/2026. Mới nhất đứng trên, có ô tìm theo nội dung, ngày, số tiền và mã.
 
-| Ngày | Nội dung | Số tiền |
-|---|---|---|
-| 05/06/2025 | HO THI MY LE CK LUONG T5 | +9.500.000đ |
-| 05/06/2025 | LE VAN NHUT DONG COC | +90.000.000đ |
-| 06/06/2025 | TIEN NHA T6 | -1.800.000đ |
-| 07/06/2025 | GUI MA | -2.000.000đ |
-| 09/06/2025 | NGUYEN THI UT LAN DONG COC CHO CON | +90.000.000đ |
-| 12/06/2025 | RUT ATM | -3.200.000đ |
-| 16/06/2025 | PHAM VAN HON DONG COC | +90.000.000đ |
-| 18/06/2025 | RUT TIEN MAT TAI QUAY | -210.000.000đ |
-| 27/06/2025 | TRAN THI BE BAY COC XKLD | +90.000.000đ |
-| 05/07/2025 | HO THI MY LE CK LUONG T6 | +9.500.000đ |
-| 06/07/2025 | TIEN NHA T7 | -1.800.000đ |
-| 07/07/2025 | GUI MA | -2.000.000đ |
-| 07/07/2025 | VO MINH LUAN DONG COC | +90.000.000đ |
-| 09/07/2025 | RUT TIEN MAT TAI QUAY | -210.000.000đ |
-| 14/07/2025 | RUT ATM | -3.500.000đ |
-| 15/07/2025 | DO THI CAM COC CHO CHAU | +90.000.000đ |
-| 22/07/2025 | HUYNH VAN SANG DONG COC | +90.000.000đ |
-| 30/07/2025 | BUI THI NGOC DONG COC | +90.000.000đ |
-| 01/08/2025 | RUT TIEN MAT TAI QUAY | -210.000.000đ |
-| 05/08/2025 | HO THI MY LE CK LUONG T7 | +9.500.000đ |
-| 06/08/2025 | TIEN NHA T8 | -1.800.000đ |
-| 07/08/2025 | GUI MA | -2.000.000đ |
-| 12/08/2025 | LAM VAN DUOC DONG COC | +90.000.000đ |
-| 18/08/2025 | RUT ATM | -3.300.000đ |
-| 25/08/2025 | NGO THI SAU COC XKLD | +90.000.000đ |
-| 27/08/2025 | RUT TIEN MAT TAI QUAY | -210.000.000đ |
-| 05/09/2025 | HO THI MY LE CK LUONG T8 | +9.500.000đ |
-| 06/09/2025 | TIEN NHA T9 | -1.800.000đ |
-| 07/09/2025 | GUI MA | -2.000.000đ |
-| 08/09/2025 | CAO VAN TI DONG COC | +90.000.000đ |
-| 10/09/2025 | RUT ATM | -4.000.000đ |
-| 22/09/2025 | MAI THI KIEU DONG COC | +90.000.000đ |
-| 24/09/2025 | RUT TIEN MAT TAI QUAY | -210.000.000đ |
-| 05/10/2025 | HO THI MY LE CK LUONG T9 | +9.500.000đ |
-| 06/10/2025 | TIEN NHA T10 | -1.800.000đ |
-| 06/10/2025 | DINH VAN TAM DONG COC | +90.000.000đ |
-| 07/10/2025 | GUI MA | -2.000.000đ |
-| 12/10/2025 | RUT ATM | -4.500.000đ |
-| 17/10/2025 | HA THI LUU DONG COC | +90.000.000đ |
-| 20/10/2025 | RUT TIEN MAT TAI QUAY | -210.000.000đ |
-| 03/11/2025 | RUT ATM | -3.500.000đ |
-| 05/11/2025 | HO THI MY LE CK LUONG T10 | +9.500.000đ |
-| 06/11/2025 | TIEN NHA T11 | -1.800.000đ |
-| 07/11/2025 | GUI MA | -2.000.000đ |
-| 11/11/2025 21:18 | TRAN KHANH VY CHI HAI CHO MUON | -20.000.000đ |
+Sau ngày 11/11/2025 không phát sinh giao dịch.
 
-Số dư cuối kỳ: 6.400.000đ. Sau ngày 11/11/2025 không phát sinh giao dịch.
+| Ngày giờ | Nội dung | Số tiền | Mã giao dịch |
+|---|---|---|---|
+| 11/11/2025 21:18 | TRAN KHANH VY CHI HAI CHO MUON | -20.000.000đ | FT2531512358 |
+| 07/11/2025 07:03 | GUI MA | -2.000.000đ | FT2531131776 |
+| 06/11/2025 07:49 | TIEN NHA T11 | -1.800.000đ | FT2531061163 |
+| 05/11/2025 09:04 | HO THI MY LE CK LUONG T10 | +9.500.000đ | FT2530923963 |
+| 03/11/2025 12:09 | RUT ATM | -3.500.000đ | FT2530730920 |
+| 20/10/2025 14:38 | RUT TIEN MAT TAI QUAY | -210.000.000đ | FT2529353734 |
+| 17/10/2025 15:46 | HA THI LUU DONG COC | +90.000.000đ | FT2529055910 |
+| 12/10/2025 17:15 | RUT ATM | -4.500.000đ | FT2528530064 |
+| 07/10/2025 06:58 | GUI MA | -2.000.000đ | FT2528017341 |
+| 06/10/2025 10:33 | DINH VAN TAM DONG COC | +90.000.000đ | FT2527993575 |
+| 06/10/2025 07:44 | TIEN NHA T10 | -1.800.000đ | FT2527983756 |
+| 05/10/2025 09:07 | HO THI MY LE CK LUONG T9 | +9.500.000đ | FT2527853044 |
+| 24/09/2025 10:06 | RUT TIEN MAT TAI QUAY | -210.000.000đ | FT2526747921 |
+| 22/09/2025 14:03 | MAI THI KIEU DONG COC | +90.000.000đ | FT2526551997 |
+| 10/09/2025 17:50 | RUT ATM | -4.000.000đ | FT2525393016 |
+| 08/09/2025 11:21 | CAO VAN TI DONG COC | +90.000.000đ | FT2525139936 |
+| 07/09/2025 07:12 | GUI MA | -2.000.000đ | FT2525010290 |
+| 06/09/2025 07:58 | TIEN NHA T9 | -1.800.000đ | FT2524939677 |
+| 05/09/2025 09:03 | HO THI MY LE CK LUONG T8 | +9.500.000đ | FT2524884367 |
+| 27/08/2025 09:24 | RUT TIEN MAT TAI QUAY | -210.000.000đ | FT2523993479 |
+| 25/08/2025 13:52 | NGO THI SAU COC XKLD | +90.000.000đ | FT2523732696 |
+| 18/08/2025 18:02 | RUT ATM | -3.300.000đ | FT2523092262 |
+| 12/08/2025 10:58 | LAM VAN DUOC DONG COC | +90.000.000đ | FT2522410903 |
+| 07/08/2025 06:49 | GUI MA | -2.000.000đ | FT2521971257 |
+| 06/08/2025 07:36 | TIEN NHA T8 | -1.800.000đ | FT2521856402 |
+| 05/08/2025 09:01 | HO THI MY LE CK LUONG T7 | +9.500.000đ | FT2521727312 |
+| 01/08/2025 14:15 | RUT TIEN MAT TAI QUAY | -210.000.000đ | FT2521348782 |
+| 30/07/2025 08:47 | BUI THI NGOC DONG COC | +90.000.000đ | FT2521145173 |
+| 22/07/2025 15:09 | HUYNH VAN SANG DONG COC | +90.000.000đ | FT2520331685 |
+| 15/07/2025 10:40 | DO THI CAM COC CHO CHAU | +90.000.000đ | FT2519630872 |
+| 14/07/2025 17:44 | RUT ATM | -3.500.000đ | FT2519551446 |
+| 09/07/2025 09:31 | RUT TIEN MAT TAI QUAY | -210.000.000đ | FT2519094128 |
+| 07/07/2025 16:20 | VO MINH LUAN DONG COC | +90.000.000đ | FT2518812537 |
+| 07/07/2025 07:08 | GUI MA | -2.000.000đ | FT2518852423 |
+| 06/07/2025 07:52 | TIEN NHA T7 | -1.800.000đ | FT2518780188 |
+| 05/07/2025 09:05 | HO THI MY LE CK LUONG T6 | +9.500.000đ | FT2518641366 |
+| 27/06/2025 15:33 | TRAN THI BE BAY COC XKLD | +90.000.000đ | FT2517877797 |
+| 18/06/2025 10:12 | RUT TIEN MAT TAI QUAY | -210.000.000đ | FT2516934812 |
+| 16/06/2025 09:48 | PHAM VAN HON DONG COC | +90.000.000đ | FT2516752482 |
+| 12/06/2025 17:38 | RUT ATM | -3.200.000đ | FT2516365309 |
+| 09/06/2025 14:26 | NGUYEN THI UT LAN DONG COC CHO CON | +90.000.000đ | FT2516036837 |
+| 07/06/2025 06:55 | GUI MA | -2.000.000đ | FT2515823581 |
+| 06/06/2025 07:41 | TIEN NHA T6 | -1.800.000đ | FT2515797915 |
+| 05/06/2025 10:17 | LE VAN NHUT DONG COC | +90.000.000đ | FT2515681353 |
+| 05/06/2025 09:02 | HO THI MY LE CK LUONG T5 | +9.500.000đ | FT2515657662 |
+
+Số dư ngày 01/06/2025: 14.200.000đ
 
 ## EV006 · Tin nhắn Phong và Yên · mau-tin-nhan-chat
 
@@ -236,7 +238,7 @@ Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 07/12/2026 21:30. Tên
 
 - 18:21 · **Phong:** nó hông bao giờ kêu anh là anh khơi khơi vậy
 - 21:10 · **Yên:** Tối nay là hình biển anh ơi *(hình: chân trên cát)*
-- 21:11 · **Phong:** hồi trước nó có đi biển với con Vy một lần, về khoe hoài
+- 21:11 · **Phong:** hồi trước nó có dắt con Vy đi biển một lần. con nhỏ về khoe chị Hai dắt đi hoài
 - 21:11 · **Phong:** giờ còn đi biển được là còn sống
 - 21:11 · **Phong:** cảm ơn em
 
@@ -434,13 +436,15 @@ CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
 
 Long Thủy, ngày 14 tháng 11 năm 2025
 
+*Dấu ĐẾN: Công an phường Long Thủy · Số: 37 · Ngày: 14/11/2025 · Chuyển: Tổ trực ban · Số và ký hiệu hồ sơ: 37/ĐTC*
+
 **ĐƠN TỐ CÁO**
 
 Kính gửi: Công an phường Long Thủy
 
-Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, giám đốc trung tâm tư vấn lao động Nắng Mai, đường Kinh Nhì. Điện thoại 0900 000 023.
+Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, số CCCD 000000000000. Nơi ở: khu Gò Cao, phường Long Thủy. Là giám đốc trung tâm tư vấn lao động Nắng Mai. Điện thoại 0900 000 023.
 
-Tôi làm đơn này tố cáo cô Trần Khánh Thư, kế toán của trung tâm, chiếm đoạt tiền cọc của khách.
+Hôm nay 14/11/2025, lúc 08:35 tôi làm đơn tố cáo cô Trần Khánh Thư, kế toán của trung tâm, chiếm đoạt tiền cọc của khách.
 
 1. Từ tháng 6 tới tháng 10 năm 2025, mười bốn gia đình đóng tiền cọc vào tài khoản riêng của cô Thư, tổng cộng 1.260.000.000đ. Cô Thư nói với tôi là để tiện theo dõi. Tôi tin nên không kiểm tra.
 
@@ -452,12 +456,12 @@ Tôi làm đơn này tố cáo cô Trần Khánh Thư, kế toán của trung t�
 
 Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.
 
+Tôi xin cam đoan những điều trên là đúng sự thật, sai tôi chịu trách nhiệm trước pháp luật.
+
 Kính mong cơ quan công an sớm làm rõ để trả lại công bằng cho bà con.
 
 Người làm đơn
 **Hồ Thị Mỹ Lệ**
-
-*Dấu tiếp nhận: Công an phường Long Thủy, đã tiếp nhận đơn tố cáo, đang xác minh, xử lý theo quy định*
 
 ## EV012 · Phiếu khám của Thư · mau-don-thuoc-benh-an
 
@@ -477,8 +481,8 @@ Phường Long Thủy, An Giang
 
 | Thuốc | Số lượng | Cách dùng |
 |---|---|---|
-| Thuốc giảm đau, kháng viêm | 10 viên | Ngày 2 lần sau ăn |
-| Gel bôi giảm sưng | 1 tuýp | Ngày 3 lần, không bôi chỗ trầy |
+| Paracetamol 500 mg | 10 viên | Ngày 2 lần sau ăn |
+| Diclofenac gel 1%, tuýp 20 g | 1 tuýp | Ngày 3 lần, không bôi chỗ trầy |
 
 - **Người đưa tới:** Lê Hữu Toàn, đồng nghiệp
 - **Chi phí:** 385.000đ
@@ -564,12 +568,12 @@ Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 11/12/2026 20:40. Tên
 - 19:15 · **Khôi:** Em muốn thì đem lại anh dọn cho, bao êm, hông lấy tiền
 - 19:18 · **Yên:** Đừng anh. Anh đừng dọn gì hết
 - 19:19 · **Yên:** Máy này ai bán cho anh vậy?
-- 19:24 · **Khôi:** Trung tâm Nắng Mai đóng cửa, thanh lý đồ. Ông tài xế chở tới hôm 26/11, nói bà chủ dặn xóa sạch
+- 19:24 · **Khôi:** Trung tâm Nắng Mai đóng cửa, dọn đồ. Ông tài xế chở tới hôm 26/11 mới đây, dặn anh xóa sạch
 - 19:25 · **Khôi:** Ổng tên Toàn. Hiền lắm. Đứng nhìn cái máy hoài mà hông chịu về
 - 19:26 · **Yên:** Ảnh có đưa thêm gì hông anh?
 - 19:33 · **Khôi:** Em là công an hả?
 - 19:34 · **Yên:** Hông. Em mua máy của anh mà
-- 19:41 · **Khôi:** Có. Hai bữa sau ổng quay lại, đưa anh cái điện thoại chết ngắc, bùn khô đóng trong lỗ sạc. Hỏi cứu được hông
+- 19:41 · **Khôi:** Có. Hai bữa sau ổng quay lại, đưa anh cái điện thoại chết ngắc, lỗ sạc rỉ xanh hết trơn. Hỏi cứu được hông
 - 19:42 · **Khôi:** Anh hỏi máy ai thì ổng nói của người quen. Anh cũng hông hỏi nữa. Làm nghề này hỏi nhiều mất khách
 - 19:44 · **Khôi:** Cái đó chết phải hơn năm trời rồi chớ hông ít
 - 19:45 · **Yên:** Rồi anh cứu được hông?
@@ -621,6 +625,35 @@ Mẫu chung của cả sáu tờ, chỉ khác số, ngày, và dòng ghi thêm:
 | 5 | 05 | 24/09/2025 | Chị Hai quên viết, mình nhắc |
 | 6 | 06 | 20/10/2025 | Đủ 14 nhà. Hỏi ngày bay, chỉ nói gần rồi |
 
+## EV028 · Tin nhắn Phong và Yên, 11/12 · mau-tin-nhan-chat · có từ chặng 4
+
+Nối tiếp EV006, cùng khung chat **Anh Phong (chồng chị Thư)**. Khớp với phim vào chặng 4.
+
+**Thứ sáu, 11/12/2026**
+
+- 20:56 · **Yên:** Anh Phong ơi. Em xin lỗi anh
+- 20:57 · **Yên:** Mấy bữa nay em có nghĩ xấu cho anh. Em thấy hình cổ tay chị Thư bầm, rồi có người nói anh hay ghen
+- 20:58 · **Yên:** Giờ em coi giấy khám rồi. Chị té cầu thang thiệt, hông phải tại anh
+- 21:01 · **Yên:** Còn mấy tấm hình mỗi tối là từ điện thoại của chị Thư. Anh Toàn lái xe đem nó đi sửa rồi giữ luôn
+- 21:02 · **Yên:** Mà hình đó là hình cũ. Em hông biết nói với anh sao nữa
+- 21:27 · **Phong:** còn tấm nào nữa hông em
+- 21:29 · **Yên:** Dạ có hai tấm, tối mùng tám với mùng chín. Em giữ lại, hông dám gửi anh
+- 21:30 · **Yên:** Tấm này trước *(kèm ảnh EV014, tấm 1)*
+- 21:30 · **Yên:** Còn tấm này sau *(kèm ảnh EV014, tấm 2)*
+- 21:41 · **Phong:** ừ. anh coi rồi
+- 21:42 · **Phong:** anh hông giận em đâu. anh cũng có chuyện chưa nói em
+- 21:46 · **Phong:** tối đó nó nhắn nó ở trung tâm. sáng ra anh mới đọc
+- 21:47 · **Phong:** anh chạy tới thì cửa mở, hông có ai
+- 21:48 · **Phong:** anh hông dám ghi lên giấy. người ta hỏi sao anh hông tới sớm
+- 21:50 · **Yên:** Em hông hỏi câu đó đâu anh
+- 21:53 · **Phong:** hồi đó anh gọi hỏi hết mấy xã dưới
+- 21:53 · **Phong:** có chỗ nói người đó chừng bốn mươi, đeo vòng đỏ
+- 21:54 · **Phong:** nó có đeo vòng đỏ bao giờ đâu
+- 21:55 · **Phong:** nghe tới đó anh cúp máy. anh mừng
+- 21:57 · **Phong:** rồi anh ghét mình vì đã mừng
+- 21:59 · **Yên:** Anh ráng ngủ chút đi anh
+- 22:01 · **Phong:** em cũng vậy
+
 ## EV019 · Tin nhắn Vy và Yên · mau-tin-nhan-chat
 
 Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 14/12/2026 08:10. Tên trong danh bạ: **Vy (em chị Thư)**.
@@ -631,7 +664,7 @@ Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 14/12/2026 08:10. Tên
 - 12:59 · **Yên:** Dạ số chị có trên giấy tìm người
 - 13:00 · **Vy:** Giấy đó ông Phong tự ghi số tui vô. Tui có cho đâu
 - 13:01 · **Vy:** Bả đi rồi thì thôi. Kiếm chi
-- 13:10 · **Yên:** Em chỉ hỏi về khoản hai mươi triệu tối 11/11 thôi chị
+- 13:10 · **Yên:** Em chỉ hỏi về khoản hai mươi triệu tối 11/11 năm ngoái thôi chị
 - 13:11 · *Vy đã xem*
 - 14:35 · **Vy:** Sao biết vụ đó
 - 14:36 · **Vy:** Rồi. Biết thì biết luôn đi
@@ -640,6 +673,9 @@ Chụp từ laptop của Nguyễn Hải Yên. Chụp lúc 14/12/2026 08:10. Tên
 - 14:39 · **Yên:** Chị Thư nói với chị vậy hả?
 - 14:40 · **Vy:** Bả nói tiền để dành. Mà lương ba cọc ba đồng để dành cái gì. Hôm sau bả đi mất tiêu thì tui hiểu rồi
 - 14:42 · **Vy:** Tui có viết giấy mượn đàng hoàng nha. Đừng nói tui ăn chung *(hình: giấy mượn tiền, 11/11/2025, Trần Khánh Vy ký)*
+- 14:44 · **Yên:** Chị ấy có kể gì chuyện chỗ làm hông chị?
+- 14:46 · **Vy:** Có một bữa. Bả nói người ta tới tận trung tâm réo nợ bà Lệ. Bả kêu bà đó là chị Hai, ngọt xớt. Trong khi bả mới là chị Hai của tui nè
+- 14:46 · **Vy:** Cất nhà cho cao rồi thiếu đầu thiếu đuôi. Mà bả còn bênh
 - 14:50 · **Yên:** Tối đó chị ấy có gì lạ hông chị?
 - 14:58 · **Vy:** Bả cười hoài mà mắt thì ngó đâu đâu
 - 14:59 · **Vy:** Tui tặng bả cái vòng chỉ đỏ. Tui đặt hai cái, mỗi cái một hạt gỗ
@@ -871,13 +907,24 @@ Xã đang giữ hai xuồng nhỏ, một bình gas và một con heo đất còn
 
 ## EV026 · Lời khai của Toàn · mau-bien-ban-loi-khai · chỉ mở sau khi phá án
 
-**CÔNG AN PHƯỜNG LONG THỦY**
+Mẫu in sẵn, cán bộ viết tay. Hai tờ, tờ sau có chữ ký hai bên và gạch chéo phần giấy trống.
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+
 **BIÊN BẢN GHI LỜI KHAI**
 
-- **Bắt đầu:** 14:10 ngày 17/12/2026
-- **Cán bộ:** Lâm Quốc Trị
-- **Người khai:** Lê Hữu Toàn, 38 tuổi, quê Cà Mau, tài xế. Điện thoại 0900 000 024
-- **Lý do:** tự tới trình báo
+- **Hồi:** 14 giờ 10 phút, ngày 17 tháng 12 năm 2026
+- **Tại:** Công an phường Long Thủy
+- **Cán bộ:** Lâm Quốc Trị, Công an phường Long Thủy
+- **Họ tên:** Lê Hữu Toàn · **Giới tính:** Nam · **Tên gọi khác:** Không
+- **Sinh ngày:** 09/3/1988 · **Tại:** Cà Mau · **Nghề nghiệp:** Tài xế
+- **Quốc tịch:** Việt Nam · **Dân tộc:** Kinh · **Tôn giáo:** Không
+- **Số CCCD:** 000000000000 (số giả) · **Điện thoại:** 0900 000 024
+- **Nơi cư trú:** Phường Long Thủy. Quê ở Cà Mau
+- **Tư cách tham gia:** Người tự tới trình báo
+
+Người khai đã được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.
 
 **Hỏi:** Sao anh lại tới đây?
 
@@ -886,6 +933,10 @@ Xã đang giữ hai xuồng nhỏ, một bình gas và một con heo đất còn
 **Hỏi:** Anh kể lại tối 12/11 năm ngoái.
 
 **Đáp:** Tui lái. Chị Lệ kêu chở đi đón cô Thư. Tới nơi cô Thư đưa cái túi lên trước. Rồi chị Lệ kêu chạy. Tui có hỏi vòng lại. Hỏi hai lần. Mà hỏi thì được gì, chân ga là chân tui.
+
+**Hỏi:** Về tới nhà thì sao?
+
+**Đáp:** Phường gọi, hỏi dãy ki-ốt còn ai hông. Tui đứng ngay sau lưng chỉ. Chỉ nói đi hết từ chiều rồi. Nói nhẹ hều vậy đó anh. Cúp máy xong chỉ quay qua hỏi tui ăn cơm chưa.
 
 **Hỏi:** Lúc đó anh nghĩ gì?
 
@@ -897,7 +948,11 @@ Xã đang giữ hai xuồng nhỏ, một bình gas và một con heo đất còn
 
 **Hỏi:** Chiếc điện thoại ở đâu ra?
 
-**Đáp:** Kẹt dưới ghế xe. Mấy bữa sau tui rửa xe mới thấy. Tui cầm nó lên là tui hiểu liền. Cổ đâu có gọi được cho ai. Xin lỗi anh, cho tui xin miếng nước.
+**Đáp:** Kẹt dưới ghế xe. Chắc rớt ra lúc chỉ mở túi coi giấy. Mấy bữa sau tui rửa xe mới thấy. Tui cầm nó lên là tui hiểu liền. Cổ đâu có gọi được cho ai. Xin lỗi anh, cho tui xin miếng nước.
+
+**Hỏi:** Còn chiếc laptop?
+
+**Đáp:** Hồi dọn trung tâm, chị Lệ kêu tui quăng nó xuống sông. Tui chạy ra tới giữa cầu rồi. Mà đồ của cổ, tui quăng hông được. Tui đem ra tiệm bán, về nói quăng rồi.
 
 **Hỏi:** Sao hơn một năm mới đem đi sửa?
 
@@ -911,4 +966,4 @@ Xã đang giữ hai xuồng nhỏ, một bình gas và một con heo đất còn
 
 **Đáp:** Cổ đưa cái túi lên trước. Anh ghi giùm tui câu đó. Người ta chạy lụt ai cũng leo lên trước, còn cổ đưa hộ chiếu của người ta lên trước.
 
-*Người khai đã đọc lại, công nhận đúng và ký tên. Kết thúc lúc 15:35.*
+*Việc ghi lời khai kết thúc hồi 15 giờ 35 phút, ngày 17 tháng 12 năm 2026. Biên bản này đã được đọc cho người khai nghe, công nhận đúng và cùng ký tên dưới đây.*

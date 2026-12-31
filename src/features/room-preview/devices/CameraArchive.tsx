@@ -7,7 +7,7 @@ import { ht } from '../evidence-templates/highlight';
 import { eventAt, formatMinute, readCameraArchive } from './deviceData';
 
 const PLAY_STEP_MS = 1800;
-const ZOOMS = [1, 1.5, 2, 3];
+export const ZOOMS = [1, 1.5, 2, 3];
 
 interface CameraArchiveProps {
   data: unknown;
@@ -17,15 +17,14 @@ interface CameraArchiveProps {
   onSaveFrame?: () => void;
 }
 
-/** Kho camera: chọn camera, chọn ngày, kéo thanh giờ, phát từng mốc và phóng to khung hình. */
-export function CameraArchive({ data, assets, isPinned, onSaveFrame }: CameraArchiveProps) {
+/** Camera, ngày và phút đang xem. Phát thì nhảy lần lượt qua từng mốc. */
+export function useCameraPlayback(data: unknown) {
   const { app, channels } = readCameraArchive(data);
   const [channelIndex, setChannelIndex] = useState(0);
   const [date, setDate] = useState<string | null>(null);
   const [minute, setMinute] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [zoom, setZoom] = useState(0);
-  const screenRef = useRef<HTMLDivElement>(null);
 
   const channel = channels[channelIndex];
   const day = channel?.days.find((entry) => entry.date === date) ?? channel?.days[0];
@@ -49,10 +48,6 @@ export function CameraArchive({ data, assets, isPinned, onSaveFrame }: CameraArc
     return () => window.clearTimeout(timer);
   }, [playing, index, events]);
 
-  if (!channel || !day) {
-    return <p className="p-6 text-white/80">Kho camera chưa có dữ liệu.</p>;
-  }
-
   const jump = (target: number) => {
     setPlaying(false);
     const next = events[target];
@@ -65,7 +60,26 @@ export function CameraArchive({ data, assets, isPinned, onSaveFrame }: CameraArc
     setMinute(null);
     setZoom(0);
   };
+  const togglePlay = () => {
+    if (!playing && index >= events.length - 1) setMinute(start);
+    setPlaying((value) => !value);
+  };
+  const seek = (target: number) => {
+    setPlaying(false);
+    setMinute(target);
+  };
   const percent = (value: number) => ((value - start) / Math.max(1, end - start)) * 100;
+  return { app, channels, channel, channelIndex, day, events, event, index, start, end, now, playing, zoom, setZoom, jump, choose, togglePlay, seek, percent };
+}
+
+/** Kho camera: chọn camera, chọn ngày, kéo thanh giờ, phát từng mốc và phóng to khung hình. */
+export function CameraArchive({ data, assets, isPinned, onSaveFrame }: CameraArchiveProps) {
+  const { app, channels, channel, channelIndex, day, events, event, index, start, end, now, playing, zoom, setZoom, jump, choose, togglePlay, seek, percent } = useCameraPlayback(data);
+  const screenRef = useRef<HTMLDivElement>(null);
+  if (!channel || !day) {
+    return <p className="p-6 text-white/80">Kho camera chưa có dữ liệu.</p>;
+  }
+
   const chip = (active: boolean) =>
     `min-h-11 rounded-[4px] border px-3 text-left font-mono text-sm leading-5 ${active ? 'border-[#ffb52e] bg-[#ffb52e] font-semibold text-[#14181d]' : 'border-white/30 text-white hover:border-white/70 hover:bg-white/10'}`;
   /** Nút bấm nổi trên mặt đầu ghi. */
@@ -120,10 +134,7 @@ export function CameraArchive({ data, assets, isPinned, onSaveFrame }: CameraArc
                 min={start}
                 max={end}
                 value={now}
-                onChange={(change) => {
-                  setPlaying(false);
-                  setMinute(Number(change.target.value));
-                }}
+                onChange={(change) => seek(Number(change.target.value))}
                 aria-label="Thanh giờ"
                 aria-valuetext={formatMinute(now)}
                 className="h-11 w-full accent-[#ffb52e]"
@@ -208,10 +219,7 @@ export function CameraArchive({ data, assets, isPinned, onSaveFrame }: CameraArc
         <button
           type="button"
           className={tool}
-          onClick={() => {
-            if (!playing && index >= events.length - 1) setMinute(start);
-            setPlaying((value) => !value);
-          }}
+          onClick={togglePlay}
           aria-label={playing ? 'Dừng' : 'Phát từng mốc'}
         >
           {playing ? <Pause className="h-5 w-5" aria-hidden="true" /> : <Play className="h-5 w-5" aria-hidden="true" />}

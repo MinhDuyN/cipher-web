@@ -264,7 +264,7 @@ export function shownTitle(item: UnlockedPlayerEvidenceDTO): string {
       return String(body?.article?.headline ?? heading?.sub ?? heading?.text ?? body?.app ?? item.title);
     }
     case 'people':
-      return item.title.split(' · ')[0]!;
+      return String(data?.contact?.name ?? item.title.split(' · ')[0]);
     case 'files':
       if (data?.saved?.name) return String(data.saved.name);
       return FILE_NAME.test(item.title) || readParts(data).length > 1

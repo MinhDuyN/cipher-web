@@ -13,6 +13,7 @@ const FILTER_OPTIONS: { value: CaseFilterValue; label: string }[] = [
   { value: 'available', label: 'Đang mở' },
   { value: 'preview', label: 'Xem trước' },
   { value: 'coming_soon', label: 'Sắp ra mắt' },
+  { value: 'paused', label: 'Tạm ngưng' },
 ];
 
 /** Chỉ hiện nhóm có vụ án; mọi vụ cùng một trạng thái thì không cần lọc. */

@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { Lock } from 'lucide-react';
-import type { TalkThread, WebSearch } from '@/services/gameApi';
+import type { LeadRule, TalkThread, WebSearch } from '@/services/gameApi';
 import { BGM_ENABLED, playNoticeSound } from '@/services/roomAudio';
 import type { DesktopNotice, DesktopSetup, DeviceApp, PlayerDevice, UnlockedPlayerEvidenceDTO } from '@/types/domain';
 import { BrowserApp, sitePageOf } from './BrowserApp';
 import { openTab, placeOf, placeTitle, readBrowser, saveBrowser, showNewPages, START, type BrowserState } from './browserTabs';
 import { ChatWindow, Portrait } from './ChatWindow';
-import { partLabel, readConversations, sortableTime, type Conversation } from './conversations';
+import { leadNotice, partLabel, readConversations, sortableTime, type Conversation } from './conversations';
 import { DesktopMenu, PropertiesDialog, type OpenMenu } from './DesktopMenu';
 import { NoticeCenter, ToastStack } from './DesktopNotices';
 import { shownTitle } from './deviceData';
@@ -68,6 +68,7 @@ export interface LaptopShell {
   /** Người quen nhắn tin được, và những trang đã tìm ra. */
   readonly talk: readonly TalkThread[];
   readonly search?: WebSearch;
+  readonly leads?: LeadRule;
   readonly onSendMessage: (person: string, text: string) => Promise<void>;
   readonly onSearchWeb: (query: string) => Promise<void>;
   /** Thông báo có thêm trong lúc chơi, ví dụ thư gợi ý mật khẩu vừa tới. */
@@ -98,6 +99,8 @@ interface WindowsDesktopProps {
   lockForm: ReactNode;
   isUnread: (item: UnlockedPlayerEvidenceDTO) => boolean;
   onOpenItem: (id: string | null) => void;
+  /** Đã xem mà không mở thành cửa sổ riêng. */
+  onSeenItem?: (id: string) => void;
   onOpenLock: (id: string) => void;
   onCloseLock: () => void;
   onShutDown: () => void;
@@ -124,6 +127,7 @@ export function WindowsDesktop({
   lockForm,
   isUnread,
   onOpenItem,
+  onSeenItem,
   onOpenLock,
   onCloseLock,
   onShutDown,
@@ -133,7 +137,7 @@ export function WindowsDesktop({
   const files = useMemo(() => readLaptopFiles(items), [items]);
   const fileLocks = locks.filter((folder) => folder.app === 'files');
   const folders = readFolders(files, fileLocks);
-  const talks = readConversations(items, shell?.talk ?? []);
+  const talks = readConversations(items, shell?.talk ?? [], setup.chatUser);
   const people = items.filter((item) => item.app === 'people');
   const webItems = items.filter((item) => item.app === 'web');
   const pageIds = webItems.map((item) => item.id);
@@ -444,6 +448,11 @@ export function WindowsDesktop({
     reveal,
     menu: showMenu,
     properties: setPropertiesId,
+    isNew: (file) => file.item?.app === 'files' && isUnread(file.item),
+    seen: (id) => {
+      const item = items.find((entry) => entry.id === id);
+      if (item && isUnread(item)) onSeenItem?.(id);
+    },
     onLayer,
     drafts: draftsRef.current,
   };
@@ -520,12 +529,13 @@ export function WindowsDesktop({
     const show = (next: WinView) => setState((current) => setView(current, win.id, next));
     switch (view.kind) {
       case 'photos':
-        return <WindowsPhotos api={api} album={view.album} photo={view.photo} onView={(album, photo) => show({ kind: 'photos', album, photo })} />;
+        return <WindowsPhotos api={api} active={win.id === top?.id && !panel && !menu} album={view.album} photo={view.photo} onView={(album, photo) => show({ kind: 'photos', album, photo })} />;
       case 'chat':
         return (
           <ChatWindow
             talks={talks} talkKey={view.talk} from={view.from} listing={view.list} people={people} isUnread={isUnread}
             onOpen={openTalk} onList={() => show({ ...view, list: true })} onSend={shell?.onSendMessage}
+            notice={leadNotice(shell?.leads)} oldChat={shell && setup.oldChat}
           />
         );
       case 'web':
@@ -533,7 +543,7 @@ export function WindowsDesktop({
           <BrowserApp
             today={(setup.clock ?? '').split(' ')[0]!}
             browser={browser} setBrowser={setBrowser} tabId={view.tab} onTab={(tab) => show({ kind: 'web', tab })}
-            items={webItems} search={shell?.search} canRestore={!restored} onSearchWeb={shell?.onSearchWeb} onEmpty={() => close(win.id)}
+            items={webItems} search={shell?.search} notice={leadNotice(shell?.leads)} canRestore={!restored} onSearchWeb={shell?.onSearchWeb} onEmpty={() => close(win.id)}
             onRestore={() => {
               if (webItems[0]) openItemWindow(webItems[0]);
             }}

@@ -139,7 +139,7 @@ describe('AnswerPanel', () => {
     const verdict = render(task({ ...plain, type: 'verdict', verdict: { claims: [{ id: 'c1', text: 'Cửa bị cạy.' }, { id: 'c2', text: 'Đèn tắt.' }] } }), { verdicts: { c1: 'unproven' } }, 1000, true);
     expect(verdict).toContain('ans-sheet');
     expect(verdict.match(/class="ans-stamp /g)).toHaveLength(1);
-    expect(verdict).toContain('Còn 1 nhận định chưa đóng dấu.');
+    expect(verdict).toContain('Còn 1 câu chưa chọn.');
 
     const timeline = render(task({ ...plain, type: 'timeline', timeline: { slots: [{ id: 's1', time: '19:05' }, { id: 's2', time: '19:40' }], cards: [{ id: 'k1', label: 'Gọi điện', icon: 'phone' }, { id: 'k2', label: 'Về nhà' }] } }), { placements: { s1: 'k1' } }, 1000, true);
     expect(timeline).toContain('Gỡ thẻ khỏi 19:05');

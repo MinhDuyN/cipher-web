@@ -70,6 +70,10 @@ export interface DesktopSetup {
   wallpaper?: string;
   clock?: string;
   goals: string[];
+  /** Tên tài khoản nhắn tin của người chơi. */
+  chatUser?: string;
+  /** Tài khoản nhắn tin của chủ cũ, tin còn đang tải. */
+  oldChat?: { name: string; text: string };
   stage: number;
   notices: DesktopNotice[];
 }

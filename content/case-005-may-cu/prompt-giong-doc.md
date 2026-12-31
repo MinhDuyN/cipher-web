@@ -2,7 +2,7 @@
 
 > Có lời giải, không đưa cho người chơi.
 
-Cần **49 tệp MP3**: 36 câu trong bốn đoạn phim chuyển chặng và 13 trang của màn kết. Bảy câu mở đầu đã có, không cần làm lại. Tất cả là giọng **Hải Yên**.
+Cần **52 tệp MP3**: 39 câu trong bốn đoạn phim chuyển chặng và 13 trang của màn kết. Bảy câu mở đầu đã có, không cần làm lại. Tất cả là giọng **Hải Yên**.
 
 ## Cách làm
 
@@ -248,10 +248,34 @@ Sáng mười lăm, tôi đem máy qua. Anh Phong đứng chờ ở đầu cầu
 
 ### `case-005-may-cu_stage4_11.mp3`
 
-**Cách nói:** nói nhỏ và nhanh hơn, như sợ có người nghe. Khoảng 9 giây.
+**Cách nói:** dè dặt, nhỏ, như vừa bước vô vừa nhìn quanh. Khoảng 5 giây.
 
 ```text
-Lên tới tầng hai, vừa mở nắp máy, tôi thấy một dòng nhỏ ở góc màn hình. Tôi kiếm cớ đi về. Dòng đó, trong Cài đặt vẫn còn giữ.
+Cổng mở sẵn, không có ai. Chị nhắn tôi lên thẳng tầng hai.
+```
+
+### `case-005-may-cu_stage4_12.mp3`
+
+**Cách nói:** chậm, để ý từng thứ một. Câu cuối hạ giọng, thấy có gì đó không ổn. Khoảng 9 giây.
+
+```text
+Tiền đã đếm sẵn trên bàn. Chị Lệ rót trà, không hỏi thăm tôi câu nào. Chị hỏi trong máy còn gì của Thư không.
+```
+
+### `case-005-may-cu_stage4_13.mp3`
+
+**Cách nói:** câu đầu làm như bình thường, câu sau khựng lại. Khoảng 7 giây.
+
+```text
+Tôi nói để em mở lên cho chị coi. Vừa bật nắp, góc màn hình hiện một dòng nhỏ.
+```
+
+### `case-005-may-cu_stage4_14.mp3`
+
+**Cách nói:** nói nhỏ và nhanh hơn, như sợ có người nghe. Nghỉ một nhịp trước câu cuối, rồi đọc câu cuối chậm lại. Khoảng 10 giây.
+
+```text
+Tôi gập máy lại, kiếm cớ đi về. Chị đứng ở đầu cầu thang nhìn theo. Dòng đó, trong Cài đặt vẫn còn giữ.
 ```
 
 ## 4. Phim vào chặng 5 · Mười phút
@@ -326,18 +350,18 @@ Mỗi tệp là một trang. Đọc xong thì trang tự lật, trang cuối đ�
 
 ### `case-005-may-cu_ending_01.mp3`
 
-**Mười phút.** **Cách nói:** kể chậm, bình thản, không lên giọng. Khoảng 11 giây.
+**Mười phút.** **Cách nói:** kể chậm, bình thản, câu đầu như nói thêm cho rõ. Khoảng 14 giây.
 
 ```text
-Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.
+Sau này nghe anh Toàn khai, tôi mới biết hết chuyện đêm đó. Chị Thư tới trung tâm vì mười bốn cuốn hộ chiếu. Chị gói hết vào túi chống nước, đưa lên xe trước, rồi đứng chờ tới lượt mình. Chị Lệ hứa mười phút sẽ quay lại.
 ```
 
 ### `case-005-may-cu_ending_02.mp3`
 
-**Mười phút.** **Cách nói:** lạnh và chậm, không trách móc. Khoảng 17 giây.
+**Mười phút.** **Cách nói:** lạnh và chậm, không trách móc. Khoảng 18 giây.
 
 ```text
-Trên đùi chị Lệ lúc đó là sáu tờ giấy nhận tiền có chữ ký của chính mình. Tài xế hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Trong cái túi ấy còn có điện thoại của chị Thư, nên người đứng dưới mái hiên không gọi được cho ai.
+Anh nói chị Lệ mở túi ra coi ngay trên xe. Trong đó có sáu tờ giấy nhận tiền, có chữ ký của chính mình. Anh hỏi có vòng lại không. Chị Lệ nói người ta có chân, tự biết đi. Điện thoại của chị Thư cũng nằm trong cái túi ấy, nên người đứng dưới mái hiên không gọi được cho ai.
 ```
 
 ### `case-005-may-cu_ending_03.mp3`
@@ -350,27 +374,31 @@ Hơn nửa tiếng sau, phường gọi hỏi dãy ki-ốt còn người không.
 
 ### `case-005-may-cu_ending_04.mp3`
 
-**Mười phút.** **Cách nói:** chậm, câu cuối nhỏ mà chắc. Khoảng 12 giây.
+**Mười phút.** **Cách nói:** chậm, câu cuối nhỏ mà chắc. Khoảng 14 giây.
 
 ```text
-Hai hôm sau, chị Lệ mở chiếc laptop này và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại quai phai nhà chị. Nó không biết giữ bí mật cho ai cả.
+Còn chuyện sau đó thì chính chiếc laptop này kể. Hai hôm sau, chị Lệ mở nó ra và viết lời từ biệt thay cho chị Thư. Mười ba tháng sau, chiếc máy tự nối lại quai phai nhà chị. Nó không biết giữ bí mật cho ai cả.
 ```
+
+Chữ trên màn hình của câu này viết "Wi-Fi", không viết "quai phai".
 
 ### `case-005-may-cu_ending_05.mp3`
 
-**Những người ở rất gần.** **Cách nói:** thương anh Phong, câu cuối nhỏ dần. Khoảng 16 giây.
+**Những người ở rất gần.** **Cách nói:** thương anh Phong, câu cuối nhỏ dần. Khoảng 18 giây.
 
 ```text
-Đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Anh không ghé, vì bộ đàm nói chỗ đó hết người rồi. Sáng ra anh chạy tới, thấy cửa mở, cứ nghĩ là tại mình trễ.
+Coi lại sổ trực, tôi mới thấy đêm đó anh Phong lái vỏ lãi qua con đường song song, cách vợ bốn trăm mét. Anh chở được mười một người ra khỏi vùng ngập. Anh kể anh không ghé, vì bộ đàm nói chỗ đó hết người rồi. Sáng ra anh chạy tới, thấy cửa mở, cứ nghĩ là tại mình trễ.
 ```
 
 ### `case-005-may-cu_ending_06.mp3`
 
-**Những người ở rất gần.** **Cách nói:** tiếc nuối, câu cuối thở ra. Khoảng 24 giây.
+**Những người ở rất gần.** **Cách nói:** tiếc nuối, câu cuối thở ra. Khoảng 25 giây.
 
 ```text
-Vy giận chị suốt mười ba tháng vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ vê, nhưng chưa từng đọc tờ thông báo của xã bên. Còn anh Phong từng gọi xuống xã đó, nghe tả chiếc vòng lạ thì mừng rỡ cúp máy. Hai người mà chịu nói với nhau một câu, chị đã được về sớm hơn.
+Vy kể Vy giận chị suốt mười ba tháng, vì hai mươi triệu tưởng là tiền ăn cắp. Đó là tiền chị Thư dành dụm. Vy cũng là người duy nhất biết chiếc vòng chỉ đỏ có khắc chữ vê, nhưng chưa từng đọc tờ thông báo của xã bên. Còn anh Phong từng gọi xuống xã đó, nghe tả chiếc vòng lạ thì mừng rỡ cúp máy. Hai người mà chịu nói với nhau một câu, chị đã được về sớm hơn.
 ```
+
+Chữ trên màn hình của câu này viết "chữ V".
 
 ### `case-005-may-cu_ending_07.mp3`
 
@@ -385,7 +413,7 @@ Anh Toàn cầm lái đêm đó, rồi im lặng hơn một năm. Chị Lệ kê
 **Trả lại tên.** **Cách nói:** kể đều, nhẹ người nhưng không vui. Khoảng 19 giây.
 
 ```text
-Trưa ngày mười bảy tháng mười hai, tôi với anh Phong còn ngồi ở phường thì anh Toàn bước vô. Anh tự khai, tờ lời khai dày hai trang. Chiều đó, chị Lệ được mời lên làm việc. Mười bốn cuốn hộ chiếu nằm trong một cái tủ ở tầng hai nhà chị, vẫn gói trong túi chống nước. Vụ của chị còn dài.
+Trưa ngày mười bảy tháng mười hai, tôi với anh Phong còn ngồi ở phường thì anh Toàn bước vô. Anh tự khai, tờ lời khai dài hai trang. Chiều đó, chị Lệ được mời lên làm việc. Mười bốn cuốn hộ chiếu nằm trong một cái tủ ở tầng hai nhà chị, vẫn gói trong túi chống nước. Vụ của chị còn dài.
 ```
 
 ### `case-005-may-cu_ending_09.mp3`
@@ -426,4 +454,20 @@ Tôi thêm vào đó một tấm ảnh. Vẫn góc tường có những vạch b
 
 ```text
 Tôi bấm Có. Lần này, đó là ảnh mới thật.
+```
+
+### `case-005-may-cu_ending_14.mp3`
+
+**Trước pháp luật.** **Cách nói:** rõ, chắc, không hả hê. Khoảng 22 giây.
+
+```text
+Qua Tết, anh Trị gọi cho tôi. Hồ sơ đã chuyển lên công an tỉnh. Chị Lệ bị khởi tố và tạm giam. Chị phải chịu trách nhiệm về việc bỏ chị Thư lại giữa vùng ngập, báo với phường là không còn ai, rồi viết lời từ biệt giả để che đi. Còn một tỷ hai trăm sáu mươi triệu tiền cọc của mười bốn gia đình là một tội khác, phải trả lời riêng.
+```
+
+### `case-005-may-cu_ending_15.mp3`
+
+**Trước pháp luật.** **Cách nói:** chậm, trầm, để trống một nhịp trước câu cuối. Khoảng 19 giây.
+
+```text
+Anh Toàn cũng bị khởi tố, vì đã lái xe đi và im lặng hơn một năm. Anh tự tới khai, chuyện đó tòa sẽ xét, nhưng không xóa được đêm mười hai tháng mười một. Anh Trị nói ra tòa, ai làm phần nào thì chịu phần đó. Suốt mười ba tháng, người ta kêu chị Thư là kẻ ôm tiền bỏ trốn. Giờ thì ai cũng biết, chị không lấy của ai một đồng nào.
 ```

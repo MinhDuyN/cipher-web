@@ -21,9 +21,15 @@ const PHOTO_MS = 6200;
 export const CLOCK_HOLD_MS = 5000;
 const CLOCK_OUT_MS = 380;
 /** Số lật trong chừng này; sang ngày khác thì lật lâu hơn. */
-const clockRunMs = (from: string | undefined, to: string): number => (from?.slice(0, 10) === to.slice(0, 10) ? 1700 : 2300);
+const clockRunMs = (from: string | undefined, to: string): number => (from?.slice(0, 10) === to.slice(0, 10) ? 2900 : 3700);
 
-/** Đồng hồ chiếm mấy giây đầu của câu có giờ mới. */
+/** Giờ mà đồng hồ lật tới ở câu này: khi sang ngày khác, hoặc khi câu được đánh dấu là mốc quan trọng. Câu đầu có giờ của phim thì vẫn là ngày cũ. */
+export function clockStop(from: string | undefined, line: Pick<IntroLine, 'at' | 'clock'>): string | undefined {
+  if (!line.at || line.at === from) return undefined;
+  return line.clock || (from && from.slice(0, 10) !== line.at.slice(0, 10)) ? line.at : undefined;
+}
+
+/** Đồng hồ chiếm mấy giây đầu của câu có mốc giờ mới. */
 export const clockLeadMs = (from: string | undefined, to: string | undefined): number =>
   (!to || from === to ? 0 : clockRunMs(from, to) + CLOCK_HOLD_MS + CLOCK_OUT_MS);
 
@@ -31,8 +37,8 @@ export const clockLeadMs = (from: string | undefined, to: string | undefined): n
 export const LENS_RING_AT = 2300;
 export const LENS_ANSWER_AT = 4700;
 export const LENS_LEAD_MS = 5200;
-export const LENS_RUN_MS = 3000;
-const LENS_MS = 3500;
+export const LENS_RUN_MS = 4400;
+const LENS_MS = 5100;
 /** Phần đường đã đi của giờ chạy nhanh: chậm, nhanh, rồi chậm. */
 export const lensRun = (t: number): number => {
   const k = Math.min(1, t / LENS_RUN_MS);

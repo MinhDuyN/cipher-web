@@ -6,7 +6,7 @@ import { networkInterfaces } from 'node:os';
 import { join, resolve, extname, sep } from 'node:path';
 import { pipeline } from 'node:stream';
 import { actions, newState, view, GameError } from './engine.mjs';
-import { isCaseAvailable, loadCases } from './caseRegistry.mjs';
+import { isCaseAvailable, isCasePaused, loadCases } from './caseRegistry.mjs';
 import { serveWebApp } from './webApp.mjs';
 import { createShareGuard } from './shareGuard.mjs';
 import {
@@ -35,6 +35,7 @@ const put = db.prepare("INSERT OR REPLACE INTO sessions VALUES (?, ?, ?, datetim
 const shareGuard = process.env.SHARE_INVITE_KEY ? createShareGuard(process.env.SHARE_INVITE_KEY) : null;
 const sharedCases = process.env.SHARE_CASES?.split(',');
 const released = c => isCaseAvailable(c) && (!sharedCases || sharedCases.includes(c.id));
+const PAUSED_MESSAGE = 'Vụ án này đang tạm ngưng. Ván đang chơi vẫn được giữ, bạn quay lại sau nhé.';
 const files = join(dir, 'files');
 const content = resolve(dir, '..', 'content');
 const webApp = resolve(dir, '..', 'dist');
@@ -198,6 +199,10 @@ const caseUiAssets = (c, state, sessionId) => ({
   endingAudio: (state.done ? getCaseMediaAssetsForCode(content, c.id, 'ending-audio') : []).map((asset, index) =>
     privateAssetRef(asset, sessionId, 'audio', `${c.title} · lời kết ${index + 1}`),
   ),
+  // Bản đồ đêm vỡ đê là đáp án của câu xếp giờ, nên chỉ gửi khi đã trả lời đúng.
+  night: (view(c, state).nightMap ? getCaseAssetsForCode(content, c.id, 'night') : []).map((asset, index) =>
+    privateAssetRef(asset, sessionId, 'ui', `${c.title} · bản đồ đêm ${index + 1}`),
+  ),
   ending: (state.done ? getCaseAssetsForCode(content, c.id, 'ending') : []).map((asset, index) =>
     privateAssetRef(asset, sessionId, 'ui', `${c.title} · kết thúc ${index + 1}`),
   ),
@@ -299,12 +304,14 @@ const server = createServer(async (req, res) => {
       const token = requestUrl.searchParams.get('token') ?? '';
       const isEnding = /^ending(?:-audio)?-\d+$/.test(assetId);
       const stageVoice = /^stage(\d+)-\d+$/.exec(assetId);
+      const isNight = /^night-\d+$/.test(assetId);
       const unlocked = isEnding ? state.done
+        : isNight ? Boolean(view(c, state).nightMap)
         : stageVoice ? state.done || Number(stageVoice[1]) <= state.stage + 1
         : evidence && isEvidenceAssetUnlocked(state, evidence.id);
       if (!unlocked || !isValidAssetSignature(id, assetId, expires, token))
         return send(res, 404, { error: 'Không có tư liệu được mở khóa' });
-      const assetCode = isEnding ? assetId.replace(/-\d+$/, '') : stageVoice ? `stage${stageVoice[1]}` : evidence.code;
+      const assetCode = isEnding || isNight ? assetId.replace(/-\d+$/, '') : stageVoice ? `stage${stageVoice[1]}` : evidence.code;
       const asset = [
         ...getCaseAssetsForCode(content, c.id, assetCode),
         ...getCaseMediaAssetsForCode(content, c.id, assetCode),
@@ -333,6 +340,7 @@ const server = createServer(async (req, res) => {
       if (!id && req.method === 'POST') {
         const c = cases.get(input.caseId);
         if (!c || !released(c)) return send(res, 404, { error: 'Hồ sơ chưa mở' });
+        if (isCasePaused(c)) return send(res, 423, { error: PAUSED_MESSAGE });
         const sid = randomUUID(), state = newState(c);
         put.run(sid, c.id, JSON.stringify(state));
         return send(res, 201, { sessionId: sid, ...hydratePlayerView(c, state, sid) });
@@ -340,6 +348,8 @@ const server = createServer(async (req, res) => {
       const row = id && get.get(id);
       const c = row && cases.get(row.case_id);
       if (!c || !released(c)) return send(res, 404, { error: 'Không tìm thấy phiên chơi' });
+      // Không trả 404: mã đó khiến trình duyệt xóa ván đang lưu của người chơi.
+      if (isCasePaused(c)) return send(res, 423, { error: PAUSED_MESSAGE });
       const state = JSON.parse(row.state);
       // Vụ án đổi số câu hỏi thì lượt chơi cũ có thể trỏ vào câu không còn.
       if (!state.done && !c.stages[state.stage]?.tasks[state.task]) {

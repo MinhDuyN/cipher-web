@@ -7,6 +7,8 @@ import type { SavedCaseProgress } from '@/services/playerSessionRepository';
 interface InvestigationStartPanelProps {
   slug: string;
   playable: boolean;
+  /** Vụ từng mở, đang tạm ngưng. */
+  paused?: boolean;
   /** Phiên đang chơi dở của chính vụ này. */
   progress: SavedCaseProgress | null;
   /** Báo trước nội dung có thể gây sốc. */
@@ -16,11 +18,12 @@ interface InvestigationStartPanelProps {
 export function InvestigationStartPanel({
   slug,
   playable,
+  paused = false,
   progress,
   contentNotice,
 }: InvestigationStartPanelProps) {
   if (!playable) {
-    return <p className="text-base text-ink-secondary">Vụ án này chưa mở để chơi.</p>;
+    return <p className="text-base text-ink-secondary">{paused ? 'Vụ án này đang tạm ngưng. Bạn quay lại sau nhé.' : 'Vụ án này chưa mở để chơi.'}</p>;
   }
 
   return (

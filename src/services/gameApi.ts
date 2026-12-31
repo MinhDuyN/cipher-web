@@ -1,4 +1,4 @@
-import { isAbortError } from '@/services/asyncTypes';
+import { isAbortError, RepositoryError } from '@/services/asyncTypes';
 import type { PlayerAssetRef, PublicPlayerAssetRef } from '@/types/domain/asset';
 import type { DeviceApp, PlayerDevice } from '@/types/domain/evidence';
 
@@ -36,6 +36,10 @@ async function call<T = GameView>(
     // Luôn là mã 0, kể cả khi HTTP 404: đường hầm tắt cũng trả trang HTML 404,
     // mà mã 404 thật thì khiến ván đang lưu bị xóa.
     throw new GameApiError(0, 'Máy chủ chưa sẵn sàng. Bạn thử lại sau ít phút.');
+  }
+  // Vụ đang tạm ngưng: hiện đúng lời của máy chủ, không phải lời báo lỗi chung.
+  if (res.status === 423 && typeof data.error === 'string') {
+    throw new RepositoryError('business', 'CASE_PAUSED', data.error);
   }
   if (!res.ok) {
     throw new GameApiError(
@@ -93,6 +97,8 @@ export interface IntroLine {
   scene?: 'room' | 'voice' | 'desktop' | 'photo' | 'chat';
   /** Giờ trên máy ở cảnh này, dạng "05/12/2026 21:14". */
   at?: string;
+  /** Mốc giờ quan trọng: đồng hồ lật dù chưa sang ngày khác. */
+  clock?: boolean;
   /** Tài liệu có ảnh cần hiện, hoặc trang web tìm ra. */
   evidence?: string;
   /** Tấm thứ mấy trong tài liệu, đếm từ 1. */
@@ -204,6 +210,12 @@ export interface FoundPage {
   readonly photo?: string;
 }
 
+/** Luật trừ điểm khi được mách. Lần đầu không trừ. */
+export interface LeadRule {
+  readonly cost: number;
+  readonly state: 'free' | 'noticed' | 'paid';
+}
+
 export interface WebSearch {
   readonly suggestions: readonly string[];
   readonly found: readonly FoundPage[];
@@ -232,6 +244,8 @@ export interface GameView {
   nightMap?: NightMapScript;
   case: {
     id: string; code: string; title: string; stageCount: number; topRankTitle?: string;
+    /** Lời báo mọi thứ là hư cấu, hiện ở màn hình trước khi vào vụ. */
+    fictionNotice?: string;
     intro: IntroLine[];
     uiAssets: {
       cover?: readonly PublicPlayerAssetRef[];
@@ -240,6 +254,8 @@ export interface GameView {
       stageAudio?: readonly PlayerAssetRef[];
       endingAudio?: readonly PlayerAssetRef[];
       transitions: readonly PublicPlayerAssetRef[];
+      /** Ảnh bản đồ đêm vỡ đê: nền khô, nền ngập, xe hai hướng, vỏ lãi. */
+      night?: readonly PlayerAssetRef[];
       ending: readonly PlayerAssetRef[];
     };
   };
@@ -254,6 +270,7 @@ export interface GameView {
   progress: { viewed: number; total: number };
   /** Chỉ có khi vụ án cho nhắn tin và tìm trên trình duyệt để lấy gợi ý. */
   talk?: TalkThread[];
+  leads?: LeadRule;
   search?: WebSearch;
   task: null | {
     id: string; type: TaskType; question: string; index: number; count: number;
@@ -277,7 +294,7 @@ export interface GameView {
     title: string; outro: string; explain: string;
     reviews: { question: string; conclusion?: string; proof?: string; explain?: string }[];
   }[];
-  ending: null | { title: string; text: string }[];
+  ending: null | { title: string; text: string; images?: string[]; read?: string; shots?: { from: string; image: string }[]; coda?: boolean }[];
   endingMeta?: null | { id: string; label: string; tone?: 'secret' | 'true' | 'bittersweet' | 'bad' };
   result?: { correct?: boolean; unlocked?: boolean; folderId?: string; lost?: boolean; stageCleared?: number; submitted?: boolean; endingId?: string; wrongMessage?: string; explain?: string };
 }

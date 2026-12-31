@@ -16,6 +16,8 @@ import { WindowsDesktop } from '@/features/room-preview/devices/WindowsDesktop';
 import { FilmReviewMenu } from '@/features/room-preview/devices/FilmReview';
 import { DeviceDock } from '@/features/room-preview/devices/DeviceDock';
 import { DeviceModal } from '@/features/room-preview/devices/DeviceModal';
+import { PhotographedPapers } from '@/features/room-preview/devices/HandPaper';
+import { readPapers } from '@/features/room-preview/devices/WindowsFiles';
 import { LaptopIntro, isCinematicIntro } from '@/features/room-preview/devices/LaptopIntro';
 import { WindowsLock } from '@/features/room-preview/devices/WindowsLock';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
@@ -298,9 +300,15 @@ export function RoomPreviewPage() {
         role="alert"
       >
         <p className="text-sm text-ink-secondary">{roomState.error.userMessage}</p>
-        <Button onClick={retry} className="mt-5">
-          Thử lại
-        </Button>
+        {roomState.error.code === 'CASE_PAUSED' ? (
+          <Button onClick={() => navigate('/cases')} className="mt-5">
+            Chọn vụ khác
+          </Button>
+        ) : (
+          <Button onClick={retry} className="mt-5">
+            Thử lại
+          </Button>
+        )}
       </div>
     );
   }
@@ -1411,9 +1419,7 @@ function RoomPreviewWorkspace({
   };
 
   /** Mở ứng dụng trong thiết bị là đã đọc, nhưng chưa ghim lên bảng. */
-  const handleOpenDeviceItem = (id: string | null) => {
-    setOpenDeviceState((current) => (laptop ? { id: laptop.id, evidenceId: id } : current && { ...current, evidenceId: id }));
-    if (!id) return;
+  const markEvidenceSeen = (id: string) => {
     commitBoardState((prev) =>
       updateBoardEvidenceStatus(
         prev,
@@ -1423,6 +1429,11 @@ function RoomPreviewWorkspace({
         true,
       ),
     );
+  };
+
+  const handleOpenDeviceItem = (id: string | null) => {
+    setOpenDeviceState((current) => (laptop ? { id: laptop.id, evidenceId: id } : current && { ...current, evidenceId: id }));
+    if (id) markEvidenceSeen(id);
   };
 
   useEffect(() => {
@@ -1992,6 +2003,7 @@ function RoomPreviewWorkspace({
               ? {
                   talk: bundle.gameFlow?.talk ?? [],
                   search: bundle.gameFlow?.search,
+                  leads: bundle.gameFlow?.leads,
                   onSendMessage: (person, text) => handleAskAround({ person, text }),
                   onSearchWeb: (query) => handleAskAround({ query }),
                   mails: mailNotices,
@@ -2000,10 +2012,10 @@ function RoomPreviewWorkspace({
                   onVolumeChange: (bgmVolume) => setSettings((current) => ({ ...current, bgmVolume })),
                   task: activePick
                     ? {
-                        label: `${activePick.filled ? 'Đổi' : 'Tìm'} chứng cứ ${activePick.slot + 1}/${activePick.count}`,
+                        label: `${activePick.filled ? 'Đổi' : 'Chọn'} tài liệu ${activePick.slot + 1}/${activePick.count}`,
                         question: currentTask?.statement
-                          ? `Mở tài liệu bác được câu “${currentTask.statement.text}”, rồi nhấn giữ con dấu.`
-                          : 'Mở tài liệu bạn chọn, rồi nhấn giữ con dấu.',
+                          ? `Mở thứ nói khác với câu “${currentTask.statement.text}”, rồi nhấn giữ nút chọn.`
+                          : 'Mở tài liệu bạn muốn đưa ra, rồi nhấn giữ nút chọn.',
                         action: 'Về câu hỏi',
                         onAction: handleOpenSubmit,
                       }
@@ -2076,6 +2088,7 @@ function RoomPreviewWorkspace({
             </>
           )}
           onOpenItem={handleOpenDeviceItem}
+          onSeenItem={markEvidenceSeen}
           onTogglePin={handleTogglePin}
           onReadPrinted={handleOpenViewer}
           onClose={laptop ? handleOpenExit : handleCloseDevice}
@@ -2169,6 +2182,8 @@ function RoomPreviewWorkspace({
           status={gameLost ? 'lost' : bundle.gameFlow.done ? 'solved' : 'playing'}
           stageLabel={caseHeader.currentStageLabel}
           score={bundle.gameFlow.score}
+          notice={bundle.gameFlow.fictionNotice}
+          inLaptop={Boolean(laptop)}
           onNew={() => {
             if (gameLost) void handleStartNew();
             else setConfirming('new-game');
@@ -2260,6 +2275,7 @@ function RoomPreviewWorkspace({
       <div className={laptop && !showGameStartMenu ? 'laptop-theme' : 'contents'}>
         {exitDialogOpen && (
           <ExitSessionDialog
+            inLaptop={Boolean(laptop)}
             onContinue={() => setExitDialogOpen(false)}
             onStartNew={() => setConfirming('new-game')}
             onGoHome={() => navigate('/')}
@@ -2279,6 +2295,7 @@ function RoomPreviewWorkspace({
           items={laptopItems}
           locks={devices.filter((device) => device.within === laptop.id && device.locked)}
           characters={laptopItems.filter((item) => item.app === 'people')}
+          notice={bundle.gameFlow.fictionNotice}
           onStart={enterFullscreen}
           onDone={replay ? () => setReplay(null) : handleSkipIntro}
         />
@@ -2335,6 +2352,7 @@ function RoomPreviewWorkspace({
 
       {!showGameStartMenu && !activeStory && (showNight || replay === 'night') && bundle.gameFlow?.nightMap && (
         <NightMap
+          art={bundle.gameFlow.uiAssets.night}
           events={bundle.gameFlow.nightMap.events}
           date={bundle.gameFlow.nightMap.title}
           onDone={() => {
@@ -2428,7 +2446,14 @@ function RoomPreviewWorkspace({
           stats={bundle.gameFlow.stats}
           topRankTitle={bundle.gameFlow.topRankTitle}
           recaps={bundle.gameFlow.recaps}
+          assets={[...bundle.gameFlow.uiAssets.ending, ...bundle.gameFlow.uiAssets.transitions]}
           epilogueItems={epilogueItems}
+          renderEpilogue={laptop?.desktop ? (evidenceId) => {
+            const item = epilogueItems.find((entry) => entry.id === evidenceId);
+            const papers = item && readPapers(item);
+            return papers ? <PhotographedPapers template={item.template} pages={papers.map((sheet) => sheet.blocks)} photos={item.assets} /> : null;
+          } : undefined}
+          onEpilogueOpened={markEvidenceSeen}
           onReadEpilogue={(evidenceId) => {
             handleContinueStory();
             handleReadDocument(evidenceId);
@@ -2436,6 +2461,7 @@ function RoomPreviewWorkspace({
           onFinish={handleContinueStory}
           onExit={() => (leaveLayers && laptop?.desktop ? setLeaving(true) : navigate('/cases'))}
           finishLabel={laptop ? 'Xem lại máy' : undefined}
+          inLaptop={Boolean(laptop)}
         />
       )}
 

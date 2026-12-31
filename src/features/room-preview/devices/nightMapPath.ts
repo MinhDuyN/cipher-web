@@ -1,8 +1,8 @@
 import type { NightEvent } from '@/services/gameApi';
 
-/** Sa bàn nhìn xiên: x chạy về bên phải dưới, y chạy về bên trái dưới, z là độ cao. */
+/** Bản đồ nhìn xiên: x chạy về bên phải dưới, y chạy về bên trái dưới, z là độ cao. */
 export const iso = (x: number, y: number, z = 0): readonly [number, number] => [(x - y) * 52, (x + y) * 26 - z];
-/** Khung vẽ của sa bàn. */
+/** Khung của bản đồ, trùng khít với ảnh nền. */
 export const BOARD = { x: -860, y: -170, w: 1960, h: 1110 } as const;
 
 export const minutesOf = (time: string): number => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
@@ -11,6 +11,8 @@ export const timeText = (minutes: number): string => `${String(Math.floor(minute
 /** Lúc nào thì đồng hồ dừng ở mốc thứ mấy: [bắt đầu dừng, hết dừng]. */
 export const STOPS = [[1400, 5000], [6400, 9800], [12200, 15400], [18200, 21200], [26200, 32500]] as const;
 export const MAP_MS = 34500;
+/** Sa bàn chạy chậm lại chừng này so với các mốc ở trên, để kịp đọc từng mốc. */
+export const MAP_PACE = 0.62;
 
 const ease = (k: number) => { const x = Math.min(1, Math.max(0, k)); return x * x * (3 - 2 * x); };
 type Key = readonly [number, ...number[]];
@@ -51,7 +53,7 @@ export function truckAt(ms: number): Mover {
   return { x, y: 6, opacity, back: ms < 15200 };
 }
 export function boatAt(ms: number): Mover {
-  const [x, opacity] = along([[22800, 9.4, 0], [23400, 8.8, 1], [26200, 5, 1], [29600, 1.6, 1], [33200, -3.4, 0]], ms) as [number, number];
+  const [x, opacity] = along([[22800, 8.5, 0], [23500, 7.9, 1], [26200, 5, 1], [29600, 1.6, 1], [33200, -3.4, 0]], ms) as [number, number];
   return { x, y: 12, opacity, back: true };
 }
 /** Nước lên đều suốt đêm, từ 0 tới 1. */

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Columns2, FolderOpen, Images, Info, ZoomIn, ZoomOut } from 'lucide-react';
 import { AssetImage } from '@/components/ui/AssetImage';
 import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
@@ -107,8 +107,10 @@ const TOOL =
   'flex h-11 min-w-11 items-center justify-center gap-2 rounded-[6px] px-2.5 text-[15px] hover:bg-black/8 disabled:opacity-40 aria-pressed:bg-[#cfe3f7] md:h-10 md:min-w-10';
 
 /** Ứng dụng Ảnh: album bên trái, lưới ảnh, xem từng tấm, phóng to và đặt hai ảnh cạnh nhau. */
-export function WindowsPhotos({ api, album, photo, onView }: {
+export function WindowsPhotos({ api, active = true, album, photo, onView }: {
   api: LaptopFilesApi;
+  /** Cửa sổ đang đứng trên cùng thì mới nhận phím mũi tên. */
+  active?: boolean;
   /** Để trống là xem mọi album. */
   album: string | null;
   photo: string | null;
@@ -126,6 +128,26 @@ export function WindowsPhotos({ api, album, photo, onView }: {
   useEffect(() => {
     setZoom(1);
   }, [photo]);
+  const step = (by: number) => {
+    const next = strip[strip.findIndex((file) => file.id === open?.id) + by];
+    if (next) onView(next.album ?? null, next.id);
+  };
+  const stepRef = useRef(step);
+  useEffect(() => {
+    stepRef.current = step;
+  });
+  useEffect(() => {
+    if (!active || !open) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if ((event.target as HTMLElement).closest?.('input, textarea, select')) return;
+      event.preventDefault();
+      stepRef.current(event.key === 'ArrowLeft' ? -1 : 1);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [active, Boolean(open)]);
 
   const tile = (file: LaptopFile, onClick: () => void, className: string, current = false) => (
     <button

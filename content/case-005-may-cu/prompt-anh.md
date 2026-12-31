@@ -404,6 +404,48 @@ Photorealistic cinematic film still, 16:9. Overcast morning around 9:45 am in a 
 
 **Soi lại:** laptop phải thấy rõ và đang gập, Yên quay lưng, anh Phong đứng lại ở đầu cầu chứ không đi cùng.
 
+### 23d. Cổng nhà chị Lệ, sáng 15/12 (phim vào chặng 4, câu 11)
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_transition_07.jpg`
+- **Tỉ lệ:** 16:9, từ 1672 × 941 trở lên
+- **Đính kèm:** ảnh 1 là `content/case-005-may-cu/images/case-005-may-cu_transition_06.jpg` (kiểu cổng, hàng rào và căn nhà)
+- **Khớp lời:** "Cổng mở sẵn, không có ai. Chị nhắn tôi lên thẳng tầng hai."
+- Chưa có tệp này thì phim dùng tạm ảnh của chặng.
+
+```text
+Photorealistic cinematic film still, 16:9. Use image 1 only as the reference for the house and its gate: the same newer three-storey house, the same dark grey vertical-bar metal gate between two pale stone pillars. Overcast morning around 10 am, wet concrete. Seen from the eye level of a visitor standing right in front of the gate: one half of the gate stands open inward, nobody is there. Beyond it, a clean empty tiled yard and an open front door, dark inside, with the first steps of a staircase just visible in the shadow. One window on the second floor has its curtain slightly parted, no person visible. Too tidy, too quiet. No people anywhere, no car, no motorbike. Natural light, muted colors, 35mm lens, shallow depth of field, light film grain. Keep the main subject in the upper two thirds; the bottom third is darker and simple because subtitles sit there. No signs, no readable text, no logo, no watermark.
+```
+
+**Soi lại:** một cánh cổng đang mở, không có người, không có xe trong sân.
+
+### 23e. Tiền đếm sẵn trên bàn (phim vào chặng 4, câu 12)
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_transition_08.jpg`
+- **Tỉ lệ:** 16:9, từ 1672 × 941 trở lên
+- **Đính kèm:** ảnh 1 là `content/case-005-may-cu/images/case-005-may-cu_NV03_01.jpg` (mặt và tóc chị Lệ)
+- **Khớp lời:** "Tiền đã đếm sẵn trên bàn. Chị Lệ rót trà, không hỏi thăm tôi câu nào. Chị hỏi trong máy còn gì của Thư không."
+- Chưa có tệp này thì phim dùng tạm ảnh của chặng.
+
+```text
+Photorealistic cinematic film still, 16:9. Use image 1 only as the reference for the woman's face and hair. A tidy living room on the second floor of a newer Vietnamese house, morning, grey daylight through thin curtains. Seen from the seat of a visitor across a low polished dark wooden table. Opposite sits a 45-year-old Vietnamese woman with dark hair tied back, wearing a plain cream blouse with long sleeves that fully cover both wrists. She pours tea from a small white teapot into a small cup, eyes lowered to the tea, a polite faint smile that does not reach her eyes, slightly out of focus. In sharp focus in the middle of the table lies a neat stack of Vietnamese polymer banknotes, already counted, held by a rubber band. In the near corner of the table, the edge of a closed old black laptop. Clean, orderly, uncomfortable calm. No jewellery, no bracelet, no red objects, no passports, no documents, no router, no phone, no wall photos. Natural light, muted colors, 35mm lens, shallow depth of field, light film grain. Keep the main subject in the upper two thirds; the bottom third is darker and simple because subtitles sit there. No signs, no readable text, no logo, no watermark.
+```
+
+**Soi lại:** hai cổ tay chị Lệ bị tay áo che hết, không có vòng đỏ, không có hộ chiếu hay cục phát Wi-Fi. Mấy thứ đó là manh mối.
+
+### 23f. Chị Lệ đứng ở đầu cầu thang (phim vào chặng 4, câu 14)
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_transition_09.jpg`
+- **Tỉ lệ:** 16:9, từ 1672 × 941 trở lên
+- **Đính kèm:** ảnh 1 là `content/case-005-may-cu/images/case-005-may-cu_NV03_01.jpg` (mặt và tóc chị Lệ), ảnh 2 là `content/case-005-may-cu/images/case-005-may-cu_transition_08.jpg` (áo và căn nhà, tấm vừa làm ở trên)
+- **Khớp lời:** "Tôi gập máy lại, kiếm cớ đi về. Chị đứng ở đầu cầu thang nhìn theo. Dòng đó, trong Cài đặt vẫn còn giữ."
+- Chưa có tệp này thì phim dùng tạm ảnh của chặng.
+
+```text
+Photorealistic cinematic film still, 16:9. Use image 1 only as the reference for the woman's face and hair, and image 2 for her clothes and the style of the house. Seen from the bottom of an indoor staircase in a newer Vietnamese house, looking up over the shoulder of someone already on the way out. At the top of the stairs stands the same 45-year-old woman in the plain cream long-sleeved blouse, completely still, one hand resting on the handrail, looking down at the camera. She is backlit by a pale window behind her, her face half in shadow, her expression calm and unreadable. Polished stone steps, a metal handrail, bare pale walls. The sleeves fully cover both wrists. Quiet threat, nothing exaggerated, not a horror film. No jewellery, no bracelet, no red objects, no other people, no wall photos. Natural light, muted colors, 35mm lens, shallow depth of field, light film grain. Keep the main subject in the upper two thirds; the bottom third is darker and simple because subtitles sit there. No signs, no readable text, no logo, no watermark.
+```
+
+**Soi lại:** chị Lệ đứng yên, không giận dữ, không giống phim ma, cổ tay vẫn bị che.
+
 ### 24. Màn kết
 
 - **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_ending_01.jpg`
@@ -417,6 +459,21 @@ Realistic photograph with natural light, real worn textures and restrained colou
 ```
 
 **Soi lại:** vạch mới nằm **trên** mọi vạch cũ, chỉ ghi "2025", nét chữ khác.
+
+Màn kết đổi hình theo từng phần. Phần 1 dùng lại ảnh hiên trung tâm trong mưa, phần 2 dùng ảnh anh Phong ngồi bên sông. Ảnh vạch 2025 ở trên chỉ hiện ở phần 4.
+
+### 24b. Màn kết, phần 3 · Trả lại tên
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_ending_02.jpg`
+- **Tỷ lệ:** 16:9, từ 1672 × 941 trở lên
+- **Đính kèm:** không cần
+- Chưa có tệp này thì phần 3 dùng tạm ảnh tờ giấy tìm người.
+
+```text
+Photorealistic cinematic film still, 16:9. A small village cemetery beside a brown canal in the Mekong Delta, Vietnam, early morning, soft overcast light after rain. In the upper centre, one simple low cement grave with a small upright headstone seen from the side at a steep angle, so its face cannot be read; the headstone has just been freshly painted white and still looks wet. At its foot lie a small bunch of white chrysanthemums and three incense sticks with thin smoke. In the background, slightly out of focus and seen from behind or in profile, a long quiet line of about a dozen ordinary Vietnamese country people of different ages stands on the narrow dirt path, plain clothes, some holding conical hats against their chests, nobody looking at the camera. Coconut palms, wet grass, a wooden boat on the canal. Quiet, respectful, restrained. Muted natural colours, 35mm lens, shallow depth of field, light film grain. Keep the main subject in the upper two thirds; the bottom third is dark and simple because game text sits there. No readable text anywhere, no portrait photo, no logo, no watermark.
+```
+
+**Soi lại:** mặt bia không đọc được chữ nào, không có ảnh người trên bia, không thấy cảnh khóc lóc.
 
 ## 4. Hình nền laptop
 
@@ -576,141 +633,343 @@ No subtitles, no on-screen text, no timestamp, no logo, no brand names, no water
 
 **Soi lại trước khi lưu:** đủ ba người, sàn có nước, không có chữ trên hình, không có nhạc, không ai là phụ nữ (người chơi dễ tưởng đó là Thư).
 
-## 8. Giấy tờ viết tay, chụp lại (không bắt buộc)
+## 8. Giấy tờ viết tay, chụp lại
 
-Game đang tự viết những tờ này lên nền giấy kẻ bạn đưa, nên **chưa có ảnh vẫn chơi được**. Muốn dùng ảnh chụp thật hoặc ảnh AI thì lưu đúng tên dưới đây, ảnh sẽ thay chỗ. Cách giống thật nhất là chép tay ra giấy rồi chụp bằng điện thoại. Riêng sáu tờ giấy nhận tiền và hai tờ đơn phải đủ bộ.
+Chưa làm lại thì game **vẫn chạy bằng ảnh đang có**. Riêng biên bản lời khai chưa có ảnh thì game tự vẽ tờ giấy.
 
-**Tỷ lệ:** 3:4 dọc. Số tiền, ngày và tên phải đúng từng chữ.
+**Cách thay ảnh**
+
+- Lưu đúng tên bên dưới, tỷ lệ 3:4 dọc. Nên làm từ 1500 × 2000 trở lên để chữ rõ.
+- Trong thư mục đang có sẵn tệp `.jpg` cùng tên. Ảnh mới cũng để đuôi `.jpg` rồi **ghi đè**. Để hai đuôi cho cùng một tên là game báo lỗi.
+- Sáu giấy nhận tiền, hai tờ đơn và hai tờ biên bản phải đủ bộ.
+- AI hay viết sai dấu tiếng Việt ở tờ nhiều chữ. Cách chắc nhất vẫn là chép tay ra giấy theo đúng nội dung rồi chụp bằng điện thoại.
+
+### Bốn người, bốn nét chữ
+
+Đoạn tả nét chữ dưới đây được chép y hệt vào mọi prompt có người đó. Muốn đổi nét của ai thì đổi ở tất cả prompt của người ấy. Làm tờ đầu tiên của mỗi người trước, ưng rồi thì đính kèm nó làm mẫu nét chữ cho các tờ sau.
+
+| Người | Nét chữ |
+|---|---|
+| Chị Lệ | To, tròn, ngả phải rõ, ấn mạnh, đuôi chữ g, y, h kéo dài |
+| Thư | Nhỏ, đứng thẳng, mảnh, đều, các chữ rời nhau |
+| Vy | Nửa in nửa nối, nhấp nhô trên dòng, hơi ngả trái, dấu như gạch nhanh |
+| Bác sĩ | Rất nhanh, dẹt, chữ dính nhau, đuôi kéo thành nét thẳng, khó đọc |
+
+**Chị Lệ**
+
+```text
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+```
+
+**Thư**
+
+```text
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+```
+
+**Vy**
+
+```text
+VY'S HANDWRITING (a 22-year-old, impatient): medium size, half printed half joined, letters bounce above and below the line, leaning slightly to the left, open loops on a and d, short quick tone marks like ticks, uneven spacing.
+```
+
+**Bác sĩ**
+
+```text
+THE DOCTOR'S HANDWRITING (fast clinic scribble): very quick, flattened letters that melt into almost straight lines, words joined together, endings trailing off, tone marks reduced to small dashes, strong slant to the right, hard to read but still real Vietnamese.
+```
 
 ### Giấy mượn tiền của Vy
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV019_01.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV019_01.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** không cần. Đây là mẫu nét chữ của Vy
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. Handwritten in Vietnamese with a blue ballpoint pen, sitting loosely on the ruled lines. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+VY'S HANDWRITING (a 22-year-old, impatient): medium size, half printed half joined, letters bounce above and below the line, leaning slightly to the left, open loops on a and d, short quick tone marks like ticks, uneven spacing.
+
+Every Vietnamese word, tone mark, number and date must match the text below exactly.
+
 Giấy mượn tiền
 Tôi tên Trần Khánh Vy, có mượn của chị ruột là Trần Khánh Thư số tiền 20.000.000đ (hai mươi triệu đồng).
 Long Thủy, ngày 11/11/2025
 Người mượn
-Signature: Trần Khánh Vy
+(signature "Vy", then the full name) Trần Khánh Vy
 ```
+
+### Sáu giấy nhận tiền
+
+Cùng một câu nhưng viết vào sáu ngày khác nhau, nên mỗi tờ xuống dòng, nghiêng và đậm mực một kiểu. Tờ 01 là mẫu nét chữ của chị Lệ, chữ ký và ghi chú bút chì là mẫu nét chữ của Thư. Tờ 02 tới 06 đính kèm tờ 01 làm "image 1".
 
 ### Giấy nhận tiền số 01
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_01.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_01.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** không cần. Đây là mẫu nét chữ của chị Lệ
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from above of one sheet of white ruled notebook paper with punched holes on the left on a dark wooden table. The sheet is tilted about 3 degrees to the left. Fresh dark blue ink, steady pressure. She writes slowly and carefully because it is the first receipt, the lines stay on the ruling. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+
+The receipt is written by Mrs Le. Only the giver's signature, the giver's name and the pencil note are written by Thu. Every Vietnamese word, tone mark, number and date must match the text below exactly. Break the lines exactly where they are broken here.
+
 Giấy nhận tiền
 Số 01
-Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm
+Nắng Mai, có nhận của cô Trần Khánh Thư số
+tiền mặt 210.000.000đ (hai trăm mười triệu
+đồng), là tiền cọc của khách do cô Thư rút từ
+tài khoản giao lại.
 Long Thủy, ngày 18/06/2025
-Signature: Người giao: Trần Khánh Thư
-Signature: Người nhận: Hồ Thị Mỹ Lệ
-Pencil note in a different handwriting: “Tờ đầu tiên. Chị Hai cười, nói em kỹ quá”
+Người giao: (signed by Thu) Trần Khánh Thư
+Người nhận: (signed by Mrs Le) Hồ Thị Mỹ Lệ
+
+Grey pencil note by Thu, at the bottom left, almost level: Tờ đầu tiên. Chị Hai cười, nói em kỹ quá
 ```
 
 ### Giấy nhận tiền số 02
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_02.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_02.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** giấy nhận tiền số 01, chỉ để lấy nét chữ
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from above of one sheet of white ruled notebook paper with punched holes on the left. The sheet is tilted about 5 degrees to the right, on a pale bank counter instead of the wooden table. Thin, pale blue ink from a chained bank pen that skips in two places. Hurried, the lines climb upward to the right. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+Use image 1 only as the reference for the two handwritings. Do not copy its layout, ink or angle.
+
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+
+The receipt is written by Mrs Le. Only the giver's signature, the giver's name and the pencil note are written by Thu. Every Vietnamese word, tone mark, number and date must match the text below exactly. Break the lines exactly where they are broken here.
+
 Giấy nhận tiền
 Số 02
-Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai,
+có nhận của cô Trần Khánh Thư số tiền mặt
+210.000.000đ (hai trăm mười triệu đồng), là tiền
+cọc của khách do cô Thư rút từ tài khoản giao lại.
 Long Thủy, ngày 09/07/2025
-Signature: Người giao: Trần Khánh Thư
-Signature: Người nhận: Hồ Thị Mỹ Lệ
-Pencil note in a different handwriting: “Ký tại quầy”
+Người giao: (signed by Thu) Trần Khánh Thư
+Người nhận: (signed by Mrs Le) Hồ Thị Mỹ Lệ
+
+Grey pencil note by Thu, in the right margin, small, running slightly downhill: Ký tại quầy
 ```
 
 ### Giấy nhận tiền số 03
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_03.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_03.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** giấy nhận tiền số 01, chỉ để lấy nét chữ
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from above of one sheet of white ruled notebook paper with punched holes on the left on a dark wooden table. The sheet is nearly straight, with a hard fold across the middle. Black ballpoint ink of medium weight. Bigger letters than usual, the last line is squeezed in tightly. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+Use image 1 only as the reference for the two handwritings. Do not copy its layout, ink or angle.
+
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+
+The receipt is written by Mrs Le. Only the giver's signature, the giver's name and the pencil note are written by Thu. Every Vietnamese word, tone mark, number and date must match the text below exactly. Break the lines exactly where they are broken here.
+
 Giấy nhận tiền
 Số 03
-Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc
+trung tâm Nắng Mai, có nhận của cô
+Trần Khánh Thư số tiền mặt
+210.000.000đ (hai trăm mười triệu đồng),
+là tiền cọc của khách do cô Thư rút
+từ tài khoản giao lại.
 Long Thủy, ngày 01/08/2025
-Signature: Người giao: Trần Khánh Thư
-Signature: Người nhận: Hồ Thị Mỹ Lệ
-Pencil note in a different handwriting: “Chị Hai nói tài khoản công ty còn khóa”
+Người giao: (signed by Thu) Trần Khánh Thư
+Người nhận: (signed by Mrs Le) Hồ Thị Mỹ Lệ
+
+Grey pencil note by Thu, under the signatures, tilted up: Chị Hai nói tài khoản công ty còn khóa
 ```
 
 ### Giấy nhận tiền số 04
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_04.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_04.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** giấy nhận tiền số 01, chỉ để lấy nét chữ
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from above of one sheet of white ruled notebook paper with punched holes on the left on a dark wooden table. The sheet is tilted about 2 degrees to the right, one corner folded over. Very dark blue gel ink, heavy pressure that shows through the paper, one small smudge where the side of the hand touched wet ink. The lines sag slightly in the middle. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+Use image 1 only as the reference for the two handwritings. Do not copy its layout, ink or angle.
+
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+
+The receipt is written by Mrs Le. Only the giver's signature, the giver's name and the pencil note are written by Thu. Every Vietnamese word, tone mark, number and date must match the text below exactly. Break the lines exactly where they are broken here.
+
 Giấy nhận tiền
 Số 04
-Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng
+Mai, có nhận của cô Trần Khánh Thư số tiền
+mặt 210.000.000đ (hai trăm mười triệu đồng),
+là tiền cọc của khách do cô Thư
+rút từ tài khoản giao lại.
 Long Thủy, ngày 27/08/2025
-Signature: Người giao: Trần Khánh Thư
-Signature: Người nhận: Hồ Thị Mỹ Lệ
-Pencil note in a different handwriting: “Đếm hai lần, đủ”
+Người giao: (signed by Thu) Trần Khánh Thư
+Người nhận: (signed by Mrs Le) Hồ Thị Mỹ Lệ
+
+Grey pencil note by Thu, at the top right corner, next to the number: Đếm hai lần, đủ
 ```
 
 ### Giấy nhận tiền số 05
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_05.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_05.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** giấy nhận tiền số 01, chỉ để lấy nét chữ
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from above of one sheet of white ruled notebook paper with punched holes on the left on a dark wooden table. The sheet is tilted about 6 degrees to the left, evening lamp light, warmer colour. Faded blue ink from a pen that is running out, some strokes gone over twice. Impatient, the words lean more than usual and the lines slope downward. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+Use image 1 only as the reference for the two handwritings. Do not copy its layout, ink or angle.
+
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+
+The receipt is written by Mrs Le. Only the giver's signature, the giver's name and the pencil note are written by Thu. Every Vietnamese word, tone mark, number and date must match the text below exactly. Break the lines exactly where they are broken here.
+
 Giấy nhận tiền
 Số 05
-Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung
+tâm Nắng Mai, có nhận của cô Trần Khánh
+Thư số tiền mặt 210.000.000đ (hai trăm mười
+triệu đồng), là tiền cọc của khách do cô Thư
+rút từ tài khoản giao lại.
 Long Thủy, ngày 24/09/2025
-Signature: Người giao: Trần Khánh Thư
-Signature: Người nhận: Hồ Thị Mỹ Lệ
-Pencil note in a different handwriting: “Chị Hai quên viết, mình nhắc”
+Người giao: (signed by Thu) Trần Khánh Thư
+Người nhận: (signed by Mrs Le) Hồ Thị Mỹ Lệ
+
+Grey pencil note by Thu, at the bottom centre, very light pencil: Chị Hai quên viết, mình nhắc
 ```
 
 ### Giấy nhận tiền số 06
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_06.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV018_06.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** giấy nhận tiền số 01, chỉ để lấy nét chữ
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled notebook paper with punched holes on the left, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The text is handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure, sitting on the ruled lines. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from above of one sheet of white ruled notebook paper with punched holes on the left on a dark wooden table. The sheet is tilted about 1 degree to the right, crumpled once and flattened again. Medium blue ink with normal pressure. Fast and careless, the lines wander off the ruling and leave a wide gap on the right. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+Use image 1 only as the reference for the two handwritings. Do not copy its layout, ink or angle.
+
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+
+The receipt is written by Mrs Le. Only the giver's signature, the giver's name and the pencil note are written by Thu. Every Vietnamese word, tone mark, number and date must match the text below exactly. Break the lines exactly where they are broken here.
+
 Giấy nhận tiền
 Số 06
-Tôi tên Hồ Thị Mỹ Lệ, giám đốc trung tâm Nắng Mai, có nhận của cô Trần Khánh Thư số tiền mặt 210.000.000đ (hai trăm mười triệu đồng), là tiền cọc của khách do cô Thư rút từ tài khoản giao lại.
+Tôi tên Hồ Thị Mỹ Lệ,
+giám đốc trung tâm Nắng Mai, có nhận của
+cô Trần Khánh Thư số tiền mặt 210.000.000đ
+(hai trăm mười triệu đồng), là tiền cọc của
+khách do cô Thư rút từ tài khoản
+giao lại.
 Long Thủy, ngày 20/10/2025
-Signature: Người giao: Trần Khánh Thư
-Signature: Người nhận: Hồ Thị Mỹ Lệ
-Pencil note in a different handwriting: “Đủ 14 nhà. Hỏi ngày bay, chỉ nói gần rồi”
+Người giao: (signed by Thu) Trần Khánh Thư
+Người nhận: (signed by Mrs Le) Hồ Thị Mỹ Lệ
+
+Grey pencil note by Thu, at the bottom left in two short lines: Đủ 14 nhà. Hỏi ngày bay, chỉ nói gần rồi
 ```
 
-### Đơn tố cáo, 2 tờ
+### Đơn tố cáo, tờ 1
 
-Đã có ảnh, chỉ còn 2 tờ. Bản gốc ở `anh-goc/case-005-may-cu/giay-to/`.
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_01.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** giấy nhận tiền số 01, để lấy nét chữ chị Lệ
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled A4 paper lying on a dark wooden desk. Soft uneven light, faint fold lines, slight shadow at the edge. Handwritten in Vietnamese with a dark blue ballpoint pen, sitting on the ruled lines, filling the page with normal margins. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
+
+Use image 1 only as the reference for Mrs Le's handwriting.
+
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+In the empty space at the upper left, below the date line and beside the title, there is ONE red ink rubber stamp, a film prop for a fictional ward. It is a plain rectangle, 50 mm wide and 35 mm tall (about a quarter of the page width), single thin border, slightly uneven ink, tilted 2 degrees. It is not round and has no emblem, no star and no signature. Printed inside the stamp, top to bottom:
+CÔNG AN PHƯỜNG LONG THỦY
+ĐẾN (the biggest word, centred)
+Số:
+Ngày:
+Chuyển:
+Số và ký hiệu HS:
+On the dotted lines after those labels a clerk filled in by hand with a blue pen, in small plain letters unlike Mrs Le's: Số 37, Ngày 14/11/2025, Chuyển Tổ trực ban, Số và ký hiệu HS 37/ĐTC.
+
+Every Vietnamese word, tone mark, number and date must match the text below exactly. The ID number is twelve zeros on purpose.
+
+(top centre) CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+(below, underlined) Độc lập - Tự do - Hạnh phúc
+(right side) Long Thủy, ngày 14 tháng 11 năm 2025
+(large, centred) Đơn tố cáo
+Kính gửi: Công an phường Long Thủy
+Tôi tên Hồ Thị Mỹ Lệ, sinh năm 1981, số CCCD 000000000000. Nơi ở: khu Gò Cao, phường Long Thủy. Là giám đốc trung tâm tư vấn lao động Nắng Mai. Điện thoại 0900 000 023.
+Hôm nay 14/11/2025, lúc 08:35 tôi làm đơn tố cáo cô Trần Khánh Thư, kế toán của trung tâm, chiếm đoạt tiền cọc của khách.
+1. Từ tháng 6 tới tháng 10 năm 2025, mười bốn gia đình đóng tiền cọc vào tài khoản riêng của cô Thư, tổng cộng 1.260.000.000đ. Cô Thư nói với tôi là để tiện theo dõi. Tôi tin nên không kiểm tra.
+```
+
+**Soi lại:** chỉ có một dấu, hình chữ nhật, không có quốc huy hay ngôi sao. Không còn câu "Đang xác minh, xử lý theo quy định".
+
+### Đơn tố cáo, tờ 2
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_02.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** ảnh 1 là đơn tố cáo tờ 1 vừa làm, để lấy nét chữ và loại giấy. Ảnh 2 là giấy nhận tiền số 01, để lấy chữ ký chị Lệ
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one sheet of white ruled A4 paper lying on a dark wooden desk. Soft uneven light, faint fold lines, slight shadow at the edge. Handwritten in Vietnamese with a dark blue ballpoint pen, sitting on the ruled lines, filling the page with normal margins. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
+
+Use image 1 as the reference for the paper and for Mrs Le's handwriting. Use image 2 only for her signature: copy the signature under "Người nhận" on the right, the same shape and stroke order, with the tall open loop on the left and the long flat stroke sweeping to the right above a short underline. Do not copy the signature under "Người giao" on the left, it belongs to someone else. There is no stamp of any kind on this page. The lower part of the page is empty.
+
+MRS LE'S HANDWRITING (a 44-year-old business owner): large, round, confident cursive, wide letters, strong pressure, letters lean clearly to the right, long sweeping tails on g, y and h, words well spaced, tone marks big and thrown slightly to the right.
+
+Every Vietnamese word, tone mark, number and date must match the text below exactly.
+
+2. Tối 12/11/2025, lúc 19:40, cô Thư gọi điện cho tôi xin nghỉ việc. Cuộc gọi chưa tới hai phút. Tôi có hỏi lý do nhưng cô ấy không nói rõ.
+3. Sáng 13/11, tôi qua trung tâm thì tủ hồ sơ đã trống. Mười bốn cuốn hộ chiếu của khách và máy tính làm việc đều không còn.
+4. Cô Thư thường đi riêng với anh Lê Hữu Toàn, tài xế, trên chiếc bán tải trắng 67C-310.27 của trung tâm. Tôi không dám kết luận, chỉ trình bày để cơ quan công an nắm.
+Từ tối 12/11 tới nay tôi không thấy lại cô Thư hay bất cứ đồ đạc nào của cô ấy.
+Tôi xin cam đoan những điều trên là đúng sự thật, sai tôi chịu trách nhiệm trước pháp luật.
+Kính mong cơ quan công an sớm làm rõ để trả lại công bằng cho bà con.
+(bottom right) Người làm đơn
+(her signature exactly as in image 2, then the full name below it) Hồ Thị Mỹ Lệ
+```
+
+**Soi lại:** tờ này không có dấu nào. Chữ ký giống chữ ký "Người nhận" trên sáu giấy nhận tiền.
 
 ### Phiếu khám
 
-- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV012_01.png`
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV012_01.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** giấy nhận tiền số 01, chỉ để lấy nét chữ Thư cho dòng bút chì
 
 ```text
-A real smartphone photo taken from directly above, slightly tilted, of one printed Vietnamese clinic form on plain white paper, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The labels are printed, the answers are handwritten in Vietnamese with a blue ballpoint pen, natural uneven strokes, slightly different pressure. The whole sheet is visible. No hands, no watermark.
+A real smartphone photo taken from directly above, slightly tilted, of one printed Vietnamese clinic form, A5 white paper, lying on a dark wooden table. Soft uneven window light, faint creases, slight shadow at the edge. The labels before each colon and the table headings are printed in small plain dark blue type. Everything after the labels is filled in by hand with a blue ballpoint pen. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
 
-Text on the paper:
+THE DOCTOR'S HANDWRITING (fast clinic scribble): very quick, flattened letters that melt into almost straight lines, words joined together, endings trailing off, tone marks reduced to small dashes, strong slant to the right, hard to read but still real Vietnamese.
+
+These words are written a little slower so they can still be read: the patient's name, the date and time, "cầu thang nhà kho", "cổ tay trái", "Tháo nhẫn ngón áp út tay trái", "ngày thứ ba", and "Lê Hữu Toàn, đồng nghiệp". The rest is hard to read, the medicine names above all.
+
+At the bottom right, one red ink rubber stamp of a fictional private clinic overlaps the doctor's signature: a rectangle with two lines, "PHÒNG KHÁM ĐA KHOA AN LÀNH" and "Phiếu khám", slightly uneven ink, tilted 7 degrees. No emblem.
+
+THU'S HANDWRITING (a careful accountant): small, upright, thin and very even, letters separated rather than joined, tight straight baseline, neat round vowels, tone marks placed exactly above the vowel, light pressure.
+
+Every Vietnamese word, tone mark, number and date must match the text below exactly.
+
 PHÒNG KHÁM ĐA KHOA AN LÀNH
 Phường Long Thủy, An Giang · Phiếu khám
 Họ tên: Trần Khánh Thư · Năm sinh: 1994 · Điện thoại: 0900 000 021
@@ -719,16 +978,157 @@ Lý do tới khám: Trượt chân ở cầu thang nhà kho nơi làm việc lú
 Khám: Cổ tay trái sưng, bầm tím mặt trong. Cử động đau. Không gãy xương
 Chẩn đoán: Bong gân cổ tay trái
 Xử trí: Chườm lạnh. Tháo nhẫn ngón áp út tay trái vì ngón sưng, giao lại người bệnh giữ. Từ ngày thứ ba băng thun cổ tay, thay băng mỗi ngày, trong hai tuần
-Thuốc
 Thuốc | Số lượng | Cách dùng
-Thuốc giảm đau, kháng viêm | 10 viên | Ngày 2 lần sau ăn
-Gel bôi giảm sưng | 1 tuýp | Ngày 3 lần, không bôi chỗ trầy
+Paracetamol 500 mg | 10 viên | Ngày 2 lần sau ăn
+Diclofenac gel 1%, tuýp 20 g | 1 tuýp | Ngày 3 lần, không bôi chỗ trầy
 Người đưa tới: Lê Hữu Toàn, đồng nghiệp
 Chi phí: 385.000đ
 Hẹn tái khám: 16/11/2025
-Signature: Bác sĩ Nguyễn Thị Thu Sương
-Pencil note in the corner: “Chị Hai nói để chị trả, khỏi làm bảo hiểm. Thôi cứ giữ.”
+Bác sĩ khám: (signature: a flat zigzag scrawl like a heartbeat line, ending in one short downward tick, with no big loop at the start and no underline) Nguyễn Thị Thu Sương
+
+Grey pencil note by Thu in the bottom left corner: Chị Hai nói để chị trả, khỏi làm bảo hiểm. Thôi cứ giữ.
 ```
+
+**Soi lại, vì câu hỏi cần tới:** đọc được tên, ngày 02/11/2025, té ở cầu thang nhà kho, tháo nhẫn tay trái, băng từ ngày thứ ba, người đưa tới là Lê Hữu Toàn.
+
+### Biên bản lời khai, tờ 1
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV026_01.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** không cần
+
+Tờ này rất nhiều chữ, AI dễ sai. Nên in mẫu ra, chép tay rồi chụp. Chưa có ảnh thì game tự vẽ.
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one A4 sheet of an official-looking printed form, a film prop for a fictional ward, lying on a grey office desk under white tube light. Plain white paper, printed labels in small black serif type, dotted lines to write on. No stamp, no emblem, no form number. The answers are handwritten in Vietnamese with a blue ballpoint pen. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
+
+THE OFFICER'S HANDWRITING: plain, quick, medium size, slightly slanted to the right, joined in twos and threes, even pressure, no decoration, always legible.
+
+TOAN'S HANDWRITING (only his signature and name): clumsy, heavy, big block-like letters written slowly by a man who rarely writes.
+
+Every Vietnamese word, tone mark, number and date must match the text below exactly. The ID number is twelve zeros on purpose. In the header, the words before each colon are printed and the words after it are handwritten. All questions and answers are handwritten.
+
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+BIÊN BẢN GHI LỜI KHAI
+Hồi: 14 giờ 10 phút, ngày 17 tháng 12 năm 2026
+Tại: Công an phường Long Thủy
+Tôi: Lâm Quốc Trị
+Thuộc cơ quan: Công an phường Long Thủy
+Tiến hành lập biên bản ghi lời khai của:
+Họ tên: Lê Hữu Toàn   Giới tính: Nam   Tên gọi khác: Không
+Sinh ngày: 09/3/1988   Tại: Cà Mau   Nghề nghiệp: Tài xế
+Quốc tịch: Việt Nam   Dân tộc: Kinh   Tôn giáo: Không
+Số CCCD: 000000000000   Điện thoại: 0900 000 024
+Nơi cư trú: Phường Long Thủy. Quê ở Cà Mau
+Tư cách tham gia: Người tự tới trình báo
+(printed) Người khai đã được giải thích quyền, nghĩa vụ và cam đoan khai đúng những gì mình biết.
+(printed, centred) HỎI VÀ ĐÁP
+Hỏi: Sao anh lại tới đây?
+Đáp: Tui ngồi ngoài quán nước đối diện từ sáng. Thấy anh Phong với con nhỏ kia đi vô. Tui nghĩ... thôi, tới phiên mình.
+Hỏi: Anh kể lại tối 12/11 năm ngoái.
+Đáp: Tui lái. Chị Lệ kêu chở đi đón cô Thư. Tới nơi cô Thư đưa cái túi lên trước. Rồi chị Lệ kêu chạy. Tui có hỏi vòng lại. Hỏi hai lần. Mà hỏi thì được gì, chân ga là chân tui.
+Hỏi: Về tới nhà thì sao?
+Đáp: Phường gọi, hỏi dãy ki-ốt còn ai hông. Tui đứng ngay sau lưng chỉ. Chỉ nói đi hết từ chiều rồi. Nói nhẹ hều vậy đó anh. Cúp máy xong chỉ quay qua hỏi tui ăn cơm chưa.
+Hỏi: Lúc đó anh nghĩ gì?
+Đáp: Tui nghĩ chắc cổ đi bộ ra được. Tui ráng nghĩ vậy. Tới khuya tui dắt xe máy ra, cầu người ta chặn rồi. Tui đứng ở đó tới sáng.
+Hỏi: Sao anh không báo ai?
+Đáp: Má tui đang nằm viện, tiền chị Lệ cho mượn. Chị nói lộ ra thì người cầm lái đi tù trước. Tui tin. Mà nói thiệt, hông tin thì tui cũng im thôi. Tui hèn.
+
+Bottom right corner, Toan's short signature: Toàn
+```
+
+### Biên bản lời khai, tờ 2
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV026_02.jpg`
+- **Tỷ lệ:** 3:4
+- **Đính kèm:** biên bản tờ 1 vừa làm, để lấy loại giấy và nét chữ
+
+```text
+A real smartphone photo taken from directly above, slightly tilted, of one A4 sheet of an official-looking printed form, a film prop for a fictional ward, lying on a grey office desk under white tube light. Plain white paper, printed labels in small black serif type, dotted lines to write on. No stamp, no emblem, no form number. The answers are handwritten in Vietnamese with a blue ballpoint pen. The whole sheet is visible. No hands, no pen, no watermark, no extra text anywhere.
+
+Use image 1 as the reference for the paper and both handwritings.
+
+THE OFFICER'S HANDWRITING: plain, quick, medium size, slightly slanted to the right, joined in twos and threes, even pressure, no decoration, always legible.
+
+TOAN'S HANDWRITING (only his signature and name): clumsy, heavy, big block-like letters written slowly by a man who rarely writes.
+
+Every Vietnamese word, tone mark, number and date must match the text below exactly.
+
+Hỏi: Chiếc điện thoại ở đâu ra?
+Đáp: Kẹt dưới ghế xe. Chắc rớt ra lúc chỉ mở túi coi giấy. Mấy bữa sau tui rửa xe mới thấy. Tui cầm nó lên là tui hiểu liền. Cổ đâu có gọi được cho ai. Xin lỗi anh, cho tui xin miếng nước.
+Hỏi: Còn chiếc laptop?
+Đáp: Hồi dọn trung tâm, chị Lệ kêu tui quăng nó xuống sông. Tui chạy ra tới giữa cầu rồi. Mà đồ của cổ, tui quăng hông được. Tui đem ra tiệm bán, về nói quăng rồi.
+Hỏi: Sao hơn một năm mới đem đi sửa?
+Đáp: Má tui mất hồi đầu tháng 11. Hết cái để sợ rồi. Tui đem đi cứu, nghe được đoạn đó, có tiếng tui trong đó. Tui định đem ra đây. Ra tới cổng rồi quay về. Ba bữa liền.
+Hỏi: Nên anh gửi ảnh?
+Đáp: Tui tưởng anh Phong coi được. Vợ chồng thì chắc biết mật khẩu của nhau. Tui gửi mấy tấm vui trước. Tui muốn ảnh thấy cổ cười một chút, rồi mới... Tui đâu có biết là một con nhỏ lạ hoắc nó coi.
+Hỏi: Anh còn muốn nói gì không?
+Đáp: Cổ đưa cái túi lên trước. Anh ghi giùm tui câu đó. Người ta chạy lụt ai cũng leo lên trước, còn cổ đưa hộ chiếu của người ta lên trước.
+(printed label, handwritten time) Việc ghi lời khai kết thúc hồi: 15 giờ 35 phút, ngày 17 tháng 12 năm 2026
+(printed) Biên bản này đã được đọc cho người khai nghe, công nhận đúng và cùng ký tên dưới đây.
+(left column) NGƯỜI KHAI, then Toan's signature and the name Lê Hữu Toàn
+(right column) CÁN BỘ GHI LỜI KHAI, then the officer's signature (two tall narrow capitals "LT" crossed by one short horizontal stroke, with no big loop at the start and no underline) and the name Lâm Quốc Trị
+
+The empty part of the paper below the signatures is crossed out with one long diagonal pen stroke from corner to corner.
+```
+
+**Soi lại:** đủ mười câu hỏi đáp qua hai tờ, hai chữ ký khác nét, phần giấy trống có gạch chéo.
+
+### Sửa chữ ký bác sĩ và cán bộ
+
+Hai chữ ký này đang giống hệt chữ ký chị Lệ, dễ làm người chơi tưởng chị Lệ giả giấy. Đính kèm ảnh đang có, chỉ sửa chữ ký, còn lại giữ nguyên. Lưu đè lên đúng tệp cũ.
+
+- **Phiếu khám:** `content/case-005-may-cu/images/case-005-may-cu_EV012_01.jpg`
+
+```text
+Edit the attached photo. Change only the blue signature between "Bác sĩ khám:" and the name "Nguyễn Thị Thu Sương". Replace it with a flat zigzag scrawl like a heartbeat line, ending in one short downward tick, with no big loop at the start and no underline. Same blue ballpoint ink, about the same width. Keep the red stamp, every other word, the paper, the light, the framing and the image size exactly as they are.
+```
+
+- **Biên bản, tờ 2:** `content/case-005-may-cu/images/case-005-may-cu_EV026_02.jpg`
+
+```text
+Edit the attached photo. Change only the blue signature between "CÁN BỘ GHI LỜI KHAI" and the name "Lâm Quốc Trị". Replace it with two tall narrow capitals "LT" crossed by one short horizontal stroke, with no big loop at the start and no underline. Same blue ballpoint ink, about the same width. Keep every other word, the signature "Toàn", the diagonal line, the paper, the light, the framing and the image size exactly as they are.
+```
+
+### Làm lại nét chữ bác sĩ
+
+Chỉ làm lại phiếu khám, để chữ bác sĩ khác chữ chị Lệ. Hai tờ lời khai của anh Toàn, đơn tố cáo tờ 2 và sáu giấy nhận tiền giữ nguyên.
+
+**Phiếu khám**
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV012_01.jpg`
+- **Đính kèm:** chính ảnh đang có ở đường dẫn trên
+
+```text
+Edit the attached photo. Rewrite only the handwriting that fills in the form, in a completely different hand. Keep the same words, numbers, dates and tone marks, in the same places.
+
+THE NEW HANDWRITING is a hurried doctor's scribble in BLACK ballpoint pen: small, flat and squeezed, letters collapsing into each other, long words ending in an almost straight line, uneven height, the baseline drifting up and down, tone marks reduced to quick dashes that float away from their letters. It must not look like neat slanted cursive. It must look rushed and a little ugly.
+
+These words are written a little slower so they can still be read: the patient's name, the date and time, "cầu thang nhà kho", "cổ tay trái", "Tháo nhẫn ngón áp út tay trái", "ngày thứ ba", and "Lê Hữu Toàn, đồng nghiệp". The rest is hard to read, the medicine names above all.
+
+The doctor's signature becomes one fast natural black scribble, a tight knot followed by a short flat tail, clearly made by a real hand and not a regular zigzag.
+
+Keep exactly as they are: the printed dark blue labels and table, the red rubber stamp, the grey pencil note in the bottom left corner, the paper, the creases, the light, the framing and the image size. No new text, no watermark.
+```
+
+**Soi lại:** đọc được tên, ngày 02/11/2025, cầu thang nhà kho, tháo nhẫn tay trái, băng từ ngày thứ ba, Lê Hữu Toàn. Dòng bút chì của Thư không đổi.
+
+**Đơn tố cáo, tờ 1 (đổi địa chỉ)**
+
+- **Lưu vào:** `content/case-005-may-cu/images/case-005-may-cu_EV011_01.jpg`
+- **Đính kèm:** chính ảnh đang có ở đường dẫn trên
+
+```text
+Edit the attached photo. Change only one phrase. In the line that begins with "000000000000. Nơi ở:", replace "đường Kinh Nhì" with "khu Gò Cao", so the line reads:
+000000000000. Nơi ở: khu Gò Cao, phường
+
+Write the new words in exactly the same blue handwriting as the words around them: same pen, same size, same slant, same letter shapes, sitting on the same ruled line. The comma and the word "phường" may move slightly to the left so the spacing looks natural.
+
+Every other word, number, tone mark, the red stamp, the punched holes, the fold line, the paper, the light, the framing and the image size stay exactly as they are. No new text, no watermark.
+```
+
+**Soi lại:** chỉ khác đúng ba chữ "khu Gò Cao". So lại số tiền 1.260.000.000đ, ngày 14/11/2025 và giờ 08:35 xem có bị đổi không.
 
 ## 9. Ảnh trên trang báo Miệt Sông (không bắt buộc)
 

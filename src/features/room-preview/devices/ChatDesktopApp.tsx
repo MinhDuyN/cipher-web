@@ -89,6 +89,7 @@ export function ChatDesktopApp({
   people = [],
   thread,
   onSend,
+  notice,
   parts,
   from = null,
   closed,
@@ -103,6 +104,8 @@ export function ChatDesktopApp({
   /** Nhắn tiếp được với người này. */
   thread?: TalkThread;
   onSend?: (person: string, text: string) => Promise<void>;
+  /** Luật trừ điểm khi được mách. */
+  notice?: string | null;
   /** Nhiều đoạn chat với cùng một người, đoạn cũ đứng trước. */
   parts?: readonly ChatPart[];
   /** Đoạn cần đứng ở đầu khi mở, thường là chỗ chưa đọc. */
@@ -126,6 +129,10 @@ export function ChatDesktopApp({
   const chatFiles = pieces.flatMap((piece) => readChatFiles(piece.data, piece.assets));
   const looking = chatFiles.find((file) => file.id === lookingAt);
   const saved = looking && laptop?.files.find((file) => file.id === looking.id || (looking.evidence !== undefined && file.id === looking.evidence));
+  const lookedEvidence = looking?.evidence;
+  useEffect(() => {
+    if (lookedEvidence) laptop?.seen(lookedEvidence);
+  }, [lookedEvidence]);
   const latest = blocks.filter((block: any) => block?.t === 'msg').at(-1);
   const face = portraitFor(contact, people);
   const letter = (
@@ -282,7 +289,7 @@ export function ChatDesktopApp({
           )}
         </div>
         {thread?.canReply && (
-          <TalkBox name={contact} suggestions={thread.suggestions} busy={talk.typing} error={talk.error} draft={laptop?.drafts.get(thread.person)} onDraft={(text) => laptop?.drafts.set(thread.person, text)} onSend={talk.send} />
+          <TalkBox name={contact} notice={notice} suggestions={thread.suggestions} busy={talk.typing} error={talk.error} draft={laptop?.drafts.get(thread.person)} onDraft={(text) => laptop?.drafts.set(thread.person, text)} onSend={talk.send} />
         )}
         {looking && (
           <QuickLook
