@@ -9,6 +9,7 @@ import { actions, newState, view, GameError } from './engine.mjs';
 import { isCaseAvailable, isCasePaused, loadCases } from './caseRegistry.mjs';
 import { serveWebApp } from './webApp.mjs';
 import { createShareGuard } from './shareGuard.mjs';
+import { createSaveTokens } from './saveToken.mjs';
 import {
   assetExpiresAt,
   fileEtag,
@@ -44,6 +45,8 @@ if (!configuredAssetSigningSecret) {
   console.warn('[security] ASSET_SIGNING_SECRET is unset; using a random secret. Signed asset URLs will become invalid after restart.');
 }
 const assetSigningSecret = configuredAssetSigningSecret || randomBytes(32).toString('hex');
+const saveTokens = createSaveTokens(configuredAssetSigningSecret);
+if (!saveTokens) console.warn('[save] Chưa đặt ASSET_SIGNING_SECRET cố định (từ 32 ký tự): máy chủ mất dữ liệu thì ván đang chơi mất theo.');
 const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -74,14 +77,12 @@ const detectiveAssetRef = (caseId, altText) => ({
 });
 const privateAssetRef = (asset, sessionId, category, altText) => {
   const expires = assetExpiresAt();
-  const token = createHmac('sha256', assetSigningSecret)
-    .update(`${sessionId}\n${asset.assetId}\n${expires}`)
-    .digest('hex');
+  const token = signAsset(sessionId, asset.caseId, asset.assetId, expires);
   return {
     assetId: asset.assetId,
     category,
     deliveryType: 'private_signed',
-    deliveryUrl: `/api/sessions/${sessionId}/assets/${asset.assetId}?expires=${expires}&token=${token}`,
+    deliveryUrl: `/api/sessions/${sessionId}/assets/${asset.assetId}?case=${asset.caseId}&expires=${expires}&token=${token}`,
     expiresAt: new Date(expires).toISOString(),
     altText,
   };
@@ -213,14 +214,15 @@ const hydratePlayerView = (c, state, sessionId) => {
   playerView.case = { ...playerView.case, uiAssets: caseUiAssets(c, state, sessionId) };
   return playerView;
 };
-const signAsset = (sessionId, assetId, expires) => createHmac('sha256', assetSigningSecret)
-  .update(`${sessionId}\n${assetId}\n${expires}`).digest('hex');
-const isValidAssetSignature = (sessionId, assetId, expires, token) => {
+const signAsset = (sessionId, caseId, assetId, expires) => createHmac('sha256', assetSigningSecret)
+  .update(`${sessionId}\n${caseId}\n${assetId}\n${expires}`).digest('hex');
+const isValidAssetSignature = (sessionId, caseId, assetId, expires, token) => {
   if (!/^\d{13}$/.test(expires) || !/^[a-f0-9]{64}$/.test(token) || Number(expires) <= Date.now()) return false;
-  const expected = Buffer.from(signAsset(sessionId, assetId, expires), 'hex');
+  const expected = Buffer.from(signAsset(sessionId, caseId, assetId, expires), 'hex');
   const supplied = Buffer.from(token, 'hex');
   return expected.length === supplied.length && timingSafeEqual(expected, supplied);
 };
+const saveOf = (id, c, state) => saveTokens?.seal({ id, caseId: c.id, state });
 const PUBLIC_ASSET_MAX_AGE = 3600;
 const deliverAsset = (req, res, asset, maxAge) => {
   const stat = statSync(asset.filePath);
@@ -261,9 +263,9 @@ const deliverAsset = (req, res, asset, maxAge) => {
   return pipeline(createReadStream(asset.filePath), res, () => {});
 };
 
-async function body(req) {
+async function body(req, limit = 50_000) {
   let raw = '';
-  for await (const chunk of req) if ((raw += chunk).length > 50000) throw new GameError('Dữ liệu quá lớn');
+  for await (const chunk of req) if ((raw += chunk).length > limit) throw new GameError('Dữ liệu quá lớn');
   try { return JSON.parse(raw || '{}') ?? {}; } catch { throw new GameError('JSON không hợp lệ'); }
 }
 
@@ -295,21 +297,23 @@ const server = createServer(async (req, res) => {
 
     if (root === 'api' && a === 'sessions' && id && action === 'assets' && assetId && req.method === 'GET') {
       const row = get.get(id);
-      const c = row && cases.get(row.case_id);
+      // Máy chủ vừa mất dữ liệu: chữ ký chỉ được cấp lúc tư liệu đã mở, nên đủ để trả ảnh cho người đang xem.
+      const c = cases.get(row ? row.case_id : requestUrl.searchParams.get('case'));
       if (!c || !released(c)) return send(res, 404, { error: 'Không tìm thấy phiên chơi' });
       const evidenceCode = /^([a-z]+\d+)-\d+$/.exec(assetId)?.[1];
       const evidence = evidenceCode && c.evidence.find(item => normalizeAssetCode(item.code) === evidenceCode.toUpperCase());
-      const state = JSON.parse(row.state);
+      const state = row && JSON.parse(row.state);
       const expires = requestUrl.searchParams.get('expires') ?? '';
       const token = requestUrl.searchParams.get('token') ?? '';
       const isEnding = /^ending(?:-audio)?-\d+$/.test(assetId);
       const stageVoice = /^stage(\d+)-\d+$/.exec(assetId);
       const isNight = /^night-\d+$/.test(assetId);
-      const unlocked = isEnding ? state.done
+      const unlocked = !state ? isEnding || isNight || stageVoice || evidence
+        : isEnding ? state.done
         : isNight ? Boolean(view(c, state).nightMap)
         : stageVoice ? state.done || Number(stageVoice[1]) <= state.stage + 1
         : evidence && isEvidenceAssetUnlocked(state, evidence.id);
-      if (!unlocked || !isValidAssetSignature(id, assetId, expires, token))
+      if (!unlocked || !isValidAssetSignature(id, c.id, assetId, expires, token))
         return send(res, 404, { error: 'Không có tư liệu được mở khóa' });
       const assetCode = isEnding || isNight ? assetId.replace(/-\d+$/, '') : stageVoice ? `stage${stageVoice[1]}` : evidence.code;
       const asset = [
@@ -336,16 +340,24 @@ const server = createServer(async (req, res) => {
     }
 
     if (root === 'api' && a === 'sessions') {
-      const input = req.method === 'POST' ? await body(req) : {};
+      const input = req.method === 'POST' ? await body(req, action === 'restore' ? 200_000 : undefined) : {};
       if (!id && req.method === 'POST') {
         const c = cases.get(input.caseId);
         if (!c || !released(c)) return send(res, 404, { error: 'Hồ sơ chưa mở' });
         if (isCasePaused(c)) return send(res, 423, { error: PAUSED_MESSAGE });
         const sid = randomUUID(), state = newState(c);
         put.run(sid, c.id, JSON.stringify(state));
-        return send(res, 201, { sessionId: sid, ...hydratePlayerView(c, state, sid) });
+        return send(res, 201, { sessionId: sid, ...hydratePlayerView(c, state, sid), save: saveOf(sid, c, state) });
       }
-      const row = id && get.get(id);
+      let row = id && get.get(id);
+      const restoring = action === 'restore' && req.method === 'POST';
+      // Máy chủ còn ván thì ván đó mới nhất, không để bản lưu cũ đè lên.
+      if (restoring && !row) {
+        const saved = saveTokens?.open(input.save);
+        if (saved?.id !== id || !cases.has(saved.caseId)) throw new GameError('Bản lưu không dùng được');
+        put.run(id, saved.caseId, JSON.stringify(saved.state));
+        row = get.get(id);
+      }
       const c = row && cases.get(row.case_id);
       if (!c || !released(c)) return send(res, 404, { error: 'Không tìm thấy phiên chơi' });
       // Không trả 404: mã đó khiến trình duyệt xóa ván đang lưu của người chơi.
@@ -357,12 +369,12 @@ const server = createServer(async (req, res) => {
         Object.assign(state, { task: 0, statement: 0 });
       }
       let result;
-      if (req.method === 'POST') {
+      if (req.method === 'POST' && !restoring) {
         if (!Object.hasOwn(actions, action)) return send(res, 404, { error: 'Sai đường dẫn' });
         result = actions[action](c, state, input);
         put.run(id, c.id, JSON.stringify(state));
       }
-      return send(res, 200, { sessionId: id, ...hydratePlayerView(c, state, id), result });
+      return send(res, 200, { sessionId: id, ...hydratePlayerView(c, state, id), result, save: saveOf(id, c, state) });
     }
     if (root !== 'api' && serveWebApp(req, res, webApp, path)) return;
     send(res, 404, { error: 'Sai đường dẫn' });

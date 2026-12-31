@@ -9,8 +9,7 @@ export class GameApiError extends Error {
   }
 }
 
-// Mọi hàm trả về toàn bộ trạng thái mới: FE chỉ cần setState rồi render lại.
-async function call<T = GameView>(
+async function request<T = GameView>(
   url: string,
   body?: unknown,
   signal?: AbortSignal,
@@ -48,6 +47,57 @@ async function call<T = GameView>(
     );
   }
   return data as T;
+}
+
+/** Bản lưu đã mã hóa của máy chủ, mỗi vụ giữ một bản mới nhất. */
+const SAVE_PREFIX = 'cipher:save:';
+
+function keepSave(data: unknown): void {
+  const { sessionId, save, case: played } = (data ?? {}) as { sessionId?: string; save?: string; case?: { id?: string } };
+  if (!sessionId || !save || !played?.id) return;
+  try {
+    window.localStorage.setItem(`${SAVE_PREFIX}${played.id}`, JSON.stringify({ sessionId, save }));
+  } catch {
+    // Bộ nhớ trình duyệt đầy hoặc bị chặn: vẫn chơi được, chỉ thiếu bản dự phòng.
+  }
+}
+
+function findSave(sessionId: string): string | null {
+  try {
+    const storage = window.localStorage;
+    for (let i = 0; i < storage.length; i += 1) {
+      const key = storage.key(i);
+      if (!key?.startsWith(SAVE_PREFIX)) continue;
+      const kept = JSON.parse(storage.getItem(key) ?? 'null') as { sessionId?: unknown; save?: unknown } | null;
+      if (kept?.sessionId === sessionId && typeof kept.save === 'string') return kept.save;
+    }
+  } catch {
+    // Không đọc được thì coi như không có bản lưu.
+  }
+  return null;
+}
+
+// Mọi hàm trả về toàn bộ trạng thái mới: FE chỉ cần setState rồi render lại.
+// Máy chủ không còn ván (404) thì gửi lại bản lưu trong trình duyệt rồi làm lại đúng việc vừa rồi.
+async function call<T = GameView>(url: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  let data: T;
+  try {
+    data = await request<T>(url, body, signal);
+  } catch (error) {
+    const sessionId = /^\/api\/sessions\/([^/]+)/.exec(url)?.[1];
+    const save = error instanceof GameApiError && error.status === 404 && sessionId ? findSave(sessionId) : null;
+    if (!save) throw error;
+    try {
+      await request(`/api/sessions/${sessionId}/restore`, { save }, signal);
+    } catch (failure) {
+      // Bản lưu không dùng được thì báo mất phiên như cũ; lỗi mạng thì giữ nguyên để thử lại sau.
+      if (failure instanceof GameApiError && (failure.status === 400 || failure.status === 404)) throw error;
+      throw failure;
+    }
+    data = await request<T>(url, body, signal);
+  }
+  keepSave(data);
+  return data;
 }
 
 /** Một câu lời dẫn. Có `scene` thì vụ án mở đầu như phim thay cho trang chữ. */
@@ -230,6 +280,8 @@ export interface StageFilm {
 }
 
 export interface GameView {
+  /** Bản lưu đã mã hóa, chỉ để trình duyệt giữ hộ. */
+  save?: string;
   sessionId: string; stage: number; score: number; done: boolean; lost?: boolean; board: Record<string, unknown>;
   /** Thiếu khi máy chủ là bản cũ. */
   penalty?: { wrong: number; wrongEvidence: number; hint: number };

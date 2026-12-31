@@ -48,7 +48,7 @@ const RAW_STORAGE_KEY_PATTERN =
 const INTERNAL_PUBLIC_ASSET_URL_PATTERN =
   /^\/api\/assets\/public\/[A-Za-z0-9_-]+\/[a-z0-9-]+$/;
 const INTERNAL_PRIVATE_ASSET_URL_PATTERN =
-  /^\/api\/sessions\/[A-Za-z0-9_-]+\/assets\/[a-z0-9-]+\?expires=\d{13}&token=[a-f0-9]{64}$/;
+  /^\/api\/sessions\/[A-Za-z0-9_-]+\/assets\/[a-z0-9-]+\?(?:case=[A-Za-z0-9_-]+&)?expires=\d{13}&token=[a-f0-9]{64}$/;
 
 function joinPath(base: string, segment: string): string {
   return base ? `${base}.${segment}` : segment;
