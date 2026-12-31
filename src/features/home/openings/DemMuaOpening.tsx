@@ -117,7 +117,7 @@ export function DemMuaOpening({ item, cover, progress, sound, setBusy, onDone }:
       <OpeningText
         item={item}
         progress={progress}
-        onSkip={onDone}
+        onResume={onDone}
         action={
           <Button
             data-hold

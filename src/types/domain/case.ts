@@ -50,6 +50,8 @@ export interface PublicCaseSummary {
   locationLabel: string;
   eraLabel: string;
   teaser: string;
+  /** Báo trước nội dung có thể gây sốc, hiện ngay trên nút bắt đầu. */
+  contentNotice?: string;
   coverCaption: string;
   coverAssetHint: string;
   coverAssetUrl?: string;
@@ -72,6 +74,4 @@ export interface PublicCaseDetail extends PublicCaseSummary {
     accountNote: string;
   };
   canonNotice?: string;
-  /** Báo trước nội dung có thể gây sốc, hiện ngay trên nút bắt đầu. */
-  contentNotice?: string;
 }

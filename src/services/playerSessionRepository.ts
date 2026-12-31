@@ -1459,15 +1459,9 @@ export interface SavedCaseProgress {
   readonly score: number;
 }
 
-/**
- * Tìm vụ chơi gần nhất còn trong hạn. Chỉ đọc: không gia hạn, không xóa bản lưu.
- * Bản lưu hỏng, phiên đã mất, đã thua hoặc đã phá án thì coi như không có.
- */
-export async function findSavedProgress(
-  caseSlugs: readonly string[],
-  options?: RequestOptions,
-): Promise<SavedCaseProgress | null> {
-  const saved = caseSlugs
+/** Bản lưu còn trong hạn, mới chơi gần nhất đứng đầu. Bản lưu hỏng thì bỏ qua. */
+const savedSessions = (caseSlugs: readonly string[]): { caseSlug: string; sessionId: string }[] =>
+  caseSlugs
     .flatMap((caseSlug) => {
       try {
         const record = readResumeRecord(caseSlug);
@@ -1480,20 +1474,43 @@ export async function findSavedProgress(
     })
     .sort((a, b) => b.lastActivity - a.lastActivity);
 
-  for (const { caseSlug, sessionId } of saved) {
-    try {
-      const view = await gameApi.load(sessionId, options?.signal);
-      if (view.done || view.lost) continue;
-      return {
-        caseSlug,
-        stage: view.stage + 1,
-        stageCount: view.case.stageCount,
-        task: view.task && { index: view.task.index, count: view.task.count },
-        score: view.score,
-      };
-    } catch (error) {
-      if (isAbortError(error)) throw error;
-    }
+/** Phiên đã mất, đã thua hoặc đã phá án thì coi như không có. */
+async function loadProgress(caseSlug: string, sessionId: string, signal?: AbortSignal): Promise<SavedCaseProgress | null> {
+  try {
+    const view = await gameApi.load(sessionId, signal);
+    if (view.done || view.lost) return null;
+    return {
+      caseSlug,
+      stage: view.stage + 1,
+      stageCount: view.case.stageCount,
+      task: view.task && { index: view.task.index, count: view.task.count },
+      score: view.score,
+    };
+  } catch (error) {
+    if (isAbortError(error)) throw error;
+    return null;
+  }
+}
+
+/** Tìm vụ chơi gần nhất còn đang dở. Chỉ đọc: không gia hạn, không xóa bản lưu. */
+export async function findSavedProgress(
+  caseSlugs: readonly string[],
+  options?: RequestOptions,
+): Promise<SavedCaseProgress | null> {
+  for (const { caseSlug, sessionId } of savedSessions(caseSlugs)) {
+    const progress = await loadProgress(caseSlug, sessionId, options?.signal);
+    if (progress) return progress;
   }
   return null;
+}
+
+/** Mọi vụ đang chơi dở, mới chơi gần nhất đứng đầu. Chỉ đọc. */
+export async function listSavedProgress(
+  caseSlugs: readonly string[],
+  options?: RequestOptions,
+): Promise<SavedCaseProgress[]> {
+  const found = await Promise.all(
+    savedSessions(caseSlugs).map(({ caseSlug, sessionId }) => loadProgress(caseSlug, sessionId, options?.signal)),
+  );
+  return found.filter((progress) => progress !== null);
 }

@@ -5,7 +5,7 @@ import { HomeStage } from '@/features/home/HomeStage';
 import { HowToPlaySection } from '@/features/home/HowToPlaySection';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import { caseRepository } from '@/services/caseRepository';
-import { findSavedProgress } from '@/services/playerSessionRepository';
+import { listSavedProgress } from '@/services/playerSessionRepository';
 
 export function HomePage() {
   const { state, retry } = useAsyncQuery(
@@ -13,13 +13,13 @@ export function HomePage() {
       const listed = await caseRepository.listCases('all', { signal });
       const playable = listed.filter((item) => isPlayable(item.status));
       const paused = listed.filter((item) => item.status === 'paused');
-      const progress = await findSavedProgress(
+      const progress = await listSavedProgress(
         playable.map((item) => item.slug),
         { signal },
       );
       // Vụ đang chơi dở đứng đầu, rồi tới vụ mới nhất. Vụ tạm ngưng vẫn mở thử được, xếp cuối.
       const first =
-        playable.find((item) => item.slug === progress?.caseSlug) ??
+        playable.find((item) => item.slug === progress[0]?.caseSlug) ??
         playable.find((item) => item.featured) ??
         playable.at(-1);
       const open = first ? [first, ...playable.filter((item) => item !== first)] : [];

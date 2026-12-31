@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { OpeningText, useCaption, useTimeline, type OpeningProps } from './opening';
 
 /** Thanh kéo tính bằng giây, từ 22:19 tới 22:22. */
@@ -98,7 +98,7 @@ export function GioOpening({ item, cover, progress, sound, setBusy, onDone }: Op
       <img ref={coverRef} src={cover} alt="" className="home-cover" style={{ objectPosition: '70% 50%' }} />
       <canvas ref={canvasRef} className="home-layer" />
       <div className="home-shade" />
-      <OpeningText item={item} progress={progress} teaser={`${item.teaser.split('. ')[0]?.replace(/\.$/, '')}.`} onSkip={onDone}>
+      <OpeningText item={item} progress={progress} teaser={`${item.teaser.split('. ')[0]?.replace(/\.$/, '')}.`} onResume={onDone}>
         <div className="home-time">
           <output>{clock}</output>
           <div>
@@ -109,17 +109,26 @@ export function GioOpening({ item, cover, progress, sound, setBusy, onDone }: Op
             </svg>
             {state}
           </div>
-          <input
-            type="range"
-            min={0}
-            max={LAST}
-            step={1}
-            value={value}
-            disabled={lost}
-            aria-label="Kéo thời gian từ 22:19 tới 22:22"
-            aria-valuetext={`${clock}, ${state}`}
-            onChange={(event) => drag(Number(event.target.value))}
-          />
+          <div className="home-slider" style={{ '--at': value / LAST } as CSSProperties}>
+            <span className="home-slider-done" aria-hidden="true" />
+            {/* Mũi tên chạy ngay sau nút kéo, chỉ hướng cần kéo tới. */}
+            {value < LAST * 0.85 && (
+              <svg className="home-slider-hint" viewBox="0 0 66 22" aria-hidden="true">
+                {[4, 26, 48].map((x) => <path key={x} d={`M${x} 3l9 8-9 8`} />)}
+              </svg>
+            )}
+            <input
+              type="range"
+              min={0}
+              max={LAST}
+              step={1}
+              value={value}
+              disabled={lost}
+              aria-label="Kéo thời gian từ 22:19 tới 22:22"
+              aria-valuetext={`${clock}, ${state}`}
+              onChange={(event) => drag(Number(event.target.value))}
+            />
+          </div>
         </div>
       </OpeningText>
       {caption}

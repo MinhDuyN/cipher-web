@@ -56,7 +56,7 @@ export function MayCuOpening({ item, cover, progress, sound, setBusy, onDone }: 
     <>
       <img src={cover} alt="" className="home-cover home-near" style={{ objectPosition: '50% 22%' }} />
       <div className="home-shade" />
-      <OpeningText item={item} progress={progress} onSkip={onDone} />
+      <OpeningText item={item} progress={progress} onResume={onDone} />
       <div className={`home-toast ${toast ? 'on' : ''}`} role="status">
         <button type="button" className="home-toast-go" onClick={open}>
           <span className="home-toast-app">
@@ -69,6 +69,7 @@ export function MayCuOpening({ item, cover, progress, sound, setBusy, onDone }: 
           </span>
           <strong>Ảnh mới từ điện thoại đã kết nối</strong>
           <span className="block">1 ảnh vừa được đồng bộ.</span>
+          <span className="home-toast-open">Xem ảnh</span>
         </button>
         <button
           type="button"

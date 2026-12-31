@@ -8,7 +8,7 @@ import { CaseCard } from '@/features/catalogue/CaseCard';
 import { OpeningText } from '@/features/home/openings/opening';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
-import { findSavedProgress, type SavedCaseProgress } from '@/services/playerSessionRepository';
+import { findSavedProgress, listSavedProgress, type SavedCaseProgress } from '@/services/playerSessionRepository';
 
 const render = (element: ReactElement) =>
   renderToStaticMarkup(createElement(MemoryRouter, null, element));
@@ -24,12 +24,15 @@ const progress: SavedCaseProgress = {
 };
 
 describe('Đường vào vụ án', () => {
-  it('trang chủ: chưa có phiên thì mời vào, có phiên thì mời chơi tiếp', () => {
-    const fresh = render(createElement(OpeningText, { item: caseItem, progress: null, onSkip: noop }));
-    expect(fresh).toContain('Vào thẳng');
+  it('trang chủ: chỉ mời chơi tiếp khi vụ đó đang dở', () => {
+    const fresh = render(createElement(OpeningText, { item: caseItem, progress: null, onResume: noop }));
+    expect(fresh).not.toContain('<button');
     expect(fresh).not.toContain('Chơi tiếp');
 
-    const resumed = render(createElement(OpeningText, { item: caseItem, progress, onSkip: noop }));
+    const warned = { ...caseItem, contentNotice: 'Hồ sơ có ảnh thi thể.' };
+    expect(render(createElement(OpeningText, { item: warned, progress: null, onResume: noop }))).toContain('Hồ sơ có ảnh thi thể.');
+
+    const resumed = render(createElement(OpeningText, { item: caseItem, progress, onResume: noop }));
     expect(resumed).toContain('Chơi tiếp');
     expect(resumed).toContain('Chặng 2/3 · Câu 1/4 · 850 điểm');
   });
@@ -171,6 +174,15 @@ describe('findSavedProgress', () => {
   it.each([61, 29 * DAY])('nghỉ %i phút vẫn chơi tiếp được với đúng điểm', async (minutes) => {
     stub({ a: record('sa', minutes) }, { sa: { score: 850 } });
     await expect(findSavedProgress(['a'])).resolves.toMatchObject({ caseSlug: 'a', score: 850 });
+  });
+
+  it('liệt kê mọi vụ đang dở, vụ vừa chơi đứng đầu', async () => {
+    stub(
+      { a: record('sa', 30), b: record('sb', 5), c: record('sc', 1) },
+      { sa: {}, sb: {}, sc: { done: true } },
+    );
+    const found = await listSavedProgress(['a', 'b', 'c']);
+    expect(found.map((entry) => entry.caseSlug)).toEqual(['b', 'a']);
   });
 
   it('bỏ qua phiên hết hạn, chưa qua lời dẫn, đã xong, đã thua hoặc đã mất', async () => {

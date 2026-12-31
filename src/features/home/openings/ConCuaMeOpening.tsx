@@ -85,7 +85,7 @@ export function ConCuaMeOpening({ item, cover, progress, sound, setBusy, onDone 
         </div>
       </div>
       <div className={`home-shade ${down ? 'opacity-0' : ''}`} />
-      <OpeningText item={item} progress={progress} onSkip={onDone} action={<Button variant={progress ? 'secondary' : 'primary'} className={progress ? 'home-ghost' : ''} onClick={() => void lookDown()}>Nhìn xuống mặt ao</Button>} />
+      <OpeningText item={item} progress={progress} onResume={onDone} action={<Button variant={progress ? 'secondary' : 'primary'} className={progress ? 'home-ghost' : ''} onClick={() => void lookDown()}>Nhìn xuống mặt ao</Button>} />
       {caption}
       {view === 'pond' && (
         <Button variant="secondary" className="home-back home-ghost" onClick={lookUp}>Ngẩng lên</Button>

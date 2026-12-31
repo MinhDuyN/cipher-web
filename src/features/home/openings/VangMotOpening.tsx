@@ -44,7 +44,7 @@ export function VangMotOpening({ item, cover, progress, sound, setBusy, onDone }
       <img src={cover} alt="" className="home-cover" style={{ objectPosition: '70% 50%', transformOrigin: '71.5% 55%' }} />
       <div className={`home-dim ${step === 'idle' ? '' : 'on'}`} />
       <div className="home-shade" />
-      <OpeningText item={item} progress={progress} onSkip={onDone} action={<Button onClick={call}>Điểm danh</Button>} />
+      <OpeningText item={item} progress={progress} onResume={onDone} action={<Button onClick={call}>Điểm danh</Button>} />
       <div className={`home-call ${asking ? 'on' : ''}`}>
         <h2 aria-live="assertive">{asking ? 'Nguyễn Hoài Lâm?' : ''}</h2>
         <Button ref={answerRef} className={step === 'ready' ? '' : 'opacity-0'} disabled={step !== 'ready'} onClick={answer}>Có!</Button>

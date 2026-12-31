@@ -33,7 +33,8 @@ const coverOf = (item: CaseSummary): string | undefined =>
 export function HomeStage({ cases, progress }: {
   /** Vụ đứng đầu hiện trước. */
   cases: readonly CaseSummary[];
-  progress: SavedCaseProgress | null;
+  /** Các vụ đang chơi dở. */
+  progress: readonly SavedCaseProgress[];
 }) {
   const navigate = useNavigate();
   const stageRef = useRef<HTMLElement>(null);
@@ -46,7 +47,7 @@ export function HomeStage({ cases, progress }: {
   const [sound, setSound] = useState<HomeSound | null>(null);
   const [muted, setMuted] = useState(false);
   const current = cases[active] as CaseSummary;
-  const saved = progress?.caseSlug === current.slug ? progress : null;
+  const saved = progress.find((entry) => entry.caseSlug === current.slug) ?? null;
 
   useEffect(() => {
     if (typeof AudioContext === 'undefined') return;

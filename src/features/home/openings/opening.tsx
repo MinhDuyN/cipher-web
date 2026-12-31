@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
-import { formatProgress, isPlayable } from '@/constants/caseEntry';
+import { formatProgress } from '@/constants/caseEntry';
 import type { SavedCaseProgress } from '@/services/playerSessionRepository';
 import type { CaseSummary } from '@/types/case';
 import type { HomeSound } from './homeSound';
@@ -47,11 +47,12 @@ export function useCaption(later: (run: () => void, ms: number) => void) {
   return [node, speak] as const;
 }
 
-export function OpeningText({ item, progress, teaser = item.teaser, onSkip, action, children }: {
+export function OpeningText({ item, progress, teaser = item.teaser, onResume, action, children }: {
   item: CaseSummary;
   progress: SavedCaseProgress | null;
   teaser?: string;
-  onSkip: () => void;
+  /** Bỏ đoạn mở, vào thẳng chỗ đang chơi dở. Chỉ hiện khi có phiên đang dở. */
+  onResume: () => void;
   /** Nút bắt đầu đoạn mở. */
   action?: ReactNode;
   children?: ReactNode;
@@ -60,21 +61,15 @@ export function OpeningText({ item, progress, teaser = item.teaser, onSkip, acti
     <div className="home-text">
       <h1>{item.title}</h1>
       <p className="home-teaser">{teaser}</p>
+      {item.contentNotice && <p className="home-progress">{item.contentNotice}</p>}
       {progress && <p className="home-progress">Bạn đang chơi dở · {formatProgress(progress)}</p>}
       {children}
-      <div className="home-actions">
-        {progress ? (
-          <>
-            <Button onClick={onSkip}>Chơi tiếp</Button>
-            {action}
-          </>
-        ) : (
-          <>
-            {action}
-            <Button variant={action || !isPlayable(item.status) ? 'secondary' : 'primary'} className="home-ghost" onClick={onSkip}>Vào thẳng</Button>
-          </>
-        )}
-      </div>
+      {(progress || action) && (
+        <div className="home-actions">
+          {progress && <Button onClick={onResume}>Chơi tiếp</Button>}
+          {action}
+        </div>
+      )}
     </div>
   );
 }
