@@ -19,7 +19,8 @@ export function SiteLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-obsidian text-ink-primary">
-      <Header />
+      {/* Trang chủ có thanh riêng, đặt thẳng lên ảnh vụ án. */}
+      {pathname !== '/' && <Header />}
       <main className="flex-1">
         <Outlet />
       </main>

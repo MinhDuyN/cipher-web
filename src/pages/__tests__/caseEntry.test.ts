@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MOCK_CASE_SUMMARIES } from '@/data/mockCases';
 import { InvestigationStartPanel } from '@/features/case-detail/InvestigationStartPanel';
 import { CaseCard } from '@/features/catalogue/CaseCard';
-import { FeaturedCaseSection } from '@/features/home/FeaturedCaseSection';
+import { OpeningText } from '@/features/home/openings/opening';
 import { GameStartMenu } from '@/features/room-preview/GameStartMenu';
 import { NarrativeOverlay } from '@/features/room-preview/NarrativeOverlay';
 import { findSavedProgress, type SavedCaseProgress } from '@/services/playerSessionRepository';
@@ -24,13 +24,12 @@ const progress: SavedCaseProgress = {
 };
 
 describe('Đường vào vụ án', () => {
-  it('trang chủ: chưa có phiên thì mở hồ sơ, có phiên thì vào thẳng phòng', () => {
-    const fresh = render(createElement(FeaturedCaseSection, { featuredCase: caseItem, progress: null }));
-    expect(fresh).toContain('href="/cases/vu-a"');
+  it('trang chủ: chưa có phiên thì mời vào, có phiên thì mời chơi tiếp', () => {
+    const fresh = render(createElement(OpeningText, { item: caseItem, progress: null, onSkip: noop }));
+    expect(fresh).toContain('Vào thẳng');
     expect(fresh).not.toContain('Chơi tiếp');
 
-    const resumed = render(createElement(FeaturedCaseSection, { featuredCase: caseItem, progress }));
-    expect(resumed).toContain('href="/room-preview/vu-a"');
+    const resumed = render(createElement(OpeningText, { item: caseItem, progress, onSkip: noop }));
     expect(resumed).toContain('Chơi tiếp');
     expect(resumed).toContain('Chặng 2/3 · Câu 1/4 · 850 điểm');
   });

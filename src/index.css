@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./fonts.css";
+@import "./features/home/home.css";
 
 @theme {
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -425,18 +426,6 @@
 
 @keyframes table-in {
   from { opacity: 0; }
-}
-
-/* Thanh đếm giờ của dải vụ án ở trang chủ: chạy hết là sang vụ kế tiếp. */
-.slide-timer {
-  transform-origin: left;
-  animation: slide-timer 8s linear both;
-}
-
-@keyframes slide-timer {
-  from {
-    transform: scaleX(0);
-  }
 }
 
 /* Gỗ nâu đỏ cũ của chiếc tráp: vân gỗ chạy ngang, vài vết xước sáng. */
@@ -1056,7 +1045,7 @@
   animation: reader-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Ảnh lớn ở trang chủ: hiện dần rồi trôi chậm như máy quay đẩy vào. */
+/* Ảnh lớn ở trang hồ sơ: hiện dần rồi trôi chậm như máy quay đẩy vào. */
 @keyframes stage-photo {
   from { opacity: 0; transform: scale(1.07); }
   12% { opacity: 1; }
